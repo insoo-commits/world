@@ -118,11 +118,12 @@ for (const t of [...MV]) if (FV.has(t)){ MV.delete(t); FV.delete(t); }
 /* ---------- 베트남 pages ---------- */
 const span = bn => '<span class="lo">' + bn + '</span> <span class="r">' + rd(bn) + "</span>";
 const P8 = {};
+const {readPics, addPic} = require("../core/p8pics.js"), PICS = readPics(S("pics.txt"));
 {
   const src = fs.readFileSync(S("p8.html"), "utf8").split(/^=== /m).filter(x => x.trim());
   for (const part of src){
     const nl = part.indexOf("\n"), [code, ko, bn] = part.slice(0, nl).split(" | ").map(x => x.trim());
-    let h = part.slice(nl + 1).trim()
+    let h = addPic(part.slice(nl + 1).trim(), PICS[code], root)
       .replace(/<<([^|>]+)\|([^>]+)>>/g, (m, a, z) => '<div><span class="lo">' + a + '</span> <span class="r">' + rd(a) + '.</span><span class="m">' + z + "</span></div>")
       .replace(/\{\{([^|}]+)\|([^}]+)\}\}/g, (m, a, z) => "<div>" + span(a) + '<span class="m">' + z + "</span></div>")
       .replace(/\[\[([^\]]+)\]\]/g, (m, a) => span(a));

@@ -1,0 +1,14 @@
+# 방글라데시 page photos: code | file | 캡션 | 사진 credit (tools/core/p8pics.js; photos via tools/core/getpic.py, Wikimedia Commons)
+8-01-02 | img/bd/shaheedminar.jpg | 다카의 쇼히드 미나르 [[শহীদ মিনার]] (언어 운동 기념탑) | 사진: Biswarup Ganguly · CC BY 3.0
+8-01-03 | img/bd/bazar.jpg | 다카의 까우란 시장 [[বাজার]] | 사진: Wasiul Bahar · CC BY-SA 4.0
+8-02-01 | img/bd/boats.jpg | 부리강가강의 나룻배 [[নৌকা]] (다카) | 사진: Kroisenbrunner · CC BY-SA 4.0
+8-02-02 | img/bd/teagarden.jpg | 실렛 주의 차밭 [[চা বাগান]] | 사진: Moheen Reeyad · CC BY-SA 4.0
+8-03-01 | img/bd/smritisoudho.jpg | 사바르의 국립 순국자 기념탑 [[জাতীয় স্মৃতিসৌধ]] | 사진: Mfsam12 · CC BY-SA 4.0
+8-04-01 | img/bd/starmosque.jpg | 올드 다카의 별 모스크 [[তারা মসজিদ]] | 사진: Wasiul Bahar · CC BY-SA 4.0
+8-05-01 | img/bd/eid.jpg | 숄라키아 들판의 이드 예배 [[ঈদের নামাজ]] | 사진: Azimronnie · CC BY-SA 4.0
+8-05-02 | img/bd/shobhajatra.jpg | 새해 아침 행진 [[মঙ্গল শোভাযাত্রা]] (다카) | 사진: Mustmamun · CC BY-SA 4.0
+8-06-01 | img/bd/fishcurry.jpg | 밥과 생선 커리 [[মাছ ভাত]] | 사진: Chotonn · CC BY-SA 4.0
+8-06-02 | img/bd/teastall.jpg | 다카 골목의 찻집 [[চায়ের দোকান]] | 사진: Kritzolina · CC BY-SA 4.0
+8-07-01 | img/bd/saree.jpg | 사리 [[শাড়ি]]를 입고 일하는 시골 여성들 | 사진: Mahinur11 · CC BY-SA 4.0
+8-07-02 | img/bd/rickshaw.jpg | 손님을 기다리는 다카의 릭샤 [[রিকশা]] | 사진: Nasir Khan Saikat · CC BY-SA 2.0
+8-08-01 | img/bd/coxsbazar.jpg | 콕스바자르 [[কক্সবাজার]] 바닷가 | 사진: Tanweer Morshed · CC BY-SA 3.0

@@ -1,0 +1,15 @@
+# 베트남 page photos: code | file | 캡션 | 사진 credit (tools/core/p8pics.js; photos via tools/core/getpic.py, Wikimedia Commons)
+8-01-02 | img/vn/hangbe.jpg | 하노이 옛 거리 [[phố cổ]] | 사진: Hoangvantoanajc · CC BY-SA 3.0
+8-01-03 | img/vn/benthanh.jpg | 호찌민시의 벤탄 시장 [[chợ Bến Thành]] | 사진: Diego Delso · CC BY-SA 3.0
+8-02-01 | img/vn/terraces.jpg | 사파의 계단식 논 [[ruộng bậc thang]] | 사진: Ruud van Leeuwen · CC BY-SA 2.0
+8-02-02 | img/vn/mekong.jpg | 메콩 삼각주의 수상 시장 [[chợ nổi]] | 사진: Vyacheslav Argenberg · CC BY 4.0
+8-03-01 | img/vn/vanmieu.jpg | 하노이 문묘 [[Văn Miếu]] (1070년에 세운 공자 사당, 첫 대학 터) | 사진: Daderot · CC0
+8-04-01 | img/vn/motcot.jpg | 하노이의 한기둥 절 [[chùa Một Cột]] | 사진: thalling55 · CC BY 2.0
+8-05-01 | img/vn/banhchung.jpg | 설날 떡 [[bánh chưng]] | 사진: Atox03 · CC BY-SA 4.0
+8-05-02 | img/vn/lanterns.jpg | 호이안의 등 [[đèn lồng]] | 사진: katiebordner · CC BY 2.0
+8-06-01 | img/vn/pho.jpg | 소고기 쌀국수 [[phở bò]] | 사진: Andy Li · CC0
+8-06-02 | img/vn/caphe.jpg | 핀으로 내리는 베트남 커피 [[cà phê phin]] | 사진: Dragfyre · CC BY-SA 3.0
+8-07-01 | img/vn/aodai.jpg | 아오자이 [[áo dài]]를 입은 여학생들 | 사진: Hoàng Duy Khang · CC BY 2.0
+8-07-02 | img/vn/traffic.jpg | 오토바이 [[xe máy]]가 가득한 하노이 거리 | 사진: Benjamin Arnold · CC BY 3.0
+8-08-01 | img/vn/halong.jpg | 하롱베이 [[Vịnh Hạ Long]] | 사진: Thomas Hirsch · CC BY-SA 3.0
+# intro only (lang/vi/config.js pics.pad): img/vn/hoian.jpg | 호이안 옛 거리의 등 | 사진: Christophe95 · CC BY-SA 4.0

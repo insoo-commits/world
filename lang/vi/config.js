@@ -3,7 +3,7 @@
    Files of this pack: config.js (this), data.js (DATA, NDICT, BLAB, SUBPIC, MVS/FVS, 베트남 and help pages; made by tools/vi/build.js from tools/vi/src/),
    lang.js (Vietnamese-only rules: six tone marks TN/TLEG, Latin-letter word finder for ※ notes LWORDS, highlight LHL), audio/ (mp3 clips + index.js),
    header*.svg (title banner), font/ (Be Vietnam Pro latin + vietnamese, SIL OFL 1.1, "Viet Local"). Title, search hint, banner folder and font are in langs.js.
-   Pictures: img/vn/ (drawings). Readings (한글 독음, northern sounds): tools/vi/rd.js. */
+   Pictures: img/vn/ (Wikimedia Commons photos, credits in tools/vi/src/pics.txt). Readings (한글 독음, northern sounds): tools/vi/rd.js. */
 window.LANG = {
   code: "vi",                       /* address tag and folder name (lang/vi/) */
   name: "베트남어",                  /* Korean name, used in sentences ("베트남어 녹음") */
@@ -40,7 +40,7 @@ window.LANG = {
       dlvd: "베트남어 + 한국어 뜻 음성, 약 22MB. 와이파이에서 받으세요.", foot: "베트남어를 배우는 모든 분께 무료로." },
     nat: { s1: "Cài đặt", s2: "Cách học", inside: "Mục lục", it: "Cài đặt app", pass: "Bài của tôi" },   /* small labels in Vietnamese */
     sample: ["Xin chào. Tôi là Lan.", "씬 짜오. 또이 라 란", "안녕하세요. 저는 란이에요."],   /* 들어 보기: the first line of 1-01-01 with its clip */
-    pics: { phone: "img/vn/halong.jpg", pad: "img/vn/street.jpg", pc: "img/vn/street.jpg", inst: "img/vn/coffee.jpg",
-      gal: [["img/vn/street.jpg", "하노이 거리의 오토바이"], ["img/vn/pho.jpg", "쌀국수 퍼(phở)"], ["img/vn/nonla.jpg", "논라(nón lá)와 연꽃"]] }
+    pics: { phone: "img/vn/halong.jpg", pad: "img/vn/hoian.jpg", pc: "img/vn/terraces.jpg", inst: "img/vn/lanterns.jpg",
+      gal: [["img/vn/traffic.jpg", "하노이 거리의 오토바이"], ["img/vn/pho.jpg", "쌀국수 퍼(phở)"], ["img/vn/aodai.jpg", "아오자이(áo dài)"]] }
   }
 };
