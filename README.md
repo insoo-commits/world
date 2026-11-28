@@ -12,8 +12,11 @@ lang/<code>/data.js       학습 데이터: DATA, NDICT, 나라 안내·도움�
 lang/<code>/lang.js       그 언어에만 있는 규칙 (라오스어: ໆ 읽기 rep, 성조 표시 TN, ※ 뜻 고르기 NSENSE, 옛 묶음 번호 옮기기)
 lang/<code>/audio/        mp3 낱개 + index.js (AUDIO_INDEX)
 lang/lo/HANDOFF.md        라오스어 독음·성조·TTS 규칙 (라오스어 작업은 이 문서 기준)
+lang/th/                  태국어 (THAI Lang v1.31에서, 2026-11-28): data.js·lang.js는 tools/th/split.js로 thai-app app.js에서 꺼냄,
+                          audio/는 thai-app과 같은 mp3, header*.svg 배너, thai.woff2 글꼴. 태국 사진은 img/th/, 도움말 캡처는 img/help/th/
 tools/cf-build.js         Cloudflare 빌드: 언어마다 묶음별 음성 꾸러미 cf/lang/<code>/audio/p/<묶음>.bin
 tools/compare-phasalao.js PhasaLAO와 모든 묶음 화면 비교 (Playwright)
+tools/th/split.js         태국어 꾸러미 만들기: node tools/th/split.js ../thai-app (도움말은 라오스어판 사용법 쪽을 태국어로 바꿔 씀)
 tools/lo/                 라오스어 작업 자료(tools/lo/source), 떼어내기 스크립트(split_v452.py, engine_v452.py)
 tools/core/               공용 부품 사본 (kor-app src/core에서 가져옴, 이 앱에서는 따로 고침)
 ```
@@ -21,7 +24,9 @@ tools/core/               공용 부품 사본 (kor-app src/core에서 가져옴
 - `langs.js`가 언어 목록과 언어 고르기 카드(인트로 C안, 2026-11-28)을 가짐: 언어 고르기는 인트로 첫 화면의 "배울 언어 고르기" 카드(intro.js)에서 하고, 다음부터는 마지막 언어로 바로 열림. 주소 `#lo/1-01-01`처럼 언어가 붙은 링크는 그 언어로 열림. 맨 위 SpeakWorld 알약과 인트로의 언어 알약 = 언어 바꾸기.
 - 페이지는 `index.html`이 언어를 정하고 `config.js → audio/index.js → data.js → lang.js → app.js → intro.js` 순서로 불러요.
   다섯 파일은 일반 `<script>`라서 `data.js`의 `const DATA` 같은 이름을 `app.js`가 그대로 씁니다.
-- 언어 추가 = `lang/<code>/` 폴더 + `langs.js`의 `LANGS` 한 줄(`ready:1`) + `sw.js`의 `LANGS=["lo", …]`. 언어가 9개 이상이면 언어 카드에 찾기 칸이 생김.
+- 언어 추가 = `lang/<code>/` 폴더 + `langs.js`의 `LANGS` 한 줄(`ready:1`, 제목 title·검색 안내 ph·배너 폴더 hd·글꼴 fl) + `sw.js`의 `LANGS=["lo", …]`. 언어가 9개 이상이면 언어 카드에 찾기 칸이 생김.
+- 언어마다 다른 화면 값은 `lang/<code>/config.js`에: 글자 범위(chars, nostart, marks, lead), 카드 앞 독음(frontRd), 색 견본 묶음(swatchB), 포스터, 도움말 캡처 폴더, 아기 코끼리 소개 글, 인트로 글·메뉴·사진(intro). 남녀 목소리 문장 목록(MVS/FVS), 성조 표시(TN), 옛 묶음 번호 옮기기(LMIGRATE)는 `lang.js`.
+- 도움말 탭 묶음 번호는 언어마다 다름(라오스어 10-, 태국어 9-). app.js는 PH 탭의 첫 묶음에서 번호를 읽음(`HP`).
 - 저장 키 앞자리(`lao-`, `tha-`, `khm-`, `rw-`, `sw-`)는 옛 앱과 같게 둡니다: 옛 주소 넘겨 주기 때 진도가 그대로 맞아요.
 - 음성은 기기의 IndexedDB `audio-<code>`에 언어별로 저장됩니다.
 - 익명 통계는 꺼져 있어요(`LANG.stats` 비어 있음). 새 시트를 만들면 넣습니다.
