@@ -56,6 +56,15 @@ html.introon body::before{background:var(--intro-deep,#000);z-index:2147483000}
 .note.foot,.voice{text-align:center}.note.foot .fi{width:1.1em;height:1.1em;vertical-align:-.18em}.ver{text-align:center;font-size:11px;color:var(--muted);padding:12px 0 24px}html.tab .ver{font-size:15px}
 .dlp{text-align:center;font-size:13px;margin:10px 0 0}.dla{color:var(--accent);font-weight:700;text-decoration:none}.dls{margin-left:8px;color:var(--muted);font-variant-numeric:tabular-nums}html.tab .dlp{font-size:19px}
 .fbox{display:flex;flex-direction:column;gap:3px;padding-bottom:24px}.fbox>*{margin:0!important}.fbox .ver{padding:0}
+/* RYU 2026-11-28: the page bottom keeps only the learning-record note and the buttons for brightness, text size and 첫 화면.
+   Audio download, voice note, listening guide, date and version are on the intro page. (.dlp stays in the page, hidden: the intro's
+   "음성 전체 저장" presses its link and shows its progress.) */
+.fbox{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px;padding:6px 8px 28px}
+.fbox>.voice,.fbox>.dlp,.fbox>.ver{display:none!important}
+.fbox>.prefs{order:1;margin:0!important;flex-wrap:wrap}
+.fbox>.introline{order:1}
+.fbox>.note.foot{order:2;flex-basis:100%;font-size:12.5px;color:var(--muted);line-height:1.55;word-break:keep-all}
+.fbox>.introline{margin:0!important}.fbox>.introline .pb{border:1px solid var(--line);border-radius:999px;background:var(--sheet);padding:5px 14px;display:inline-flex;align-items:center;gap:6px}
 .entry-head{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #bsel{text-align:center;text-align-last:center}
 .player .t{display:flex;align-items:center;gap:0;min-width:0;white-space:pre}.player .t .lo{margin-left:.25em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.player .pic{display:inline-flex;margin-right:6px;color:var(--play);flex:0 0 auto}.player .pic svg{width:15px;height:15px}html.tab .player .pic svg{width:19px;height:19px}
@@ -883,7 +892,7 @@ html.tab #band .bandtxt .bintro{font-size:18.5px!important}html.tab #band .bandt
     <div class="body" id="view"></div>
   </section>
   <div class="player" id="player" hidden><span class="t" id="pt"></span><button id="ppause" aria-label="일시정지"><span class="pm">❙❙</span><span class="bt"> 일시정지</span></button><button id="pstop" class="pcancel" aria-label="취소"><span class="pm">■</span><span class="bt"> 취소</span></button></div>
-  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg> 듣기 · <svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg> 반복 (1–5회) 정한 횟수만큼 반복합니다. 학습 기록은 이 기기에만 저장됩니다.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-11-28 v0.8 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
+  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-11-28 v0.8 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
 </div>
 
 
