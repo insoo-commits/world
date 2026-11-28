@@ -328,3 +328,4 @@ html.lc #intro.m:not(.w) .passhead{background:radial-gradient(120% 160% at 0% 0%
 html.lc #intro.m:not(.w) .passhead::after{background:radial-gradient(circle,color-mix(in srgb,var(--lc) 25%,#fff) 0%,transparent 68%)}
 html.lc #intro.m:not(.w) .btn.pri{box-shadow:0 6px 18px color-mix(in srgb,var(--lc) 35%,transparent)}
 html.lc #intro.m:not(.w) .hero .badge,html.lc #intro.m:not(.w) .otabs button.on,html.lc #intro.m:not(.w) .addr button{color:var(--lc)}
+html.lc #intro.m:not(.w) .inst::before{background:linear-gradient(160deg,color-mix(in srgb,var(--lc) 35%,rgba(0,0,0,.6)),color-mix(in srgb,var(--lc) 93%,transparent))}   /* install box in the language colour too (RYU 2026-11-28) */
