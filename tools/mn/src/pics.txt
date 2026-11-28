@@ -1,0 +1,14 @@
+# 몽골 page photos: code | file | 캡션 | 사진 credit (tools/core/p8pics.js; photos via tools/core/getpic.py, Wikimedia Commons)
+8-01-02 | img/mn/ub.jpg | 울란바토르 한가운데의 수흐바타르 광장 [[талбай]] | 사진: Bernard Gagnon · CC0
+8-01-03 | img/mn/racers.jpg | 나담 경마에 나선 어린 기수들 [[морь]] | 사진: FischerFotos · CC BY-SA 4.0
+8-02-01 | img/mn/steppe.jpg | 끝없이 펼쳐진 몽골 초원 [[тал]] | 사진: Francisco Anzola · CC BY 2.0
+8-02-02 | img/mn/khuvsgul.jpg | 북쪽의 맑은 흡스굴 호수 [[нуур]] | 사진: Lyallla · CC BY-SA 4.0
+8-03-01 | img/mn/chinggis.jpg | 울란바토르 근교의 칭기즈 칸 기마상 [[Чингис хаан]] | 사진: Zazaa Mongolia · CC BY-SA 4.0
+8-04-01 | img/mn/ger.jpg | 고비 사막 가장자리의 게르 [[гэр]] | 사진: Bernard Gagnon · CC0
+8-04-02 | img/mn/gerin.jpg | 게르 안: 가운데 난로와 둘레의 침대 [[зуух]] | 사진: Gary Todd · CC0
+8-05-01 | img/mn/tsagaansar.jpg | 차강사르 설날 상차림 [[Цагаан сар]] | 사진: Chinneeb · CC BY-SA 3.0
+8-05-02 | img/mn/naadam.jpg | 나담 축제의 몽골 씨름 [[бөх]] | 사진: FischerFotos · CC BY-SA 4.0
+8-06-01 | img/mn/buuz.jpg | 김이 오르는 보즈(찐만두) [[бууз]] | 사진: Vidor · CC BY-SA 3.0
+8-07-01 | img/mn/meal.jpg | 게르 안에서 함께하는 식사 [[хоол]] | 사진: Bfreeproductions · CC BY-SA 4.0
+8-07-02 | img/mn/morinkhuur.jpg | 울란바토르의 마두금 연주 [[морин хуур]] | 사진: Quintin Soloviev · CC BY 4.0
+8-08-01 | img/mn/gobi.jpg | 고비 사막의 홍고린 엘스 모래 언덕 [[говь]] | 사진: Bernard Gagnon · CC0

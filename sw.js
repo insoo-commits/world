@@ -1,6 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v0.10.3",AUD="lao-audio-v2";/* AUD: PhasaLAO-era audio cache name, only deleted here */
-const LANGS=["lo","th","rw","sw","km","bn","vi","ne","id"];/* language codes; saved clips of each language: IndexedDB "audio-<code>" */
+const SHELL="speakworld-shell-v0.11",AUD="lao-audio-v2";/* AUD: PhasaLAO-era audio cache name, only deleted here */
+const LANGS=["lo","th","rw","sw","km","bn","vi","ne","id","mn"];/* language codes; saved clips of each language: IndexedDB "audio-<code>" */
 const JS="speakworld-js";/* versioned scripts (app.js?v=…, lang/<code>/data.js?v=…) live here, kept across versions, only the newest of each file kept */
 const FILES=LANGS.map(c=>"lang/"+c+"/audio/index.js").concat(["./","index.html","manifest.webmanifest","icon-180.png","icon-192.png","icon-32.png","icon-512.png","header.svg","header-day.svg","img/ele/main.webp","img/ele/happy.webp","img/ele/think.webp","img/ele/try.webp","intro.js","intro.css","img/qr.svg","langs.js","img/world/wide.jpg","img/world/phone.jpg"]);
 /* Audio clips live in IndexedDB ("audio-<code>" per language, store "c", key = clip name, value = ArrayBuffer).

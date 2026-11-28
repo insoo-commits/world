@@ -47,6 +47,12 @@ lang/id/                  인도네시아어 (옛 앱 없이 SpeakWorld에서 �
                           header*.svg 배너. 사진은 img/id/(위키미디어 공용, tools/id/src/pics.txt), 도움말 캡처는 img/help/id/
 tools/id/                 인도네시아어 꾸러미: src/(p5a~f 기초회화 … p1 발음구별, p8.html 인도네시아, pics.txt 사진 출처, titles.txt 제목) → node tools/id/build.js → lang/id/data.js.
                           rd.js 한글 독음 규칙(c k p t = ㅉ ㄲ ㅃ ㄸ, e는 '으'·é는 '에'(EE 사전), EXC 목록), voice.js plan/index + tools/vi/tts.py 음성 만들기
+lang/mn/                  몽골어 (옛 앱 없이 SpeakWorld에서 새로 만듦, 2026-11-28): data.js는 tools/mn/build.js가 tools/mn/src/에서 만듦(손으로 고치지 않기),
+                          audio/는 새로 녹음(여자 Yesui, 남자 Bataa m_, 한국어 SunHi k_), 대화는 말하는 사람에 따라 남녀 목소리(MVS/FVS),
+                          header*.svg 배너(tools/mn/header.js: 초원·게르·말), font/ 키릴 글꼴(IBM Plex Sans Cyrillic, IBM Plex Sans KR에 키릴 글자가 없음),
+                          lang.js는 어미가 붙은 낱말을 어간으로 찾기. 사진은 img/mn/(위키미디어 공용, tools/mn/src/pics.txt), 도움말 캡처는 img/help/mn/
+tools/mn/                 몽골어 꾸러미: src/(p5a~f 기초회화 … p1 발음구별, p8.html 몽골, pics.txt 사진 출처, titles.txt 제목) → node tools/mn/build.js → lang/mn/data.js.
+                          rd.js 키릴→한글 독음 규칙(긴 모음은 한 번, 끝 짧은 모음 생략, EXC 목록), voice.js plan/index + tools/vi/tts.py 음성 만들기
 tools/lo/                 라오스어 작업 자료(tools/lo/source), 떼어내기 스크립트(split_v452.py, engine_v452.py)
 tools/core/               공용 부품 사본 (kor-app src/core에서 가져옴, 이 앱에서는 따로 고침)
 ```
