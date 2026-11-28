@@ -1,0 +1,333 @@
+# 기초회화 (4) 거리·숙소·건강
+@ 1-06-06 | 거리와 시간 | 얼마나 멀고 시간이 얼마나 걸리는지 말하는 말이에요.
+w gần | 가깝다 | 가깝다
+e N | Khách sạn ở gần đây thôi. | 호텔은 바로 가까워요.
+e N | Chợ có gần không? | 시장 가까워요?
+e J | Nhà tôi gần trường. | 집이 학교에서 가까워요.
+w xa | 멀다 | 멀다
+e J | Có xa không? | 멀어요?
+e N | Sân bay hơi xa. | 공항은 조금 멀어요.
+e N | Từ đây đến làng xa lắm. | 여기서 마을까지 아주 멀어요.
+w bao lâu | 얼마나 오래 · mất bao lâu?(얼마나 걸려요?) | 얼마나
+e N | Đi xe mất bao lâu? | 차로 얼마나 걸려요?
+e N | Anh ở Việt Nam bao lâu? | 베트남에 얼마나 있어요?
+w muộn | 늦다 · 남부에서는 trễ | 늦다
+e J | Xin lỗi vì tôi đến muộn. | 늦어서 죄송합니다.
+e N | Muộn rồi, mình về thôi. | 늦었어요, 우리 돌아가요.
+w nhanh | 빠르다 · nhanh lên(서둘러요) | 빠르다
+e N | Đi tàu nhanh hơn đi xe khách. | 기차가 버스보다 빨라요.
+e N | Nhanh lên, xe sắp chạy rồi. | 서둘러요, 차가 곧 떠나요.
+w mất | (시간이) 걸리다 · 잃어버리다라는 뜻도 있어요 | 걸리다
+e N | Đi bộ mất mười lăm phút. | 걸어서 15분 걸려요.
+e N | Mất khoảng hai tiếng. | 두 시간쯤 걸려요.
+w cây số | 킬로미터 · km라고 쓰고 '끼로멧'이라고도 읽어요 | 킬로미터
+e N | Từ đây đến đó khoảng năm cây số. | 여기서 거기까지 5킬로미터쯤이에요.
+e N | Còn mấy cây số nữa? | 몇 킬로 더 남았어요?
+t • '얼마나 걸려요?'는 Mất bao lâu?(멋 바오 러우?)라고 해요. mất은 '(시간·돈이) 들다'예요.
+t • 도시는 거리가 가까워도 출퇴근 시간(7~9시, 17~19시)에는 길이 막혀 오래 걸려요. 약속에는 넉넉히 출발하세요.
+d 란 | Từ khách sạn đến trường mất bao lâu? | 호텔에서 학교까지 얼마나 걸려요?
+d 인수 | Đi xe máy mười phút. Gần lắm. | 오토바이로 10분이요. 가까워요.
+
+@ 1-07-01 | 집 안 | 집 안의 곳곳을 가리키는 말이에요. 숙소나 홈스테이에서 써요.
+w bếp | 부엌 · nhà bếp | 부엌
+e J | Mẹ tôi ở trong bếp. | 어머니는 부엌에 계세요.
+e N | Bếp ở phía sau nhà. | 부엌은 집 뒤쪽에 있어요.
+w cầu thang | 계단 | 계단
+e N | Cầu thang hơi tối, cẩn thận nhé. | 계단이 조금 어두워요, 조심하세요.
+e N | Đi lên cầu thang là phòng tôi. | 계단을 올라가면 제 방이에요.
+w phòng khách | 거실 · khách = 손님 | 거실
+e N | Mời anh ngồi ở phòng khách. | 거실에 앉으세요.
+e N | Cả nhà xem tivi ở phòng khách. | 온 가족이 거실에서 텔레비전을 봐요.
+w cửa | 문 · đóng cửa(문을 닫다), mở cửa(문을 열다) | 문
+e J | Hãy đóng cửa. | 문을 닫아 주세요.
+e N | Cửa này không khóa được. | 이 문은 잠기지 않아요.
+w cửa sổ | 창문 | 창문
+e J | Mở cửa sổ ra nhé. | 창문을 열어요.
+e N | Buổi tối đóng cửa sổ vì có muỗi. | 저녁에는 모기 때문에 창문을 닫아요.
+w phòng | 방 · phòng ngủ(침실) | 방
+e N | Phòng của tôi ở đâu? | 제 방은 어디예요?
+e N | Phòng này rộng và sạch. | 이 방은 넓고 깨끗해요.
+w phòng tắm | 욕실 · 화장실과 같이 있는 곳이 많아요 | 욕실
+e N | Phòng tắm có nước nóng không? | 욕실에 뜨거운 물 나와요?
+e N | Phòng tắm ở bên cạnh phòng ngủ. | 욕실은 침실 옆에 있어요.
+t • 도시의 집은 폭이 좁고 높은 '튜브 하우스(nhà ống)'가 많아요. 1층은 가게나 오토바이 주차장으로 써요.
+t • 뜨거운 물은 욕실에 있는 온수기(bình nóng lạnh) 스위치를 켜고 잠깐 기다려야 나와요.
+t • 모기가 많아요. 해질녘에는 창문을 닫고 모기장(màn)을 치고 자요.
+d 집주인 | Có một phòng ngủ và một bếp. | 방이 하나, 부엌이 하나 있어요.
+d 인수 | Nhà vệ sinh ở trong nhà không? | 화장실은 안에 있어요?
+d 집주인 | Có, ở bên cạnh phòng ngủ. | 네, 방 옆에 있어요.
+
+@ 1-07-02 | 가구와 가전 | 방에 있는 가구와 전기 제품 이름이에요.
+w giường | 침대 | 침대
+e N | Phòng có hai giường. | 방에 침대가 두 개 있어요.
+e N | Giường này hơi cứng. | 이 침대는 조금 딱딱해요.
+w ghế | 의자 | 의자
+e J | Mời ngồi ghế. | 의자에 앉으세요.
+e N | Cho tôi mượn thêm một cái ghế. | 의자 하나 더 빌려 주세요.
+w bàn | 책상, 탁자 | 책상
+e J | Ở trên bàn. | 책상 위에 있어요.
+e N | Để sách trên bàn nhé. | 책은 책상 위에 두세요.
+w tủ | 장, 옷장 · tủ quần áo(옷장) | 옷장
+e N | Quần áo để trong tủ. | 옷은 옷장에 넣어요.
+e N | Tủ này có khóa không? | 이 장 잠겨요?
+w tủ lạnh | 냉장고 · lạnh = 차갑다 | 냉장고
+e J | Đồ uống ở trong tủ lạnh. | 음료수는 냉장고에 있어요.
+e N | Để rau vào tủ lạnh. | 채소는 냉장고에 넣으세요.
+w điều hòa | 에어컨 · 남부에서는 máy lạnh | 에어컨
+e N | Bật điều hòa giúp tôi. | 에어컨 좀 켜 주세요.
+e N | Điều hòa không lạnh. | 에어컨이 시원하지 않아요.
+w quạt | 선풍기 · quạt trần(천장 선풍기) | 선풍기
+e N | Trời nóng, bật quạt đi. | 더워요, 선풍기 켜세요.
+e N | Quạt bị hỏng rồi. | 선풍기가 고장 났어요.
+w mất điện | 정전 · điện = 전기 | 정전
+e N | Tối qua mất điện hai tiếng. | 어젯밤에 두 시간 동안 정전이 됐어요.
+e N | Ở đây có hay mất điện không? | 여기 정전이 자주 있어요?
+w màn | 모기장 · 남부에서는 mùng | 모기장
+e N | Ngủ phải mắc màn. | 잘 때는 모기장을 쳐야 해요.
+e N | Màn bị rách rồi. | 모기장이 찢어졌어요.
+t • 켜다는 bật(벗), 끄다는 tắt(땃)이에요. 전기 제품에 모두 써요: bật đèn(불을 켜다), tắt quạt(선풍기를 끄다).
+t • 고장 났을 때는 bị hỏng rồi(비 홍 조이, 고장 났어요)라고 하면 돼요.
+d 인수 | Trong phòng có gì? | 방에 뭐가 있어요?
+d 관리인 | Có giường, tủ, quạt và màn. | 침대, 옷장, 선풍기, 모기장이 있어요.
+d 인수 | Ở đây có hay mất điện không? | 정전이 자주 있어요?
+d 관리인 | Mùa hè thì hơi nhiều. | 여름에는 조금 많아요.
+
+@ 1-07-03 | 집안일 | 숙소에서 하는 청소·빨래·설거지 같은 일을 말하는 말이에요.
+w dọn dẹp | 청소하다, 정리하다 | 청소
+e J | Tôi dọn dẹp phòng. | 방을 청소해요.
+e N | Hôm nay ai dọn dẹp? | 오늘 누가 청소해요?
+w giặt | 빨다, 빨래하다 · giặt quần áo | 빨래
+e J | Tôi giặt quần áo. | 옷을 빨아요.
+e N | Ở đây có máy giặt không? | 여기 세탁기 있어요?
+w lau | 닦다 · lau nhà(바닥을 닦다) | 닦다
+e N | Tôi lau bàn. | 책상을 닦아요.
+e N | Lau nhà xong rồi. | 바닥 다 닦았어요.
+w rửa bát | 설거지하다 · bát = 그릇 (남부 chén) | 설거지
+e N | Để tôi rửa bát. | 설거지는 제가 할게요.
+e N | Ăn xong mình cùng rửa bát nhé. | 다 먹고 같이 설거지해요.
+w rác | 쓰레기 · đổ rác(쓰레기를 버리다) | 쓰레기
+e N | Đổ rác ở đâu? | 쓰레기는 어디에 버려요?
+e N | Chị đổ rác giúp tôi nhé. | 쓰레기 좀 버려 주세요.
+w phơi | 널다, 말리다 | 널다
+e N | Phơi quần áo ở sân thượng. | 옷은 옥상에 널어요.
+e N | Trời mưa, cất quần áo đang phơi đi. | 비 와요, 널어 둔 옷 걷으세요.
+t • 도와주고 싶을 때는 Để tôi làm(데 또이 람, 제가 할게요)이나 Tôi giúp được không?(도와드릴까요?)라고 물어 보세요.
+t • 쓰레기는 정해진 시간에 오는 쓰레기차에 내놓는 동네가 많아요. 종이 울리면 쓰레기를 들고 나가요.
+d 호아 | Hôm nay ai dọn dẹp? | 오늘 누가 청소해요?
+d 인수 | Để tôi dọn dẹp. Chị đổ rác giúp tôi nhé. | 제가 청소할게요. 호아 씨는 쓰레기를 버려 주세요.
+
+@ 1-07-04 | 생활용품 | 날마다 쓰는 물건 이름이에요. 동네 가게에서 살 때 써요.
+w khăn tắm | 수건 · khăn mặt(세수수건) | 수건
+e N | Cho tôi thêm một cái khăn tắm. | 수건 하나 더 주세요.
+e N | Khăn tắm ở trong tủ. | 수건은 장 안에 있어요.
+w xà phòng | 비누 · 남부에서는 xà bông | 비누
+e N | Hết xà phòng rồi. | 비누가 다 떨어졌어요.
+e N | Rửa tay bằng xà phòng nhé. | 비누로 손을 씻으세요.
+w dầu gội | 샴푸 · gội đầu(머리를 감다) | 샴푸
+e N | Dầu gội ở đâu? | 샴푸는 어디 있어요?
+e N | Tôi mua một chai dầu gội. | 샴푸 한 병 사요.
+w kem đánh răng | 치약 · răng = 이 | 치약
+e N | Cho tôi một tuýp kem đánh răng. | 치약 하나 주세요.
+e N | Tôi quên mang kem đánh răng. | 치약을 깜빡했어요.
+w bàn chải | 솔, 칫솔 · bàn chải đánh răng | 칫솔
+e N | Ở đây có bán bàn chải đánh răng không? | 여기 칫솔 팔아요?
+e N | Bàn chải này mới. | 이 칫솔은 새것이에요.
+w giấy vệ sinh | 화장지, 휴지 · khăn giấy(티슈) | 휴지
+e N | Mua giấy vệ sinh giúp tôi. | 휴지 좀 사다 주세요.
+e N | Trong nhà vệ sinh không có giấy. | 화장실에 휴지가 없어요.
+w chăn | 이불 · 남부에서는 mền | 이불
+e N | Đêm lạnh, cho tôi thêm chăn. | 밤에 추워요, 이불 더 주세요.
+e N | Chăn này dày quá. | 이 이불은 너무 두꺼워요.
+w gối | 베개 | 베개
+e N | Cho tôi một cái gối. | 베개 하나 주세요.
+e N | Gối này thấp quá. | 이 베개는 너무 낮아요.
+t • 다 떨어졌을 때는 Hết ... rồi(헷 ... 조이)라고 해요: Hết xà phòng rồi(비누가 다 떨어졌어요).
+t • 시골 화장실에는 휴지 대신 물 호스(vòi xịt)를 쓰는 곳이 많아요. 휴지를 챙겨 다니세요.
+d 호아 | Tôi đi cửa hàng. Anh cần gì không? | 가게에 가요. 필요한 것 있어요?
+d 인수 | Mua giúp tôi kem đánh răng và giấy vệ sinh nhé. | 치약하고 휴지 좀 사다 주세요.
+
+@ 1-08-01 | 몸 | 몸의 여러 곳 이름이에요. 아프거나 다쳤을 때 꼭 필요해요.
+w đầu | 머리 · tóc(머리카락) | 머리
+e J | Tôi bị đau đầu. | 머리가 아파요.
+e N | Đội mũ để che đầu. | 모자를 써서 머리를 가리세요.
+w mắt | 눈 | 눈
+e N | Mắt tôi bị đỏ. | 눈이 빨개졌어요.
+e N | Bụi vào mắt rồi. | 눈에 먼지가 들어갔어요.
+w mũi | 코 | 코
+e N | Tôi bị sổ mũi. | 콧물이 나요.
+e N | Mũi bị chảy máu. | 코피가 나요.
+w miệng | 입 · mặt(얼굴) | 입
+e N | Há miệng ra. | 입을 벌리세요.
+e N | Miệng tôi khô quá. | 입이 너무 말라요.
+w tai | 귀 | 귀
+e N | Tai tôi bị đau. | 귀가 아파요.
+e N | Tôi nghe không rõ, tai bị ù. | 귀가 먹먹해서 잘 안 들려요.
+w họng | 목구멍, 목 · cổ(목덜미) | 목
+e N | Tôi bị đau họng. | 목이 아파요.
+e N | Họng tôi bị khô. | 목이 칼칼해요.
+w vai | 어깨 | 어깨
+e N | Vai tôi bị mỏi. | 어깨가 뻐근해요.
+e N | Mang ba lô nặng nên đau vai. | 무거운 배낭을 메서 어깨가 아파요.
+w tay | 손, 팔 · 손과 팔을 모두 tay라고 해요 | 손·팔
+e J | Tôi rửa tay. | 손을 씻어요.
+e N | Tay tôi bị đau. | 팔이 아파요.
+w bụng | 배 | 배
+e J | Tôi đau bụng. | 배가 아파요.
+e N | Bụng tôi bị khó chịu. | 배가 불편해요.
+w lưng | 등, 허리 · thắt lưng(허리 부분) | 허리
+e N | Tôi bị đau lưng. | 허리가 아파요.
+e N | Làm việc nhiều nên đau lưng. | 일을 많이 해서 허리가 아파요.
+w chân | 발, 다리 · 발과 다리를 모두 chân이라고 해요 | 발·다리
+e N | Chân tôi bị sưng. | 발이 부었어요.
+e N | Đi bộ nhiều nên mỏi chân. | 많이 걸어서 다리가 아파요.
+t • 손과 팔은 tay(따이), 발과 다리는 chân(쩐)으로 같은 말이에요. 자세히 말할 때만 bàn tay(손바닥), bàn chân(발바닥)처럼 나눠요.
+t • '~가 아파요'는 'đau + 몸'이에요: đau đầu(머리가 아파요), đau bụng(배가 아파요). 앞에 bị(비)를 붙이면 '(나쁜 일을) 당하다'는 느낌이에요.
+t • 남의 머리, 특히 아이 머리를 쓰다듬지 마세요. 머리는 소중한 곳으로 여겨요.
+d 란 | Bạn đau ở đâu? | 어디가 아파요?
+d 인수 | Tôi đau lưng và đau vai. | 허리하고 어깨가 아파요.
+
+@ 1-08-02 | 아픈 증상 | 몸이 어떻게 아픈지 말하는 말이에요. 더위와 물 때문에 배탈이 자주 나요.
+w ốm | 아프다, 병나다 · 남부에서는 bệnh | 아프다
+e J | Mẹ tôi bị ốm nên tôi lo lắm. | 어머니가 아프셔서 걱정이에요.
+e N | Hôm nay tôi bị ốm, không đi làm được. | 오늘 아파서 일하러 못 가요.
+w cảm | 감기 · bị cảm(감기에 걸리다) | 감기
+e J | Tôi bị cảm. | 감기에 걸렸어요.
+e N | Trời lạnh dễ bị cảm. | 추우면 감기에 걸리기 쉬워요.
+w sốt | 열 · bị sốt(열이 나다) | 열
+e J | Tôi bị sốt. | 열이 나요.
+e N | Em bé sốt cao. | 아기가 열이 높아요.
+w tiêu chảy | 설사 · đau bụng(배탈) | 설사
+e N | Tôi bị tiêu chảy từ hôm qua. | 어제부터 설사를 해요.
+e N | Uống nước lạ dễ bị tiêu chảy. | 낯선 물을 마시면 설사하기 쉬워요.
+w ho | 기침, 기침하다 | 기침
+e J | Tôi bị ho. | 기침을 해요.
+e N | Ho nhiều quá. | 기침이 너무 많이 나요.
+w chóng mặt | 어지럽다 | 어지럽다
+e N | Tôi thấy chóng mặt. | 어지러워요.
+e N | Nắng quá nên chóng mặt. | 햇볕이 너무 세서 어지러워요.
+w nôn | 토하다 · 남부에서는 ói | 토하다
+e N | Tôi buồn nôn. | 속이 메스꺼워요.
+e N | Em bé bị nôn. | 아이가 토했어요.
+t • 더운 날 물을 적게 마시면 쉽게 어지러워져요. 깨끗한 물과 경구 수액(oresol, 오레솔)을 챙기세요.
+t • 증상은 'bị + 증상'으로 말해요: bị sốt(열이 나요), bị ho(기침해요), bị cảm(감기 걸렸어요).
+d 란 | Anh Insu, mặt anh không tốt. Anh ốm à? | 인수 씨, 얼굴이 안 좋아요. 아파요?
+d 인수 | Tôi bị cảm. Tôi bị sốt và bị ho. | 감기에 걸렸어요. 열이 나고 기침을 해요.
+d 란 | Anh đi khám bác sĩ đi. | 의사한테 한번 가 보세요.
+
+@ 1-08-03 | 병원에서 | 병원에서 접수하고 진료받을 때 듣는 말이에요. 의료 봉사에서도 써요.
+w tiêm | 주사, 주사를 놓다 · 남부에서는 chích | 주사
+e N | Bác sĩ tiêm cho tôi. | 의사가 주사를 놔 줬어요.
+e N | Em bé sợ tiêm. | 아이가 주사를 무서워해요.
+w phòng khám | 진료소, 의원 | 진료소
+e N | Phòng khám mở cửa lúc mấy giờ? | 진료소는 몇 시에 열어요?
+e N | Gần đây có phòng khám không? | 근처에 진료소 있어요?
+w bác sĩ | 의사 · 부를 때도 bác sĩ | 의사
+e J | Tôi muốn gặp bác sĩ. | 의사를 만나고 싶어요.
+e N | Bác sĩ nói tôi phải nghỉ. | 의사가 쉬어야 한다고 했어요.
+w y tá | 간호사 | 간호사
+e J | Chị tôi là y tá. | 누나는 간호사예요.
+e N | Y tá đo huyết áp cho tôi. | 간호사가 혈압을 재 줬어요.
+w đăng ký | 접수하다, 등록하다 | 접수
+e N | Tôi đăng ký khám ở đâu? | 진료 접수는 어디서 해요?
+e N | Viết tên vào đây để đăng ký. | 접수하려면 여기에 이름을 쓰세요.
+w xét nghiệm | 검사 · xét nghiệm máu(피검사) | 검사
+e N | Phải xét nghiệm máu. | 피검사를 해야 해요.
+e N | Ngày mai có kết quả xét nghiệm. | 내일 검사 결과가 나와요.
+w nhập viện | 입원하다 · xuất viện(퇴원하다) | 입원
+e N | Ông ấy phải nhập viện. | 그 할아버지는 입원하셔야 해요.
+e N | Khi nào tôi được xuất viện? | 언제 퇴원할 수 있어요?
+w khám | 진찰하다 · đi khám(진찰받으러 가다) | 진료
+e N | Bác sĩ khám cho em bé. | 의사가 아이를 진찰해요.
+e N | Tôi muốn đi khám. | 진찰을 받고 싶어요.
+t • 의료 봉사에서는 Đau ở đâu?(다우 어 더우?, 어디가 아파요?), Đau mấy ngày rồi?(며칠 됐어요?)를 가장 많이 써요.
+t • 의사·간호사를 부를 때는 bác sĩ(박 시), chị y tá라고 해요. 큰 병원은 접수할 때 여권을 보여 줘야 해요.
+d 간호사 | Anh bị làm sao? | 어디가 불편하세요?
+d 인수 | Tôi bị sốt và đau họng từ hôm qua. | 어제부터 열이 나고 목이 아파요.
+d 간호사 | Anh viết tên vào đây rồi chờ nhé. | 여기에 이름을 쓰고 기다리세요.
+
+@ 1-08-04 | 약국에서 | 약국에서 약을 사고 먹는 법을 들을 때 쓰는 말이에요.
+w thuốc | 약 · uống thuốc(약을 먹다) | 약
+e J | Thuốc đắng. | 약이 써요.
+e N | Uống thuốc này sau khi ăn. | 이 약은 식후에 드세요.
+w hiệu thuốc | 약국 · 남부에서는 nhà thuốc | 약국
+e J | Bên kia đường có hiệu thuốc. | 길 건너편에 약국이 있어요.
+e N | Hiệu thuốc gần nhất ở đâu? | 가장 가까운 약국은 어디예요?
+w thuốc đau đầu | 두통약 · thuốc giảm đau(진통제) | 두통약
+e N | Cho tôi thuốc đau đầu. | 두통약 주세요.
+e N | Thuốc giảm đau này uống mấy viên? | 이 진통제는 몇 알 먹어요?
+w thuốc mỡ | 연고 · bôi(바르다) | 연고
+e N | Bôi thuốc mỡ lên vết thương. | 상처에 연고를 바르세요.
+e N | Có thuốc mỡ trị muỗi đốt không? | 모기 물린 데 바르는 연고 있어요?
+w sau khi ăn | 식후 · trước khi ăn(식전) | 식후
+e N | Uống sau khi ăn nhé. | 식후에 드세요.
+e N | Thuốc này uống trước khi ăn. | 이 약은 식전에 먹어요.
+w ngày ba lần | 하루 세 번 · lần = 번 | 하루 세 번
+e N | Uống ngày ba lần. | 하루 세 번 드세요.
+e N | Ngày hai lần, sáng và tối. | 하루 두 번, 아침저녁으로요.
+w đơn thuốc | 처방전 | 처방전
+e N | Có cần đơn thuốc không? | 처방전이 필요해요?
+e N | Đây là đơn thuốc của bác sĩ. | 이건 의사 선생님 처방전이에요.
+w viên | 알 · 약을 세는 말 | 알
+e N | Mỗi lần uống hai viên. | 한 번에 두 알 드세요.
+e N | Cho tôi mười viên. | 열 알 주세요.
+t • 약국에서는 증상만 말해도 약을 골라 줘요. 무슨 약인지, 몇 알 먹는지 꼭 확인하세요.
+t • 약 먹는 법은 '하루 몇 번 + 한 번에 몇 알'로 들어요: ngày ba lần, mỗi lần một viên(하루 세 번, 한 번에 한 알).
+d 약사 | Thuốc này uống ngày ba lần, sau khi ăn. | 이 약은 하루 세 번, 식후에 드세요.
+d 인수 | Uống mấy ngày ạ? | 며칠 동안 먹어요?
+d 약사 | Uống ba ngày. | 3일 동안 드세요.
+
+@ 1-08-05 | 다쳤을 때 | 다쳤을 때 어떻게 다쳤는지 말하는 말이에요. 다치면 바로 주위 사람에게 알려요.
+w sưng | 붓다 | 붓다
+e N | Chân tôi bị sưng. | 발이 부었어요.
+e N | Chỗ bị muỗi đốt sưng lên. | 모기 물린 데가 부었어요.
+w bị thương | 다치다 · vết thương(상처) | 다치다
+e N | Tôi bị thương ở tay. | 손을 다쳤어요.
+e N | Có ai bị thương không? | 다친 사람 있어요?
+w máu | 피 · chảy máu(피가 나다) | 피
+e N | Chảy nhiều máu quá. | 피가 많이 나요.
+e N | Lấy băng cầm máu đi. | 붕대로 피를 멈추세요.
+w cấp cứu | 응급, 구급 · phòng cấp cứu(응급실) | 응급
+e N | Gọi cấp cứu đi! | 구급차 불러 주세요!
+e N | Phòng cấp cứu ở đâu? | 응급실이 어디예요?
+w gãy | 부러지다 | 부러지다
+e N | Hình như chân bị gãy. | 다리가 부러진 것 같아요.
+e N | Cành cây bị gãy. | 나뭇가지가 부러졌어요.
+w đứt tay | 손을 베이다 · đứt = 끊어지다 | 베이다
+e N | Tôi bị đứt tay. | 손을 베였어요.
+e N | Cẩn thận kẻo đứt tay. | 손 베이지 않게 조심하세요.
+w bỏng | 데다, 화상 | 데다
+e N | Tôi bị bỏng nước sôi. | 끓는 물에 데었어요.
+e N | Bỏng ống xả xe máy là hay gặp nhất. | 오토바이 배기통에 데는 일이 가장 흔해요.
+t • 급할 때는 Cứu tôi với!(끄우 또이 버이!, 살려 주세요!), Giúp tôi với!(도와주세요!)라고 크게 외치세요. 구급차는 115예요.
+t • 오토바이에서 내릴 때 뜨거운 배기통(ống xả)에 다리를 데는 일이 많아요. 오른쪽 다리를 조심하세요.
+d 인수 | Anh Minh, chị Hoa bị đứt tay. Chảy nhiều máu quá. | 민 씨, 호아 씨가 손을 베였어요. 피가 많이 나요.
+d 민 | Giơ tay lên cao. Mình đi bệnh viện ngay. | 손을 높이 드세요. 지금 바로 병원에 가요.
+
+@ 1-09-01 | 은행·ATM | 은행과 ATM에서 돈을 찾을 때 쓰는 말이에요.
+w thẻ ngân hàng | 은행 카드 · thẻ = 카드 | 카드
+e N | Máy nuốt thẻ của tôi rồi. | 기계가 카드를 먹어 버렸어요.
+e N | Thẻ ngân hàng nước ngoài dùng được không? | 외국 은행 카드 쓸 수 있어요?
+w mật khẩu | 비밀번호 · mã PIN이라고도 해요 | 비밀번호
+e N | Nhập mật khẩu. | 비밀번호를 누르세요.
+e N | Tôi quên mật khẩu. | 비밀번호를 잊어버렸어요.
+w tài khoản | 계좌 · số tài khoản(계좌 번호) | 계좌
+e N | Chị cho tôi số tài khoản nhé. | 계좌 번호 알려 주세요.
+e N | Tôi muốn mở tài khoản. | 계좌를 만들고 싶어요.
+w ký tên | 서명하다 · chữ ký(서명) | 서명
+e N | Anh ký tên ở đây. | 여기에 서명하세요.
+e N | Ký tên vào giấy này. | 이 종이에 서명하세요.
+w rút tiền | 돈을 찾다 · cây ATM(현금인출기) | 돈 찾기
+e N | Tôi muốn rút tiền. | 돈을 찾고 싶어요.
+e N | Gần đây có cây ATM không? | 근처에 ATM 있어요?
+w hộ chiếu | 여권 · 외국인 신분증 대신 보여 줘요 | 여권
+e N | Cho tôi xem hộ chiếu. | 여권 보여 주세요.
+e N | Tôi để hộ chiếu ở khách sạn. | 여권은 호텔에 두었어요.
+w ngân hàng | 은행 | 은행
+e N | Ngân hàng mở cửa từ tám giờ. | 은행은 8시부터 열어요.
+e N | Ngân hàng nào gần nhất? | 가장 가까운 은행이 어디예요?
+t • 외국 카드는 큰 은행 ATM에서 잘 돼요. ATM에서 한 번에 찾을 수 있는 돈에 한도가 있어요.
+t • ATM 화면에서 English를 고를 수 있어요. 카드를 꼭 챙기세요. 시간이 지나면 기계가 카드를 먹기도 해요.
+d 인수 | Gần đây có cây ATM không? | 근처에 ATM 있어요?
+d 란 | Có, ở bên cạnh ngân hàng. | 네, 은행 옆에 있어요.
+d 인수 | Thẻ nước ngoài dùng được không? | 외국 카드 될까요?
+d 란 | Cây ATM của ngân hàng lớn thì được. | 큰 은행 ATM에서는 돼요.

@@ -11,11 +11,11 @@ let dots = "";
 for (let y = step/2; y < H; y += step) for (let x = step/2; x < W; x += step) {
   const ll = proj.invert([x, y]); if (ll[1] > -57 && ll[1] < 80 && geoContains(land, ll)) dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(step*0.28).toFixed(1)}"/>`;
 }
-const P = {kr:[126.98,37.57], lo:[102.6,17.97], th:[100.5,13.75], km:[104.92,11.55], rw:[30.06,-1.95], sw:[39.28,-6.8], bn:[90.41,23.81]};
-const C = {lo:"#F2A65A", th:"#F07895", km:"#B79BE8", rw:"#5CC3F0", sw:"#5FD39A", bn:"#F2D45C"};
+const P = {kr:[126.98,37.57], lo:[102.6,17.97], th:[100.5,13.75], km:[104.92,11.55], rw:[30.06,-1.95], sw:[39.28,-6.8], bn:[90.41,23.81], vi:[105.85,21.03]};
+const C = {lo:"#F2A65A", th:"#F07895", km:"#B79BE8", rw:"#5CC3F0", sw:"#5FD39A", bn:"#F2D45C", vi:"#EE6A4E"};
 const [kx, ky] = proj(P.kr);
 let arcs = "", pins = "";
-for (const k of ["lo","th","km","rw","sw","bn"]) { const [x, y] = proj(P[k]); const mx = (kx + x) / 2, my = Math.min(ky, y) - Math.abs(kx - x) * 0.22;
+for (const k of ["lo","th","km","rw","sw","bn","vi"]) { const [x, y] = proj(P[k]); const mx = (kx + x) / 2, my = Math.min(ky, y) - Math.abs(kx - x) * 0.22;
   arcs += `<path d="M${kx},${ky} Q${mx},${my} ${x},${y}" stroke="${C[k]}" stroke-opacity=".85" stroke-width="${step*0.28}" fill="none" stroke-dasharray="${step*0.9} ${step*0.6}" stroke-linecap="round"/>`;
   pins += `<circle cx="${x}" cy="${y}" r="${step*2.4}" fill="${C[k]}" opacity=".22"/><circle cx="${x}" cy="${y}" r="${step*1.1}" fill="${C[k]}" stroke="#fff" stroke-width="${step*0.3}"/>`; }
 pins += `<circle cx="${kx}" cy="${ky}" r="${step*2.6}" fill="#fff" opacity=".2"/><circle cx="${kx}" cy="${ky}" r="${step*1.2}" fill="#fff"/><circle cx="${kx}" cy="${ky}" r="${step*0.55}" fill="#E5484D"/>`;

@@ -1,0 +1,91 @@
+# P1 발음구별 · 한글로 쓰면 같거나 비슷한 소리
+@ 7-01-01 | ㄸ과 ㅌ: t · th | t는 숨을 섞지 않은 ㄸ, th는 숨을 섞은 ㅌ이에요. 숨 하나로 뜻이 갈려요.
+w tôi | 나 · t(ㄸ) | 나
+e N | Tôi là Insu. | 저는 인수예요.
+e N | Tôi mệt. | 저는 피곤해요.
+w thôi | 그만, ~만 · th(ㅌ) | 그만
+e N | Thôi, đủ rồi. | 그만, 됐어요.
+e N | Một chút thôi. | 조금만요.
+w tai | 귀 · t(ㄸ) | 귀
+e N | Tai tôi bị đau. | 귀가 아파요.
+e N | Đeo tai nghe vào. | 이어폰을 끼세요.
+w thai | 태아 · th(ㅌ) | 태아
+e N | Chị ấy đang mang thai. | 그분은 임신 중이에요.
+e N | Phụ nữ có thai không nên làm việc nặng. | 임신한 여성은 무거운 일을 하지 않는 게 좋아요.
+p tôi | thôi
+p tai | thai
+t • 손바닥을 입 앞에 대고 th를 말하면 바람이 느껴지고, t는 거의 느껴지지 않아요.
+
+@ 7-01-02 | ㄲ과 ㅋ: c · kh | c(k, q)는 숨을 섞지 않은 ㄲ, kh는 목 안쪽을 긁는 ㅋ이에요.
+w cá | 생선 · c(ㄲ) | 생선
+e N | Tôi thích ăn cá. | 저는 생선을 좋아해요.
+e N | Cá này tươi không? | 이 생선 싱싱해요?
+w khá | 꽤 · kh(ㅋ) | 꽤
+e N | Hôm nay khá lạnh. | 오늘 꽤 추워요.
+e N | Anh nói tiếng Việt khá tốt. | 베트남어를 꽤 잘하시네요.
+w cô | 여자 선생님, 아주머니 · c(ㄲ) | 선생님
+e N | Chào cô ạ. | 선생님, 안녕하세요.
+e N | Cô ấy dạy tiếng Anh. | 그분은 영어를 가르쳐요.
+w khô | 마르다 · kh(ㅋ) | 마르다
+e N | Quần áo khô rồi. | 옷이 말랐어요.
+e N | Mùa khô ít mưa. | 건기에는 비가 적어요.
+p cá | khá
+p cô | khô
+
+@ 7-01-03 | ㅂ과 v, ㅍ: b · v · ph | b는 울리는 ㅂ, v는 윗니를 아랫입술에 대는 v, ph는 f예요. 한글로는 ㅂ·ㅂ·ㅍ로 적어요.
+w ba | 셋 · b | 셋
+e N | Cho tôi ba cái. | 세 개 주세요.
+e N | Ba giờ gặp nhau nhé. | 세 시에 만나요.
+w va | 부딪치다 · v | 부딪치다
+e N | Xe máy va vào tôi. | 오토바이가 저에게 부딪쳤어요.
+e N | Cẩn thận kẻo va đầu. | 머리 부딪치지 않게 조심하세요.
+w bàn | 책상 · b | 책상
+e N | Để trên bàn. | 책상 위에 두세요.
+e N | Bàn này to quá. | 이 책상은 너무 커요.
+w phàn nàn | 불평하다 · ph | 불평하다
+e N | Khách phàn nàn về đồ ăn. | 손님이 음식에 대해 불평해요.
+e N | Đừng phàn nàn nữa. | 그만 불평하세요.
+p ba | va
+p bàn | phàn nàn
+
+@ 7-01-04 | 같은 소리 여러 글자 (북부) | 북부에서는 d·gi·r가 모두 ㅈ(z), s·x가 모두 ㅅ, ch·tr이 모두 ㅉ 소리예요. 소리는 같고 글자만 달라요.
+w dì | 이모 · d | 이모
+e N | Dì tôi sống ở Huế. | 우리 이모는 후에에 사세요.
+e N | Dì ơi, cho cháu hỏi. | 이모, 좀 물어볼게요.
+w gì | 무엇 · gi | 무엇
+e N | Anh ăn gì? | 뭐 먹어요?
+e N | Cái này là gì? | 이건 뭐예요?
+w sinh | 낳다, 태어나다 · s | 태어나다
+e N | Tôi sinh năm 1995. | 저는 1995년에 태어났어요.
+e N | Chúc mừng sinh nhật! | 생일 축하해요!
+w xinh | 예쁘다 · x | 예쁘다
+e N | Em bé xinh quá. | 아기가 정말 예뻐요.
+e N | Chị ấy rất xinh. | 그분은 아주 예뻐요.
+w chè | 체 (달콤한 디저트) · ch | 체
+e N | Tôi thích ăn chè. | 저는 체를 좋아해요.
+e N | Chè đậu xanh ngon lắm. | 녹두 체가 아주 맛있어요.
+w tre | 대나무 · tr | 대나무
+e N | Làng có nhiều tre. | 마을에 대나무가 많아요.
+e N | Nhà này làm bằng tre. | 이 집은 대나무로 지었어요.
+p dì | gì
+p sinh | xinh
+p chè | tre
+t • 북부 사람도 글자를 틀리게 쓰기 쉬운 짝이라, 베트남 아이들도 받아쓰기로 연습해요.
+t • 남부에서는 r를 혀를 굴려 'ㄹ'처럼, tr를 혀를 말아 내요. 남부 사람의 말이 다르게 들려도 같은 낱말이에요.
+
+@ 7-01-05 | 받침 -n과 -ng, -t와 -c | 받침 n(ㄴ)과 ng(ㅇ), t(ㅅ)와 c(ㄱ)는 뜻을 가르는 소리예요. 남부에서는 서로 같게 들리기도 해요.
+w bàn | 책상 · -n(ㄴ) | 책상
+e N | Bàn này cũ rồi. | 이 책상은 오래됐어요.
+e N | Ngồi vào bàn ăn đi. | 식탁에 앉으세요.
+w bàng | 열대 아몬드나무 (cây bàng) · -ng(ㅇ) | 바잉 나무
+e N | Cây bàng trước trường rất to. | 학교 앞 바잉 나무가 아주 커요.
+e N | Lá bàng mùa đông màu đỏ. | 겨울에 바잉 나무 잎은 빨개요.
+w mát | 시원하다 · -t(ㅅ) | 시원하다
+e N | Hôm nay trời mát. | 오늘은 날씨가 시원해요.
+e N | Gió mát quá. | 바람이 정말 시원해요.
+w mác | 상표 · -c(ㄱ) | 상표
+e N | Áo này mác gì? | 이 옷은 무슨 상표예요?
+e N | Cắt mác áo đi. | 옷 상표를 떼세요.
+p bàn | bàng
+p mát | mác
+t • 한국어 받침과 같은 방법으로 소리 내면 돼요. 받침 소리를 끝까지 혀로 막아 주세요.

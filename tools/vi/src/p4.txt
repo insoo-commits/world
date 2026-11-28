@@ -1,0 +1,184 @@
+# P4 짝말비교 · p 낱말 | 낱말 = 짝
+@ 4-01-01 | 크다·작다, 많다·적다 | 크기와 양을 말하는 반대말이에요.
+w to | 크다 · 남부에서는 lớn | 큰
+e N | Nhà này to quá. | 이 집은 정말 커요.
+e N | Cho tôi cái to. | 큰 거 주세요.
+w nhỏ | 작다 | 작은
+e N | Cho tôi một cái túi nhỏ. | 작은 봉투 하나 주세요.
+e N | Phòng hơi nhỏ. | 방이 조금 작아요.
+w nhiều | 많다 | 많이
+e N | Ở đây có nhiều người. | 여기 사람이 많아요.
+e N | Cảm ơn nhiều. | 정말 고마워요.
+w ít | 적다 | 적게
+e N | Cho ít đường thôi. | 설탕은 조금만 넣어 주세요.
+e N | Hôm nay ít khách. | 오늘은 손님이 적어요.
+w dài | 길다 | 긴
+e N | Tóc chị dài quá. | 머리가 정말 길어요.
+e N | Đường này rất dài. | 이 길은 아주 길어요.
+w ngắn | 짧다 | 짧은
+e N | Quần này hơi ngắn. | 이 바지는 조금 짧아요.
+e N | Tôi cắt tóc ngắn. | 머리를 짧게 잘랐어요.
+p to | nhỏ
+p nhiều | ít
+p dài | ngắn
+t • 키가 크다는 cao(까오), 작다는 thấp(텁)이에요. to·nhỏ는 크기에만 써요.
+
+@ 4-01-02 | 덥다·춥다, 새것·헌것 | 상태를 말하는 반대말이에요.
+w nóng | 덥다, 뜨겁다 | 더운
+e N | Hôm nay nóng quá. | 오늘 정말 더워요.
+e N | Có nước nóng không? | 뜨거운 물 있어요?
+w lạnh | 춥다, 차갑다 | 차가운
+e N | Cho tôi nước lạnh. | 찬물 주세요.
+e N | Tối nay lạnh. | 오늘 밤은 추워요.
+w mới | 새롭다 | 새
+e N | Áo này mới mua. | 이 옷은 새로 샀어요.
+e N | Tôi mới đến đây. | 저는 여기 처음 왔어요.
+w cũ | 낡다, 오래되다 | 오래된
+e N | Nhà này cũ rồi. | 이 집은 오래됐어요.
+e N | Phố cổ có nhiều nhà cũ. | 구시가지에는 오래된 집이 많아요.
+w tốt | 좋다 | 좋은
+e N | Thời tiết tốt. | 날씨가 좋아요.
+e N | Anh ấy là người tốt. | 그분은 좋은 사람이에요.
+w xấu | 나쁘다, 못생기다 | 나쁜
+e N | Hôm nay trời xấu. | 오늘은 날씨가 나빠요.
+e N | Đường xấu, đi chậm thôi. | 길이 나빠요, 천천히 가요.
+w sạch | 깨끗하다 | 깨끗한
+e N | Phòng rất sạch. | 방이 아주 깨끗해요.
+e N | Rửa tay cho sạch. | 손을 깨끗이 씻으세요.
+w bẩn | 더럽다 · 남부에서는 dơ | 더러운
+e N | Áo bị bẩn rồi. | 옷이 더러워졌어요.
+e N | Nước này bẩn, đừng uống. | 이 물은 더러워요, 마시지 마세요.
+p nóng | lạnh
+p mới | cũ
+p tốt | xấu
+p sạch | bẩn
+t • mới는 동사 앞에서 '막 ~했다'예요: Tôi mới đến(막 도착했어요).
+
+@ 4-01-03 | 오다·가다, 주다·받다 | 동작의 반대말이에요.
+w đến | 오다, 도착하다 | 오다
+e N | Khi nào anh đến? | 언제 와요?
+e N | Xe buýt đến rồi. | 버스가 왔어요.
+w đi | 가다 | 가다
+e N | Tôi đi đây. | 저 갈게요.
+e N | Anh đi đâu? | 어디 가요?
+w cho | 주다 | 주다
+e N | Cho tôi cái này. | 이거 주세요.
+e N | Bà cho tôi bánh. | 할머니가 저에게 과자를 주셨어요.
+w nhận | 받다 | 받다
+e N | Tôi đã nhận được tin nhắn. | 문자 받았어요.
+e N | Anh nhận quà đi. | 선물 받으세요.
+w mở | 열다, 켜다 | 열다
+e N | Mở cửa giúp tôi. | 문 좀 열어 주세요.
+e N | Cửa hàng mở lúc tám giờ. | 가게는 8시에 열어요.
+w đóng | 닫다 | 닫다
+e N | Đóng cửa sổ lại. | 창문을 닫으세요.
+e N | Ngân hàng đóng cửa rồi. | 은행이 문을 닫았어요.
+p đến | đi
+p cho | nhận
+p mở | đóng
+t • '돌아가다·돌아오다'는 về(베), '나가다'는 ra(자), '들어가다'는 vào(바오)예요: về nhà(집에 가다), vào trong(안으로 들어가다).
+
+@ 4-01-04 | 위·아래, 안·밖, 가깝다·멀다 | 자리와 방향을 말하는 반대말이에요.
+w trên | 위 | 위
+e N | Sách ở trên bàn. | 책은 책상 위에 있어요.
+e N | Phòng tôi ở tầng trên. | 제 방은 위층이에요.
+w dưới | 아래 | 아래
+e N | Dép ở dưới giường. | 슬리퍼는 침대 아래에 있어요.
+e N | Đi xuống dưới nhà. | 아래층으로 내려가요.
+w trong | 안 | 안
+e N | Mời anh vào trong. | 안으로 들어오세요.
+e N | Trong túi có gì? | 가방 안에 뭐가 있어요?
+w ngoài | 밖 | 밖
+e N | Chờ ở ngoài nhé. | 밖에서 기다리세요.
+e N | Ngoài trời nóng lắm. | 밖은 아주 더워요.
+w gần | 가깝다 | 가까운
+e N | Chợ gần lắm. | 시장은 아주 가까워요.
+e N | Gần đây có quán ăn không? | 이 근처에 식당 있어요?
+w xa | 멀다 | 먼
+e N | Sân bay có xa không? | 공항 멀어요?
+e N | Nhà tôi xa trường. | 우리 집은 학교에서 멀어요.
+p trên | dưới
+p trong | ngoài
+p gần | xa
+
+@ 4-01-05 | 비싸다·싸다, 빠르다·느리다 | 값과 속도를 말하는 반대말이에요.
+w đắt | 비싸다 · 남부에서는 mắc | 비싼
+e N | Đắt quá! | 너무 비싸요!
+e N | Khách sạn này đắt. | 이 호텔은 비싸요.
+w rẻ | 싸다 | 싼
+e N | Ở chợ rẻ hơn. | 시장이 더 싸요.
+e N | Quán này rẻ và ngon. | 이 식당은 싸고 맛있어요.
+w nhanh | 빠르다 | 빠른
+e N | Anh nói nhanh quá. | 말이 너무 빨라요.
+e N | Đi máy bay nhanh hơn. | 비행기가 더 빨라요.
+w chậm | 느리다 | 느린
+e N | Xin nói chậm thôi. | 천천히 말해 주세요.
+e N | Mạng chậm quá. | 인터넷이 너무 느려요.
+p đắt | rẻ
+p nhanh | chậm
+t • 비교는 형용사 뒤에 hơn(헌, 더)을 붙여요: rẻ hơn(더 싸다). 가장은 nhất(녓): rẻ nhất(가장 싸다).
+
+@ 4-02-01 | 호칭 짝: anh·em, chị·em | 상대를 부르는 말과 자신을 부르는 말이 짝을 이뤄요. 상대가 위면 나는 em, 상대가 아래면 나는 anh·chị예요.
+w anh | 형, 오빠 · 나보다 조금 위인 남자 (또는 나이 많은 남자인 나) | 형
+e N | Anh ơi, cho em hỏi. | 형, 좀 물어볼게요.
+e N | Anh giúp em với. | 형, 저 좀 도와주세요.
+w chị | 누나, 언니 · 나보다 조금 위인 여자 | 언니
+e N | Chị ơi, cái này bao nhiêu? | 언니, 이거 얼마예요?
+e N | Chị khỏe không? | 잘 지내요? (언니뻘에게)
+w em | 동생 · 나보다 아래인 사람 (또는 아래인 나) | 동생
+e N | Em ơi, tính tiền. | 저기요, 계산이요. (젊은 직원에게)
+e N | Em cảm ơn anh. | 형, 고마워요. (나를 낮춰)
+w bác | 큰아버지, 어르신 · 부모님보다 나이 많은 분 | 어르신
+e N | Bác ơi, chợ ở đâu ạ? | 어르신, 시장이 어디예요?
+e N | Cháu chào bác ạ. | 어르신, 안녕하세요.
+w cháu | 조카, 손주 · 어르신 앞에서 나를 부르는 말 | 조카(저)
+e N | Cháu là người Hàn Quốc. | 저는 한국 사람이에요. (어르신께)
+e N | Cháu cảm ơn bác ạ. | 고맙습니다, 어르신.
+p anh | em
+p chị | em
+p bác | cháu
+t • 대화하는 두 사람은 이 짝을 정해 끝까지 써요. 나이를 묻는 것도 짝을 정하기 위해서예요.
+t • 아저씨·아주머니뻘은 chú(쭈)·cô(꼬)이고, 나는 cháu예요. 할아버지·할머니는 ông·bà예요.
+
+@ 4-02-02 | 북부 말·남부 말 | 같은 뜻을 북부(하노이)와 남부(사이공)에서 다른 낱말로 말하는 것이 많아요. 이 앱은 북부 말을 기본으로 해요.
+w bát | 그릇 (북부) · 남부 chén | 그릇
+e N | Cho tôi một bát phở. | 쌀국수 한 그릇 주세요.
+e N | Rửa bát giúp tôi. | 그릇 좀 씻어 주세요.
+w chén | 그릇 (남부) · 북부 bát | 그릇 (남부)
+e N | Cho em thêm một chén cơm. | 밥 한 그릇 더 주세요.
+e N | Chén này sạch chưa? | 이 그릇 깨끗해요?
+w bố | 아버지 (북부) · 남부 ba | 아버지
+e N | Bố tôi làm nông. | 아버지는 농사를 지으세요.
+e N | Bố ơi, con về rồi. | 아빠, 저 왔어요.
+w ba | 아버지 (남부) · 북부 bố | 아버지 (남부)
+e N | Ba tôi ở Cần Thơ. | 우리 아빠는 껀터에 계세요.
+e N | Ba má khỏe không? | 부모님 건강하세요?
+w vâng | 네 (북부) · 남부 dạ | 네
+e N | Vâng, tôi hiểu rồi. | 네, 알겠어요.
+e N | Vâng, cảm ơn chị. | 네, 고마워요.
+w dạ | 네 (남부, 공손) · 북부 vâng | 네 (남부)
+e N | Dạ, em biết rồi. | 네, 알겠어요.
+e N | Dạ, cảm ơn anh. | 네, 고마워요.
+p bát | chén
+p bố | ba
+p vâng | dạ
+t • 이 밖에도 북부 ↔ 남부: lợn ↔ heo(돼지), ngô ↔ bắp(옥수수), ô ↔ dù(우산), mũ ↔ nón(모자), đắt ↔ mắc(비싸다).
+t • 남부 사람과도 북부 말로 이야기하면 다 알아들어요. 들을 때만 남부 말을 함께 알아 두면 돼요.
+
+@ 4-02-03 | 높임: tôi·mình, 공손한 ạ | 같은 말도 끝에 ạ를 붙이거나 앞에 dạ·thưa를 붙이면 공손해져요.
+w tôi | 나, 저 · 누구에게나 무난한 '나' | 저
+e N | Tôi là tình nguyện viên. | 저는 봉사자예요.
+e N | Tôi không biết. | 저는 몰라요.
+w mình | 나, 우리 · 친구 사이의 '나' | 나
+e N | Mình đi ăn nhé. | 우리 밥 먹으러 가자.
+e N | Mình là Insu. | 나는 인수야.
+w cảm ơn | 고마워요 · 친구에게 | 고마워
+e N | Cảm ơn bạn. | 고마워, 친구야.
+e N | Cảm ơn nhé! | 고마워!
+w cảm ơn … ạ | 고맙습니다 · 웃어른께 | 고맙습니다
+e N | Cháu cảm ơn ông ạ. | 할아버지, 고맙습니다.
+e N | Dạ, em cảm ơn cô ạ. | 선생님, 고맙습니다.
+p tôi | mình
+p cảm ơn | cảm ơn … ạ
+t • 웃어른께 대답할 때는 Dạ(야) 또는 Vâng ạ(벙 아)로 시작해요. 그냥 Có나 Không만 하면 무뚝뚝하게 들려요.
+t • 회의나 발표에서 여러 사람을 부를 때는 Thưa các anh chị(트어 깍 아잉 찌, 여러분)라고 시작해요.

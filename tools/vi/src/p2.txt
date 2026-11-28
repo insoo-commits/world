@@ -1,0 +1,81 @@
+# P2 단어가족
+@ 6-01-01 | nhà 집 → ~하는 곳 | nhà(집)를 앞에 붙이면 '~하는 곳'이 돼요.
+w nhà hàng | 식당 (가게 + 집) | 레스토랑
+e N | Nhà hàng này rất ngon. | 이 식당은 아주 맛있어요.
+e N | Tối nay đi nhà hàng nhé. | 오늘 저녁에 식당에 가요.
+w nhà ga | 기차역 | 역
+e J | Đi thẳng theo đường này sẽ thấy nhà ga. | 이 길로 똑바로 가면 역이 나와요.
+e N | Nhà ga Hà Nội ở đâu? | 하노이역은 어디예요?
+w nhà thờ | 성당, 교회 | 성당
+e N | Nhà thờ Đức Bà rất đẹp. | 노트르담 성당은 아주 아름다워요.
+e N | Bên cạnh nhà thờ có chợ. | 성당 옆에 시장이 있어요.
+w nhà vệ sinh | 화장실 (위생 + 집) | 화장실
+e N | Nhà vệ sinh ở đâu ạ? | 화장실이 어디예요?
+e N | Nhà vệ sinh sạch sẽ. | 화장실이 깨끗해요.
+w nhà sách | 서점 (책 + 집) | 서점
+e N | Tôi mua bản đồ ở nhà sách. | 서점에서 지도를 사요.
+e N | Gần đây có nhà sách không? | 근처에 서점 있어요?
+t • nhà는 '사람'도 돼요: nhà báo(기자), nhà văn(작가).
+
+@ 6-01-02 | người 사람 → 나라 사람, 하는 사람 | người(사람)를 앞에 붙이면 '~ 사람'이 돼요.
+w người Việt | 베트남 사람 | 베트남 사람
+e N | Người Việt rất thân thiện. | 베트남 사람들은 아주 친절해요.
+e N | Chị là người Việt à? | 베트남 사람이에요?
+w người Hàn Quốc | 한국 사람 | 한국 사람
+e N | Tôi là người Hàn Quốc. | 저는 한국 사람이에요.
+e N | Ở đây có nhiều người Hàn Quốc. | 여기에는 한국 사람이 많아요.
+w người bán | 파는 사람, 상인 | 상인
+e N | Người bán rất vui tính. | 상인이 아주 유쾌해요.
+e N | Hỏi người bán xem. | 파는 사람에게 물어봐요.
+w người lớn | 어른 (사람 + 크다) | 어른
+e N | Vé người lớn bao nhiêu? | 어른 표는 얼마예요?
+e N | Người lớn ăn trước. | 어른이 먼저 드세요.
+w người nước ngoài | 외국인 (사람 + 나라 + 밖) | 외국인
+e N | Người nước ngoài có vào được không? | 외국인도 들어갈 수 있어요?
+e N | Tôi là người nước ngoài. | 저는 외국인이에요.
+t • 나라 이름 앞에 người를 붙이면 그 나라 사람, tiếng을 붙이면 그 나라 말이에요: người Hàn / tiếng Hàn.
+
+@ 6-01-03 | tiếng 소리·말 → ~어 | tiếng(소리, 말)을 붙이면 언어 이름이나 소리가 돼요.
+w tiếng Việt | 베트남어 | 베트남어
+e N | Tôi đang học tiếng Việt. | 베트남어를 배우고 있어요.
+e N | Tiếng Việt khó nhưng hay. | 베트남어는 어렵지만 재미있어요.
+w tiếng Hàn | 한국어 | 한국어
+e N | Chị nói được tiếng Hàn không? | 한국어 할 줄 알아요?
+e N | Các em muốn học tiếng Hàn. | 아이들이 한국어를 배우고 싶어 해요.
+w tiếng Anh | 영어 | 영어
+e N | Có ai nói tiếng Anh không? | 영어 하는 분 있어요?
+e N | Thực đơn có tiếng Anh. | 메뉴에 영어가 있어요.
+w tiếng | 시간 (한 시간, 두 시간) | 시간
+e N | Đi xe mất hai tiếng. | 차로 두 시간 걸려요.
+e N | Một tiếng nữa tôi đến. | 한 시간 뒤에 도착해요.
+t • tiếng은 '시간'(hai tiếng = 두 시간)이라는 뜻도 있어요. 시각(두 시)은 giờ, 걸리는 시간은 tiếng이에요.
+
+@ 6-01-04 | máy 기계 → ~기 | máy(기계)를 앞에 붙이면 기계 이름이 돼요.
+w máy bay | 비행기 (기계 + 날다) | 비행기
+e N | Máy bay cất cánh lúc tám giờ. | 비행기가 8시에 떠요.
+e N | Tôi đi máy bay vào Sài Gòn. | 비행기로 사이공에 가요.
+w máy giặt | 세탁기 (기계 + 빨다) | 세탁기
+e N | Máy giặt ở tầng trên. | 세탁기는 위층에 있어요.
+e N | Tôi dùng máy giặt được không? | 세탁기 써도 돼요?
+w máy ảnh | 사진기 (기계 + 사진) | 카메라
+e N | Tôi quên mang máy ảnh. | 카메라를 깜빡했어요.
+e N | Máy ảnh này đẹp quá. | 이 카메라 정말 멋지네요.
+w máy tính | 컴퓨터 (기계 + 계산하다) | 컴퓨터
+e N | Trường có máy tính không? | 학교에 컴퓨터가 있어요?
+e N | Các em học máy tính. | 아이들이 컴퓨터를 배워요.
+t • máy 혼자서는 '기계, 전화기'예요: Máy bận(통화 중이에요), nghe máy(전화를 받다).
+
+@ 6-01-05 | không 아니다 → 없다, 안 ~ | không을 앞에 붙이면 '없다, 안 ~'인 말이 많이 만들어져요.
+w không sao | 괜찮다 (없다 + 무슨 일) | 괜찮아요
+e N | Không sao đâu. | 괜찮아요.
+e N | Em bé không sao chứ? | 아기는 괜찮아요?
+w không có gì | 별말씀을요 (없다 + 아무것) | 별말씀을요
+e N | Không có gì đâu. | 별말씀을요.
+e N | Dạ, không có gì ạ. | 아니에요, 별말씀을요.
+w không cần | 필요 없다 | 필요 없어요
+e N | Không cần túi. | 봉투는 필요 없어요.
+e N | Không cần đâu, cảm ơn. | 괜찮아요, 고마워요.
+w không được | 안 된다 | 안 돼요
+e N | Ở đây không được hút thuốc. | 여기서는 담배를 피우면 안 돼요.
+e N | Giá này không được. | 이 값은 안 돼요.
+t • không은 혼자서 '아니요', 문장 끝에서 '~요?'(질문), 숫자로는 '0'이에요. 세 가지를 다 알아 두세요.

@@ -1,0 +1,213 @@
+# P7 문장규칙
+@ 3-01-01 | 말 순서: '누가 + 한다 + 무엇을' | 베트남어는 영어처럼 '누가 + 동사 + 무엇을' 순서예요. 동사가 가운데 와요.
+w Tôi ăn cơm. | 나 + 먹다 + 밥 · 주어 + 동사 + 목적어 | 저는 밥을 먹어요.
+e N | Tôi ăn cơm. | 저는 밥을 먹어요.
+e N | Tôi uống cà phê mỗi ngày. | 저는 매일 커피를 마셔요.
+e N | Chị Lan nấu canh cá. | 란 씨는 생선국을 끓여요.
+w Tôi học tiếng Việt. | 나 + 배우다 + 베트남어 | 저는 베트남어를 배워요.
+e N | Tôi học tiếng Việt. | 저는 베트남어를 배워요.
+e N | Các em học tiếng Anh. | 아이들은 영어를 배워요.
+w Tôi sống ở Hà Nội. | 나 + 살다 + ~에 + 하노이 · 장소는 뒤에 | 저는 하노이에 살아요.
+e N | Tôi sống ở Hà Nội. | 저는 하노이에 살아요.
+e N | Anh Insu làm việc ở Đà Nẵng. | 인수 씨는 다낭에서 일해요.
+t • 순서가 한국어와 달라요: Tôi(나) + ăn(먹다) + cơm(밥). '을/를' 같은 조사가 없고, 자리로 뜻이 정해져요.
+t • 장소·때는 ở(어, ~에서), lúc(룩, ~시에) 같은 말과 함께 문장 끝이나 맨 앞에 와요.
+d 란 | Anh làm nghề gì? | 무슨 일 하세요?
+d 인수 | Tôi dạy các em ở trường. | 저는 학교에서 아이들을 가르쳐요.
+
+@ 3-01-02 | '이다' là | '~은 ~이다'는 là(라)로 말해요. 형용사 앞에는 là를 쓰지 않아요.
+w Tôi là Insu. | 나 + 이다 + 인수 | 저는 인수예요.
+e N | Tôi là Insu. | 저는 인수예요.
+e N | Tôi là người Hàn Quốc. | 저는 한국 사람이에요.
+e N | Anh ấy là bác sĩ. | 그분은 의사예요.
+w Đây là nước. | 이것 + 이다 + 물 | 이건 물이에요.
+e N | Đây là nước. | 이건 물이에요.
+e N | Đây là ba lô của tôi. | 이건 제 가방이에요.
+w Tôi mệt. | 나 + 피곤하다 · 형용사 앞에는 là가 없어요 | 저는 피곤해요.
+e N | Tôi mệt. | 저는 피곤해요.
+e N | Phở này rất ngon. | 이 쌀국수는 아주 맛있어요.
+t • 명사 앞에만 là를 써요: Tôi là sinh viên(저는 학생이에요). 형용사는 바로 써요: Tôi vui(저는 기뻐요).
+t • là를 빼먹으면 '나 학생'처럼 어색해요. 반대로 Tôi là mệt라고 하면 틀린 말이에요.
+d 란 | Anh là người nước nào? | 어느 나라 사람이에요?
+d 인수 | Tôi là người Hàn Quốc. | 저는 한국 사람이에요.
+
+@ 3-01-03 | 부정: không, không phải | 동사·형용사 앞에 không(콩)을 붙이면 '안 ~해요', 명사 앞에는 không phải là(~이 아니에요)를 써요.
+w Tôi không ăn thịt. | 나 + 안 + 먹다 + 고기 | 저는 고기를 안 먹어요.
+e N | Tôi không ăn thịt. | 저는 고기를 안 먹어요.
+e N | Hôm nay tôi không đi làm. | 오늘은 일하러 안 가요.
+w Không cay. | 안 + 맵다 | 안 매워요.
+e N | Món này không cay. | 이 음식은 안 매워요.
+e N | Nước không lạnh. | 물이 안 차가워요.
+w Tôi không phải là bác sĩ. | 나 + 아니다 + 이다 + 의사 | 저는 의사가 아니에요.
+e N | Tôi không phải là bác sĩ. | 저는 의사가 아니에요.
+e N | Đây không phải là nhà tôi. | 여기는 우리 집이 아니에요.
+w Không có. | 없다 · có(있다)의 부정 | 없어요.
+e N | Không có nước nóng. | 뜨거운 물이 없어요.
+e N | Ở đây không có wifi. | 여기는 와이파이가 없어요.
+t • không은 늘 동사나 형용사 앞에 와요: không đi(안 가요), không đẹp(안 예뻐요).
+t • '못 해요'는 không ... được이에요: Tôi không ăn được cay(매운 걸 못 먹어요).
+d 직원 | Anh có ăn rau mùi không? | 고수 드세요?
+d 인수 | Không, tôi không ăn rau mùi. | 아니요, 고수는 안 먹어요.
+
+@ 3-01-04 | 묻기: có … không? 와 의문사 | '예/아니요' 질문은 có … không?으로 감싸요. 의문사(gì, đâu, ai)는 묻는 자리에 그대로 넣어요.
+w Anh có khỏe không? | 당신 + 있다 + 건강하다 + 아니다? | 잘 지내요?
+e N | Anh có khỏe không? | 잘 지내요?
+e N | Chị có đói không? | 배고파요?
+e N | Ở đây có nước suối không? | 여기 생수 있어요?
+w Anh ăn gì? | 당신 + 먹다 + 무엇? | 뭐 먹어요?
+e N | Anh ăn gì? | 뭐 먹어요?
+e N | Chị đi đâu? | 어디 가요?
+e N | Ai đến? | 누가 와요?
+w … phải không? | ~맞죠? · 확인할 때 | 그렇죠?
+e N | Anh là Insu, phải không? | 인수 씨 맞죠?
+e N | Đây là chợ Đông Ba, phải không? | 여기가 동바 시장 맞죠?
+w … chưa? | ~했어요? · 이미 했는지 물을 때 | ~했어요?
+e N | Anh ăn cơm chưa? | 밥 먹었어요?
+e N | Chị đến chưa? | 도착했어요?
+t • có … không? 질문에는 Có(꼬, 네)나 Không(콩, 아니요)으로 답해요. 형용사 질문은 có를 빼도 돼요: Anh mệt không?
+t • … chưa? 질문에는 Rồi(조이, 했어요)나 Chưa(쯔어, 아직이요)로 답해요. 베트남 사람들은 인사로도 Ăn cơm chưa?(밥 먹었어요?)를 써요.
+d 란 | Anh ăn cơm chưa? | 밥 먹었어요?
+d 인수 | Rồi. Chị có đói không? | 먹었어요. 배고파요?
+d 란 | Không, tôi không đói. | 아니요, 안 배고파요.
+
+@ 3-02-01 | 부르는 말이 '나·너' | 베트남어에는 '당신'이 따로 없어요. anh(형), chị(언니), em(동생), bác(어르신) 같은 가족 호칭이 '너'도 되고 '나'도 돼요.
+w Anh đi đâu? | 형 + 가다 + 어디? · 상대가 나보다 조금 위인 남자 | (형은) 어디 가요?
+e N | Anh đi đâu? | 어디 가요? (상대: 형뻘 남자)
+e N | Anh ơi, cho em hỏi. | 형, 뭐 좀 물어볼게요.
+w Chị ăn gì? | 언니 + 먹다 + 무엇? · 상대가 조금 위인 여자 | (언니는) 뭐 먹어요?
+e N | Chị ăn gì? | 뭐 드세요? (상대: 언니뻘 여자)
+e N | Chị ơi, bao nhiêu tiền? | 언니, 얼마예요?
+w Em mấy tuổi? | 동생 + 몇 + 살? · 나보다 어린 사람 | 몇 살이니?
+e N | Em mấy tuổi? | 몇 살이니?
+e N | Em ơi, cho anh một ly trà. | 저기요, 차 한 잔 주세요. (젊은 직원에게)
+w Bác khỏe không ạ? | 어르신 + 건강하다 + 아니다 + (공손)? · 부모님뻘 | 어르신, 건강하세요?
+e N | Bác khỏe không ạ? | 어르신, 건강하세요?
+e N | Cháu chào bác ạ. | 어르신, 안녕하세요. (자신을 조카라고 낮춰)
+w … ạ | 공손하게 끝맺는 말 · 웃어른께 | ~요 (공손)
+e N | Cảm ơn bác ạ. | 고맙습니다, 어르신.
+e N | Dạ, vâng ạ. | 네, 알겠습니다.
+t • 상대를 부르는 말에 맞춰 자신도 불러요: 형(anh)에게는 em(저), 동생(em)에게는 anh 또는 chị(나). 잘 모르면 자신은 tôi(또이)라고 하세요.
+t • 문장 끝 ạ(아)와 대답 dạ(야)는 웃어른께 쓰는 공손한 말이에요. 어르신께 꼭 붙이세요.
+d 인수 | Chào bác ạ. Bác khỏe không ạ? | 어르신, 안녕하세요. 건강하세요?
+d 박 | Bác khỏe. Cháu tên là gì? | 나는 건강해요. 이름이 뭐예요?
+d 인수 | Dạ, cháu tên là Insu ạ. | 네, 제 이름은 인수예요.
+
+@ 3-02-02 | 때: đã, đang, sẽ | 동사 모양은 바뀌지 않아요. 앞에 đã(했다), đang(하고 있다), sẽ(할 것이다)를 붙여 때를 나타내요.
+w Tôi đã ăn. | 나 + (했다) + 먹다 | 저는 먹었어요.
+e N | Tôi đã ăn sáng. | 저는 아침을 먹었어요.
+e N | Hôm qua tôi đã đến chợ. | 어제 시장에 갔어요.
+w Tôi đang ăn. | 나 + (하고 있다) + 먹다 | 저는 먹고 있어요.
+e N | Tôi đang ăn cơm. | 지금 밥 먹고 있어요.
+e N | Chị ấy đang nấu ăn. | 그분은 요리하고 있어요.
+w Tôi sẽ ăn. | 나 + (할 것이다) + 먹다 | 저는 먹을 거예요.
+e N | Ngày mai tôi sẽ về Hàn Quốc. | 내일 한국으로 돌아갈 거예요.
+e N | Tôi sẽ gọi lại. | 다시 전화할게요.
+t • 때를 말하는 말(hôm qua, ngày mai, bây giờ)이 있으면 đã·đang·sẽ를 빼는 일이 많아요: Hôm qua tôi đi chợ(어제 시장에 갔어요).
+t • 한국어처럼 동사 끝을 바꾸지 않으니 동사 하나만 외우면 돼요.
+d 란 | Anh đang làm gì? | 뭐 하고 있어요?
+d 인수 | Tôi đang học tiếng Việt. Ngày mai tôi sẽ đi chợ. | 베트남어 공부하고 있어요. 내일은 시장에 갈 거예요.
+
+@ 3-02-03 | 때: rồi, chưa, sắp | rồi(벌써 ~했다), chưa(아직 안 ~했다), sắp(곧 ~하다)은 아주 자주 써요.
+w Tôi ăn rồi. | 나 + 먹다 + 벌써 | 저는 (벌써) 먹었어요.
+e N | Tôi ăn rồi. | 저는 먹었어요.
+e N | Xe đến rồi. | 차가 왔어요.
+w Tôi chưa ăn. | 나 + 아직 안 + 먹다 | 저는 아직 안 먹었어요.
+e N | Tôi chưa ăn sáng. | 아직 아침을 안 먹었어요.
+e N | Tôi chưa đi Huế. | 후에에는 아직 안 가 봤어요.
+w Sắp mưa. | 곧 + 비 오다 | 곧 비가 와요.
+e N | Trời sắp mưa. | 곧 비가 올 거예요.
+e N | Xe sắp chạy rồi. | 차가 곧 떠나요.
+t • rồi는 동사 뒤, chưa와 sắp은 동사 앞에 와요: ăn rồi, chưa ăn, sắp ăn.
+t • 아직 결혼 안 했으면 Tôi chưa kết hôn이라고 해요. không(안 해요)보다 chưa(아직)가 부드러워요.
+d 란 | Anh đến Hội An chưa? | 호이안에 가 봤어요?
+d 인수 | Chưa. Tuần sau tôi sẽ đi. | 아직이요. 다음 주에 갈 거예요.
+
+@ 3-02-04 | 부탁과 권유: hãy, đi, nhé, đừng | 부탁은 hãy(~하세요)나 끝의 đi(~해요), nhé(~하자, ~해요)로, 말릴 때는 đừng(~하지 마세요)으로 해요.
+w Hãy chờ một chút. | (하세요) + 기다리다 + 조금 | 조금 기다리세요.
+e N | Hãy chờ một chút. | 조금 기다리세요.
+e N | Hãy rửa tay trước khi ăn. | 먹기 전에 손을 씻으세요.
+w Ăn đi. | 먹다 + (해요) | 드세요.
+e N | Anh ăn đi. | 드세요.
+e N | Mình đi đi. | 우리 가요.
+w Đi chợ nhé. | 가다 + 시장 + (하자) | 시장에 가요.
+e N | Mai gặp nhé. | 내일 만나요.
+e N | Anh nhớ mang ô nhé. | 우산 꼭 챙기세요.
+w Đừng lo. | ~하지 마세요 + 걱정하다 | 걱정 마세요.
+e N | Đừng lo. | 걱정 마세요.
+e N | Đừng uống nước máy. | 수돗물은 마시지 마세요.
+t • 가장 공손한 부탁은 Làm ơn ...(람 언, 부디 ~해 주세요)이나 Xin ...(씬)으로 시작해요: Xin chờ một chút.
+t • nhé(냬)는 북부, nha(냐)는 남부 말이에요. 둘 다 말끝을 부드럽게 해 줘요.
+d 란 | Anh đừng đi một mình nhé. | 혼자 가지 마세요.
+d 인수 | Vâng. Chị đi cùng tôi nhé. | 네. 같이 가 주세요.
+
+@ 3-03-01 | 꾸미는 말은 뒤에 | 형용사와 '~의'는 명사 뒤에 와요. 한국어와 순서가 반대예요.
+w nhà to | 집 + 크다 | 큰 집
+e N | Đây là một ngôi nhà to. | 이건 큰 집이에요.
+e N | Tôi muốn ở phòng nhỏ. | 작은 방에 묵고 싶어요.
+w áo đỏ | 옷 + 빨갛다 | 빨간 옷
+e N | Chị mặc áo đỏ. | 그분은 빨간 옷을 입었어요.
+e N | Cho tôi xem cái áo đỏ kia. | 저 빨간 옷 좀 보여 주세요.
+w nhà của tôi | 집 + ~의 + 나 | 우리 집
+e N | Đây là nhà của tôi. | 여기가 우리 집이에요.
+e N | Mẹ tôi rất hiền. | 우리 어머니는 아주 순하세요.
+w cái này | 개 + 이 | 이것
+e N | Cái này bao nhiêu? | 이거 얼마예요?
+e N | Người kia là ai? | 저 사람은 누구예요?
+t • '이·그·저'도 뒤에 와요: cái này(이것), người đó(그 사람), nhà kia(저 집).
+t • của(꾸어, ~의)는 빼도 돼요: mẹ tôi(우리 어머니), bạn tôi(제 친구).
+d 인수 | Ba lô màu đen kia là của ai? | 저 검은 가방은 누구 거예요?
+d 란 | Của tôi. Cảm ơn anh. | 제 거예요. 고마워요.
+
+@ 3-03-02 | 세는 말: cái, con, quả, người | 숫자 + 세는 말 + 명사 순서예요. 사물은 cái, 동물은 con, 과일은 quả, 사람은 người예요.
+w hai cái bàn | 둘 + 개 + 책상 | 책상 두 개
+e N | Phòng có hai cái bàn. | 방에 책상이 두 개 있어요.
+e N | Cho tôi một cái túi. | 봉투 하나 주세요.
+w ba con gà | 셋 + 마리 + 닭 | 닭 세 마리
+e N | Nhà bác có ba con gà. | 어르신 댁에는 닭이 세 마리 있어요.
+e N | Con chó kia to quá. | 저 개 정말 커요.
+w năm quả xoài | 다섯 + 개 + 망고 · 남부는 trái | 망고 다섯 개
+e N | Cho tôi năm quả xoài. | 망고 다섯 개 주세요.
+e N | Một quả trứng bao nhiêu? | 달걀 하나에 얼마예요?
+w bốn người | 넷 + 명 · 사람을 셀 때 | 네 명
+e N | Chúng tôi có bốn người. | 우리는 네 명이에요.
+e N | Lớp có hai mươi em. | 반에 아이가 스무 명이에요.
+t • 세는 말은 '그 ~'라는 뜻도 돼요: con chó(그 개), cái ghế(그 의자). 그래서 숫자 없이도 자주 붙어요.
+t • 묻는 말은 mấy(작은 수)나 bao nhiêu(큰 수)예요: Mấy cái?(몇 개요?), Bao nhiêu người?(몇 명이에요?)
+d 상인 | Anh lấy mấy quả? | 몇 개 드릴까요?
+d 인수 | Cho tôi năm quả xoài và hai quả dừa. | 망고 다섯 개하고 코코넛 두 개 주세요.
+
+@ 3-03-03 | 할 수 있다, 원하다, 해야 한다 | được(할 수 있다), muốn(원하다), cần(필요하다), phải(해야 한다)는 아주 많이 쓰는 말이에요.
+w Tôi nói được tiếng Việt. | 나 + 말하다 + 할 수 있다 + 베트남어 | 저는 베트남어를 할 수 있어요.
+e N | Tôi nói được một chút tiếng Việt. | 베트남어를 조금 할 수 있어요.
+e N | Tôi vào được không? | 들어가도 돼요?
+w Tôi muốn đi Huế. | 나 + 원하다 + 가다 + 후에 | 후에에 가고 싶어요.
+e N | Tôi muốn đi Huế. | 후에에 가고 싶어요.
+e N | Tôi muốn mua cái này. | 이걸 사고 싶어요.
+w Tôi cần thuốc. | 나 + 필요하다 + 약 | 약이 필요해요.
+e N | Tôi cần thuốc đau đầu. | 두통약이 필요해요.
+e N | Anh có cần giúp không? | 도움이 필요해요?
+w Tôi phải đi. | 나 + 해야 한다 + 가다 | 가야 해요.
+e N | Bây giờ tôi phải đi. | 지금 가야 해요.
+e N | Phải đội mũ bảo hiểm. | 헬멧을 써야 해요.
+t • được은 동사 뒤에 붙어 '할 수 있다, 해도 된다'가 돼요: ăn được(먹을 수 있다). 질문 Được không?(돼요?)은 아주 많이 써요.
+t • muốn·cần·phải는 동사 앞에 와요: muốn ăn(먹고 싶다), phải ăn(먹어야 한다).
+d 란 | Anh muốn ăn gì? | 뭐 먹고 싶어요?
+d 인수 | Tôi muốn ăn phở. Nhưng tôi phải về sớm. | 쌀국수 먹고 싶어요. 그런데 일찍 돌아가야 해요.
+
+@ 3-03-04 | 이어 주는 말 | và(그리고), nhưng(그런데), vì … nên(~라서), nếu … thì(만약 ~면)로 문장을 이어요.
+w và | 그리고, ~와 | 그리고
+e N | Tôi mua chuối và xoài. | 바나나하고 망고를 사요.
+e N | Anh Minh và chị Lan là bạn tôi. | 민 씨와 란 씨는 제 친구예요.
+w nhưng | 그런데, 하지만 | 그런데
+e N | Ngon nhưng hơi cay. | 맛있는데 조금 매워요.
+e N | Tôi muốn đi, nhưng hôm nay bận. | 가고 싶은데 오늘은 바빠요.
+w vì … nên | ~라서, 그래서 | ~라서
+e N | Vì trời mưa nên tôi ở nhà. | 비가 와서 집에 있어요.
+e N | Vì mệt nên tôi đi ngủ sớm. | 피곤해서 일찍 자요.
+w nếu … thì | 만약 ~면 | ~면
+e N | Nếu anh rảnh thì đến nhà tôi. | 시간 있으면 우리 집에 오세요.
+e N | Nếu đau thì gọi tôi nhé. | 아프면 저를 불러요.
+t • vì와 nên, nếu와 thì는 짝으로 쓰지만 하나만 써도 돼요: Trời mưa nên tôi ở nhà.
+t • 이어 주는 말은 문장 사이에 그대로 넣어요. 동사 모양은 바뀌지 않아요.
+d 란 | Anh có đi biển không? | 바다에 가요?
+d 인수 | Nếu trời đẹp thì tôi đi. Nhưng hôm nay hơi lạnh. | 날씨가 좋으면 가요. 그런데 오늘은 조금 추워요.

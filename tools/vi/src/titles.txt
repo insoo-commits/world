@@ -1,0 +1,117 @@
+# Vietnamese bundle titles (code | Tiếng Việt), shown beside the Korean title
+1-01-01 | Chào hỏi, làm quen
+1-01-02 | Cảm ơn, xin lỗi
+1-01-03 | Vâng, không, nói lại
+1-01-04 | Cảm xúc
+1-01-05 | Hỏi và trả lời
+1-02-01 | Gia đình
+1-02-02 | Kết hôn và con cái
+1-02-03 | Tính cách
+1-02-04 | Bạn bè, hàng xóm
+1-03-01 | Số 1–10
+1-03-02 | Số lớn và tiền
+1-03-03 | Ngày và thứ
+1-03-04 | Hôm nay, ngày mai, hôm qua
+1-03-05 | Giờ
+1-03-06 | Một ngày
+1-04-01 | Nhà hàng, gọi món
+1-04-02 | Món ăn Việt Nam
+1-04-03 | Đồ uống và ăn vặt
+1-04-04 | Vị
+1-04-05 | Thịt và cá
+1-04-06 | Gia vị
+1-04-07 | Nấu ăn
+1-05-01 | Ở cửa hàng
+1-05-02 | Giá và mặc cả
+1-05-03 | Tính tiền
+1-05-04 | Trái cây và rau
+1-05-05 | Quần áo và giày dép
+1-05-06 | Màu sắc
+1-05-07 | Cỡ và mặc thử
+1-06-01 | Xe ôm, Grab
+1-06-02 | Phương tiện giao thông
+1-06-03 | Hỏi đường
+1-06-04 | Vị trí
+1-06-05 | Tên địa điểm
+1-06-06 | Khoảng cách và thời gian
+1-07-01 | Trong nhà
+1-07-02 | Đồ đạc, đồ điện
+1-07-03 | Việc nhà
+1-07-04 | Đồ dùng hằng ngày
+1-08-01 | Cơ thể
+1-08-02 | Triệu chứng
+1-08-03 | Ở bệnh viện
+1-08-04 | Ở hiệu thuốc
+1-08-05 | Khi bị thương
+1-09-01 | Ngân hàng, ATM
+1-09-02 | Đổi tiền
+1-09-03 | Điện thoại, Internet
+1-09-04 | Gọi điện
+1-10-01 | Thời tiết
+1-10-02 | Mùa, mùa khô, mùa mưa
+1-11-01 | Sở thích
+1-11-02 | Thể thao
+1-11-03 | Du lịch
+1-12-01 | Hẹn gặp
+1-12-02 | Mời và thăm nhà
+1-12-03 | Từ chối và đổi hẹn
+1-12-04 | Đám cưới và đám tang
+1-13-01 | Nơi công cộng
+1-13-02 | Phép lịch sự khi ăn, làm khách
+1-13-03 | Tết và ngày lễ
+1-14-01 | Trường học và trẻ em
+1-14-02 | Giúp ở trạm y tế
+1-14-03 | Giúp việc
+1-14-04 | Cùng làm việc
+1-14-05 | Cảm ơn và tạm biệt
+2-01-01 | Nguyên âm ① a ă â
+2-01-02 | Nguyên âm ② e ê i y
+2-01-03 | Nguyên âm ③ o ô ơ
+2-01-04 | Nguyên âm ④ u ư
+2-01-05 | Nguyên âm đôi
+2-02-01 | Phụ âm ① b c k q đ d
+2-02-02 | Phụ âm ② g gh gi h kh l
+2-02-03 | Phụ âm ③ m n nh ng ngh
+2-02-04 | Phụ âm ④ p ph r s t th
+2-02-05 | Phụ âm ⑤ v x ch tr
+2-02-06 | Âm cuối c ch m n ng nh p t
+2-03-01 | Thanh điệu ① sáu thanh
+2-03-02 | Thanh điệu ② ngang, huyền
+2-03-03 | Thanh điệu ③ sắc, nặng
+2-03-04 | Thanh điệu ④ hỏi, ngã
+2-03-05 | Viết và đọc số
+3-01-01 | Trật tự từ: ai + làm + gì
+3-01-02 | là
+3-01-03 | Phủ định: không, không phải
+3-01-04 | Hỏi: có … không? và từ để hỏi
+3-02-01 | Đại từ xưng hô
+3-02-02 | Thời: đã, đang, sẽ
+3-02-03 | rồi, chưa, sắp
+3-02-04 | Nhờ và rủ: hãy, đi, nhé, đừng
+3-03-01 | Từ bổ nghĩa đứng sau
+3-03-02 | Loại từ: cái, con, quả, người
+3-03-03 | được, muốn, cần, phải
+3-03-04 | Từ nối
+4-01-01 | to · nhỏ, nhiều · ít
+4-01-02 | nóng · lạnh, mới · cũ
+4-01-03 | đến · đi, cho · nhận
+4-01-04 | trên · dưới, trong · ngoài, gần · xa
+4-01-05 | đắt · rẻ, nhanh · chậm
+4-02-01 | Cặp xưng hô: anh · em, chị · em
+4-02-02 | Tiếng Bắc, tiếng Nam
+4-02-03 | Lịch sự: tôi · mình, ạ
+5-01-01 | có · ở · còn
+5-01-02 | muốn · cần · thích
+5-01-03 | biết · hiểu · quen
+5-01-04 | nói · nói chuyện · hỏi
+5-01-05 | xem · nhìn · thấy · gặp
+6-01-01 | nhà-
+6-01-02 | người-
+6-01-03 | tiếng-
+6-01-04 | máy-
+6-01-05 | không-
+7-01-01 | t · th
+7-01-02 | c · kh
+7-01-03 | b · v · ph
+7-01-04 | d · gi · r, s · x, ch · tr
+7-01-05 | -n · -ng, -t · -c
