@@ -262,6 +262,9 @@ function close(){
   stopSample();
   try { sessionStorage.setItem("pl-intro", "closed"); } catch (e) {}   // a refresh keeps the main screen
   if (box){ box.remove(); box = null; } document.documentElement.classList.remove("introon");
+  /* RYU 2026-11-28: the sticky menu bar decided "show" while the page was hidden behind the intro (its menu row measured at 0);
+     no scroll happens on close, so it stayed over the banner. Ask it to measure again now that the page is visible. */
+  try { dispatchEvent(new Event("scroll")); requestAnimationFrame(() => dispatchEvent(new Event("scroll"))); } catch (e) {}
 }
 let rT = 0;
 window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { if (box && devOf() !== curDev) render(); }, 150); });
