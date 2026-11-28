@@ -1,0 +1,34 @@
+/* SpeakWorld: the languages (RYU 2026-11-28: intro option C, like JeyCampus). Loaded by index.html before anything else.
+   The language is chosen on the intro page (card "배울 언어 고르기", intro.js). The app opens the last language at once;
+   a link with a language (#th/1-01-01) opens that one. The SpeakWorld pill in the header opens the intro at that card.
+   Each language keeps its own progress (its storage prefix), so switching never mixes them.
+   Add a language: one line in LANGS (ready:1 once lang/<code>/ exists), plus sw.js LANGS. From 9 languages the card gets a search box. */
+(function(){
+var LANGS = [
+  /* code, storage prefix (= lang/<code>/config.js store; the old app's, so moved progress fits), Korean name, own name, tile text,
+     greeting, bundles, words, audio MB (shown before saving audio), colour, soft colour, font */
+  {code:"lo", store:"lao-", ko:"라오스어", native:"ພາສາລາວ", tile:"ລາວ", greet:"ສະບາຍດີ", b:"735", w:"4,506", mb:"209", c:"#8A4A16", s:"#F8EEDF", f:"'Lao Local','Noto Sans Lao Looped','Noto Sans Lao'", ready:1},
+  {code:"th", store:"tha-", ko:"태국어", native:"ภาษาไทย", tile:"ไทย", greet:"สวัสดี", b:"434", w:"2,302", mb:"225", c:"#8E1F3B", s:"#F6E4E8", f:"'Noto Sans Thai'"},
+  {code:"rw", store:"rw-", ko:"르완다어", native:"Ikinyarwanda", tile:"Rw", greet:"Muraho", b:"322", w:"1,630", mb:"64", c:"#0E6E9E", s:"#E0EEF5", f:"var(--display,'Space Grotesk')"},
+  {code:"sw", store:"sw-", ko:"스와힐리어", native:"Kiswahili", tile:"Sw", greet:"Habari", b:"278", w:"1,737", mb:"84", c:"#1A7A45", s:"#E1F1E7", f:"var(--display,'Space Grotesk')"},
+  {code:"km", store:"khm-", ko:"크메르어", native:"ភាសាខ្មែរ", tile:"ខ្មែរ", greet:"សួស្តី", b:"90", w:"618", mb:"42", c:"#5B3A8C", s:"#ECE5F4", f:"'Noto Sans Khmer'"}
+];
+var KEY = "speakworld-lang";
+var by = {}; LANGS.forEach(function(l){ by[l.code] = l; });
+var get = function(){ try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+var put = function(c){ try { localStorage.setItem(KEY, c); } catch (e) {} };
+var ready = function(c){ return !!(by[c] && by[c].ready); };
+var hashLang = function(){ var m = /^#([a-z]{2,3})\//.exec(location.hash); return m && ready(m[1]) ? m[1] : null; };
+/* which language: the address (#th/1-01-01) > the last one used > the first ready one (the intro lets the learner change it) */
+var cur = hashLang() || (ready(get()) ? get() : LANGS.filter(function(l){ return l.ready; })[0].code);
+put(cur);
+/* another language: save it and start again with its pack, the intro open on it */
+function switchTo(c){ if (!ready(c) || c === cur) return; put(c); try { sessionStorage.setItem("pl-intro", "open"); } catch (e) {} location.replace(location.pathname + location.search); }
+/* a link to another language (#th/1-01-01) while this one is open: start again in that language */
+addEventListener("hashchange", function(){ var h = hashLang(); if (h && h !== cur){ put(h); location.reload(); } });
+
+window.SWL = {list: LANGS, cur: cur, get: function(c){ return by[c]; }, switchTo: switchTo};
+/* the app name pill in the header: open the intro at the language card (intro.js sets PL_INTRO) */
+window.SW_LANG = function(){ if (window.PL_INTRO) window.PL_INTRO("lang"); };
+document.addEventListener("click", function(e){ var b = e.target.closest && e.target.closest("#langbtn"); if (!b) return; e.preventDefault(); e.stopPropagation(); window.SW_LANG(); }, true);
+})();

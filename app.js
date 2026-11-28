@@ -2,7 +2,7 @@
    lang/<code>/audio/index.js, lang/<code>/data.js, lang/<code>/lang.js. LK = that language's storage prefix (lao- for Lao). */
 const LANG=window.LANG,LK=LANG.store,FLC=LANG.chars,ADBN="audio-"+LANG.code;
 /* core BEGIN: written by kor-app tools/core-copy.js from tools/core/app-config.js + tools/core/*.js; do not edit between BEGIN and END */
-/* app-config (PhasaLAO): the values that differ between apps. The shared parts in tools/core/ read only this.
+/* app-config (SpeakWorld; per-language values from lang/<code>/config.js): the values that differ between apps. The shared parts in tools/core/ read only this.
    They come from kor-app (PhasaKAO): run  node tools/core-copy.js ../lao-app  there; it also puts them into app.js. */
 window.APPCFG = {
   app: LANG.app,
@@ -319,7 +319,7 @@ const MIG=typeof LMIGRATE==="function"?LMIGRATE(store):null;/* language pack: ol
 let S={part:saved.part||"P5",sub:saved.sub||"P5-K",mode:saved.mode||"dlg",bun:saved.bun||{},lastSub:saved.lastSub||{},hideKo:false,hideRd:store.get(LK+"hiderd",false),flipped:{},quiz:null,qkind:"auto",reveal:{},q:""};
 if(!SUBS[S.sub]){S.sub="P5-K";S.part="P5"}
 /* v4.48 RYU: every bundle has its own address (#2-01-01, like PhasaKAO/JeyCampus): a link opens that bundle, back/forward step through the bundles opened */
-const hashBun=()=>{let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}const s=h&&Object.values(SUBS).find(x=>x.b.includes(h));return s?[h,s]:null};
+const hashBun=()=>{let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}h=h.replace(/^[a-z]{2,3}\//,"");/* SpeakWorld: #<lang>/<bundle> (bundle numbers repeat between languages) */const s=h&&Object.values(SUBS).find(x=>x.b.includes(h));return s?[h,s]:null};
 function hashSel(){const r=hashBun();if(!r)return false;S.part=r[1].part;S.sub=r[1].id;S.bun[r[1].id]=r[0];return true}
 hashSel();
 
@@ -440,7 +440,7 @@ function gapThen(tok,ms){const a=aud();let fired=false;const fb=()=>{if(fired)re
   if(tok!==P.token)return;a.onended=()=>{if(fired)return;fired=true;a.onended=a.onerror=null;nextPlay(tok)};a.onerror=fb;
   try{a.src=ABLOB["_gap"+ms]||(LANG.audio+"_gap"+ms+".mp3");a.playbackRate=1;a.defaultPlaybackRate=1;const pr=a.play();if(pr&&pr.catch)pr.catch(fb)}catch(e){fb()}}
 function msMeta(it){if(!("mediaSession" in navigator))return;try{
-  navigator.mediaSession.metadata=new MediaMetadata({title:it.ko?koSay(it.text):rep(it.text),artist:"PhasaLAO",artwork:[{src:"icon-512.png",sizes:"512x512",type:"image/png"}]});
+  navigator.mediaSession.metadata=new MediaMetadata({title:it.ko?koSay(it.text):rep(it.text),artist:"SpeakWorld",artwork:[{src:"icon-512.png",sizes:"512x512",type:"image/png"}]});
   if(!msMeta._h){msMeta._h=1;const ms=navigator.mediaSession;
     ms.setActionHandler("pause",()=>setPaused(true));
     ms.setActionHandler("play",()=>setPaused(false));
@@ -942,7 +942,7 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
 
 /* ---------- 도움말: 포스터 + 아기 코끼리 (10-01-01 맨 위), 사용 통계·설문 쪽 추가 ---------- */
 {const h0=B["10-01-01"];if(h0&&!h0._v40){h0._v40=1;
-  h0.info=`<figure class="poster"><img src="img/poster.webp" alt="PhasaLAO 사용 안내 포스터" loading="lazy" width="1200" height="1697"><figcaption>사용 안내 포스터 · 길게 누르거나 오른쪽 클릭으로 저장할 수 있어요</figcaption></figure>`+h0.info+
+  h0.info=`<figure class="poster"><img src="img/poster.webp" alt="사용 안내 포스터" loading="lazy" width="1200" height="1697"><figcaption>사용 안내 포스터 · 길게 누르거나 오른쪽 클릭으로 저장할 수 있어요</figcaption></figure>`+h0.info+
   `<h3>함께 공부하는 아기 코끼리</h3><p>라오스는 옛날에 <span class="lo">ລ້ານຊ້າງ</span>(란쌍, 코끼리 백만 마리)의 나라라고 불렸어요. 헤드폰을 쓰고 라오 스카프를 두른 아기 코끼리가 공부를 함께해요.</p><div class="elerow"><figure>${ele("main","")}<figcaption>반가워요</figcaption></figure><figure>${ele("happy","")}<figcaption>잘했어요 (퀴즈 80% 이상)</figcaption></figure><figure>${ele("think","")}<figcaption>다음 묶음은?</figcaption></figure><figure>${ele("try","")}<figcaption>다시 해 봐요</figcaption></figure></div>`}
   const ph=PARTS.find(p=>p.id==="PH");if(ph&&STATS_URL&&!B["10-03-01"]){const mk=(t,info)=>({t,h:"",i:"",w:[],tp:[],nx:[],pr:[],dl:[],sm:null,qz:[],info});
     B["10-03-01"]=mk("사용 통계",`<h2>사용 통계</h2><div class="sub2">이 앱을 얼마나, 어떻게 쓰는지</div><p>몇 명이 이 앱으로 공부하는지, 어떤 묶음을 많이 여는지, 퀴즈 점수는 어떤지 모은 합계예요. 이름이나 이메일은 모으지 않고, 기기마다 무작위 번호만 써요.</p><div id="stbox"></div>`);
@@ -1014,7 +1014,7 @@ PREFS.init({get:()=>PREF,set:(k,v)=>{PREF[k]=v;store.set(LK+"pref",PREF)},
   box:()=>{let box=document.getElementById("prefs");if(!box){const v=document.querySelector(".ver");if(!v)return null;v.insertAdjacentHTML("beforebegin",`<div class="prefs" id="prefs"></div>`);box=document.getElementById("prefs")}return box},
   after:()=>{if(S.mode==="cards")try{fitBig()}catch(_){}else try{fitNotes();placeTones()}catch(_){}}});
 
-/* ---------- 제목(또는 위 고정 줄의 PhasaLAO)을 누르면 첫 메뉴 첫 묶음, 맨 위로 ---------- */
+/* ---------- 제목(또는 위 고정 줄의 SpeakWorld)을 누르면 첫 메뉴 첫 묶음, 맨 위로 ---------- */
 for(const el of [document.querySelector("#app header .brand"),document.querySelector("#stick .strow > b")])if(el){el.style.cursor="pointer";el.setAttribute("role","link");el.setAttribute("tabindex","0");el.title="처음으로";
   const home=ev=>{if(ev)ev.stopPropagation();if(P.active)stopPlay();/* v4.17 RYU: the title opens the intro page */if(window.PL_INTRO){window.PL_INTRO();return}goto(PARTS[0].subs[0].b[0]);setTimeout(()=>window.scrollTo(0,0),60)};
   el.addEventListener("click",home);el.addEventListener("keydown",ev=>{if(ev.key==="Enter")home(ev)})}
@@ -1049,7 +1049,7 @@ function helpDeco(art,bid){if(!art||art.dataset.deco)return;art.dataset.deco="1"
 {const _r46=render;render=function(){_r46();const b=curBun();if(!S.q.trim()&&/^10-0[12]-/.test(b))helpDeco(document.querySelector("#view article.info"),b)}}
 render();
 /* v4.48 bundle address: a new bundle on screen adds "#id" to the address (a history step, so ← back returns to the bundle before); the first visit without an address keeps it clean. ← back to that first step reopens the bundle it showed */
-{let HB=curBun();const HB0=HB;const _r48=render;render=function(){_r48();if(S.q.trim())return;const b=curBun();if(b===HB)return;HB=b;try{history.pushState(null,"","#"+b)}catch(e){location.hash=b}};
+{let HB=curBun();const HB0=HB;const _r48=render;render=function(){_r48();if(S.q.trim())return;const b=curBun();if(b===HB)return;HB=b;try{history.pushState(null,"","#"+LANG.code+"/"+b)}catch(e){location.hash=LANG.code+"/"+b}};
 addEventListener("hashchange",()=>{const r=hashBun(),id=r?r[0]:location.hash.length<2?HB0:null;if(!id||(id===curBun()&&!S.q.trim()))return;if(P.active)stopPlay();const s=Object.values(SUBS).find(x=>x.b.includes(id));S.part=s.part;S.sub=s.id;S.bun[s.id]=id;S.q="";$("#q").value="";S.quiz=null;HB=id;save();render();window.scrollTo({top:0})})}
 
 // 당겨서 새로고침 (RYU 2026-11-27): the shared part core/ptr.js

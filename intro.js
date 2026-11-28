@@ -1,6 +1,6 @@
-/* PhasaLAO intro: first screen with study settings, install help and downloads (ported from PhasaKAO src/intro.js) */
+/* SpeakWorld intro (per language; from PhasaLAO): first screen with study settings, install help and downloads (ported from PhasaKAO src/intro.js) */
 (() => {
-const URL_APP = "phasalao.pages.dev";
+const URL_APP = "speakworld.pages.dev";
 /* the app's 10 menus: [code, tile text, Korean name, what is inside] (app.js PARTS + poster) */
 const MENUS = [["P5","인사","기초회화","인사·식당·시장·교통…"],["P8","ກຂ","문자학습","자음·모음·받침·성조"],["P3","어순","문장규칙","어순·부정·시제·분류사"],["P1","짝","짝말비교","반대말·짝을 이루는 말"],["P2","≈","비슷한말","뜻이 비슷해 헷갈리는 말"],
   ["P4","가족","단어가족","같은 뿌리에서 넓혀 가기"],["P6","발음","발음구별","성조·긴 모음·된소리"],["P7","듣기","듣기연습","대화·이야기 듣고 풀기"],["P9","ລາວ","라오스","나라·문화 읽을거리"],["PH","?","도움말","앱 사용법 전체"]];
@@ -15,16 +15,16 @@ const x = {
  start:"시작하기", how:"설치 방법",
  s2:"공부 방법", s2n:"묶음마다 세 가지로 공부해요.", h3:[["예문보기","듣고 따라 말하기","main"],["단어공부","낱말카드·성조 색","happy"],["확인퀴즈","4지선다로 확인","think"]], h3k:["S","W","E"],
  inside:"메뉴", learn:"라오어 공부", live:"라오스와 도움말",
- it:"PhasaLAO를 홈 화면에 설치", itn:"앱처럼 화면 가득 열리고, 음성을 저장하면 인터넷 없이도 들을 수 있어요. 앱스토어는 필요 없어요.", det:"지금 쓰는 기기",
+ it:"SpeakWorld를 홈 화면에 설치", itn:"앱처럼 화면 가득 열리고, 음성을 저장하면 인터넷 없이도 들을 수 있어요. 앱스토어는 필요 없어요.", det:"지금 쓰는 기기",
  dlt:"내려받기", dla:"앱 설치", dlad:"홈 화면 아이콘으로 바로 열어요.", inst:"설치", seehow:"방법 보기",
  dlv:"음성 전체 저장", dlvd:"라오어 + 한국어 뜻 음성, 약 260MB. 와이파이에서 받으세요.", save:"저장",
  dlp:"사용 안내 포스터", dlpd:"A4 한 장. 주변에 소개해 주세요.", dl:"받기",
  qr:"휴대폰으로 열기", qrd:"휴대폰 카메라로 찍으면 바로 열려요.", copy:"복사", copied:"주소를 복사했어요",
  foot:"라오스어를 배우는 모든 분께 무료로.",
- steps:{ios:["Safari로 이 페이지를 열어요.","아래쪽 공유 단추 {share} 를 눌러요.","아래로 내려 ‘홈 화면에 추가’를 골라요.","‘추가’를 누르면 홈 화면에 PhasaLAO가 생겨요."],
-  android:["아래 ‘설치’를 눌러요.","안 보이면 Chrome 메뉴 {dots} 에서 ‘앱 설치’를 골라요.","‘설치’를 누르고 홈 화면에서 PhasaLAO를 열어요."],
+ steps:{ios:["Safari로 이 페이지를 열어요.","아래쪽 공유 단추 {share} 를 눌러요.","아래로 내려 ‘홈 화면에 추가’를 골라요.","‘추가’를 누르면 홈 화면에 SpeakWorld가 생겨요."],
+  android:["아래 ‘설치’를 눌러요.","안 보이면 Chrome 메뉴 {dots} 에서 ‘앱 설치’를 골라요.","‘설치’를 누르고 홈 화면에서 SpeakWorld를 열어요."],
   ipad:["Safari로 이 페이지를 열어요.","오른쪽 위 공유 단추 {share} 를 눌러요.","‘홈 화면에 추가’ → ‘추가’를 눌러요."],
-  chrome:["Chrome이나 Edge 주소창 끝의 설치 아이콘 {inst} 을 눌러요.","‘설치’를 누르면 PhasaLAO가 자기 창으로 열리고 바탕화면 바로가기가 생겨요."],
+  chrome:["Chrome이나 Edge 주소창 끝의 설치 아이콘 {inst} 을 눌러요.","‘설치’를 누르면 SpeakWorld가 자기 창으로 열리고 바탕화면 바로가기가 생겨요."],
   safari:["Mac의 Safari에서 ‘파일’ 메뉴를 열어요.","‘Dock에 추가’ → ‘추가’를 눌러요."]}
 };
 const LO = {s1:"ຕັ້ງຄ່າ",s2:"ວິທີຮຽນ",inside:"ເມນູ",it:"ຕິດຕັ້ງ",pass:"ຂອງຂ້ອຍ"};
@@ -37,7 +37,9 @@ const ICON = {
  dots:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',
  audio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg>',
  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/></svg>',
- pc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg>'
+ pc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg>',
+ globe:'<svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>'
 };
 
 
@@ -61,8 +63,8 @@ function counts(){ const n = [...document.querySelectorAll("#app header .stats b
 function ver(){ const v = document.querySelector(".ver"), m = v && /v[\d.]+/.exec(v.textContent); return m ? m[0] : ""; }
 
 function heroCopy(){ const c = counts(); return `
-  <span class="badge"><img src="icon-192.png" alt="">PhasaLAO</span>
-  <h1 lang="lo">ຮຽນ ພາສາລາວ</h1>
+  <span class="badge"><img src="icon-192.png" alt=""><span lang="${LANG.code}">${esc((SWL.get && SWL.get(LANG.code) || {}).greet || LANG.native)}</span> · ${esc(LANG.name)}</span>
+  <h1 lang="${LANG.code}">${esc(LANG.title)}</h1>
   <p class="losub">${esc(x.losub)}</p>
   <p class="lead">${esc(x.lead)}</p>
   <div class="stats">${c.slice(0, 3).map((n, i) => `<div><b>${esc(n)}</b><span>${x.st[i]}</span></div>`).join("")}<div><b data-learners>${learners()}</b><span>${x.st[3]}</span></div></div>`; }
@@ -74,13 +76,24 @@ function learners(){ if (LRN == null){ try { const d = JSON.parse(localStorage.g
 function getLearners(){ if (LRNF) return; LRNF = true; try { if (typeof STATS_URL === "undefined" || !STATS_URL || !navigator.onLine) return;
   fetch(STATS_URL + "?stats=1", {cache: "no-store"}).then(r => r.json()).then(d => { if (!d || !d.totals) return; try { localStorage.setItem(LK+"statspage", JSON.stringify(d)); } catch (e) {}
     if (d.totals.devices){ LRN = +d.totals.devices; document.querySelectorAll("#intro [data-learners]").forEach(b => { b.textContent = lfmt(LRN); }); } }).catch(() => {}); } catch (e) {} }
-function brand(){ return `<div class="brand"><img src="icon-192.png" alt=""><div><b>PhasaLAO</b><span class="lo">ພາສາລາວ</span></div></div>`; }
+function brand(){ return `<div class="brand"><img src="icon-192.png" alt=""><div><b>SpeakWorld</b><span class="lo">${esc(LANG.native)}</span></div></div>`; }
+/* SpeakWorld (RYU 2026-11-28, option C like JeyCampus): choose the language on this page. A ready language other than the
+   current one starts the app again with its pack (langs.js switchTo); the others show "준비 중". From 9 languages: a search box. */
+const SWL = window.SWL || {list: [], cur: LANG.code, switchTo(){}};
+function langPill(){ return `<button type="button" class="lpill" data-act="langs" aria-label="배울 언어: ${esc(LANG.name)}. 바꾸기">${ICON.globe}${esc(LANG.name)}<svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 7 6-7z" fill="currentColor"/></svg></button>`; }
+function langCard(n){ const L = SWL.list.slice().sort((a, b) => (b.ready ? 1 : 0) - (a.ready ? 1 : 0));
+  return `<div class="lcard langs" id="ilangs"><div class="sh">${n ? `<span class="n">${n}</span>` : ""}<div><h2>배울 언어 고르기</h2><p>언어마다 진도와 설정이 따로 저장돼요.</p></div></div>
+  ${L.length >= 9 ? `<input class="lq" type="search" placeholder="언어 찾기 (예: 태국어)" aria-label="언어 찾기">` : ""}
+  <div class="llist" role="radiogroup" aria-label="배울 언어">${L.map(l => { const on = l.code === SWL.cur;
+    return `<button type="button" class="lrow${on ? " on" : ""}" role="radio" aria-checked="${on}" data-lang="${l.code}" data-q="${esc((l.ko + " " + l.native + " " + l.code).toLowerCase())}" style="--c:${l.c};--s:${l.s}"${l.ready ? "" : " disabled"}>
+     <span class="lcc">${l.code.toUpperCase()}</span><span class="lnm"><span class="lnat" lang="${l.code}" style="font-family:${esc(l.f)},var(--ko)">${esc(l.native)}</span><small>${esc(l.ko)}</small></span>
+     ${l.ready ? `<span class="ldot" aria-hidden="true">${ICON.check}</span>` : `<span class="lsoon">준비 중</span>`}</button>`; }).join("")}</div></div>`; }
 function free(long){ return `<span class="freepill"><i></i>${x.free}${long ? ` · <span class="lo">ສະບາຍດີ</span>` : ""}</span>`; }
 function step(n, k, note){ return `<div class="sh">${n ? `<span class="n">${n}</span>` : ""}<div><h2>${esc(x[k])}${LO[k] ? ` <span class="kosub lo">${LO[k]}</span>` : ""}</h2>${note ? `<p>${esc(x[note])}</p>` : ""}</div></div>`; }
 function seg(name, opts, cur, cls){ return `<div class="seg${cls ? " " + cls : ""}" role="group">${opts.map(([v, l]) => `<button type="button" data-${name}="${v}" class="${String(v) === String(cur) ? "on" : ""}" aria-pressed="${String(v) === String(cur)}">${esc(l)}</button>`).join("")}</div>`; }
 function pass(withCta){
   return `<div class="pass">
-  <div class="passhead"><span class="ph"><img src="img/ele/main.webp" alt=""></span><div><div class="pt">PHASALAO PASS</div><div class="pn">${esc(x.pass)}<small class="lo">ການຮຽນ${LO.pass}</small></div></div><div class="pid">KOR · <span class="lo">ລາວ</span><br>${new Date().getFullYear()}</div></div>
+  <div class="passhead"><span class="ph"><img src="img/ele/main.webp" alt=""></span><div><div class="pt">SPEAKWORLD PASS</div><div class="pn">${esc(x.pass)}<small class="lo">ການຮຽນ${LO.pass}</small></div></div><div class="pid">KOR · <span class="lo">ລາວ</span><br>${new Date().getFullYear()}</div></div>
   <div class="scarf"></div>
   <div class="passbody">
    <div class="row"><div class="lab">${esc(x.rep)}<small>문장마다 몇 번 들을지</small></div>${seg("rep", [1,2,3,4,5].map(n => [n, n + "회"]), rep())}</div>
@@ -107,20 +120,21 @@ function downloads(dev){ const ios = (dev === "phone" && os.phone === "ios") || 
   return `<div class="dls">
    <div class="dl"><span class="ic"><img src="icon-192.png" alt=""></span><span class="tx"><b>${esc(x.dla)}</b><small>${esc(x.dlad)}</small></span>${standalone ? '<span class="go y">✓</span>' : `<button type="button" class="go y" data-act="${ios ? "how" : "install"}">${esc(ios ? x.seehow : x.inst)}</button>`}</div>
    ${hasAudio ? `<div class="dl"><span class="ic">${ICON.audio}</span><span class="tx"><b>${esc(x.dlv)}</b><small>${esc(x.dlvd)}</small><small class="dlmsg" data-dlmsg></small></span><button type="button" class="go" data-act="audio">${esc(x.save)}</button></div>` : ""}
-   <div class="dl"><span class="ic"><img class="pst" src="img/poster.webp" alt=""></span><span class="tx"><b>${esc(x.dlp)}</b><small>${esc(x.dlpd)}</small></span><a class="go" href="img/poster.webp" download="PhasaLAO-poster.webp">${esc(x.dl)}</a></div>
+   <div class="dl"><span class="ic"><img class="pst" src="img/poster.webp" alt=""></span><span class="tx"><b>${esc(x.dlp)}</b><small>${esc(x.dlpd)}</small></span><a class="go" href="img/poster.webp" download="SpeakWorld-poster.webp">${esc(x.dl)}</a></div>
   </div>`; }
 function addr(){ return `<div class="addr">${URL_APP}<button type="button" data-act="copy">${esc(x.copy)}</button></div>`; }
-function foot(pic){ return `<div class="foot">${pic ? `<img src="img/ele/try.webp" alt="">` : ""}<div><b>PhasaLAO</b> · <span class="lo">ຮຽນ ພາສາລາວ</span><div>${esc(x.foot)}</div><div>${URL_APP} · ${esc(ver())} · Copyleft</div></div></div>`; }
-function cta(){ return `<button type="button" class="btn pri" data-act="start">${esc(x.start)} ${ICON.arrow}</button>`; }
+function foot(pic){ return `<div class="foot">${pic ? `<img src="img/ele/try.webp" alt="">` : ""}<div><b>SpeakWorld</b> · <span class="lo">${esc(LANG.title)}</span><div>${esc(x.foot)}</div><div>${URL_APP} · ${esc(ver())} · Copyleft</div></div></div>`; }
+function cta(){ return `<button type="button" class="btn pri" data-act="start">${esc(LANG.name)}로 ${esc(x.start)} ${ICON.arrow}</button>`; }
 function howBtn(cls){ return `<button type="button" class="btn ${cls}" data-act="how">${esc(x.how)}</button>`; }
 
 /* ---- the three layouts (RYU's own photos in img/intro/) ---- */
 function phone(){ return `
  <div class="hero"><img class="bg" src="img/intro/thatluang.jpg" alt="">
-  <div class="top">${brand()}${free(false)}</div>
+  <div class="top">${brand()}${langPill()}</div>
   <div class="copy">${heroCopy()}</div></div>
- <div class="sec">${step(1, "s1")}${pass(false)}</div>
- <div class="sec">${step(2, "s2", "s2n")}${how3()}</div>
+ <div class="sec">${langCard(1)}</div>
+ <div class="sec">${step(2, "s1")}${pass(false)}</div>
+ <div class="sec">${step(3, "s2", "s2n")}${how3()}</div>
  <div class="sec"><div class="sh"><div><h2>${esc(x.inside)} <span class="kosub lo">${LO.inside}</span></h2></div></div>${menus()}</div>
  <div class="inst"><img class="bg" src="img/intro/sunset.jpg" alt="">
   ${detectChip("phone")}<h2>${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.88em">${esc(x.itn)}</p>
@@ -129,14 +143,15 @@ function phone(){ return `
  <div class="sticky">${cta()}</div>`; }
 function pad(){ return `
  <div class="hero"><img class="bg" src="img/intro/nightmarket.jpg" alt="">
-  <div class="top">${brand()}${free(true)}</div>
+  <div class="top">${brand()}${langPill()}</div>
   <div class="copy">${heroCopy()}</div></div>
  <div class="wrap">
   <div class="duo">
-   <div class="lcard">${step(0, "s2", "s2n")}${how3()}</div>
+   ${langCard(1)}
    ${pass(false)}
   </div>
   <div class="ctarow" style="margin-top:-8px">${howBtn("sec")}${cta()}</div>
+  <div class="lcard hcard">${step(0, "s2", "s2n")}${how3()}</div>
   <div style="display:grid;gap:12px"><h2 style="font-size:1.25em">${esc(x.inside)} <span class="kosub lo">${LO.inside}</span></h2>${menus()}</div>
  </div>
  <div class="inst"><img class="bg" src="img/intro/sunset.jpg" alt="">
@@ -146,9 +161,9 @@ function pad(){ return `
  <div class="frow">${foot(false)}<img src="img/ele/happy.webp" alt="" class="frpic"></div>`; }
 function pc(){ return `
  <div class="hero"><img class="bg" src="img/intro/nongkhiaw.jpg" alt=""><span class="glow2"></span>
-  <div class="nav">${brand()}${[0, 1, 8, 9].map(i => `<a href="#" data-area="${MENUS[i][0]}">${esc(MENUS[i][2])}</a>`).join("")}<span class="sp"></span>${free(true)}${cta()}</div>
+  <div class="nav">${brand()}${[0, 1, 8, 9].map(i => `<a href="#" data-area="${MENUS[i][0]}">${esc(MENUS[i][2])}</a>`).join("")}<span class="sp"></span>${langPill()}${cta()}</div>
   <div class="hgrid">
-   <div class="copy">${heroCopy()}<div class="cta">${cta()}${howBtn("ghost")}</div></div>
+   <div class="copy">${heroCopy()}${langCard(0)}<div class="cta">${cta()}${howBtn("ghost")}</div></div>
    <div class="passwrap"><img class="elep" src="img/ele/main.webp" alt="">${pass(true)}</div>
   </div></div>
  <div class="band">
@@ -173,12 +188,13 @@ function render(){
   box.scrollTop = d === curDev ? y : 0; curDev = d;
   mirrorDl();
 }
-function open(){
-  if (box) return;
+function toLangs(){ const c = box && box.querySelector("#ilangs"); if (c) c.scrollIntoView({block: "center"}); }
+function open(where){
+  if (box){ if (where === "lang") toLangs(); return; }
   try { if (P.active) stopPlay(); } catch (e) {}
-  box = document.createElement("div"); box.id = "intro"; box.lang = "ko"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "PhasaLAO");
+  box = document.createElement("div"); box.id = "intro"; box.lang = "ko"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "SpeakWorld");
   document.body.appendChild(box); document.documentElement.classList.add("introon");
-  render();
+  render(); if (where === "lang") toLangs();
   try { sessionStorage.setItem("pl-intro", "open"); } catch (e) {}   // a refresh keeps the intro
 }
 function close(){
@@ -223,6 +239,7 @@ function goArea(a){ const b = document.querySelector('#groups [data-g="' + a + '
 document.addEventListener("click", ev => {
   if (!box || !box.contains(ev.target)) return;
   const b = ev.target.closest("button,a"); if (!b || b.disabled) return;
+  if (b.dataset.lang){ if (b.dataset.lang === SWL.cur) toast(LANG.name + " 공부 중이에요"); else { b.classList.add("wait"); SWL.switchTo(b.dataset.lang); } return; }
   if (b.dataset.rep){ setRep(b.dataset.rep); render(); return; }
   if (b.dataset.theme){ setPref("theme", b.dataset.theme); render(); return; }
   if (b.dataset.fz){ setPref("fz", +b.dataset.fz); render(); return; }
@@ -232,6 +249,7 @@ document.addEventListener("click", ev => {
   const a = b.dataset.act; if (!a) return;
   ev.preventDefault();
   if (a === "start") close();
+  else if (a === "langs") toLangs();
   else if (a === "sample") sample();
   else if (a === "copy"){ const done = () => toast(x.copied); try { navigator.clipboard.writeText("https://" + URL_APP + "/").then(done, done); } catch (e) { done(); } }
   else if (a === "install"){ if (bip){ bip.prompt(); bip.userChoice.then(() => { bip = null; }, () => {}); } else { const el = box.querySelector(".steps"); if (el) el.scrollIntoView({behavior: "smooth", block: "center"}); } }
@@ -239,6 +257,7 @@ document.addEventListener("click", ev => {
   else if (a === "how"){ const el = box.querySelector(".steps"); if (el) el.scrollIntoView({behavior: "smooth", block: "center"}); }
 });
 /* volume (RYU 2026-11-27): the slider row and its handler are the shared part core/vol.js (window.AVOL.row) */
+document.addEventListener("input", ev => { if (box && ev.target.matches("#intro .lq")){ const q = ev.target.value.trim().toLowerCase(); box.querySelectorAll("#ilangs .lrow").forEach(r => { r.hidden = !!q && r.dataset.q.indexOf(q) < 0; }); } });
 document.addEventListener("input", ev => { if (box && ev.target.matches("#intro [data-rate]")){ const v = (+ev.target.value).toFixed(1).replace(/\.0$/, ""); setRate(v); const o = ev.target.closest(".rate").querySelector("output"); if (o) o.textContent = "×" + (+v).toFixed(1); } });
 document.addEventListener("change", ev => { if (box && ev.target.matches("#intro [data-rate]")) render(); });
 /* while the intro is open, the app's keys stay off; Esc closes it */
@@ -246,7 +265,7 @@ document.addEventListener("keydown", ev => { if (!box) return; if (ev.key === "E
 
 /* a way back: a button under the theme row (applyPrefs only refills #prefs, so the line after it stays) */
 { const pf = document.getElementById("prefs"); if (pf && !document.querySelector(".introline")){ const p = document.createElement("p"); p.className = "introline";
-  const b = document.createElement("button"); b.type = "button"; b.className = "pb"; b.innerHTML = '<img src="icon-192.png" alt="" style="width:18px;height:18px;border-radius:5px;vertical-align:-4px"> PhasaLAO 첫 화면';
+  const b = document.createElement("button"); b.type = "button"; b.className = "pb"; b.innerHTML = '<img src="icon-192.png" alt="" style="width:18px;height:18px;border-radius:5px;vertical-align:-4px"> SpeakWorld 첫 화면';
   b.addEventListener("click", open); p.appendChild(b); pf.after(p); } }
 
 /* open: no bundle link in the address and not yet closed in this visit; a refresh keeps whichever screen was showing (v4.48, like PhasaKAO) */
