@@ -98,7 +98,7 @@ function brand(){ return `<div class="brand"><img src="icon-192.png" alt=""><div
 /* SpeakWorld (RYU 2026-11-28, option C like JeyCampus): choose the language on this page. A ready language other than the
    current one starts the app again with its pack (langs.js switchTo); the others show "준비 중". From 9 languages: a search box. */
 const SWL = window.SWL || {list: [], cur: LANG.code, switchTo(){}};
-function langPill(){ return `<button type="button" class="lpill" data-act="langs" aria-label="${WORLD ? "배울 언어 고르기" : `배울 언어: ${esc(LANG.name)}. 바꾸기`}">${ICON.globe}${WORLD ? "언어 고르기" : esc(LANG.name)}<svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 7 6-7z" fill="currentColor"/></svg></button>`; }
+function langPill(){ return `<button type="button" class="lpill" data-act="ldrop" aria-haspopup="listbox" aria-expanded="false" aria-label="${WORLD ? "배울 언어 고르기" : `배울 언어: ${esc(LANG.name)}. 바꾸기`}">${ICON.globe}${WORLD ? "언어 고르기" : esc(LANG.name)}<svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 7 6-7z" fill="currentColor"/></svg></button>`; }
 function langCard(n){ const L = SWL.list.slice().sort((a, b) => (b.ready ? 1 : 0) - (a.ready ? 1 : 0));
   return `<div class="lcard langs" id="ilangs"><div class="sh">${n ? `<span class="n">${n}</span>` : ""}<div><h2>배울 언어 고르기</h2><p>언어마다 진도와 설정이 따로 저장돼요.</p></div></div>
   ${L.length >= 9 ? `<input class="lq" type="search" placeholder="언어 찾기 (예: 태국어)" aria-label="언어 찾기">` : ""}
@@ -249,12 +249,21 @@ function render(){
   box.scrollTop = d === curDev ? y : 0; curDev = d;
   mirrorDl();
 }
+/* RYU 2026-11-28: the globe pill opens a short language list right under it (the card further down stays) */
+function dropClose(){ const d = box && box.querySelector(".ldrop"); if (d) d.remove(); const p = box && box.querySelector(".lpill[aria-expanded=true]"); if (p) p.setAttribute("aria-expanded", "false"); }
+function dropOpen(pill){ if (box.querySelector(".ldrop")){ dropClose(); return; }
+  const L = SWL.list.slice().sort((a, b) => (b.ready ? 1 : 0) - (a.ready ? 1 : 0)), r = pill.getBoundingClientRect(), d = document.createElement("div");
+  d.className = "ldrop"; d.setAttribute("role", "listbox"); d.setAttribute("aria-label", "배울 언어");
+  d.style.top = Math.round(r.bottom + 8) + "px"; d.style.right = Math.max(8, Math.round(innerWidth - r.right)) + "px";
+  d.innerHTML = L.map(l => { const on = !WORLD && l.code === SWL.cur;
+    return `<button type="button" class="drow${on ? " on" : ""}" role="option" aria-selected="${on}" data-lang="${l.code}" style="--c:${l.c};--s:${l.s}"${l.ready ? "" : " disabled"}><span class="lcc">${l.code.toUpperCase()}</span><span class="lnat" lang="${l.code}" style="font-family:${esc(l.f)},var(--ko)">${esc(l.native)}</span><small>${esc(l.ko)}</small>${on ? `<span class="dck">${ICON.check}</span>` : l.ready ? "" : `<span class="lsoon">준비 중</span>`}</button>`; }).join("");
+  box.appendChild(d); pill.setAttribute("aria-expanded", "true"); }
 function toLangs(){ const c = box && box.querySelector("#ilangs"); if (c) c.scrollIntoView({block: "center"}); }
 function open(where){
   if (box){ if (where === "lang") toLangs(); return; }
   try { if (P.active) stopPlay(); } catch (e) {}
   box = document.createElement("div"); box.id = "intro"; box.lang = "ko"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "SpeakWorld");
-  document.body.appendChild(box); document.documentElement.classList.add("introon"); document.documentElement.classList.remove("introwait");
+  document.body.appendChild(box); box.addEventListener("scroll", dropClose, {passive: true}); document.documentElement.classList.add("introon"); document.documentElement.classList.remove("introwait");
   render(); if (where === "lang") toLangs();
   try { sessionStorage.setItem("pl-intro", "open"); } catch (e) {}   // a refresh keeps the intro
 }
@@ -303,9 +312,10 @@ function goArea(a){ const b = document.querySelector('#groups [data-g="' + a + '
 
 document.addEventListener("click", ev => {
   if (!box || !box.contains(ev.target)) return;
+  if (!ev.target.closest(".ldrop,.lpill")) dropClose();
   const b = ev.target.closest("button,a"); if (!b || b.disabled) return;
   if (b.dataset.lang && WORLD){ b.classList.add("wait"); if (SWL.pick && SWL.pick(b.dataset.lang)){ WORLD = false; render(); box.scrollTop = 0; toast(LANG.name + " 공부를 시작해요"); } return; }
-  if (b.dataset.lang){ if (b.dataset.lang === SWL.cur) toast(LANG.name + " 공부 중이에요"); else { b.classList.add("wait"); SWL.switchTo(b.dataset.lang); } return; }
+  if (b.dataset.lang){ if (b.dataset.lang === SWL.cur){ dropClose(); toast(LANG.name + " 공부 중이에요"); } else { b.classList.add("wait"); SWL.switchTo(b.dataset.lang); } return; }
   if (b.dataset.rep){ setRep(b.dataset.rep); render(); return; }
   if (b.dataset.theme){ setPref("theme", b.dataset.theme); render(); return; }
   if (b.dataset.fz){ setPref("fz", +b.dataset.fz); render(); return; }
@@ -316,6 +326,7 @@ document.addEventListener("click", ev => {
   ev.preventDefault();
   if (a === "start"){ close(); top0(); setTimeout(top0, 80); }   // RYU 2026-11-28: the main page always opens at its top (banner), not where the page was before the language change
   else if (a === "langs") toLangs();
+  else if (a === "ldrop") dropOpen(b);
   else if (a === "sample") sample();
   else if (a === "copy"){ const done = () => toast(x.copied); try { navigator.clipboard.writeText("https://" + URL_APP + "/").then(done, done); } catch (e) { done(); } }
   else if (a === "install"){ if (bip){ bip.prompt(); bip.userChoice.then(() => { bip = null; }, () => {}); } else { const el = box.querySelector(".steps"); if (el) el.scrollIntoView({behavior: "smooth", block: "center"}); } }

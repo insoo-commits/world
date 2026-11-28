@@ -212,7 +212,7 @@ window.APPCFG = {
     var on = sg.querySelector('[aria-pressed="true"]'); if (on && !st.hidden) on.scrollIntoView({block: "nearest", inline: "center"});
   };
   var T = 8, raf = 0;
-  var check = function(){ raf = 0; var show = g.getBoundingClientRect().top <= T + 0.5; if (show === !st.hidden) return; st.hidden = !show;
+  var check = function(){ raf = 0; var show = (window.scrollY || 0) > 0 && g.getBoundingClientRect().top <= T + 0.5;   /* SpeakWorld v0.6.5: at the very top the bar never shows (it measured 0 while the page was still hidden or empty) */ if (show === !st.hidden) return; st.hidden = !show;
     if (show){ sync(); var r = st.querySelector(".groups"); if (r){ var t = r.getBoundingClientRect().top; if (t > 0 && t < 80) T = t; } } };
   addEventListener("scroll", function(){ if (!raf) raf = requestAnimationFrame(check); }, {passive: true});
   addEventListener("resize", function(){ st.hidden = true; T = 8; check(); });
