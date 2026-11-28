@@ -329,6 +329,16 @@ html.lc #intro.m:not(.w) .passhead::after{background:radial-gradient(circle,colo
 html.lc #intro.m:not(.w) .btn.pri{box-shadow:0 6px 18px color-mix(in srgb,var(--lc) 35%,transparent)}
 html.lc #intro.m:not(.w) .hero .badge,html.lc #intro.m:not(.w) .otabs button.on,html.lc #intro.m:not(.w) .addr button{color:var(--lc)}
 html.lc #intro.m:not(.w) .inst::before{background:linear-gradient(160deg,color-mix(in srgb,var(--lc) 35%,rgba(0,0,0,.6)),color-mix(in srgb,var(--lc) 93%,transparent))}   /* install box in the language colour too (RYU 2026-11-28) */
+/* RYU 2026-11-29: the shade over the intro's main photo in the language colour too (Lao keeps the brown;
+   rgba(58,28,8) -> --deep, rgba(138,74,22) -> --lc) */
+html.lc #intro.m:not(.w){--hd0:color-mix(in srgb,var(--deep) 25%,transparent);--hd1:color-mix(in srgb,var(--lc) 62%,transparent)}
+html.lc #intro.m.P:not(.w) .hero::after{background:linear-gradient(180deg,var(--hd0) 0%,transparent 26%,var(--hd1) 58%,var(--deep) 100%)}
+html.lc #intro.m.T:not(.w) .hero::after{background:linear-gradient(180deg,color-mix(in srgb,var(--deep) 60%,transparent) 0%,color-mix(in srgb,var(--deep) 15%,transparent) 24%,color-mix(in srgb,var(--lc) 60%,transparent) 58%,var(--deep) 100%)}
+html.lc #intro.m.D:not(.w) .hero{background:var(--deep)}
+html.lc #intro.m.D:not(.w) .hero::after{background:linear-gradient(90deg,color-mix(in srgb,var(--deep) 94%,transparent) 0%,color-mix(in srgb,color-mix(in srgb,var(--lc) 85%,#000) 82%,transparent) 42%,color-mix(in srgb,color-mix(in srgb,var(--lc) 65%,#000) 45%,transparent) 72%,color-mix(in srgb,var(--deep) 60%,transparent) 100%),linear-gradient(180deg,color-mix(in srgb,var(--deep) 50%,transparent) 0%,transparent 20%,transparent 70%,color-mix(in srgb,var(--deep) 55%,transparent) 100%)}
+html.lc #intro.m.D:not(.w) .hero .glow1{background:radial-gradient(circle,color-mix(in srgb,var(--lc) 25%,#fff) 0%,color-mix(in srgb,var(--lc) 45%,transparent) 45%,transparent 70%)}
+html.lc #intro.m.D:not(.w) .hero .glow2{background:radial-gradient(circle,var(--lc) 0%,transparent 66%)}
+html.lc #intro.m:not(.w) .hero h1,html.lc #intro.m:not(.w) .hero .losub,html.lc #intro.m:not(.w) .hero .lead,html.lc #intro.m:not(.w) .hero .stats,html.lc #intro.m:not(.w) .brand{text-shadow:0 1px 10px color-mix(in srgb,var(--deep) 60%,transparent)}
 /* RYU 2026-11-28: up to 10 languages fit without a scrollbar in the list (rows 42–50px + 6px gaps); a scrollbar only from the 11th */
 #intro .llist{max-height:560px}
 #intro.D .copy .langs .llist{max-height:290px}
