@@ -12,14 +12,17 @@ lang/<code>/data.js       학습 데이터: DATA, NDICT, 나라 안내·도움�
 lang/<code>/lang.js       그 언어에만 있는 규칙 (라오스어: ໆ 읽기 rep, 성조 표시 TN, ※ 뜻 고르기 NSENSE, 옛 묶음 번호 옮기기)
 lang/<code>/audio/        mp3 낱개 + index.js (AUDIO_INDEX)
 lang/lo/HANDOFF.md        라오스어 독음·성조·TTS 규칙 (라오스어 작업은 이 문서 기준)
-lang/th/                  태국어 (THAI Lang v1.31에서, 2026-11-28): data.js·lang.js는 tools/rw/split.js         르완다어 꾸러미 만들기: node tools/rw/split.js ../rwanda-app (라틴 글자라 ※ 낱말 찾기 LWORDS·강조 LHL를 lang.js에 둠)
-tools/th/split.js로 thai-app app.js에서 꺼냄,
+lang/th/                  태국어 (THAI Lang v1.31에서, 2026-11-28): data.js·lang.js는 tools/th/split.js로 thai-app app.js에서 꺼냄,
                           audio/는 thai-app과 같은 mp3, header*.svg 배너, thai.woff2 글꼴. 태국 사진은 img/th/, 도움말 캡처는 img/help/th/
 lang/rw/                  르완다어 (RWANDA Lang v1.33에서, 2026-11-28): data.js·lang.js는 tools/rw/split.js로 rwanda-app app.js에서 꺼냄,
                           audio/는 rwanda-app과 같은 mp3 (MMS kin 한 목소리, 남자 목소리 m_ 없음), header*.svg 배너. 르완다 사진은 img/rw/, 도움말 캡처는 img/help/rw/
+lang/sw/                  스와힐리어 (SWAHILI Lang v1.32에서, 2026-11-28): data.js·lang.js는 tools/sw/split.js로 swahili-app app.js에서 꺼냄,
+                          audio/는 swahili-app과 같은 mp3 (여자 Rehema, 남자 Daudi m_), header*.svg 배너. 탄자니아 사진은 img/tz/, 도움말 캡처는 img/help/sw/
 tools/cf-build.js         Cloudflare 빌드: 언어마다 묶음별 음성 꾸러미 cf/lang/<code>/audio/p/<묶음>.bin
 tools/compare-phasalao.js PhasaLAO와 모든 묶음 화면 비교 (Playwright)
 tools/th/split.js         태국어 꾸러미 만들기: node tools/th/split.js ../thai-app (도움말은 라오스어판 사용법 쪽을 태국어로 바꿔 씀)
+tools/rw/split.js         르완다어 꾸러미 만들기: node tools/rw/split.js ../rwanda-app (라틴 글자라 ※ 낱말 찾기 LWORDS·강조 LHL를 lang.js에 둠)
+tools/sw/split.js         스와힐리어 꾸러미 만들기: node tools/sw/split.js ../swahili-app (르완다어와 같은 방식, LHL은 ku- 동사의 활용형도 찾음)
 tools/lo/                 라오스어 작업 자료(tools/lo/source), 떼어내기 스크립트(split_v452.py, engine_v452.py)
 tools/core/               공용 부품 사본 (kor-app src/core에서 가져옴, 이 앱에서는 따로 고침)
 ```
@@ -29,11 +32,11 @@ tools/core/               공용 부품 사본 (kor-app src/core에서 가져옴
   다섯 파일은 일반 `<script>`라서 `data.js`의 `const DATA` 같은 이름을 `app.js`가 그대로 씁니다.
 - 언어 추가 = `lang/<code>/` 폴더 + `langs.js`의 `LANGS` 한 줄(`ready:1`, 제목 title·검색 안내 ph·배너 폴더 hd·글꼴 fl) + `sw.js`의 `LANGS=["lo", …]`. 언어가 9개 이상이면 언어 카드에 찾기 칸이 생김.
 - 언어마다 다른 화면 값은 `lang/<code>/config.js`에: 글자 범위(chars, nostart, marks, lead), 카드 앞 독음(frontRd), 색 견본 묶음(swatchB), 포스터, 도움말 캡처 폴더, 아기 코끼리 소개 글, 인트로 글·메뉴·사진(intro). 남녀 목소리 문장 목록(MVS/FVS), 성조 표시(TN), 옛 묶음 번호 옮기기(LMIGRATE)는 `lang.js`.
-- 라틴 글자 언어(르완다어): config `wrap:false`(외국어 글 표시 안 함), lang.js `LWORDS`(※ 낱말 찾기)·`LHL`(예문 속 단어 강조)가 있으면 app.js가 라오스·태국어 규칙 대신 씀. 성조 표(TN)가 없으면 성조 표시도 없음.
-- 도움말 탭 묶음 번호는 언어마다 다름(라오스어 10-, 태국어·르완다어 9-). app.js는 PH 탭의 첫 묶음에서 번호를 읽음(`HP`).
+- 라틴 글자 언어(르완다어·스와힐리어): config `wrap:false`(외국어 글 표시 안 함), lang.js `LWORDS`(※ 낱말 찾기)·`LHL`(예문 속 단어 강조)가 있으면 app.js가 라오스·태국어 규칙 대신 씀. 성조 표(TN)가 없으면 성조 표시도 없음.
+- 도움말 탭 묶음 번호는 언어마다 다름(라오스어·스와힐리어 10-, 태국어·르완다어 9-). app.js는 PH 탭의 첫 묶음에서 번호를 읽음(`HP`), 도움말 소분류 번호([10-01])도 이 번호를 따름.
 - 저장 키 앞자리(`lao-`, `tha-`, `khm-`, `rw-`, `sw-`)는 옛 앱과 같게 둡니다: 옛 주소 넘겨 주기 때 진도가 그대로 맞아요.
 - 음성은 기기의 IndexedDB `audio-<code>`에 언어별로 저장됩니다.
-- 익명 통계는 꺼져 있어요(`LANG.stats` 비어 있음). 새 시트를 만들면 넣습니다.
+- 익명 통계: 모든 언어가 SpeakWorld 시트 하나(`LANG.stats`)로 보내고, 묶음 번호 앞에 언어 표시(`sw:1-01-01`).
 
 ## 배포
 

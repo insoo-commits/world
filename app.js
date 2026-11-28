@@ -317,7 +317,7 @@ function noteMark(html,ws){if(!ws.length)return html;const parts=html.split(/(<m
 
 ;
 const B=DATA.B, PARTS=DATA.P;
-const SUBS={};PARTS.forEach(p=>p.subs.forEach((s,i)=>{s.part=p.id;s.code=(PARTS.indexOf(p)+1)+"-"+String(i+1).padStart(2,"0");SUBS[s.id]=s}));
+const SUBS={};PARTS.forEach(p=>p.subs.forEach((s,i)=>{s.part=p.id;s.code=(p.id==="PH"?HP:PARTS.indexOf(p)+1)/* 도움말 sub codes follow its bundle numbers (Swahili: 10- with 9 tabs) */+"-"+String(i+1).padStart(2,"0");SUBS[s.id]=s}));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const MIG=typeof LMIGRATE==="function"?LMIGRATE(store):null;/* language pack: old renumbering moves (lang/lo/lang.js) */let known=MIG?MIG.known:store.get(LK+"known",{});const saved=MIG?MIG.saved:store.get(LK+"sel",{});
 let S={part:saved.part||"P5",sub:saved.sub||"P5-K",mode:saved.mode||"dlg",bun:saved.bun||{},lastSub:saved.lastSub||{},hideKo:false,hideRd:store.get(LK+"hiderd",false),flipped:{},quiz:null,qkind:"auto",reveal:{},q:""};
@@ -951,7 +951,7 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
   const ph=PARTS.find(p=>p.id==="PH");if(ph&&STATS_URL&&!B[HP+"-03-01"]){const mk=(t,info)=>({t,h:"",i:"",w:[],tp:[],nx:[],pr:[],dl:[],sm:null,qz:[],info});
     B[HP+"-03-01"]=mk("사용 통계",`<h2>사용 통계</h2><div class="sub2">이 앱을 얼마나, 어떻게 쓰는지</div><p>몇 명이 이 앱으로 공부하는지, 어떤 묶음을 많이 여는지, 퀴즈 점수는 어떤지 모은 합계예요. 이름이나 이메일은 모으지 않고, 기기마다 무작위 번호만 써요.</p><div id="stbox"></div>`);
     B[HP+"-03-02"]=mk("의견 보내기",`<h2>이 앱 어때요?</h2><div class="sub2">짧은 만족도 설문</div><p>별점과 한두 가지 질문이에요. 이름 없이 보내지고, 앱을 고치는 데 써요.</p><div id="svpage"></div>`);
-    {/* v4.4 RYU: 한국어배우기처럼 도움말에 "통계·의견" 소분류 */const sc={id:"PH-C",name:"통계·의견",b:[HP+"-03-01",HP+"-03-02"],part:"PH",code:(PARTS.indexOf(ph)+1)+"-"+String(ph.subs.length+1).padStart(2,"0")};ph.subs.push(sc);SUBS[sc.id]=sc;/* v4.30 RYU: 새로고침해도 통계·의견 화면 그대로 (이 소분류는 S보다 늦게 생겨서 첫 메뉴로 돌아갔음) */if(saved.part==="PH"&&saved.sub===sc.id&&S.sub!==sc.id){S.part="PH";S.sub=sc.id;S.lastSub.PH=sc.id;try{render()}catch(_){}}}Object.assign(BLAB,{[HP+"-03-01"]:["사용 통계",""],[HP+"-03-02"]:["의견 보내기 (설문)",""]})}}
+    {/* v4.4 RYU: 한국어배우기처럼 도움말에 "통계·의견" 소분류 */const sc={id:"PH-C",name:"통계·의견",b:[HP+"-03-01",HP+"-03-02"],part:"PH",code:HP+"-"+String(ph.subs.length+1).padStart(2,"0")};ph.subs.push(sc);SUBS[sc.id]=sc;/* v4.30 RYU: 새로고침해도 통계·의견 화면 그대로 (이 소분류는 S보다 늦게 생겨서 첫 메뉴로 돌아갔음) */if(saved.part==="PH"&&saved.sub===sc.id&&S.sub!==sc.id){S.part="PH";S.sub=sc.id;S.lastSub.PH=sc.id;try{render()}catch(_){}}}Object.assign(BLAB,{[HP+"-03-01"]:["사용 통계",""],[HP+"-03-02"]:["의견 보내기 (설문)",""]})}}
 
 /* ---------- 내 학습 카드 ---------- */
 {const sr=document.querySelector(".search");if(sr&&!document.getElementById("mine")){sr.insertAdjacentHTML("afterend",`<div class="mine" id="mine"></div><div id="svbox"></div>`)}
