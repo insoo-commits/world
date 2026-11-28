@@ -25,13 +25,18 @@ var ready = function(c){ return !!(by[c] && by[c].ready); };
 var hashLang = function(){ var m = /^#([a-z]{2,3})\//.exec(location.hash); return m && ready(m[1]) ? m[1] : null; };
 /* which language: the address (#th/1-01-01) > the last one used > the first ready one (the intro lets the learner change it) */
 var cur = hashLang() || (ready(get()) ? get() : LANGS.filter(function(l){ return l.ready; })[0].code);
-put(cur);
+/* RYU 2026-11-28: until a language is chosen, the intro shows the world (SpeakWorld title, world map, all languages); the
+   first ready pack still loads behind it. Chosen = a link with a language, or one saved before. */
+var picked = !!hashLang() || ready(get());
+if (picked) put(cur);
 /* another language: save it and start again with its pack, the intro open on it */
 function switchTo(c){ if (!ready(c) || c === cur) return; put(c); try { sessionStorage.setItem("pl-intro", "open"); } catch (e) {} location.replace(location.pathname + location.search); }
 /* a link to another language (#th/1-01-01) while this one is open: start again in that language */
 addEventListener("hashchange", function(){ var h = hashLang(); if (h && h !== cur){ put(h); location.reload(); } });
 
-window.SWL = {list: LANGS, cur: cur, get: function(c){ return by[c]; }, switchTo: switchTo};
+/* the intro's language card: the loaded language just becomes the chosen one (true = no restart); another one restarts */
+function pick(c){ if (!ready(c)) return false; if (c === cur){ put(c); picked = window.SWL.picked = true; return true; } switchTo(c); return false; }
+window.SWL = {list: LANGS, cur: cur, picked: picked, get: function(c){ return by[c]; }, switchTo: switchTo, pick: pick};
 /* the app name pill in the header: open the intro at the language card (intro.js sets PL_INTRO) */
 window.SW_LANG = function(){ if (window.PL_INTRO) window.PL_INTRO("lang"); };
 document.addEventListener("click", function(e){ var b = e.target.closest && e.target.closest("#langbtn"); if (!b) return; e.preventDefault(); e.stopPropagation(); window.SW_LANG(); }, true);
