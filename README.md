@@ -37,6 +37,11 @@ tools/bn/                 벵골어 꾸러미: src/(p5 기초회화 … p1 발�
                           rd.js 한글 독음 규칙, apply.js+review.txt JeyCampus K2 초안 다듬기(→ src/p5.txt), voice.js plan/index + tts.py 음성 만들기
 tools/vi/                 베트남어 꾸러미: src/(p5a~f 기초회화 … p1 발음구별, p8.html 베트남, titles.txt 베트남어 제목) → node tools/vi/build.js → lang/vi/data.js.
                           rd.js 한글 독음 규칙(북부 발음), voice.js plan <JeyCampus 폴더>/index + tts.py 음성 만들기
+lang/ne/                  네팔어 (옛 앱 없이 SpeakWorld에서 새로 만듦, 2026-11-28): data.js는 tools/ne/build.js가 tools/ne/src/에서 만듦(손으로 고치지 않기),
+                          audio/는 JeyCampus 네팔어 문장 음성(여자 Hemkala)을 이름만 바꿔 쓰고 나머지는 새로 녹음(여자 Hemkala, 남자 Sagar m_, 한국어 SunHi k_),
+                          header*.svg 배너, devanagari.woff2 글꼴(Noto Sans Devanagari, OFL). 사진은 img/np/(위키미디어 공용, credits.json), 도움말 캡처는 img/help/ne/
+tools/ne/                 네팔어 꾸러미: src/(p5a~h 기초회화 … p1 발음구별, p8.html 네팔(%%사진|설명%%), titles.txt 네팔어 제목) → node tools/ne/build.js → lang/ne/data.js.
+                          rd.js 한글 독음 규칙, voice.js plan <JeyCampus 폴더>/index + tts.py 음성 만들기, skel.js 기초회화 첫 초안(JeyCampus 문장 맞추기)
 tools/lo/                 라오스어 작업 자료(tools/lo/source), 떼어내기 스크립트(split_v452.py, engine_v452.py)
 tools/core/               공용 부품 사본 (kor-app src/core에서 가져옴, 이 앱에서는 따로 고침)
 ```
