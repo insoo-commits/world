@@ -17,7 +17,8 @@ var LANGS = [
     title:"Kinyarwanda", ph:"르완다어, 독음, 뜻으로 검색 (예: amazi, 아마지, 물)", hd:"lang/rw/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'},
   {code:"sw", store:"sw-", ko:"스와힐리어", native:"Kiswahili", tile:"Sw", greet:"Habari", b:"278", w:"1,737", mb:"84", c:"#1A7A45", s:"#E1F1E7", f:"var(--display,'Space Grotesk')", ready:1,
     title:"Kiswahili", ph:"스와힐리어, 독음, 뜻으로 검색 (예: maji, 마지, 물)", hd:"lang/sw/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'},
-  {code:"km", store:"khm-", ko:"크메르어", native:"ភាសាខ្មែរ", tile:"ខ្មែរ", greet:"សួស្តី", b:"90", w:"618", mb:"42", c:"#5B3A8C", s:"#ECE5F4", f:"'Noto Sans Khmer'"}
+  {code:"km", store:"khm-", ko:"크메르어", native:"ភាសាខ្មែរ", tile:"ខ្មែរ", greet:"សួស្តី", b:"90", w:"618", mb:"42", c:"#5B3A8C", s:"#ECE5F4", f:"'Khmer Local','Noto Sans Khmer'", ready:1,
+    title:"រៀនភាសាខ្មែរ", ph:"크메르어, 독음, 뜻으로 검색 (예: ទឹក, 뜩, 물)", hd:"lang/km/", fl:'"Khmer Local","Noto Sans Khmer","Khmer Sangam MN","Khmer OS","Leelawadee UI",sans-serif'}
 ];
 var KEY = "speakworld-lang";
 var by = {}; LANGS.forEach(function(l){ by[l.code] = l; });
