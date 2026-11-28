@@ -1,1 +1,1 @@
-<!-- poster & og sources: open in a browser with tools/world/poster/ files next to img/world/char/*.svg, img/world/icon/icon.svg, img/world/wide.jpg, img/qr.svg, lang/km/khmer.woff2 copied beside them; screenshot 1200x1697 (poster) / 1200x630 (og) -->
+<!-- poster & og sources: open in a browser with tools/world/poster/ files next to img/world/char/*.svg, img/world/icon/icon.svg, img/world/wide.jpg, img/qr.svg, lang/km/khmer.woff2, lang/bn/bengali.woff2 copied beside them; screenshot 1200x1697 (poster) / 1200x630 (og) -->
