@@ -9,23 +9,26 @@ var LANGS = [
      greeting, bundles, words, audio MB (shown before saving audio), colour, soft colour, font;
      ready languages also: title (header h1), ph (search hint), hd (folder of header.svg / header-day.svg, "" = the app's own), fl (font of the language's text, CSS --lao).
      index.html puts these on the page before the pack loads, so nothing of another language shows first. */
+  /* not ready yet = "준비 중" in the list; set ready:1 and add title/ph/hd/fl and the numbers once lang/<code>/ exists */
+  /* order (RYU 2026-11-28): grouped by kinship, no headings: Lao, Thai, Khmer, Vietnamese, Indonesian, Nepali, Bengali, Mongolian, Swahili, Kinyarwanda. Ready or not, each keeps its place. */
   {code:"lo", store:"lao-", ko:"라오스어", native:"ພາສາລາວ", tile:"ລາວ", greet:"ສະບາຍດີ", b:"735", w:"4,506", mb:"209", c:"#8A4A16", s:"#F8EEDF", f:"'Lao Local','Noto Sans Lao Looped','Noto Sans Lao'", ready:1,
     title:"ຮຽນ ພາສາລາວ", ph:"라오스어, 독음, 뜻으로 검색 (예: ໝາກ, 막, 과일)", hd:"", fl:'"Lao Local","Noto Sans Lao Looped","Phetsarath OT","Saysettha OT","Lao UI",sans-serif'},
   {code:"th", store:"tha-", ko:"태국어", native:"ภาษาไทย", tile:"ไทย", greet:"สวัสดี", b:"434", w:"2,302", mb:"225", c:"#8E1F3B", s:"#F6E4E8", f:"'Thai Local','Noto Sans Thai'", ready:1,
     title:"เรียนภาษาไทย", ph:"태국어, 독음, 뜻으로 검색 (예: น้ำ, 남, 물)", hd:"lang/th/", fl:'"Thai Local","Noto Sans Thai Looped","Thonburi","Leelawadee UI","Tahoma",sans-serif'},
-  {code:"rw", store:"rw-", ko:"르완다어", native:"Ikinyarwanda", tile:"Rw", greet:"Muraho", b:"322", w:"1,630", mb:"64", c:"#0E6E9E", s:"#E0EEF5", f:"var(--display,'Space Grotesk')", ready:1,
-    title:"Kinyarwanda", ph:"르완다어, 독음, 뜻으로 검색 (예: amazi, 아마지, 물)", hd:"lang/rw/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'},
-  {code:"sw", store:"sw-", ko:"스와힐리어", native:"Kiswahili", tile:"Sw", greet:"Habari", b:"278", w:"1,737", mb:"84", c:"#1A7A45", s:"#E1F1E7", f:"var(--display,'Space Grotesk')", ready:1,
-    title:"Kiswahili", ph:"스와힐리어, 독음, 뜻으로 검색 (예: maji, 마지, 물)", hd:"lang/sw/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'},
   {code:"km", store:"khm-", ko:"크메르어", native:"ភាសាខ្មែរ", tile:"ខ្មែរ", greet:"សួស្តី", b:"90", w:"618", mb:"42", c:"#5B3A8C", s:"#ECE5F4", f:"'Khmer Local','Noto Sans Khmer'", ready:1,
     title:"រៀនភាសាខ្មែរ", ph:"크메르어, 독음, 뜻으로 검색 (예: ទឹក, 뜩, 물)", hd:"lang/km/", fl:'"Khmer Local","Noto Sans Khmer","Khmer Sangam MN","Khmer OS","Leelawadee UI",sans-serif'},
-  {code:"bn", store:"bn-", ko:"벵골어", native:"বাংলা", tile:"বাংলা", greet:"আসসালামু আলাইকুম", b:"113", w:"709", mb:"23", c:"#0F7C75", s:"#E0F1EF", f:"'Bengali Local','Noto Sans Bengali'", ready:1,
-    title:"বাংলা শিখি", ph:"벵골어, 독음, 뜻으로 검색 (예: পানি, 빠니, 물)", hd:"lang/bn/", fl:'"Bengali Local","Noto Sans Bengali","Bangla Sangam MN","Kohinoor Bangla","Vrinda","Nirmala UI",sans-serif'},
   {code:"vi", store:"vi-", ko:"베트남어", native:"Tiếng Việt", tile:"Việt", greet:"Xin chào", b:"116", w:"713", mb:"22", c:"#B5541C", s:"#F8E9DF", f:"var(--display,'Space Grotesk')", ready:1,
     title:"Tiếng Việt", ph:"베트남어, 독음, 뜻으로 검색 (예: nước, 느억, 물)", hd:"lang/vi/", fl:'"Viet Local","Be Vietnam Pro","Segoe UI","Helvetica Neue",system-ui,sans-serif'},
-  /* coming soon (RYU 2026-11-28): shown as "준비 중" in the list; set ready:1 and add title/ph/hd/fl and the numbers once lang/<code>/ exists */
   {code:"id", store:"id-", ko:"인도네시아어", native:"Bahasa Indonesia", tile:"Indo", greet:"Halo", b:"", w:"", mb:"", c:"#B0302B", s:"#F7E3E2", f:"var(--display,'Space Grotesk')", ready:0},
-  {code:"ne", store:"ne-", ko:"네팔어", native:"नेपाली", tile:"नेपाली", greet:"नमस्ते", b:"", w:"", mb:"", c:"#34489A", s:"#E5E9F5", f:"'Noto Sans Devanagari','Kohinoor Devanagari','Nirmala UI'", ready:0}
+  {code:"ne", store:"ne-", ko:"네팔어", native:"नेपाली", tile:"नेपाली", greet:"नमस्ते", b:"113", w:"729", mb:"25", c:"#34489A", s:"#E5E9F5", f:"'Devanagari Local','Noto Sans Devanagari'", ready:1,
+    title:"नेपाली सिकौँ", ph:"네팔어, 독음, 뜻으로 검색 (예: पानी, 빠니, 물)", hd:"lang/ne/", fl:'"Devanagari Local","Noto Sans Devanagari","Kohinoor Devanagari","Devanagari Sangam MN","Nirmala UI",sans-serif'},
+  {code:"bn", store:"bn-", ko:"벵골어", native:"বাংলা", tile:"বাংলা", greet:"আসসালামু আলাইকুম", b:"113", w:"709", mb:"23", c:"#0F7C75", s:"#E0F1EF", f:"'Bengali Local','Noto Sans Bengali'", ready:1,
+    title:"বাংলা শিখি", ph:"벵골어, 독음, 뜻으로 검색 (예: পানি, 빠니, 물)", hd:"lang/bn/", fl:'"Bengali Local","Noto Sans Bengali","Bangla Sangam MN","Kohinoor Bangla","Vrinda","Nirmala UI",sans-serif'},
+  {code:"mn", store:"mn-", ko:"몽골어", native:"Монгол хэл", tile:"Монгол", greet:"Сайн байна уу", b:"", w:"", mb:"", c:"#2C6FB0", s:"#E2EDF7", f:"system-ui,'Segoe UI',Roboto,sans-serif", ready:0},
+  {code:"sw", store:"sw-", ko:"스와힐리어", native:"Kiswahili", tile:"Sw", greet:"Habari", b:"278", w:"1,737", mb:"84", c:"#1A7A45", s:"#E1F1E7", f:"var(--display,'Space Grotesk')", ready:1,
+    title:"Kiswahili", ph:"스와힐리어, 독음, 뜻으로 검색 (예: maji, 마지, 물)", hd:"lang/sw/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'},
+  {code:"rw", store:"rw-", ko:"르완다어", native:"Ikinyarwanda", tile:"Rw", greet:"Muraho", b:"322", w:"1,630", mb:"64", c:"#0E6E9E", s:"#E0EEF5", f:"var(--display,'Space Grotesk')", ready:1,
+    title:"Kinyarwanda", ph:"르완다어, 독음, 뜻으로 검색 (예: amazi, 아마지, 물)", hd:"lang/rw/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'}
 ];
 var KEY = "speakworld-lang";
 var by = {}; LANGS.forEach(function(l){ by[l.code] = l; });

@@ -99,7 +99,7 @@ function brand(){ return `<div class="brand"><img src="icon-192.png" alt=""><div
    current one starts the app again with its pack (langs.js switchTo); the others show "준비 중". From 9 languages: a search box. */
 const SWL = window.SWL || {list: [], cur: LANG.code, switchTo(){}};
 function langPill(){ return `<button type="button" class="lpill" data-act="langs" aria-label="${WORLD ? "배울 언어 고르기" : `배울 언어: ${esc(LANG.name)}. 바꾸기`}">${ICON.globe}${WORLD ? "언어 고르기" : esc(LANG.name)}<svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 7 6-7z" fill="currentColor"/></svg></button>`; }
-function langCard(n){ const L = SWL.list.slice().sort((a, b) => (b.ready ? 1 : 0) - (a.ready ? 1 : 0));
+function langCard(n){ const L = SWL.list.slice();   // RYU 2026-11-28: the order of langs.js (grouped by kinship), "준비 중" ones in their place
   return `<div class="lcard langs" id="ilangs"><div class="sh">${n ? `<span class="n">${n}</span>` : ""}<div><h2>배울 언어 고르기</h2><p>언어마다 진도와 설정이 따로 저장돼요.</p></div></div>
   ${L.length >= 15 ? `<input class="lq" type="search" placeholder="언어 찾기 (예: 태국어)" aria-label="언어 찾기">` : ""}
   <div class="llist" role="radiogroup" aria-label="배울 언어">${L.map(l => { const on = !WORLD && l.code === SWL.cur;
