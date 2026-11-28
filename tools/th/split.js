@@ -18,7 +18,7 @@ function thaiHelp(dataLine){
   const nb = Object.values(D.B).filter(b => !b.info), nw = nb.reduce((a, b) => a + b.w.length, 0);
   const ns = nb.reduce((a, b) => a + b.w.reduce((c, w) => c + w[4].length, 0) + b.pr.length * 2 + b.dl.length + (b.sm && b.sm[0] ? 1 : 0), 0);
   const P = {};
-  P["9-01-01"] = th(LD.B["10-01-01"].info).replace("라오스에서 생활하거나 일하는", "태국에서 생활하거나 여행하는").replace("태국어는 PhasaLAO를 이어받음", "태국어는 THAI Lang을 이어받음")
+  P["9-01-01"] = th(LD.B["10-01-01"].info).replace("라오스에서 생활하거나 일하는 한국 사람을 생각하며 만들었어요.", "태국에서 봉사활동, 여행, 선교를 하는 한국 사람이 현장에서 바로 쓸 말을 익히도록 만들었어요.").replace("태국어는 PhasaLAO를 이어받음", "태국어는 THAI Lang을 이어받음")
     .replace("730여 개", Math.floor(nb.length / 10) * 10 + "여 개").replace("약 4,500개", "약 " + (Math.round(nw / 100) * 100).toLocaleString("en") + "개").replace("약 17,000개", "약 " + (Math.round(ns / 1000) * 1000).toLocaleString("en") + "개");
   P["9-01-03"] = D.B["9-01-03"].info.replace('"한국어 말하기"를', '"한국어 음성"을')
     .replace("대화에서는 두 사람이 서로 다른 목소리로 나와요.", "여자 말투(ค่ะ, ฉัน) 문장은 여자 목소리, 남자 말투(ครับ, ผม) 문장은 남자 목소리예요.")
