@@ -23,7 +23,8 @@ var LANGS = [
     title:"বাংলা শিখি", ph:"벵골어, 독음, 뜻으로 검색 (예: পানি, 빠니, 물)", hd:"lang/bn/", fl:'"Bengali Local","Noto Sans Bengali","Bangla Sangam MN","Kohinoor Bangla","Vrinda","Nirmala UI",sans-serif'},
   /* coming soon (RYU 2026-11-28): shown as "준비 중" in the list; set ready:1 and add title/ph/hd/fl and the numbers once lang/<code>/ exists */
   {code:"vi", store:"vi-", ko:"베트남어", native:"Tiếng Việt", tile:"Việt", greet:"Xin chào", b:"", w:"", mb:"", c:"#B5541C", s:"#F8E9DF", f:"var(--display,'Space Grotesk')", ready:0},
-  {code:"id", store:"id-", ko:"인도네시아어", native:"Bahasa Indonesia", tile:"Indo", greet:"Halo", b:"", w:"", mb:"", c:"#B0302B", s:"#F7E3E2", f:"var(--display,'Space Grotesk')", ready:0}
+  {code:"id", store:"id-", ko:"인도네시아어", native:"Bahasa Indonesia", tile:"Indo", greet:"Halo", b:"", w:"", mb:"", c:"#B0302B", s:"#F7E3E2", f:"var(--display,'Space Grotesk')", ready:0},
+  {code:"ne", store:"ne-", ko:"네팔어", native:"नेपाली", tile:"नेपाली", greet:"नमस्ते", b:"", w:"", mb:"", c:"#34489A", s:"#E5E9F5", f:"'Noto Sans Devanagari','Kohinoor Devanagari','Nirmala UI'", ready:0}
 ];
 var KEY = "speakworld-lang";
 var by = {}; LANGS.forEach(function(l){ by[l.code] = l; });
