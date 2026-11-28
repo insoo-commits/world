@@ -18,10 +18,10 @@ tools/lo/                 라오스어 작업 자료(tools/lo/source), 떼어내
 tools/core/               공용 부품 사본 (kor-app src/core에서 가져옴, 이 앱에서는 따로 고침)
 ```
 
-- `langs.js`가 언어 목록과 "무엇을 배울까요?" 화면(인트로 B안)을 가짐: 첫 방문에 한 번 고르고, 다음부터는 마지막 언어로 바로 열림. 주소 `#lo/1-01-01`처럼 언어가 붙은 링크는 그 언어로 열림. 맨 위 SpeakWorld 알약 = 언어 바꾸기.
+- `langs.js`가 언어 목록과 언어 고르기 카드(인트로 C안, 2026-11-28)을 가짐: 언어 고르기는 인트로 첫 화면의 "배울 언어 고르기" 카드(intro.js)에서 하고, 다음부터는 마지막 언어로 바로 열림. 주소 `#lo/1-01-01`처럼 언어가 붙은 링크는 그 언어로 열림. 맨 위 SpeakWorld 알약과 인트로의 언어 알약 = 언어 바꾸기.
 - 페이지는 `index.html`이 언어를 정하고 `config.js → audio/index.js → data.js → lang.js → app.js → intro.js` 순서로 불러요.
   다섯 파일은 일반 `<script>`라서 `data.js`의 `const DATA` 같은 이름을 `app.js`가 그대로 씁니다.
-- 언어 추가 = `lang/<code>/` 폴더 + `langs.js`의 `LANGS` 한 줄(`ready:1`) + `sw.js`의 `LANGS=["lo", …]`. 언어가 9개 이상이면 고르기 화면에 찾기 칸이 생김.
+- 언어 추가 = `lang/<code>/` 폴더 + `langs.js`의 `LANGS` 한 줄(`ready:1`) + `sw.js`의 `LANGS=["lo", …]`. 언어가 9개 이상이면 언어 카드에 찾기 칸이 생김.
 - 저장 키 앞자리(`lao-`, `tha-`, `khm-`, `rw-`, `sw-`)는 옛 앱과 같게 둡니다: 옛 주소 넘겨 주기 때 진도가 그대로 맞아요.
 - 음성은 기기의 IndexedDB `audio-<code>`에 언어별로 저장됩니다.
 - 익명 통계는 꺼져 있어요(`LANG.stats` 비어 있음). 새 시트를 만들면 넣습니다.
