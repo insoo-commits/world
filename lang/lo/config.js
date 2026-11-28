@@ -39,5 +39,5 @@ window.LANG = {
     pics: { phone: "img/intro/thatluang.jpg", pad: "img/intro/nightmarket.jpg", pc: "img/intro/nongkhiaw.jpg", inst: "img/intro/sunset.jpg",
       gal: [["img/intro/patuxai.jpg", "빠뚜싸이 분수"], ["img/intro/koreandept.jpg", "한국어학과"], ["img/la/alms.jpg", "탁발"]] }
   },
-  stats: "https://script.google.com/macros/s/AKfycbzq3VONI5XgtCevB0ZfVnfYPol7iHtBgirjUIKBpDLiL9GCsMn2ND1kI54PtauLTAr1Gg/exec"   /* anonymous stats: SpeakWorld sheet (RYU 2026-11-28, tools/stats/Code.gs); one sheet for every language, lesson codes as lo:1-01-01 */
+  stats: "https://script.google.com/macros/s/AKfycbywZiYjaY1W-1vSO1ay8v6p0h0lARDHcmuY5zeSrdbRLEBd3qUvT3aq5X9YT8F2Twkk6A/exec"   /* anonymous stats: SpeakWorld sheet (RYU 2026-11-28, tools/stats/Code.gs); one sheet for every language, lesson codes as lo:1-01-01 */
 };
