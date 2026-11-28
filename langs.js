@@ -19,7 +19,7 @@ var LANGS = [
     title:"Kiswahili", ph:"스와힐리어, 독음, 뜻으로 검색 (예: maji, 마지, 물)", hd:"lang/sw/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'},
   {code:"km", store:"khm-", ko:"크메르어", native:"ភាសាខ្មែរ", tile:"ខ្មែរ", greet:"សួស្តី", b:"90", w:"618", mb:"42", c:"#5B3A8C", s:"#ECE5F4", f:"'Khmer Local','Noto Sans Khmer'", ready:1,
     title:"រៀនភាសាខ្មែរ", ph:"크메르어, 독음, 뜻으로 검색 (예: ទឹក, 뜩, 물)", hd:"lang/km/", fl:'"Khmer Local","Noto Sans Khmer","Khmer Sangam MN","Khmer OS","Leelawadee UI",sans-serif'},
-  {code:"bn", store:"bn-", ko:"벵골어", native:"বাংলা", tile:"বাংলা", greet:"আসসালামু আলাইকুম", b:"113", w:"709", mb:"23", c:"#006A4E", s:"#E0F0EA", f:"'Bengali Local','Noto Sans Bengali'", ready:1,
+  {code:"bn", store:"bn-", ko:"벵골어", native:"বাংলা", tile:"বাংলা", greet:"আসসালামু আলাইকুম", b:"113", w:"709", mb:"23", c:"#0F7C75", s:"#E0F1EF", f:"'Bengali Local','Noto Sans Bengali'", ready:1,
     title:"বাংলা শিখি", ph:"벵골어, 독음, 뜻으로 검색 (예: পানি, 빠니, 물)", hd:"lang/bn/", fl:'"Bengali Local","Noto Sans Bengali","Bangla Sangam MN","Kohinoor Bangla","Vrinda","Nirmala UI",sans-serif'},
   /* coming soon (RYU 2026-11-28): shown as "준비 중" in the list; set ready:1 and add title/ph/hd/fl and the numbers once lang/<code>/ exists */
   {code:"vi", store:"vi-", ko:"베트남어", native:"Tiếng Việt", tile:"Việt", greet:"Xin chào", b:"", w:"", mb:"", c:"#B5541C", s:"#F8E9DF", f:"var(--display,'Space Grotesk')", ready:0},

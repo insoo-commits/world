@@ -17,7 +17,7 @@ window.LANG = {
   rep: null,                        /* no repeat mark */
   voices: { f: "bn-BD-NabanitaNeural", m: "bn-BD-PradeepNeural", ko: "ko-KR-SunHiNeural" },   /* f: JeyCampus clips (Nabanita) and new ones; m_ clips: 예문 2 and every 2nd dialog line */
   audio: "lang/bn/audio/",          /* clips: <key>.mp3, m_<key>.mp3 (male), k_<key>.mp3 (Korean meaning) */
-  color: "#006A4E",
+  color: "#0F7C75",
   stats: "https://script.google.com/macros/s/AKfycbywZiYjaY1W-1vSO1ay8v6p0h0lARDHcmuY5zeSrdbRLEBd3qUvT3aq5X9YT8F2Twkk6A/exec",   /* anonymous stats: SpeakWorld sheet; lesson codes as bn:1-01-01 */
   short: "벵골어",
   nostart: "\\u0981-\\u0983\\u09BC\\u09BE-\\u09CD\\u09D7", /* ※ notes: vowel signs and marks cannot start a word */
