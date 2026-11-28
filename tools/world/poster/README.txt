@@ -1,0 +1,1 @@
+<!-- poster & og sources: open in a browser with tools/world/poster/ files next to img/world/char/*.svg, img/world/icon/icon.svg, img/world/wide.jpg, img/qr.svg copied beside them; screenshot 1200x1697 (poster) / 1200x630 (og) -->
