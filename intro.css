@@ -329,3 +329,6 @@ html.lc #intro.m:not(.w) .passhead::after{background:radial-gradient(circle,colo
 html.lc #intro.m:not(.w) .btn.pri{box-shadow:0 6px 18px color-mix(in srgb,var(--lc) 35%,transparent)}
 html.lc #intro.m:not(.w) .hero .badge,html.lc #intro.m:not(.w) .otabs button.on,html.lc #intro.m:not(.w) .addr button{color:var(--lc)}
 html.lc #intro.m:not(.w) .inst::before{background:linear-gradient(160deg,color-mix(in srgb,var(--lc) 35%,rgba(0,0,0,.6)),color-mix(in srgb,var(--lc) 93%,transparent))}   /* install box in the language colour too (RYU 2026-11-28) */
+/* RYU 2026-11-28: up to 10 languages fit without a scrollbar in the list (rows 42–50px + 6px gaps); a scrollbar only from the 11th */
+#intro .llist{max-height:560px}
+#intro.D .copy .langs .llist{max-height:290px}
