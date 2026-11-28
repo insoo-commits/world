@@ -947,7 +947,7 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
 /* ---------- 도움말: 포스터 + 아기 코끼리 (10-01-01 맨 위), 사용 통계·설문 쪽 추가 ---------- */
 {const h0=B[HP+"-01-01"];if(h0&&!h0._v40){h0._v40=1;
   h0.info=(LANG.poster?`<figure class="poster"><img src="${LANG.poster}" alt="사용 안내 포스터" loading="lazy" width="1200" height="1697"><figcaption>사용 안내 포스터 · 길게 누르거나 오른쪽 클릭으로 저장할 수 있어요</figcaption></figure>`:"")+h0.info+
-  `<h3>함께 공부하는 아기 코끼리</h3><p>${LANG.mascot}</p><div class="elerow"><figure>${ele("main","")}<figcaption>반가워요</figcaption></figure><figure>${ele("happy","")}<figcaption>잘했어요 (퀴즈 80% 이상)</figcaption></figure><figure>${ele("think","")}<figcaption>다음 묶음은?</figcaption></figure><figure>${ele("try","")}<figcaption>다시 해 봐요</figcaption></figure></div>`}
+  `<h3>함께 공부하는 말풍선 친구</h3><p>${LANG.mascot}</p><div class="elerow"><figure>${ele("main","")}<figcaption>반가워요</figcaption></figure><figure>${ele("happy","")}<figcaption>잘했어요 (퀴즈 80% 이상)</figcaption></figure><figure>${ele("think","")}<figcaption>다음 묶음은?</figcaption></figure><figure>${ele("try","")}<figcaption>다시 해 봐요</figcaption></figure></div>`}
   const ph=PARTS.find(p=>p.id==="PH");if(ph&&STATS_URL&&!B[HP+"-03-01"]){const mk=(t,info)=>({t,h:"",i:"",w:[],tp:[],nx:[],pr:[],dl:[],sm:null,qz:[],info});
     B[HP+"-03-01"]=mk("사용 통계",`<h2>사용 통계</h2><div class="sub2">이 앱을 얼마나, 어떻게 쓰는지</div><p>몇 명이 이 앱으로 공부하는지, 어떤 묶음을 많이 여는지, 퀴즈 점수는 어떤지 모은 합계예요. 이름이나 이메일은 모으지 않고, 기기마다 무작위 번호만 써요.</p><div id="stbox"></div>`);
     B[HP+"-03-02"]=mk("의견 보내기",`<h2>이 앱 어때요?</h2><div class="sub2">짧은 만족도 설문</div><p>별점과 한두 가지 질문이에요. 이름 없이 보내지고, 앱을 고치는 데 써요.</p><div id="svpage"></div>`);
