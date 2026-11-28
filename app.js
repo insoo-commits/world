@@ -860,9 +860,9 @@ const ST=(()=>{const QK=LK+"stats",IK=LK+"sid",MAX=400;const get=k=>{try{return 
   const load=()=>{try{const q=JSON.parse(get(QK)||"[]");return Array.isArray(q)?q:[]}catch(e){return []}};
   const stamp=()=>{const d=new Date(),z=-d.getTimezoneOffset(),p=n=>String(Math.abs(n)).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds())+(z<0?"-":"+")+p(z/60|0)+":"+p(z%60)};
   let busy=false;
-  function log(ev,code,a,b){if(!STATS_URL)return;const q=load();q.push([stamp(),ev,code||"",a==null?"":a,b==null?"":b]);put(QK,JSON.stringify(q.slice(-MAX)))}
+  function log(ev,code,a,b){if(!STATS_URL)return;const q=load();q.push([stamp(),ev,code?LANG.code+":"+code:"",a==null?"":a,b==null?"":b]);put(QK,JSON.stringify(q.slice(-MAX)))}
   function send(beacon){if(!STATS_URL||busy||!navigator.onLine)return;const q=load();if(!q.length)return;
-    const n=Math.min(q.length,100),body=JSON.stringify({id,v:APPVER,dev,os,pwa,lang:navigator.language||"",ev:q.slice(0,n)});const done=()=>{const r=load();put(QK,JSON.stringify(r.slice(n)))};
+    const n=Math.min(q.length,100),body=JSON.stringify({id,v:APPVER,dev,os,pwa,lang:navigator.language||"",tl:LANG.code,ev:q.slice(0,n)});const done=()=>{const r=load();put(QK,JSON.stringify(r.slice(n)))};
     if(beacon&&navigator.sendBeacon){if(navigator.sendBeacon(STATS_URL,new Blob([body],{type:"text/plain"})))done();return}
     busy=true;fetch(STATS_URL,{method:"POST",mode:"no-cors",body,keepalive:body.length<60000}).then(()=>{done();busy=false;if(load().length)setTimeout(send,2000)},()=>{busy=false})}
   if(STATS_URL&&!/^(localhost|127\.)/.test(location.hostname)){log("open","",dev,pwa?"installed":"browser");setTimeout(send,4000);setInterval(send,60000);addEventListener("online",()=>send());document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")send(true)})}
@@ -870,7 +870,7 @@ const ST=(()=>{const QK=LK+"stats",IK=LK+"sid",MAX=400;const get=k=>{try{return 
   const DWELL=10,root=document.documentElement;let last="",pend="",fn=null,sec=0,tick=0;const shown=()=>document.visibilityState==="visible"&&!root.classList.contains("introon");
   function lesson(c,done){if(!c)return;if(c===pend){if(done)fn=done;return}if(c===last){pend="";fn=null;return}pend=c;fn=done||null;sec=0;
     if(!tick)tick=setInterval(()=>{if(!pend){clearInterval(tick);tick=0;return}if(shown()&&++sec>=DWELL){const f=fn;last=pend;pend="";fn=null;log("lesson",last);if(f)try{f(last)}catch(e){}}},1000)}
-  return {log,send,lesson,meta:()=>({id,v:APPVER,dev,os,pwa,lang:navigator.language||""})};
+  return {log,send,lesson,meta:()=>({id,v:APPVER,dev,os,pwa,lang:navigator.language||"",tl:LANG.code})};
 })();
 
 /* ---------- 만족도 설문: 내 학습 카드 아래 (묶음 5개, 이틀 이상 공부한 뒤), 도움말에서는 언제든 ---------- */
@@ -920,11 +920,11 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
     const pname={};PARTS.forEach((p,i)=>{pname[String(i+1)]=p.ko});
     /* v4.5: 시트에 다른 앱(복사해 온 시트) 기록이 섞여 있어도 이 앱 묶음·메뉴만 보여 줌 *//* v4.14: 구글 시트가 "1-01-01" 같은 묶음 번호를 날짜(2001-01-01)로 바꿔 저장해서, 통계가 "Mon Jan 01 2001 ..." 같은 글로 와요. 다시 묶음 번호로 되돌림 */
     const MON={Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12},p2=n=>String(n).padStart(2,"0");
-    const fixCode=c=>{c=String(c||"");if(B[c])return c;const m=/^[A-Z][a-z]{2} ([A-Z][a-z]{2}) (\d{1,2}) (\d{4})/.exec(c)||/^(\d{4})-(\d{2})-(\d{2})T/.exec(c);if(!m)return c;
+    const fixCode=c=>{c=String(c||"");/* SpeakWorld: codes come as lo:1-01-01; only this language counts here */const lp=/^([a-z]{2,3}):(.*)$/.exec(c);if(lp){if(lp[1]!==LANG.code)return "";c=lp[2]}if(B[c])return c;const m=/^[A-Z][a-z]{2} ([A-Z][a-z]{2}) (\d{1,2}) (\d{4})/.exec(c)||/^(\d{4})-(\d{2})-(\d{2})T/.exec(c);if(!m)return c;
       let y,mo,da;if(MON[m[1]]){y=+m[3];mo=MON[m[1]];da=+m[2]}else{y=+m[1];mo=+m[2];da=+m[3]}const yy=y%100;
       for(const k of [yy+"-"+p2(mo)+"-"+p2(da),mo+"-"+p2(da)+"-"+p2(yy),da+"-"+p2(mo)+"-"+p2(yy)])if(B[k])return k;return yy+"-"+p2(mo)+"-"+p2(da)};
     const merge=(rows,f)=>{const o={};(rows||[]).forEach(r=>{const k=f(r[0]);o[k]=(o[k]||0)+r[1]});return Object.keys(o).map(k=>[k,o[k]]).sort((a,b)=>b[1]-a[1])};
-    const top=merge(d.top,fixCode).filter(r=>B[r[0]]),areas=merge(d.areas,c=>{const f=fixCode(c);return B[f]||/^\d+-/.test(f)?f.split("-")[0]:String(c)}).filter(r=>pname[r[0]]);
+    const top=merge(d.top,fixCode).filter(r=>B[r[0]]),areas=merge(d.areas,c=>{const f=fixCode(c);return B[f]||/^\d+-/.test(f)?f.split("-")[0]:f}).filter(r=>pname[r[0]]);
     const subName=id=>{const s=Object.values(SUBS).find(x=>x.b.includes(id));return s?s.name:""};
     const tile=(v,ko,sub)=>`<div class="sttile"><b>${v}</b><span>${ko}</span>${sub?`<small>${sub}</small>`:""}</div>`;
     box.innerHTML=`<div class="stwrap"><div class="sttiles">${tile(fmt(t.devices),"학습자","기기 수")}${tile(fmt(t.returning),"다시 온 학습자","이틀 이상")}${tile(fmt(t.lessons),"묶음 열람")}${tile(t.perLearner==null?"–":t.perLearner,"1인당 묶음")}${tile(fmt(t.quizzes),"퀴즈 완료")}${tile(t.quizAvg==null?"–":t.quizAvg+"%","퀴즈 평균")}${tile(fmt(t.plays),"음성 재생")}</div>`+
