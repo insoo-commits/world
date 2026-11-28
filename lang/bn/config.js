@@ -3,7 +3,7 @@
    Files of this pack: config.js (this), data.js (DATA, NDICT, BLAB, SUBPIC, 방글라데시 and help pages; made by tools/bn/build.js from tools/bn/src/),
    lang.js (Bengali-only rules: word finder for ※ notes LWORDS, highlight LHL with endings and verb stems), audio/ (mp3 clips + index.js),
    header*.svg (title banner), bengali.woff2 (Noto Sans Bengali, SIL OFL 1.1). Title, search hint, banner folder and font are in langs.js.
-   Pictures: img/bd/ (drawings). Readings (한글 독음): tools/bn/rd.js. */
+   Pictures: img/bd/ (Wikimedia Commons photos, credits in tools/bn/src/pics.txt). Readings (한글 독음): tools/bn/rd.js. */
 window.LANG = {
   code: "bn",                       /* address tag and folder name (lang/bn/) */
   name: "벵골어",                    /* Korean name, used in sentences ("벵골어 녹음") */
@@ -39,7 +39,7 @@ window.LANG = {
       dlvd: "벵골어 + 한국어 뜻 음성, 약 23MB. 와이파이에서 받으세요.", foot: "벵골어를 배우는 모든 분께 무료로." },
     nat: { s1: "সেটিংস", s2: "কীভাবে শিখব", inside: "সূচিপত্র", it: "ইনস্টল", pass: "আমার পড়া" },   /* small labels in Bengali */
     sample: ["আসসালামু আলাইকুম, কেমন আছেন?", "앗샬라무 알라이꿈, 께몬 아첸?", "안녕하세요, 잘 지내세요?"],   /* 들어 보기: the first line of 1-01-01 with its clip */
-    pics: { phone: "img/bd/river.jpg", pad: "img/bd/street.jpg", pc: "img/bd/street.jpg", inst: "img/bd/tea.jpg",
-      gal: [["img/bd/street.jpg", "다카의 릭샤"], ["img/bd/meal.jpg", "밥과 생선 커리"], ["img/bd/shapla.jpg", "나라 꽃 수련(শাপলা)"]] }
+    pics: { phone: "img/bd/boats.jpg", pad: "img/bd/starmosque.jpg", pc: "img/bd/shobhajatra.jpg", inst: "img/bd/teagarden.jpg",
+      gal: [["img/bd/rickshaw.jpg", "다카의 릭샤"], ["img/bd/fishcurry.jpg", "밥과 생선 커리"], ["img/bd/teastall.jpg", "골목 찻집의 밀크티"]] }
   }
 };
