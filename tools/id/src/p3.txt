@@ -1,0 +1,80 @@
+# P3 비슷한말
+@ 5-01-01 | '있다' ada · punya · di | ada는 존재, punya는 가지고 있음, di는 '어디에 있다'를 말해요.
+w ada | 있다(존재) | 있어요
+e N | Ada air? | 물 있어요?
+e N | Di desa ada sekolah. | 마을에 학교가 있어요.
+w punya | 가지다(소유) | 가지고 있어요
+e N | Saya punya dua adik. | 저는 동생이 둘 있어요.
+e N | Anda punya payung? | 우산 있어요?
+w di | ~에 있다(장소) | ~에 있어요
+e N | Ibu di dapur. | 어머니는 부엌에 계세요.
+e N | Saya di hotel sekarang. | 지금 호텔에 있어요.
+w masih | 아직 있다, 아직 ~하다 | 아직 있어요
+e N | Masih ada kamar? | 아직 방 있어요?
+e N | Dia masih di kantor. | 그 사람은 아직 회사에 있어요.
+t • '나는 ~가 있다'는 punya, '~에 ~가 있다'는 ada예요: Saya punya HP(저는 휴대전화가 있어요), Ada HP di meja(탁자에 휴대전화가 있어요).
+t • 사람이 어디에 있다고 할 때는 ada 없이 di만 써도 돼요: Budi di rumah(부디는 집에 있어요).
+
+@ 5-01-02 | '원하다·필요하다' mau · perlu · suka | mau는 원하다, perlu는 필요하다, suka는 좋아하다예요.
+w mau | 원하다, ~하려고 하다 | 원해요
+e N | Saya mau air. | 물을 원해요.
+e N | Saya mau tidur. | 자려고 해요.
+w perlu | 필요하다 | 필요해요
+e N | Saya perlu dokter. | 의사가 필요해요.
+e N | Tidak perlu, terima kasih. | 필요 없어요, 고마워요.
+w butuh | 필요하다(꼭 있어야 함) | 필요해요
+e N | Kami butuh bantuan. | 우리는 도움이 필요해요.
+e N | Desa ini butuh air bersih. | 이 마을은 깨끗한 물이 필요해요.
+w suka | 좋아하다 | 좋아해요
+e N | Saya suka kopi. | 저는 커피를 좋아해요.
+e N | Anak-anak suka main. | 아이들은 노는 걸 좋아해요.
+t • 거절할 때 Tidak usah(띠닥 우사, 괜찮아요/안 해도 돼요)도 많이 써요.
+t • suka는 '자주 ~하다'라는 뜻도 있어요: Dia suka terlambat(그 사람은 자주 늦어요).
+
+@ 5-01-03 | '알다' tahu · kenal · mengerti | tahu는 사실을 알다, kenal은 사람·곳을 알다, mengerti는 이해하다예요.
+w tahu | 알다(사실) | 알아요
+e N | Saya tidak tahu. | 몰라요.
+e N | Anda tahu jalannya? | 길 알아요?
+w kenal | 알다(사람·곳) | 알아요
+e N | Saya kenal dia. | 그 사람 알아요.
+e N | Saya belum kenal kota ini. | 이 도시는 아직 잘 몰라요.
+w mengerti | 이해하다 · 말로는 ngerti | 이해해요
+e N | Saya mengerti. | 알겠어요.
+e N | Anak-anak mengerti penjelasannya. | 아이들이 설명을 이해했어요.
+w paham | 이해하다, 잘 알다 | 이해해요
+e N | Sudah paham? | 이해했어요?
+e N | Saya paham sedikit. | 조금 이해해요.
+t • Saya tidak tahu(몰라요)와 Saya tidak mengerti(못 알아들었어요)는 달라요. 말을 못 알아들었을 때는 mengerti를 써요.
+t • 음식 '두부'도 tahu예요. 소리는 같아도 문장을 보면 쉽게 구별돼요.
+
+@ 5-01-04 | '말하다' bilang · bicara · tanya · cerita | bilang은 ~라고 말하다, bicara는 이야기하다, tanya는 묻다, cerita는 이야기해 주다예요.
+w bilang | ~라고 말하다 · 말로 많이 써요 | 말해요
+e N | Dia bilang besok libur. | 그 사람이 내일 쉰대요.
+e N | Bilang apa? | 뭐라고 했어요?
+w bicara | 이야기하다, 말하다 | 말해요
+e N | Bisa bicara bahasa Indonesia? | 인도네시아어 할 줄 알아요?
+e N | Saya mau bicara dengan dokter. | 의사 선생님과 이야기하고 싶어요.
+w tanya | 묻다 · 글로는 bertanya | 물어요
+e N | Boleh saya tanya? | 물어봐도 돼요?
+e N | Tanya saja ke Pak Budi. | 부디 씨한테 물어보세요.
+w cerita | 이야기, 이야기해 주다 | 이야기해요
+e N | Ceritakan tentang Korea. | 한국에 대해 이야기해 주세요.
+e N | Nenek suka bercerita. | 할머니는 이야기하는 걸 좋아하세요.
+t • 인도네시아어로 '어떻게 말해요?'는 Bahasa Indonesianya apa?(인도네시아어로 뭐예요?)라고 물어요.
+t • bicara는 언어를 '할 줄 안다'고 할 때도 써요: Saya bisa bicara sedikit(조금 할 줄 알아요).
+
+@ 5-01-05 | '보다' lihat · nonton · ketemu · cari | lihat은 보다, nonton은 구경하다·시청하다, ketemu는 만나다, cari는 찾아보다예요.
+w lihat | 보다 · 글로는 melihat | 봐요
+e N | Lihat ini. | 이것 좀 보세요.
+e N | Saya lihat dia di pasar. | 시장에서 그 사람을 봤어요.
+w nonton | 구경하다, 시청하다 | 구경해요
+e N | Kita nonton film. | 영화 봐요.
+e N | Ayo nonton tari Bali. | 발리 춤 구경 가요.
+w ketemu | 만나다, 찾아내다 | 만나요
+e N | Kita ketemu di sekolah. | 학교에서 만나요.
+e N | Kuncinya sudah ketemu. | 열쇠를 찾았어요.
+w cari | 찾다 | 찾아요
+e N | Saya cari kunci. | 열쇠를 찾고 있어요.
+e N | Cari di dalam tas. | 가방 안에서 찾아보세요.
+t • lihat은 눈으로 보는 것, nonton은 공연·경기·영화를 보는 거예요. 의사에게 진찰받는 건 periksa예요.
+t • ketemu는 '찾아냈다'라는 뜻도 있어요: Sudah ketemu?(찾았어요?).

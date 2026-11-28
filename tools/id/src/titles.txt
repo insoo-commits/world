@@ -1,0 +1,114 @@
+# Indonesian bundle titles (code | Bahasa Indonesia), shown beside the Korean title
+1-01-01 | Salam dan perkenalan
+1-01-02 | Terima kasih dan maaf
+1-01-03 | Ya, tidak, sekali lagi
+1-01-04 | Perasaan
+1-01-05 | Bertanya dan menjawab
+1-02-01 | Keluarga
+1-02-02 | Menikah dan anak
+1-02-03 | Sifat
+1-02-04 | Teman dan tetangga
+1-03-01 | Angka 1–10
+1-03-02 | Angka besar dan uang
+1-03-03 | Tanggal dan hari
+1-03-04 | Hari ini, besok, kemarin
+1-03-05 | Jam
+1-03-06 | Kegiatan sehari-hari
+1-04-01 | Di rumah makan
+1-04-02 | Makanan Indonesia
+1-04-03 | Minuman dan jajanan
+1-04-04 | Rasa
+1-04-05 | Daging dan ikan
+1-04-06 | Bumbu
+1-04-07 | Memasak
+1-05-01 | Di toko
+1-05-02 | Harga dan tawar-menawar
+1-05-03 | Membayar
+1-05-04 | Buah dan sayur
+1-05-05 | Pakaian dan sepatu
+1-05-06 | Warna
+1-05-07 | Ukuran dan mencoba
+1-06-01 | Ojek dan ojek online
+1-06-02 | Kendaraan
+1-06-03 | Bertanya jalan
+1-06-04 | Letak
+1-06-05 | Nama tempat
+1-06-06 | Jarak dan waktu
+1-07-01 | Di dalam rumah
+1-07-02 | Perabot dan alat listrik
+1-07-03 | Pekerjaan rumah
+1-07-04 | Barang sehari-hari
+1-08-01 | Tubuh
+1-08-02 | Gejala sakit
+1-08-03 | Di rumah sakit
+1-08-04 | Di apotek
+1-08-05 | Kalau terluka
+1-09-01 | Bank dan ATM
+1-09-02 | Tukar uang
+1-09-03 | HP dan internet
+1-09-04 | Menelepon
+1-10-01 | Cuaca
+1-10-02 | Musim kemarau dan hujan
+1-11-01 | Hobi
+1-11-02 | Olahraga
+1-11-03 | Jalan-jalan
+1-12-01 | Membuat janji
+1-12-02 | Undangan dan berkunjung
+1-12-03 | Menolak dan mengganti
+1-12-04 | Pernikahan dan duka
+1-13-01 | Tempat umum
+1-13-02 | Sopan santun makan
+1-13-03 | Lebaran dan hari raya
+1-14-01 | Sekolah dan anak-anak
+1-14-02 | Membantu di klinik
+1-14-03 | Membantu bekerja
+1-14-04 | Bekerja sama
+1-14-05 | Terima kasih dan selamat tinggal
+2-01-01 | Huruf hidup a i u o
+2-01-02 | Dua bunyi e
+2-01-03 | Diftong ai au oi
+2-02-01 | Konsonan b d g j
+2-02-02 | Konsonan c k p t
+2-02-03 | Konsonan m n ng ny
+2-02-04 | Konsonan h l r s w y
+2-02-05 | Konsonan akhir
+2-02-06 | Huruf serapan f v z sy kh
+2-03-01 | Angka 11–99
+2-03-02 | Angka besar
+2-03-03 | Singkatan dan papan nama
+2-03-04 | Kata ulang
+3-01-01 | Susunan kalimat
+3-01-02 | Kalimat tanpa "adalah"
+3-01-03 | Tidak, bukan, belum, jangan
+3-01-04 | Kalimat tanya
+3-02-01 | Kata ganti dan sapaan
+3-02-02 | Sudah, sedang, akan
+3-02-03 | Tolong, silakan, ayo, coba
+3-02-04 | Mau, bisa, harus, boleh
+3-03-01 | Kata sifat di belakang
+3-03-02 | Kata penggolong
+3-03-03 | Awalan me-, ber-, di-
+3-03-04 | Kata sambung
+4-01-01 | Besar dan kecil
+4-01-02 | Panas dan dingin
+4-01-03 | Datang dan pergi
+4-01-04 | Atas dan bawah
+4-01-05 | Mahal dan murah
+4-02-01 | Sapaan
+4-02-02 | Bahasa tulis dan lisan
+4-02-03 | Bahasa sopan
+5-01-01 | Ada, punya, di
+5-01-02 | Mau, perlu, suka
+5-01-03 | Tahu, kenal, mengerti
+5-01-04 | Bilang, bicara, tanya
+5-01-05 | Lihat, nonton, ketemu
+6-01-01 | Makan, makanan
+6-01-02 | Kerja, pekerjaan
+6-01-03 | Ajar, belajar, mengajar
+6-01-04 | Sakit, penyakit
+6-01-05 | Tidak- dan ber-
+7-01-01 | Bunyi e
+7-01-02 | Bunyi k di akhir
+7-01-03 | Bunyi r dan l
+7-01-04 | Bunyi n, m, ng
+7-01-05 | Kata yang mirip

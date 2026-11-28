@@ -1,0 +1,120 @@
+# P1 발음구별
+@ 7-01-01 | 두 가지 e: 으와 에 | 같은 e 글자라도 약한 '으'와 또렷한 '에'로 소리가 달라요. 첫 음절의 e는 '으'일 때가 많아요.
+w beli | 사다 · e = 으 (블리) | 사요
+e N | Saya mau beli air. | 물을 사고 싶어요.
+e N | Beli di mana? | 어디서 샀어요?
+w bebek | 오리 · e = 에 (베벡) | 오리
+e N | Ada bebek di sawah. | 논에 오리가 있어요.
+e N | Bebek goreng enak. | 오리 튀김이 맛있어요.
+w teman | 친구 · e = 으 (뜨만) | 친구
+e N | Dia teman saya. | 그 사람은 제 친구예요.
+e N | Saya datang dengan teman. | 친구랑 왔어요.
+w teh | 차 · e = 에 (떼) | 차
+e N | Minum teh dulu. | 먼저 차 드세요.
+e N | Tehnya manis. | 차가 달아요.
+w pedas | 맵다 · e = 으 (쁘다스) | 매워요
+e N | Sambalnya pedas. | 삼발이 매워요.
+e N | Tidak pedas, ya. | 안 맵게요.
+w pendek | 짧다 · e + e = 에, 에 (뻰덱) | 짧아요
+e N | Rambutnya pendek. | 머리가 짧아요.
+e N | Celananya terlalu pendek. | 바지가 너무 짧아요.
+p beli | bebek
+p teman | teh
+p pedas | pendek
+t • 글자로는 같아서 사전에는 '에' 소리를 é로 적어 구별해요(bébék, téh). 독음의 '으'와 '에'를 보고 음성을 들어 보세요.
+
+@ 7-01-02 | 끝의 k: 있고 없고 | 낱말 끝의 k는 목에서 짧게 끊는 소리예요. 이 끊는 소리 하나로 뜻이 달라져요.
+w masa | 때, 시기 | 시기
+e N | Masa kecil saya di desa. | 제 어린 시절은 시골에서 보냈어요.
+e N | Masa, sih? | 설마요?
+w masak | 요리하다 · 끝에서 끊어요 | 요리해요
+e N | Ibu masak nasi. | 어머니가 밥을 지어요.
+e N | Saya belajar masak. | 요리를 배워요.
+w rusa | 사슴 | 사슴
+e N | Ada rusa di taman. | 공원에 사슴이 있어요.
+e N | Rusa itu besar. | 그 사슴은 커요.
+w rusak | 고장 나다 · 끝에서 끊어요 | 고장 났어요
+e N | Motornya rusak. | 오토바이가 고장 났어요.
+e N | Pintunya rusak. | 문이 고장 났어요.
+w tua | 늙다, 오래되다 | 늙은
+e N | Kakek saya sudah tua. | 할아버지는 연세가 많으세요.
+e N | Rumah tua itu bagus. | 그 오래된 집은 멋져요.
+w tuak | 야자술 · 끝에서 끊어요 | 야자술
+e N | Tuak dibuat dari pohon aren. | 뚜악은 야자나무로 만들어요.
+e N | Saya tidak minum tuak. | 저는 야자술을 안 마셔요.
+p masa | masak
+p rusa | rusak
+p tua | tuak
+t • 끝 k 다음에 모음이 오면(masakan, 마사깐) k를 또렷하게 내요. 낱말이 k로 끝날 때만 목에서 끊어요.
+
+@ 7-01-03 | r와 l | r는 혀를 떨고, l은 혀를 윗잇몸에 붙여요. 한글로는 둘 다 ㄹ이지만 뜻이 갈려요.
+w rupa | 모양 | 모양
+e N | Rupanya seperti bunga. | 모양이 꽃 같아요.
+e N | Rupanya mirip ibunya. | 생김새가 어머니를 닮았어요.
+w lupa | 잊다 | 잊어요
+e N | Saya lupa namanya. | 이름을 잊어버렸어요.
+e N | Jangan lupa, ya. | 잊지 마요.
+w rusa | 사슴 | 사슴
+e N | Rusa makan rumput. | 사슴이 풀을 먹어요.
+e N | Saya lihat rusa di Bogor. | 보고르에서 사슴을 봤어요.
+w lusa | 모레 | 모레
+e N | Lusa saya pulang. | 모레 돌아가요.
+e N | Kita ketemu lusa. | 모레 만나요.
+w raut | 생김새, 표정 | 표정
+e N | Raut wajahnya sedih. | 표정이 슬퍼 보여요.
+e N | Raut mukanya senang. | 얼굴이 기뻐 보여요.
+w laut | 바다 | 바다
+e N | Lautnya biru. | 바다가 파래요.
+e N | Kami berenang di laut. | 우리는 바다에서 수영해요.
+p rupa | lupa
+p rusa | lusa
+p raut | laut
+t • r를 굴리기 어려우면 혀끝을 윗니 뒤에 가볍게 여러 번 튕기듯 소리 내 보세요. 받침 r도 '르'처럼 살짝 내요.
+
+@ 7-01-04 | 받침 n · m · ng | 받침 n, m, ng는 한글로도 ㄴ·ㅁ·ㅇ으로 다르지만, 빨리 말하면 헷갈리기 쉬워요.
+w makan | 먹다 · 받침 n | 먹다
+e N | Ayo makan. | 먹어요.
+e N | Sudah makan? | 밥 먹었어요?
+w makam | 무덤 · 받침 m | 무덤
+e N | Makam kakek di desa. | 할아버지 무덤은 시골에 있어요.
+e N | Kami ziarah ke makam. | 우리는 성묘하러 가요.
+w malam | 밤 · 받침 m | 밤
+e N | Selamat malam. | 안녕하세요(저녁).
+e N | Malam ini dingin. | 오늘 밤은 추워요.
+w malang | 불운하다 · 받침 ng (자와섬 도시 이름이기도 해요) | 불운한
+e N | Nasibnya malang. | 운이 나빴어요.
+e N | Saya pernah ke kota Malang. | 말랑 시에 가 본 적 있어요.
+w dengan | ~와 함께 · ng 다음 모음 (등안) | ~와
+e N | Saya datang dengan teman. | 친구랑 왔어요.
+e N | Minum teh dengan gula. | 차를 설탕 넣어 마셔요.
+w tinggal | 살다 · ngg = ㅇ + ㄱ (띵갈) | 살아요
+e N | Saya tinggal di Jakarta. | 자카르타에 살아요.
+e N | Tinggal sedikit lagi. | 조금 남았어요.
+p makan | makam
+p malam | malang
+p dengan | tinggal
+t • ng 다음 모음은 '응' 받침에 이어 읽고(dengan 등안), ngg는 ㅇ 받침 다음에 ㄱ을 한 번 더 내요(tinggal 띵갈).
+
+@ 7-01-05 | 소리가 비슷한 낱말 | 소리 하나만 달라도 뜻이 전혀 다른 낱말이에요. 시장과 식당에서 자주 헷갈려요.
+w kelapa | 코코넛 · 끌라빠 | 코코넛
+e N | Air kelapa segar. | 코코넛 물이 시원해요.
+e N | Pohon kelapa tinggi. | 코코넛 나무가 높아요.
+w kepala | 머리 · 끄빨라 | 머리
+e N | Kepala saya pusing. | 머리가 어지러워요.
+e N | Kepala desa datang. | 이장님이 오셨어요.
+w kantor | 사무실, 관청 · 깐또르 | 사무실
+e N | Kantor pos di mana? | 우체국이 어디예요?
+e N | Saya ke kantor desa. | 마을 사무소에 가요.
+w kotor | 더럽다 · 꼬또르 | 더러워요
+e N | Bajunya kotor. | 옷이 더러워요.
+e N | Jangan pegang, tangannya kotor. | 만지지 마요, 손이 더러워요.
+w kakak | 손위 형제 · 까깍 | 손위 형제
+e N | Kakak saya perawat. | 우리 언니는 간호사예요.
+e N | Kakak tinggal di Medan. | 형은 메단에 살아요.
+w kakek | 할아버지 · 까껙 | 할아버지
+e N | Kakek saya petani. | 할아버지는 농부세요.
+e N | Kakek sedang tidur. | 할아버지는 주무세요.
+p kelapa | kepala
+p kantor | kotor
+p kakak | kakek
+t • 시장에서 kelapa(코코넛)를 달라고 하려다 kepala(머리)라고 하면 다들 웃어요. 천천히 또박또박 말하세요.

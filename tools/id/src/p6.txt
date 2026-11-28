@@ -1,0 +1,254 @@
+# P6 문자학습 · w 글자 | 설명 | 소리(뜻 칸) | 읽기(생략하면 자동)
+@ 2-01-01 | 모음 ① a i u o | 인도네시아어는 영어와 같은 로마자 26글자로 써요. 글자마다 소리가 거의 하나라서 쓰인 대로 읽으면 돼요.
+w a | 모음 · 아 | 아 (apa 무엇의 a) | 아
+e N | apa | 무엇
+e N | Saya mau makan. | 밥 먹고 싶어요.
+e N | anak | 아이
+w i | 모음 · 이 | 이 (ini 이것의 i) | 이
+e N | ini | 이것
+e N | Ini air minum. | 이건 마실 물이에요.
+e N | ikan | 생선
+w u | 모음 · 우 (입술을 둥글게) | 우 (susu 우유의 u) | 우
+e N | susu | 우유
+e N | Ibu suka buku. | 어머니는 책을 좋아하세요.
+e N | uang | 돈
+w o | 모음 · 오 | 오 (orang 사람의 o) | 오
+e N | orang | 사람
+e N | Tolong, Bu. | 부탁해요.
+e N | toko | 가게
+t • a, i, u, o는 한국어 아·이·우·오와 거의 같아요. 영어처럼 a를 '에이'로 읽지 않아요: nama(나마, 이름).
+t • 낱말은 길어도 모든 글자를 또박또박 읽어요. 소리 나지 않는 글자가 거의 없어요.
+
+@ 2-01-02 | 모음 ② 두 가지 e | e는 글자는 하나지만 소리가 둘이에요. 약하게 '으'로 읽는 e가 더 많고, 몇몇 낱말에서는 또렷한 '에'예요.
+w e (으) | 모음 · 약한 으 (입을 거의 벌리지 않아요) | 으 (besar 크다의 e) | 으
+e N | besar | 크다
+e N | Terima kasih. | 고마워요.
+e N | empat | 넷
+w e (에) | 모음 · 또렷한 에 | 에 (enak 맛있다의 e) | 에
+e N | enak | 맛있다
+e N | Sate ini enak. | 이 사테는 맛있어요.
+e N | sore | 오후
+w e + e | 한 낱말에 두 소리가 같이 | 으 + 에 (kecil에는 으, merah에는 에) | 으·에
+e N | kereta | 기차
+e N | Bebek itu merah. | 저 오리는 빨개요.
+e N | sepeda | 자전거
+t • 첫 음절의 e는 대부분 약한 '으'예요: selamat(슬라맛), berapa(브라빠), kecil(끄찔). 낱말 끝 e와 -ek·-eh·-es의 e는 대개 '에'예요: sate(사떼), boleh(볼레), bebek(베벡).
+t • 사전에는 '에' 소리를 é로 적기도 해요(énak). 앱의 한글 독음은 이 두 소리를 '으'와 '에'로 나눠 적었어요.
+
+@ 2-01-03 | 겹모음 ai au oi | 모음 둘이 이어지면 각각 또렷하게, 앞 모음을 조금 세게 읽어요.
+w ai | 겹모음 · 아이 | 아이 (pantai 해변) | 아이
+e N | pantai | 해변
+e N | Sampai jumpa! | 또 만나요!
+e N | pakai | 쓰다, 입다
+w au | 겹모음 · 아우 | 아우 (pulau 섬) | 아우
+e N | pulau | 섬
+e N | Saya mau kopi. | 커피 마실래요.
+e N | kalau | 만약
+w oi | 겹모음 · 오이 | 오이 (amboi 와!) | 오이
+e N | amboi | 와, 이런!
+e N | koboi | 카우보이
+w ua | 따로 읽는 두 모음 · 우아 | 우아 (dua 둘) | 우아
+e N | dua | 둘
+e N | Saya minum air. | 저는 물을 마셔요.
+e N | buah | 과일
+t • 말이 빠르면 ai는 '에', au는 '오'처럼 들리기도 해요: sampai(삼뻬), kalau(깔로).
+t • ua·ia·ie처럼 겹모음이 아닌 두 모음은 한 글자씩 읽어요: dua(두아), siang(시앙), Indonesia(인도네시아).
+
+@ 2-02-01 | 자음 ① b d g j | 목을 울리는 자음이에요. 한국어 ㅂ·ㄷ·ㄱ·ㅈ보다 조금 더 부드럽고 무겁게 소리 나요.
+w b | 자음 · ㅂ | ㅂ (baru 새롭다) | ㅂ
+e N | baru | 새롭다
+e N | Bapak baik? | 아버님 잘 지내세요?
+e N | buku | 책
+w d | 자음 · ㄷ | ㄷ (dari ~에서) | ㄷ
+e N | dari | ~에서
+e N | Duduk di sini. | 여기 앉아요.
+e N | dingin | 차갑다
+w g | 자음 · ㄱ (영어 go의 g) | ㄱ (gula 설탕) | ㄱ
+e N | gula | 설탕
+e N | Gigi saya sakit. | 이가 아파요.
+e N | pagi | 아침
+w j | 자음 · ㅈ | ㅈ (jalan 길) | ㅈ
+e N | jalan | 길
+e N | Jangan jauh-jauh. | 멀리 가지 마요.
+e N | jam | 시, 시계
+t • g는 언제나 '그'예요. 영어처럼 '지'로 읽지 않아요: gigi(기기, 이).
+t • j는 영어 j와 같은 'ㅈ' 소리예요. 옛날 맞춤법에서는 dj로 썼어요: Djakarta → Jakarta.
+
+@ 2-02-02 | 자음 ② c k p t | 숨을 섞지 않는 소리라 한글로는 ㅉ·ㄲ·ㅃ·ㄸ에 가까워요.
+w c | 자음 · ㅉ (영어 ch에 가까움) | ㅉ (cuci 씻다) | ㅉ
+e N | cuci | 씻다
+e N | Coba ini. | 이거 해 봐요.
+e N | kecil | 작다
+w k | 자음 · ㄲ | ㄲ (kopi 커피) | ㄲ
+e N | kopi | 커피
+e N | Kamu mau ke mana? | 어디 가?
+e N | kaki | 발
+w p | 자음 · ㅃ | ㅃ (pagi 아침) | ㅃ
+e N | pagi | 아침
+e N | Pak, pelan-pelan. | 천천히요.
+e N | sapu | 비
+w t | 자음 · ㄸ | ㄸ (tidur 자다) | ㄸ
+e N | tidur | 자다
+e N | Tiga teh, ya. | 차 세 잔이요.
+e N | mata | 눈
+t • c는 '씨'나 '크'가 아니라 늘 'ㅉ'(영어 ch)이에요: cinta(찐따, 사랑), cari(짜리, 찾다). 옛 맞춤법에서는 tj로 썼어요.
+t • k·p·t를 한국어 ㅋ·ㅍ·ㅌ처럼 숨을 세게 내뱉으면 어색하게 들려요. 숨을 참고 짧게 소리 내세요.
+
+@ 2-02-03 | 자음 ③ m n ng ny | 코로 내는 소리예요. ng와 ny는 두 글자가 한 소리예요.
+w m · n | 자음 · ㅁ · ㄴ | ㅁ·ㄴ (makan 먹다, nama 이름) | ㅁ·ㄴ
+e N | makan | 먹다
+e N | Nama saya Insu. | 제 이름은 인수예요.
+e N | minum | 마시다
+w ng | 자음 · 응 (받침 ㅇ 소리) | ㅇ (dengan ~와) | ㅇ
+e N | dengan | ~와 함께
+e N | Jangan lupa. | 잊지 마세요.
+e N | orang | 사람
+w ngg | ng + g · ㅇ 받침 다음에 ㄱ | ㅇ+ㄱ (tinggal 살다) | ㅇㄱ
+e N | tinggal | 살다
+e N | Minggu depan. | 다음 주요.
+e N | mangga | 망고
+w ny | 자음 · 니 (냐 녀 뇨 뉴) | 니 (nyanyi 노래하다) | 니
+e N | nyanyi | 노래하다
+e N | Banyak nyamuk. | 모기가 많아요.
+e N | punya | 가지다
+t • ng는 낱말 첫머리에도 와요: ngobrol(응오브롤, 수다 떨다), nggak(응각, 아니). '응'을 짧게 붙여 읽어요.
+t • dengan(등안)은 ng 다음에 g가 없고, tinggal(띵갈)은 ng 다음에 g가 하나 더 있어요. 음성으로 차이를 들어 보세요.
+
+@ 2-02-04 | 자음 ④ h l r s w y | 나머지 자음이에요. r는 혀를 떠는 소리예요.
+w h | 자음 · ㅎ (낱말 끝에서는 아주 약해요) | ㅎ (hari 날) | ㅎ
+e N | hari | 날
+e N | Hati-hati, ya. | 조심해요.
+e N | rumah | 집
+w l · r | 자음 · ㄹ (l은 혀를 대고, r는 혀를 떨어요) | ㄹ (lima 다섯, rumah 집) | ㄹ
+e N | lima | 다섯
+e N | Rumah saya dekat. | 우리 집은 가까워요.
+e N | pasar | 시장
+w s | 자음 · ㅅ | ㅅ (satu 하나) | ㅅ
+e N | satu | 하나
+e N | Sudah selesai. | 다 끝났어요.
+e N | sisa | 남은 것
+w w · y | 반모음 · 우 · 이 (wa 와, ya 야) | 와·야 (warung 가게, saya 나) | 와·야
+e N | warung | 가게
+e N | Ya, saya mau. | 네, 할래요.
+e N | wayang | 그림자 인형극
+t • r는 스페인어처럼 혀끝을 떨어 굴려요. 받침 r도 살짝 굴려요: pasar(빠사르), lapar(라빠르).
+t • y는 영어 yes의 y예요. 옛날 맞춤법에서는 j로 써서 지금도 Jogja(족자)와 Yogya를 같이 써요.
+
+@ 2-02-05 | 받침 k t p h ng | 낱말 끝의 자음이에요. 특히 끝의 k는 목에서 짧게 끊는 소리예요.
+w -k | 받침 · 목에서 끊는 ㄱ | ㄱ (tidak 아니다) | ㄱ
+e N | tidak | 아니다
+e N | Anak saya banyak. | 제 아이는 많아요.
+e N | enak | 맛있다
+w -t · -p | 받침 · ㅅ(ㄷ) · ㅂ | ㅅ·ㅂ (empat 넷, siap 준비되다) | ㅅ·ㅂ
+e N | empat | 넷
+e N | Siap, Pak! | 알겠습니다!
+e N | cepat | 빠르다
+w -h | 받침 · 아주 약한 ㅎ | 거의 소리 안 남 (sudah 이미) | 흐
+e N | sudah | 이미, 벌써
+e N | Rumah murah. | 집이 싸요.
+e N | boleh | 해도 되다
+w -ng · -n · -m | 받침 · ㅇ · ㄴ · ㅁ | ㅇ·ㄴ·ㅁ (datang 오다) | ㅇ·ㄴ·ㅁ
+e N | datang | 오다
+e N | Makan malam. | 저녁 먹어요.
+e N | minum | 마시다
+w -r · -s · -l | 받침 · 르 · 스 · ㄹ | 르·스·ㄹ (pasar 시장, habis 다 떨어지다, mahal 비싸다) | 르·스·ㄹ
+e N | habis | 다 떨어지다
+e N | Mahal sekali. | 정말 비싸요.
+e N | lapar | 배고프다
+t • tidak(띠닥)의 k는 ㄱ 소리를 끝까지 내지 않고 목을 막듯 끊어요. 말로는 거의 '띠다'처럼 들려요.
+t • 끝의 h는 숨을 살짝 내쉬는 정도예요. 한글 독음에서는 적지 않았어요: sudah(수다), rumah(루마).
+
+@ 2-02-06 | 외래 글자 f v z sy kh | 다른 나라 말에서 온 낱말에 쓰는 글자예요.
+w f · v | 자음 · ㅍ (영어 f) | ㅍ (foto 사진) | ㅍ
+e N | foto | 사진
+e N | Boleh foto? | 사진 찍어도 돼요?
+e N | video | 동영상
+w z | 자음 · ㅈ (영어 z) | ㅈ (zaman 시대) | ㅈ
+e N | zaman | 시대
+e N | izin | 허락
+w sy | 자음 · 시 (샤 슈) | 시 (syukur 감사) | 시
+e N | syukur | 감사, 다행
+e N | Syukurlah, sudah sembuh. | 다행이에요, 다 나았어요.
+e N | masyarakat | 사회, 주민
+w kh | 자음 · 목을 긁는 ㅋ·ㅎ | ㅋ (khusus 특별하다) | ㅋ
+e N | khusus | 특별하다
+e N | Jangan khawatir. | 걱정 마세요.
+e N | akhir | 끝
+t • 아랍어에서 온 말(syukur, khawatir, izin)과 영어·네덜란드어에서 온 말(foto, video, kantor)이 많아요.
+t • 말로는 f를 p로, v를 f로 바꿔 말하는 사람도 있어요: Februari를 Pebruari처럼.
+
+@ 2-03-01 | 숫자 11–99 | belas(십몇)와 puluh(몇십)로 11부터 99까지 만들어요.
+w sebelas | 11 · se(1) + belas(십몇) | 11
+e N | sebelas | 11
+e N | Umurnya sebelas tahun. | 열한 살이에요.
+w dua belas | 12 · 2 + belas | 12
+e N | dua belas | 12
+e N | Jam dua belas siang. | 낮 열두 시요.
+w dua puluh | 20 · 2 + puluh(십) | 20
+e N | dua puluh | 20
+e N | Dua puluh ribu. | 2만 루피아요.
+w dua puluh lima | 25 · 20 + 5 | 25
+e N | dua puluh lima | 25
+e N | Kamar nomor dua puluh lima. | 25호실이요.
+w sembilan puluh sembilan | 99 | 99
+e N | sembilan puluh sembilan | 99
+e N | Harganya sembilan puluh sembilan ribu. | 9만 9천 루피아예요.
+t • 11–19: 숫자 + belas (tiga belas 13). 20–90: 숫자 + puluh (tiga puluh 30). 그 사이: tiga puluh tiga(33).
+t • 1은 se-로 붙어요: sebelas(11), sepuluh(10), seratus(100). satu belas나 satu puluh라고 하지 않아요.
+
+@ 2-03-02 | 큰 숫자 쓰기와 읽기 | ratus(백), ribu(천), juta(백만)로 큰 수를 읽어요. 숫자를 쓸 때 천 단위는 점(.)으로 나눠요.
+w seratus | 100 | 100
+e N | seratus | 100
+e N | Seratus meter lagi. | 100미터 더 가요.
+w seribu | 1,000 · 1.000으로 써요 | 1,000
+e N | seribu | 1,000
+e N | Parkirnya dua ribu. | 주차비는 2천 루피아예요.
+w Rp50.000 | 5만 루피아 · lima puluh ribu | 5만 루피아
+e N | lima puluh ribu rupiah | 5만 루피아
+e N | Ongkosnya lima puluh ribu rupiah. | 요금은 5만 루피아예요.
+w satu juta | 1,000,000 | 100만
+e N | satu juta | 100만
+e N | Tiketnya satu juta dua ratus ribu. | 표는 120만 루피아예요.
+w koma | 소수점 · 쉼표(,)로 써요 | 점(소수)
+e N | dua koma lima | 2.5
+e N | Beratnya satu koma lima kilo. | 무게는 1.5킬로예요.
+t • 우리와 반대로 천 단위에 점(.)을, 소수점에 쉼표(,)를 써요: 1.500 = 천오백, 1,5 = 일 점 오.
+t • 값표에 50rb, 50K라고 쓰면 lima puluh ribu(5만)예요. rb는 ribu의 줄임이에요.
+
+@ 2-03-03 | 줄임말과 간판 | 간판과 문자에서 자주 보는 줄임말이에요.
+w Jl. | jalan의 줄임 · 길, 도로 (주소에 써요) | 길
+e N | Jalan Sudirman | 수디르만 길
+e N | Hotelnya di Jalan Malioboro. | 호텔은 말리오보로 길에 있어요.
+w Rp | rupiah의 줄임 · 돈 | 루피아
+e N | rupiah | 루피아
+e N | Harganya sepuluh ribu rupiah. | 1만 루피아예요.
+w yg · dgn · tdk | yang · dengan · tidak (문자에서) | ~한 · ~와 · 아니다
+e N | yang | ~하는, ~인
+e N | Tidak apa-apa. | 괜찮아요.
+w WC · toilet | 화장실 · 간판에 Pria(남), Wanita(여) | 화장실
+e N | WC pria di kiri. | 남자 화장실은 왼쪽이에요.
+e N | Toilet wanita di kanan. | 여자 화장실은 오른쪽이에요.
+w buka · tutup | 영업 중 · 닫음 (가게 문 표지) | 열림·닫힘
+e N | buka | 열다
+e N | Maaf, toko tutup. | 죄송해요, 가게 문 닫았어요.
+t • 주소의 Jl.는 길(jalan), Gg.는 골목(gang), No.는 번지예요. 운전기사에게 주소를 보여 주면 잘 찾아가요.
+t • 문 앞의 dorong(도롱)은 '미세요', tarik(따릭)은 '당기세요'예요.
+
+@ 2-03-04 | 겹쳐 쓰는 말 | 같은 낱말을 두 번 써서 '여럿', '여기저기', '~하며 놀다' 같은 뜻을 더해요. 줄표(-)로 이어 써요.
+w anak-anak | 아이들 · 여럿 | 아이들
+e N | Anak-anak main di luar. | 아이들이 밖에서 놀아요.
+e N | Anak-anak, ayo makan. | 얘들아, 밥 먹자.
+w jalan-jalan | 돌아다니다, 놀러 가다 | 놀러 다니다
+e N | Kita jalan-jalan ke pasar. | 시장에 놀러 가요.
+e N | Hari Minggu jalan-jalan. | 일요일에는 놀러 다녀요.
+w pelan-pelan | 천천히 · 느낌을 부드럽게 | 천천히
+e N | Bicara pelan-pelan, ya. | 천천히 말해요.
+e N | Pelan-pelan saja. | 천천히 하세요.
+w hati-hati | 조심하다 | 조심해요
+e N | Hati-hati di jalan. | 조심히 가요.
+e N | Hati-hati, lantainya licin. | 조심해요, 바닥이 미끄러워요.
+w sayur-mayur | 여러 가지 채소 · 소리를 조금 바꿔 겹쳐요 | 여러 채소
+e N | Di pasar ada sayur-mayur. | 시장에 여러 가지 채소가 있어요.
+e N | Ibu beli sayur-mayur. | 어머니가 여러 채소를 사요.
+t • 복수형이 따로 없어서 여럿임을 나타낼 때 낱말을 겹쳐요. 그러나 숫자가 있으면 겹치지 않아요: dua anak(아이 둘).
+t • 옛 글에서는 2를 써서 anak2(아이들)처럼 줄여 쓰기도 했어요. 지금도 손글씨나 문자에서 볼 수 있어요.

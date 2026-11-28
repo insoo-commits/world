@@ -1,0 +1,261 @@
+# 기초회화 (5) 날씨·여가·약속
+@ 1-10-01 | 날씨 | 날씨를 말하는 말이에요. 적도의 나라라서 일 년 내내 덥고, 날마다 오후에 소나기가 오는 철이 있어요.
+w cuaca | 날씨 | 날씨
+e N | Cuaca hari ini bagus. | 오늘 날씨가 좋아요.
+e N | Bagaimana cuacanya di Korea? | 한국 날씨는 어때요?
+w panas | 덥다 | 더워요
+e N | Hari ini panas sekali. | 오늘 정말 더워요.
+e N | Siang hari sangat panas. | 낮에는 아주 더워요.
+w hujan | 비, 비가 오다 | 비가 와요
+e N | Sore ini mungkin hujan. | 오늘 오후에 비가 올지도 몰라요.
+e N | Hujannya deras sekali. | 비가 엄청 쏟아져요.
+w payung | 우산 | 우산
+e N | Bawa payung, ya. | 우산 챙겨요.
+e N | Saya lupa bawa payung. | 우산을 안 가져왔어요.
+w sejuk | 선선하다 · 산 위의 날씨 | 선선해요
+e N | Di gunung udaranya sejuk. | 산에는 공기가 선선해요.
+e N | Pagi-pagi sejuk sekali. | 아침 일찍은 아주 선선해요.
+w lembap | 습하다 | 습해요
+e N | Udaranya panas dan lembap. | 공기가 덥고 습해요.
+e N | Bajunya tidak kering karena lembap. | 습해서 옷이 안 말라요.
+w banjir | 홍수 | 홍수
+e N | Jalannya banjir. | 길이 물에 잠겼어요.
+e N | Kalau hujan deras, di sini sering banjir. | 비가 많이 오면 여기는 자주 물에 잠겨요.
+t • 낮 기온은 1년 내내 30도 안팎이에요. 산간 지방(반둥, 브로모, 디엥)은 밤에 꽤 추우니 겉옷을 챙기세요.
+t • 우기에는 오후에 갑자기 큰비가 와요. 비가 그칠 때까지 처마 밑에서 기다리는 건 아주 흔한 일이에요(nunggu hujan reda).
+d 인수 | Wah, panas sekali hari ini. | 와, 오늘 정말 덥네요.
+d 사리 | Ya. Tapi nanti sore hujan. | 네. 그런데 이따 오후에 비가 와요.
+d 인수 | Saya tidak bawa payung. | 우산을 안 가져왔어요.
+d 사리 | Pakai payung saya saja. | 제 우산 쓰세요.
+
+@ 1-10-02 | 건기와 우기 | 인도네시아는 사계절 대신 건기와 우기 두 철이 있어요.
+w musim | 철, 계절 | 철
+e N | Sekarang musim apa? | 지금 무슨 철이에요?
+e N | Di Indonesia ada dua musim. | 인도네시아에는 두 철이 있어요.
+w musim hujan | 우기 · 대개 11월~3월 | 우기
+e N | Musim hujan mulai bulan November. | 우기는 11월에 시작해요.
+e N | Musim hujan banyak nyamuk. | 우기에는 모기가 많아요.
+w musim kemarau | 건기 · 대개 5월~9월 | 건기
+e N | Musim kemarau cocok untuk wisata. | 건기는 여행하기 좋아요.
+e N | Musim kemarau air sumur kering. | 건기에는 우물물이 말라요.
+w kering | 마르다, 건조하다 | 말라요
+e N | Sawahnya kering. | 논이 말랐어요.
+e N | Bajunya sudah kering. | 옷이 다 말랐어요.
+w basah | 젖다 | 젖었어요
+e N | Baju saya basah kena hujan. | 비 맞아서 옷이 젖었어요.
+e N | Jalannya basah dan licin. | 길이 젖어서 미끄러워요.
+w matahari | 해 · mata(눈) + hari(날), '날의 눈' | 해
+e N | Mataharinya terik. | 햇볕이 따가워요.
+e N | Matahari terbit jam enam. | 해는 여섯 시에 떠요.
+w angin | 바람 | 바람
+e N | Anginnya kencang. | 바람이 세요.
+e N | Di pantai banyak angin. | 바닷가에는 바람이 많이 불어요.
+t • 우리의 봄·여름·가을·겨울은 musim semi, musim panas, musim gugur, musim dingin이에요. 한국에서 눈(salju)을 보고 싶어 하는 사람이 많아요.
+t • 해는 거의 1년 내내 6시쯤 뜨고 6시쯤 져요. 적도 가까이라 낮 길이가 별로 안 바뀌어요.
+d 부디 | Di Korea ada salju? | 한국에는 눈이 와요?
+d 인수 | Ada, di musim dingin. Di sini kapan musim hujan? | 와요, 겨울에요. 여기는 우기가 언제예요?
+d 부디 | Dari November sampai Maret. | 11월부터 3월까지요.
+d 인수 | Jadi sekarang musim kemarau. | 그럼 지금은 건기네요.
+
+@ 1-11-01 | 취미 | 좋아하는 일과 시간이 있을 때 하는 일을 말하는 말이에요.
+w hobi | 취미 | 취미
+e N | Hobi Anda apa? | 취미가 뭐예요?
+e N | Hobi saya membaca. | 제 취미는 독서예요.
+w suka | 좋아하다 | 좋아해요
+e N | Saya suka musik. | 저는 음악을 좋아해요.
+e N | Anda suka masak? | 요리 좋아해요?
+w nonton | 보다(영화·TV) · 글로는 menonton | 봐요
+e N | Saya suka nonton film. | 영화 보는 걸 좋아해요.
+e N | Kita nonton bola bersama. | 같이 축구 경기를 봐요.
+w nyanyi | 노래하다 · 글로는 menyanyi | 노래해요
+e N | Ayo nyanyi bersama. | 같이 노래해요.
+e N | Dia pintar nyanyi. | 그 사람은 노래를 잘해요.
+w main gitar | 기타를 치다 · 악기는 main(놀다)으로 말해요 | 기타 쳐요
+e N | Saya bisa main gitar. | 저는 기타를 칠 줄 알아요.
+e N | Anak-anak suka main gitar. | 아이들은 기타 치는 걸 좋아해요.
+w foto | 사진, 사진 찍다 | 사진
+e N | Boleh foto bersama? | 같이 사진 찍어도 돼요?
+e N | Saya suka foto pemandangan. | 저는 풍경 사진 찍는 걸 좋아해요.
+w waktu luang | 남는 시간, 여가 | 여가
+e N | Waktu luang saya jalan-jalan. | 시간이 나면 산책해요.
+e N | Apa yang Anda lakukan di waktu luang? | 여가에는 뭐 하세요?
+t • 한국 드라마와 K-pop을 좋아하는 젊은이가 아주 많아요. Suka drama Korea?(한국 드라마 좋아해요?)는 좋은 대화 시작이에요.
+t • 사진을 함께 찍자는 부탁(Boleh foto?)을 자주 받아요. 아이를 찍을 때는 부모에게 먼저 물어보세요.
+d 사리 | Insu, hobinya apa? | 인수 씨, 취미가 뭐예요?
+d 인수 | Saya suka main gitar dan foto. | 기타 치고 사진 찍는 걸 좋아해요.
+d 사리 | Saya suka nonton drama Korea. | 저는 한국 드라마 보는 걸 좋아해요.
+d 인수 | Wah, drama apa? | 와, 무슨 드라마요?
+
+@ 1-11-02 | 운동 | 운동 이름과 잘하고 못하는 것을 말하는 법이에요. 배드민턴과 축구는 온 국민의 운동이에요.
+w olahraga | 운동 | 운동
+e N | Saya olahraga setiap pagi. | 저는 매일 아침 운동해요.
+e N | Olahraga apa yang Anda suka? | 무슨 운동을 좋아해요?
+w sepak bola | 축구 · 말로는 bola | 축구
+e N | Anak-anak main sepak bola. | 아이들이 축구를 해요.
+e N | Ayo main bola sore ini. | 오늘 오후에 축구해요.
+w bulu tangkis | 배드민턴 · badminton이라고도 해요 | 배드민턴
+e N | Bulu tangkis sangat populer di Indonesia. | 인도네시아에서는 배드민턴이 아주 인기예요.
+e N | Kita main bulu tangkis di lapangan. | 운동장에서 배드민턴을 쳐요.
+w lari | 달리다 | 달려요
+e N | Saya lari pagi di taman. | 아침에 공원에서 달려요.
+e N | Jangan lari di sini. | 여기서 뛰지 마세요.
+w berenang | 수영하다 | 수영해요
+e N | Anda bisa berenang? | 수영할 줄 알아요?
+e N | Kami berenang di pantai. | 우리는 바닷가에서 수영해요.
+w menang | 이기다 | 이겨요
+e N | Tim kami menang! | 우리 팀이 이겼어요!
+e N | Siapa yang menang? | 누가 이겼어요?
+w kalah | 지다 | 져요
+e N | Kami kalah satu nol. | 우리가 1대 0으로 졌어요.
+e N | Tidak apa-apa kalah. | 져도 괜찮아요.
+t • 배드민턴은 인도네시아가 세계 정상급인 운동이라 동네마다 경기장이 있어요. 함께 치자고 하면 금방 친해져요.
+t • 일요일 아침에는 큰 도시 큰길을 막고 걷고 달리는 차 없는 날(Car Free Day)이 열려요.
+d 부디 | Insu bisa main bulu tangkis? | 인수 씨는 배드민턴 칠 줄 알아요?
+d 인수 | Sedikit. Saya lebih suka sepak bola. | 조금요. 저는 축구를 더 좋아해요.
+d 부디 | Sore ini anak-anak main bola. Ikut, ya. | 오늘 오후에 아이들이 축구해요. 같이 해요.
+d 인수 | Oke, saya ikut! | 좋아요, 할게요!
+
+@ 1-11-03 | 여행 | 여행 가고 구경할 때 쓰는 말이에요. 발리, 족자카르타, 롬복처럼 가 볼 곳이 많아요.
+w jalan-jalan | 여행하다, 돌아다니다 | 놀러 다녀요
+e N | Saya mau jalan-jalan ke Bali. | 발리에 놀러 가고 싶어요.
+e N | Kita jalan-jalan di kota. | 시내를 돌아다녀요.
+w liburan | 휴가, 방학 | 휴가
+e N | Liburan nanti saya ke Lombok. | 이번 휴가 때 롬복에 가요.
+e N | Anak-anak sedang liburan sekolah. | 아이들은 방학이에요.
+w pantai | 바닷가, 해변 | 해변
+e N | Pantainya indah sekali. | 해변이 정말 아름다워요.
+e N | Kita ke pantai hari Minggu. | 일요일에 해변에 가요.
+w gunung | 산 · 화산도 gunung이에요 | 산
+e N | Saya mau naik gunung Bromo. | 브로모 산에 올라가고 싶어요.
+e N | Gunung itu masih aktif. | 그 산은 아직 활화산이에요.
+w pulau | 섬 · 인도네시아에는 섬이 만칠천 개가 넘어요 | 섬
+e N | Indonesia punya banyak pulau. | 인도네시아에는 섬이 많아요.
+e N | Pulau ini kecil tapi indah. | 이 섬은 작지만 아름다워요.
+w oleh-oleh | 여행 선물 | 선물
+e N | Saya beli oleh-oleh untuk keluarga. | 가족 줄 선물을 샀어요.
+e N | Ini oleh-oleh dari Korea. | 이건 한국에서 가져온 선물이에요.
+w pemandangan | 경치 | 경치
+e N | Pemandangannya bagus sekali. | 경치가 정말 좋아요.
+e N | Dari sini pemandangan sawah indah. | 여기서 보는 논 경치가 아름다워요.
+t • 여행에서 돌아올 때 이웃과 동료에게 oleh-oleh(올레올레)를 돌리는 문화가 있어요. 한국에서 갈 때도 작은 과자나 기념품을 챙겨 가면 좋아요.
+t • 화산에 오를 때는 아직 깜깜한 새벽에 출발해 해돋이를 보는 경우가 많아요. 산 위는 추우니 겉옷을 챙기세요.
+d 데위 | Liburan nanti mau ke mana? | 이번 휴가 때 어디 가요?
+d 인수 | Saya mau ke Yogyakarta, lihat Candi Borobudur. | 족자카르타에 가서 보로부두르 사원을 보고 싶어요.
+d 데위 | Bagus! Jangan lupa oleh-oleh, ya. | 좋아요! 선물 잊지 마요.
+d 인수 | Tentu. Saya belikan bakpia. | 물론이죠. 박삐아 사다 줄게요.
+
+@ 1-12-01 | 약속 정하기 | 만날 때와 곳을 정하는 말이에요.
+w janji | 약속 | 약속
+e N | Saya ada janji jam tiga. | 세 시에 약속이 있어요.
+e N | Jangan lupa janjinya. | 약속 잊지 마세요.
+w ketemu | 만나다 · 글로는 bertemu | 만나요
+e N | Kita ketemu di mana? | 우리 어디서 만나요?
+e N | Ketemu besok, ya. | 내일 만나요.
+w bisa | 할 수 있다, 시간이 되다 | 돼요
+e N | Besok bisa? | 내일 돼요?
+e N | Maaf, hari ini tidak bisa. | 미안해요, 오늘은 안 돼요.
+w kosong | 비다, 한가하다 | 시간 있어요
+e N | Hari Sabtu kosong? | 토요일에 시간 있어요?
+e N | Saya kosong sore ini. | 오늘 오후에 시간 있어요.
+w jemput | 데리러 가다 | 데리러 가요
+e N | Saya jemput jam tujuh. | 일곱 시에 데리러 갈게요.
+e N | Bisa jemput saya di hotel? | 호텔로 데리러 와 줄 수 있어요?
+w tunggu | 기다리다 | 기다려요
+e N | Saya tunggu di depan. | 앞에서 기다릴게요.
+e N | Maaf sudah menunggu lama. | 오래 기다리게 해서 미안해요.
+w tepat waktu | 제시간에 · tepat = 정확하다 | 제시간에
+e N | Tolong datang tepat waktu. | 제시간에 와 주세요.
+e N | Acaranya mulai tepat waktu. | 행사는 제시간에 시작해요.
+t • 약속을 정할 때 시간과 곳을 다시 확인하세요: Jadi, jam tujuh di depan masjid, ya?(그럼 일곱 시에 모스크 앞이죠?)
+t • 친구 사이에서는 ketemu(끄뜨무)를 많이 쓰고, 공손하게 말할 때는 bertemu(브르뜨무)를 써요.
+d 사리 | Insu, hari Sabtu kosong? | 인수 씨, 토요일에 시간 있어요?
+d 인수 | Kosong. Ada apa? | 있어요. 무슨 일이에요?
+d 사리 | Kita jalan-jalan ke kota. Saya jemput jam sembilan. | 시내에 놀러 가요. 아홉 시에 데리러 갈게요.
+d 인수 | Oke. Saya tunggu di depan rumah. | 좋아요. 집 앞에서 기다릴게요.
+
+@ 1-12-02 | 초대와 방문 | 집에 초대받아 찾아갈 때 쓰는 말이에요. 인도네시아 사람들은 손님 대접을 아주 소중히 여겨요.
+w undang | 초대하다 · undangan(초대장) | 초대해요
+e N | Saya mau undang Anda makan malam. | 저녁 식사에 초대하고 싶어요.
+e N | Terima kasih sudah mengundang saya. | 초대해 주셔서 고마워요.
+w mampir | 들르다 | 들러요
+e N | Mampir ke rumah, ya. | 집에 들러요.
+e N | Saya mampir sebentar. | 잠깐 들를게요.
+w silakan masuk | 들어오세요 · silakan = 하세요(권유) | 들어오세요
+e N | Silakan masuk, Mas. | 들어오세요.
+e N | Silakan duduk. | 앉으세요.
+w tamu | 손님 | 손님
+e N | Hari ini ada tamu dari Korea. | 오늘 한국에서 손님이 와요.
+e N | Tamu harus makan dulu. | 손님이 먼저 드셔야죠.
+w silakan dimakan | 드세요 · 음식을 권할 때 | 드세요
+e N | Silakan dimakan, jangan malu-malu. | 드세요, 부끄러워하지 말고요.
+e N | Silakan diminum tehnya. | 차 드세요.
+w repot | 번거롭다, 수고하다 | 번거로워요
+e N | Jangan repot-repot, Bu. | 번거롭게 하지 마세요.
+e N | Maaf merepotkan. | 번거롭게 해서 미안해요.
+w pamit | 작별 인사를 하다, 간다고 말하다 | 가 볼게요
+e N | Saya pamit dulu, ya. | 저 먼저 가 볼게요.
+e N | Sudah malam, kami pamit. | 늦었으니 가 볼게요.
+t • 집에 가면 대개 단 차와 과자가 나와요. 권하면 조금이라도 먹고 마시는 게 예의예요. 오른손으로 받아요.
+t • 떠날 때는 갑자기 일어나지 말고 Saya pamit dulu(사야 빠밋 둘루)라고 먼저 말한 다음 인사하고 나와요.
+d 집주인 | Silakan masuk, Mas Insu. Silakan duduk. | 들어와요, 인수 씨. 앉으세요.
+d 인수 | Terima kasih sudah mengundang saya. Ini sedikit oleh-oleh. | 초대해 주셔서 고마워요. 작은 선물이에요.
+d 집주인 | Aduh, jangan repot-repot. Silakan diminum tehnya. | 어머, 이런 거 안 해도 되는데요. 차 드세요.
+d 인수 | Terima kasih, Bu. | 고맙습니다.
+
+@ 1-12-03 | 거절과 변경 | 약속을 거절하거나 바꿀 때 쓰는 말이에요. 딱 잘라 '안 돼요'라고 하기보다 부드럽게 말해요.
+w tidak bisa | 안 돼요, 할 수 없어요 · 앞에 Maaf를 붙여 부드럽게 | 안 돼요
+e N | Maaf, hari ini saya tidak bisa. | 미안해요, 오늘은 안 돼요.
+e N | Maaf, saya tidak bisa datang. | 미안해요, 못 가요.
+w lain kali | 다음에 | 다음에
+e N | Lain kali saja, ya. | 다음에 해요.
+e N | Lain kali saya pasti datang. | 다음에는 꼭 갈게요.
+w sibuk | 바쁘다 | 바빠요
+e N | Saya sedang sibuk. | 지금 바빠요.
+e N | Minggu ini saya sibuk sekali. | 이번 주는 정말 바빠요.
+w ganti | 바꾸다 | 바꿔요
+e N | Boleh ganti jamnya? | 시간을 바꿔도 돼요?
+e N | Kita ganti hari Senin saja. | 월요일로 바꿔요.
+w batal | 취소되다 | 취소돼요
+e N | Acaranya batal karena hujan. | 비 때문에 행사가 취소됐어요.
+e N | Maaf, janjinya batal. | 미안해요, 약속이 취소됐어요.
+w mungkin | 아마, 어쩌면 | 아마
+e N | Mungkin besok saya bisa. | 아마 내일은 될 거예요.
+e N | Mungkin saya terlambat sedikit. | 조금 늦을 수도 있어요.
+w kabari | 알려 주다 · kabar(소식)에서 | 알려 줘요
+e N | Nanti saya kabari. | 나중에 알려 줄게요.
+e N | Tolong kabari saya, ya. | 저한테 알려 줘요.
+t • 인도네시아에서는 거절할 때 Belum bisa(아직 안 돼요), Lihat nanti(나중에 봐요)처럼 돌려 말하는 일이 많아요. Insya Allah(인샤알라, 신이 원하시면)라고 하면 확실하지 않다는 뜻일 때도 있어요.
+t • 약속을 바꿀 때는 미리 왓츠앱으로 Maaf, … 하고 이유를 짧게 알려 주면 좋아요.
+d 부디 | Malam ini kita makan bersama? | 오늘 밤에 같이 밥 먹을래요?
+d 인수 | Maaf, malam ini saya tidak bisa. Saya sibuk. | 미안해요, 오늘 밤은 안 돼요. 바빠요.
+d 부디 | Tidak apa-apa. Lain kali saja. | 괜찮아요. 다음에 해요.
+d 인수 | Besok bisa? Nanti saya kabari. | 내일은 돼요? 나중에 알려 줄게요.
+
+@ 1-12-04 | 결혼식과 장례 | 기쁜 일과 슬픈 일에 쓰는 말이에요. 결혼식에는 동네 사람 모두가 오기도 해요.
+w pernikahan | 결혼식 · nikah = 결혼 | 결혼식
+e N | Minggu depan ada pernikahan di desa. | 다음 주에 마을에서 결혼식이 있어요.
+e N | Saya diundang ke pernikahan teman. | 친구 결혼식에 초대받았어요.
+w selamat | 축하해요 · 인사말 앞에도 붙어요 | 축하해요
+e N | Selamat atas pernikahannya! | 결혼 축하해요!
+e N | Selamat ulang tahun! | 생일 축하해요!
+w pengantin | 신랑·신부 | 신랑신부
+e N | Pengantinnya cantik sekali. | 신부가 정말 예뻐요.
+e N | Kita foto dengan pengantin. | 신랑신부와 사진 찍어요.
+w amplop | 봉투 · 축의금·조의금을 넣어요 | 봉투
+e N | Masukkan uang ke dalam amplop. | 봉투에 돈을 넣어요.
+e N | Amplopnya ditaruh di kotak. | 봉투는 상자에 넣어요.
+w meninggal | 돌아가시다 | 돌아가셨어요
+e N | Kakeknya meninggal kemarin. | 그분 할아버지가 어제 돌아가셨어요.
+e N | Kapan beliau meninggal? | 언제 돌아가셨어요?
+w turut berduka cita | 삼가 조의를 표해요 | 삼가 조의를 표해요
+e N | Saya turut berduka cita. | 삼가 조의를 표해요.
+e N | Turut berduka cita atas meninggalnya ayah Anda. | 아버님이 돌아가셔서 삼가 조의를 표해요.
+w doa | 기도, 축복의 말 | 기도
+e N | Doa kami untuk keluarga. | 가족 분들을 위해 기도해요.
+e N | Terima kasih atas doanya. | 기도해 주셔서 고마워요.
+t • 결혼식(resepsi)에는 많게는 수백 명이 와서 식사를 하고 신랑신부와 사진을 찍고 돌아가요. 축의금은 봉투에 넣어 입구의 상자에 넣어요.
+t • 이슬람식 장례는 돌아가신 날 바로 치르는 경우가 많아요. 조문할 때는 어두운 색 옷을 입고 짧게 위로해요.
+d 데위 | Hari Sabtu ada pernikahan adik saya. Datang, ya. | 토요일에 제 동생 결혼식이 있어요. 와요.
+d 인수 | Wah, selamat! Saya pasti datang. | 와, 축하해요! 꼭 갈게요.
+d 데위 | Pakai batik saja. | 바틱 입고 오세요.
+d 인수 | Baik. Acaranya jam berapa? | 알겠어요. 몇 시예요?

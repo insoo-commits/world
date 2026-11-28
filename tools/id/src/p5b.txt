@@ -1,0 +1,396 @@
+# 기초회화 (2) 숫자·때·음식
+@ 1-03-01 | 숫자 1–10 | 물건을 세고 값을 말할 때 쓰는 숫자예요. 인도네시아 숫자는 규칙이 쉬워서 1–10만 알면 큰 수도 금방 만들어요.
+w satu | 하나, 1 | 1
+e N | Satu kopi, ya. | 커피 하나요.
+e N | Saya cuma punya satu tas. | 저는 가방이 하나뿐이에요.
+w dua | 둘, 2 | 2
+e N | Dua orang. | 두 명이에요.
+e N | Minta dua botol air. | 물 두 병 주세요.
+w tiga | 셋, 3 | 3
+e N | Tiga hari lagi. | 사흘 남았어요.
+e N | Anak saya tiga. | 제 아이는 셋이에요.
+w empat | 넷, 4 | 4
+e N | Kamar nomor empat. | 4호실이에요.
+e N | Kami berempat. | 우리는 네 명이에요.
+w lima | 다섯, 5 | 5
+e N | Lima menit lagi. | 5분 뒤에요.
+e N | Harganya lima ribu. | 5천 루피아예요.
+w enam · tujuh | 여섯 · 일곱 | 6·7
+e N | Jam enam pagi. | 아침 6시요.
+e N | Seminggu ada tujuh hari. | 일주일은 7일이에요.
+w delapan · sembilan | 여덟 · 아홉 | 8·9
+e N | Delapan orang anak. | 아이 여덟 명이요.
+e N | Kita mulai jam sembilan. | 9시에 시작해요.
+w sepuluh | 열, 10 | 10
+e N | Sepuluh ribu rupiah. | 1만 루피아요.
+e N | Tunggu sepuluh menit. | 10분 기다리세요.
+t • 10은 se(하나)+puluh(십)이에요. 20은 dua puluh, 30은 tiga puluh, 11–19는 belas를 붙여요: sebelas(11), dua belas(12).
+t • '하나'는 낱말 앞에서 se-로 줄어요: sepuluh(10), seratus(100), seribu(1,000), sebentar(잠깐).
+d 상인 | Mau beli berapa? | 몇 개 사실래요?
+d 인수 | Tiga, Bu. | 세 개요.
+d 상인 | Tiga, ya. Sepuluh ribu. | 세 개요. 1만 루피아예요.
+d 인수 | Ini uangnya. Terima kasih. | 여기 돈이요. 고마워요.
+
+@ 1-03-02 | 큰 숫자와 돈 | 인도네시아 돈 루피아(rupiah)로 값을 말하는 법이에요. 단위가 커서 ribu(천)를 가장 많이 써요.
+w puluh | 십(10, 20, 30…) | ~십
+e N | Dua puluh ribu. | 2만 루피아요.
+e N | Umurnya lima puluh tahun. | 그분은 쉰 살이에요.
+w ratus | 백 | 백
+e N | Seratus ribu rupiah. | 10만 루피아요.
+e N | Lima ratus meter dari sini. | 여기서 500미터예요.
+w ribu | 천 · 값을 말할 때 가장 많이 써요 | 천
+e N | Harganya lima belas ribu. | 1만 5천 루피아예요.
+e N | Ongkosnya dua puluh ribu. | 요금은 2만 루피아예요.
+w juta | 백만 | 백만
+e N | Satu juta rupiah. | 100만 루피아요.
+e N | Gajinya tiga juta sebulan. | 월급이 한 달에 300만 루피아예요.
+w rupiah | 루피아 · 인도네시아 돈 (Rp) | 루피아
+e N | Berapa rupiah? | 몇 루피아예요?
+e N | Saya mau tukar ke rupiah. | 루피아로 바꾸고 싶어요.
+w uang | 돈 | 돈
+e N | Saya tidak bawa uang. | 돈을 안 가져왔어요.
+e N | Uangnya kurang. | 돈이 모자라요.
+w kembalian | 거스름돈 | 거스름돈
+e N | Ini kembaliannya. | 여기 거스름돈이요.
+e N | Maaf, tidak ada kembalian. | 죄송해요, 거스름돈이 없어요.
+t • 1만 원은 대략 11만~12만 루피아예요. 0이 많아서 시장에서는 ribu를 빼고 lima belas(15 = 1만 5천)라고만 말하기도 해요.
+t • 숫자를 쓸 때 천 단위에 쉼표가 아니라 점을 찍어요: Rp15.000 = 1만 5천 루피아.
+d 인수 | Berapa harga tas ini? | 이 가방 얼마예요?
+d 상인 | Seratus lima puluh ribu. | 15만 루피아예요.
+d 인수 | Wah, mahal. Seratus ribu boleh? | 와, 비싸요. 10만 루피아 돼요?
+d 상인 | Seratus dua puluh ribu saja. | 12만 루피아만 주세요.
+
+@ 1-03-03 | 날짜와 요일 | 날짜와 요일을 말하는 법이에요. 요일 이름은 아랍어와 포르투갈어에서 왔어요.
+w hari | 날, 요일 | 날
+e N | Hari ini hari apa? | 오늘 무슨 요일이에요?
+e N | Setiap hari saya belajar. | 저는 매일 공부해요.
+w Senin · Selasa | 월요일 · 화요일 | 월·화요일
+e N | Hari Senin saya mulai kerja. | 월요일에 일을 시작해요.
+e N | Hari Selasa kita ke sekolah. | 화요일에 학교에 가요.
+w Rabu · Kamis | 수요일 · 목요일 | 수·목요일
+e N | Rapatnya hari Rabu. | 회의는 수요일이에요.
+e N | Hari Kamis pasar buka. | 목요일에 장이 서요.
+w Jumat | 금요일 · 낮에 이슬람 예배가 있어요 | 금요일
+e N | Hari Jumat siang kantor tutup sebentar. | 금요일 낮에는 사무실이 잠깐 문을 닫아요.
+e N | Jumat ini saya pulang. | 이번 금요일에 돌아가요.
+w Sabtu · Minggu | 토요일 · 일요일 · minggu는 '주'라는 뜻도 있어요 | 토·일요일
+e N | Hari Minggu kita libur. | 일요일에는 쉬어요.
+e N | Sabtu depan ada acara. | 다음 토요일에 행사가 있어요.
+w tanggal | 날짜, ~일 | 날짜
+e N | Hari ini tanggal berapa? | 오늘 며칠이에요?
+e N | Tanggal dua puluh Agustus. | 8월 20일이에요.
+w bulan | 달, 월 | 달
+e N | Bulan depan saya ke Bali. | 다음 달에 발리에 가요.
+e N | Saya di sini tiga bulan. | 여기에 석 달 있어요.
+t • 날짜는 '일 + 월 + 년' 순서예요: tanggal 17 Agustus 1945(1945년 8월 17일, 독립기념일).
+t • 달 이름은 영어와 비슷해요: Januari, Februari, Maret, April, Mei, Juni, Juli, Agustus, September, Oktober, November, Desember.
+d 부디 | Kapan Insu pulang ke Korea? | 인수 씨는 언제 한국에 돌아가요?
+d 인수 | Tanggal sepuluh bulan depan. | 다음 달 10일이요.
+d 부디 | Hari apa? | 무슨 요일이에요?
+d 인수 | Hari Sabtu. | 토요일이에요.
+
+@ 1-03-04 | 오늘·내일·어제 | 오늘을 기준으로 때를 말하는 말이에요.
+w hari ini | 오늘 | 오늘
+e N | Hari ini panas sekali. | 오늘 정말 더워요.
+e N | Hari ini saya libur. | 오늘 저는 쉬어요.
+w besok | 내일 | 내일
+e N | Besok kita ke desa. | 내일 우리 마을에 가요.
+e N | Sampai besok! | 내일 봐요!
+w kemarin | 어제 | 어제
+e N | Kemarin hujan deras. | 어제 비가 많이 왔어요.
+e N | Saya datang kemarin. | 어제 왔어요.
+w sekarang | 지금 | 지금
+e N | Sekarang jam berapa? | 지금 몇 시예요?
+e N | Saya sibuk sekarang. | 지금 바빠요.
+w nanti | 이따가, 나중에 | 이따가
+e N | Nanti saya telepon. | 이따가 전화할게요.
+e N | Sampai nanti. | 이따 봐요.
+w minggu depan | 다음 주 · depan = 앞, 다음 | 다음 주
+e N | Minggu depan saya pulang. | 다음 주에 돌아가요.
+e N | Tahun depan saya datang lagi. | 내년에 또 올게요.
+w tadi | 아까 | 아까
+e N | Tadi pagi saya ke pasar. | 오늘 아침에 시장에 갔어요.
+e N | Tadi dia mencari Anda. | 아까 그분이 당신을 찾았어요.
+t • '다음'은 depan(앞), '지난'은 lalu(지난)예요: minggu lalu(지난주), tahun lalu(작년).
+t • nanti는 '곧'일 수도 '한참 뒤'일 수도 있어요. 약속은 nanti 대신 시간을 정해 두는 게 좋아요.
+d 데위 | Besok Insu ke mana? | 내일 인수 씨는 어디 가요?
+d 인수 | Besok saya ke sekolah. Kemarin saya sudah ke klinik. | 내일은 학교에 가요. 어제 진료소에 다녀왔어요.
+d 데위 | Nanti sore kita makan bersama? | 이따 오후에 같이 밥 먹을래요?
+d 인수 | Boleh, sampai nanti. | 좋아요, 이따 봐요.
+
+@ 1-03-05 | 시각 | 몇 시인지 말하는 법이에요. 숫자 앞에 jam(시)을 붙이고, 뒤에 pagi·siang·sore·malam으로 때를 나눠요.
+w jam berapa? | 몇 시예요? · jam = 시, 시계 | 몇 시예요?
+e N | Sekarang jam berapa? | 지금 몇 시예요?
+e N | Jam berapa kita berangkat? | 몇 시에 출발해요?
+w jam | ~시 · 숫자 앞에 와요 | ~시
+e N | Sekarang jam tiga. | 지금 세 시예요.
+e N | Jam delapan pagi. | 아침 여덟 시요.
+w setengah | 반, ~시 반 · 다음 시각 앞에 붙여요 | 반
+e N | Jam setengah tujuh. | 여섯 시 반이에요.
+e N | Setengah jam lagi. | 30분 뒤에요.
+w menit | 분 | 분
+e N | Jam dua lewat sepuluh menit. | 두 시 10분이에요.
+e N | Tunggu lima menit. | 5분 기다리세요.
+w pagi · siang | 아침 · 낮(11시~3시) | 아침·낮
+e N | Jam enam pagi kita bangun. | 아침 여섯 시에 일어나요.
+e N | Jam satu siang kita makan. | 낮 한 시에 밥 먹어요.
+w sore · malam | 오후(3시~6시) · 저녁·밤 | 오후·밤
+e N | Jam empat sore saya pulang. | 오후 네 시에 돌아가요.
+e N | Jam sembilan malam saya tidur. | 밤 아홉 시에 자요.
+w terlambat | 늦다 | 늦었어요
+e N | Maaf, saya terlambat. | 늦어서 미안해요.
+e N | Busnya terlambat. | 버스가 늦어요.
+t • setengah tujuh는 '일곱 시를 향한 반', 곧 6시 반이에요. 한국어와 반대라 헷갈리기 쉬워요.
+t • 인도네시아에는 시간대가 셋이에요: WIB(자카르타, 한국보다 2시간 늦음), WITA(발리), WIT(파푸아).
+t • 약속 시간에 조금 늦는 것을 jam karet(잠 까렛, 고무줄 시간)이라고 농담처럼 말해요.
+d 인수 | Jam berapa kita mulai? | 몇 시에 시작해요?
+d 부디 | Jam setengah delapan pagi. | 아침 일곱 시 반이요.
+d 인수 | Selesai jam berapa? | 몇 시에 끝나요?
+d 부디 | Jam empat sore. | 오후 네 시요.
+
+@ 1-03-06 | 하루 일과 | 아침부터 밤까지 하는 일을 말하는 말이에요.
+w bangun | 일어나다 | 일어나요
+e N | Saya bangun jam lima. | 저는 다섯 시에 일어나요.
+e N | Ayo bangun, sudah pagi. | 일어나요, 아침이에요.
+w mandi | 씻다, 샤워하다 | 씻어요
+e N | Saya mandi dulu. | 먼저 씻을게요.
+e N | Di sini orang mandi dua kali sehari. | 여기 사람들은 하루에 두 번 씻어요.
+w sarapan | 아침밥, 아침을 먹다 | 아침 먹어요
+e N | Sudah sarapan? | 아침 먹었어요?
+e N | Sarapan kami nasi goreng. | 우리 아침은 볶음밥이에요.
+w berangkat | 출발하다, 나가다 | 출발해요
+e N | Jam tujuh saya berangkat kerja. | 일곱 시에 일하러 나가요.
+e N | Ayo berangkat sekarang. | 지금 출발해요.
+w kerja | 일하다, 일 | 일해요
+e N | Saya kerja di sekolah. | 저는 학교에서 일해요.
+e N | Hari ini banyak kerja. | 오늘은 일이 많아요.
+w pulang | 집에 돌아가다 | 집에 가요
+e N | Jam berapa pulang? | 몇 시에 집에 가요?
+e N | Saya pulang dulu, ya. | 저 먼저 들어갈게요.
+w istirahat | 쉬다 | 쉬어요
+e N | Mari istirahat sebentar. | 잠깐 쉬어요.
+e N | Hari Minggu saya istirahat di rumah. | 일요일에는 집에서 쉬어요.
+w tidur | 자다 | 자요
+e N | Saya tidur jam sepuluh. | 저는 열 시에 자요.
+e N | Selamat tidur. | 잘 자요.
+t • 하루에 두 번 mandi(만디)하는 게 보통이에요. 시골 집 욕실에는 물을 받아 둔 통(bak mandi)과 바가지(gayung)가 있어요. 통 안에 들어가지 말고 바가지로 물을 떠서 끼얹어요.
+t • Pulang dulu(뿔랑 둘루)는 '먼저 들어가 볼게요'라는 작별 인사로 많이 써요.
+d 사리 | Insu biasanya bangun jam berapa? | 인수 씨는 보통 몇 시에 일어나요?
+d 인수 | Jam lima. Lalu mandi dan sarapan. | 다섯 시요. 그다음 씻고 아침 먹어요.
+d 사리 | Pulang kerja jam berapa? | 일 마치고 몇 시에 돌아와요?
+d 인수 | Jam lima sore, lalu istirahat. | 오후 다섯 시요, 그리고 쉬어요.
+
+@ 1-04-01 | 식당·주문 | 인도네시아 식당(warung, rumah makan)에서 직원을 부르고 주문하고 계산할 때 쓰는 말이에요.
+w menu | 메뉴 | 메뉴
+e N | Boleh lihat menunya? | 메뉴 좀 볼 수 있어요?
+e N | Ada menu bahasa Inggris? | 영어 메뉴 있어요?
+e N | Di menu ada ikan? | 메뉴에 생선 있어요?
+w pesan | 주문하다 · 메시지라는 뜻도 있어요 | 주문하다
+e N | Mbak, saya mau pesan. | 저기요, 주문할게요.
+e N | Mau pesan apa? | 뭐 주문하시겠어요?
+e N | Saya pesan nasi goreng satu. | 볶음밥 하나 주문할게요.
+w nasi | 밥 · 인도네시아 사람의 주식 | 밥
+e N | Tambah nasi satu lagi. | 밥 하나 더 주세요.
+e N | Saya mau nasi dan sayur. | 밥이랑 채소 주세요.
+e N | Belum makan nasi, belum makan. | 밥을 안 먹으면 먹은 게 아니래요.
+w air putih | 물 · 맹물(마시는 물) | 물
+e N | Minta air putih, ya. | 물 좀 주세요.
+e N | Air putihnya dingin atau biasa? | 물은 차가운 걸로요, 미지근한 걸로요?
+e N | Ada air mineral? | 생수 있어요?
+w pedas | 맵다 · 고추 양념은 sambal | 매워요
+e N | Ini pedas tidak? | 이거 매워요?
+e N | Jangan terlalu pedas. | 너무 맵지 않게 해 주세요.
+e N | Saya tidak bisa makan pedas. | 매운 걸 못 먹어요.
+w enak | 맛있다 · enak sekali(정말 맛있어요) | 맛있어요
+e N | Makanannya enak sekali. | 음식이 정말 맛있어요.
+e N | Sate di sini enak. | 여기 사테가 맛있어요.
+e N | Ibu masak enak sekali! | 요리를 정말 잘하시네요!
+w bungkus | 포장하다 · 싸다 | 포장
+e N | Dibungkus, ya. | 포장해 주세요.
+e N | Makan di sini atau bungkus? | 드시고 가세요, 포장하세요?
+e N | Sisanya boleh dibungkus? | 남은 거 포장돼요?
+w bayar | 돈을 내다, 계산하다 | 계산
+e N | Mbak, saya mau bayar. | 저기요, 계산할게요.
+e N | Bayar di kasir, ya. | 계산대에서 내세요.
+e N | Semuanya berapa? | 모두 얼마예요?
+t • 직원을 부를 때는 젊은 여자에게 Mbak(음박), 남자에게 Mas(마스)라고 해요. 손을 들고 손바닥을 아래로 향해 가볍게 불러요.
+t • 작은 식당(warung)에서는 진열된 반찬을 골라 밥에 얹는 nasi campur(나시 짬뿌르)가 흔해요. 먹은 만큼 계산해요.
+t • 맵지 않게 하려면 Tidak pakai sambal(띠닥 빠까이 삼발, 삼발 빼 주세요)이라고 하세요.
+d 직원 | Selamat siang, berapa orang? | 어서 오세요, 몇 분이세요?
+d 인수 | Dua orang. Boleh lihat menunya? | 두 명이요. 메뉴 좀 볼 수 있어요?
+d 직원 | Ini menunya. Mau pesan apa? | 여기 메뉴요. 뭐 드릴까요?
+d 인수 | Nasi goreng dua, tidak pedas, dan air putih. | 볶음밥 두 개, 안 맵게요. 그리고 물이요.
+
+@ 1-04-02 | 인도네시아 음식 | 인도네시아 사람들이 매일 먹는 음식이에요. 섬마다 음식이 달라요.
+w nasi goreng | 볶음밥 · 인도네시아 대표 음식 | 볶음밥
+e N | Nasi goreng di sini murah dan enak. | 여기 볶음밥은 싸고 맛있어요.
+e N | Pagi-pagi saya makan nasi goreng. | 아침 일찍 볶음밥을 먹어요.
+w mi goreng | 볶음면 | 볶음면
+e N | Saya pesan mi goreng. | 볶음면 주문할게요.
+e N | Mi goreng pakai telur. | 볶음면에 달걀 넣어 주세요.
+w sate | 꼬치구이 · 땅콩 소스를 얹어 먹어요 | 꼬치구이
+e N | Sate ayam sepuluh tusuk. | 닭꼬치 열 개요.
+e N | Malam-malam enak makan sate. | 밤에 먹는 사테가 맛있어요.
+w soto | 국물 요리 · 닭고기 수프 | 수프
+e N | Soto ayam ini hangat sekali. | 이 소또 아얌은 아주 따뜻해요.
+e N | Ibu suka soto. | 어머니는 소또를 좋아하세요.
+w bakso | 고기완자 국수 | 완자 국수
+e N | Ada tukang bakso di depan. | 앞에 박소 장수가 있어요.
+e N | Baksonya pedas. | 박소가 매워요.
+w tempe · tahu | 템페(콩 발효 덩어리) · 두부 | 템페·두부
+e N | Saya suka tempe goreng. | 저는 템페 튀김을 좋아해요.
+e N | Tahu dan tempe murah. | 두부와 템페는 싸요.
+w gado-gado | 땅콩 소스 채소 샐러드 | 가도가도
+e N | Gado-gado tidak pakai daging. | 가도가도에는 고기가 안 들어가요.
+e N | Gado-gadonya satu, ya. | 가도가도 하나 주세요.
+t • 이슬람 신자가 많아서 대부분의 식당에서 돼지고기를 팔지 않아요. 할랄(halal) 표시를 흔히 볼 수 있어요. 발리는 힌두교 지역이라 돼지고기 요리(babi guling)도 있어요.
+t • 길에서 수레를 끌거나 두드리며 다니는 음식 장수를 tukang(뚜깡)이라고 해요: tukang bakso(박소 장수).
+d 데위 | Insu suka makanan Indonesia? | 인수 씨는 인도네시아 음식 좋아해요?
+d 인수 | Suka sekali. Saya paling suka sate. | 아주 좋아해요. 사테를 제일 좋아해요.
+d 데위 | Sudah coba gado-gado? | 가도가도 먹어 봤어요?
+d 인수 | Belum. Nanti saya coba. | 아직이요. 나중에 먹어 볼게요.
+
+@ 1-04-03 | 마실 것과 간식 | 마실 것과 간단히 먹는 것의 이름이에요. 차와 커피는 대개 아주 달게 나와요.
+w teh | 차 · 홍차를 달게 마셔요 | 차
+e N | Teh manis satu. | 단 차 하나요.
+e N | Teh tawar, ya. | 설탕 없는 차 주세요.
+w kopi | 커피 | 커피
+e N | Mau kopi atau teh? | 커피 드릴까요, 차 드릴까요?
+e N | Kopi Indonesia terkenal. | 인도네시아 커피는 유명해요.
+w es | 얼음 · 차가운 음료 앞에 붙여요 | 얼음
+e N | Es teh manis satu. | 아이스티 하나요.
+e N | Tidak pakai es. | 얼음 빼 주세요.
+w jus | 과일 주스 | 주스
+e N | Jus alpukat enak sekali. | 아보카도 주스가 정말 맛있어요.
+e N | Jus jeruk tanpa gula. | 설탕 없이 오렌지 주스요.
+w susu | 우유 | 우유
+e N | Kopi susu satu. | 밀크커피 하나요.
+e N | Anak-anak minum susu. | 아이들이 우유를 마셔요.
+w kue | 과자, 떡, 케이크 | 과자·떡
+e N | Ini kue tradisional. | 이건 전통 과자예요.
+e N | Silakan makan kuenya. | 과자 드세요.
+w gorengan | 튀김 · 길에서 파는 간식 | 튀김
+e N | Gorengan ini murah. | 이 튀김은 싸요.
+e N | Pisang goreng enak sekali. | 바나나 튀김이 정말 맛있어요.
+t • 차와 커피를 주문하면 설탕이 듬뿍 들어가요. 달지 않게 마시려면 tawar(따와르, 맹맛)나 tanpa gula(딴빠 굴라, 설탕 없이), 조금만 달게는 sedikit gula예요.
+t • 시골에서는 얼음을 끓이지 않은 물로 만들 수도 있어요. 배가 약하면 Tidak pakai es(얼음 빼 주세요)라고 하세요.
+d 직원 | Mau minum apa? | 뭐 마실래요?
+d 인수 | Es teh, tapi jangan terlalu manis. | 아이스티요, 하지만 너무 달지 않게요.
+d 직원 | Ada lagi? | 더 필요하세요?
+d 인수 | Pisang goreng dua. | 바나나 튀김 두 개요.
+
+@ 1-04-04 | 맛 | 음식의 맛과 온도를 말하는 말이에요.
+w manis | 달다 | 달아요
+e N | Tehnya manis sekali. | 차가 정말 달아요.
+e N | Mangga ini manis. | 이 망고는 달아요.
+w asin | 짜다 | 짜요
+e N | Sayurnya agak asin. | 채소 반찬이 조금 짜요.
+e N | Ikan asin enak dengan nasi. | 자반 생선은 밥이랑 먹으면 맛있어요.
+w asam | 시다 | 셔요
+e N | Jeruk ini asam. | 이 귤은 셔요.
+e N | Sayur asam itu segar. | 사유르 아삼은 상큼해요.
+w pahit | 쓰다 | 써요
+e N | Kopinya pahit. | 커피가 써요.
+e N | Obat ini pahit. | 이 약은 써요.
+w panas | 뜨겁다, 덥다 | 뜨거워요
+e N | Hati-hati, sotonya masih panas. | 조심해요, 소또가 아직 뜨거워요.
+e N | Minta air panas. | 뜨거운 물 주세요.
+w dingin | 차갑다, 춥다 | 차가워요
+e N | Minumannya dingin? | 음료가 차가워요?
+e N | Nasinya sudah dingin. | 밥이 벌써 식었어요.
+w kenyang | 배부르다 | 배불러요
+e N | Saya sudah kenyang. | 배불러요.
+e N | Makan sampai kenyang. | 배부르게 드세요.
+t • 음식을 더 권할 때 거절하려면 Sudah kenyang, terima kasih(수다 끄냥, 뜨리마 까시)라고 웃으며 말해요.
+t • 맛을 칭찬할 때는 Enak sekali!나 Mantap!(만땁, 끝내줘요)이라고 하면 좋아해요.
+d 아주머니 | Bagaimana rasanya? | 맛이 어때요?
+d 인수 | Enak sekali, tapi agak pedas. | 정말 맛있는데 조금 매워요.
+d 아주머니 | Tambah lagi? | 더 드릴까요?
+d 인수 | Terima kasih, saya sudah kenyang. | 고마워요, 배불러요.
+
+@ 1-04-05 | 고기와 생선 | 고기와 생선, 달걀처럼 자주 먹는 재료 이름이에요.
+w ayam | 닭, 닭고기 | 닭고기
+e N | Saya mau ayam goreng. | 닭튀김 주세요.
+e N | Ayamnya dimasak dengan kecap. | 닭고기를 간장 양념으로 요리했어요.
+w daging sapi | 소고기 · daging = 고기 | 소고기
+e N | Rendang dibuat dari daging sapi. | 른당은 소고기로 만들어요.
+e N | Daging sapi agak mahal. | 소고기는 좀 비싸요.
+w kambing | 염소, 염소고기 | 염소고기
+e N | Sate kambing enak. | 염소 꼬치가 맛있어요.
+e N | Ada kambing di desa. | 마을에 염소가 있어요.
+w ikan | 물고기, 생선 | 생선
+e N | Ikan bakar di pantai enak sekali. | 바닷가 생선구이가 정말 맛있어요.
+e N | Ikannya segar. | 생선이 싱싱해요.
+w udang | 새우 | 새우
+e N | Saya alergi udang. | 저는 새우 알레르기가 있어요.
+e N | Kerupuk udang. | 새우 과자요.
+w telur | 달걀 | 달걀
+e N | Nasi goreng pakai telur. | 볶음밥에 달걀 올려 주세요.
+e N | Beli telur sepuluh butir. | 달걀 열 개 사요.
+w babi | 돼지, 돼지고기 · 이슬람 신자는 먹지 않아요 | 돼지고기
+e N | Ini ada babinya? | 이거 돼지고기 들어가요?
+e N | Saya tidak makan babi. | 저는 돼지고기를 안 먹어요.
+t • 음식에 무엇이 들어갔는지 물을 때는 Ini pakai …?(이니 빠까이 …?, 이거 …넣었어요?)라고 해요.
+t • 이슬람 신자 친구와 함께 먹을 때는 돼지고기를 권하지 않아요. 할랄 식당에서 함께 먹으면 편해요.
+d 인수 | Ini daging apa? | 이건 무슨 고기예요?
+d 상인 | Daging kambing. | 염소고기예요.
+d 인수 | Ada ikan? | 생선 있어요?
+d 상인 | Ada ikan bakar dan udang. | 생선구이랑 새우가 있어요.
+
+@ 1-04-06 | 양념 | 인도네시아 요리에 들어가는 양념과 향신료 이름이에요. 예부터 '향신료 섬'으로 유명했어요.
+w sambal | 고추 양념, 삼발 · 거의 모든 밥상에 올라요 | 고추 양념
+e N | Sambalnya pedas sekali. | 삼발이 정말 매워요.
+e N | Sambal dipisah, ya. | 삼발은 따로 주세요.
+w kecap | 단 간장 · 짠 간장은 kecap asin | 간장
+e N | Pakai kecap manis. | 단 간장 넣어요.
+e N | Kecapnya di meja. | 간장은 탁자에 있어요.
+w garam | 소금 | 소금
+e N | Kurang garam. | 소금이 모자라요.
+e N | Tolong ambil garam. | 소금 좀 집어 주세요.
+w gula | 설탕 | 설탕
+e N | Tanpa gula, ya. | 설탕 없이요.
+e N | Gulanya sedikit saja. | 설탕은 조금만요.
+w bawang | 양파·마늘 · 빨간 것은 bawang merah, 흰 것(마늘)은 bawang putih | 파·마늘
+e N | Bawang putih untuk sambal. | 삼발에 넣을 마늘이에요.
+e N | Iris bawang merah tipis-tipis. | 샬롯을 얇게 썰어요.
+w cabai | 고추 · 말로는 cabe | 고추
+e N | Cabai rawit sangat pedas. | 쥐똥고추는 아주 매워요.
+e N | Jangan pakai cabai. | 고추 넣지 마세요.
+w santan | 코코넛 밀크 | 코코넛 밀크
+e N | Kari ini pakai santan. | 이 카레는 코코넛 밀크를 넣었어요.
+e N | Santannya kental. | 코코넛 밀크가 진해요.
+t • 몰루쿠 제도는 정향(cengkih)과 육두구(pala)가 나는 '향신료 섬'이에요. 이 향신료 때문에 유럽 배들이 인도네시아에 왔어요.
+t • 탁자 위의 단 간장(kecap manis)은 단맛이 강해요. 짠맛을 원하면 kecap asin(께짭 아신)을 달라고 하세요.
+d 인수 | Ini sambal apa? | 이건 무슨 삼발이에요?
+d 아주머니 | Sambal terasi, pakai cabai dan bawang. | 새우장 삼발이에요, 고추랑 마늘 넣었어요.
+d 인수 | Pedas sekali, tapi enak. | 정말 맵지만 맛있어요.
+d 아주머니 | Minum air dulu. | 물 먼저 마셔요.
+
+@ 1-04-07 | 요리하기 | 음식을 만드는 방법을 말하는 말이에요. 함께 요리하면 금방 친해져요.
+w masak | 요리하다 | 요리해요
+e N | Ibu sedang masak di dapur. | 어머니가 부엌에서 요리하고 계세요.
+e N | Saya mau belajar masak. | 요리를 배우고 싶어요.
+w goreng | 튀기다, 볶다 | 튀겨요
+e N | Goreng tempe sampai kering. | 템페를 바삭하게 튀겨요.
+e N | Ikan goreng enak. | 생선 튀김이 맛있어요.
+w rebus | 삶다, 끓이다 | 삶아요
+e N | Rebus air dulu. | 먼저 물을 끓여요.
+e N | Telur rebus dua. | 삶은 달걀 두 개요.
+w bakar | 굽다 | 구워요
+e N | Kita bakar ikan malam ini. | 오늘 밤에 생선을 구워요.
+e N | Jagung bakar enak. | 구운 옥수수가 맛있어요.
+w potong | 자르다 | 잘라요
+e N | Potong sayurnya kecil-kecil. | 채소를 잘게 잘라요.
+e N | Tolong potong ayamnya. | 닭고기 좀 잘라 주세요.
+w cuci | 씻다 | 씻어요
+e N | Cuci sayur dengan air bersih. | 채소를 깨끗한 물로 씻어요.
+e N | Saya cuci piring. | 제가 설거지할게요.
+w aduk | 젓다 | 저어요
+e N | Aduk pelan-pelan. | 천천히 저어요.
+e N | Aduk terus supaya tidak gosong. | 타지 않게 계속 저어요.
+t • 요리 이름이 방법을 알려 줘요: ikan goreng(생선 튀김), ikan bakar(생선구이), telur rebus(삶은 달걀).
+t • 함께 요리할 때 Boleh saya bantu?(볼레 사야 반뚜?, 도와드려도 돼요?)라고 먼저 물어보세요.
+d 인수 | Boleh saya bantu masak? | 요리 도와드려도 돼요?
+d 아주머니 | Boleh. Tolong potong bawang. | 좋아요. 양파 좀 썰어 줘요.
+d 인수 | Sudah. Lalu apa? | 다 했어요. 그다음은요?
+d 아주머니 | Goreng bawangnya, lalu aduk pelan-pelan. | 양파를 볶고, 천천히 저어요.

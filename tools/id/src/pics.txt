@@ -1,0 +1,14 @@
+# 인도네시아 page photos: code | file | 캡션 | 사진 credit (tools/core/p8pics.js; photos via tools/core/getpic.py, Wikimedia Commons)
+8-01-02 | img/id/pasar.jpg | 족자카르타의 브링하르조 시장 [[pasar]] | 사진: Dani Safa Adi Nugraha · CC BY-SA 3.0
+8-01-03 | img/id/monas.jpg | 자카르타의 독립기념탑 모나스 [[Monas]] | 사진: Ramayoni · CC BY-SA 4.0
+8-02-01 | img/id/rajaampat.jpg | 파푸아 라자암팟 바닷속 산호초 [[laut]] | 사진: Rizalubun · CC BY-SA 4.0
+8-02-02 | img/id/bromo.jpg | 자와섬의 브로모 화산 [[gunung]] | 사진: Jakub Hałun · CC BY-SA 4.0
+8-03-01 | img/id/borobudur.jpg | 중부 자와의 보로부두르 [[candi]] | 사진: Gunawan Kartapranata · Public domain
+8-04-01 | img/id/istiqlal.jpg | 자카르타 이스티클랄 모스크 안 [[masjid]] | 사진: P. Hughes · CC BY 4.0
+8-05-01 | img/id/lebaran.jpg | 르바란 아침, 들판에 모여 기도하는 사람들 [[Lebaran]] | 사진: Ivuvisual · CC BY-SA 4.0
+8-05-02 | img/id/flags.jpg | 붉은색과 흰색 국기 [[bendera]] | 사진: Griff88 · CC BY-SA 4.0
+8-06-01 | img/id/nasicampur.jpg | 밥에 여러 반찬을 얹은 나시 짬뿌르 [[nasi campur]] | 사진: Vyacheslav Argenberg · CC BY 4.0
+8-06-02 | img/id/sate.jpg | 땅콩 소스를 얹은 닭꼬치 [[sate ayam]] | 사진: Lord Mountbatten · CC BY-SA 4.0
+8-07-01 | img/id/batik.jpg | 손으로 그려 만드는 바틱 [[batik]] | 사진: Aconkyeah · CC BY-SA 4.0
+8-07-02 | img/id/becak.jpg | 족자카르타 역 앞의 자전거 인력거 [[becak]] | 사진: Crisco 1492 · CC BY-SA 3.0
+8-08-01 | img/id/tegallalang.jpg | 발리 뜨갈랄랑의 계단식 논 [[sawah]] | 사진: Philip Nalangan · CC BY 4.0
