@@ -76,7 +76,7 @@ function learners(){ if (LRN == null){ try { const d = JSON.parse(localStorage.g
 function getLearners(){ if (LRNF) return; LRNF = true; try { if (typeof STATS_URL === "undefined" || !STATS_URL || !navigator.onLine) return;
   fetch(STATS_URL + "?stats=1", {cache: "no-store"}).then(r => r.json()).then(d => { if (!d || !d.totals) return; try { localStorage.setItem(LK+"statspage", JSON.stringify(d)); } catch (e) {}
     if (d.totals.devices){ LRN = +d.totals.devices; document.querySelectorAll("#intro [data-learners]").forEach(b => { b.textContent = lfmt(LRN); }); } }).catch(() => {}); } catch (e) {} }
-function brand(){ return `<div class="brand"><img src="icon-192.png" alt=""><div><b>SpeakWorld</b><span class="lo">${esc(LANG.native)}</span></div></div>`; }
+function brand(){ return `<div class="brand"><img src="icon-192.png" alt=""><div><b>SpeakWorld</b><span>바로 쓰는 현지어</span></div></div>`; }
 /* SpeakWorld (RYU 2026-11-28, option C like JeyCampus): choose the language on this page. A ready language other than the
    current one starts the app again with its pack (langs.js switchTo); the others show "준비 중". From 9 languages: a search box. */
 const SWL = window.SWL || {list: [], cur: LANG.code, switchTo(){}};
