@@ -150,9 +150,9 @@ function phone(){ return `
  <div class="hero"><img class="bg" src="${PIC.phone}" alt="">
   <div class="top">${brand()}${langPill()}</div>
   <div class="copy">${heroCopy()}</div></div>
- <div class="sec">${langCard(1)}</div>
- <div class="sec">${step(2, "s1")}${pass(false)}</div>
- <div class="sec">${step(3, "s2", "s2n")}${how3()}</div>
+ <div class="sec">${langCard(0)}</div>
+ <div class="sec">${step(0, "s1")}${pass(false)}</div>
+ <div class="sec">${step(0, "s2", "s2n")}${how3()}</div>
  <div class="sec"><div class="sh"><div><h2>${esc(x.inside)} <span class="kosub lo">${LO.inside}</span></h2></div></div>${menus()}</div>
  <div class="inst"><img class="bg" src="${PIC.inst}" alt="">
   ${detectChip("phone")}<h2>${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.88em">${esc(x.itn)}</p>
@@ -165,7 +165,7 @@ function pad(){ return `
   <div class="copy">${heroCopy()}</div></div>
  <div class="wrap">
   <div class="duo">
-   ${langCard(1)}
+   ${langCard(0)}
    ${pass(false)}
   </div>
   <div class="ctarow" style="margin-top:-8px">${howBtn("sec")}${cta()}</div>
@@ -200,8 +200,8 @@ function wPhone(){ return `
  <div class="hero"><img class="bg" src="${W.pics.phone}" alt="">
   <div class="top">${brand()}${langPill()}</div>
   <div class="copy">${heroCopy()}</div></div>
- <div class="sec">${langCard(1)}</div>
- <div class="sec">${step(2, "s2", "s2n")}${how3()}</div>
+ <div class="sec">${langCard(0)}</div>
+ <div class="sec">${step(0, "s2", "s2n")}${how3()}</div>
  <div class="sec"><div class="sh"><div><h2>이럴 때 써요</h2></div></div>${uses()}</div>
  <div class="inst"><img class="bg" src="${W.pics.inst}" alt="">
   ${detectChip("phone")}<h2>${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.88em">${esc(x.itn)}</p>
@@ -213,7 +213,7 @@ function wPad(){ return `
   <div class="top">${brand()}${langPill()}</div>
   <div class="copy">${heroCopy()}</div></div>
  <div class="wrap">
-  <div class="wduo">${langCard(1)}<div class="lcard">${step(0, "s2", "s2n")}${how3()}<div class="sh" style="margin-top:6px"><div><h2>이럴 때 써요</h2></div></div>${uses()}</div></div>
+  <div class="wduo">${langCard(0)}<div class="lcard">${step(0, "s2", "s2n")}${how3()}<div class="sh" style="margin-top:6px"><div><h2>이럴 때 써요</h2></div></div>${uses()}</div></div>
  </div>
  <div class="inst"><img class="bg" src="${W.pics.inst}" alt="">
   <div style="display:grid;gap:14px;align-content:start">${detectChip("pad")}<h2 style="font-size:1.4em">${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.9em">${esc(x.itn)}</p>${osTabs("pad")}${steps("pad")}</div>
