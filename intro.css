@@ -197,6 +197,9 @@ html.introon,html.introon body{overflow:hidden}
 #intro.D .passcta{padding:0 18px 14px}
 #intro.D .passcta .btn{width:100%;padding:15px}
 #intro.D .band{padding:52px 64px 10px;display:grid;grid-template-columns:300px 1fr;gap:48px}
+#intro.D.w .band{grid-template-columns:1fr 1fr}   /* RYU 2026-11-28: world first screen: 공부 방법 and 이럴 때 써요 get equal halves (captions no longer wrap) */
+#intro.D.w .band{grid-template-rows:auto auto 1fr}#intro.D.w .band>div{grid-row:span 3;grid-template-rows:subgrid}#intro.D.w .band p{word-break:keep-all}#intro.D.w .band .uses{align-items:stretch}#intro.D.w .band .use{align-content:center}
+#intro .use small{word-break:keep-all}
 #intro.D .band h2{font-size:1.6em}
 #intro.D .menus{grid-template-columns:repeat(3,1fr)}
 #intro.T .menus .mt:last-child,#intro.D .menus .mt:last-child{grid-column:span 2}
