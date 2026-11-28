@@ -70,9 +70,9 @@ function heroCopy(){ const c = counts(); return `
 /* RYU 2026-11-28: "메뉴" out, "학습자" last = devices counted by the anonymous stats (same number as 도움말 > 통계), from the saved copy at once, then refreshed once per visit */
 let LRN = null, LRNF = false;
 const lfmt = n => Number(n).toLocaleString("en-US");
-function learners(){ if (LRN == null){ try { const d = JSON.parse(localStorage.getItem("lao-statspage") || "null"); if (d && d.totals && d.totals.devices) LRN = +d.totals.devices; } catch (e) {} getLearners(); } return LRN ? lfmt(LRN) : "–"; }
+function learners(){ if (LRN == null){ try { const d = JSON.parse(localStorage.getItem(LK+"statspage") || "null"); if (d && d.totals && d.totals.devices) LRN = +d.totals.devices; } catch (e) {} getLearners(); } return LRN ? lfmt(LRN) : "–"; }
 function getLearners(){ if (LRNF) return; LRNF = true; try { if (typeof STATS_URL === "undefined" || !STATS_URL || !navigator.onLine) return;
-  fetch(STATS_URL + "?stats=1", {cache: "no-store"}).then(r => r.json()).then(d => { if (!d || !d.totals) return; try { localStorage.setItem("lao-statspage", JSON.stringify(d)); } catch (e) {}
+  fetch(STATS_URL + "?stats=1", {cache: "no-store"}).then(r => r.json()).then(d => { if (!d || !d.totals) return; try { localStorage.setItem(LK+"statspage", JSON.stringify(d)); } catch (e) {}
     if (d.totals.devices){ LRN = +d.totals.devices; document.querySelectorAll("#intro [data-learners]").forEach(b => { b.textContent = lfmt(LRN); }); } }).catch(() => {}); } catch (e) {} }
 function brand(){ return `<div class="brand"><img src="icon-192.png" alt=""><div><b>PhasaLAO</b><span class="lo">ພາສາລາວ</span></div></div>`; }
 function free(long){ return `<span class="freepill"><i></i>${x.free}${long ? ` · <span class="lo">ສະບາຍດີ</span>` : ""}</span>`; }
@@ -190,9 +190,9 @@ let rT = 0;
 window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { if (box && devOf() !== curDev) render(); }, 150); });
 if (window.matchMedia) { const mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", () => { if (box && theme() === "auto") render(); }); }
 
-function setRep(v){ REP = +v; store.set("lao-rep", REP); const e = document.getElementById("repSel"); if (e) e.value = String(REP); try { showPlayer(); } catch (x) {} }
-function setRate(v){ RATE = +v; store.set("lao-rate", RATE); const e = document.getElementById("rateSel"); if (e) e.value = String(RATE); try { if (AEL) AEL.playbackRate = RATE; } catch (x) {} }
-function setPref(k, v){ PREF[k] = v; store.set("lao-pref", PREF); applyPrefs(); }
+function setRep(v){ REP = +v; store.set(LK+"rep", REP); const e = document.getElementById("repSel"); if (e) e.value = String(REP); try { showPlayer(); } catch (x) {} }
+function setRate(v){ RATE = +v; store.set(LK+"rate", RATE); const e = document.getElementById("rateSel"); if (e) e.value = String(RATE); try { if (AEL) AEL.playbackRate = RATE; } catch (x) {} }
+function setPref(k, v){ PREF[k] = v; store.set(LK+"pref", PREF); applyPrefs(); }
 
 /* sample: the first line of 1-01-01 with the app's own recordings: Lao (repeat × at the chosen speed), the Korean meaning once after the first when 한국어 음성 is on */
 const SAMPLE_LO = "ສະບາຍດີ ສະບາຍດີບໍ?", SAMPLE_RD = "싸바이디, 싸바이디 버?", SAMPLE_KO = "안녕하세요, 잘 지내요?";

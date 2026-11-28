@@ -1,0 +1,31 @@
+# SpeakWorld
+
+한국 사람이 여러 외국어를 배우는 앱. PhasaLAO v4.52(`insoo-commits/lao-app` main ddae333)를 복사해서 시작했어요.
+화면 코드는 하나이고, 언어마다 `lang/<code>/` 꾸러미 하나를 끼웁니다. 주소: speakworld.pages.dev (Cloudflare Pages).
+
+## 파일
+
+```
+index.html  app.js  intro.js  intro.css  sw.js  manifest.webmanifest   화면 코드 (모든 언어 공용)
+lang/<code>/config.js     언어 설정 window.LANG (이름, 저장 키 앞자리, 글자 범위, 음성, 음성 경로 …)
+lang/<code>/data.js       학습 데이터: DATA, NDICT, 나라 안내·도움말, BLAB, SUBPIC …
+lang/<code>/lang.js       그 언어에만 있는 규칙 (라오스어: ໆ 읽기 rep, 성조 표시 TN, ※ 뜻 고르기 NSENSE, 옛 묶음 번호 옮기기)
+lang/<code>/audio/        mp3 낱개 + index.js (AUDIO_INDEX)
+lang/lo/HANDOFF.md        라오스어 독음·성조·TTS 규칙 (라오스어 작업은 이 문서 기준)
+tools/cf-build.js         Cloudflare 빌드: 언어마다 묶음별 음성 꾸러미 cf/lang/<code>/audio/p/<묶음>.bin
+tools/compare-phasalao.js PhasaLAO와 모든 묶음 화면 비교 (Playwright)
+tools/lo/                 라오스어 작업 자료(tools/lo/source), 떼어내기 스크립트(split_v452.py, engine_v452.py)
+tools/core/               공용 부품 사본 (kor-app src/core에서 가져옴, 이 앱에서는 따로 고침)
+```
+
+- 페이지는 `index.html`이 언어를 정하고(지금은 `lo` 하나) `config.js → audio/index.js → data.js → lang.js → app.js → intro.js` 순서로 불러요.
+  다섯 파일은 일반 `<script>`라서 `data.js`의 `const DATA` 같은 이름을 `app.js`가 그대로 씁니다.
+- 언어 추가 = `lang/<code>/` 폴더 + `index.html`의 `LANGS={lo:"lao-", …}` 한 줄 + `sw.js`의 `LANGS=["lo", …]`.
+- 저장 키 앞자리(`lao-`, `tha-`, `khm-`, `rw-`, `sw-`)는 옛 앱과 같게 둡니다: 옛 주소 넘겨 주기 때 진도가 그대로 맞아요.
+- 음성은 기기의 IndexedDB `audio-<code>`에 언어별로 저장됩니다.
+- 익명 통계는 꺼져 있어요(`LANG.stats` 비어 있음). 새 시트를 만들면 넣습니다.
+
+## 배포
+
+`claude/...` 브랜치 → PR → main merge. 배포마다 버전을 올립니다: index.html 날짜+버전, `?v=`(app.js·intro·lang 파일 공용 `VQ`, intro.css), sw.js `SHELL`.
+Cloudflare Pages: Build command `node tools/cf-build.js`, Build output `cf`, 브랜치 main.
