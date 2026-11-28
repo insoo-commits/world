@@ -1,34 +1,35 @@
 /**
- * Study Lao (lao-app) usage statistics: receives the app's anonymous events and writes them to this Google Sheet.
+ * SpeakWorld usage statistics (one sheet for every language; from the PhasaLAO one): receives the app's anonymous events and writes them to this Google Sheet.
  * Setup (once): paste this file into Extensions > Apps Script, run setup(), then Deploy > New deployment >
- * Web app (Execute as: Me, Who has access: Anyone). Put the web app URL into STATS_URL in app.js (v4.0 block).
+ * Web app (Execute as: Me, Who has access: Anyone). Put the web app URL into `stats` of every lang/<code>/config.js.
  *
  * Sheet "events": one row per event.
- *   received (server time) | device time | device id | event | lesson | value 1 | value 2 | device | OS | app version | language | installed
+ *   received (server time) | device time | device id | event | lesson | value 1 | value 2 | device | OS | app version | language | installed | study language
+ *   lesson = <study language>:<bundle>, e.g. th:1-01-01 (2026-11-28); language = the device's language, study language = lo, th, rw …
  *   events: open (value 1 = phone/tablet/computer, value 2 = installed/browser) · lesson (lesson opened)
  *           speak (value 1 = % match of a spoken sentence, v1.13)
  *           quiz (value 1 = right, value 2 = questions) · topik (same, TOPIK practice set) · play (value 1 = lesson/all)
  * Sheet "summary": totals and tables made with formulas from "events".
  * Sheet "survey" (v1.11): one row per answer of the in-app satisfaction survey.
- *   received | device id | stars (1-5) | most helpful menu | recommend (yes/maybe/no) | comment | app version | device | OS | language
+ *   received | device id | stars (1-5) | most helpful menu | recommend (yes/maybe/no) | comment | app version | device | OS | language | study language
  * v4.14: lesson codes like 1-01-01 are written as text (leading ') because Sheets turned them into dates; old date cells are read back as yy-MM-dd.
  * After changing this file: Deploy > Manage deployments > edit (pencil) > Version: New version > Deploy (the URL stays the same).
  */
 var EVENTS = 'events', SUMMARY = 'summary';
-var HEAD = ['received', 'device time', 'device id', 'event', 'lesson', 'value 1', 'value 2', 'device', 'OS', 'app version', 'language', 'installed'];
+var HEAD = ['received', 'device time', 'device id', 'event', 'lesson', 'value 1', 'value 2', 'device', 'OS', 'app version', 'language', 'installed', 'study language'];
 var OK_EVENTS = {open: 1, lesson: 1, quiz: 1, topik: 1, play: 1, speak: 1};
-var SURVEY = 'survey', SHEAD = ['received', 'device id', 'stars', 'most helpful menu', 'recommend', 'comment', 'app version', 'device', 'OS', 'language'];
+var SURVEY = 'survey', SHEAD = ['received', 'device id', 'stars', 'most helpful menu', 'recommend', 'comment', 'app version', 'device', 'OS', 'language', 'study language'];
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
     var d = JSON.parse(e.postData.contents);
-    var id = clean_(d.id, 40), now = new Date(), rows = [];
+    var id = clean_(d.id, 40), now = new Date(), rows = [], tl = clean_(d.tl, 6);
     (d.ev || []).slice(0, 200).forEach(function (x) {
       if (!x || !OK_EVENTS[x[1]]) return;
       rows.push([now, clean_(x[0], 30), id, x[1], (x[2] ? "'" : '') + clean_(x[2], 20), num_(x[3]), num_(x[4]),
-        clean_(d.dev, 12), clean_(d.os, 12), clean_(d.v, 30), clean_(d.lang, 12), d.pwa ? 'yes' : '']);
+        clean_(d.dev, 12), clean_(d.os, 12), clean_(d.v, 30), clean_(d.lang, 12), d.pwa ? 'yes' : '', tl]);
     });
     if (rows.length) {
       var sh = sheet_(EVENTS);
@@ -38,7 +39,7 @@ function doPost(e) {
     if (sv && sv.stars >= 1 && sv.stars <= 5) {
       var ss = sheet_(SURVEY);
       if (ss.getLastRow() === 0) ss.getRange(1, 1, 1, SHEAD.length).setValues([SHEAD]).setFontWeight('bold');
-      ss.appendRow([now, id, Math.round(sv.stars), clean_(sv.menu, 10), clean_(sv.rec, 10), clean_(sv.text, 300), clean_(d.v, 30), clean_(d.dev, 12), clean_(d.os, 12), clean_(d.lang, 12)]);
+      ss.appendRow([now, id, Math.round(sv.stars), clean_(sv.menu, 10), clean_(sv.rec, 10), clean_(sv.text, 300), clean_(d.v, 30), clean_(d.dev, 12), clean_(d.os, 12), clean_(d.lang, 12), tl]);
       CacheService.getScriptCache().remove('stats');
     }
     return ContentService.createTextOutput('ok ' + rows.length);
@@ -51,7 +52,7 @@ function doPost(e) {
 
 /** GET ?stats=1: totals only (no device ids, no single scores) for the app's public 학습 통계 page. Cached 10 minutes. */
 function doGet(e) {
-  if (!e || !e.parameter || !e.parameter.stats) return ContentService.createTextOutput('Study Lao stats endpoint is working.');
+  if (!e || !e.parameter || !e.parameter.stats) return ContentService.createTextOutput('SpeakWorld stats endpoint is working.');
   var cache = CacheService.getScriptCache(), hit = cache.get('stats');
   var json = hit || JSON.stringify(stats_());
   if (!hit) cache.put('stats', json, 600);
@@ -61,7 +62,7 @@ function doGet(e) {
 function stats_() {
   var TZ = 'Asia/Seoul', sh = sheet_(EVENTS), n = sh.getLastRow() - 1;
   var rows = n > 0 ? sh.getRange(2, 1, n, HEAD.length).getValues() : [];
-  var dev = {}, days = {}, months = {}, lessons = {}, areas = {}, hours = [], hist = [0, 0, 0, 0, 0];
+  var langs = {}, dev = {}, days = {}, months = {}, lessons = {}, areas = {}, hours = [], hist = [0, 0, 0, 0, 0];
   for (var i = 0; i < 24; i++) hours.push(0);
   var t = {devices: 0, returning: 0, lessons: 0, quizzes: 0, quizAvg: null, topik: 0, topikAvg: null, plays: 0, opens: 0, installed: 0, perLearner: null};
   var qR = 0, qN = 0, tR = 0, tN = 0, spS = 0, first = null;
@@ -71,11 +72,12 @@ function stats_() {
     if (!first || when < first) first = when;
     var d = dev[id] || (dev[id] = {days: {}, dev: '', os: '', pwa: false});
     d.days[day] = 1; if (r[7]) d.dev = r[7]; if (r[8]) d.os = r[8]; if (r[11] === 'yes') d.pwa = true;
+    var tl = String(r[12] || (/^([a-z]{2,3}):/.exec(code) || [])[1] || 'lo'), L = langs[tl] || (langs[tl] = {ids: {}, lessons: 0}); L.ids[id] = 1;
     var D = days[day] || (days[day] = {ids: {}, lessons: 0}); D.ids[id] = 1;
     var M = months[mon] || (months[mon] = {ids: {}, lessons: 0}); M.ids[id] = 1;
     hours[+Utilities.formatDate(when, TZ, 'H')]++;
     if (ev === 'open') t.opens++;
-    else if (ev === 'lesson') { t.lessons++; D.lessons++; M.lessons++; lessons[code] = (lessons[code] || 0) + 1; var a = code.split('-')[0]; areas[a] = (areas[a] || 0) + 1; }
+    else if (ev === 'lesson') { t.lessons++; L.lessons++; D.lessons++; M.lessons++; lessons[code] = (lessons[code] || 0) + 1; var a = code.split('-')[0]; areas[a] = (areas[a] || 0) + 1; }
     else if (ev === 'quiz') { var R = +r[5], N = +r[6]; if (N > 0) { t.quizzes++; qR += R; qN += N; hist[Math.min(4, Math.floor(5 * R / N))]++; } }
     else if (ev === 'topik') { var R2 = +r[5], N2 = +r[6]; if (N2 > 0) { t.topik++; tR += R2; tN += N2; } }
     else if (ev === 'play') t.plays++;
@@ -94,7 +96,7 @@ function stats_() {
   var dayList = Object.keys(days).sort().slice(-60).map(function (k) { return [k, Object.keys(days[k].ids).length, days[k].lessons]; });
   var monList = Object.keys(months).sort().map(function (k) { return [k, Object.keys(months[k].ids).length, months[k].lessons]; });
   return {updated: Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm') + ' KST', first: first ? Utilities.formatDate(first, TZ, 'yyyy-MM-dd') : '',
-    survey: survey_(), totals: t, daily: dayList, monthly: monList, top: pairs(lessons).slice(0, 15), areas: pairs(areas), devices: pairs(devs), os: pairs(oss), quizHist: hist, hours: hours};
+    survey: survey_(), totals: t, langs: Object.keys(langs).map(function (k) { return [k, Object.keys(langs[k].ids).length, langs[k].lessons]; }), daily: dayList, monthly: monList, top: pairs(lessons).slice(0, 15), areas: pairs(areas), devices: pairs(devs), os: pairs(oss), quizHist: hist, hours: hours};
 }
 
 /** survey totals for the public page: no comments, no device ids */
@@ -118,7 +120,7 @@ function setup() {
   s.clear();
   var E = EVENTS + '!';
   var rows = [
-    ['Study Lao usage', ''],
+    ['SpeakWorld usage', ''],
     ['Devices (users)', '=COUNTUNIQUE(' + E + 'C2:C)'],
     ['App opens', '=COUNTIF(' + E + 'D2:D,"open")'],
     ['Lessons opened', '=COUNTIF(' + E + 'D2:D,"lesson")'],
@@ -139,6 +141,8 @@ function setup() {
   s.getRange('G2').setFormula('=IFERROR(QUERY(' + E + 'D2:E,"select E, count(D) where D = \'lesson\' group by E order by count(D) desc limit 30 label E \'lesson\', count(D) \'opens\'",0),"")');
   s.getRange('J1').setValue('Devices').setFontWeight('bold');
   s.getRange('J2').setFormula('=IFERROR(QUERY(' + E + 'D2:I,"select H, I, count(D) where D = \'open\' group by H, I order by count(D) desc label H \'device\', I \'OS\', count(D) \'opens\'",0),"")');
+  s.getRange('N1').setValue('By study language').setFontWeight('bold');
+  s.getRange('N2').setFormula('=IFERROR(QUERY(' + E + 'C2:M,"select M, count(C) where M is not null and M <> \'\' group by M order by count(C) desc label M \'study language\', count(C) \'events\'",0),"")');
   s.setColumnWidth(1, 170);
 }
 

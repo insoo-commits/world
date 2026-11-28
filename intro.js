@@ -39,6 +39,9 @@ const ICON = {
  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/></svg>',
  pc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg>',
  globe:'<svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+ plane:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5 3 11l1.5-1.5 8 1 4-4.5c1-1 2.6-1.3 3.3-.6s.4 2.3-.6 3.3l-4.5 4 1 8L14 22l-2.5-7.5"/></svg>',
+ hands:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>'
 };
 
@@ -62,7 +65,22 @@ function devOf(){ const w = window.innerWidth; return w < 700 ? "phone" : w < 11
 function counts(){ const n = [...document.querySelectorAll("#app header .stats b")].map(b => b.textContent.trim()); return [n[0] || "735", n[1] || "4,506", n[2] || "16,889", String(PARTS.length)]; }
 function ver(){ const v = document.querySelector(".ver"), m = v && /v[\d.]+/.exec(v.textContent); return m ? m[0] : ""; }
 
-function heroCopy(){ const c = counts(); return `
+/* RYU 2026-11-28: before a language is chosen the intro shows the world: Korean title + what the app is for, a world map,
+   numbers over all ready languages; the language's own pictures and words come once one is picked */
+const W = {title:"바로 쓰는 현지어", sub:"여행·해외봉사 가기 전에, 현지 말 한마디", lead:"인사, 길 묻기, 식당·시장, 도움 주고받기까지. 현지에서 바로 쓰는 말을 원어민 음성, 한글 독음, 한국어 뜻으로 익혀요. 먼저 배울 언어를 골라 주세요.",
+  pics:{phone:"img/world/phone.jpg", pad:"img/world/wide.jpg", pc:"img/world/wide.jpg", inst:"img/world/wide.jpg"},
+  use:[["여행","인사·길 묻기·식당·시장·숫자"],["해외봉사","만남·소개·도움 주고받기"],["현지 생활","가게·교통·병원·약속"]]};
+let WORLD = !!(window.SWL && window.SWL.picked === false);
+const num = v => +String(v || 0).replace(/,/g, "");
+function worldCopy(){ const R = SWL.list.filter(l => l.ready), sum = k => lfmt(R.reduce((t, l) => t + num(l[k]), 0));
+  return `
+  <span class="badge">${SWL.list.slice(0, 4).map(l => `<span lang="${l.code}" style="font-family:${esc(l.f)},var(--ko)">${esc(l.greet)}</span>`).join(" · ")}</span>
+  <h1 class="wt">${esc(W.title)}</h1>
+  <p class="losub">${esc(W.sub)}</p>
+  <p class="lead">${esc(W.lead)}</p>
+  <div class="stats"><div><b>${R.length}</b><span>언어</span></div><div><b>${sum("b")}</b><span>${x.st[0]}</span></div><div><b>${sum("w")}</b><span>${x.st[1]}</span></div><div><b data-learners>${learners()}</b><span>${x.st[3]}</span></div></div>`; }
+function uses(){ return `<div class="uses">${W.use.map((u, i) => `<div class="use"><span class="ui">${[ICON.plane, ICON.hands, ICON.home][i]}</span><b>${esc(u[0])}</b><small>${esc(u[1])}</small></div>`).join("")}</div>`; }
+function heroCopy(){ if (WORLD) return worldCopy(); const c = counts(); return `
   <span class="badge"><img src="icon-192.png" alt=""><span lang="${LANG.code}">${esc((SWL.get && SWL.get(LANG.code) || {}).greet || LANG.native)}</span> · ${esc(LANG.name)}</span>
   <h1 lang="${LANG.code}">${esc(LANG.title)}</h1>
   <p class="losub">${esc(x.losub)}</p>
@@ -80,16 +98,16 @@ function brand(){ return `<div class="brand"><img src="icon-192.png" alt=""><div
 /* SpeakWorld (RYU 2026-11-28, option C like JeyCampus): choose the language on this page. A ready language other than the
    current one starts the app again with its pack (langs.js switchTo); the others show "준비 중". From 9 languages: a search box. */
 const SWL = window.SWL || {list: [], cur: LANG.code, switchTo(){}};
-function langPill(){ return `<button type="button" class="lpill" data-act="langs" aria-label="배울 언어: ${esc(LANG.name)}. 바꾸기">${ICON.globe}${esc(LANG.name)}<svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 7 6-7z" fill="currentColor"/></svg></button>`; }
+function langPill(){ return `<button type="button" class="lpill" data-act="langs" aria-label="${WORLD ? "배울 언어 고르기" : `배울 언어: ${esc(LANG.name)}. 바꾸기`}">${ICON.globe}${WORLD ? "언어 고르기" : esc(LANG.name)}<svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 7 6-7z" fill="currentColor"/></svg></button>`; }
 function langCard(n){ const L = SWL.list.slice().sort((a, b) => (b.ready ? 1 : 0) - (a.ready ? 1 : 0));
   return `<div class="lcard langs" id="ilangs"><div class="sh">${n ? `<span class="n">${n}</span>` : ""}<div><h2>배울 언어 고르기</h2><p>언어마다 진도와 설정이 따로 저장돼요.</p></div></div>
   ${L.length >= 9 ? `<input class="lq" type="search" placeholder="언어 찾기 (예: 태국어)" aria-label="언어 찾기">` : ""}
-  <div class="llist" role="radiogroup" aria-label="배울 언어">${L.map(l => { const on = l.code === SWL.cur;
+  <div class="llist" role="radiogroup" aria-label="배울 언어">${L.map(l => { const on = !WORLD && l.code === SWL.cur;
     return `<button type="button" class="lrow${on ? " on" : ""}" role="radio" aria-checked="${on}" data-lang="${l.code}" data-q="${esc((l.ko + " " + l.native + " " + l.code).toLowerCase())}" style="--c:${l.c};--s:${l.s}"${l.ready ? "" : " disabled"}>
      <span class="lcc">${l.code.toUpperCase()}</span><span class="lnm"><span class="lnat" lang="${l.code}" style="font-family:${esc(l.f)},var(--ko)">${esc(l.native)}</span><small>${esc(l.ko)}</small></span>
      ${l.ready ? `<span class="ldot" aria-hidden="true">${ICON.check}</span>` : `<span class="lsoon">준비 중</span>`}</button>`; }).join("")}</div></div>`; }
 function free(long){ return `<span class="freepill"><i></i>${x.free}${long ? ` · <span class="lo">${esc((SWL.get(LANG.code) || {}).greet || "")}</span>` : ""}</span>`; }
-function step(n, k, note){ return `<div class="sh">${n ? `<span class="n">${n}</span>` : ""}<div><h2>${esc(x[k])}${LO[k] ? ` <span class="kosub lo">${LO[k]}</span>` : ""}</h2>${note ? `<p>${esc(x[note])}</p>` : ""}</div></div>`; }
+function step(n, k, note){ return `<div class="sh">${n ? `<span class="n">${n}</span>` : ""}<div><h2>${esc(x[k])}${LO[k] && !WORLD ? ` <span class="kosub lo">${LO[k]}</span>` : ""}</h2>${note ? `<p>${esc(x[note])}</p>` : ""}</div></div>`; }
 function seg(name, opts, cur, cls){ return `<div class="seg${cls ? " " + cls : ""}" role="group">${opts.map(([v, l]) => `<button type="button" data-${name}="${v}" class="${String(v) === String(cur) ? "on" : ""}" aria-pressed="${String(v) === String(cur)}">${esc(l)}</button>`).join("")}</div>`; }
 function pass(withCta){
   return `<div class="pass">
@@ -116,15 +134,15 @@ function steps(dev){ const k = os[dev] === "atab" ? "android" : os[dev]; return 
 function detectChip(dev){ const name = {phone:{ios:"iPhone · Safari",android:"Android · Chrome"},pad:{ipad:"iPad · Safari",atab:"Android 태블릿"},pc:{chrome:"PC · Chrome/Edge",safari:"Mac · Safari"}}[dev][os[dev]];
   return `<span class="detect"><i>${dev === "pc" ? ICON.pc : ICON.phone}</i>${esc(x.det)}: <b>${name}</b></span>`; }
 function downloads(dev){ const ios = (dev === "phone" && os.phone === "ios") || (dev === "pad" && os.pad === "ipad") || (dev === "pc" && os.pc === "safari");
-  const hasAudio = !!document.querySelector(".dlp a.dla");
+  const hasAudio = !WORLD && !!document.querySelector(".dlp a.dla");
   return `<div class="dls">
    <div class="dl"><span class="ic"><img src="icon-192.png" alt=""></span><span class="tx"><b>${esc(x.dla)}</b><small>${esc(x.dlad)}</small></span>${standalone ? '<span class="go y">✓</span>' : `<button type="button" class="go y" data-act="${ios ? "how" : "install"}">${esc(ios ? x.seehow : x.inst)}</button>`}</div>
    ${hasAudio ? `<div class="dl"><span class="ic">${ICON.audio}</span><span class="tx"><b>${esc(x.dlv)}</b><small>${esc(x.dlvd)}</small><small class="dlmsg" data-dlmsg></small></span><button type="button" class="go" data-act="audio">${esc(x.save)}</button></div>` : ""}
-   ${LANG.poster ? `<div class="dl"><span class="ic"><img class="pst" src="${LANG.poster}" alt=""></span><span class="tx"><b>${esc(x.dlp)}</b><small>${esc(x.dlpd)}</small></span><a class="go" href="${LANG.poster}" download="SpeakWorld-poster.webp">${esc(x.dl)}</a></div>` : ""}
+   ${LANG.poster && !WORLD ? `<div class="dl"><span class="ic"><img class="pst" src="${LANG.poster}" alt=""></span><span class="tx"><b>${esc(x.dlp)}</b><small>${esc(x.dlpd)}</small></span><a class="go" href="${LANG.poster}" download="SpeakWorld-poster.webp">${esc(x.dl)}</a></div>` : ""}
   </div>`; }
 function addr(){ return `<div class="addr">${URL_APP}<button type="button" data-act="copy">${esc(x.copy)}</button></div>`; }
-function foot(pic){ return `<div class="foot">${pic ? `<img src="img/ele/try.webp" alt="">` : ""}<div><b>SpeakWorld</b> · <span class="lo">${esc(LANG.title)}</span><div>${esc(x.foot)}</div><div>${URL_APP} · ${esc(ver())} · Copyleft</div></div></div>`; }
-function cta(){ return `<button type="button" class="btn pri" data-act="start">${esc(LANG.name)}로 ${esc(x.start)} ${ICON.arrow}</button>`; }
+function foot(pic){ return `<div class="foot">${pic ? `<img src="img/ele/try.webp" alt="">` : ""}<div><b>SpeakWorld</b> · ${WORLD ? esc(W.title) : `<span class="lo">${esc(LANG.title)}</span>`}<div>${esc(x.foot)}</div><div>${URL_APP} · ${esc(ver())} · Copyleft</div></div></div>`; }
+function cta(){ if (WORLD) return `<button type="button" class="btn pri" data-act="langs">배울 언어 고르기 ${ICON.arrow}</button>`; return `<button type="button" class="btn pri" data-act="start">${esc(LANG.name)}로 ${esc(x.start)} ${ICON.arrow}</button>`; }
 function howBtn(cls){ return `<button type="button" class="btn ${cls}" data-act="how">${esc(x.how)}</button>`; }
 
 /* ---- the three layouts (RYU's own photos in img/intro/) ---- */
@@ -177,14 +195,57 @@ function pc(){ return `
  </div>
  <div class="frow">${foot(false)}<img src="img/ele/happy.webp" alt="" class="frpic"></div>`; }
 
+/* the world screen (nothing chosen yet): language card first, how to study, what it is for, install */
+function wPhone(){ return `
+ <div class="hero"><img class="bg" src="${W.pics.phone}" alt="">
+  <div class="top">${brand()}${langPill()}</div>
+  <div class="copy">${heroCopy()}</div></div>
+ <div class="sec">${langCard(1)}</div>
+ <div class="sec">${step(2, "s2", "s2n")}${how3()}</div>
+ <div class="sec"><div class="sh"><div><h2>이럴 때 써요</h2></div></div>${uses()}</div>
+ <div class="inst"><img class="bg" src="${W.pics.inst}" alt="">
+  ${detectChip("phone")}<h2>${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.88em">${esc(x.itn)}</p>
+  ${osTabs("phone")}${steps("phone")}${downloads("phone")}${addr()}</div>
+ ${foot(true)}
+ <div class="sticky">${cta()}</div>`; }
+function wPad(){ return `
+ <div class="hero"><img class="bg" src="${W.pics.pad}" alt="">
+  <div class="top">${brand()}${langPill()}</div>
+  <div class="copy">${heroCopy()}</div></div>
+ <div class="wrap">
+  <div class="wduo">${langCard(1)}<div class="lcard">${step(0, "s2", "s2n")}${how3()}<div class="sh" style="margin-top:6px"><div><h2>이럴 때 써요</h2></div></div>${uses()}</div></div>
+ </div>
+ <div class="inst"><img class="bg" src="${W.pics.inst}" alt="">
+  <div style="display:grid;gap:14px;align-content:start">${detectChip("pad")}<h2 style="font-size:1.4em">${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.9em">${esc(x.itn)}</p>${osTabs("pad")}${steps("pad")}</div>
+  <div style="display:grid;gap:12px;align-content:start"><h3 style="font-size:1em;opacity:.9">${esc(x.dlt)}</h3>${downloads("pad")}${addr()}</div>
+ </div>
+ <div class="frow">${foot(false)}<img src="img/ele/happy.webp" alt="" class="frpic"></div>`; }
+function wPc(){ return `
+ <div class="hero"><img class="bg" src="${W.pics.pc}" alt=""><span class="glow2"></span>
+  <div class="nav">${brand()}<span class="sp"></span>${langPill()}</div>
+  <div class="hgrid">
+   <div class="copy">${heroCopy()}<div class="cta">${howBtn("ghost")}</div></div>
+   <div class="passwrap"><img class="elep" src="img/ele/main.webp" alt="">${langCard(0)}</div>
+  </div></div>
+ <div class="band">
+  <div style="display:grid;gap:14px;align-content:start"><h2>${esc(x.s2)}</h2><p style="margin:0;color:var(--mm);font-size:.92em">${esc(x.s2n)} ${esc(x.s1n)}</p>${how3()}</div>
+  <div style="display:grid;gap:14px;align-content:start"><h2>이럴 때 써요</h2><p style="margin:0;color:var(--mm);font-size:.92em">공부보다 현지에서 바로 쓰는 말이 먼저예요.</p>${uses()}</div>
+ </div>
+ <div class="inst"><img class="bg" src="${W.pics.inst}" alt="">
+  <div style="display:grid;gap:14px;align-content:start">${detectChip("pc")}<h2 style="font-size:1.5em">${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.92em">${esc(x.itn)}</p>${osTabs("pc")}${steps("pc")}</div>
+  <div style="display:grid;gap:12px;align-content:start;justify-items:start"><h3 style="font-size:1em">${esc(x.qr)}</h3><div class="qrbox"><img src="img/qr.svg" alt="QR ${URL_APP}"></div><p style="margin:0;opacity:.85;font-size:.85em">${esc(x.qrd)}</p>${addr()}</div>
+  <div style="display:grid;gap:12px;align-content:start"><h3 style="font-size:1em;opacity:.9">${esc(x.dlt)}</h3>${downloads("pc")}</div>
+ </div>
+ <div class="frow">${foot(false)}<img src="img/ele/happy.webp" alt="" class="frpic"></div>`; }
+
 /* ---- show, redraw, close ---- */
 let box = null, curDev = null;
 function render(){
   if (!box) return;
   const d = devOf(), y = box.scrollTop;
-  box.className = "m " + (d === "phone" ? "P" : d === "pad" ? "T" : "D") + (isDark() ? " dk" : "");
+  box.className = "m " + (d === "phone" ? "P" : d === "pad" ? "T" : "D") + (isDark() ? " dk" : "") + (WORLD ? " w" : "");
   box.style.setProperty("--fz", fz());
-  box.innerHTML = '<div class="wrapin">' + (d === "phone" ? phone() : d === "pad" ? pad() : pc()) + "</div>";
+  box.innerHTML = '<div class="wrapin">' + (WORLD ? (d === "phone" ? wPhone() : d === "pad" ? wPad() : wPc()) : (d === "phone" ? phone() : d === "pad" ? pad() : pc())) + "</div>";
   box.scrollTop = d === curDev ? y : 0; curDev = d;
   mirrorDl();
 }
@@ -239,6 +300,7 @@ function goArea(a){ const b = document.querySelector('#groups [data-g="' + a + '
 document.addEventListener("click", ev => {
   if (!box || !box.contains(ev.target)) return;
   const b = ev.target.closest("button,a"); if (!b || b.disabled) return;
+  if (b.dataset.lang && WORLD){ b.classList.add("wait"); if (SWL.pick && SWL.pick(b.dataset.lang)){ WORLD = false; render(); box.scrollTop = 0; toast(LANG.name + " 공부를 시작해요"); } return; }
   if (b.dataset.lang){ if (b.dataset.lang === SWL.cur) toast(LANG.name + " 공부 중이에요"); else { b.classList.add("wait"); SWL.switchTo(b.dataset.lang); } return; }
   if (b.dataset.rep){ setRep(b.dataset.rep); render(); return; }
   if (b.dataset.theme){ setPref("theme", b.dataset.theme); render(); return; }
