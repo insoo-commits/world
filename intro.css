@@ -319,3 +319,12 @@ html.introon,html.introon body{overflow:hidden}
 #intro .ldot{width:22px;height:22px}
 /* pad: the language card a little wider, 나의 학습 설정 a little narrower */
 #intro.T .duo{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+/* RYU 2026-11-28: on a language's intro, 나의 학습 설정 and the "<언어>로 시작하기" buttons take that language's colour
+   (html.lc + --lc from langs.js c, as the main page; Lao keeps the original). */
+html.lc #intro.m:not(.w){--blue:var(--lc);--blue2:color-mix(in srgb,var(--lc) 70%,#fff);--sky:color-mix(in srgb,var(--lc) 55%,#fff);--red:var(--lc);
+  --tint:color-mix(in srgb,var(--lc) 9%,#fff);--ml:color-mix(in srgb,var(--lc) 14%,#E8E4DE);--deep:color-mix(in srgb,var(--lc) 45%,#000)}
+html.lc #intro.m.dk:not(.w){--blue:color-mix(in srgb,var(--lc) 45%,#fff);--blue2:color-mix(in srgb,var(--lc) 60%,#fff);--tint:color-mix(in srgb,var(--lc) 22%,#1A1A1A);--ml:color-mix(in srgb,var(--lc) 25%,#333)}
+html.lc #intro.m:not(.w) .passhead{background:radial-gradient(120% 160% at 0% 0%,color-mix(in srgb,var(--lc) 65%,#fff) 0%,var(--lc) 50%,color-mix(in srgb,var(--lc) 45%,#000) 100%)}
+html.lc #intro.m:not(.w) .passhead::after{background:radial-gradient(circle,color-mix(in srgb,var(--lc) 25%,#fff) 0%,transparent 68%)}
+html.lc #intro.m:not(.w) .btn.pri{box-shadow:0 6px 18px color-mix(in srgb,var(--lc) 35%,transparent)}
+html.lc #intro.m:not(.w) .hero .badge,html.lc #intro.m:not(.w) .otabs button.on,html.lc #intro.m:not(.w) .addr button{color:var(--lc)}
