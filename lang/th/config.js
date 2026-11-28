@@ -28,7 +28,7 @@ window.LANG = {
   swatchB: null,                    /* colour swatches on every card whose word is a colour (SWATCH) */
   poster: null,                     /* no Thai poster yet */
   helpimg: "img/help/th/",          /* help screenshots (tools/help_shots.js th) */
-  mascot: '코끼리 <span class="lo">ช้าง</span>(창)은 태국을 대표하는 동물이에요. 헤드폰을 쓴 아기 코끼리가 태국어 공부를 함께해요.',
+  mascot: '헤드폰을 쓴 말풍선 친구가 태국어 공부를 함께해요. 안녕, Hello처럼 여러 나라 말로 인사하는 SpeakWorld의 친구예요.',
   intro: {
     menus: [["P5","인사","기초회화","인사·식당·시장·교통…"],["P6","กข","문자학습","자음 44자·모음·받침·성조"],["P7","어순","문장규칙","어순·부정·시제·분류사"],["P4","짝","짝말비교","반대말·세는 말·높임말 짝"],["P3","≈","비슷한말","뜻이 비슷해 헷갈리는 말"],
       ["P2","가족","단어가족","같은 뿌리에서 넓혀 가기"],["P1","발음","발음구별","성조·긴 모음·된소리"],["P8","ไทย","태국","나라·문화 읽을거리"],["PH","?","도움말","앱 사용법 전체"]],
