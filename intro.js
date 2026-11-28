@@ -71,6 +71,16 @@ const W = {title:"바로 쓰는 현지어", sub:"여행·해외봉사 가기 전
   pics:{phone:"img/world/phone.jpg", pad:"img/world/wide.jpg", pc:"img/world/wide.jpg", inst:"img/world/wide.jpg"},
   use:[["여행","인사·길 묻기·식당·시장·숫자"],["해외봉사","만남·소개·도움 주고받기"],["현지 생활","가게·교통·병원·약속"]]};
 let WORLD = !!(window.SWL && window.SWL.picked === false);
+/* 소개 영상 (RYU 2026-11-29): YouTube 영상 ID 하나만 적으면 첫 화면에 "소개 영상 보기" 단추가 생겨요. 주소 전체를 붙여도 돼요.
+   예: "AbCdEfGhIjK" 또는 "https://youtu.be/AbCdEfGhIjK". 비워 두면 단추가 안 보여요. */
+const INTRO_VIDEO = "";
+const VID = (m => m ? m[1] : "")(/(?:^|v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})(?:[?&#]|$)/.exec(INTRO_VIDEO.trim()));
+function vidBtn(){ return VID ? `<button type="button" class="vbtn" data-act="video"><span class="vp">${ICON.play}</span>소개 영상 보기<small>약 3분</small></button>` : ""; }
+function vidOpen(){ if (!box || !VID) return; stopSample(); if (navigator.onLine === false){ toast("인터넷에 연결되면 볼 수 있어요"); return; }
+  const m = document.createElement("div"); m.className = "vmod"; m.setAttribute("role", "dialog"); m.setAttribute("aria-label", "소개 영상");
+  m.innerHTML = `<div class="vbox"><button type="button" class="vx" data-act="vclose" aria-label="닫기">✕</button><iframe src="https://www.youtube-nocookie.com/embed/${VID}?autoplay=1&rel=0&playsinline=1" title="SpeakWorld 소개 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+  box.appendChild(m); }
+function vidClose(){ const m = box && box.querySelector(".vmod"); if (m){ m.remove(); return true; } return false; }
 const num = v => +String(v || 0).replace(/,/g, "");
 function worldCopy(){ const R = SWL.list.filter(l => l.ready), sum = k => lfmt(R.reduce((t, l) => t + num(l[k]), 0));
   return `
@@ -78,14 +88,14 @@ function worldCopy(){ const R = SWL.list.filter(l => l.ready), sum = k => lfmt(R
   <h1 class="wt">${esc(W.title)}</h1>
   <p class="losub">${esc(W.sub)}</p>
   <p class="lead">${esc(W.lead)}</p>
-  <div class="stats"><div><b>${R.length}</b><span>언어</span></div><div><b>${sum("b")}</b><span>${x.st[0]}</span></div><div><b>${sum("w")}</b><span>${x.st[1]}</span></div><div><b data-learners>${learners()}</b><span>${x.st[3]}</span></div></div>`; }
+  <div class="stats"><div><b>${R.length}</b><span>언어</span></div><div><b>${sum("b")}</b><span>${x.st[0]}</span></div><div><b>${sum("w")}</b><span>${x.st[1]}</span></div><div><b data-learners>${learners()}</b><span>${x.st[3]}</span></div></div>${vidBtn()}`; }
 function uses(){ return `<div class="uses">${W.use.map((u, i) => `<div class="use"><span class="ui">${[ICON.plane, ICON.hands, ICON.home][i]}</span><b>${esc(u[0])}</b><small>${esc(u[1])}</small></div>`).join("")}</div>`; }
 function heroCopy(){ if (WORLD) return worldCopy(); const c = counts(); return `
   <span class="badge"><img src="icon-192.png" alt=""><span lang="${LANG.code}">${esc((SWL.get && SWL.get(LANG.code) || {}).greet || LANG.native)}</span> · ${esc(LANG.name)}</span>
   <h1 lang="${LANG.code}">${esc(LANG.title)}</h1>
   <p class="losub">${esc(x.losub)}</p>
   <p class="lead">${esc(x.lead)}</p>
-  <div class="stats">${c.slice(0, 3).map((n, i) => `<div><b>${esc(n)}</b><span>${x.st[i]}</span></div>`).join("")}<div><b data-learners>${learners()}</b><span>${x.st[3]}</span></div></div>`; }
+  <div class="stats">${c.slice(0, 3).map((n, i) => `<div><b>${esc(n)}</b><span>${x.st[i]}</span></div>`).join("")}<div><b data-learners>${learners()}</b><span>${x.st[3]}</span></div></div>${vidBtn()}`; }
 
 /* RYU 2026-11-28: "메뉴" out, "학습자" last = devices counted by the anonymous stats (same number as 도움말 > 통계), from the saved copy at once, then refreshed once per visit */
 let LRN = null, LRNF = false;
@@ -303,6 +313,7 @@ function goArea(a){ const b = document.querySelector('#groups [data-g="' + a + '
 
 document.addEventListener("click", ev => {
   if (!box || !box.contains(ev.target)) return;
+  if (ev.target.classList.contains("vmod")){ vidClose(); return; }   // a tap beside the video closes it
   const b = ev.target.closest("button,a"); if (!b || b.disabled) return;
   if (b.dataset.lang && WORLD){ b.classList.add("wait"); if (SWL.pick && SWL.pick(b.dataset.lang)){ WORLD = false; render(); box.scrollTop = 0; toast(LANG.name + " 공부를 시작해요"); } return; }
   if (b.dataset.lang){ if (b.dataset.lang === SWL.cur) toast(LANG.name + " 공부 중이에요"); else { b.classList.add("wait"); SWL.switchTo(b.dataset.lang); } return; }
@@ -316,6 +327,8 @@ document.addEventListener("click", ev => {
   ev.preventDefault();
   if (a === "start"){ close(); top0(); setTimeout(top0, 80); }   // RYU 2026-11-28: the main page always opens at its top (banner), not where the page was before the language change
   else if (a === "langs") toLangs();
+  else if (a === "video") vidOpen();
+  else if (a === "vclose") vidClose();
   else if (a === "sample") sample();
   else if (a === "copy"){ const done = () => toast(x.copied); try { navigator.clipboard.writeText("https://" + URL_APP + "/").then(done, done); } catch (e) { done(); } }
   else if (a === "install"){ if (bip){ bip.prompt(); bip.userChoice.then(() => { bip = null; }, () => {}); } else { const el = box.querySelector(".steps"); if (el) el.scrollIntoView({behavior: "smooth", block: "center"}); } }
@@ -327,7 +340,7 @@ document.addEventListener("input", ev => { if (box && ev.target.matches("#intro 
 document.addEventListener("input", ev => { if (box && ev.target.matches("#intro [data-rate]")){ const v = (+ev.target.value).toFixed(1).replace(/\.0$/, ""); setRate(v); const o = ev.target.closest(".rate").querySelector("output"); if (o) o.textContent = "×" + (+v).toFixed(1); } });
 document.addEventListener("change", ev => { if (box && ev.target.matches("#intro [data-rate]")) render(); });
 /* while the intro is open, the app's keys stay off; Esc closes it */
-document.addEventListener("keydown", ev => { if (!box) return; if (ev.key === "Escape") close(); else if (!/^(Tab|Enter| )$/.test(ev.key) && !ev.target.closest("#intro input")) ev.stopImmediatePropagation(); }, true);
+document.addEventListener("keydown", ev => { if (!box) return; if (ev.key === "Escape"){ if (!vidClose()) close(); } else if (!/^(Tab|Enter| )$/.test(ev.key) && !ev.target.closest("#intro input")) ev.stopImmediatePropagation(); }, true);
 
 /* a way back: a button under the theme row (applyPrefs only refills #prefs, so the line after it stays) */
 { const pf = document.getElementById("prefs"); if (pf && !document.querySelector(".introline")){ const p = document.createElement("p"); p.className = "introline";
