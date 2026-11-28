@@ -17,7 +17,7 @@ window.LANG = {
   voices: { f: "th-TH-PremwadeeNeural", m: "th-TH-NiwatNeural", ko: "ko-KR-SunHiNeural" },   /* Edge TTS, 16 kbps mono */
   audio: "lang/th/audio/",          /* clips: <key>.mp3, m_<key>.mp3 (male), k_<key>.mp3 (Korean meaning) */
   color: "#8E1F3B",
-  stats: "",                        /* anonymous stats: off until the new app has its own sheet */
+  stats: "https://script.google.com/macros/s/AKfycbzq3VONI5XgtCevB0ZfVnfYPol7iHtBgirjUIKBpDLiL9GCsMn2ND1kI54PtauLTAr1Gg/exec",   /* anonymous stats: SpeakWorld sheet (RYU 2026-11-28, tools/stats/Code.gs); one sheet for every language, lesson codes as lo:1-01-01 */
   short: "태국어",
   nostart: "\\u0E30-\\u0E3A\\u0E45-\\u0E4E",   /* ※ notes: letters a word cannot start with (THAI Lang) */
   marks: "\\u0E30-\\u0E3A\\u0E45-\\u0E4E",     /* vowel signs and tone marks: a headword is not cut before them */
