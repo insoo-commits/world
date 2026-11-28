@@ -33,7 +33,9 @@ var cur = hashLang() || (ready(get()) ? get() : LANGS.filter(function(l){ return
 var picked = !!hashLang() || ready(get());
 if (picked) put(cur);
 /* another language: save it and start again with its pack, the intro open on it */
-function switchTo(c){ if (!ready(c) || c === cur) return; put(c); try { sessionStorage.setItem("pl-intro", "open"); } catch (e) {} location.replace(location.pathname + location.search); }
+/* the restart must not bring back the old page's scroll position (RYU 2026-11-28: main opened cut off under the tab bar) */
+try { history.scrollRestoration = "manual"; } catch (e) {}
+function switchTo(c){ if (!ready(c) || c === cur) return; put(c); try { window.scrollTo(0, 0); } catch (e) {} try { sessionStorage.setItem("pl-intro", "open"); } catch (e) {} location.replace(location.pathname + location.search); }
 /* a link to another language (#th/1-01-01) while this one is open: start again in that language */
 addEventListener("hashchange", function(){ var h = hashLang(); if (h && h !== cur){ put(h); location.reload(); } });
 

@@ -295,6 +295,7 @@ function toast(msg){ if (!box) return; const el = document.createElement("div");
 /* the app's own "음성 mp3 내려받기" link does the work; its progress text is copied here */
 function mirrorDl(){ const src = document.querySelector(".dlp .dls"), dst = box && box.querySelector("[data-dlmsg]"); if (src && dst) dst.textContent = src.textContent; }
 { const src = document.querySelector(".dlp .dls"); if (src && window.MutationObserver) new MutationObserver(mirrorDl).observe(src, {childList: true, characterData: true, subtree: true}); }
+function top0(){ try { window.scrollTo({top: 0, left: 0, behavior: "instant"}); } catch (e) { window.scrollTo(0, 0); } }
 function goArea(a){ const b = document.querySelector('#groups [data-g="' + a + '"]'); close(); if (b) b.click(); setTimeout(() => scrollTo(0, 0), 80); }
 
 document.addEventListener("click", ev => {
@@ -310,7 +311,7 @@ document.addEventListener("click", ev => {
   if (b.dataset.area){ ev.preventDefault(); goArea(b.dataset.area); return; }
   const a = b.dataset.act; if (!a) return;
   ev.preventDefault();
-  if (a === "start") close();
+  if (a === "start"){ close(); top0(); setTimeout(top0, 80); }   // RYU 2026-11-28: the main page always opens at its top (banner), not where the page was before the language change
   else if (a === "langs") toLangs();
   else if (a === "sample") sample();
   else if (a === "copy"){ const done = () => toast(x.copied); try { navigator.clipboard.writeText("https://" + URL_APP + "/").then(done, done); } catch (e) { done(); } }
