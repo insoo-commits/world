@@ -297,7 +297,7 @@ window.APPCFG = {
 /* core END */
 
 const NMAX=(()=>{let m=0;for(const k in NDICT)if(k.length>m)m=k.length;for(const k of NSTOP)if(k.length>m)m=k.length;return m})();
-function notesOf(lo,w){const hw=(w||"").replace(/…/g,"").trim();const seen=new Set(),out=[];let hp=-1;if(hw){for(let j=lo.indexOf(hw);j>=0;j=lo.indexOf(hw,j+1))if(!hlBad(lo,j,hw)){hp=j;break}if(hp<0)hp=lo.indexOf(hw)}const ov=(a,z)=>hp<0||(a<hp+hw.length&&z>hp);
+function notesOf(lo,w){const hw=(w||"").replace(/…/g,"").trim();const seen=new Set(),out=[];/* a language in Latin letters brings its own word finder (lang.js LWORDS, Rwandan) */if(typeof LWORDS==="function")LWORDS(lo,w,seen,out);else{let hp=-1;if(hw){for(let j=lo.indexOf(hw);j>=0;j=lo.indexOf(hw,j+1))if(!hlBad(lo,j,hw)){hp=j;break}if(hp<0)hp=lo.indexOf(hw)}const ov=(a,z)=>hp<0||(a<hp+hw.length&&z>hp);
   /* split each Lao run into known words: fewest uncovered letters first, then fewest pieces, then evenest pieces (ປີນີ້ = ປີ+ນີ້, not ປີນ+ີ້) */
   const isW=t=>NDICT[t]!==undefined||NSTOP.has(t);const cs=x=>{if(!x)return true;for(let k=x.length;k>=1;k--)if(isW(x.slice(0,k))&&cs(x.slice(k)))return true;return false};const bad=RXNS;
   const RX=new RegExp("["+FLC+"]+","g");let RM;while((RM=RX.exec(lo))){const run=RM[0],ro=RM.index;const n=run.length,dp=[[0,0,-1,0,0]];let SB=null;try{if(typeof TN!=="undefined"){SB=new Set([0,n]);for(const y of TN.seg(run)){SB.add(y.i);SB.add(y.i+y.n)}}}catch(_){SB=null}
@@ -305,7 +305,7 @@ function notesOf(lo,w){const hw=(w||"").replace(/…/g,"").trim();const seen=new
       for(let b=Math.max(0,e-NMAX);b<e-1;b++){const t=run.slice(b,e);if(!isW(t)||(SB&&!(SB.has(b)&&SB.has(e)))||(hw&&t.length>hw.length&&t.includes(hw)&&ov(ro+b,ro+e)&&/* v2.58: only when the rest splits into known words (ຫາດຊາຍ on ຊາຍ → ຫາດ), else keep the compound whole (ນາມສະກຸນ on ນາມ, no ສະ) */t.split(hw).every(cs))||bad.test(t)||(e<n&&bad.test(run[e]))||(b>0&&RXLD.test(run[b-1])))continue;const c=[dp[b][0],dp[b][1]+1,b,1,dp[b][4]+(e-b)*(e-b)];if(c[0]<best[0]||(c[0]===best[0]&&(c[1]<best[1]||(c[1]===best[1]&&c[4]<best[4]))))best=c}
       dp[e]=best}
     const toks=[];for(let e=n;e>0;e=dp[e][2])if(dp[e][3])toks.unshift([run.slice(dp[e][2],e),ro+dp[e][2]]);
-    for(const [t,tp] of toks)if(NDICT[t]!==undefined&&t.length>=2&&!seen.has(t)&&!(hw&&(hw.includes(t)||(t.includes(hw)&&ov(tp,tp+t.length))))){seen.add(t);out.push(t)}}
+    for(const [t,tp] of toks)if(NDICT[t]!==undefined&&t.length>=2&&!seen.has(t)&&!(hw&&(hw.includes(t)||(t.includes(hw)&&ov(tp,tp+t.length))))){seen.add(t);out.push(t)}}}
   /* a word that always gets a note, even on its own card (config noteAlways: Lao ທຸ່ມ night hours) */{const na=LANG.noteAlways;if(na&&lo.includes(na)&&!out.includes(na)){out.unshift(na)}}
   /* RYU v12.77: note every known word (easy ones too), in sentence order; if it would pass ~2 lines, drop the most common words first */
   const wd=t=>t.length*0.62+[...((NRD[t]?" "+NRD[t]:"")+"("+NDICT[t]+")")].reduce((a,c)=>a+(/[\uAC00-\uD7A3]/.test(c)?1:0.55),0)+1.6;
@@ -341,11 +341,11 @@ const scopeB=()=>{const b=curBun();return b==="all"?SUBS[S.sub].b:[b]};
 const hlSyl=(e,i,w)=>{try{if(typeof TN==="undefined")return true;const m=new RegExp("["+FLC+"]+","g");let r;while((r=m.exec(e))){if(i>=r.index&&i<r.index+r[0].length){const bs=new Set([0]);for(const y of TN.seg(r[0])){bs.add(y.i);bs.add(y.i+y.n)}return bs.has(i-r.index)&&bs.has(i-r.index+w.length)}}}catch(_){}return true};
 const hlBad=(e,i,w)=>{const nx=e[i+w.length]||"",pv=e[i-1]||"";if(!hlSyl(e,i,w))return true;if(RXMK.test(nx)||RXLD.test(pv))return true;for(let L=w.length+1;L<=Math.min(NMAX,e.length-i);L++){const k=e.slice(i,i+L);if(NDICT[k]!==undefined&&!RXMK.test(e[i+L]||"")&&e.indexOf(w,i+1)>=0)return true}/* v2.62: inside a longer word starting earlier (ຫານ in ອາຫານ) */if(e.indexOf(w)!==i||e.indexOf(w,i+1)>=0)for(let b=Math.max(0,i-NMAX+1);b<i;b++){if(RXMK.test(e[b])||RXLD.test(e[b-1]||""))continue;for(let k=i+w.length;k<=Math.min(e.length,b+NMAX);k++){const t=e.slice(b,k);if(NDICT[t]!==undefined&&t.length>w.length&&hlSyl(e,b,t)&&!RXMK.test(e[k]||""))return true}}return false};
 /* v2.28 RYU: underline the headword where it stands as a word (ລາວລາອອກ → 2nd ລາ), not inside a longer word */
-const hl=(text,w)=>{const e=esc(text);if(!w)return e;const ew=esc(w);let i=e.indexOf(ew);for(let j=i;j>=0;j=e.indexOf(ew,j+1)){if(!hlBad(e,j,ew)){i=j;break}}return i<0?e:e.slice(0,i)+"<mark>"+esc(w)+"</mark>"+e.slice(i+esc(w).length)};
+const hl=(text,w)=>{if(typeof LHL==="function")return LHL(text,w);/* lang.js: whole-word highlight for Latin letters (Rwandan) */const e=esc(text);if(!w)return e;const ew=esc(w);let i=e.indexOf(ew);for(let j=i;j>=0;j=e.indexOf(ew,j+1)){if(!hlBad(e,j,ew)){i=j;break}}return i<0?e:e.slice(0,i)+"<mark>"+esc(w)+"</mark>"+e.slice(i+esc(w).length)};
 // mark Lao text that contains Korean (tips): wrap Lao runs
 const hintHtml=h=>laoWrap(h).replace(/ · (원래 )/g,'<br>$1');/* v13.12 RYU: 원래 on own line */
 const FLW=new RegExp("(["+FLC+"]["+FLC+"\\s◌"+(LANG.runx||"")+"]*)","g");/* foreign-language runs (class lo = the language being learned) */
-const laoWrap=t=>esc(t).replace(FLW,'<span class="lo">$1</span>');
+const laoWrap=t=>LANG.wrap===false?esc(t):esc(t).replace(FLW,'<span class="lo">$1</span>');/* config wrap:false = the language uses Latin letters, nothing to mark (Rwandan) */
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';const RPT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>';
 const spkBtn=(lo,rd,label)=>`<button class="speak" data-say="${esc(lo)}" data-rd="${esc(rd||"")}" aria-label="${esc(label||"발음 듣기")}">${SPK}</button>`;
 
@@ -532,14 +532,14 @@ const bhead=(id,withIntro)=>{const b=B[id];return `<div class="bhead"><span clas
 try{document.fonts.ready.then(()=>{if(S.mode==="dlg")fitNotes()})}catch(e){}
 function fitNotes(){document.querySelectorAll(".line .nt").forEach(e=>{const lh=parseFloat(getComputedStyle(e).lineHeight)||18;let g=0;while(e.offsetHeight>lh*2.4&&g++<20){const ni=[...e.querySelectorAll(".ni")];if(ni.length<2)break;ni.sort((a,b)=>(+b.dataset.f)-(+a.dataset.f)||a.textContent.length-b.textContent.length);ni[0].remove()}})}
 /* RYU v12.73: card words same size + same height; shrink only very long ones to fit one line (min 17px, then wrap) */
-function toneHtml(lo){const ys=TN.seg(lo);if(!ys.length)return esc(lo);let h='',p=0;
+function toneHtml(lo){if(typeof TN==="undefined")return esc(lo);/* no tone table (Rwandan) */const ys=TN.seg(lo);if(!ys.length)return esc(lo);let h='',p=0;
   for(const y of ys){if(y.i>p)h+=esc(lo.slice(p,y.i));const s=lo.slice(y.i,y.i+y.n),tn=TN.tone(y);h+=`<span class="sy" data-tn="${tn}" data-ci="${y.ci}" data-cl="${y.ini.length}">${esc(s)}</span>`;p=y.i+y.n}
   return h+esc(lo.slice(p))}
 function placeTones(root){(root||document).querySelectorAll(".cards .face .big,.entry-head .w.tn").forEach(big=>{big.querySelectorAll(".tm").forEach(e=>e.remove());const br=big.getBoundingClientRect(),zk=br.width?big.offsetWidth/br.width:1;
   big.querySelectorAll(".sy").forEach(sy=>{const tn=sy.firstChild;if(!tn)return;const ci=+sy.dataset.ci,cl=+sy.dataset.cl,r=document.createRange();r.setStart(tn,ci);r.setEnd(tn,ci+cl);const rc=r.getBoundingClientRect();
     const m=document.createElement("span");m.className="tm";m.dataset.tn=sy.dataset.tn;m.innerHTML=`<svg viewBox="0 0 18 12" aria-hidden="true"><path class="st" d="M16 1V11"/><path d="${TN.MK[sy.dataset.tn]}"/></svg>`;m.style.left=(rc.left-br.left+rc.width/2)*zk+"px";m.style.top=(rc.top-br.top)*zk+"px";big.appendChild(m)})})}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(typeof S!=="undefined"){if(S.mode==="cards")fitBig();else placeTones()}});
-const TONE_IDS={has:()=>true}; /* RYU 2026-11-17: tone marks on every bundle */
+const TONE_IDS={has:()=>typeof TN!=="undefined"}; /* RYU 2026-11-17: tone marks on every bundle (languages with a tone table TN in lang.js) */
 const toneLegend=()=>`<div class="tleg" aria-label="성조 표시 안내">${TLEG.map(([k,t])=>`<span data-tn="${k}"><svg viewBox="0 0 18 12" aria-hidden="true"><path class="st" d="M16 1V11"/><path d="${TN.MK[k]}"/></svg>${t}</span>`).join("")}</div>`;
 function fitBig(){document.querySelectorAll(".cards .face .big").forEach(e=>{e.style.fontSize="";e.style.whiteSpace="nowrap";let f=parseFloat(getComputedStyle(e).fontSize),m=f*0.6;while(e.scrollWidth>e.clientWidth+1&&f>m){f-=1;e.style.fontSize=f+"px"}if(e.scrollWidth>e.clientWidth+1)e.style.whiteSpace="normal"});placeTones()}
 addEventListener("resize",()=>{clearTimeout(fitBig.t);fitBig.t=setTimeout(()=>{if(S.mode==="cards")fitBig();else placeTones()},150)});
