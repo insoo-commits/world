@@ -1,7 +1,7 @@
 /* PhasaLAO intro page (v4.17, RYU 2026-11-27; design = approved mockup /mnt/project-files/lao-app/mockup/intro/, ported from PhasaKAO v2.83 src/intro.css).
    Generated from the mockup's styles, every selector under #intro. Layout class on #intro: P phone, T tablet, D desktop. */
 #intro{position:fixed;inset:0;z-index:900;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
-  --ko:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--txt:var(--ko);--lao:"Lao Local","Noto Sans Lao Looped","Noto Sans Lao","Phetsarath OT",system-ui,sans-serif;--display:"Space Grotesk","IBM Plex Sans KR",system-ui,sans-serif}
+  --ko:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--txt:var(--ko);--lao:var(--flang,"Lao Local","Noto Sans Lao Looped","Noto Sans Lao","Phetsarath OT",system-ui,sans-serif);--display:"Space Grotesk","IBM Plex Sans KR",system-ui,sans-serif}
 #intro .lo{font-family:var(--lao)}
 html.introon,html.introon body{overflow:hidden}
 #intro h1,#intro h2,#intro h3{color:inherit}

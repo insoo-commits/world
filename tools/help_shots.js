@@ -1,8 +1,10 @@
 // 도움말 화면 캡처 (v4.6, KoJey·한국어배우기 tools/help_shots.js 방식): img/help/<name>.jpg + <name>-d.jpg (어두운 화면).
-// 사용: 저장소 폴더에서 python3 -m http.server 8811 을 켜 두고 node tools/help_shots.js
+// 사용: 저장소 폴더에서 python3 -m http.server 8811 을 켜 두고 node tools/help_shots.js [lo|th]  (언어마다 그 언어 config.js helpimg 폴더로)
 // 앱의 HELPSHOTS(app.js v4.6 블록)가 이 그림들을 도움말 쪽에 넣음.
 const {chromium} = require("playwright"), fs = require("fs"), path = require("path");
-const OUT = path.join(__dirname, "../img/help/"); fs.mkdirSync(OUT, {recursive: true});
+const LC = process.argv[2] || "lo";
+const LS = {lo: {pre: "lao-", out: "img/help/", wrong: ["ຂໍໂທດ", "ຂອບໃຈ"], star: "ສະບາຍດີ"}, th: {pre: "tha-", out: "img/help/th/", wrong: ["ขอโทษ", "ขอบคุณ"], star: "สวัสดี"}}[LC];
+const OUT = path.join(__dirname, "..", LS.out); fs.mkdirSync(OUT, {recursive: true});
 const URL = process.env.URL || "http://localhost:8811/";
 const ymd = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const badge = (p, list) => p.evaluate(list => { document.querySelectorAll(".hsbx").forEach(e => e.remove());
@@ -20,12 +22,12 @@ async function shot(p, name, sfx, clip, maxH){ await p.waitForTimeout(500); if (
     const sfx = theme === "dark" ? "-d.jpg" : ".jpg", t = new Date(), d = n => { const x = new Date(t); x.setDate(t.getDate() - n); return ymd(x); };
     const seed = {sel: {part: "P5", sub: "P5-K", mode: "dlg", bun: {"P5-K": "1-01-01"}, lastSub: {}},
       seen: {"1-01-01": d(2), "1-01-02": d(2), "1-01-03": d(1), "1-01-04": d(1), "1-01-05": d(0), "2-01-01": d(0), "2-01-02": d(0)}, days: [d(2), d(1), d(0)], td: {d: d(0), s: {"1-01-05": 1, "2-01-01": 1, "2-01-02": 1}, q: 1},
-      wrong: {"1-01-01::ຂໍໂທດ": 1, "1-01-01::ຂອບໃຈ": 1}, star: {"1-01-01::ສະບາຍດີ": 1}, theme};
+      wrong: {["1-01-01::" + LS.wrong[0]]: 1, ["1-01-01::" + LS.wrong[1]]: 1}, star: {["1-01-01::" + LS.star]: 1}, theme, pre: LS.pre, lc: LC};
     const c = await b.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: theme});
     await c.route(/script\.google/, r => r.abort());
-    await c.addInitScript(s => { try { if (sessionStorage.getItem("hs")) return; sessionStorage.setItem("hs", "1"); const L = localStorage;
-      L.setItem("lao-sel", JSON.stringify(s.sel)); L.setItem("lao-seen", JSON.stringify(s.seen)); L.setItem("lao-days", JSON.stringify(s.days)); L.setItem("lao-td", JSON.stringify(s.td));
-      L.setItem("lao-wrong", JSON.stringify(s.wrong)); L.setItem("lao-star", JSON.stringify(s.star)); L.setItem("lao-pref", JSON.stringify({theme: s.theme, fz: 1})); L.setItem("lao-survey", JSON.stringify({later: "2999-01-01"})); L.setItem("lao-snap", "null"); } catch (e) {} }, seed);
+    await c.addInitScript(s => { try { if (sessionStorage.getItem("hs")) return; sessionStorage.setItem("hs", "1"); const L = localStorage, X = s.pre; L.setItem("speakworld-lang", s.lc); sessionStorage.setItem("pl-intro", "closed");
+      L.setItem(X + "sel", JSON.stringify(s.sel)); L.setItem(X + "seen", JSON.stringify(s.seen)); L.setItem(X + "days", JSON.stringify(s.days)); L.setItem(X + "td", JSON.stringify(s.td));
+      L.setItem(X + "wrong", JSON.stringify(s.wrong)); L.setItem(X + "star", JSON.stringify(s.star)); L.setItem(X + "pref", JSON.stringify({theme: s.theme, fz: 1})); L.setItem(X + "survey", JSON.stringify({later: "2999-01-01"})); L.setItem(X + "snap", "null"); } catch (e) {} }, seed);
     const p = await c.newPage(); p.on("pageerror", e => console.log("ERR", e.message));
     await p.goto(URL); await p.waitForTimeout(3000);
     await p.addStyleTag({content: "#kbinfo,kbd.kc,#audwait,.stick{display:none!important}"});

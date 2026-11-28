@@ -1,6 +1,10 @@
 /* Shared app code (all languages). The language pack is loaded before this file: lang/<code>/config.js (window.LANG),
    lang/<code>/audio/index.js, lang/<code>/data.js, lang/<code>/lang.js. LK = that language's storage prefix (lao- for Lao). */
 const LANG=window.LANG,LK=LANG.store,FLC=LANG.chars,ADBN="audio-"+LANG.code;
+/* letters of the script that cannot start a word (nostart), marks that cannot follow a word end (marks), vowels written before the consonant (lead): config.js */
+const RXNS=new RegExp("^["+LANG.nostart+"]"),RXMK=new RegExp("["+LANG.marks+"]"),RXLD=new RegExp("["+LANG.lead+"]");
+/* the help tab's bundle numbers start with its own number (Lao 10-, Thai 9-) */
+const HP=(()=>{try{const ph=DATA.P.find(p=>p.id==="PH");return ph.subs[0].b[0].split("-")[0]}catch(e){return "10"}})();
 /* core BEGIN: written by kor-app tools/core-copy.js from tools/core/app-config.js + tools/core/*.js; do not edit between BEGIN and END */
 /* app-config (SpeakWorld; per-language values from lang/<code>/config.js): the values that differ between apps. The shared parts in tools/core/ read only this.
    They come from kor-app (PhasaKAO): run  node tools/core-copy.js ../lao-app  there; it also puts them into app.js. */
@@ -295,18 +299,18 @@ window.APPCFG = {
 const NMAX=(()=>{let m=0;for(const k in NDICT)if(k.length>m)m=k.length;for(const k of NSTOP)if(k.length>m)m=k.length;return m})();
 function notesOf(lo,w){const hw=(w||"").replace(/…/g,"").trim();const seen=new Set(),out=[];let hp=-1;if(hw){for(let j=lo.indexOf(hw);j>=0;j=lo.indexOf(hw,j+1))if(!hlBad(lo,j,hw)){hp=j;break}if(hp<0)hp=lo.indexOf(hw)}const ov=(a,z)=>hp<0||(a<hp+hw.length&&z>hp);
   /* split each Lao run into known words: fewest uncovered letters first, then fewest pieces, then evenest pieces (ປີນີ້ = ປີ+ນີ້, not ປີນ+ີ້) */
-  const isW=t=>NDICT[t]!==undefined||NSTOP.has(t);const cs=x=>{if(!x)return true;for(let k=x.length;k>=1;k--)if(isW(x.slice(0,k))&&cs(x.slice(k)))return true;return false};const bad=/^[\u0EB1\u0EB4-\u0EBC\u0EC8-\u0ECD]/;
+  const isW=t=>NDICT[t]!==undefined||NSTOP.has(t);const cs=x=>{if(!x)return true;for(let k=x.length;k>=1;k--)if(isW(x.slice(0,k))&&cs(x.slice(k)))return true;return false};const bad=RXNS;
   const RX=new RegExp("["+FLC+"]+","g");let RM;while((RM=RX.exec(lo))){const run=RM[0],ro=RM.index;const n=run.length,dp=[[0,0,-1,0,0]];let SB=null;try{if(typeof TN!=="undefined"){SB=new Set([0,n]);for(const y of TN.seg(run)){SB.add(y.i);SB.add(y.i+y.n)}}}catch(_){SB=null}
     for(let e=1;e<=n;e++){let best=[dp[e-1][0]+1,dp[e-1][1]+1,e-1,0,dp[e-1][4]+1];
-      for(let b=Math.max(0,e-NMAX);b<e-1;b++){const t=run.slice(b,e);if(!isW(t)||(SB&&!(SB.has(b)&&SB.has(e)))||(hw&&t.length>hw.length&&t.includes(hw)&&ov(ro+b,ro+e)&&/* v2.58: only when the rest splits into known words (ຫາດຊາຍ on ຊາຍ → ຫາດ), else keep the compound whole (ນາມສະກຸນ on ນາມ, no ສະ) */t.split(hw).every(cs))||bad.test(t)||(e<n&&bad.test(run[e]))||(b>0&&/[\u0EC0-\u0EC4]/.test(run[b-1])))continue;const c=[dp[b][0],dp[b][1]+1,b,1,dp[b][4]+(e-b)*(e-b)];if(c[0]<best[0]||(c[0]===best[0]&&(c[1]<best[1]||(c[1]===best[1]&&c[4]<best[4]))))best=c}
+      for(let b=Math.max(0,e-NMAX);b<e-1;b++){const t=run.slice(b,e);if(!isW(t)||(SB&&!(SB.has(b)&&SB.has(e)))||(hw&&t.length>hw.length&&t.includes(hw)&&ov(ro+b,ro+e)&&/* v2.58: only when the rest splits into known words (ຫາດຊາຍ on ຊາຍ → ຫາດ), else keep the compound whole (ນາມສະກຸນ on ນາມ, no ສະ) */t.split(hw).every(cs))||bad.test(t)||(e<n&&bad.test(run[e]))||(b>0&&RXLD.test(run[b-1])))continue;const c=[dp[b][0],dp[b][1]+1,b,1,dp[b][4]+(e-b)*(e-b)];if(c[0]<best[0]||(c[0]===best[0]&&(c[1]<best[1]||(c[1]===best[1]&&c[4]<best[4]))))best=c}
       dp[e]=best}
     const toks=[];for(let e=n;e>0;e=dp[e][2])if(dp[e][3])toks.unshift([run.slice(dp[e][2],e),ro+dp[e][2]]);
     for(const [t,tp] of toks)if(NDICT[t]!==undefined&&t.length>=2&&!seen.has(t)&&!(hw&&(hw.includes(t)||(t.includes(hw)&&ov(tp,tp+t.length))))){seen.add(t);out.push(t)}}
-  /* ທຸ່ມ (night hours) always gets a note, even on its own card */if(lo.includes("ທຸ່ມ")&&!out.includes("ທຸ່ມ")){out.unshift("ທຸ່ມ")}
+  /* a word that always gets a note, even on its own card (config noteAlways: Lao ທຸ່ມ night hours) */{const na=LANG.noteAlways;if(na&&lo.includes(na)&&!out.includes(na)){out.unshift(na)}}
   /* RYU v12.77: note every known word (easy ones too), in sentence order; if it would pass ~2 lines, drop the most common words first */
   const wd=t=>t.length*0.62+[...((NRD[t]?" "+NRD[t]:"")+"("+NDICT[t]+")")].reduce((a,c)=>a+(/[\uAC00-\uD7A3]/.test(c)?1:0.55),0)+1.6;
   const cap=(typeof isBig==="function"&&isBig())?140:60;let tot=out.reduce((a,t)=>a+wd(t),0);
-  if(tot>cap){const drop=out.filter(t=>t!=="ທຸ່ມ").sort((a,b)=>{const f=t=>NSTOP.has(t)?999:(NFREQ[t]||0);return f(b)-f(a)||a.length-b.length});const gone=new Set();for(const t of drop){if(tot<=cap||out.length-gone.size<=3)break;gone.add(t);tot-=wd(t)}return out.filter(t=>!gone.has(t))}return out}
+  if(tot>cap){const drop=out.filter(t=>t!==LANG.noteAlways).sort((a,b)=>{const f=t=>NSTOP.has(t)?999:(NFREQ[t]||0);return f(b)-f(a)||a.length-b.length});const gone=new Set();for(const t of drop){if(tot<=cap||out.length-gone.size<=3)break;gone.add(t);tot-=wd(t)}return out.filter(t=>!gone.has(t))}return out}
 function noteMark(html,ws){if(!ws.length)return html;const parts=html.split(/(<mark>[\s\S]*?<\/mark>|<[^>]+>)/);const left=new Set(ws);
   return parts.map(p=>{if(p.startsWith("<"))return p;for(const t of [...left].sort((a,b)=>b.length-a.length)){const e=esc(t);const k=p.indexOf(e);if(k>=0){p=p.slice(0,k)+'<span class="nw">'+e+'<sup>※</sup></span>'+p.slice(k+e.length);left.delete(t);
     p=p.replace(/(<span class="nw">[\s\S]*?<\/span>)/g,m=>m)}}return p}).join("")}
@@ -335,12 +339,12 @@ const knownN=s=>subWords(s).filter(x=>known[kk(x.bid,x.w[0])]).length;
 const curBun=()=>{const s=SUBS[S.sub],b=S.bun[S.sub];return s.b.includes(b)?b:s.b[0]};
 const scopeB=()=>{const b=curBun();return b==="all"?SUBS[S.sub].b:[b]};
 const hlSyl=(e,i,w)=>{try{if(typeof TN==="undefined")return true;const m=new RegExp("["+FLC+"]+","g");let r;while((r=m.exec(e))){if(i>=r.index&&i<r.index+r[0].length){const bs=new Set([0]);for(const y of TN.seg(r[0])){bs.add(y.i);bs.add(y.i+y.n)}return bs.has(i-r.index)&&bs.has(i-r.index+w.length)}}}catch(_){}return true};
-const hlBad=(e,i,w)=>{const nx=e[i+w.length]||"",pv=e[i-1]||"";if(!hlSyl(e,i,w))return true;if(/[\u0EB0-\u0EBC\u0EC8-\u0ECD]/.test(nx)||/[\u0EC0-\u0EC4]/.test(pv))return true;for(let L=w.length+1;L<=Math.min(NMAX,e.length-i);L++){const k=e.slice(i,i+L);if(NDICT[k]!==undefined&&!/[\u0EB0-\u0EBC\u0EC8-\u0ECD]/.test(e[i+L]||"")&&e.indexOf(w,i+1)>=0)return true}/* v2.62: inside a longer word starting earlier (ຫານ in ອາຫານ) */if(e.indexOf(w)!==i||e.indexOf(w,i+1)>=0)for(let b=Math.max(0,i-NMAX+1);b<i;b++){if(/[\u0EB0-\u0EBC\u0EC8-\u0ECD]/.test(e[b])||/[\u0EC0-\u0EC4]/.test(e[b-1]||""))continue;for(let k=i+w.length;k<=Math.min(e.length,b+NMAX);k++){const t=e.slice(b,k);if(NDICT[t]!==undefined&&t.length>w.length&&hlSyl(e,b,t)&&!/[\u0EB0-\u0EBC\u0EC8-\u0ECD]/.test(e[k]||""))return true}}return false};
+const hlBad=(e,i,w)=>{const nx=e[i+w.length]||"",pv=e[i-1]||"";if(!hlSyl(e,i,w))return true;if(RXMK.test(nx)||RXLD.test(pv))return true;for(let L=w.length+1;L<=Math.min(NMAX,e.length-i);L++){const k=e.slice(i,i+L);if(NDICT[k]!==undefined&&!RXMK.test(e[i+L]||"")&&e.indexOf(w,i+1)>=0)return true}/* v2.62: inside a longer word starting earlier (ຫານ in ອາຫານ) */if(e.indexOf(w)!==i||e.indexOf(w,i+1)>=0)for(let b=Math.max(0,i-NMAX+1);b<i;b++){if(RXMK.test(e[b])||RXLD.test(e[b-1]||""))continue;for(let k=i+w.length;k<=Math.min(e.length,b+NMAX);k++){const t=e.slice(b,k);if(NDICT[t]!==undefined&&t.length>w.length&&hlSyl(e,b,t)&&!RXMK.test(e[k]||""))return true}}return false};
 /* v2.28 RYU: underline the headword where it stands as a word (ລາວລາອອກ → 2nd ລາ), not inside a longer word */
 const hl=(text,w)=>{const e=esc(text);if(!w)return e;const ew=esc(w);let i=e.indexOf(ew);for(let j=i;j>=0;j=e.indexOf(ew,j+1)){if(!hlBad(e,j,ew)){i=j;break}}return i<0?e:e.slice(0,i)+"<mark>"+esc(w)+"</mark>"+e.slice(i+esc(w).length)};
 // mark Lao text that contains Korean (tips): wrap Lao runs
 const hintHtml=h=>laoWrap(h).replace(/ · (원래 )/g,'<br>$1');/* v13.12 RYU: 원래 on own line */
-const FLW=new RegExp("(["+FLC+"]["+FLC+"\\s◌]*)","g");/* foreign-language runs (class lo = the language being learned) */
+const FLW=new RegExp("(["+FLC+"]["+FLC+"\\s◌"+(LANG.runx||"")+"]*)","g");/* foreign-language runs (class lo = the language being learned) */
 const laoWrap=t=>esc(t).replace(FLW,'<span class="lo">$1</span>');
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';const RPT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>';
 const spkBtn=(lo,rd,label)=>`<button class="speak" data-say="${esc(lo)}" data-rd="${esc(rd||"")}" aria-label="${esc(label||"발음 듣기")}">${SPK}</button>`;
@@ -403,7 +407,7 @@ function pbtn(b,s){const i=s.indexOf(" ");b.innerHTML='<span class="pm">'+s.slic
 const BLOBP={};
 /* replaced clips get a version in AUDIO_INDEX (value >1): new URL + new IndexedDB key, so saved old copies are not reused */
 function aurl(k){const v=AUD&&AUD[k];return LANG.audio+k+".mp3"+(v>1?"?v="+v:"")}
-function keyOf(it){if(!AUD||it.noAud)return null;let k=akey(it.text);if(it.ko)k="k_"+k;else if(it.m&&AUD["m_"+k])k="m_"+k;return AUD[k]?k:null}
+function keyOf(it){if(!AUD||it.noAud)return null;let k=akey(it.text);if(it.ko)k="k_"+k;else if((typeof FVS==="undefined"||!FVS.has(it.text))&&(it.m||(typeof MVS!=="undefined"&&MVS.has(it.text)))&&AUD["m_"+k])k="m_"+k;return AUD[k]?k:null}
 /* v3.44 (2026-11-25, Cloudflare copy phasalao.pages.dev, was studylao): the clips of one bundle come joined in one file audio/p/<bundle>.bin
    (tools/cf-build.js makes them; there are no single mp3s on Cloudflare). Opening a bundle loads its pack and then the next bundle's;
    every clip of the pack is then ready in memory as before (ABLOB). Packs are kept in IndexedDB (LK+"audio" / "c", key "p:"+bundle,
@@ -544,10 +548,10 @@ function renderCards(){
   /* RYU v12.68: cards only (no 단어 반복 button, no bundle title/word list, no 외웠어요) */
   return `${ids.some(id=>TONE_IDS.has(id))?toneLegend():""}${ids.map(id=>`${ids.length>1?bhead(id,false):""}<div class="cardsw"><div class="cards">${B[id].w.map((w,wi)=>{const [lo,hint,rd,ko,ex]=w,key=kk(id,lo),f=S.flipped[key],k=known[key];
     return `<div class="card${f?" flipped":""}${k?" known":""}" id="cd-${id}-${wi}">
-      <button class="face" data-flip="${esc(key)}" aria-label="${esc(lo)} 카드 뒤집기"><span class="fr"${f?' aria-hidden="true"':""}><span class="big${TONE_IDS.has(id)?" tn":""}">${TONE_IDS.has(id)?toneHtml(lo):esc(lo)}</span><span class="hint">${hintHtml(hint)}</span></span><span class="bk"${f?"":' aria-hidden="true"'}><span class="rd">${esc(rd)}</span><span class="ko">${esc(ko)}</span>${ex[0]?`<span class="ex"><span class="lo">${hl(ex[0][0],lo)}</span><br>${esc(ex[0][2])}</span>`:""}</span></button>
-      <div class="card-foot">${spkBtn(lo,rd,lo+" 발음 듣기")}<button class="star${STAR[key]?" on":""}" data-star="${esc(key)}" aria-pressed="${!!STAR[key]}" aria-label="별표">${STAR[key]?"★":"☆"}</button></div>${(id==="1-11-05"||id==="1-11-06")&&SWATCH[lo]?`<span class="swatch" style="background:${SWATCH[lo]}" aria-hidden="true"></span>`:""}</div>`}).join("")}</div></div>`).join("")}`;
+      <button class="face" data-flip="${esc(key)}" aria-label="${esc(lo)} 카드 뒤집기"><span class="fr"${f?' aria-hidden="true"':""}><span class="big${TONE_IDS.has(id)?" tn":""}">${TONE_IDS.has(id)?toneHtml(lo):esc(lo)}</span>${LANG.frontRd?`<span class="rd frd">${esc(rd)}</span>`:""}<span class="hint">${hintHtml(hint)}</span></span><span class="bk"${f?"":' aria-hidden="true"'}><span class="rd">${esc(rd)}</span><span class="ko">${esc(ko)}</span>${ex[0]?`<span class="ex"><span class="lo">${hl(ex[0][0],lo)}</span><br>${esc(ex[0][2])}</span>`:""}</span></button>
+      <div class="card-foot">${spkBtn(lo,rd,lo+" 발음 듣기")}<button class="star${STAR[key]?" on":""}" data-star="${esc(key)}" aria-pressed="${!!STAR[key]}" aria-label="별표">${STAR[key]?"★":"☆"}</button></div>${(!LANG.swatchB||LANG.swatchB.includes(id))&&SWATCH[lo]?`<span class="swatch" style="background:${SWATCH[lo]}" aria-hidden="true"></span>`:""}</div>`}).join("")}</div></div>`).join("")}`;
 }
-const lineHTML=(cls,role,lo,rd,ko,id,w)=>{const ns=String(id).startsWith("pr-")?[]:notesOf(lo,w);return `<div class="line ${cls}" id="${id}">${role!==null?`<span class="role">${esc(role)}</span>`:""}<span class="t1 lo">${hl(lo,w)}</span>${spkBtn(lo,rd,"문장 듣기")}<span class="t2">${esc(rd)}</span><span class="ko">${esc(ko)}</span>${ns.length?`<span class="nt">※ ${ns.map(t=>`<span class="ni" data-f="${t==="ທຸ່ມ"?-1:NSTOP.has(t)?999:(NFREQ[t]||0)}"><span class="lo">${esc(t)}</span>${NRD[t]?" "+esc(NRD[t]):""}(${esc(nmean(t,lo,ko))})</span>`).join(" ")}</span>`:""}</div>`};
+const lineHTML=(cls,role,lo,rd,ko,id,w)=>{const ns=String(id).startsWith("pr-")?[]:notesOf(lo,w);return `<div class="line ${cls}" id="${id}">${role!==null?`<span class="role">${esc(role)}</span>`:""}<span class="t1 lo">${hl(lo,w)}</span>${spkBtn(lo,rd,"문장 듣기")}<span class="t2">${esc(rd)}</span><span class="ko">${esc(ko)}</span>${ns.length?`<span class="nt">※ ${ns.map(t=>`<span class="ni" data-f="${t===LANG.noteAlways?-1:NSTOP.has(t)?999:(NFREQ[t]||0)}"><span class="lo">${esc(t)}</span>${NRD[t]?" "+esc(NRD[t]):""}(${esc(nmean(t,lo,ko))})</span>`).join(" ")}</span>`:""}</div>`};
 /* RYU v12.76: 관련 묶음 for every bundle = bundles sharing rare words (headwords and example sentences), plus the old hand-made links first */
 const isBig=()=>document.documentElement.classList.contains("tab")||matchMedia("(hover:hover) and (pointer:fine)").matches;
 let RT=null,RH=null;const DF={},RC={};
@@ -569,7 +573,7 @@ function renderBundle(id){
     h+=`<article class="entry"><div class="entry-head" id="eh-${id}-${wi}"><span class="w tn">${toneHtml(lo)}</span><span class="r">${esc(rd)}</span><span class="m">${esc(ko)}</span><button class="speak all" data-sayall="1" data-say="${esc(lo)}" data-rd="${esc(rd)}" aria-label="${esc(lo)} 예문 전체 듣기">${RPT}<span>단어 반복</span></button>${hint?`<span class="hint">${hintHtml(hint)}</span>`:""}</div>
     ${ex.map((e,ei)=>lineHTML(["g","s","r"][ei]||"n",ei===2?"실생활":`예문 ${ei+1}`,e[0],e[1],e[2],`ln-${id}-${wi}-${ei}`,lo)).join("")}</article>`});
   if(b.pr.length)h+=`<div class="pairs"><div class="sechd"><span class="sec">짝 문장 비교</span><button class="speak all" data-playsec="1" aria-label="전체 예문 듣기">${RPT}<span>예문 반복</span></button></div>${b.pr.map((p,pi)=>`<div class="pair">${lineHTML("n",null,p[0][0],p[0][1],p[0][2],`pr-${id}-${pi}-a`)}<span class="vs">↔</span>${lineHTML("n",null,p[1][0],p[1][1],p[1][2],`pr-${id}-${pi}-b`)}</div>`).join("")}</div>`;
-  if(b.dl.length){const r0=b.dl[0][0];h+=`<div class="dlg${b.lis?["lo","rd","ko"].map(k=>S.lh&&S.lh[k]?" h-"+k:"").join(""):""}"><div class="sechd"><span class="sec">${b.lis?"듣기 본문":"짧은 대화"}</span>${b.lis?`<span class="lhide">${[["lo","라오어"],["rd","독음"],["ko","뜻"]].map(([k,n])=>`<button class="ghost${S.lh&&S.lh[k]?" on":""}" data-lh="${k}" aria-pressed="${!!(S.lh&&S.lh[k])}">${n} 가리기</button>`).join("")}</span>`:""}<button class="speak all" data-playsec="1" aria-label="대화 전체 듣기">${RPT}<span>${b.lis?"본문 반복":"대화 반복"}</span></button></div>${b.dl.map((d,di)=>lineHTML(b.nar||(b.lis&&!d[0])?"n":d[0]===(b.lis?(b.dl.find(x=>x[0])||[])[0]:r0)?"g":"s",b.nar||!d[0]?null:d[0],d[1],d[2],d[3],`dl-${id}-${di}`)).join("")}</div>`}
+  if(b.dl.length){const r0=b.dl[0][0];h+=`<div class="dlg${b.lis?["lo","rd","ko"].map(k=>S.lh&&S.lh[k]?" h-"+k:"").join(""):""}"><div class="sechd"><span class="sec">${b.lis?"듣기 본문":"짧은 대화"}</span>${b.lis?`<span class="lhide">${[["lo",LANG.short||LANG.name],["rd","독음"],["ko","뜻"]].map(([k,n])=>`<button class="ghost${S.lh&&S.lh[k]?" on":""}" data-lh="${k}" aria-pressed="${!!(S.lh&&S.lh[k])}">${n} 가리기</button>`).join("")}</span>`:""}<button class="speak all" data-playsec="1" aria-label="대화 전체 듣기">${RPT}<span>${b.lis?"본문 반복":"대화 반복"}</span></button></div>${b.dl.map((d,di)=>lineHTML(b.nar||(b.lis&&!d[0])?"n":d[0]===(b.lis?(b.dl.find(x=>x[0])||[])[0]:r0)?"g":"s",b.nar||!d[0]?null:d[0],d[1],d[2],d[3],`dl-${id}-${di}`)).join("")}</div>`}
   if(b.sm&&b.sm[0])h+=`<div class="dlg smb"><span class="sec">한 문장에 모아 읽기</span>${lineHTML("n",null,b.sm[0],b.sm[1],b.sm[2],`sm-${id}`)}</div>`;
   {const rl=relOf(id);if(rl.length){const big=isBig();h+=`<div class="box rel"><h4>관련 묶음</h4><ul>${rl.map(x=>{const L=BLAB[x]||[B[x].t,""];return `<li><button class="rjump" data-goto="${x}"><span class="rn">[${x}]</span> ${esc(L[0])}${L[1]?` <span class="lo rlo">(${esc(L[1])})</span>`:""}</button></li>`}).join("")}</ul></div>`}}
   /* v2.38 RYU: next-bundle button at the bottom (like the Korean app) */
@@ -941,13 +945,13 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
 })();
 
 /* ---------- 도움말: 포스터 + 아기 코끼리 (10-01-01 맨 위), 사용 통계·설문 쪽 추가 ---------- */
-{const h0=B["10-01-01"];if(h0&&!h0._v40){h0._v40=1;
-  h0.info=`<figure class="poster"><img src="img/poster.webp" alt="사용 안내 포스터" loading="lazy" width="1200" height="1697"><figcaption>사용 안내 포스터 · 길게 누르거나 오른쪽 클릭으로 저장할 수 있어요</figcaption></figure>`+h0.info+
-  `<h3>함께 공부하는 아기 코끼리</h3><p>라오스는 옛날에 <span class="lo">ລ້ານຊ້າງ</span>(란쌍, 코끼리 백만 마리)의 나라라고 불렸어요. 헤드폰을 쓰고 라오 스카프를 두른 아기 코끼리가 공부를 함께해요.</p><div class="elerow"><figure>${ele("main","")}<figcaption>반가워요</figcaption></figure><figure>${ele("happy","")}<figcaption>잘했어요 (퀴즈 80% 이상)</figcaption></figure><figure>${ele("think","")}<figcaption>다음 묶음은?</figcaption></figure><figure>${ele("try","")}<figcaption>다시 해 봐요</figcaption></figure></div>`}
-  const ph=PARTS.find(p=>p.id==="PH");if(ph&&STATS_URL&&!B["10-03-01"]){const mk=(t,info)=>({t,h:"",i:"",w:[],tp:[],nx:[],pr:[],dl:[],sm:null,qz:[],info});
-    B["10-03-01"]=mk("사용 통계",`<h2>사용 통계</h2><div class="sub2">이 앱을 얼마나, 어떻게 쓰는지</div><p>몇 명이 이 앱으로 공부하는지, 어떤 묶음을 많이 여는지, 퀴즈 점수는 어떤지 모은 합계예요. 이름이나 이메일은 모으지 않고, 기기마다 무작위 번호만 써요.</p><div id="stbox"></div>`);
-    B["10-03-02"]=mk("의견 보내기",`<h2>이 앱 어때요?</h2><div class="sub2">짧은 만족도 설문</div><p>별점과 한두 가지 질문이에요. 이름 없이 보내지고, 앱을 고치는 데 써요.</p><div id="svpage"></div>`);
-    {/* v4.4 RYU: 한국어배우기처럼 도움말에 "통계·의견" 소분류 */const sc={id:"PH-C",name:"통계·의견",b:["10-03-01","10-03-02"],part:"PH",code:(PARTS.indexOf(ph)+1)+"-"+String(ph.subs.length+1).padStart(2,"0")};ph.subs.push(sc);SUBS[sc.id]=sc;/* v4.30 RYU: 새로고침해도 통계·의견 화면 그대로 (이 소분류는 S보다 늦게 생겨서 첫 메뉴로 돌아갔음) */if(saved.part==="PH"&&saved.sub===sc.id&&S.sub!==sc.id){S.part="PH";S.sub=sc.id;S.lastSub.PH=sc.id;try{render()}catch(_){}}}Object.assign(BLAB,{"10-03-01":["사용 통계",""],"10-03-02":["의견 보내기 (설문)",""]})}}
+{const h0=B[HP+"-01-01"];if(h0&&!h0._v40){h0._v40=1;
+  h0.info=(LANG.poster?`<figure class="poster"><img src="${LANG.poster}" alt="사용 안내 포스터" loading="lazy" width="1200" height="1697"><figcaption>사용 안내 포스터 · 길게 누르거나 오른쪽 클릭으로 저장할 수 있어요</figcaption></figure>`:"")+h0.info+
+  `<h3>함께 공부하는 아기 코끼리</h3><p>${LANG.mascot}</p><div class="elerow"><figure>${ele("main","")}<figcaption>반가워요</figcaption></figure><figure>${ele("happy","")}<figcaption>잘했어요 (퀴즈 80% 이상)</figcaption></figure><figure>${ele("think","")}<figcaption>다음 묶음은?</figcaption></figure><figure>${ele("try","")}<figcaption>다시 해 봐요</figcaption></figure></div>`}
+  const ph=PARTS.find(p=>p.id==="PH");if(ph&&STATS_URL&&!B[HP+"-03-01"]){const mk=(t,info)=>({t,h:"",i:"",w:[],tp:[],nx:[],pr:[],dl:[],sm:null,qz:[],info});
+    B[HP+"-03-01"]=mk("사용 통계",`<h2>사용 통계</h2><div class="sub2">이 앱을 얼마나, 어떻게 쓰는지</div><p>몇 명이 이 앱으로 공부하는지, 어떤 묶음을 많이 여는지, 퀴즈 점수는 어떤지 모은 합계예요. 이름이나 이메일은 모으지 않고, 기기마다 무작위 번호만 써요.</p><div id="stbox"></div>`);
+    B[HP+"-03-02"]=mk("의견 보내기",`<h2>이 앱 어때요?</h2><div class="sub2">짧은 만족도 설문</div><p>별점과 한두 가지 질문이에요. 이름 없이 보내지고, 앱을 고치는 데 써요.</p><div id="svpage"></div>`);
+    {/* v4.4 RYU: 한국어배우기처럼 도움말에 "통계·의견" 소분류 */const sc={id:"PH-C",name:"통계·의견",b:[HP+"-03-01",HP+"-03-02"],part:"PH",code:(PARTS.indexOf(ph)+1)+"-"+String(ph.subs.length+1).padStart(2,"0")};ph.subs.push(sc);SUBS[sc.id]=sc;/* v4.30 RYU: 새로고침해도 통계·의견 화면 그대로 (이 소분류는 S보다 늦게 생겨서 첫 메뉴로 돌아갔음) */if(saved.part==="PH"&&saved.sub===sc.id&&S.sub!==sc.id){S.part="PH";S.sub=sc.id;S.lastSub.PH=sc.id;try{render()}catch(_){}}}Object.assign(BLAB,{[HP+"-03-01"]:["사용 통계",""],[HP+"-03-02"]:["의견 보내기 (설문)",""]})}}
 
 /* ---------- 내 학습 카드 ---------- */
 {const sr=document.querySelector(".search");if(sr&&!document.getElementById("mine")){sr.insertAdjacentHTML("afterend",`<div class="mine" id="mine"></div><div id="svbox"></div>`)}
@@ -1024,20 +1028,20 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-playbundle
 
 /* ---------- render: 기록, 내 학습, 도움말 쪽 ---------- */
 const _render40=render;render=function(){_render40();if(!S.q.trim()){const b=curBun();track(b);
-  if(b==="10-03-01"){const x=document.getElementById("stbox");if(x)STP.page(x)}
-  if(b==="10-03-02"){const x=document.getElementById("svpage");if(x)SV.form(x,true)}}
+  if(b===HP+"-03-01"){const x=document.getElementById("stbox");if(x)STP.page(x)}
+  if(b===HP+"-03-02"){const x=document.getElementById("svpage");if(x)SV.form(x,true)}}
   drawMine()};
 render();
 
 /* ===== v4.6 RYU 2026-11-26: 도움말 쪽 디자인 = 영역별 카드 묶음 + 화면 캡처 (KoJey 방식, img/help, tools/help_shots.js) ===== */
-const HELPSHOTS={"10-02-01":[["menu","① 대분류 ② 소분류"],["band","③ 묶음 이름 칸 ④ 팁 버튼(폰)"]],
- "10-02-02":[["dlg","예문보기"],["cards","단어공부 카드"],["quizres","퀴즈 결과"],["wbook","오답 노트"]],
- "10-02-03":[["controls","공부 화면 고르기와 재생 버튼"]],
- "10-02-07":[["mine","내 학습 카드"],["prefs","화면·글자 크기 (맨 아래)"]]};
+const HELPSHOTS={"처음 시작하기":[["menu","① 대분류 ② 소분류"],["band","③ 묶음 이름 칸 ④ 팁 버튼(폰)"]],
+ "예문보기·단어공부·확인퀴즈":[["dlg","예문보기"],["cards","단어공부 카드"],["quizres","퀴즈 결과"],["wbook","오답 노트"]],
+ "재생 방법":[["controls","공부 화면 고르기와 재생 버튼"]],
+ "내 학습과 화면 설정":[["mine","내 학습 카드"],["prefs","화면·글자 크기 (맨 아래)"]]};
 function helpDeco(art,bid){if(!art||art.dataset.deco)return;art.dataset.deco="1";art.classList.add("hdeco");
   const h2=art.querySelector(":scope>h2"),s2=h2&&h2.nextElementSibling&&h2.nextElementSibling.classList.contains("sub2")?h2.nextElementSibling:null;
   if(h2){const hd=document.createElement("div");hd.className="hhd";art.prepend(hd);hd.append(h2);if(s2)hd.append(s2);hd.insertAdjacentHTML("afterbegin",`<img class="hhele" src="img/ele/main.webp" alt="" loading="lazy">`)}
-  const sh=HELPSHOTS[bid];if(sh&&h2){const f=document.createElement("div");f.className="shots";f.innerHTML=sh.map(([n,c])=>`<figure class="shot"><img class="hl-l" src="img/help/${n}.jpg" alt="${esc(c)}" loading="lazy"><img class="hl-d" src="img/help/${n}-d.jpg" alt="" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("");
+  const sh=HELPSHOTS[(B[bid]||{}).t],HI=LANG.helpimg||"img/help/";if(sh&&h2){const f=document.createElement("div");f.className="shots";f.innerHTML=sh.map(([n,c])=>`<figure class="shot"><img class="hl-l" src="${HI}${n}.jpg" alt="${esc(c)}" loading="lazy"><img class="hl-d" src="${HI}${n}-d.jpg" alt="" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("");
     const first=art.querySelector(":scope>h3");if(first)first.before(f);else art.append(f);f.insertAdjacentHTML("beforebegin","<h3>화면 보기</h3>")}
   art.querySelectorAll(":scope>table.facts").forEach(t=>{const g=document.createElement("div");g.className="hgrid";
     for(const tr of t.querySelectorAll("tr")){const th=tr.querySelector("th"),td=tr.querySelector("td");if(!th||!td)continue;const c=document.createElement("div");c.className="hc";c.innerHTML=`<b class="hct">${th.innerHTML}</b><div class="hcd">${td.innerHTML}</div>`;g.append(c)}
@@ -1046,7 +1050,7 @@ function helpDeco(art,bid){if(!art||art.dataset.deco)return;art.dataset.deco="1"
     let n=box.nextSibling;while(n&&!(n.nodeType===1&&(/^H[23]$/.test(n.tagName)||n.classList.contains("hbox")))){const x=n.nextSibling;bb.append(n);n=x}});
   const lead=[...art.children].find(e=>e.tagName==="P");if(lead&&!lead.closest(".hbox"))lead.classList.add("hlead");
   art.querySelectorAll(":scope>.hbox").forEach((bx,i)=>{bx.dataset.c=String(i%4);bx.querySelector("h3").insertAdjacentHTML("afterbegin",`<i class="hnum">${i+1}</i>`)})}
-{const _r46=render;render=function(){_r46();const b=curBun();if(!S.q.trim()&&/^10-0[12]-/.test(b))helpDeco(document.querySelector("#view article.info"),b)}}
+{const _r46=render;render=function(){_r46();const b=curBun();if(!S.q.trim()&&new RegExp("^"+HP+"-0[12]-").test(b))helpDeco(document.querySelector("#view article.info"),b)}}
 render();
 /* v4.48 bundle address: a new bundle on screen adds "#id" to the address (a history step, so ← back returns to the bundle before); the first visit without an address keeps it clean. ← back to that first step reopens the bundle it showed */
 {let HB=curBun();const HB0=HB;const _r48=render;render=function(){_r48();if(S.q.trim())return;const b=curBun();if(b===HB)return;HB=b;try{history.pushState(null,"","#"+LANG.code+"/"+b)}catch(e){location.hash=LANG.code+"/"+b}};
