@@ -28,7 +28,11 @@ var LANGS = [
 var KEY = "speakworld-lang";
 var by = {}; LANGS.forEach(function(l){ by[l.code] = l; });
 var get = function(){ try { return localStorage.getItem(KEY); } catch (e) { return null; } };
-var put = function(c){ try { localStorage.setItem(KEY, c); } catch (e) {} };
+/* the dark shade of a language's colour: the colour shown while the app (re)starts in that language (RYU 2026-11-28; index.html reads it
+   before anything loads). Same mix as the CSS --intro-deep: 45% colour, 55% black; Lao keeps its original brown. */
+var deepOf = function(c){ var l = by[c]; if (!l) return ""; if (c === "lo") return "#3A1C08";
+  var h = l.c.replace("#", ""), o = "#"; for (var i = 0; i < 6; i += 2){ var v = Math.round(parseInt(h.substr(i, 2), 16) * .45); o += (v < 16 ? "0" : "") + v.toString(16); } return o; };
+var put = function(c){ try { localStorage.setItem(KEY, c); localStorage.setItem(KEY + "-wait", deepOf(c)); } catch (e) {} };
 var ready = function(c){ return !!(by[c] && by[c].ready); };
 var hashLang = function(){ var m = /^#([a-z]{2,3})\//.exec(location.hash); return m && ready(m[1]) ? m[1] : null; };
 /* which language: the address (#th/1-01-01) > the last one used > the first ready one (the intro lets the learner change it) */
@@ -40,7 +44,9 @@ if (picked) put(cur);
 /* another language: save it and start again with its pack, the intro open on it */
 /* the restart must not bring back the old page's scroll position (RYU 2026-11-28: main opened cut off under the tab bar) */
 try { history.scrollRestoration = "manual"; } catch (e) {}
-function switchTo(c){ if (!ready(c) || c === cur) return; put(c); try { window.scrollTo(0, 0); } catch (e) {} try { sessionStorage.setItem("pl-intro", "open"); } catch (e) {} location.replace(location.pathname + location.search); }
+function switchTo(c){ if (!ready(c) || c === cur) return; put(c);
+  /* cover the page at once in the new language's colour while it restarts */
+  try { var v = document.createElement("div"); v.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:" + deepOf(c) + ";opacity:0;transition:opacity .18s"; document.body.appendChild(v); requestAnimationFrame(function(){ v.style.opacity = "1"; }); } catch (e) {} try { window.scrollTo(0, 0); } catch (e) {} try { sessionStorage.setItem("pl-intro", "open"); } catch (e) {} location.replace(location.pathname + location.search); }
 /* a link to another language (#th/1-01-01) while this one is open: start again in that language */
 addEventListener("hashchange", function(){ var h = hashLang(); if (h && h !== cur){ put(h); location.reload(); } });
 
