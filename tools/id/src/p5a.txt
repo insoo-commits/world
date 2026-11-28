@@ -1,0 +1,286 @@
+# 기초회화 (1) 인사·사람. 모두 새로 쓴 문장 (N)
+# 사람: 인수(한국 봉사자, 남), 사리(인도네시아 친구, 여), 부디(인도네시아 친구, 남), 데위(여)
+@ 1-01-01 | 인사·첫 만남 | 인도네시아에서 처음 만난 사람과 나누는 인사예요. 때에 따라 Selamat pagi(아침), Selamat siang(낮), Selamat sore(오후), Selamat malam(저녁)으로 바꿔 말해요.
+w halo | 안녕하세요 · 누구에게나 편하게 쓰는 인사 | 안녕하세요
+e N | Halo, apa kabar? | 안녕하세요, 잘 지내세요?
+e N | Halo, saya Insu. | 안녕하세요, 저는 인수예요.
+e N | Halo semuanya! | 여러분, 안녕하세요!
+w selamat pagi | 좋은 아침이에요 · 아침 인사 (오전 10시쯤까지) | 안녕하세요(아침)
+e N | Selamat pagi, Bu. | 안녕하세요, 아주머니(선생님).
+e N | Selamat pagi, Pak Budi. | 부디 씨, 좋은 아침이에요.
+e N | Selamat pagi semuanya. | 여러분, 좋은 아침이에요.
+w apa kabar? | 잘 지내세요? · 만나면 바로 묻는 안부 (kabar = 소식) | 잘 지내세요?
+e N | Apa kabar, Mbak Sari? | 사리 씨, 잘 지내세요?
+e N | Lama tidak bertemu. Apa kabar? | 오랜만이에요. 잘 지냈어요?
+e N | Apa kabar keluarga di rumah? | 집에 가족들은 잘 지내요?
+w baik | 좋다, 잘 지내다 · Apa kabar?에 하는 대답 | 잘 지내요
+e N | Baik, terima kasih. | 잘 지내요, 고마워요.
+e N | Saya baik, bagaimana dengan Anda? | 저는 잘 지내요, 당신은요?
+e N | Kabar baik. | 잘 지내요.
+w nama | 이름 | 이름
+e N | Siapa nama Anda? | 성함이 어떻게 되세요?
+e N | Nama saya Insu. | 제 이름은 인수예요.
+e N | Nama adik siapa? | 꼬마야, 이름이 뭐니?
+w dari | ~에서, ~출신 | ~에서 왔어요
+e N | Anda dari mana? | 어디에서 오셨어요?
+e N | Saya dari Korea. | 저는 한국에서 왔어요.
+e N | Saya dari Seoul, Korea Selatan. | 저는 한국 서울에서 왔어요.
+w senang bertemu | 만나서 반가워요 · 처음 만났을 때 | 만나서 반가워요
+e N | Saya Insu. Senang bertemu dengan Anda. | 저는 인수예요. 만나서 반가워요.
+e N | Saya juga senang bertemu dengan Anda. | 저도 만나서 반가워요.
+e N | Senang bertemu kalian semua. | 여러분을 만나서 반가워요.
+w sampai jumpa | 또 만나요 · 헤어질 때 | 또 만나요
+e N | Sampai jumpa besok. | 내일 또 만나요.
+e N | Sampai jumpa lagi. | 다음에 또 만나요.
+e N | Ya, sampai jumpa. | 네, 또 만나요.
+t • 상대를 부를 때는 '당신' 대신 Bapak(바빡, 어른 남자)·Ibu(이부, 어른 여자)를 쓰고, 줄여서 Pak·Bu라고 해요. 또래에게는 Mas(마스, 남)·Mbak(음박, 여), 손아래에게는 Adik(아딕)이라고 불러요.
+t • Anda(안다)는 '당신'의 공손한 말이지만 말로는 조금 딱딱해요. 이름이나 Pak·Bu를 붙여 부르는 게 더 자연스러워요.
+t • 인사할 때 오른손으로 가볍게 악수하고, 손을 가슴에 살짝 대기도 해요. 왼손으로 물건을 주고받지 않아요.
+d 사리 | Halo, selamat pagi. Saya Sari. | 안녕하세요. 저는 사리예요.
+d 인수 | Selamat pagi. Nama saya Insu. Senang bertemu dengan Anda. | 안녕하세요. 제 이름은 인수예요. 만나서 반가워요.
+d 사리 | Saya juga senang bertemu dengan Anda. Anda dari mana? | 저도 반가워요. 어디에서 오셨어요?
+d 인수 | Saya dari Korea. Sampai jumpa lagi. | 한국에서 왔어요. 또 만나요.
+
+@ 1-01-02 | 감사·사과 | 고마울 때, 미안할 때 하는 말과 그 대답이에요.
+w terima kasih | 고마워요 · 가장 많이 쓰는 감사 인사 | 고마워요
+e N | Terima kasih banyak. | 정말 고마워요.
+e N | Terima kasih atas bantuannya. | 도와주셔서 고마워요.
+e N | Terima kasih, Bu. Makanannya enak sekali. | 고마워요, 아주머니. 음식이 정말 맛있어요.
+w sama-sama | 천만에요 · Terima kasih에 하는 대답 | 천만에요
+e N | Sama-sama, Pak. | 천만에요.
+e N | Terima kasih. Sama-sama. | 고마워요. 천만에요.
+w maaf | 미안해요 · 실례해요의 뜻으로도 써요 | 미안해요
+e N | Maaf, saya terlambat. | 늦어서 미안해요.
+e N | Maaf, saya tidak tahu. | 미안해요, 몰랐어요.
+e N | Maaf, bisa bicara pelan-pelan? | 실례지만 천천히 말해 줄 수 있어요?
+w permisi | 실례합니다 · 지나갈 때, 말을 걸 때 | 실례합니다
+e N | Permisi, Pak, saya mau lewat. | 실례합니다, 좀 지나갈게요.
+e N | Permisi, toilet di mana? | 실례지만 화장실이 어디예요?
+e N | Permisi, ada orang di rumah? | 계세요? (남의 집 앞에서)
+w tidak apa-apa | 괜찮아요 · 사과에 하는 대답 | 괜찮아요
+e N | Tidak apa-apa, jangan khawatir. | 괜찮아요, 걱정하지 마세요.
+e N | Maaf ya. Tidak apa-apa. | 미안해요. 괜찮아요.
+e N | Tidak apa-apa, saya bisa sendiri. | 괜찮아요, 혼자 할 수 있어요.
+w tolong | 도와주세요, ~해 주세요 · 부탁할 때 앞에 붙여요 | 부탁해요
+e N | Tolong bantu saya. | 저 좀 도와주세요.
+e N | Tolong tulis di sini. | 여기에 써 주세요.
+e N | Tolong! | 도와주세요! (위급할 때)
+t • 친한 사이에서는 Makasih(마까시)라고 줄여 말해요. 아주 고마울 때는 Terima kasih banyak(뜨리마 까시 바냑)이에요.
+t • Maaf는 '미안해요'와 '실례지만'을 함께 맡아요. 길을 물을 때도 Maaf, …로 시작하면 공손해요.
+t • 끝에 ya(야)를 붙이면 말이 부드러워져요: Maaf ya(미안해요), Terima kasih ya(고마워요).
+d 인수 | Maaf, saya terlambat. | 늦어서 미안해요.
+d 데위 | Tidak apa-apa. Ayo masuk. | 괜찮아요. 들어오세요.
+d 인수 | Terima kasih sudah menunggu. | 기다려 줘서 고마워요.
+d 데위 | Sama-sama. | 천만에요.
+
+@ 1-01-03 | 네·아니요·다시 말해 주세요 | 대답하는 말과, 못 알아들었을 때 쓰는 말이에요. 현장에서 가장 자주 쓰는 말이에요.
+w ya | 네 · 가장 흔한 대답 | 네
+e N | Ya, betul. | 네, 맞아요.
+e N | Ya, saya mau. | 네, 할래요(원해요).
+e N | Ya, saya mengerti. | 네, 알겠어요.
+w tidak | 아니요, 안 ~ · 동사·형용사 앞에 붙여요 | 아니요
+e N | Tidak, terima kasih. | 아니요, 괜찮아요.
+e N | Saya tidak lapar. | 배 안 고파요.
+e N | Tidak, bukan itu. | 아니요, 그거 아니에요.
+w mengerti | 알아듣다, 이해하다 | 이해해요
+e N | Saya mengerti. | 알겠어요.
+e N | Maaf, saya tidak mengerti. | 미안해요, 못 알아들었어요.
+e N | Anda mengerti bahasa Inggris? | 영어 알아들으세요?
+w sekali lagi | 한 번 더 | 다시 한 번
+e N | Tolong ulangi sekali lagi. | 한 번 더 말해 주세요.
+e N | Sekali lagi, pelan-pelan. | 한 번 더, 천천히요.
+e N | Coba sekali lagi. | 한 번 더 해 보세요.
+w pelan-pelan | 천천히 | 천천히
+e N | Tolong bicara pelan-pelan. | 천천히 말해 주세요.
+e N | Pelan-pelan saja. | 천천히 하세요.
+e N | Saya baru belajar, pelan-pelan ya. | 막 배우는 중이라 천천히 부탁해요.
+w artinya apa? | 무슨 뜻이에요? · arti = 뜻 | 무슨 뜻이에요?
+e N | Ini artinya apa? | 이게 무슨 뜻이에요?
+e N | "Capek" artinya apa? | 'capek'이 무슨 뜻이에요?
+e N | Bahasa Indonesianya apa? | 인도네시아어로 뭐라고 해요?
+w bisa | 할 수 있다, 돼요 · 부탁·허락에 두루 써요 | 돼요
+e N | Bisa bahasa Indonesia? | 인도네시아어 할 줄 알아요?
+e N | Sedikit-sedikit bisa. | 조금 할 줄 알아요.
+e N | Bisa, bisa. | 돼요, 돼요.
+t • 말로는 tidak 대신 nggak(응각)이나 gak(각)을 많이 써요: Nggak apa-apa(괜찮아요).
+t • 명사를 부정할 때는 tidak이 아니라 bukan(부깐)을 써요: Bukan saya(제가 아니에요).
+t • 잘 못 알아들었을 때 웃으며 넘기지 말고 Maaf, sekali lagi(마아프, 스깔리 라기)라고 하면 대부분 천천히 다시 말해 줘요.
+d 부디 | Besok kita mulai jam tujuh. | 내일 일곱 시에 시작해요.
+d 인수 | Maaf, saya tidak mengerti. Tolong ulangi sekali lagi. | 미안해요, 못 알아들었어요. 한 번 더 말해 주세요.
+d 부디 | Besok, jam tujuh pagi. | 내일, 아침 일곱 시요.
+d 인수 | Ya, saya mengerti. Terima kasih. | 네, 알겠어요. 고마워요.
+
+@ 1-01-04 | 느낌 한마디 | 기분이나 느낌을 한마디로 말하는 말이에요.
+w senang | 기쁘다, 좋다 | 기뻐요
+e N | Saya senang sekali di sini. | 여기 있어서 정말 기뻐요.
+e N | Anak-anak senang bermain. | 아이들이 노는 걸 좋아해요.
+w capek | 피곤하다 · 말로 많이 써요 (글로는 lelah) | 피곤해요
+e N | Saya capek sekali hari ini. | 오늘 정말 피곤해요.
+e N | Capek? Istirahat dulu. | 피곤해요? 먼저 쉬세요.
+w lapar | 배고프다 | 배고파요
+e N | Saya lapar. Ayo makan. | 배고파요. 밥 먹으러 가요.
+e N | Kamu lapar? | 배고파?
+w haus | 목마르다 | 목말라요
+e N | Saya haus, ada air? | 목말라요, 물 있어요?
+e N | Cuacanya panas, saya cepat haus. | 날이 더워서 금방 목이 말라요.
+w takut | 무섭다, 두렵다 | 무서워요
+e N | Saya takut anjing. | 저는 개가 무서워요.
+e N | Jangan takut. | 무서워하지 마세요.
+w bagus | 좋다, 멋지다 | 좋아요
+e N | Bagus sekali! | 정말 좋아요!
+e N | Idenya bagus. | 좋은 생각이에요.
+w wah | 와 · 놀랐을 때 | 와
+e N | Wah, cantik sekali! | 와, 정말 예뻐요!
+e N | Wah, ramai sekali di sini. | 와, 여기 정말 북적이네요.
+t • sekali(스깔리)는 뒤에 붙어 '정말, 아주'가 돼요: enak sekali(정말 맛있어요). 말로는 banget(방읏)도 써요: capek banget(완전 피곤해).
+t • 칭찬을 들으면 Ah, biasa saja(아, 비아사 사자, 별거 아니에요)라고 겸손하게 받는 일이 많아요.
+d 데위 | Wah, kamu kelihatan capek. | 와, 피곤해 보여요.
+d 인수 | Ya, saya capek dan lapar. | 네, 피곤하고 배고파요.
+d 데위 | Ayo kita makan dulu. | 우리 먼저 밥 먹어요.
+d 인수 | Bagus sekali! | 정말 좋아요!
+
+@ 1-01-05 | 묻고 답하기 | '뭐, 어디, 누구, 언제, 얼마, 왜'로 묻고 짧게 답하는 말이에요.
+w apa | 무엇 | 뭐
+e N | Ini apa? | 이거 뭐예요?
+e N | Anda mau minum apa? | 뭐 마실래요?
+e N | Apa ini pedas? | 이거 매워요?
+w di mana | 어디에 | 어디
+e N | Toilet di mana? | 화장실이 어디예요?
+e N | Anda tinggal di mana? | 어디에 사세요?
+w siapa | 누구 | 누구
+e N | Itu siapa? | 저 사람은 누구예요?
+e N | Siapa yang masak? | 누가 요리했어요?
+w kapan | 언제 | 언제
+e N | Kapan kita berangkat? | 우리 언제 출발해요?
+e N | Kapan Anda datang ke Indonesia? | 언제 인도네시아에 오셨어요?
+w berapa | 몇, 얼마 | 얼마
+e N | Berapa harganya? | 얼마예요?
+e N | Umur Anda berapa? | 나이가 몇이에요?
+w kenapa | 왜 | 왜
+e N | Kenapa tidak datang? | 왜 안 왔어요?
+e N | Kenapa? Ada masalah? | 왜요? 무슨 문제 있어요?
+w bagaimana | 어떻게, 어때요 | 어떻게
+e N | Bagaimana caranya? | 어떻게 하는 거예요?
+e N | Bagaimana rasanya? | 맛이 어때요?
+t • 묻는 말은 문장 끝이나 앞에 와요: Anda mau ke mana?(어디 가세요?). '어디로'는 ke mana, '어디에서'는 dari mana예요.
+t • 말로는 kenapa 대신 kok(꼭), bagaimana 대신 gimana(기마나)를 많이 써요.
+d 부디 | Mau ke mana? | 어디 가요?
+d 인수 | Saya mau ke pasar. | 시장에 가요.
+d 부디 | Mau beli apa? | 뭐 사려고요?
+d 인수 | Buah dan air minum. | 과일하고 마실 물이요.
+
+@ 1-02-01 | 가족 | 가족을 부르는 말이에요. 인도네시아 사람들은 처음 만나도 가족 이야기를 자주 물어요.
+w keluarga | 가족 | 가족
+e N | Keluarga saya ada lima orang. | 우리 가족은 다섯 명이에요.
+e N | Ini foto keluarga saya. | 이건 우리 가족 사진이에요.
+w bapak | 아버지 · 어른 남자를 부르는 말(Pak)이기도 해요 | 아버지
+e N | Bapak saya guru. | 제 아버지는 선생님이에요.
+e N | Bapak tinggal di desa. | 아버지는 시골에 사세요.
+w ibu | 어머니 · 어른 여자를 부르는 말(Bu)이기도 해요 | 어머니
+e N | Ibu saya pintar masak. | 우리 어머니는 요리를 잘하세요.
+e N | Ibu, ini untuk Ibu. | 어머니, 이거 드리는 거예요.
+w kakak | 형·오빠·누나·언니 · 남녀 모두 | 손위 형제
+e N | Saya punya satu kakak. | 저는 손위 형제가 한 명 있어요.
+e N | Kakak saya kerja di Jakarta. | 우리 언니(형)는 자카르타에서 일해요.
+w adik | 동생 | 동생
+e N | Adik saya masih sekolah. | 제 동생은 아직 학생이에요.
+e N | Berapa adik Anda? | 동생이 몇 명이에요?
+w anak | 아이, 자녀 | 아이
+e N | Anak Anda berapa? | 자녀가 몇 명이에요?
+e N | Anak-anak sedang bermain. | 아이들이 놀고 있어요.
+w kakek · nenek | 할아버지 · 할머니 | 할아버지·할머니
+e N | Kakek saya sudah tua. | 할아버지는 연세가 많으세요.
+e N | Nenek tinggal bersama kami. | 할머니는 우리와 함께 사세요.
+t • kakak과 adik은 남녀를 가리지 않아요. 꼭 나누려면 laki-laki(남자), perempuan(여자)을 붙여요: kakak laki-laki(형·오빠).
+t • 남의 아버지·어머니도 Bapak·Ibu라고 높여 불러요. 나이 든 분께는 Pak·Bu를 붙이면 늘 무난해요.
+d 사리 | Insu punya saudara? | 인수 씨는 형제가 있어요?
+d 인수 | Ya, saya punya satu kakak dan satu adik. | 네, 손위 형제 하나, 동생 하나 있어요.
+d 사리 | Orang tua tinggal di mana? | 부모님은 어디 사세요?
+d 인수 | Bapak dan ibu saya tinggal di Busan. | 아버지와 어머니는 부산에 사세요.
+
+@ 1-02-02 | 결혼과 자녀 | 결혼과 자녀, 나이에 대해 말할 때 쓰는 말이에요. 인도네시아에서는 처음 만나도 결혼했는지 자주 물어요.
+w sudah menikah | 결혼했다 · menikah = 결혼하다 | 결혼했어요
+e N | Anda sudah menikah? | 결혼하셨어요?
+e N | Saya sudah menikah. | 결혼했어요.
+w belum | 아직 안 ~ · '아니요' 대신 이렇게 대답해요 | 아직이요
+e N | Belum, saya belum menikah. | 아직이요, 아직 결혼 안 했어요.
+e N | Belum punya anak. | 아직 아이가 없어요.
+w suami | 남편 | 남편
+e N | Suami saya orang Korea. | 제 남편은 한국 사람이에요.
+e N | Suaminya kerja di kantor. | 그분 남편은 회사에 다녀요.
+w istri | 아내 | 아내
+e N | Istri saya guru. | 제 아내는 선생님이에요.
+e N | Ini istri saya. | 이쪽은 제 아내예요.
+w umur | 나이 | 나이
+e N | Umur saya tiga puluh tahun. | 저는 서른 살이에요.
+e N | Anaknya umur berapa? | 아이가 몇 살이에요?
+w punya | 가지다, 있다 | 있어요
+e N | Saya punya dua anak. | 저는 아이가 둘 있어요.
+e N | Anda punya pacar? | 애인 있어요?
+w lahir | 태어나다 | 태어나다
+e N | Saya lahir di Seoul. | 저는 서울에서 태어났어요.
+e N | Anaknya baru lahir. | 아기가 막 태어났어요.
+t • 결혼·나이를 묻는 건 실례가 아니라 친해지려는 인사예요. 아직 결혼을 안 했다면 Tidak(아니요)보다 Belum(아직이요)이라고 대답해요.
+t • '아이'를 셀 때도 orang(명)을 써요: dua orang anak(아이 두 명). 줄여서 dua anak이라고도 해요.
+d 데위 | Insu sudah menikah? | 인수 씨는 결혼했어요?
+d 인수 | Belum. Kalau Dewi? | 아직이요. 데위 씨는요?
+d 데위 | Saya sudah menikah, punya satu anak. | 저는 결혼했고, 아이가 하나 있어요.
+d 인수 | Wah, anaknya umur berapa? | 와, 아이가 몇 살이에요?
+
+@ 1-02-03 | 성격 | 사람의 성격을 말하는 말이에요. 함께 일하는 사람을 칭찬할 때 좋아요.
+w ramah | 상냥하다, 친절하다 | 친절해요
+e N | Orang Indonesia ramah sekali. | 인도네시아 사람들은 정말 친절해요.
+e N | Ibu itu sangat ramah. | 그 아주머니는 아주 상냥해요.
+w baik hati | 착하다, 마음씨가 좋다 | 착해요
+e N | Dia orang yang baik hati. | 그 사람은 마음씨가 좋아요.
+e N | Terima kasih, Anda baik hati sekali. | 고마워요, 정말 친절하시네요.
+w rajin | 부지런하다 | 부지런해요
+e N | Anak itu rajin belajar. | 그 아이는 공부를 열심히 해요.
+e N | Dia rajin bekerja. | 그 사람은 부지런히 일해요.
+w malas | 게으르다, ~하기 싫다 | 게을러요
+e N | Saya malas bangun pagi. | 아침에 일어나기 싫어요.
+e N | Jangan malas. | 게으름 피우지 마세요.
+w lucu | 재미있다, 귀엽다 | 웃겨요, 귀여워요
+e N | Anaknya lucu sekali. | 아이가 정말 귀여워요.
+e N | Ceritanya lucu. | 이야기가 재미있어요.
+w pintar | 똑똑하다, 잘하다 | 똑똑해요
+e N | Kamu pintar sekali. | 너 정말 똑똑하구나.
+e N | Dia pintar bahasa Inggris. | 그 사람은 영어를 잘해요.
+w sabar | 참을성 있다 | 참을성 있어요
+e N | Sabar, ya. | 조금만 참아요.
+e N | Gurunya sangat sabar. | 그 선생님은 참을성이 아주 많아요.
+t • 인도네시아 사람들은 큰 소리로 화내는 것을 아주 부끄럽게 여겨요. 일이 늦어져도 Sabar(사바르, 참아요)라고 서로 달래요.
+t • lucu는 사람·동물에게는 '귀엽다', 이야기에는 '웃기다'예요.
+d 부디 | Bagaimana anak-anak di sekolah? | 학교 아이들은 어때요?
+d 인수 | Mereka lucu dan rajin. | 귀엽고 부지런해요.
+d 부디 | Gurunya juga ramah, kan? | 선생님들도 친절하죠?
+d 인수 | Ya, semuanya baik hati. | 네, 모두 마음씨가 좋아요.
+
+@ 1-02-04 | 친구·이웃 | 친구와 이웃, 사람을 사귀는 것에 대한 말이에요.
+w teman | 친구 | 친구
+e N | Dia teman saya. | 그 사람은 제 친구예요.
+e N | Ini teman saya dari Korea. | 이쪽은 한국에서 온 제 친구예요.
+w tetangga | 이웃 | 이웃
+e N | Tetangga saya baik sekali. | 우리 이웃은 정말 좋아요.
+e N | Rumah tetangga di sebelah. | 이웃집은 바로 옆이에요.
+w orang | 사람 | 사람
+e N | Saya orang Korea. | 저는 한국 사람이에요.
+e N | Ada banyak orang di sini. | 여기 사람이 많아요.
+w kenal | 알다(사람을) | 알아요
+e N | Anda kenal Pak Budi? | 부디 씨 아세요?
+e N | Saya belum kenal dia. | 그 사람은 아직 몰라요.
+w main | 놀다, 놀러 가다 | 놀다
+e N | Ayo main ke rumah saya. | 우리 집에 놀러 와요.
+e N | Anak-anak main bola. | 아이들이 공놀이를 해요.
+w ngobrol | 이야기 나누다, 수다 떨다 · 말로 많이 써요 | 이야기하다
+e N | Kita ngobrol sambil minum kopi. | 커피 마시면서 이야기해요.
+e N | Saya suka ngobrol dengan tetangga. | 저는 이웃과 이야기하는 걸 좋아해요.
+w nomor | 번호 | 번호
+e N | Boleh minta nomor WA? | 왓츠앱 번호 알려 줄 수 있어요?
+e N | Ini nomor saya. | 이게 제 번호예요.
+t • 연락처를 주고받을 때는 거의 왓츠앱(WhatsApp)을 써요. 말로는 WA(웨아)라고 해요.
+t • 이웃집에 놀러 가는 건 아주 흔한 일이에요. 지나가다 Mampir(맘삐르, 들렀다 가요)라는 말을 들으면 반갑다는 인사예요.
+d 사리 | Insu, ini teman saya, Budi. | 인수 씨, 이쪽은 제 친구 부디예요.
+d 인수 | Halo, Budi. Senang bertemu. | 안녕하세요, 부디 씨. 반가워요.
+d 부디 | Sama-sama. Kapan-kapan main ke rumah saya, ya. | 저도요. 언제 우리 집에 놀러 와요.
+d 인수 | Boleh. Boleh minta nomor WA? | 좋아요. 왓츠앱 번호 알려 줄래요?

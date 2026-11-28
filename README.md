@@ -42,6 +42,11 @@ lang/ne/                  네팔어 (옛 앱 없이 SpeakWorld에서 새로 만�
                           header*.svg 배너, devanagari.woff2 글꼴(Noto Sans Devanagari, OFL). 사진은 img/np/(위키미디어 공용, credits.json), 도움말 캡처는 img/help/ne/
 tools/ne/                 네팔어 꾸러미: src/(p5a~h 기초회화 … p1 발음구별, p8.html 네팔(%%사진|설명%%), titles.txt 네팔어 제목) → node tools/ne/build.js → lang/ne/data.js.
                           rd.js 한글 독음 규칙, voice.js plan <JeyCampus 폴더>/index + tts.py 음성 만들기, skel.js 기초회화 첫 초안(JeyCampus 문장 맞추기)
+lang/id/                  인도네시아어 (옛 앱 없이 SpeakWorld에서 새로 만듦, 2026-11-28): data.js는 tools/id/build.js가 tools/id/src/에서 만듦(손으로 고치지 않기),
+                          audio/는 새로 녹음(여자 Gadis, 남자 Ardi m_, 한국어 SunHi k_는 다른 언어 것을 함께 씀), 대화는 말하는 사람에 따라 남녀 목소리(MVS/FVS),
+                          header*.svg 배너. 사진은 img/id/(위키미디어 공용, tools/id/src/pics.txt), 도움말 캡처는 img/help/id/
+tools/id/                 인도네시아어 꾸러미: src/(p5a~f 기초회화 … p1 발음구별, p8.html 인도네시아, pics.txt 사진 출처, titles.txt 제목) → node tools/id/build.js → lang/id/data.js.
+                          rd.js 한글 독음 규칙(c k p t = ㅉ ㄲ ㅃ ㄸ, e는 '으'·é는 '에'(EE 사전), EXC 목록), voice.js plan/index + tools/vi/tts.py 음성 만들기
 tools/lo/                 라오스어 작업 자료(tools/lo/source), 떼어내기 스크립트(split_v452.py, engine_v452.py)
 tools/core/               공용 부품 사본 (kor-app src/core에서 가져옴, 이 앱에서는 따로 고침)
 ```

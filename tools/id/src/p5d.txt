@@ -1,0 +1,377 @@
+# 기초회화 (4) 숙소·병원·돈·통신
+@ 1-07-01 | 집 안 | 집 안의 곳곳을 가리키는 말이에요. 숙소나 홈스테이에서 바로 써요.
+w rumah | 집 | 집
+e N | Rumah Pak Budi di ujung jalan. | 부디 씨 집은 길 끝에 있어요.
+e N | Selamat datang di rumah kami. | 우리 집에 오신 걸 환영해요.
+w kamar | 방 | 방
+e N | Ini kamar Anda. | 여기가 당신 방이에요.
+e N | Kamarnya bersih. | 방이 깨끗해요.
+w kamar mandi | 욕실 · 화장실과 함께 있어요 | 욕실
+e N | Kamar mandinya di mana? | 욕실이 어디예요?
+e N | Kamar mandi di luar. | 욕실은 밖에 있어요.
+w dapur | 부엌 | 부엌
+e N | Ibu ada di dapur. | 어머니는 부엌에 계세요.
+e N | Boleh saya pakai dapur? | 부엌 써도 돼요?
+w ruang tamu | 거실, 손님방 | 거실
+e N | Silakan duduk di ruang tamu. | 거실에 앉으세요.
+e N | Tamu menunggu di ruang tamu. | 손님이 거실에서 기다려요.
+w pintu | 문 | 문
+e N | Tolong tutup pintunya. | 문 좀 닫아 주세요.
+e N | Pintunya tidak bisa dikunci. | 문이 안 잠겨요.
+w kunci | 열쇠, 잠그다 | 열쇠
+e N | Ini kunci kamar. | 이건 방 열쇠예요.
+e N | Jangan lupa kunci pintu. | 문 잠그는 거 잊지 마세요.
+t • 집 안에 들어갈 때는 신발을 벗어요. 문 앞에 신발이 놓여 있으면 따라 벗으면 돼요.
+t • 손님은 보통 ruang tamu(루앙 따무, 거실)에서 맞아요. 안쪽 방이나 부엌은 집주인이 권할 때 들어가요.
+d 집주인 | Selamat datang. Ini kamar Mas Insu. | 어서 와요. 여기가 인수 씨 방이에요.
+d 인수 | Terima kasih, Bu. Kamar mandinya di mana? | 고마워요. 욕실은 어디예요?
+d 집주인 | Di belakang, dekat dapur. Ini kuncinya. | 뒤쪽 부엌 옆이에요. 여기 열쇠요.
+d 인수 | Baik, Bu. | 알겠어요.
+
+@ 1-07-02 | 가구와 가전 | 방에 있는 가구와 전기 제품 이름이에요.
+w tempat tidur | 침대 · kasur(매트리스)라고도 해요 | 침대
+e N | Tempat tidurnya besar. | 침대가 커요.
+e N | Ada tempat tidur untuk dua orang? | 2인용 침대 있어요?
+w meja | 탁자, 책상 | 탁자
+e N | Taruh di atas meja. | 탁자 위에 두세요.
+e N | Mejanya kotor. | 탁자가 더러워요.
+w kursi | 의자 | 의자
+e N | Silakan duduk di kursi. | 의자에 앉으세요.
+e N | Kursinya kurang satu. | 의자가 하나 모자라요.
+w kipas angin | 선풍기 | 선풍기
+e N | Tolong nyalakan kipas angin. | 선풍기 좀 켜 주세요.
+e N | Kipas anginnya rusak. | 선풍기가 고장 났어요.
+w AC | 에어컨 · 아세라고 읽어요 | 에어컨
+e N | Kamarnya ada AC? | 방에 에어컨 있어요?
+e N | AC-nya terlalu dingin. | 에어컨이 너무 추워요.
+w lampu | 전등 | 불
+e N | Lampunya mati. | 불이 나갔어요.
+e N | Tolong matikan lampu. | 불 좀 꺼 주세요.
+w colokan | 콘센트 · 플러그 꽂는 곳 | 콘센트
+e N | Colokannya di mana? | 콘센트가 어디 있어요?
+e N | Saya mau isi baterai HP. | 휴대전화 충전하고 싶어요.
+t • 켜다는 nyalakan(냘라깐), 끄다는 matikan(마띠깐)이에요. '고장 났다'는 rusak(루삭)이에요.
+t • 인도네시아 콘센트는 한국과 같은 220V 둥근 두 핀이라 한국 충전기를 그대로 쓸 수 있어요. 시골은 정전(mati lampu)이 잦아요.
+d 인수 | Bu, kipas anginnya rusak. | 선풍기가 고장 났어요.
+d 집주인 | Oh, maaf. Pakai yang ini dulu. | 아, 미안해요. 우선 이걸 쓰세요.
+d 인수 | Colokannya di mana? | 콘센트는 어디 있어요?
+d 집주인 | Di bawah meja. | 탁자 아래요.
+
+@ 1-07-03 | 집안일 | 숙소에서 하는 청소·빨래·설거지 같은 일을 말하는 말이에요.
+w bersihkan | 깨끗이 하다, 청소하다 | 청소해요
+e N | Saya bersihkan kamar saya sendiri. | 제 방은 제가 청소할게요.
+e N | Tolong bersihkan meja. | 탁자 좀 닦아 주세요.
+w sapu | 비, 쓸다 | 쓸어요
+e N | Sapunya di mana? | 비가 어디 있어요?
+e N | Saya sapu lantai. | 바닥을 쓸게요.
+w cuci baju | 빨래하다 | 빨래해요
+e N | Di mana saya bisa cuci baju? | 어디서 빨래할 수 있어요?
+e N | Saya cuci baju setiap hari. | 매일 빨래해요.
+w jemur | 널다, 말리다 | 널어요
+e N | Jemur bajunya di luar. | 옷은 밖에 너세요.
+e N | Hujan! Angkat jemurannya. | 비 와요! 빨래 걷어요.
+w cuci piring | 설거지하다 | 설거지해요
+e N | Biar saya cuci piring. | 설거지는 제가 할게요.
+e N | Sabun cuci piring habis. | 주방 세제가 떨어졌어요.
+w sampah | 쓰레기 | 쓰레기
+e N | Buang sampah di sini. | 쓰레기는 여기 버리세요.
+e N | Tempat sampahnya penuh. | 쓰레기통이 꽉 찼어요.
+w rapi | 깔끔하다 · rapikan(정리하다) | 깔끔해요
+e N | Kamarnya rapi sekali. | 방이 정말 깔끔해요.
+e N | Tolong rapikan sepatunya. | 신발 좀 정리해 주세요.
+t • 홈스테이에서는 Biar saya saja(비아르 사야 사자, 제가 할게요)라고 하며 작은 일을 먼저 나서서 하면 좋아해요.
+t • 빨래방(laundry, 론드리)은 무게(kilo)로 값을 받아요. 하루 이틀이면 개어서 돌려줘요.
+d 인수 | Bu, biar saya cuci piring. | 설거지는 제가 할게요.
+d 집주인 | Tidak usah, Mas. Istirahat saja. | 괜찮아요. 그냥 쉬세요.
+d 인수 | Tidak apa-apa, saya senang membantu. | 괜찮아요, 돕는 게 좋아요.
+d 집주인 | Terima kasih. Sabunnya di sebelah ember. | 고마워요. 세제는 양동이 옆에 있어요.
+
+@ 1-07-04 | 생활용품 | 날마다 쓰는 물건 이름이에요. 동네 가게(warung)에서 대부분 살 수 있어요.
+w sabun | 비누, 세제 | 비누
+e N | Beli sabun mandi. | 목욕 비누를 사요.
+e N | Sabunnya habis. | 비누가 다 떨어졌어요.
+w handuk | 수건 | 수건
+e N | Ada handuk bersih? | 깨끗한 수건 있어요?
+e N | Handuknya masih basah. | 수건이 아직 젖어 있어요.
+w sikat gigi | 칫솔 · 치약은 pasta gigi | 칫솔
+e N | Saya lupa bawa sikat gigi. | 칫솔을 안 가져왔어요.
+e N | Sikat gigi dan pasta gigi. | 칫솔과 치약이요.
+w tisu | 휴지, 티슈 | 휴지
+e N | Ada tisu? | 휴지 있어요?
+e N | Bawa tisu ke toilet. | 화장실에 휴지 가져가요.
+w obat nyamuk | 모기약 · nyamuk = 모기 | 모기약
+e N | Banyak nyamuk di sini. | 여기 모기가 많아요.
+e N | Pakai obat nyamuk sebelum tidur. | 자기 전에 모기약을 쓰세요.
+w ember | 양동이 · 물을 담아 써요 | 양동이
+e N | Isi ember dengan air. | 양동이에 물을 채워요.
+e N | Embernya di kamar mandi. | 양동이는 욕실에 있어요.
+w senter | 손전등 | 손전등
+e N | Bawa senter, nanti mati lampu. | 손전등 챙기세요, 정전될 수 있어요.
+e N | Senternya tidak menyala. | 손전등이 안 켜져요.
+t • 화장실에 휴지가 없는 곳이 많아요. 물로 씻는 방식이라 휴지와 손 세정제를 챙겨 다니면 편해요.
+t • 모기가 옮기는 뎅기열(demam berdarah)이 흔해요. 긴 옷과 모기약(lotion anti nyamuk)을 꼭 챙기세요.
+d 인수 | Mas, ada obat nyamuk? | 모기약 있어요?
+d 상인 | Ada. Yang bakar atau yang lotion? | 있어요. 피우는 거요, 바르는 거요?
+d 인수 | Yang lotion. Dan tisu satu. | 바르는 거요. 그리고 휴지 하나요.
+d 상인 | Semuanya dua puluh lima ribu. | 모두 2만 5천 루피아요.
+
+@ 1-08-01 | 몸 | 몸의 여러 곳 이름이에요. 아프거나 다쳤을 때 꼭 필요해요.
+w kepala | 머리 | 머리
+e N | Kepala saya sakit. | 머리가 아파요.
+e N | Jangan pegang kepala anak. | 아이 머리를 만지지 마세요.
+w perut | 배 | 배
+e N | Perut saya sakit. | 배가 아파요.
+e N | Perutnya kembung. | 배가 더부룩해요.
+w tangan | 손, 팔 | 손
+e N | Cuci tangan sebelum makan. | 밥 먹기 전에 손을 씻어요.
+e N | Tangan saya luka. | 손을 다쳤어요.
+w kaki | 발, 다리 | 다리
+e N | Kaki saya bengkak. | 다리가 부었어요.
+e N | Kakinya keseleo. | 발을 삐었어요.
+w mata | 눈 | 눈
+e N | Mata saya merah. | 눈이 빨개요.
+e N | Matanya gatal. | 눈이 가려워요.
+w gigi | 이 | 이
+e N | Gigi saya sakit. | 이가 아파요.
+e N | Gosok gigi dua kali sehari. | 하루에 두 번 이를 닦아요.
+w punggung | 등 | 등
+e N | Punggung saya pegal. | 등이 뻐근해요.
+e N | Sakit di punggung. | 등이 아파요.
+t • 아픈 곳은 '몸 + saya + sakit' 순서로 말해요: Kepala saya sakit(머리가 아파요). 그냥 Sakit di sini(여기가 아파요)라고 가리켜도 돼요.
+t • 머리는 몸에서 가장 귀한 곳이라 남의 머리, 특히 아이 머리를 쓰다듬지 않는 게 예의예요.
+d 간호사 | Sakit di mana? | 어디가 아파요?
+d 인수 | Kepala dan perut saya sakit. | 머리랑 배가 아파요.
+d 간호사 | Sejak kapan? | 언제부터요?
+d 인수 | Sejak tadi malam. | 어젯밤부터요.
+
+@ 1-08-02 | 아픈 증상 | 몸이 어떻게 아픈지 말하는 말이에요. 더위와 물, 모기 때문에 생기는 병이 많아요.
+w sakit | 아프다 | 아파요
+e N | Saya sakit. | 저 아파요.
+e N | Anaknya sakit sejak kemarin. | 아이가 어제부터 아파요.
+w demam | 열 | 열이 나요
+e N | Saya demam. | 열이 나요.
+e N | Demamnya tinggi. | 열이 높아요.
+w batuk | 기침 | 기침해요
+e N | Saya batuk terus. | 계속 기침이 나요.
+e N | Batuk dan pilek. | 기침과 콧물이요.
+w pusing | 어지럽다, 머리가 아프다 | 어지러워요
+e N | Saya pusing. | 어지러워요.
+e N | Kepala saya pusing karena panas. | 더위 때문에 머리가 어질어질해요.
+w diare | 설사 · 말로는 mencret도 써요 | 설사해요
+e N | Saya diare. | 설사해요.
+e N | Diarenya sudah tiga kali. | 설사를 벌써 세 번 했어요.
+w mual | 메스껍다 | 메스꺼워요
+e N | Saya mual dan mau muntah. | 메스껍고 토할 것 같아요.
+e N | Mualnya sudah hilang. | 메스꺼운 게 없어졌어요.
+w alergi | 알레르기 | 알레르기
+e N | Saya alergi obat ini. | 저는 이 약에 알레르기가 있어요.
+e N | Ada alergi makanan? | 음식 알레르기 있어요?
+t • 물갈이로 배탈이 나기 쉬워요. 끓인 물이나 병에 든 물(air mineral)을 마시고, 설사가 나면 이온 음료나 oralit(오랄릿, 경구 수분 보충제)을 마셔요.
+t • 열이 사흘 넘게 나면 뎅기열일 수 있으니 꼭 병원에 가세요.
+d 의사 | Apa keluhannya? | 어디가 불편하세요?
+d 인수 | Saya demam dan diare sejak kemarin. | 어제부터 열이 나고 설사해요.
+d 의사 | Mual juga? | 메스껍기도 해요?
+d 인수 | Ya, sedikit mual. | 네, 조금 메스꺼워요.
+
+@ 1-08-03 | 병원에서 | 병원이나 보건소에서 접수하고 진료받을 때 듣는 말이에요.
+w dokter | 의사 · 부를 때도 Dokter라고 해요 | 의사
+e N | Saya mau bertemu dokter. | 의사 선생님을 만나고 싶어요.
+e N | Dokternya datang jam berapa? | 의사 선생님은 몇 시에 와요?
+w daftar | 접수하다, 등록하다 | 접수해요
+e N | Daftar dulu di sana. | 먼저 저기서 접수하세요.
+e N | Saya sudah daftar. | 접수했어요.
+w antre | 줄 서다, 차례를 기다리다 | 기다려요
+e N | Silakan antre. | 줄 서세요.
+e N | Antreannya panjang. | 줄이 길어요.
+w periksa | 진찰하다, 검사하다 | 진찰해요
+e N | Dokter mau periksa dulu. | 의사 선생님이 먼저 진찰할 거예요.
+e N | Periksa darah. | 피 검사요.
+w suntik | 주사 | 주사
+e N | Perlu suntik? | 주사 맞아야 해요?
+e N | Saya takut disuntik. | 주사가 무서워요.
+w asuransi | 보험 | 보험
+e N | Anda punya asuransi? | 보험 있어요?
+e N | Saya pakai asuransi perjalanan. | 여행자 보험이 있어요.
+w darurat | 응급 · UGD = 응급실 | 응급
+e N | Ini darurat! | 응급 상황이에요!
+e N | UGD di mana? | 응급실이 어디예요?
+t • 큰 병원의 응급실은 UGD(우게데, Unit Gawat Darurat)예요. 구급차는 118이나 119로 불러요.
+t • 진료가 끝나면 처방전(resep)을 받아 병원 약국이나 근처 약국(apotek)에서 약을 사요.
+d 간호사 | Sudah daftar? | 접수하셨어요?
+d 인수 | Belum. Saya mau periksa, saya demam. | 아직이요. 진찰받고 싶어요, 열이 나요.
+d 간호사 | Tulis nama di sini, lalu antre. | 여기 이름 쓰고 기다리세요.
+d 인수 | Berapa lama? | 얼마나 걸려요?
+
+@ 1-08-04 | 약국에서 | 약국(apotek)에서 약을 사고 먹는 법을 들을 때 쓰는 말이에요.
+w obat | 약 | 약
+e N | Saya perlu obat sakit kepala. | 두통약이 필요해요.
+e N | Obat ini untuk apa? | 이 약은 뭐에 먹는 거예요?
+w apotek | 약국 | 약국
+e N | Apotek buka dua puluh empat jam? | 약국이 24시간 열어요?
+e N | Beli obat di apotek. | 약국에서 약을 사요.
+w minum obat | 약을 먹다 · 약은 '마신다'고 해요 | 약 먹어요
+e N | Minum obat tiga kali sehari. | 하루에 세 번 약을 드세요.
+e N | Sudah minum obat? | 약 먹었어요?
+w sesudah makan | 밥 먹은 뒤 · sebelum makan(밥 먹기 전) | 식후
+e N | Diminum sesudah makan. | 식후에 드세요.
+e N | Obat ini sebelum makan. | 이 약은 식전에 드세요.
+w tablet | 알약 | 알약
+e N | Satu tablet setiap pagi. | 매일 아침 한 알이요.
+e N | Minum dua tablet. | 두 알 드세요.
+w plester | 반창고 | 반창고
+e N | Ada plester? | 반창고 있어요?
+e N | Pakai plester di lukanya. | 상처에 반창고를 붙이세요.
+w resep | 처방전 | 처방전
+e N | Perlu resep dokter? | 의사 처방전이 필요해요?
+e N | Ini resepnya. | 여기 처방전이요.
+t • 약은 minum(마시다)으로 말해요: minum obat(약을 먹다).
+t • 3 x 1 이라고 쓰여 있으면 '하루 세 번, 한 알씩'이라는 뜻이에요.
+d 약사 | Ada yang bisa dibantu? | 무엇을 도와드릴까요?
+d 인수 | Saya perlu obat batuk. | 기침약이 필요해요.
+d 약사 | Ini sirupnya. Diminum tiga kali sehari sesudah makan. | 이 시럽이에요. 하루 세 번 식후에 드세요.
+d 인수 | Baik, terima kasih. | 알겠어요, 고마워요.
+
+@ 1-08-05 | 다쳤을 때 | 다쳤을 때 어떻게 다쳤는지 말하는 말이에요. 오토바이 사고와 상처 감염에 조심해요.
+w luka | 상처, 다치다 | 다쳤어요
+e N | Tangannya luka. | 손을 다쳤어요.
+e N | Lukanya dalam. | 상처가 깊어요.
+w jatuh | 넘어지다, 떨어지다 | 넘어졌어요
+e N | Saya jatuh dari motor. | 오토바이에서 넘어졌어요.
+e N | Anak itu jatuh dari pohon. | 그 아이가 나무에서 떨어졌어요.
+w berdarah | 피가 나다 · darah = 피 | 피가 나요
+e N | Kakinya berdarah. | 다리에서 피가 나요.
+e N | Darahnya banyak. | 피가 많이 나요.
+w patah | 부러지다 | 부러졌어요
+e N | Mungkin tulangnya patah. | 뼈가 부러졌을지도 몰라요.
+e N | Tangannya patah. | 팔이 부러졌어요.
+w terbakar | 데다, 타다 | 데었어요
+e N | Tangan saya terbakar. | 손을 데었어요.
+e N | Kulit saya terbakar matahari. | 햇볕에 피부가 탔어요.
+w digigit | 물리다 | 물렸어요
+e N | Saya digigit anjing. | 개한테 물렸어요.
+e N | Digigit nyamuk. | 모기에 물렸어요.
+w ambulans | 구급차 | 구급차
+e N | Tolong panggil ambulans! | 구급차 불러 주세요!
+e N | Ambulansnya sudah datang. | 구급차가 왔어요.
+t • 위급할 때는 Tolong!(똘롱!, 도와주세요!)이라고 크게 외치세요. 112는 경찰을 포함한 긴급 번호예요.
+t • 개나 원숭이에게 물리면 광견병 위험이 있어 바로 병원에 가야 해요. 발리 원숭이 숲에서는 원숭이에게 먹이를 보이지 마세요.
+d 인수 | Tolong! Teman saya jatuh dari motor. | 도와주세요! 친구가 오토바이에서 넘어졌어요.
+d 행인 | Lukanya parah? | 많이 다쳤어요?
+d 인수 | Kakinya berdarah dan mungkin patah. | 다리에서 피가 나고 부러진 것 같아요.
+d 행인 | Saya panggil ambulans sekarang. | 지금 구급차를 부를게요.
+
+@ 1-09-01 | 은행·ATM | 은행과 ATM에서 돈을 찾을 때 쓰는 말이에요.
+w bank | 은행 · 방이라고 읽어요 | 은행
+e N | Bank buka jam berapa? | 은행은 몇 시에 열어요?
+e N | Bank tutup hari Minggu. | 은행은 일요일에 쉬어요.
+w ATM | 현금인출기 · 아떼엠이라고 읽어요 | ATM
+e N | Di mana ada ATM? | ATM이 어디 있어요?
+e N | ATM-nya rusak. | ATM이 고장 났어요.
+w ambil uang | 돈을 찾다 | 돈 찾아요
+e N | Saya mau ambil uang. | 돈을 찾고 싶어요.
+e N | Ambil uang di ATM. | ATM에서 돈을 찾아요.
+w kartu saya tertelan | 카드가 기계에 먹혔다 | 카드가 먹혔어요
+e N | Kartu saya tertelan mesin ATM. | 카드가 ATM에 먹혔어요.
+e N | Bagaimana kalau kartu tertelan? | 카드가 먹히면 어떻게 해요?
+w saldo | 잔액 | 잔액
+e N | Saya cek saldo dulu. | 먼저 잔액을 확인할게요.
+e N | Saldonya tidak cukup. | 잔액이 모자라요.
+w biaya | 수수료, 비용 | 수수료
+e N | Ada biaya tambahan? | 추가 수수료가 있어요?
+e N | Biayanya berapa? | 수수료가 얼마예요?
+w rekening | 계좌 | 계좌
+e N | Saya tidak punya rekening di sini. | 저는 여기에 계좌가 없어요.
+e N | Ini nomor rekening saya. | 이게 제 계좌번호예요.
+t • ATM은 은행 안이나 가게 옆처럼 사람이 많은 곳을 쓰세요. 한 번에 뽑을 수 있는 돈이 정해져 있어요.
+t • 여러 사람이 함께 돈을 낼 때는 계좌 이체(transfer)를 많이 써요: Saya transfer saja(그냥 이체할게요).
+d 인수 | Permisi, ATM di mana? | 실례합니다, ATM이 어디예요?
+d 은행원 | Di sebelah kiri pintu. | 문 왼쪽에 있어요.
+d 인수 | Bisa pakai kartu dari Korea? | 한국 카드 쓸 수 있어요?
+d 은행원 | Bisa, tapi ada biaya tambahan. | 돼요, 하지만 추가 수수료가 있어요.
+
+@ 1-09-02 | 환전 | 돈을 바꾸고 보낼 때 쓰는 말이에요. 달러나 원화를 루피아로 바꿀 때 써요.
+w tukar uang | 돈을 바꾸다, 환전하다 | 환전해요
+e N | Saya mau tukar uang. | 환전하고 싶어요.
+e N | Di mana tempat tukar uang? | 환전소가 어디예요?
+w dolar | 달러 | 달러
+e N | Saya punya dolar Amerika. | 미국 달러가 있어요.
+e N | Seratus dolar jadi berapa rupiah? | 100달러면 몇 루피아예요?
+w won | 원 · 한국 돈 | 원
+e N | Bisa tukar won Korea? | 한국 원도 바꿀 수 있어요?
+e N | Won tidak bisa di sini. | 여기서는 원화가 안 돼요.
+w kurs | 환율 | 환율
+e N | Kursnya berapa hari ini? | 오늘 환율이 어떻게 돼요?
+e N | Kurs di bandara kurang bagus. | 공항 환율은 별로 안 좋아요.
+w money changer | 환전소 · 영어 그대로 써요 | 환전소
+e N | Money changer itu resmi. | 그 환전소는 공인된 곳이에요.
+e N | Cari money changer yang resmi. | 공인 환전소를 찾으세요.
+w kirim uang | 돈을 보내다 | 송금해요
+e N | Saya mau kirim uang ke Korea. | 한국으로 돈을 보내고 싶어요.
+e N | Kirim uang lewat bank. | 은행으로 송금해요.
+w hitung | 세다, 계산하다 | 세어요
+e N | Tolong hitung lagi. | 다시 세어 주세요.
+e N | Saya hitung dulu uangnya. | 먼저 돈을 세어 볼게요.
+t • 환전은 공인 환전소(money changer resmi)에서 하고, 받은 자리에서 바로 돈을 세어 보세요.
+t • 달러는 새것이고 구김이 없는 100달러 지폐가 환율을 잘 받아요. 원화는 큰 도시에서만 바꿀 수 있어요.
+d 인수 | Saya mau tukar dua ratus dolar. | 200달러 바꾸고 싶어요.
+d 직원 | Kurs hari ini lima belas ribu lima ratus. | 오늘 환율은 1만 5천 5백이에요.
+d 인수 | Jadi berapa rupiah? | 그럼 몇 루피아예요?
+d 직원 | Tiga juta seratus ribu. Silakan dihitung. | 310만 루피아요. 세어 보세요.
+
+@ 1-09-03 | 휴대전화·인터넷 | 휴대전화와 유심, 인터넷을 쓸 때 필요한 말이에요.
+w HP | 휴대전화 · 하뻬라고 읽어요 | 휴대전화
+e N | HP saya mati. | 휴대전화가 꺼졌어요.
+e N | Boleh pinjam HP? | 휴대전화 좀 빌려도 돼요?
+w kartu SIM | 유심 | 유심
+e N | Saya mau beli kartu SIM. | 유심을 사고 싶어요.
+e N | Kartu SIM harus didaftarkan. | 유심은 등록해야 해요.
+w pulsa | 통화 충전 금액 | 충전 금액
+e N | Beli pulsa dua puluh ribu. | 2만 루피아 충전해 주세요.
+e N | Pulsa saya habis. | 충전한 돈이 다 떨어졌어요.
+w paket data | 데이터 요금제 | 데이터
+e N | Paket data sepuluh giga berapa? | 데이터 10기가에 얼마예요?
+e N | Paket datanya habis. | 데이터를 다 썼어요.
+w sinyal | 신호, 수신 | 신호
+e N | Di sini sinyalnya lemah. | 여기는 신호가 약해요.
+e N | Tidak ada sinyal di desa. | 마을에는 신호가 없어요.
+w WiFi | 와이파이 | 와이파이
+e N | Ada WiFi? | 와이파이 있어요?
+e N | Apa password WiFi-nya? | 와이파이 비밀번호가 뭐예요?
+w cas | 충전하다 · charger(충전기) | 충전해요
+e N | Boleh saya cas HP di sini? | 여기서 휴대전화 충전해도 돼요?
+e N | Saya lupa bawa charger. | 충전기를 안 가져왔어요.
+t • 외국인은 공항이나 공식 대리점에서 여권으로 유심을 등록해서 사는 게 안전해요. 동네 가게에서는 pulsa(충전)와 paket data를 쉽게 살 수 있어요.
+t • 휴대전화는 HP(하뻬, handphone)라고 해요. 카페와 식당에는 대부분 와이파이가 있어요.
+d 인수 | Mas, saya mau beli kartu SIM. | 유심 사고 싶어요.
+d 직원 | Boleh lihat paspornya? | 여권 좀 볼 수 있어요?
+d 인수 | Ini. Paket data dua puluh giga berapa? | 여기요. 데이터 20기가에 얼마예요?
+d 직원 | Seratus ribu untuk satu bulan. | 한 달에 10만 루피아예요.
+
+@ 1-09-04 | 전화하기 | 전화를 걸고 받을 때 쓰는 말이에요. 인도네시아에서는 왓츠앱 전화를 많이 써요.
+w telepon | 전화, 전화하다 | 전화해요
+e N | Nanti saya telepon. | 이따가 전화할게요.
+e N | Tolong telepon saya besok. | 내일 저한테 전화해 주세요.
+w halo | 여보세요 · 전화 받을 때 | 여보세요
+e N | Halo, ini Insu. | 여보세요, 저 인수예요.
+e N | Halo, dengan siapa? | 여보세요, 누구세요?
+w bicara | 말하다 | 말하다
+e N | Bisa bicara dengan Pak Budi? | 부디 씨랑 통화할 수 있어요?
+e N | Maaf, bisa bicara lebih keras? | 죄송한데 좀 크게 말해 줄래요?
+w tidak dengar | 안 들리다 · dengar = 듣다 | 안 들려요
+e N | Maaf, saya tidak dengar. | 죄송해요, 안 들려요.
+e N | Suaranya tidak jelas. | 소리가 잘 안 들려요.
+w pesan | 메시지, 말을 전하다 | 메시지
+e N | Boleh tinggalkan pesan? | 메시지 남겨도 돼요?
+e N | Saya kirim pesan lewat WA. | 왓츠앱으로 메시지 보낼게요.
+w tunggu sebentar | 잠깐만 기다리세요 | 잠깐만요
+e N | Tunggu sebentar, ya. | 잠깐만 기다려요.
+e N | Tunggu sebentar, saya panggilkan. | 잠깐만요, 불러 드릴게요.
+w nanti telepon lagi | 다시 전화할게요 | 다시 전화할게요
+e N | Saya sibuk, nanti telepon lagi. | 지금 바빠서 다시 전화할게요.
+e N | Nanti saya telepon lagi. | 이따 다시 전화할게요.
+t • 문자로 연락할 때 짧게 줄여 써요: tdk(tidak), sdh(sudah), blm(belum), yg(yang), dgn(dengan), trims(terima kasih).
+t • 전화 끝인사는 Ya, terima kasih. Sampai nanti(네, 고마워요. 또 봐요)로 하면 돼요.
+d 데위 | Halo, dengan siapa? | 여보세요, 누구세요?
+d 인수 | Halo, ini Insu. Bisa bicara dengan Pak Budi? | 여보세요, 인수예요. 부디 씨와 통화할 수 있어요?
+d 데위 | Tunggu sebentar, ya. | 잠깐만 기다려요.
+d 인수 | Baik, terima kasih. | 네, 고마워요.

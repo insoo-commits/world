@@ -1,0 +1,80 @@
+# P2 단어가족
+@ 6-01-01 | makan 먹다 → 음식, 식당 | makan(먹다)에 붙는 말로 '음식', '먹는 곳', '먹이다' 같은 말이 생겨요.
+w makan | 먹다 · 뿌리 | 먹다
+e N | Ayo makan. | 먹어요.
+e N | Saya sudah makan. | 먹었어요.
+w makanan | 음식 · -an = ~한 것 | 음식
+e N | Makanan Indonesia enak. | 인도네시아 음식은 맛있어요.
+e N | Makanannya pedas. | 음식이 매워요.
+w rumah makan | 식당 · 먹는 집 | 식당
+e N | Rumah makan itu murah. | 그 식당은 싸요.
+e N | Ada rumah makan di dekat sini? | 이 근처에 식당 있어요?
+w makan siang | 점심 · 낮에 먹다 | 점심
+e N | Kita makan siang bersama. | 같이 점심 먹어요.
+e N | Makan siang jam berapa? | 점심은 몇 시예요?
+t • 같은 방법으로 minum(마시다) → minuman(마실 것), main(놀다) → mainan(장난감)이 돼요.
+t • 아침·점심·저녁밥은 sarapan, makan siang, makan malam이에요.
+
+@ 6-01-02 | kerja 일 → 일하다, 일꾼 | kerja(일)에서 bekerja(일하다), pekerja(일꾼), pekerjaan(직업)이 생겨요.
+w kerja | 일, 일하다 · 말로 써요 | 일
+e N | Saya kerja di sini. | 여기서 일해요.
+e N | Kerjanya berat. | 일이 힘들어요.
+w bekerja | 일하다 · ber- + kerja | 일하다
+e N | Dia bekerja di rumah sakit. | 그 사람은 병원에서 일해요.
+e N | Kami bekerja bersama. | 우리는 함께 일해요.
+w pekerja | 일꾼 · pe- = ~하는 사람 | 일꾼
+e N | Pekerjanya ramah. | 일꾼들이 친절해요.
+e N | Ada sepuluh pekerja di sana. | 저기에 일꾼이 열 명 있어요.
+w pekerjaan | 직업, 일거리 · pe-…-an | 직업
+e N | Apa pekerjaan Anda? | 직업이 뭐예요?
+e N | Pekerjaannya sudah selesai. | 일이 끝났어요.
+t • pe-는 '~하는 사람'이에요: ajar → pelajar(학생), main → pemain(선수).
+t • 직업을 물을 때는 Kerja di mana?(어디서 일해요?)라고 가볍게 물어요.
+
+@ 6-01-03 | ajar 가르침 → 배우다, 가르치다, 선생님 | 하나의 뿌리에서 '배우다'와 '가르치다'가 함께 나와요.
+w belajar | 배우다, 공부하다 · ber- + ajar | 배우다
+e N | Saya belajar bahasa Indonesia. | 인도네시아어를 배워요.
+e N | Anak-anak belajar di kelas. | 아이들이 교실에서 공부해요.
+w mengajar | 가르치다 · me- + ajar | 가르치다
+e N | Saya mengajar bahasa Korea. | 저는 한국어를 가르쳐요.
+e N | Siapa yang mengajar hari ini? | 오늘은 누가 가르쳐요?
+w pelajar | 학생 · pe- + ajar | 학생
+e N | Dia pelajar SMA. | 그 사람은 고등학생이에요.
+e N | Tiket untuk pelajar lebih murah. | 학생 표가 더 싸요.
+w pelajaran | 수업, 과목 · pe-…-an | 수업
+e N | Pelajaran hari ini selesai. | 오늘 수업 끝났어요.
+e N | Pelajaran apa yang kamu suka? | 무슨 과목을 좋아하니?
+t • 앞에 무엇이 붙느냐에 따라 뜻이 갈려요: ber-는 스스로(배우다), me-는 남에게(가르치다).
+t • 선생님은 guru, 대학의 교수는 dosen이라고 해요.
+
+@ 6-01-04 | sakit 아프다 → 병, 병원, 환자 | sakit(아프다)에서 병과 병원에 관한 말이 생겨요.
+w sakit | 아프다 | 아프다
+e N | Saya sakit perut. | 배가 아파요.
+e N | Anaknya sakit. | 아이가 아파요.
+w penyakit | 병 · pe-…-it | 병
+e N | Penyakit ini menular. | 이 병은 옮아요.
+e N | Demam berdarah penyakit berbahaya. | 뎅기열은 위험한 병이에요.
+w rumah sakit | 병원 · 아픈 사람의 집 | 병원
+e N | Dia dibawa ke rumah sakit. | 그 사람은 병원에 실려 갔어요.
+e N | Rumah sakit buka dua puluh empat jam. | 병원은 24시간 열어요.
+w orang sakit | 환자 · 글로는 pasien | 환자
+e N | Banyak orang sakit di desa. | 마을에 아픈 사람이 많아요.
+e N | Kita kunjungi orang sakit. | 아픈 사람을 찾아가요.
+t • 병문안을 가면 Semoga cepat sembuh(스모가 쯔빳 슴부, 빨리 낫기를 바라요)라고 해요.
+t • rumah(집)에 붙는 말: rumah makan(식당), rumah sakit(병원), rumah ibadah(예배하는 곳).
+
+@ 6-01-05 | tidak · ber- 없다·있다 | 낱말 앞에 tidak을 붙이면 '안 ~', ber-를 붙이면 '~이 있다, ~을 하다'가 돼요.
+w tidak enak | 맛없다, 불편하다 · tidak + enak | 맛없어요
+e N | Makanannya tidak enak. | 음식이 맛없어요.
+e N | Saya tidak enak badan. | 몸이 안 좋아요.
+w tidak sopan | 무례하다 · tidak + sopan | 무례해요
+e N | Itu tidak sopan. | 그건 무례해요.
+e N | Pakai celana pendek ke masjid tidak sopan. | 짧은 바지를 입고 모스크에 가면 무례해요.
+w berkeluarga | 가정이 있다, 결혼했다 · ber- + keluarga | 가정이 있어요
+e N | Dia sudah berkeluarga. | 그 사람은 결혼했어요.
+e N | Pak Budi berkeluarga dan punya tiga anak. | 부디 씨는 가정이 있고 아이가 셋이에요.
+w berbahaya | 위험하다 · ber- + bahaya(위험) | 위험해요
+e N | Sungai itu berbahaya. | 그 강은 위험해요.
+e N | Jangan main di sana, berbahaya. | 거기서 놀지 마요, 위험해요.
+t • tidak enak은 '미안하다, 거북하다'라는 뜻으로도 써요: Saya tidak enak sama Ibu(아주머니께 미안해요).
+t • ber- + 명사 = '~이 있다': berkeluarga(가정이 있다), berbahaya(위험이 있다), beruang(돈이 있다).

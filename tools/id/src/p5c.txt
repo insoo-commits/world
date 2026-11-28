@@ -1,0 +1,380 @@
+# 기초회화 (3) 시장·교통
+@ 1-05-01 | 가게에서 | 물건을 사는 곳과 살 때 쓰는 기본 말이에요.
+w toko | 가게 | 가게
+e N | Toko itu buka jam delapan. | 그 가게는 여덟 시에 열어요.
+e N | Di mana ada toko obat? | 약 파는 가게가 어디 있어요?
+w pasar | 시장 · 재래시장 | 시장
+e N | Pagi-pagi ibu ke pasar. | 아침 일찍 어머니가 시장에 가요.
+e N | Pasar ini ramai sekali. | 이 시장은 정말 북적여요.
+w warung | 작은 가게, 작은 식당 · 동네 구멍가게 | 구멍가게
+e N | Beli air di warung depan. | 앞 구멍가게에서 물 사요.
+e N | Warung itu jual pulsa juga. | 그 가게는 휴대전화 충전도 팔아요.
+w beli | 사다 | 사요
+e N | Saya mau beli sabun. | 비누를 사고 싶어요.
+e N | Beli di mana? | 어디서 샀어요?
+w jual | 팔다 | 팔아요
+e N | Di sini jual air minum? | 여기 마실 물 팔아요?
+e N | Dia jual buah di pasar. | 그분은 시장에서 과일을 팔아요.
+w ada | 있다 · 가게에서 물건이 있냐고 물을 때 | 있어요
+e N | Ada baterai? | 건전지 있어요?
+e N | Maaf, tidak ada. | 죄송해요, 없어요.
+w cari | 찾다 | 찾아요
+e N | Saya cari sandal. | 샌들을 찾아요.
+e N | Cari apa, Mas? | 뭐 찾으세요?
+w ini · itu | 이것 · 저것, 그것 | 이것·저것
+e N | Saya mau yang ini. | 이걸로 할게요.
+e N | Itu apa? | 저건 뭐예요?
+t • 물건이 있는지 물을 때는 Ada …?(아다 …?)만 써도 돼요: Ada air?(물 있어요?). 없으면 Tidak ada, Habis(하비스, 다 떨어졌어요)라고 해요.
+t • 큰 마트(supermarket, minimarket)는 정찰제이고, 재래시장(pasar)에서는 값을 흥정해요.
+d 상인 | Cari apa, Mas? | 뭐 찾으세요?
+d 인수 | Ada sabun dan sikat gigi? | 비누하고 칫솔 있어요?
+d 상인 | Ada. Ini sabunnya. | 있어요. 여기 비누요.
+d 인수 | Saya beli yang ini. | 이걸로 살게요.
+
+@ 1-05-02 | 가격과 흥정 | 값을 묻고 깎을 때 쓰는 말이에요. 재래시장에서는 웃으며 흥정하는 게 자연스러워요.
+w berapa harganya? | 얼마예요? · harga = 값 | 얼마예요?
+e N | Ini berapa harganya? | 이거 얼마예요?
+e N | Satu kilo berapa? | 1킬로에 얼마예요?
+w mahal | 비싸다 | 비싸요
+e N | Wah, mahal sekali. | 와, 정말 비싸요.
+e N | Terlalu mahal untuk saya. | 저한테는 너무 비싸요.
+w murah | 싸다 | 싸요
+e N | Di pasar lebih murah. | 시장이 더 싸요.
+e N | Ini murah, kok. | 이거 싸요.
+w kurang | 깎다, 모자라다 · Bisa kurang?(깎아 줄 수 있어요?) | 깎아요
+e N | Bisa kurang sedikit? | 조금 깎아 줄 수 있어요?
+e N | Boleh kurang, Bu? | 깎아 주실 수 있어요?
+w diskon | 할인 | 할인
+e N | Ada diskon? | 할인 있어요?
+e N | Diskon dua puluh persen. | 20퍼센트 할인이에요.
+w pas | 딱 맞다, 정가 · harga pas(깎을 수 없는 값) | 딱 맞아요
+e N | Harganya sudah pas. | 그게 마지막 값이에요.
+e N | Uangnya pas. | 돈이 딱 맞아요.
+w jadi | 그럼, 결국 · 흥정이 끝났을 때 | 그럼
+e N | Jadi berapa? | 그럼 얼마예요?
+e N | Oke, jadi. | 좋아요, 그렇게 해요.
+t • 흥정은 처음 부른 값의 절반쯤에서 시작해 중간에서 만나는 경우가 많아요. 큰 소리를 내지 말고 웃으며 Bisa kurang?(비사 꾸랑?)이라고 해 보세요.
+t • 여러 개를 사면 깎아 주기 쉬워요: Kalau beli tiga, berapa?(세 개 사면 얼마예요?)
+d 인수 | Berapa harganya, Bu? | 얼마예요?
+d 상인 | Lima puluh ribu. | 5만 루피아요.
+d 인수 | Mahal. Bisa kurang? Tiga puluh ribu? | 비싸요. 깎아 주세요. 3만 루피아요?
+d 상인 | Empat puluh ribu saja, sudah pas. | 4만 루피아만 주세요, 그게 마지막이에요.
+
+@ 1-05-03 | 계산 | 가게나 식당에서 돈을 낼 때 쓰는 말이에요. 도시에서는 QR 코드(QRIS) 결제도 많아요.
+w tunai | 현금 · 말로는 cash도 써요 | 현금
+e N | Bayar tunai atau kartu? | 현금으로 내세요, 카드로 내세요?
+e N | Saya bayar tunai. | 현금으로 낼게요.
+w kartu | 카드 | 카드
+e N | Bisa pakai kartu? | 카드 돼요?
+e N | Kartunya tidak bisa. | 카드가 안 돼요.
+w struk | 영수증 · 계산서는 bon | 영수증
+e N | Minta struknya. | 영수증 주세요.
+e N | Ini struknya. | 여기 영수증이요.
+w kasir | 계산대 | 계산대
+e N | Bayar di kasir. | 계산대에서 내세요.
+e N | Kasirnya di sana. | 계산대는 저기예요.
+w kantong plastik | 비닐봉지 · 봉지값을 따로 받기도 해요 | 비닐봉지
+e N | Pakai kantong plastik? | 비닐봉지 필요하세요?
+e N | Tidak usah, saya bawa tas. | 괜찮아요, 가방 가져왔어요.
+w uang kecil | 잔돈 · 작은 단위 지폐 | 잔돈
+e N | Ada uang kecil? | 잔돈 있어요?
+e N | Maaf, tidak ada uang kecil. | 죄송해요, 잔돈이 없어요.
+w total | 합계, 모두 | 모두
+e N | Totalnya berapa? | 모두 얼마예요?
+e N | Totalnya seratus ribu. | 모두 10만 루피아예요.
+t • 작은 가게는 큰 지폐를 거슬러 주기 어려워해요. 2천·5천·1만 루피아짜리 잔돈을 늘 챙겨 다니세요.
+t • 도시에서는 QRIS(께르이스, 모든 앱이 함께 쓰는 QR 결제)를 많이 써요. 시골과 시장은 거의 현금이에요.
+d 직원 | Totalnya delapan puluh lima ribu. | 모두 8만 5천 루피아예요.
+d 인수 | Bisa pakai kartu? | 카드 돼요?
+d 직원 | Maaf, tunai saja. | 죄송해요, 현금만 돼요.
+d 인수 | Baik. Ini seratus ribu. | 알겠어요. 여기 10만 루피아요.
+
+@ 1-05-04 | 과일과 채소 | 시장에서 자주 사는 과일과 채소 이름이에요. 열대 과일이 일 년 내내 나요.
+w buah | 과일 · 과일 이름 앞에 붙여요 | 과일
+e N | Buah di sini segar. | 여기 과일은 싱싱해요.
+e N | Saya suka makan buah. | 저는 과일 먹는 걸 좋아해요.
+w pisang | 바나나 | 바나나
+e N | Pisangnya satu sisir berapa? | 바나나 한 송이에 얼마예요?
+e N | Pisang ini manis. | 이 바나나는 달아요.
+w mangga | 망고 | 망고
+e N | Mangga sedang musim. | 지금 망고 철이에요.
+e N | Mangganya sudah matang? | 망고 다 익었어요?
+w durian | 두리안 · 냄새가 강한 과일의 왕 | 두리안
+e N | Durian dilarang di hotel. | 호텔에는 두리안을 갖고 들어갈 수 없어요.
+e N | Anda suka durian? | 두리안 좋아해요?
+w sayur | 채소, 채소 반찬 | 채소
+e N | Sayurnya segar. | 채소가 싱싱해요.
+e N | Saya mau beli sayur. | 채소를 사고 싶어요.
+w kangkung | 공심채 · 볶아 먹는 채소 | 공심채
+e N | Kangkung tumis enak. | 공심채 볶음이 맛있어요.
+e N | Satu ikat kangkung. | 공심채 한 단이요.
+w kelapa | 코코넛 | 코코넛
+e N | Minum air kelapa muda. | 어린 코코넛 물을 마셔요.
+e N | Kelapa ini segar. | 이 코코넛은 시원해요.
+t • 과일을 고를 때 Yang manis, ya(양 마니스, 야, 단 걸로요)라고 하면 상인이 맛있는 걸 골라 줘요.
+t • 두리안·망고스틴(manggis)·람부탄(rambutan)·살락(salak)은 꼭 먹어 볼 열대 과일이에요. 망고스틴 껍질 즙은 옷에 물들면 잘 안 지워져요.
+d 상인 | Mangganya manis, Mas. | 망고가 달아요.
+d 인수 | Satu kilo berapa? | 1킬로에 얼마예요?
+d 상인 | Dua puluh ribu. | 2만 루피아요.
+d 인수 | Saya beli satu kilo, dan pisang satu sisir. | 1킬로 살게요, 그리고 바나나 한 송이요.
+
+@ 1-05-05 | 옷과 신발 | 옷과 신발 이름이에요. 인도네시아 사람들이 입는 바틱과 사롱도 함께 익혀요.
+w baju | 옷, 윗옷 | 옷
+e N | Bajunya bagus. | 옷이 멋져요.
+e N | Saya cari baju lengan panjang. | 긴소매 옷을 찾아요.
+w celana | 바지 | 바지
+e N | Celana panjang lebih sopan. | 긴 바지가 더 단정해요.
+e N | Celananya terlalu panjang. | 바지가 너무 길어요.
+w batik | 바틱 · 무늬를 물들인 전통 천과 옷 | 바틱
+e N | Hari Jumat banyak orang pakai batik. | 금요일에는 바틱을 입는 사람이 많아요.
+e N | Saya mau beli batik untuk oleh-oleh. | 선물로 바틱을 사고 싶어요.
+w sarung | 사롱 · 허리에 두르는 통치마 천 | 사롱
+e N | Pakai sarung untuk masuk pura. | 사원에 들어가려면 사롱을 둘러요.
+e N | Bapak pakai sarung di rumah. | 아버지는 집에서 사롱을 입어요.
+w sepatu | 신발, 구두 | 신발
+e N | Lepas sepatu di depan pintu. | 문 앞에서 신발을 벗어요.
+e N | Sepatu saya basah. | 제 신발이 젖었어요.
+w sandal | 샌들, 슬리퍼 | 슬리퍼
+e N | Sandal jepit murah. | 쪼리는 싸요.
+e N | Pakai sandal di kamar mandi. | 욕실에서는 슬리퍼를 신어요.
+w topi | 모자 | 모자
+e N | Pakai topi, panas sekali. | 모자 쓰세요, 정말 더워요.
+e N | Topinya ketinggalan. | 모자를 두고 왔어요.
+t • 사원·이슬람 사원·관공서에 갈 때는 어깨와 무릎을 가리는 옷을 입어요. 발리 힌두 사원(pura)에서는 사롱과 허리띠를 빌려주기도 해요.
+t • 바틱은 2009년 유네스코 인류무형문화유산이 됐어요. 10월 2일은 바틱의 날(Hari Batik Nasional)이에요.
+d 인수 | Saya mau beli batik. | 바틱을 사고 싶어요.
+d 상인 | Untuk laki-laki atau perempuan? | 남자용이요, 여자용이요?
+d 인수 | Untuk saya. Ada yang lengan panjang? | 제 거요. 긴소매 있어요?
+d 상인 | Ada. Silakan coba. | 있어요. 입어 보세요.
+
+@ 1-05-06 | 색깔 | 색깔 이름이에요. 물건을 고르거나 설명할 때 써요. 색 이름은 낱말 뒤에 와요.
+w warna | 색깔 | 색
+e N | Warnanya apa? | 무슨 색이에요?
+e N | Ada warna lain? | 다른 색 있어요?
+w merah | 빨강 | 빨간
+e N | Bendera Indonesia merah putih. | 인도네시아 국기는 빨강과 흰색이에요.
+e N | Saya suka baju merah. | 저는 빨간 옷이 좋아요.
+w putih | 하양 | 흰
+e N | Kemeja putih. | 흰 셔츠요.
+e N | Air putih. | 물(맹물)이요.
+w hitam | 검정 | 검은
+e N | Tas hitam itu punya saya. | 저 검은 가방은 제 거예요.
+e N | Kopi hitam tanpa gula. | 설탕 없는 블랙커피요.
+w biru | 파랑 | 파란
+e N | Lautnya biru sekali. | 바다가 정말 파래요.
+e N | Ada yang biru? | 파란 거 있어요?
+w hijau | 초록 | 초록
+e N | Sawahnya hijau. | 논이 초록빛이에요.
+e N | Teh hijau. | 녹차요.
+w kuning | 노랑 | 노란
+e N | Nasi kuning untuk acara. | 잔치에는 노란 밥을 해요.
+e N | Pisangnya sudah kuning. | 바나나가 노랗게 익었어요.
+t • 색은 낱말 뒤에 붙여요: baju merah(빨간 옷), mobil putih(흰 차). '연한'은 muda, '진한'은 tua예요: biru muda(하늘색).
+t • 국기의 빨강은 용기, 흰색은 깨끗함을 뜻해서 인도네시아 사람들은 국기를 Merah Putih(메라 뿌띠)라고 불러요.
+d 직원 | Mau warna apa? | 무슨 색으로 하실래요?
+d 인수 | Ada warna biru? | 파란색 있어요?
+d 직원 | Biru tidak ada. Ada hitam dan hijau. | 파란색은 없어요. 검은색과 초록색이 있어요.
+d 인수 | Yang hijau saja. | 초록색으로 할게요.
+
+@ 1-05-07 | 크기와 입어 보기 | 옷이나 신발이 맞는지 말하고 입어 볼 때 쓰는 말이에요.
+w ukuran | 크기, 사이즈 | 사이즈
+e N | Ukurannya berapa? | 사이즈가 어떻게 돼요?
+e N | Ada ukuran besar? | 큰 사이즈 있어요?
+w besar | 크다 | 커요
+e N | Bajunya terlalu besar. | 옷이 너무 커요.
+e N | Ada yang lebih besar? | 더 큰 거 있어요?
+w kecil | 작다 | 작아요
+e N | Sepatunya kekecilan. | 신발이 너무 작아요.
+e N | Ada yang lebih kecil? | 더 작은 거 있어요?
+w coba | 해 보다, 입어 보다 | 입어 봐요
+e N | Boleh saya coba? | 입어 봐도 돼요?
+e N | Coba yang ini. | 이걸 입어 보세요.
+w kamar pas | 탈의실 | 탈의실
+e N | Kamar pasnya di mana? | 탈의실이 어디예요?
+e N | Kamar pas di belakang. | 탈의실은 뒤쪽에 있어요.
+w cocok | 맞다, 어울리다 | 잘 맞아요
+e N | Cocok sekali. | 정말 잘 어울려요.
+e N | Ukurannya cocok. | 사이즈가 딱 맞아요.
+w ganti | 바꾸다 | 바꿔요
+e N | Boleh ganti ukuran? | 사이즈 바꿀 수 있어요?
+e N | Saya mau ganti warna. | 색을 바꾸고 싶어요.
+t • ke-…-an은 '너무 ~하다'는 말투예요: kebesaran(너무 커요), kekecilan(너무 작아요), kemahalan(너무 비싸요).
+t • 시장 옷가게에는 탈의실이 없는 곳이 많아요. 그럴 때는 몸에 대 보거나 Bisa tukar?(바꿀 수 있어요?)라고 물어보세요.
+d 인수 | Boleh saya coba? | 입어 봐도 돼요?
+d 직원 | Silakan, kamar pasnya di sana. | 그러세요, 탈의실은 저기예요.
+d 인수 | Kebesaran. Ada yang lebih kecil? | 너무 커요. 더 작은 거 있어요?
+d 직원 | Ada. Ini ukuran M, coba lagi. | 있어요. 이건 M이에요, 다시 입어 보세요.
+
+@ 1-06-01 | 오토바이 택시·호출 앱 | 인도네시아에서 가장 많이 타는 오젝(ojek, 오토바이 택시)과 호출 앱 고젝·그랩을 탈 때 쓰는 말이에요.
+w ojek | 오토바이 택시 · 앱으로 부르면 ojek online | 오토바이 택시
+e N | Saya naik ojek ke kantor. | 오토바이 택시를 타고 회사에 가요.
+e N | Di mana pangkalan ojek? | 오젝 타는 곳이 어디예요?
+w pesan ojek online | 앱으로 부르다 · Gojek·Grab 앱 | 앱으로 불러요
+e N | Saya pesan ojek online saja. | 그냥 앱으로 오젝 부를게요.
+e N | Sudah pesan Grab? | 그랩 불렀어요?
+w naik | 타다, 오르다 | 타요
+e N | Naik motor ke pasar. | 오토바이를 타고 시장에 가요.
+e N | Silakan naik. | 타세요.
+w helm | 헬멧 · 꼭 써야 해요 | 헬멧
+e N | Pakai helm dulu. | 먼저 헬멧 쓰세요.
+e N | Helmnya kebesaran. | 헬멧이 너무 커요.
+w turun | 내리다 | 내려요
+e N | Saya turun di sini. | 여기서 내릴게요.
+e N | Turun di depan masjid. | 이슬람 사원 앞에서 내려요.
+w berhenti | 멈추다, 세우다 | 세워 주세요
+e N | Berhenti di sini, Pak. | 여기 세워 주세요.
+e N | Tolong berhenti sebentar. | 잠깐 세워 주세요.
+w hati-hati | 조심하다 | 조심해요
+e N | Hati-hati di jalan. | 조심히 가세요.
+e N | Pelan-pelan, Pak, hati-hati. | 천천히, 조심해 주세요.
+t • 앱(Gojek, Grab)으로 부르면 값이 미리 정해져서 흥정할 필요가 없어요. 기사가 오면 번호판과 이름을 확인하고 타세요.
+t • 기사에게 갈 곳을 알려 줄 때는 Ke … ya, Pak(끄 … 야, 빡, …로 가 주세요)이라고 해요. 오토바이 뒤에서는 기사의 어깨나 뒤 손잡이를 잡아요.
+d 기사 | Mas Insu, ya? Ke Pasar Baru? | 인수 씨죠? 빠사르 바루로 가시죠?
+d 인수 | Ya, betul. Helmnya mana? | 네, 맞아요. 헬멧은요?
+d 기사 | Ini helmnya. Silakan naik. | 여기 헬멧이요. 타세요.
+d 인수 | Pelan-pelan saja, ya, Pak. Turun di depan pasar. | 천천히 가 주세요. 시장 앞에서 내릴게요.
+
+@ 1-06-02 | 교통수단 | 버스·기차·배·비행기처럼 멀리 갈 때 타는 것과 표 사는 말이에요. 섬나라라서 배를 탈 일도 많아요.
+w bus | 버스 | 버스
+e N | Bus ke Bandung jam berapa? | 반둥 가는 버스는 몇 시예요?
+e N | Naik bus lebih murah. | 버스를 타면 더 싸요.
+w kereta | 기차 · kereta api | 기차
+e N | Saya naik kereta ke Yogyakarta. | 기차를 타고 족자카르타에 가요.
+e N | Keretanya penuh. | 기차가 꽉 찼어요.
+w kapal | 배 · 작은 배는 perahu | 배
+e N | Kami naik kapal ke Lombok. | 우리는 배를 타고 롬복에 가요.
+e N | Kapalnya berangkat jam berapa? | 배가 몇 시에 떠나요?
+w pesawat | 비행기 | 비행기
+e N | Naik pesawat ke Bali satu jam. | 비행기로 발리까지 한 시간이에요.
+e N | Pesawatnya terlambat. | 비행기가 늦어요.
+w tiket | 표 | 표
+e N | Saya mau beli tiket. | 표를 사고 싶어요.
+e N | Tiketnya sudah habis. | 표가 다 팔렸어요.
+w angkot | 마을 승합차 · 정해진 길로 다니는 작은 버스 | 마을 버스
+e N | Angkot ini ke pasar? | 이 앙꼿 시장 가요?
+e N | Naik angkot nomor lima. | 5번 앙꼿을 타세요.
+w berangkat | 떠나다, 출발하다 | 떠나요
+e N | Busnya berangkat jam sembilan. | 버스는 아홉 시에 떠나요.
+e N | Kapan berangkat ke bandara? | 언제 공항으로 출발해요?
+t • 큰 도시 사이는 기차가 편하고, 섬 사이는 배(kapal feri)와 비행기로 다녀요. 기차표와 배표는 앱으로 미리 살 수 있어요.
+t • 앙꼿(angkot)은 차 앞에 노선 번호와 색이 있어요. 내릴 때는 Kiri, Pak!(끼리, 빡! 왼쪽에 세워 주세요)이라고 외쳐요.
+d 인수 | Tiket kereta ke Yogyakarta, satu orang. | 족자카르타 가는 기차표 한 장이요.
+d 직원 | Untuk hari ini? | 오늘 거요?
+d 인수 | Ya. Keretanya berangkat jam berapa? | 네. 기차가 몇 시에 떠나요?
+d 직원 | Jam dua siang, dari jalur tiga. | 낮 두 시에 3번 선로에서 떠나요.
+
+@ 1-06-03 | 길 묻기 | 길을 묻고 방향 설명을 알아듣는 말이에요.
+w di mana? | 어디예요? | 어디예요?
+e N | Maaf, stasiun di mana? | 실례지만 역이 어디예요?
+e N | Hotelnya di mana? | 호텔이 어디예요?
+w jalan | 길, 걷다 | 길
+e N | Jalan ini ke pasar? | 이 길이 시장으로 가요?
+e N | Jalan kaki sepuluh menit. | 걸어서 10분이에요.
+w lurus | 곧장, 똑바로 | 곧장
+e N | Jalan lurus saja. | 그냥 곧장 가세요.
+e N | Lurus terus sampai lampu merah. | 신호등까지 쭉 가세요.
+w belok kiri | 왼쪽으로 돌다 · kiri = 왼쪽 | 왼쪽으로
+e N | Di perempatan belok kiri. | 사거리에서 왼쪽으로 도세요.
+e N | Belok kiri di depan bank. | 은행 앞에서 왼쪽으로 도세요.
+w belok kanan | 오른쪽으로 돌다 · kanan = 오른쪽 | 오른쪽으로
+e N | Lalu belok kanan. | 그다음 오른쪽으로 도세요.
+e N | Belok kanan di masjid. | 이슬람 사원에서 오른쪽으로 도세요.
+w jauh | 멀다 | 멀어요
+e N | Jauh dari sini? | 여기서 멀어요?
+e N | Tidak jauh, dekat saja. | 안 멀어요, 가까워요.
+w peta | 지도 | 지도
+e N | Bisa tunjukkan di peta? | 지도에서 보여 줄 수 있어요?
+e N | Saya lihat di peta HP. | 휴대전화 지도로 볼게요.
+t • 길을 물으면 잘 몰라도 친절하게 알려 주려는 사람이 많아요. 두세 사람에게 물어보면 확실해요.
+t • 시골에서는 '왼쪽·오른쪽' 대신 동서남북(utara 북, selatan 남, timur 동, barat 서)으로 길을 알려 주기도 해요.
+d 인수 | Permisi, Pak. Puskesmas di mana? | 실례합니다. 보건소가 어디예요?
+d 행인 | Jalan lurus, lalu belok kiri di masjid. | 곧장 가다가 이슬람 사원에서 왼쪽으로 도세요.
+d 인수 | Jauh dari sini? | 여기서 멀어요?
+d 행인 | Tidak, jalan kaki lima menit. | 아니요, 걸어서 5분이에요.
+
+@ 1-06-04 | 위치 | 물건이나 장소가 어디에 있는지 말하는 말이에요. 앞에 di(~에)를 붙여요.
+w di depan | 앞에 | 앞에
+e N | Saya tunggu di depan toko. | 가게 앞에서 기다릴게요.
+e N | Halte di depan sekolah. | 정류장은 학교 앞에 있어요.
+w di belakang | 뒤에 | 뒤에
+e N | Kamar mandi di belakang. | 욕실은 뒤쪽에 있어요.
+e N | Parkir di belakang rumah. | 집 뒤에 세워요.
+w di sebelah | 옆에 | 옆에
+e N | Apotek di sebelah bank. | 약국은 은행 옆에 있어요.
+e N | Duduk di sebelah saya. | 제 옆에 앉으세요.
+w di seberang | 건너편에 | 건너편에
+e N | Warungnya di seberang jalan. | 가게는 길 건너편에 있어요.
+e N | Halte bus di seberang. | 버스 정류장은 건너편에 있어요.
+w di atas | 위에 | 위에
+e N | Kuncinya di atas meja. | 열쇠는 탁자 위에 있어요.
+e N | Kamar saya di atas. | 제 방은 위층이에요.
+w di bawah | 아래에 | 아래에
+e N | Sepatunya di bawah kursi. | 신발은 의자 밑에 있어요.
+e N | Tasnya di bawah. | 가방은 아래에 있어요.
+w di dalam · di luar | 안에 · 밖에 | 안에·밖에
+e N | Anak-anak main di luar. | 아이들은 밖에서 놀아요.
+e N | Tunggu di dalam saja. | 안에서 기다리세요.
+t • di(~에), ke(~로), dari(~에서)는 장소 앞에 와요: di rumah(집에), ke rumah(집으로), dari rumah(집에서).
+t • 자리를 말하는 말은 di + 자리 + 기준 순서예요: di depan rumah(집 앞에).
+d 인수 | Bu, sandal saya di mana? | 제 슬리퍼 어디 있어요?
+d 아주머니 | Di luar, di depan pintu. | 밖에요, 문 앞에요.
+d 인수 | Tas saya juga? | 제 가방도요?
+d 아주머니 | Tasnya di dalam, di atas kursi. | 가방은 안에, 의자 위에 있어요.
+
+@ 1-06-05 | 장소 이름 | 꼭 알아야 하는 곳의 이름이에요. 길을 묻거나 기사에게 갈 곳을 말할 때 써요.
+w rumah sakit | 병원 · 큰 병원 | 병원
+e N | Rumah sakit terdekat di mana? | 가장 가까운 병원이 어디예요?
+e N | Tolong antar ke rumah sakit. | 병원에 데려다주세요.
+w bandara | 공항 | 공항
+e N | Ke bandara berapa jam? | 공항까지 몇 시간 걸려요?
+e N | Saya mau ke bandara. | 공항에 가고 싶어요.
+w stasiun | 역 | 역
+e N | Stasiun kereta dekat sini? | 기차역이 이 근처에 있어요?
+e N | Kita bertemu di stasiun. | 역에서 만나요.
+w masjid | 이슬람 사원, 모스크 | 이슬람 사원
+e N | Masjid itu besar sekali. | 그 모스크는 정말 커요.
+e N | Di dekat masjid ada warung. | 모스크 근처에 구멍가게가 있어요.
+w kantor polisi | 경찰서 | 경찰서
+e N | Kantor polisi di mana? | 경찰서가 어디예요?
+e N | Saya harus ke kantor polisi. | 경찰서에 가야 해요.
+w sekolah | 학교 | 학교
+e N | Sekolahnya di ujung jalan. | 학교는 길 끝에 있어요.
+e N | Anak-anak pergi ke sekolah. | 아이들이 학교에 가요.
+w toilet | 화장실 · kamar kecil이라고도 해요 | 화장실
+e N | Toiletnya di mana? | 화장실이 어디예요?
+e N | Toilet di belakang. | 화장실은 뒤쪽에 있어요.
+t • 동네 보건소는 puskesmas(뿌스께스마스)예요. 마을마다 있어서 가벼운 병은 여기서 진료받아요.
+t • 이슬람 사원(masjid)에 들어갈 때는 신발을 벗고 긴 옷을 입어요. 예배 시간에는 조용히 해요.
+d 기사 | Mau ke mana? | 어디 가세요?
+d 인수 | Ke stasiun, lalu ke rumah sakit. | 역에 갔다가 병원으로 가요.
+d 기사 | Rumah sakit yang besar? | 큰 병원이요?
+d 인수 | Ya, dekat masjid besar. | 네, 큰 모스크 근처요.
+
+@ 1-06-06 | 거리와 시간 | 얼마나 멀고 시간이 얼마나 걸리는지 말하는 말이에요. 큰 도시는 차가 많이 막혀요.
+w berapa lama? | 얼마나 걸려요? · lama = 오래 | 얼마나 걸려요?
+e N | Berapa lama ke sana? | 거기까지 얼마나 걸려요?
+e N | Berapa lama perjalanannya? | 가는 데 얼마나 걸려요?
+w kilometer | 킬로미터 | 킬로미터
+e N | Lima kilometer dari sini. | 여기서 5킬로미터예요.
+e N | Desanya dua puluh kilometer lagi. | 마을까지 20킬로미터 남았어요.
+w dekat | 가깝다 | 가까워요
+e N | Pasarnya dekat. | 시장은 가까워요.
+e N | Rumah saya dekat sekolah. | 우리 집은 학교 근처예요.
+w macet | 길이 막히다 | 막혀요
+e N | Jalannya macet sekali. | 길이 엄청 막혀요.
+e N | Jam lima sore biasanya macet. | 오후 다섯 시에는 보통 막혀요.
+w kira-kira | 대략, 쯤 | 쯤
+e N | Kira-kira satu jam. | 한 시간쯤이에요.
+e N | Kira-kira jam tiga sampai. | 세 시쯤 도착해요.
+w sampai | 도착하다, ~까지 | 도착해요
+e N | Kapan sampai? | 언제 도착해요?
+e N | Saya sudah sampai. | 도착했어요.
+w cepat | 빠르다, 서두르다 | 빨리
+e N | Lebih cepat naik motor. | 오토바이가 더 빨라요.
+e N | Cepat, busnya mau berangkat! | 빨리요, 버스가 떠나려고 해요!
+t • 자카르타 같은 큰 도시는 출퇴근 때 아주 많이 막혀요(macet). 약속 시간을 넉넉하게 잡으세요.
+t • 시골 사람에게 거리를 물으면 Dekat(가까워요)이라고 해도 걸어서 30분일 수 있어요. 시간을 같이 물어보세요.
+d 인수 | Dari sini ke desa berapa lama? | 여기서 마을까지 얼마나 걸려요?
+d 부디 | Kira-kira dua jam, kalau tidak macet. | 안 막히면 두 시간쯤이요.
+d 인수 | Jauh juga, ya. | 꽤 머네요.
+d 부디 | Ya. Kita berangkat pagi supaya cepat sampai. | 네. 빨리 도착하게 아침에 출발해요.
