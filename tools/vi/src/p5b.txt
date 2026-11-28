@@ -1,0 +1,404 @@
+# 기초회화 (2) 숫자·때·음식
+@ 1-03-02 | 큰 숫자와 돈 | 베트남 돈 동(đồng)으로 값을 말하는 법이에요. 값이 커서 nghìn(천)과 triệu(백만)를 많이 써요.
+w đồng | 동 · 베트남 돈 (₫, VND) | 동
+e N | Năm mươi nghìn đồng. | 5만 동이에요.
+e N | Tôi không có tiền đồng. | 저는 베트남 돈이 없어요.
+e N | Đi xe ôm hết bao nhiêu đồng? | 오토바이 택시는 몇 동이에요?
+w hai mươi | 스물, 20 | 스물
+e J | Tôi 20 tuổi. | 저는 스무 살이에요.
+e N | Anh có tờ hai mươi nghìn không? | 2만 동짜리 지폐 있어요?
+w năm mươi | 쉰, 50 | 쉰
+e N | Một cân năm mươi nghìn. | 1킬로에 5만 동이에요.
+e N | Sẽ có năm mươi em nhỏ đến. | 아이들 50명이 올 거예요.
+w trăm | 백, 100 · một trăm(100) | 백
+e N | Một trăm nghìn đồng. | 10만 동이에요.
+e N | Đi thẳng một trăm mét nữa. | 100미터 앞으로 가세요.
+w nghìn | 천, 1,000 · 남부에서는 ngàn | 천
+e N | Mười nghìn đồng một chai nước. | 물 한 병에 만 동이에요.
+e N | Ba mươi nghìn được không? | 3만 동에 돼요?
+w triệu | 백만, 1,000,000 | 백만
+e N | Một triệu đồng. | 백만 동이에요.
+e N | Hà Nội có hơn tám triệu người. | 하노이에는 8백만 명이 넘게 살아요.
+w tiền lẻ | 잔돈 · 거스름돈은 tiền thừa | 잔돈
+e J | Bạn có tiền lẻ không? | 잔돈 있어요?
+e N | Tôi không có tiền lẻ, trả sau được không? | 잔돈이 없는데, 나중에 드려도 돼요?
+e J | Tiền thừa đây ạ. | 잔돈 여기 있어요.
+w tiền | 돈 | 돈
+e N | Tôi quên mang tiền. | 돈을 깜빡하고 안 가져왔어요.
+e N | Tiền này là tiền Hàn Quốc. | 이 돈은 한국 돈이에요.
+t • 베트남 돈은 단위가 커요. 값은 보통 nghìn(천)으로 말하고, 말로는 nghìn을 빼고 '50' 하면 5만 동이라는 뜻이에요. 가게에서는 50K라고도 써요.
+t • 지폐 500,000동과 20,000동은 색이 비슷한 파란색이라 헷갈리기 쉬워요. 낼 때 숫자를 꼭 확인하세요.
+t • 숫자 1,000을 베트남에서는 1.000처럼 점으로 끊어 써요.
+d 인수 | Cái này bao nhiêu tiền? | 이거 얼마예요?
+d 상인 | Hai trăm nghìn. | 20만 동이에요.
+d 인수 | Đây là năm trăm nghìn. | 여기 50만 동이요.
+d 상인 | Tiền thừa của anh ba trăm nghìn. | 거스름돈 30만 동이에요.
+
+@ 1-03-03 | 날짜와 요일 | 날짜와 요일을 말하는 법이에요. 요일은 '둘째 날, 셋째 날'처럼 숫자로 말해요.
+w năm | 해, 년 · 다섯과 소리가 같아요 | 년
+e J | năm 2026 | 이천이십육 년
+e N | Tôi sẽ ở Việt Nam một năm. | 저는 1년 동안 베트남에 있을 거예요.
+e N | Năm ngoái tôi đã đến Hà Nội. | 작년에 하노이에 왔었어요.
+w tháng | 달, 월 · tháng Mười Một(11월) | 월
+e J | tháng Mười Một | 십일 월
+e J | Bây giờ là tháng mấy? | 몇 월이에요?
+e J | Tháng Mười Hai tôi đi nghỉ. | 십이 월에 휴가를 가요.
+w ngày | 날, ~일 · ngày 13(13일) | 날짜
+e J | ngày 13 | 십삼 일
+e J | Hôm nay là ngày 20. | 오늘은 이십 일이에요.
+e N | Ngày nào chị đến? | 며칠에 오세요?
+w thứ Hai | 월요일 · '둘째' | 월요일
+e J | Thứ Hai tôi bận. | 월요일은 바빠요.
+e J | Bắt đầu vào thứ Hai. | 월요일에 시작해요.
+w thứ Ba | 화요일 · '셋째' | 화요일
+e J | Thứ Ba tôi đi bệnh viện. | 화요일에 병원에 가요.
+e N | Thứ Ba chúng ta học tiếng Việt. | 화요일에 우리는 베트남어를 배워요.
+w thứ Tư | 수요일 · '넷째' | 수요일
+e J | Thứ Tư bận. | 수요일은 바빠요.
+e N | Thứ Tư chúng tôi sẽ đến trường. | 수요일에 우리는 학교에 갈 거예요.
+w thứ Năm | 목요일 · '다섯째' | 목요일
+e J | Hẹn gặp vào thứ Năm. | 목요일에 만나요.
+e J | Hãy làm xong trước thứ Năm. | 목요일까지 끝내세요.
+w thứ Sáu | 금요일 · '여섯째' | 금요일
+e J | Hẹn gặp tối thứ Sáu. | 금요일 저녁에 만나요.
+e N | Thứ Sáu là ngày cuối cùng. | 금요일이 마지막 날이에요.
+w thứ Bảy | 토요일 · '일곱째' | 토요일
+e J | Thứ Bảy tôi đi chợ. | 토요일에 시장에 가요.
+e N | Thứ Bảy văn phòng nghỉ. | 토요일에는 사무실이 쉬어요.
+w Chủ nhật | 일요일 · '주인의 날' (숫자가 아니에요) | 일요일
+e J | Chủ nhật tôi nghỉ. | 일요일에 쉬어요.
+e N | Chủ nhật chợ rất đông. | 일요일에는 시장에 사람이 아주 많아요.
+w ngày mấy | 며칠 | 며칠
+e J | Hôm nay là ngày mấy? | 오늘이 며칠이에요?
+e J | Sinh nhật bạn ngày mấy? | 생일이 며칠이에요?
+w thứ mấy | 무슨 요일 | 무슨 요일
+e J | Hôm nay là thứ mấy? | 오늘이 무슨 요일이에요?
+e N | Thứ mấy chợ phiên họp? | 장은 무슨 요일에 서요?
+t • 요일은 thứ(트, 번째) + 숫자예요. 일요일이 첫날이라 월요일이 thứ Hai(둘째 날)부터 시작해요. 일요일만 Chủ nhật이에요.
+t • 날짜는 '날 + 월 + 해' 순서로 말하고 써요: ngày 13 tháng 11 năm 2026(2026년 11월 13일), 13/11/2026.
+t • 설(Tết) 같은 명절은 음력으로 정해요. 음력은 âm lịch(엄 릭)이에요.
+d 인수 | Hôm nay là ngày mấy? | 오늘이 며칠이에요?
+d 란 | Hôm nay là thứ Năm, ngày 13 tháng 11. Ngày mai nghỉ. | 11월 13일 목요일이에요. 내일은 쉬어요.
+
+@ 1-03-04 | 오늘·내일·어제 | 오늘을 기준으로 때를 말하는 말이에요.
+w hôm nay | 오늘 | 오늘
+e J | Hôm nay tôi bận. | 오늘은 바빠요.
+e J | Hôm nay thời tiết đẹp. | 오늘 날씨가 좋아요.
+w ngày mai | 내일 · sáng mai(내일 아침) | 내일
+e J | Hẹn gặp ngày mai. | 내일 만나요.
+e J | Ngày mai tôi nghỉ. | 내일은 쉬어요.
+e J | Sáng mai hãy đến sớm nhé. | 내일 아침에 일찍 와 주세요.
+w hôm qua | 어제 | 어제
+e J | Hôm qua tôi đã nghỉ. | 어제 쉬었어요.
+e J | Hôm qua trời mưa. | 어제 비가 왔어요.
+e N | Hôm qua tôi đến Hà Nội. | 어제 하노이에 도착했어요.
+w ngày kia | 모레 | 모레
+e J | Ngày kia là sinh nhật tôi. | 모레가 제 생일이에요.
+e J | Hãy làm xong trước ngày kia. | 모레까지 끝내 주세요.
+e N | Ngày kia tôi về quê. | 모레 시골에 갈 거예요.
+w tuần này | 이번 주 · tuần = 주 | 이번 주
+e J | Hẹn gặp thứ Bảy tuần này. | 이번 주 토요일에 만나요.
+e N | Tuần này chúng tôi làm việc ở trường. | 이번 주에 우리는 학교에서 일해요.
+w tuần trước | 지난주 | 지난주
+e J | Tôi đến tuần trước. | 지난주에 왔어요.
+e J | Tuần trước bận lắm. | 지난주는 바빴어요.
+w tuần sau | 다음 주 | 다음 주
+e J | Thứ Hai tuần sau tôi đến. | 다음 주 월요일에 와요.
+e N | Tuần sau tôi về Hàn Quốc. | 다음 주에 한국으로 돌아가요.
+w ngày nghỉ | 쉬는 날, 휴일 · cuối tuần(주말) | 쉬는 날
+e J | Ngày nghỉ bạn làm gì? | 쉬는 날에 뭐 해요?
+e N | Ngày nghỉ có mở cửa không? | 쉬는 날에도 문을 열어요?
+e N | Cuối tuần chúng ta đi biển nhé. | 주말에 바다에 가요.
+w mỗi ngày | 매일 · hằng ngày도 같은 뜻 | 매일
+e J | Mỗi ngày tôi tập thể dục. | 매일 운동해요.
+e N | Mỗi ngày tôi học tiếng Việt. | 저는 매일 베트남어를 배워요.
+t • 때를 말하는 말은 보통 문장 맨 앞이나 맨 끝에 와요: Hôm nay tôi bận = Tôi bận hôm nay.
+t • 지난 일은 đã(다), 앞으로 할 일은 sẽ(세)를 동사 앞에 붙이지만, hôm qua·ngày mai가 있으면 빼도 돼요.
+d 란 | Ngày nghỉ bạn làm gì? | 쉬는 날에 뭐 해요?
+d 인수 | Thứ Bảy tôi nghỉ, Chủ nhật tôi đi chợ. | 토요일에는 쉬고 일요일에는 시장에 가요.
+
+@ 1-03-05 | 시각 | 몇 시인지 말하는 법이에요. 숫자 뒤에 giờ(시), phút(분)을 붙여요.
+w giờ | ~시, 시간 · ba giờ(세 시) | 시
+e J | Bây giờ là ba giờ. | 지금 세 시예요.
+e J | Chín giờ thì bắt đầu. | 아홉 시에 시작해요.
+w phút | 분 | 분
+e J | Nghỉ mười phút. | 십 분 쉬어요.
+e J | Cứ năm phút có một chuyến xe buýt. | 버스가 오 분마다 와요.
+e N | Bây giờ là mười giờ hai mươi phút. | 10시 20분이에요.
+w sáng | 아침, 오전 · buổi sáng(아침때) | 오전
+e J | Chỉ khám bệnh buổi sáng. | 오전에만 진료해요.
+e N | Tám giờ sáng tôi đến trường. | 아침 8시에 학교에 가요.
+w chiều | 오후 · buổi chiều(오후때) | 오후
+e J | Buổi chiều bạn rảnh không? | 오후에 시간 있어요?
+e J | 6 giờ chiều thì kết thúc. | 오후 여섯 시에 끝나요.
+e N | Buổi chiều chúng tôi uống trà. | 오후에 우리는 차를 마셔요.
+w rưỡi | 반 (30분) · ba giờ rưỡi(세 시 반) | 반
+e J | Hẹn gặp lúc ba giờ rưỡi. | 세 시 반에 만나요.
+e J | Tôi ăn trưa lúc mười hai giờ rưỡi. | 열두 시 반에 점심을 먹어요.
+w mấy giờ | 몇 시 | 몇 시
+e J | Mấy giờ chúng ta gặp nhau? | 몇 시에 만나요?
+e J | Mấy giờ thì kết thúc? | 몇 시에 끝나요?
+e J | Chuyến xe buýt cuối là mấy giờ? | 마지막 버스는 몇 시예요?
+w bây giờ | 지금 | 지금
+e J | Bây giờ là mấy giờ? | 지금 몇 시예요?
+e J | Bây giờ tôi bận. | 지금 바빠요.
+e J | Bây giờ tôi đi được không? | 지금 가도 돼요?
+w trưa | 낮, 점심때 · ăn trưa(점심을 먹다) | 점심
+e J | Bạn ăn trưa chưa? | 점심 먹었어요?
+e J | Giờ ăn trưa là một tiếng. | 점심시간은 한 시간이에요.
+w tối | 저녁, 밤 · buổi tối(저녁때), đêm(깊은 밤) | 저녁
+e J | Hẹn gặp buổi tối. | 저녁에 만나요.
+e J | Cùng ăn tối nhé. | 저녁을 같이 먹어요.
+t • 하루는 sáng(아침, ~11시), trưa(낮, 11~13시), chiều(오후, ~18시), tối(저녁), đêm(밤)으로 나눠요. 시각 뒤에 붙여요: 7 giờ tối(저녁 7시).
+t • 베트남 사람들은 점심 뒤에 잠깐 낮잠(ngủ trưa)을 자요. 12시~1시 반에는 관공서나 작은 가게가 쉬기도 해요.
+t • '~시에'는 앞에 lúc(룩)을 붙여요: lúc ba giờ(세 시에).
+d 인수 | Bây giờ là mấy giờ? | 지금 몇 시예요?
+d 란 | Hai giờ rưỡi. Ba giờ có cuộc họp. | 2시 반이에요. 3시에 회의가 있어요.
+
+@ 1-03-06 | 하루 일과 | 아침부터 밤까지 하는 일을 말하는 말이에요.
+w dậy | 일어나다 · thức dậy(잠에서 깨다) | 일어나다
+e J | Tôi đã dậy sớm. | 일찍 일어났어요.
+e J | Tôi dậy lúc sáu giờ. | 여섯 시에 일어나요.
+e J | Tôi đặt báo thức và dậy lúc năm giờ. | 알람을 맞추고 다섯 시에 일어나요.
+w rửa | 씻다 · 몸을 씻는 건 tắm | 씻다
+e J | Tôi rửa tay. | 손을 씻어요.
+e J | Sau khi nấu ăn hãy rửa tay thật sạch. | 요리 후에는 손을 깨끗이 씻으세요.
+e N | Rửa tay trước khi ăn nhé. | 먹기 전에 손을 씻으세요.
+w ăn sáng | 아침을 먹다 · bữa sáng(아침밥) | 아침밥
+e J | Tôi chưa ăn sáng. | 아침을 안 먹었어요.
+e J | Tôi ăn sáng lúc bảy giờ. | 일곱 시에 아침을 먹어요.
+e N | Buổi sáng tôi ăn bánh mì và trứng. | 아침으로 반미와 달걀을 먹어요.
+w làm việc | 일하다 · việc = 일 | 일하다
+e N | Tôi làm việc từ sáng. | 아침부터 일하고 있어요.
+e N | Hôm nay chúng ta làm việc cùng nhau. | 오늘은 우리 같이 일해요.
+w nghỉ | 쉬다 · nghỉ ngơi(쉬다, 휴식하다) | 쉬다
+e J | Chủ nhật tôi nghỉ. | 일요일에 쉬어요.
+e J | Nghỉ mười phút. | 십 분 쉬어요.
+e N | Anh nghỉ ngơi đi. | 좀 쉬세요.
+w về nhà | 집에 가다 · nhà = 집 | 집
+e J | Tôi muốn về nhà. | 집에 가고 싶어요.
+e J | Sáu giờ tôi về nhà. | 여섯 시에 집에 가요.
+e N | Làm xong tôi sẽ về nhà. | 일이 끝나면 집에 갈 거예요.
+w ngủ | 자다 · ngủ ngon(잘 자요) | 잠
+e J | Bạn ngủ ngon không? | 잘 잤어요?
+e J | Tôi đi ngủ lúc mười một giờ. | 열한 시에 자요.
+e N | Đêm qua tôi không ngủ được. | 어젯밤에 잠을 잘 못 잤어요.
+t • 베트남어 동사는 모양이 바뀌지 않아요. 때는 앞에 đã(했다), đang(하고 있다), sẽ(할 것이다)를 붙여 나타내요: tôi đã ăn, tôi đang ăn, tôi sẽ ăn.
+t • 밤 인사는 Chúc ngủ ngon(쭉 응우 응온, 잘 자요)이에요.
+d 란 | Anh thường dậy lúc mấy giờ? | 보통 몇 시에 일어나요?
+d 인수 | Tôi dậy lúc sáu giờ. Rồi tám giờ tôi làm việc. | 여섯 시에 일어나요. 그리고 8시부터 일해요.
+
+@ 1-04-02 | 베트남 음식 | 베트남 사람들이 매일 먹는 음식이에요. 밥과 국, 채소가 중심이고 쌀국수와 반미도 즐겨 먹어요.
+w phở | 퍼, 쌀국수 · 소고기(bò)나 닭고기(gà)를 넣어요 | 쌀국수
+e N | Buổi sáng người Hà Nội hay ăn phở. | 하노이 사람들은 아침에 쌀국수를 자주 먹어요.
+e N | Cho tôi một bát phở gà. | 닭고기 쌀국수 한 그릇 주세요.
+e N | Phở ở quán này rất ngon. | 이 식당 쌀국수가 아주 맛있어요.
+w bánh mì | 반미, 빵 · 바게트에 고기·채소를 넣은 샌드위치 | 반미
+e N | Một ổ bánh mì bao nhiêu tiền? | 반미 하나에 얼마예요?
+e N | Tôi ăn bánh mì ở ngoài đường. | 길에서 반미를 먹어요.
+w bún | 분, 가는 쌀국수 · bún chả(숯불고기 쌀국수) | 분
+e N | Bún chả là món nổi tiếng của Hà Nội. | 분짜는 하노이의 유명한 음식이에요.
+e N | Tôi thích bún hơn phở. | 저는 쌀국수(퍼)보다 분이 좋아요.
+w canh | 국 · 밥에 곁들여요 | 국
+e N | Hôm nay có canh rau. | 오늘은 채소국이 있어요.
+e J | Canh nóng. Hãy cẩn thận. | 국이 뜨거워요. 조심하세요.
+e N | Ăn cơm với canh đi. | 국하고 같이 밥을 드세요.
+w rau | 채소 · rau sống(생채소, 쌈 채소) | 채소
+e N | Người Việt ăn nhiều rau. | 베트남 사람들은 채소를 많이 먹어요.
+e N | Rau sống này rửa sạch chưa? | 이 생채소 깨끗이 씻었어요?
+w nước mắm | 느억맘, 생선 소스 · 거의 모든 음식의 양념 | 생선 소스
+e N | Chấm với nước mắm nhé. | 생선 소스에 찍어 드세요.
+e N | Nước mắm hơi mặn. | 생선 소스가 조금 짜요.
+w chả giò | 짜조, 튀김 만두 · 북부에서는 nem rán | 짜조
+e N | Chả giò giòn và ngon. | 짜조가 바삭하고 맛있어요.
+e N | Cho tôi một đĩa chả giò. | 짜조 한 접시 주세요.
+w gỏi cuốn | 고이꾸온, 월남쌈 · 라이스페이퍼에 싼 생채소 말이 | 월남쌈
+e N | Gỏi cuốn không cay. | 월남쌈은 안 매워요.
+e N | Chúng ta cùng cuốn gỏi cuốn nhé. | 같이 월남쌈을 말아요.
+t • 집밥은 밥(cơm)과 국(canh), 고기나 생선 반찬, 채소 볶음을 가운데 놓고 함께 먹어요. 각자 그릇에 덜어 젓가락으로 먹어요.
+t • 식사 전에 어른께 Mời bác ăn cơm(머이 박 안 껌, 어르신 진지 드세요)이라고 권하고 먹기 시작해요.
+t • 배부르면 Tôi no rồi(또이 노 조이, 배불러요)라고 하세요. 계속 권하는 것은 정 때문이에요.
+d 란 | Anh Insu ăn cơm chưa? | 인수 씨, 밥 먹었어요?
+d 인수 | Chưa, tôi chưa ăn. | 아니요, 아직 안 먹었어요.
+d 란 | Mời anh vào, có cơm, canh và cá. | 들어오세요, 밥하고 국, 생선 있어요.
+d 인수 | Cảm ơn chị, ngon quá! | 고마워요, 정말 맛있어요!
+
+@ 1-04-03 | 마실 것과 간식 | 마실 것과 간단히 먹는 것의 이름이에요. 베트남은 커피를 아주 많이 마시는 나라예요.
+w nước suối | 생수 · 병에 든 물 | 생수
+e N | Cho tôi một chai nước suối. | 생수 한 병 주세요.
+e J | Tôi hay uống nước. | 물을 자주 마셔요.
+e N | Nước này đun sôi chưa? | 이 물 끓인 거예요?
+w nước ép | 주스 · nước cam(오렌지 주스) | 주스
+e J | Nước ép ngọt. | 주스가 달아요.
+e J | Cho tôi nước cam. | 오렌지 주스 주세요.
+e J | Tôi đã mua nước ép cho bạn. | 친구에게 주스를 사 줬어요.
+w sữa | 우유 · 연유는 sữa đặc | 우유
+e J | Hết sữa rồi. | 우유가 떨어졌어요.
+e J | Buổi sáng tôi uống sữa. | 아침에 우유를 마셔요.
+e J | Hãy kiểm tra hạn sử dụng của sữa. | 우유 유통기한을 확인하세요.
+w đồ uống | 음료수 · uống = 마시다 | 음료수
+e J | Bạn uống gì không? | 음료수 드릴까요?
+e J | Đồ uống ở trong tủ lạnh. | 음료수는 냉장고에 있어요.
+w cà phê | 커피 · cà phê sữa đá(연유 아이스커피) | 커피
+e J | Bạn có thích cà phê không? | 커피를 좋아해요?
+e N | Cho tôi một ly cà phê sữa đá. | 연유 아이스커피 한 잔 주세요.
+e N | Cà phê Việt Nam rất đậm. | 베트남 커피는 아주 진해요.
+w trà | 차 · trà đá(얼음 녹차) | 차
+e J | Mời bạn dùng một tách trà. | 차 한 잔 드세요.
+e J | Hãy mời khách trà. | 손님께 차를 드리세요.
+e N | Cho tôi trà không đường. | 설탕 빼고 차 주세요.
+e N | Đi uống trà đá đi. | 가요, 얼음 녹차 마셔요.
+w bánh | 과자, 떡, 케이크 · 밀가루·쌀가루로 만든 것 | 과자
+e N | Mời chị ăn bánh với trà. | 차하고 과자 드세요.
+e N | Tôi mang bánh cho các em. | 아이들 주려고 과자를 가져왔어요.
+w đá | 얼음 · 돌이라는 뜻도 있어요 | 얼음
+e N | Cho tôi thêm đá. | 얼음 더 주세요.
+e N | Không cho đá nhé. | 얼음은 빼 주세요.
+t • 길가 작은 의자에 앉아 마시는 trà đá(짜 다, 얼음 녹차)는 아주 싸고, 사람들이 모여 이야기하는 곳이에요.
+t • 수돗물은 그냥 마시지 마세요. 끓인 물(nước đun sôi)이나 생수(nước suối)를 드세요. 얼음이 걱정되면 Không đá(얼음 빼고)라고 하세요.
+t • 하노이의 cà phê trứng(달걀 커피), 남부의 cà phê sữa đá(연유 커피)가 유명해요.
+d 직원 | Anh dùng gì ạ? | 뭐 드릴까요?
+d 인수 | Cho tôi hai ly cà phê sữa đá. | 연유 아이스커피 두 잔 주세요.
+d 직원 | Anh có muốn ít ngọt không? | 덜 달게 해 드릴까요?
+d 인수 | Vâng, ít ngọt thôi. | 네, 조금만 달게 해 주세요.
+
+@ 1-04-04 | 맛 | 음식의 맛과 온도를 말하는 말이에요.
+w ngọt | 달다 | 달다
+e J | Cà phê ngọt. | 커피가 달아요.
+e J | Dưa hấu ngọt. | 수박이 달아요.
+e J | Đồ uống này ngọt quá. | 이 음료는 너무 달아요.
+w chua | 시다 | 시다
+e J | Chanh chua. | 레몬이 셔요.
+e N | Canh chua rất ngon. | 새콤한 국(깐 쭈어)이 아주 맛있어요.
+w đắng | 쓰다 | 쓰다
+e J | Thuốc đắng. | 약이 써요.
+e J | Cà phê đắng quá. | 커피가 너무 써요.
+e J | Dù thuốc đắng cũng nhất định phải uống. | 약이 써도 꼭 드세요.
+w nóng | 뜨겁다, 덥다 | 뜨겁다
+e J | Cà phê nóng. | 커피가 뜨거워요.
+e J | Canh nóng. Hãy cẩn thận. | 국이 뜨거워요. 조심하세요.
+e N | Trà rất nóng, uống từ từ nhé. | 차가 아주 뜨거워요, 천천히 드세요.
+w lạnh | 차갑다, 춥다 | 차갑다
+e J | Nước lạnh. | 물이 차가워요.
+e J | Cho tôi nước lạnh. | 차가운 물 주세요.
+e J | Đồ uống lạnh ở trong tủ lạnh. | 차가운 음료는 냉장고에 있어요.
+w cay | 맵다 | 맵다
+e J | Làm ít cay thôi. | 덜 맵게 해 주세요.
+e N | Món này cay lắm không? | 이거 많이 매워요?
+e N | Ớt này cay quá! | 이 고추 정말 매워요!
+w ngon | 맛있다 | 맛있다
+e N | Canh cá rất ngon. | 생선국이 아주 맛있어요.
+e N | Có ngon không? | 맛있어요?
+w không ngon | 맛이 없다 · 바로 말하면 실례라 조심해요 | 맛없다
+e J | Bánh mì này không ngon. | 이 빵은 맛없어요.
+e J | Đồ ăn nguội rồi nên không ngon. | 음식이 식어서 맛없어요.
+w mặn | 짜다 · 소금은 muối | 짜다
+e J | Ăn mặn không tốt. | 짜게 먹으면 안 좋아요.
+e N | Canh hơi mặn. | 국이 조금 짜요.
+e N | Làm ít mặn thôi. | 덜 짜게 해 주세요.
+w nhạt | 싱겁다 | 싱겁다
+e J | Canh nhạt. | 국이 싱거워요.
+e J | Nếu nhạt thì cho thêm muối. | 싱거우면 소금을 넣으세요.
+e J | Với tôi thì hơi nhạt. | 제 입에는 좀 싱거워요.
+t • 맛을 조절하고 싶으면 앞에 ít(잇, 적게)을 붙여요: ít cay(덜 맵게), ít ngọt(덜 달게), ít đá(얼음 조금).
+t • 베트남 음식은 새콤달콤한 맛이 많아요. 탁자 위 라임(chanh), 고추(ớt), 생선 소스로 각자 맛을 맞춰 먹어요.
+t • 맛이 별로라도 맛없다고 하기보다 Cũng được(꿍 드억, 괜찮네요)처럼 부드럽게 말해요.
+d 란 | Đồ ăn thế nào? | 음식 어때요?
+d 인수 | Ngon lắm. Nhưng hơi cay. | 아주 맛있어요. 그런데 조금 매워요.
+d 란 | Anh uống nước đi. | 물 드세요.
+
+@ 1-04-05 | 고기와 생선 | 고기와 생선, 달걀처럼 자주 먹는 재료 이름이에요.
+w thịt | 고기 | 고기
+e J | Tôi nướng thịt. | 고기를 구워요.
+e J | Tôi không ăn thịt. | 고기를 안 먹어요.
+e N | Thịt kho rất ngon. | 고기 조림이 아주 맛있어요.
+w thịt bò | 소고기 · bò = 소 | 소고기
+e J | Thịt bò đắt. | 소고기는 비싸요.
+e N | Cho tôi phở bò. | 소고기 쌀국수 주세요.
+w thịt gà | 닭고기 · gà = 닭 | 닭고기
+e J | Tôi thích thịt gà. | 닭고기를 좋아해요.
+e N | Hôm nay có cơm gà. | 오늘은 닭고기 덮밥이 있어요.
+w cá | 생선, 물고기 | 생선
+e J | Tôi đã nướng cá. | 생선을 구웠어요.
+e J | Cẩn thận xương cá. | 생선 가시를 조심하세요.
+e J | Cá này mới về hôm nay à? | 생선은 오늘 들어온 거예요?
+w trứng | 달걀 · trứng gà(달걀), trứng vịt(오리알) | 달걀
+e J | Tôi luộc trứng. | 달걀을 삶아요.
+e J | Cho tôi mười quả trứng. | 달걀 열 개 주세요.
+e N | Một chục trứng bao nhiêu tiền? | 달걀 열 개에 얼마예요?
+w thịt heo | 돼지고기 · 북부에서는 thịt lợn | 돼지고기
+e N | Thịt heo rẻ hơn thịt bò. | 돼지고기는 소고기보다 싸요.
+e N | Món này có thịt heo không? | 이 음식에 돼지고기 들어가요?
+w tôm | 새우 | 새우
+e N | Tôm ở đây rất tươi. | 여기 새우는 아주 싱싱해요.
+e N | Tôi bị dị ứng tôm. | 저는 새우 알레르기가 있어요.
+t • 베트남에서는 돼지고기를 가장 많이 먹어요. 같은 말이 북부에서는 lợn, 남부에서는 heo예요.
+t • 시장에서 달걀이나 과일은 chục(쭉, 10개 묶음)으로 세고, 고기는 cân(껀, 킬로)이나 lạng(랑, 100그램)으로 사요.
+t • 못 먹는 것이 있으면 Tôi không ăn được ...(또이 콩 안 드억 ..., ~을 못 먹어요)라고 미리 말하세요.
+d 란 | Anh có món gì không ăn được không? | 못 먹는 음식이 있어요?
+d 인수 | Tôi bị dị ứng tôm. Tôi thích thịt gà. | 새우 알레르기가 있어요. 닭고기는 좋아해요.
+
+@ 1-04-06 | 양념 | 베트남 요리에 들어가는 양념과 향채 이름이에요. 시장에서 장 볼 때 쓸 수 있어요.
+w dầu ăn | 식용유 · dầu = 기름 | 기름
+e J | Cho dầu vào chảo. | 식용유를 두르세요.
+e J | Hết dầu ăn rồi. | 식용유가 떨어졌어요.
+w muối | 소금 | 소금
+e J | Muối ở đâu? | 소금이 어디 있어요?
+e J | Cho một chút muối. | 소금을 조금 넣으세요.
+e J | Tôi cho nhiều muối quá. | 소금을 너무 많이 넣었어요.
+w đường | 설탕 · 길이라는 뜻도 있어요 | 설탕
+e J | Đừng cho đường. | 설탕은 넣지 마세요.
+e J | Tôi cho đường vào cà phê. | 커피에 설탕을 넣어요.
+e N | Cho ít đường vào trà thôi. | 차에 설탕을 조금만 넣어 주세요.
+w tỏi | 마늘 | 마늘
+e J | Tôi băm tỏi. | 마늘을 다져요.
+e J | Tôi cho nhiều tỏi. | 마늘을 많이 넣어요.
+w rau thơm | 향채, 허브 · 고수 rau mùi, 박하 rau húng | 향채
+e N | Phở ăn với rau thơm. | 쌀국수는 향채와 함께 먹어요.
+e N | Tôi không ăn được rau mùi. | 저는 고수를 못 먹어요.
+w ớt | 고추 | 고추
+e N | Cho tôi thêm ớt. | 고추 더 주세요.
+e N | Đừng cho ớt nhé. | 고추는 넣지 마세요.
+w chanh | 라임, 레몬 | 라임
+e N | Vắt chanh vào phở. | 쌀국수에 라임을 짜 넣어요.
+e J | Chanh chua. | 레몬이 셔요.
+w hành | 파, 양파 · hành lá(파), hành tây(양파) | 파
+e J | Tôi thái hành tây. | 양파를 썰어요.
+e J | Hành lá cho vào sau. | 파는 나중에 넣어요.
+t • 베트남 요리의 기본 양념은 생선 소스(nước mắm), 소금, 설탕, 마늘, 고추, 라임이에요. 단맛·짠맛·신맛을 고루 맞춰요.
+t • 향채가 아주 다양해요. 고수(rau mùi)가 싫으면 처음부터 Không rau mùi(콩 자우 무이)라고 하세요.
+d 아주머니 | Anh Insu, thái giúp tôi hành và tỏi nhé. | 인수 씨, 파하고 마늘 좀 썰어 주세요.
+d 인수 | Vâng, có cần ớt không ạ? | 네, 고추도 필요해요?
+d 아주머니 | Có, và đưa tôi nước mắm. | 네, 그리고 생선 소스 좀 주세요.
+
+@ 1-04-07 | 요리하기 | 음식을 만드는 방법을 말하는 말이에요. 함께 요리하며 도울 때 써요.
+w đun sôi | 끓이다 · sôi = 끓다 | 끓이다
+e J | Hãy đun sôi nước. | 물을 끓이세요.
+e J | Nước máy phải đun sôi rồi mới uống. | 수돗물은 끓여서 마셔요.
+e N | Nước đang sôi. | 물이 끓고 있어요.
+w xào | 볶다 · rau xào(채소 볶음) | 볶다
+e J | Tôi xào rau. | 채소를 볶아요.
+e N | Xào thịt với hành. | 고기를 파하고 같이 볶아요.
+w rán | 튀기다, 부치다 · 남부에서는 chiên | 튀기다
+e N | Tôi rán trứng. | 달걀을 부쳐요.
+e N | Cá rán rất giòn. | 생선 튀김이 아주 바삭해요.
+w cho | 넣다, 주다 · cho muối(소금을 넣다) | 넣다
+e J | Hãy cho muối. | 소금을 넣으세요.
+e J | Hành lá cho vào sau. | 파는 나중에 넣어요.
+e N | Cho khoai tây vào canh. | 국에 감자를 넣으세요.
+w trộn | 섞다, 버무리다 | 섞다
+e J | Tôi trộn gia vị. | 양념을 섞어요.
+e J | Hãy trộn đều. | 잘 섞어 주세요.
+w thái | 썰다 · 남부에서는 cắt | 썰다
+e J | Tôi thái hành tây. | 양파를 썰어요.
+e J | Hãy thái thịt mỏng giúp tôi. | 고기를 얇게 썰어 주세요.
+e J | Khi thái bằng dao hãy cẩn thận tay. | 칼로 썰 때 손을 조심하세요.
+w nấu ăn | 요리하다 · nấu = 끓이다, 짓다 | 요리
+e N | Tôi thích nấu ăn. | 저는 요리하는 걸 좋아해요.
+e N | Hôm nay ai nấu ăn? | 오늘은 누가 요리해요?
+e N | Chị dạy tôi nấu món Việt được không? | 베트남 요리 가르쳐 주실래요?
+t • 밥을 짓는 것은 nấu cơm(너우 껌), 국을 끓이는 것은 nấu canh이에요.
+t • 부탁할 때는 동사 앞에 hãy(하이)나 끝에 đi(디), giúp tôi(줍 또이, 도와서)를 붙여요: Thái giúp tôi(썰어 주세요).
+d 아주머니 | Anh thái hành rồi xào với dầu nhé. | 파를 썰어서 기름에 볶으세요.
+d 인수 | Khi nào cho thịt vào ạ? | 고기는 언제 넣어요?
+d 아주머니 | Hành thơm thì cho thịt vào, rồi trộn đều. | 파 냄새가 나면 고기를 넣고, 잘 섞으세요.

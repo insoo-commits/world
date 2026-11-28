@@ -1,0 +1,344 @@
+# 기초회화 (3) 쇼핑·교통
+@ 1-05-01 | 가게에서 | 물건을 사는 곳과 살 때 쓰는 기본 말이에요.
+w hàng | 물건, 상품 · 가게라는 뜻도 있어요 | 물건
+e J | Có nhiều hàng. | 물건이 많아요.
+e J | Hãy kiểm tra hàng. | 물건을 확인하세요.
+w chợ | 시장 | 시장
+e J | Chợ vừa rẻ vừa tốt. | 시장이 싸고 좋아요.
+e J | Tôi mua rau ở chợ. | 시장에서 채소를 사요.
+e N | Chợ Bến Thành ở đâu? | 벤탄 시장은 어디예요?
+w siêu thị | 마트, 슈퍼마켓 | 마트
+e J | Tôi đã mua gạo ở siêu thị. | 마트에서 쌀을 샀어요.
+e N | Siêu thị hơi đắt. | 마트는 값이 조금 비싸요.
+w cửa hàng | 가게 · tiệm(작은 가게)도 써요 | 가게
+e J | Cửa hàng mở cửa lúc mấy giờ? | 가게가 몇 시에 열어요?
+e J | Cửa hàng đã đóng cửa. | 가게 문을 닫았어요.
+e N | Cửa hàng này có đủ thứ. | 이 가게에는 다 있어요.
+w mua | 사다 | 사다
+e J | Tôi mua quà. | 선물을 사요.
+e J | Tôi đã mua sữa. | 우유를 샀어요.
+e J | Tôi phải mua sạc điện thoại. | 휴대폰 충전기를 사야 해요.
+e N | Mua ở đâu được? | 어디서 살 수 있어요?
+w bán | 팔다 | 팔다
+e J | Ở đây có bán trái cây không? | 여기서 과일도 팔아요?
+e J | Cửa hàng này bán điện thoại. | 이 가게는 휴대폰을 팔아요.
+e J | Ở đây có bán thẻ SIM không? | 여기서 유심 카드도 팔아요?
+w túi | 봉투, 가방 · túi ni lông(비닐봉지) | 봉투
+e J | Quý khách có cần túi không? | 봉투 필요하세요?
+e J | Bỏ vào túi giúp tôi. | 봉투에 넣어 주세요.
+e N | Tôi có túi rồi. | 저 봉투 있어요.
+w cho tôi xem | 보여 주세요 · xem = 보다 | 보여 주세요
+e J | Cho tôi xem cái kia. | 저것 좀 보여 주세요.
+e J | Cho tôi xem màu khác nữa. | 다른 색도 보여 주세요.
+e J | Cho tôi xem cái rẻ nhất. | 제일 싼 것 좀 보여 주세요.
+t • 동네마다 작은 잡화점(tạp hóa, 땁 화)이 있어서 물·라면·비누 같은 생필품을 다 팔아요. 24시간 편의점도 도시에 많아요.
+t • 무게로 파는 것은 cân(껀, 킬로), 개수로 파는 것은 cái(까이, 개)·quả(꽈, 과일)로 사요: hai cân gạo(쌀 2킬로).
+t • '주세요'는 Cho tôi ...(쪼 또이)로 시작하면 돼요: Cho tôi cái này(이거 주세요).
+d 직원 | Chào anh, anh cần gì ạ? | 어서 오세요, 뭐 필요하세요?
+d 인수 | Ở đây có bán giấy vệ sinh không? | 휴지 있어요?
+d 직원 | Có, ở đằng kia ạ. | 네, 저쪽에 있어요.
+
+@ 1-05-02 | 가격과 흥정 | 값을 묻고 깎을 때 쓰는 말이에요. 재래시장과 관광지에서는 흥정을 많이 해요.
+w giá | 가격, 값 | 가격
+e J | Giá bao nhiêu? | 가격이 얼마예요?
+e J | Giá đã tăng. | 가격이 올랐어요.
+e N | Giá này hơi cao, phải không? | 값이 좀 비싸지 않아요?
+w đắt | 비싸다 · 남부에서는 mắc | 비싸다
+e N | Sao đắt thế? | 왜 이렇게 비싸요?
+e N | Ở khu du lịch cái gì cũng hơi đắt. | 관광지는 뭐든지 조금 비싸요.
+e J | Đắt quá. | 너무 비싸요.
+w rẻ | 싸다 | 싸다
+e J | Rẻ quá. | 정말 싸요.
+e J | Ở chợ rẻ hơn. | 시장이 더 싸요.
+e N | Có cái nào rẻ hơn không? | 더 싼 거 있어요?
+w giảm giá | 할인, 할인하다 · khuyến mãi(세일)도 써요 | 할인
+e J | Có giảm giá không? | 할인돼요?
+e J | Bây giờ đang giảm giá. | 지금 할인 중이에요.
+w bớt | 깎다, 덜다 · bớt cho tôi(깎아 주세요) | 깎아 주세요
+e J | Bớt cho tôi một chút. | 좀 깎아 주세요.
+e N | Bớt cho em mười nghìn nhé. | 만 동만 깎아 주세요.
+e N | Giá cuối cùng là bao nhiêu? | 마지막 가격이 얼마예요?
+w được không | 돼요? · 값을 제안할 때 | 돼요?
+e N | Năm mươi nghìn được không? | 5만 동에 돼요?
+e N | Hai cái một trăm nghìn được không? | 두 개에 10만 동 돼요?
+t • 시장에서는 처음 부르는 값이 높은 편이에요. 웃으면서 Bớt cho tôi một chút(벗 쪼 또이 못 쭛, 조금 깎아 주세요)이라고 해 보세요.
+t • 값이 안 맞으면 고맙다고 하고 돌아서면 돼요. 상인이 다시 부르면 그 값이 마지막 가격일 때가 많아요.
+t • 값이 붙어 있는 가게(마트, 약국, 편의점)에서는 깎지 않아요.
+d 인수 | Xoài này bao nhiêu tiền một cân? | 이 망고 1킬로에 얼마예요?
+d 상인 | Sáu mươi nghìn một cân. | 1킬로에 6만 동이에요.
+d 인수 | Đắt quá. Bớt cho tôi một chút. | 비싸요. 조금 깎아 주세요.
+d 상인 | Thôi được, năm mươi nghìn. | 좋아요, 5만 동이요.
+
+@ 1-05-03 | 계산 | 가게나 식당에서 돈을 낼 때 쓰는 말이에요. QR 코드 계좌 이체도 많이 써요.
+w thẻ | 카드 · 큰 가게와 마트에서 받아요 | 카드
+e J | Tôi thanh toán bằng thẻ được không? | 카드로 계산돼요?
+e N | Ở đây có nhận thẻ không? | 여기 카드 받아요?
+w tiền mặt | 현금 | 현금
+e J | Tôi sẽ trả bằng tiền mặt. | 현금으로 낼게요.
+e N | Chỉ nhận tiền mặt thôi à? | 현금만 받아요?
+w hóa đơn | 영수증, 계산서 | 영수증
+e J | Cho tôi hóa đơn. | 영수증 주세요.
+e N | Anh in hóa đơn giúp tôi được không? | 영수증 주실래요?
+w trả tiền | 돈을 내다 · thanh toán(결제하다) | 계산
+e N | Tôi trả tiền ở đâu? | 어디서 계산해요?
+e N | Để tôi trả tiền. | 제가 낼게요.
+w chuyển khoản | 계좌 이체 · QR 코드를 찍어 보내요 | 이체
+e N | Tôi chuyển khoản được không? | 이체로 내도 돼요?
+e N | Chị cho tôi mã QR nhé. | QR 코드 보여 주세요.
+t • 작은 가게와 노점도 QR 코드로 계좌 이체를 받는 곳이 많아요. 외국인은 현금이 가장 편해요.
+t • 친구끼리 밥을 먹으면 한 사람이 다 내는 일이 많아요. 다음에 Lần sau tôi mời(런 사우 또이 머이, 다음엔 제가 살게요)라고 하세요.
+d 인수 | Tính tiền giúp tôi. Tổng cộng bao nhiêu? | 계산해 주세요. 모두 얼마예요?
+d 직원 | Bốn trăm năm mươi nghìn ạ. | 45만 동이에요.
+d 인수 | Tôi chuyển khoản được không? | 이체로 내도 돼요?
+d 직원 | Vâng, được. | 네, 돼요.
+
+@ 1-05-04 | 과일과 채소 | 시장에서 자주 사는 과일과 채소 이름이에요. 남부 메콩 지역은 1년 내내 과일이 많아요.
+w dưa chuột | 오이 · 남부에서는 dưa leo | 오이
+e N | Dưa chuột có tươi không? | 오이 싱싱해요?
+e N | Ăn cơm với dưa chuột. | 오이를 곁들여 밥을 먹어요.
+w khoai tây | 감자 · khoai lang(고구마) | 감자
+e N | Cho tôi một cân khoai tây. | 감자 1킬로 주세요.
+e N | Khoai lang nướng rất ngon. | 군고구마가 아주 맛있어요.
+w dưa hấu | 수박 | 수박
+e J | Dưa hấu ngọt. | 수박이 달아요.
+e N | Ngày Tết người ta hay mua dưa hấu. | 설에는 수박을 많이 사요.
+w xoài | 망고 | 망고
+e N | Xoài này ngọt lắm. | 이 망고 아주 달아요.
+e N | Mùa xoài là khi nào? | 망고 철이 언제예요?
+w chuối | 바나나 | 바나나
+e N | Cho tôi một nải chuối. | 바나나 한 송이 주세요.
+e N | Chuối rất rẻ. | 바나나는 아주 싸요.
+w trái cây | 과일 · 북부에서는 hoa quả | 과일
+e N | Miền Tây có nhiều trái cây. | 메콩 지역에는 과일이 많아요.
+e N | Mình đi chợ mua trái cây nhé. | 우리 시장에 과일 사러 가요.
+w thanh long | 용과 · 베트남의 대표 과일 | 용과
+e N | Thanh long ruột đỏ ngọt hơn. | 속이 빨간 용과가 더 달아요.
+e N | Thanh long có nhiều ở Bình Thuận. | 용과는 빈투언에 많아요.
+w rau | 채소 | 채소
+e N | Rửa rau thật sạch nhé. | 채소를 잘 씻으세요.
+e N | Rau ở chợ rất tươi. | 시장 채소는 아주 싱싱해요.
+t • 과일은 북부에서 quả(꽈), 남부에서 trái(짜이)라고 해요: quả xoài = trái xoài(망고).
+t • 날로 먹는 과일과 채소는 깨끗한 물로 씻거나 껍질을 벗겨 드세요.
+d 인수 | Xoài bao nhiêu tiền? | 망고 얼마예요?
+d 상인 | Bốn mươi nghìn một cân. | 1킬로에 4만 동이에요.
+d 인수 | Cho tôi hai cân. Cho tôi cả chuối nữa. | 2킬로 주세요. 바나나도 주세요.
+
+@ 1-05-05 | 옷과 신발 | 옷과 신발 이름이에요. 베트남 사람들이 입는 옷 이름도 함께 익혀요.
+w giày | 신발, 구두 · dép(슬리퍼, 샌들) | 신발
+e N | Cởi giày trước khi vào nhà nhé. | 집에 들어가기 전에 신발을 벗으세요.
+e N | Để giày ở đâu ạ? | 신발은 어디에 둬요?
+w tất | 양말 · 남부에서는 vớ | 양말
+e J | Tôi mua tất. | 양말을 사요.
+e N | Tôi quên mang tất. | 양말을 깜빡했어요.
+w ba lô | 배낭, 가방 · túi xách(핸드백) | 가방
+e N | Tôi để ba lô ở đây nhé? | 가방 여기 놓을까요?
+e N | Ba lô của tôi nặng quá. | 제 배낭이 너무 무거워요.
+w quần áo | 옷 · quần(바지) + áo(윗옷) | 옷
+e J | Tôi giặt quần áo. | 옷을 빨아요.
+e N | Tôi mang quần áo mỏng. | 얇은 옷을 가져왔어요.
+w mũ | 모자 · 남부에서는 nón | 모자
+e N | Trời nắng, anh đội mũ đi. | 햇볕이 세요, 모자 쓰세요.
+e N | Đi xe máy phải đội mũ bảo hiểm. | 오토바이를 탈 때는 헬멧을 써야 해요.
+w quần | 바지 · quần dài(긴 바지), quần ngắn(반바지) | 바지
+e N | Vào chùa không nên mặc quần ngắn. | 절에 들어갈 때는 반바지를 입지 않는 게 좋아요.
+e N | Quần này bao nhiêu tiền? | 이 바지 얼마예요?
+w áo | 윗옷, 셔츠 · áo phông(티셔츠) | 윗옷
+e N | Tôi muốn mua áo phông. | 티셔츠를 사고 싶어요.
+e N | Áo này đẹp quá. | 이 옷 정말 예뻐요.
+w áo dài | 아오자이 · 베트남 전통 옷, 긴 윗옷과 바지 | 아오자이
+e N | Áo dài là trang phục truyền thống của Việt Nam. | 아오자이는 베트남 전통 옷이에요.
+e N | Ngày Tết nhiều người mặc áo dài. | 설에는 아오자이를 입는 사람이 많아요.
+w nón lá | 논라 · 야자잎으로 만든 원뿔 모자 | 논라
+e N | Nón lá rất mát. | 논라는 아주 시원해요.
+e N | Tôi mua nón lá làm quà. | 선물로 논라를 사요.
+t • 옷은 mặc(막, 입다), 신발은 đi(디, 신다), 모자는 đội(도이, 쓰다)로 말해요: mặc áo, đi giày, đội mũ.
+t • 절(chùa)이나 사당에 갈 때는 어깨와 무릎을 가리는 옷을 입어요. 집에 들어갈 때는 신발을 벗는 곳이 많아요.
+d 란 | Ngày mai chúng ta về quê. | 내일 우리 시골에 가요.
+d 인수 | Tôi mặc gì? Quần ngắn được không? | 뭐 입을까요? 반바지 괜찮아요?
+d 란 | Anh mặc quần dài và mang theo mũ nhé. | 긴 바지 입고 모자도 챙기세요.
+
+@ 1-05-06 | 색깔 | 색깔 이름이에요. 물건을 고르거나 설명할 때 써요.
+w màu | 색 · màu gì?(무슨 색?) | 색
+e J | Bạn thích màu gì? | 무슨 색을 좋아해요?
+e J | Cho tôi xem màu khác nữa. | 다른 색도 보여 주세요.
+w đỏ | 빨간색 | 빨간색
+e N | Cờ Việt Nam màu đỏ, sao màu vàng. | 베트남 국기는 빨간색이고 별은 노란색이에요.
+e N | Ngày Tết người ta thích màu đỏ. | 설에는 빨간색을 좋아해요.
+w xanh | 파란색, 초록색 · xanh dương(파랑), xanh lá(초록) | 파란색
+e N | Trời xanh quá. | 하늘이 정말 파래요.
+e N | Cánh đồng lúa xanh mướt. | 논이 푸릇푸릇해요.
+w vàng | 노란색 · 금이라는 뜻도 있어요 | 노란색
+e N | Hoa mai màu vàng. | 매화(호아 마이)는 노란색이에요.
+e N | Tôi muốn mua áo màu vàng. | 노란색 옷을 사고 싶어요.
+w trắng | 흰색 | 흰색
+e N | Học sinh mặc áo dài trắng. | 학생들은 흰 아오자이를 입어요.
+e N | Đám tang người ta mặc đồ trắng. | 장례식에서는 흰 옷을 입어요.
+w đen | 검은색 | 검은색
+e N | Cái ô màu đen là của ai? | 검은색 우산은 누구 거예요?
+e N | Tôi có ba lô màu đen. | 저는 검은색 배낭이 있어요.
+w xám | 회색 | 회색
+e N | Hôm nay trời xám. | 오늘 하늘이 잿빛이에요.
+e N | Có màu xám không? | 회색 있어요?
+t • 색 이름 앞에 màu(마우, 색)를 붙여 말해요: màu đỏ(빨간색). xanh은 파랑과 초록을 함께 가리켜서 xanh dương, xanh lá로 나눠 말하기도 해요.
+t • 빨강은 행운의 색이라 설에 많이 써요. 흰색은 장례의 색이에요.
+d 손님 | Áo này có màu khác không? | 이 옷 다른 색 있어요?
+d 직원 | Có màu trắng và màu xanh. | 흰색하고 파란색이 있어요.
+d 손님 | Cho tôi màu xanh. | 파란색으로 주세요.
+
+@ 1-05-07 | 크기와 입어 보기 | 옷이나 신발이 맞는지 말하고 입어 볼 때 쓰는 말이에요.
+w vừa | 꼭 맞다 · vừa lắm(딱 맞아요) | 맞다
+e J | Vừa lắm. | 딱 맞아요.
+e N | Đôi giày này vừa chân. | 이 신발은 발에 맞아요.
+w to | 크다 · 남부에서는 lớn | 크다
+e J | Hơi to. | 조금 커요.
+e N | Có cái to hơn không? | 더 큰 거 있어요?
+w nhỏ | 작다 · 북부에서는 bé도 써요 | 작다
+e J | Hơi nhỏ. | 조금 작아요.
+e N | Áo này nhỏ quá. | 이 옷은 너무 작아요.
+w hợp | 어울리다 · 맞다는 뜻도 있어요 | 어울리다
+e J | Rất hợp với bạn. | 아주 잘 어울려요.
+e N | Màu này hợp với chị. | 이 색이 잘 어울려요.
+w cỡ | 사이즈, 크기 · size(사이즈)도 써요 | 사이즈
+e N | Cái này cỡ gì? | 이건 무슨 사이즈예요?
+e N | Có cỡ nhỏ hơn không? | 더 작은 사이즈 있어요?
+w thử | 해 보다, 입어 보다 · mặc thử(입어 보다) | 입어 보다
+e J | Tôi mặc thử được không? | 입어 봐도 돼요?
+e N | Tôi đi thử giày được không? | 신발 신어 봐도 돼요?
+t • 동사 뒤에 thử(트)를 붙이면 '~해 보다'예요: ăn thử(먹어 보다), mặc thử(입어 보다).
+t • 시장 근처에는 옷을 맞춰 주는 가게(tiệm may)가 많아요. 아오자이도 치수를 재고 며칠 뒤에 찾아가요.
+d 손님 | Tôi mặc thử quần này được không? | 이 바지 입어 봐도 돼요?
+d 직원 | Vâng, anh thử ở đằng kia. | 네, 저쪽에서 입어 보세요.
+d 손님 | Hơi to. Có cỡ nhỏ hơn không? | 조금 커요. 작은 사이즈 있어요?
+
+@ 1-06-01 | 오토바이 택시·그랩 | 베트남에서 가장 많이 타는 쎄옴(오토바이 택시)과 그랩 같은 앱 차를 탈 때 쓰는 말이에요.
+w xe ôm | 쎄옴, 오토바이 택시 · ôm = 껴안다 | 쎄옴
+e N | Xe ôm ơi, đi không? | 쎄옴 아저씨, 가요?
+e N | Tôi đi xe ôm ra chợ. | 쎄옴을 타고 시장에 가요.
+e N | Ở Việt Nam có rất nhiều xe ôm. | 베트남에는 오토바이 택시가 아주 많아요.
+w Grab | 그랩 · 앱으로 부르는 차와 오토바이 | 그랩
+e N | Tôi gọi Grab đi sân bay. | 그랩을 불러서 공항에 갈 거예요.
+e N | Đi Grab rẻ hơn taxi. | 그랩이 택시보다 싸요.
+w xe máy | 오토바이 · xe = 탈것 | 오토바이
+e N | Đường này có nhiều xe máy. | 이 길에는 오토바이가 많아요.
+e N | Anh đi xe máy chậm thôi. | 오토바이를 천천히 몰아 주세요.
+w đi … không | 가요? · 기사에게 '(거기) 가요?' | 가요?
+e N | Anh ơi, đi phố cổ không? | 기사님, 구시가지 가요?
+e N | Đi ga Hà Nội không? | 하노이역 가요?
+w dừng | 세우다, 멈추다 · dừng lại(멈춰요) | 세워 주세요
+e N | Dừng ở đây giúp tôi. | 여기서 세워 주세요.
+e N | Anh dừng trước chùa nhé. | 절 앞에서 세워 주세요.
+w chậm thôi | 천천히요 · chậm = 느리다 | 천천히 가 주세요
+e N | Anh đi chậm thôi nhé. | 기사님, 조금 천천히 가 주세요.
+e N | Đường xấu, đi chậm thôi. | 길이 나빠요, 천천히 가 주세요.
+w tắc đường | 길이 막히다 · 남부에서는 kẹt xe | 교통 체증
+e N | Giờ này hay tắc đường. | 이 시간엔 길이 자주 막혀요.
+e N | Hà Nội tắc đường lắm. | 하노이는 교통 체증이 아주 심해요.
+t • 쎄옴은 타기 전에 값을 정해요. Grab, Be 같은 앱을 쓰면 값이 미리 나와서 편하고 흥정할 필요가 없어요.
+t • 오토바이를 탈 때는 꼭 헬멧(mũ bảo hiểm)을 써야 해요. 기사가 하나 더 줘요.
+t • 기사는 나이에 따라 anh(형)이나 chú(아저씨)라고 불러요.
+d 인수 | Anh ơi, đi chợ Bến Thành không? | 기사님, 벤탄 시장 가요?
+d 기사 | Đi. | 가요.
+d 인수 | Bao nhiêu tiền? | 요금이 얼마예요?
+d 기사 | Năm mươi nghìn. | 5만 동이요.
+d 인수 | Ba mươi nghìn được không? | 3만 동에 돼요?
+d 기사 | Thôi được, lên xe đi. | 좋아요, 타세요.
+
+@ 1-06-02 | 교통수단 | 버스·기차·비행기처럼 멀리 갈 때 타는 것과 타고 내리는 말이에요.
+w taxi | 택시 | 택시
+e J | Hãy gọi taxi. | 택시를 불러 주세요.
+e N | Đi taxi mất bao lâu? | 택시로 얼마나 걸려요?
+w xe buýt | 버스 · 장거리 버스는 xe khách | 버스
+e J | Tôi đi xe buýt. | 버스를 타요.
+e N | Xe khách đi Đà Lạt xuất phát ở đâu? | 달랏 가는 버스는 어디서 출발해요?
+w tàu hỏa | 기차 · 줄여서 tàu | 기차
+e N | Tôi muốn đi tàu hỏa vào Huế. | 기차로 후에에 가고 싶어요.
+e N | Tàu chạy lúc mấy giờ? | 기차는 몇 시에 출발해요?
+w lên | 타다, 오르다 · lên xe(차에 타다) | 타다
+e J | Lên xe buýt số 10. | 10번 버스를 타세요.
+e N | Mời anh lên xe. | 차에 타세요.
+w xuống | 내리다 · xuống xe(차에서 내리다) | 내리다
+e J | Tôi sẽ xuống ở trạm tiếp theo. | 다음 정류장에서 내려요.
+e N | Cho tôi xuống ở đây. | 여기서 내려 주세요.
+w đi bộ | 걷다, 걸어가다 | 걷다
+e J | Tôi đi bộ. | 걸어가요.
+e N | Đi bộ mất mười phút. | 걸어서 10분 걸려요.
+w máy bay | 비행기 | 비행기
+e N | Đi máy bay từ Hà Nội vào Sài Gòn mất hai tiếng. | 비행기로 하노이에서 사이공까지 두 시간이에요.
+e N | Máy bay bị chậm. | 비행기가 늦어요.
+w tàu | 배, 기차 · thuyền(작은 배) | 배
+e N | Đi tàu ra đảo mất một tiếng. | 배로 섬까지 한 시간이에요.
+e N | Mấy giờ tàu chạy? | 배는 언제 떠나요?
+t • 북부·중부·남부를 잇는 남북 철도(đường sắt Bắc Nam)가 있어요. 밤기차 침대칸(giường nằm)도 있어요.
+t • 장거리 버스는 누워 가는 침대 버스(xe giường nằm)가 많아요. 신발을 벗고 타요.
+d 란 | Anh đi Đà Lạt bằng gì? | 달랏에 어떻게 갈 거예요?
+d 인수 | Tôi đi xe khách. Mất bao lâu? | 버스로 갈 거예요. 얼마나 걸려요?
+d 란 | Khoảng tám tiếng. Đi máy bay thì một tiếng. | 여덟 시간쯤이요. 비행기로는 한 시간이에요.
+
+@ 1-06-04 | 위치 | 물건이나 장소가 어디에 있는지 말하는 말이에요.
+w trong | 안 · ở trong(안에) | 안
+e J | Ở trong túi. | 가방 안에 있어요.
+e N | Mời anh vào trong. | 안으로 들어오세요.
+w ngoài | 밖 · ở ngoài(밖에) | 밖
+e J | Hãy chờ ở ngoài. | 밖에서 기다리세요.
+e N | Để giày ở ngoài nhé. | 신발은 밖에 두세요.
+w trước | 앞 · trước mặt(눈앞) | 앞
+e J | Hẹn gặp trước nhà ga. | 역 앞에서 만나요.
+e N | Trước nhà có một cây to. | 집 앞에 큰 나무가 있어요.
+w sau | 뒤 · phía sau(뒤쪽) | 뒤
+e J | Ở sau tòa nhà. | 건물 뒤에 있어요.
+e N | Bãi xe ở phía sau. | 주차장은 뒤쪽에 있어요.
+w bên cạnh | 옆 | 옆
+e J | Bên cạnh ngân hàng có quán cà phê. | 은행 옆에 카페가 있어요.
+e N | Nhà vệ sinh ở bên cạnh cầu thang. | 화장실은 계단 옆에 있어요.
+w trên | 위 · ở trên(위에) | 위
+e J | Ở trên bàn. | 책상 위에 있어요.
+e N | Phòng tôi ở tầng trên. | 제 방은 위층에 있어요.
+w dưới | 아래 · ở dưới(아래에) | 아래
+e J | Ở dưới ghế. | 의자 아래에 있어요.
+e N | Dưới tầng một có cửa hàng. | 1층 아래에 가게가 있어요.
+w giữa | 사이, 가운데 | 사이
+e J | Ở giữa ngân hàng và bưu điện. | 은행하고 우체국 사이에 있어요.
+e N | Ngồi giữa đi. | 가운데 앉으세요.
+w gần | 가깝다, 근처 · gần đây(이 근처) | 근처
+e N | Gần đây có hiệu thuốc không? | 근처에 약국 있어요?
+e J | Nhà tôi gần trường. | 집이 학교에서 가까워요.
+t • 위치는 '위치말 + 명사' 순서예요: trên bàn(책상 위), cạnh ngân hàng(은행 옆). 한국어와 순서가 반대예요.
+t • 앞에 ở(어, ~에)를 붙이면 '~에 있다'가 돼요: Ở trên bàn(책상 위에 있어요).
+d 인수 | Nhà vệ sinh ở đâu? | 화장실이 어디에 있어요?
+d 란 | Ở bên cạnh cầu thang. | 계단 옆에 있어요.
+
+@ 1-06-05 | 장소 이름 | 꼭 알아야 하는 곳의 이름이에요. 길을 묻거나 차를 탈 때 써요.
+w nhà vệ sinh | 화장실 · 말로는 toilet(또알렛)도 써요 | 화장실
+e J | Nhà vệ sinh ở đâu? | 화장실이 어디예요?
+e N | Tôi dùng nhà vệ sinh được không? | 화장실 써도 돼요?
+w nhà | 집 · về nhà(집에 가다) | 집
+e J | Nhà bạn ở đâu? | 집이 어디예요?
+e N | Mời anh đến nhà tôi. | 우리 집에 오세요.
+w quán ăn | 식당, 밥집 · nhà hàng(레스토랑) | 식당
+e N | Quán ăn ngon ở đâu? | 맛있는 식당은 어디 있어요?
+e N | Quán ăn này rẻ và ngon. | 이 식당은 싸고 맛있어요.
+w trường | 학교 · trường học | 학교
+e N | Chúng tôi dạy ở trường làng. | 우리는 마을 학교에서 가르쳐요.
+e J | Nhà tôi gần trường. | 집이 학교에서 가까워요.
+w bệnh viện | 병원 | 병원
+e N | Đưa tôi đến bệnh viện gần nhất. | 가장 가까운 병원으로 데려가 주세요.
+e J | Thứ Ba tôi đi bệnh viện. | 화요일에 병원에 가요.
+w ngân hàng | 은행 | 은행
+e J | Bên trái có ngân hàng. | 왼쪽에 은행이 있어요.
+e N | Ngân hàng đóng cửa lúc mấy giờ? | 은행은 몇 시에 닫아요?
+w sân bay | 공항 | 공항
+e J | Đến sân bay đi thế nào? | 공항에 어떻게 가요?
+e N | Sân bay Nội Bài ở Hà Nội. | 노이바이 공항은 하노이에 있어요.
+w đồn công an | 경찰서 · công an(경찰) | 경찰서
+e N | Đồn công an ở đâu? | 경찰서는 어디예요?
+e N | Tôi phải báo công an. | 경찰에 신고해야 해요.
+w đại sứ quán | 대사관 | 대사관
+e N | Đại sứ quán Hàn Quốc ở đâu? | 한국 대사관은 어디예요?
+e N | Tôi bị mất hộ chiếu, phải đến đại sứ quán. | 여권을 잃어버려서 대사관에 가야 해요.
+w chùa | 절 · 길 설명에 자주 나와요 | 절
+e N | Bên cạnh chùa có một cửa hàng. | 절 옆에 가게가 하나 있어요.
+e N | Vào chùa phải cởi giày. | 절에 들어갈 때는 신발을 벗어야 해요.
+t • 베트남 주소는 '번지 + 길 + 동(phường) + 군(quận)'이에요. 골목은 hẻm(헴, 남부)이나 ngõ(응오, 북부)이고 25/3처럼 써요.
+t • 긴급 전화는 경찰 113, 불 114, 구급차 115예요. 여권을 잃어버리면 한국 대사관(하노이)이나 총영사관(호찌민·다낭)에 연락하세요.
+d 란 | Anh đi đâu? | 어디에 가요?
+d 인수 | Tôi đi ngân hàng. Rồi tôi đến bệnh viện. | 은행에 가요. 그다음에 병원에 갈 거예요.

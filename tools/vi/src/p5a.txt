@@ -1,0 +1,460 @@
+# 기초회화 (1) 출처 표시: J = JeyCampus 문장 그대로(여자 음성 있음), N = 새 문장 또는 고친 문장
+# 사람: 인수(한국 봉사자, 남), 란(베트남 친구, 여), 민(베트남 친구, 남), 호아(여)
+@ 1-01-01 | 인사·첫 만남 | 베트남에서 처음 만난 사람과 나누는 인사예요. 상대에 따라 Chào anh(형·오빠), Chào chị(누나·언니)처럼 부르는 말을 붙여요.
+w xin chào | 안녕하세요 · 누구에게나 쓰는 공손한 인사 | 안녕하세요
+e N | Xin chào, anh khỏe không? | 안녕하세요, 잘 지내세요?
+e N | Xin chào, tôi là Insu. | 안녕하세요, 저는 인수예요.
+e N | Xin chào các bạn! | 여러분, 안녕하세요!
+w khỏe không? | 잘 지내세요? · 만나면 바로 묻는 안부 (khỏe = 건강하다) | 잘 지내세요?
+e N | Chị Lan, chị khỏe không? | 란 씨(언니), 잘 지내세요?
+e J | Lâu rồi không gặp. Dạo này bạn khỏe không? | 오랜만이에요. 잘 지냈어요?
+e N | Bác có khỏe không ạ? | 어르신, 건강하세요?
+w tôi khỏe | 잘 지내요 · khỏe không?에 하는 대답 | 잘 지내요
+e N | Cảm ơn, tôi khỏe. | 고마워요, 잘 지내요.
+e N | Tôi khỏe, còn chị? | 잘 지내요, 당신은요?
+e J | Vâng, tôi vẫn khỏe. | 네, 잘 지냈어요.
+w tên | 이름 | 이름
+e J | Bạn tên là gì? | 이름이 뭐예요?
+e N | Tên tôi là Insu. | 제 이름은 인수예요.
+e N | Em bé này tên là gì? | 이 아이 이름이 뭐예요?
+w nước | 나라 · 물이라는 뜻도 있어요 | 나라
+e J | Bạn đến từ nước nào? | 어느 나라 사람이에요?
+e N | Tôi đến từ Hàn Quốc. | 저는 한국에서 왔어요.
+e N | Nước tôi là Hàn Quốc, thành phố tôi là Seoul. | 제 나라는 한국이고, 도시는 서울이에요.
+w rất vui được gặp | 만나서 반가워요 · 처음 만났을 때 | 만나서 반가워요
+e N | Tôi là Insu. Rất vui được gặp chị. | 저는 인수예요. 만나서 반가워요.
+e N | Tôi cũng rất vui được gặp anh. | 저도 만나서 반가워요.
+e N | Rất vui được gặp mọi người. | 여러분을 만나서 반가워요.
+w tạm biệt | 안녕히 가세요(계세요) · 헤어질 때 | 안녕히 가세요
+e J | Vâng, tạm biệt. | 네, 안녕히 가세요.
+e N | Tôi đi đây. Tạm biệt chị. | 저 이제 갈게요. 안녕히 계세요.
+e J | Tạm biệt. Lần sau lại đến nhé. | 안녕히 가세요. 또 오세요.
+w hẹn gặp lại | 또 만나요 | 또 만나요
+e J | Hẹn gặp lại ngày mai. | 내일 또 만나요.
+e J | Hẹn gặp lần sau. | 다음에 또 만나요.
+e J | Vâng, hẹn gặp lại. | 네, 또 만나요.
+t • 베트남어에는 '당신' 같은 말 대신 가족 호칭을 써요. 나이가 조금 많은 남자는 anh(아잉, 형·오빠), 여자는 chị(찌, 누나·언니), 어린 사람은 em(앰), 할아버지·할머니뻘은 ông(옹)·bà(바)예요.
+t • 친한 사이에서는 Xin을 빼고 Chào anh, Chào chị, Chào em이라고 해요. 웃어른께는 끝에 ạ(아)를 붙여 Chào bác ạ라고 하면 공손해요.
+t • 나는 tôi(또이)가 가장 무난해요. 상대보다 어리면 자신을 em이라고 부르기도 해요.
+d 란 | Xin chào. Tôi là Lan. | 안녕하세요. 저는 란이에요.
+d 인수 | Xin chào. Tên tôi là Insu. Rất vui được gặp chị. | 안녕하세요. 제 이름은 인수예요. 만나서 반가워요.
+d 란 | Tôi cũng rất vui được gặp anh. Anh đến từ nước nào? | 저도 반가워요. 어느 나라 사람이에요?
+d 인수 | Tôi đến từ Hàn Quốc. Hẹn gặp lại chị. | 한국에서 왔어요. 또 만나요.
+
+@ 1-04-01 | 식당·주문 | 베트남 식당(quán ăn, nhà hàng)에서 직원을 부르고 주문하고 계산할 때 쓰는 말이에요.
+w thực đơn | 메뉴 · 말로는 menu(메뉴)도 써요 | 메뉴
+e J | Cho tôi xem thực đơn. | 메뉴 좀 보여 주세요.
+e J | Có thực đơn tiếng Anh không? | 영어 메뉴 있어요?
+e N | Trong thực đơn có cá không? | 메뉴에 생선 있어요?
+w gọi món | 주문하다 · món = 요리 | 주문하다
+e J | Em ơi, cho gọi món. | 여기요, 주문할게요.
+e N | Lát nữa tôi gọi món. | 주문은 조금 이따가 할게요.
+e J | Bạn đã gọi món gì? | 뭐 주문했어요?
+w cơm | 밥 · 베트남 사람의 주식 | 밥
+e J | Cho thêm một bát cơm. | 밥 한 그릇 더 주세요.
+e N | Cho tôi cơm với canh. | 밥하고 국 주세요.
+e N | Tôi muốn ăn cơm với cá. | 생선이랑 밥을 먹고 싶어요.
+w nước | 물 · 생수는 nước suối, 얼음은 đá | 물
+e J | Cho tôi xin ít nước. | 물 좀 주세요.
+e J | Bạn có lấy thêm nước không? | 물 더 드릴까요?
+e N | Có nước suối không? | 생수(병에 든 물) 있어요?
+w cay | 맵다 · 고추는 ớt | 매워요
+e N | Món này có cay không? | 이거 매워요?
+e J | Làm ít cay thôi. | 덜 맵게 해 주세요.
+e J | Tôi không ăn được cay. Làm không cay giúp tôi. | 매운 것을 못 먹어요. 안 맵게 해 주세요.
+w ngon | 맛있다 · ngon quá(정말 맛있어요) | 맛있어요
+e N | Món này ngon quá. | 이 음식 정말 맛있어요.
+e N | Phở ở đây rất ngon. | 여기 쌀국수가 아주 맛있어요.
+e N | Chị nấu ăn ngon quá! | 요리를 정말 잘하시네요!
+w mang về | 포장하다 · 가지고 가다 | 포장
+e J | Gói mang về giúp tôi. | 포장해 주세요.
+e J | Dùng ở đây hay mang về ạ? | 드시고 가세요, 포장하세요?
+e J | Đồ ăn thừa gói mang về được không? | 남은 음식 포장돼요?
+w tính tiền | 계산하다 · 계산서는 hóa đơn | 계산
+e J | Em ơi, tính tiền. | 여기요, 계산해 주세요.
+e J | Tính riêng giúp tôi. | 따로 계산해 주세요.
+e J | Tổng cộng bao nhiêu tiền? | 모두 얼마예요?
+t • 직원을 부를 때는 나이에 따라 Em ơi(앰 어이, 젊은 직원), Anh ơi(아잉 어이), Chị ơi(찌 어이)라고 불러요. ơi는 '~야, 여보세요' 같은 부르는 말이에요.
+t • 작은 식당에서는 탁자에 물수건·땅콩이 놓여 있는데, 쓰면 값을 따로 받기도 해요.
+t • 고수가 싫으면 Không cho rau mùi(콩 쪼 자우 무이, 고수 빼 주세요)라고 하세요.
+d 직원 | Chào anh, anh đi mấy người? | 어서 오세요, 몇 분이세요?
+d 인수 | Hai người. Cho tôi xem thực đơn. | 두 명이에요. 메뉴 좀 보여 주세요.
+d 직원 | Anh dùng gì ạ? | 뭘 드시겠어요?
+d 인수 | Cho tôi hai bát phở bò. Làm ít cay thôi. | 소고기 쌀국수 두 그릇 주세요. 덜 맵게 해 주세요.
+d 직원 | Vâng, anh có cần gì thêm không? | 네, 더 필요한 거 있으세요?
+d 인수 | Không, cảm ơn em. | 아니요, 고마워요.
+
+@ 1-06-03 | 길 묻기 | 길을 묻고 방향 설명을 알아듣는 말이에요.
+w đi thẳng | 똑바로 가다 · thẳng = 곧은 | 똑바로
+e J | Đi thẳng. | 똑바로 가세요.
+e J | Đi thẳng theo đường này sẽ thấy nhà ga. | 이 길로 똑바로 가면 역이 나와요.
+e N | Đi thẳng là đến chợ. | 똑바로 가면 시장이 나와요.
+w bên phải | 오른쪽 · rẽ phải(오른쪽으로 돌다) | 오른쪽
+e J | Đi sang bên phải. | 오른쪽으로 가세요.
+e J | Vào bằng cửa bên phải. | 오른쪽 문으로 들어가세요.
+e J | Là tòa nhà thứ hai bên phải. | 오른쪽 두 번째 건물이에요.
+w trái | 왼쪽 · rẽ trái(왼쪽으로 돌다), bên trái(왼쪽 편) | 왼쪽
+e J | Rẽ trái. | 왼쪽으로 도세요.
+e J | Bên trái có ngân hàng. | 왼쪽에 은행이 있어요.
+e N | Trường học ở bên trái chợ. | 학교는 시장 왼쪽에 있어요.
+w ngã tư | 사거리 · 삼거리는 ngã ba | 사거리
+e J | Cho tôi xuống ở ngã tư. | 사거리에서 내려 주세요.
+e J | Đi thẳng rồi rẽ trái ở ngã tư. | 똑바로 가다가 사거리에서 왼쪽으로 가세요.
+e J | Qua ngã tư thì dừng giúp tôi. | 사거리 지나서 세워 주세요.
+w bên kia đường | 길 건너편 | 건너편
+e J | Bên kia đường có hiệu thuốc. | 길 건너편에 약국이 있어요.
+e J | Bên kia có trạm xe buýt. | 건너편에 버스 정류장이 있어요.
+e J | Phải đón xe buýt ở bên kia đường. | 버스는 건너편에서 타야 해요.
+w qua | 건너다, 지나다 · sang đường(길을 건너다) | 건너다
+e J | Hãy sang đường. | 길을 건너세요.
+e J | Qua cầu là có chợ. | 다리를 건너면 시장이 있어요.
+e N | Qua đường cẩn thận nhé. | 조심해서 길을 건너세요.
+w đường | 길, 도로 · 거리 이름 앞에도 붙어요 (đường Lê Lợi) | 길
+e N | Đường này có nhiều xe máy. | 이 길에는 오토바이가 많아요.
+e J | Đường rộng. | 길이 넓어요.
+e N | Đi đường này có đến bệnh viện không? | 이 길로 가면 병원이 나와요?
+w đi thế nào? | 어떻게 가요? · 가는 방법을 물을 때 | 어떻게 가요?
+e J | Đến sân bay đi thế nào? | 공항에 어떻게 가요?
+e N | Đến bến xe đi thế nào? | 버스 터미널에 어떻게 가요?
+e N | Đến địa chỉ này đi thế nào? | 이 주소로 어떻게 가요?
+t • 길을 물을 때는 Xin lỗi(씬 로이, 실례합니다)나 Anh ơi, Chị ơi로 말을 걸어요.
+t • 베트남은 차가 오른쪽으로 다녀요. 오토바이가 아주 많으니 길을 건널 때는 뛰지 말고 일정한 속도로 천천히 걸으세요. 오토바이가 알아서 피해 가요.
+t • 주소는 번지 + 길 이름 순서예요: 25 đường Lê Lợi(레러이 길 25번지).
+d 인수 | Xin lỗi, đến bệnh viện đi thế nào? | 실례합니다, 병원에 어떻게 가요?
+d 행인 | Anh đi thẳng, đến ngã tư thì rẽ phải. | 똑바로 가다가 사거리에서 오른쪽으로 가세요.
+d 인수 | Có xa không? | 멀어요?
+d 행인 | Không, năm phút thôi. | 아니요, 5분이요.
+d 인수 | Cảm ơn anh. | 고맙습니다.
+
+@ 1-01-02 | 감사·사과 | 고마울 때, 미안할 때 하는 말과 그 대답이에요.
+w cảm ơn | 고마워요, 감사합니다 · 누구에게나 쓰는 감사 인사 | 고마워요
+e J | Cảm ơn rất nhiều. | 정말 감사합니다.
+e J | Cảm ơn vì đã giúp tôi. | 도와주셔서 감사합니다.
+e J | Cảm ơn về món quà. | 선물 고마워요.
+e N | Cảm ơn anh Insu. | 인수 씨, 고마워요.
+w xin lỗi | 죄송합니다, 미안해요, 실례합니다 · 잘못했을 때, 말을 걸 때 | 죄송합니다
+e J | Xin lỗi vì tôi đến muộn. | 늦어서 죄송합니다.
+e J | Xin lỗi. Nhà vệ sinh ở đâu ạ? | 실례합니다. 화장실이 어디예요?
+e J | Tôi thật sự xin lỗi. | 정말 죄송합니다.
+e J | Xin lỗi. Tôi sẽ làm lại. | 죄송합니다. 다시 할게요.
+w không sao | 괜찮아요 · 사과에 대답할 때 | 괜찮아요
+e J | Vâng, không sao. | 네, 괜찮아요.
+e J | Tôi không sao. | 저는 괜찮아요.
+e J | Không sao đâu. Đừng lo. | 괜찮아요. 걱정 마세요.
+w không có gì | 별말씀을요 · 감사에 대답할 때 | 별말씀을요
+e J | Không có gì. Tôi mới phải cảm ơn bạn. | 아니에요. 제가 고마워요.
+e J | Không có gì. Lần sau lại đến nhé. | 아니에요. 또 오세요.
+e N | Không có gì đâu anh. | 별말씀을요, 형님.
+w làm ơn | 부탁합니다, ~해 주세요 · 공손하게 부탁할 때 | 부탁해요
+e N | Làm ơn cho tôi hỏi. | 실례지만 좀 물어볼게요.
+e N | Làm ơn chờ một chút. | 잠깐만 기다려 주세요.
+e N | Anh làm ơn nói chậm một chút. | 조금만 천천히 말해 주세요.
+w quà | 선물 · món quà(선물 하나) | 선물
+e J | Cảm ơn về món quà. | 선물 고마워요.
+e N | Đây là quà từ Hàn Quốc. | 이건 한국에서 가져온 선물이에요.
+e N | Tôi mua quà cho các em. | 아이들에게 줄 선물을 사요.
+t • Cảm ơn(깜 언) 뒤에 상대를 부르는 말을 붙이면 더 따뜻해요: Cảm ơn chị, Cảm ơn bác ạ.
+t • 사과에는 Không sao(콩 사오, 괜찮아요), 감사에는 Không có gì(콩 꼬 지, 별말씀을요)로 대답해요.
+t • Xin lỗi(씬 로이)는 '미안합니다'와 '실례합니다'를 함께 맡아요. 길을 막고 있는 사람에게도 Xin lỗi라고 하면 비켜 줘요.
+d 인수 | Xin lỗi vì tôi đến muộn. | 늦어서 죄송합니다.
+d 란 | Không sao đâu. | 괜찮아요.
+d 인수 | Cảm ơn vì đã giúp tôi. | 도와주셔서 감사합니다.
+d 란 | Không có gì. Lần sau lại đến nhé. | 별말씀을요. 또 오세요.
+
+@ 1-01-03 | 네·아니요·다시 말해 주세요 | 대답하는 말과, 못 알아들었을 때 쓰는 말이에요. 현장에서 가장 많이 쓰는 말이에요.
+w vâng | 네 · 공손한 대답. 남부에서는 dạ(야)를 더 많이 써요 | 네
+e J | Vâng, đúng rồi. | 네, 맞아요.
+e J | Vâng, tôi hiểu rồi. | 네, 알겠어요.
+e J | Vâng, tôi đi ngay đây. | 네, 지금 가요.
+w chậm | 느리다, 천천히 · nói chậm(천천히 말하다) | 천천히
+e J | Xin nói chậm thôi. | 천천히 말해 주세요.
+e N | Anh ơi, đi chậm thôi. | 기사님, 천천히 가 주세요.
+e N | Tôi học chậm lắm. | 저는 배우는 게 아주 느려요.
+w một chút | 조금 · một chút thôi(조금만) | 조금
+e J | Xin chờ một chút. | 조금만 기다려 주세요.
+e N | Tôi nói được một chút tiếng Việt. | 베트남어를 조금 해요.
+e N | Cho tôi nghỉ một chút. | 조금 쉴게요.
+w lại | 다시 · 동사 뒤에 붙어요 | 다시
+e J | Ngày mai tôi sẽ đến lại. | 내일 다시 올게요.
+e J | Xin cho tôi xem lại. | 다시 보여 주세요.
+e N | Chị nói lại được không? | 다시 말해 줄 수 있어요?
+w nói | 말하다 | 말하다
+e J | Nói đúng rồi. | 그 말이 맞아요.
+e J | Bạn nói nhanh quá. | 말이 너무 빨라요.
+e N | Tôi muốn nói chuyện với anh một chút. | 잠깐 이야기하고 싶어요.
+w không | 아니요 · 문장 끝에서는 질문(~요?)이 돼요 | 아니요
+e J | Không, không sao đâu. | 아니요, 괜찮아요.
+e J | Không, chưa ạ. | 아니요, 아직이요.
+e N | Không, tôi không phải bác sĩ. | 아니요, 저는 의사가 아니에요.
+w hiểu | 알아듣다, 이해하다 · hiểu rồi(알겠어요) | 알겠어요
+e J | Vâng, tôi hiểu rồi. | 네, 알겠습니다.
+e J | Tôi hiểu rồi. Tôi sẽ làm ngay. | 알겠습니다. 바로 할게요.
+e J | Vâng, tôi hiểu rõ rồi. | 네, 잘 알겠습니다.
+w không hiểu | 모르겠어요, 이해가 안 돼요 | 모르겠어요
+e J | Tôi không hiểu từ này. | 이 말은 모르겠어요.
+e J | Xin lỗi. Tôi không hiểu. | 죄송해요. 모르겠어요.
+e N | Tôi không hiểu tiếng Việt lắm. | 베트남어를 잘 못 알아들어요.
+w nói lại | 다시 말하다 | 다시 말해 주세요
+e J | Xin nói lại chậm thôi. | 천천히 다시 말해 주세요.
+e J | Dạ? Xin nói lại. | 네? 다시 말해 주세요.
+e N | Chị nói lại một lần nữa được không? | 한 번 더 말해 줄 수 있어요?
+t • 못 알아들었는데 '네'라고 하면 일이 꼬여요. 모르면 꼭 Tôi không hiểu(또이 콩 히에우)라고 하세요.
+t • Vâng(벙)은 북부, Dạ(야)는 남부에서 많이 쓰는 공손한 '네'예요. Dạ?라고 끝을 올리면 '네? 뭐라고요?'가 돼요.
+t • 말이 빠르면 Xin nói chậm thôi(씬 노이 쩜 토이, 천천히 말해 주세요)라고 부탁하세요.
+d 란 | Anh để cái này ở đằng kia nhé. | 이거 저기에 놓으세요.
+d 인수 | Dạ? Xin nói lại. | 네? 다시 말해 주세요.
+d 란 | Cái này, ở đằng kia. | 이거, 저기에요.
+d 인수 | Vâng, tôi hiểu rồi. | 네, 알겠어요.
+
+@ 1-01-04 | 느낌 한마디 | 기분이나 느낌을 한마디로 말하는 말이에요.
+w tốt | 좋다 · thích(좋아하다) | 좋아요
+e J | Vâng, tốt. | 네, 좋아요.
+e N | Rất tốt. | 아주 좋아요.
+e N | Người ở đây rất tốt. | 여기 사람들은 정말 좋아요.
+w vui | 즐겁다, 재미있다 · 기쁘다는 뜻도 있어요 | 재미있어요
+e J | Thật sự rất vui. | 정말 재미있어요.
+e N | Học tiếng Việt rất vui. | 베트남어 배우기가 정말 재미있어요.
+e N | Hôm nay tôi rất vui. | 오늘 아주 즐거워요.
+w mệt | 피곤하다 | 피곤해요
+e J | Hôm nay tôi mệt. | 오늘 피곤해요.
+e J | Tôi mệt quá. | 너무 피곤해요.
+e J | Bạn mệt à? Nghỉ một chút đi. | 피곤해요? 좀 쉬세요.
+w đói | 배고프다 · 배부르다는 no | 배고파요
+e J | Tôi đói. Mình ăn cơm đi. | 배고파요. 밥 먹어요.
+e J | Tôi không đói. | 저는 안 배고파요.
+e J | Tôi đói từ sáng. | 아침부터 배고파요.
+w nóng | 덥다, 뜨겁다 | 더워요
+e J | Hôm nay nóng. | 오늘은 더워요.
+e J | Nóng quá. | 너무 더워요.
+e N | Sài Gòn nóng lắm. | 사이공은 아주 더워요.
+w lạnh | 춥다, 차갑다 | 추워요
+e J | Hôm nay lạnh. | 오늘 추워요.
+e J | Bạn lạnh à? Tôi đóng cửa nhé? | 추워요? 문 닫을까요?
+e N | Mùa đông Hà Nội khá lạnh. | 하노이의 겨울은 꽤 추워요.
+w đau | 아프다 | 아파요
+e J | Tôi bị đau đầu. | 머리가 아파요.
+e J | Tôi đau bụng. | 배가 아파요.
+e J | Bạn đau ở đâu? | 어디가 아파요?
+w vất vả | 힘들다, 고생스럽다 | 힘들어요
+e J | Hơi vất vả. | 조금 힘들어요.
+e J | Có vất vả lắm không? | 많이 힘들어요?
+e N | Hôm nay làm việc vất vả quá. | 오늘 일이 많이 힘들었어요.
+t • 뒤에 quá(꽈, 너무), lắm(람, 아주)을 붙이거나 앞에 rất(젓, 매우), hơi(허이, 조금)를 붙여 느낌이 얼마나 큰지 말해요: mệt quá, rất mệt, hơi mệt.
+t • 베트남어 형용사는 '이다' 없이 바로 말이 돼요: Tôi mệt(나 피곤하다). 모양도 바뀌지 않아요.
+d 란 | Anh Insu, anh mệt à? | 인수 씨, 피곤해요?
+d 인수 | Vâng, tôi hơi mệt. | 네, 조금 피곤해요.
+d 란 | Anh đói không? Mình ăn cơm đi. | 배고파요? 밥 먹어요.
+d 인수 | Tốt quá! | 좋아요!
+
+@ 1-01-05 | 묻고 답하기 | '뭐, 어디, 누구, 언제, 얼마, 왜'로 묻고 짧게 답하는 말이에요.
+w gì | 뭐, 무엇 · 문장 끝에 와요 | 뭐
+e J | Cái này là gì? | 이거 뭐예요?
+e J | Bạn ăn gì? | 뭐 먹어요?
+e J | Bạn tên là gì? | 이름이 뭐예요?
+w ở đâu | 어디에 · đâu = 어디 | 어디
+e J | Nhà vệ sinh ở đâu? | 화장실이 어디예요?
+e J | Bạn đi đâu? | 어디 가요?
+e J | Nhà bạn ở đâu? | 집이 어디예요?
+w ai | 누구 | 누구
+e J | Ai đấy? | 누구예요?
+e J | Người kia là ai? | 저 사람은 누구예요?
+e J | Túi của ai? | 누구 가방이에요?
+w khi nào | 언제 · 앞에 오면 앞으로, 뒤에 오면 지난 일 | 언제
+e J | Khi nào bạn đến? | 언제 와요?
+e J | Sinh nhật bạn là khi nào? | 생일이 언제예요?
+e J | Khi nào bạn rảnh? | 언제 시간 있어요?
+w bao nhiêu | 얼마, 몇 · 값이나 많은 수를 물을 때 | 얼마
+e J | Cái này bao nhiêu tiền? | 이거 얼마예요?
+e J | Tổng cộng bao nhiêu tiền? | 모두 얼마예요?
+e N | Một cân khoai tây bao nhiêu tiền? | 감자 1킬로에 얼마예요?
+w tại sao | 왜 · 말로는 sao도 써요 | 왜
+e J | Tại sao? | 왜요?
+e J | Sao bạn không đến? | 왜 안 와요?
+e J | Sao bạn đến muộn? | 왜 늦었어요?
+w đây | 여기, 이것 · ở đây(여기에) | 여기
+e J | Mời ngồi đây. | 여기 앉으세요.
+e N | Cho tôi xuống ở đây. | 여기 세워 주세요.
+e N | Đây là bạn tôi. | 이쪽은 제 친구예요.
+w cái này | 이거 · cái kia(저거) | 이거
+e J | Cho tôi cái này. | 이거 주세요.
+e J | Cái này tốt. | 이거 좋아요.
+e J | Cái này là của tôi. | 이거 제 거예요.
+t • 묻는 말 gì(지), đâu(더우), ai(아이)는 대개 문장 끝에 와요: Anh đi đâu?(어디 가요?)
+t • '예/아니요'로 답하는 질문은 문장을 có ... không?으로 감싸요: Anh có mệt không?(피곤해요?) 대답은 Có(네) 또는 Không(아니요).
+t • 끝에 à?(아)를 붙이면 '~예요?' 하고 확인하는 말이 돼요: Anh mệt à?
+d 란 | Anh Insu, anh đi đâu? | 인수 씨, 어디 가요?
+d 인수 | Tôi đi chợ. | 시장에 가요.
+d 란 | Anh mua gì? | 뭐 사요?
+d 인수 | Tôi mua trái cây. | 과일 사요.
+
+@ 1-02-01 | 가족 | 가족을 부르는 말이에요. 베트남에서는 가족 호칭이 '나'와 '너'를 대신해요.
+w bố | 아버지 · 남부에서는 ba | 아버지
+e J | Bố tôi là nông dân. | 아버지는 농부예요.
+e J | Tôi đã gọi điện cho bố. | 아버지께 전화했어요.
+e J | Hôm đó là sinh nhật bố nên tôi đã gọi video. | 아버지 생신이라서 영상 통화를 했어요.
+w mẹ | 어머니 · 남부에서는 má | 어머니
+e J | Tôi nhớ mẹ. | 어머니가 보고 싶어요.
+e J | Mẹ tôi nấu ăn giỏi. | 어머니는 요리를 잘하세요.
+e J | Mẹ tôi bị ốm nên tôi lo lắm. | 어머니가 아프셔서 걱정이에요.
+w bố mẹ | 부모님 | 부모님
+e J | Tôi gửi tiền cho bố mẹ. | 부모님께 돈을 보내요.
+e J | Hằng tháng tôi gửi tiền sinh hoạt cho bố mẹ. | 부모님께 매달 생활비를 보내요.
+e N | Bố mẹ tôi sống ở Jeonju. | 부모님은 전주에 사세요.
+w anh trai | 형, 오빠 · 손위 남자 형제 | 형·오빠
+e J | Tôi có một anh trai. | 형이 한 명 있어요.
+e J | Anh tôi cao hơn tôi. | 형은 저보다 키가 커요.
+e J | Anh tôi giúp tôi. | 오빠가 저를 도와줘요.
+w chị gái | 누나, 언니 · 손위 여자 형제 | 누나·언니
+e J | Chị tôi đã kết hôn. | 누나가 결혼했어요.
+e J | Chị tôi là y tá. | 누나는 간호사예요.
+e J | Tôi sống cùng chị gái. | 언니하고 같이 살아요.
+w em | 동생 · 남동생 em trai, 여동생 em gái | 동생
+e J | Em tôi là học sinh cấp ba. | 동생은 고등학생이에요.
+e J | Tôi có hai em. | 동생이 두 명 있어요.
+e N | Em gái tôi học ở Seoul. | 여동생은 서울에서 공부해요.
+w ông | 할아버지 · 나이 많은 남자를 부를 때도 써요 | 할아버지
+e J | Ông tôi khỏe mạnh. | 할아버지는 건강하세요.
+e J | Ông tôi 80 tuổi. | 할아버지는 여든 살이세요.
+e N | Ông ngoại tôi sống ở quê. | 외할아버지는 시골에 사세요.
+w bà | 할머니 · 나이 많은 여자를 부를 때도 써요 | 할머니
+e J | Tôi đến nhà bà. | 할머니 댁에 가요.
+e J | Tôi nhớ bà. | 할머니가 보고 싶어요.
+e N | Bà rất thương tôi. | 할머니는 저를 아주 사랑하세요.
+t • 아버지 쪽은 nội(노이), 어머니 쪽은 ngoại(응와이)를 붙여요: ông nội(친할아버지), bà ngoại(외할머니).
+t • 가족이 아니어도 가족 호칭으로 불러요. 부모님뻘 남자는 chú(쭈, 아저씨)·bác(박), 여자는 cô(꼬)·bác, 할아버지·할머니뻘은 ông·bà예요.
+t • 호칭은 '너'도 되고 '나'도 돼요. 아이가 Insu에게 말할 때는 자기를 em(또는 cháu), Insu를 anh(또는 chú)이라고 불러요.
+d 란 | Gia đình bạn có mấy người? | 가족이 몇 명이에요?
+d 인수 | Năm người. Bố mẹ, chị gái, em trai và tôi. | 다섯 명이에요. 부모님하고 누나, 남동생, 그리고 저예요.
+
+@ 1-02-02 | 결혼과 자녀 | 결혼과 자녀, 형제에 대해 말할 때 쓰는 말이에요. 베트남 사람들은 처음 만나도 나이와 결혼을 자주 물어요.
+w kết hôn | 결혼하다 · 말로는 lấy vợ(장가가다), lấy chồng(시집가다)도 써요 | 결혼
+e J | Khi nào bạn muốn kết hôn? | 언제 결혼하고 싶어요?
+e J | Chị tôi kết hôn năm ngoái. | 언니가 작년에 결혼했어요.
+e N | Anh kết hôn chưa? | 결혼하셨어요?
+w chồng | 남편 | 남편
+e N | Chồng tôi đang ở Hàn Quốc. | 남편은 한국에 있어요.
+e N | Chồng chị làm nghề gì? | 남편은 무슨 일을 하세요?
+w vợ | 아내 | 아내
+e J | Vợ của bạn tôi nấu ăn giỏi. | 제 친구 아내는 요리를 잘해요.
+e J | Sau này tôi muốn đi du lịch vòng quanh thế giới cùng vợ. | 나중에 아내하고 세계 여행을 하고 싶어요.
+w con trai | 아들 · 남자아이라는 뜻도 있어요 | 아들
+e J | Tôi là con trai út trong nhà. | 저는 우리 집 막내아들이에요.
+e J | Bố mẹ tôi chỉ có hai con trai. | 우리 부모님은 아들만 둘이에요.
+e N | Con trai chị mấy tuổi? | 아드님은 몇 살이에요?
+w con gái | 딸 · 여자아이라는 뜻도 있어요 | 딸
+e J | Dì tôi có hai con gái. | 이모는 딸이 둘 있어요.
+e J | Tôi là con gái một nên bố mẹ lo cho tôi lắm. | 저는 외동딸이라서 부모님이 많이 걱정하세요.
+w anh chị em | 형제자매 | 형제
+e J | Bạn có anh chị em không? | 형제가 있어요?
+e J | Tôi không có anh chị em. Tôi là con một. | 저는 형제가 없어요. 외동이에요.
+w gia đình | 가족 | 가족
+e J | Gia đình bạn có mấy người? | 가족이 몇 명이에요?
+e J | Gia đình tôi có bốn người. | 우리 가족은 네 명이에요.
+e N | Gia đình tôi có sáu người, sống cùng nhau. | 우리 가족은 여섯 명이고, 같이 살아요.
+w con | 자녀, 아이 · 몇 명이에요?는 Anh có mấy con? | 아이
+e N | Chị có mấy con? | 아이가 몇이에요?
+e N | Tôi có hai con. | 아이가 둘이에요.
+t • 베트남에서는 처음 만나도 Anh bao nhiêu tuổi?(몇 살이에요?), Anh có vợ chưa?(결혼했어요?)를 자주 물어요. 서로 부를 호칭을 정하려는 거라 실례가 아니에요.
+t • 아직이면 Chưa(쯔어, 아직이요)라고 하면 돼요. '~했어요?'는 끝에 chưa?를 붙여 물어요.
+d 란 | Anh Insu có anh chị em không? | 인수 씨, 형제가 있어요?
+d 인수 | Có, tôi có một em gái. | 네, 여동생이 하나 있어요.
+d 란 | Anh kết hôn chưa? | 결혼하셨어요?
+d 인수 | Không, chưa ạ. | 아니요, 아직이요.
+
+@ 1-02-03 | 성격 | 사람의 성격을 말하는 말이에요. 함께 일하는 사람을 소개하거나 칭찬할 때 써요.
+w tử tế | 친절하다 · thân thiện(상냥하다)도 써요 | 친절하다
+e J | Chủ cửa hàng tử tế. | 가게 주인이 친절해요.
+e J | Nhân viên cửa hàng này lúc nào cũng tử tế. | 이 가게 직원은 항상 친절해요.
+e N | Người Việt Nam rất tử tế. | 베트남 사람들은 아주 친절해요.
+w hiền | 착하다, 순하다 | 착하다
+e J | Em trai tôi hiền. | 동생은 착해요.
+e N | Cô bé đó rất hiền. | 그 아이는 아주 착해요.
+e N | Bà tôi hiền lắm. | 우리 할머니는 아주 순하세요.
+w vui tính | 재미있다, 유쾌하다 | 재미있다
+e J | Bạn đó vui tính. | 그 친구는 재미있어요.
+e N | Hướng dẫn viên của chúng tôi rất vui tính. | 우리 가이드는 아주 재미있는 사람이에요.
+e N | Anh Minh vui tính nên ai cũng thích. | 민 씨는 유쾌해서 누구나 좋아해요.
+w hoạt bát | 활발하다 | 활발하다
+e J | Bạn tôi hoạt bát. | 친구가 활발해요.
+e J | Em trai tôi hoạt bát và có nhiều bạn. | 동생은 활발하고 친구가 많아요.
+w chăm chỉ | 부지런하다, 성실하다 | 부지런하다
+e J | Mẹ tôi chăm chỉ. | 어머니는 부지런하세요.
+e J | Anh ấy là người chăm chỉ, đáng tin. | 성실하고 믿을 만한 사람이에요.
+e N | Tình nguyện viên ở đây rất chăm chỉ. | 여기 봉사자들은 아주 성실해요.
+w lười | 게으르다 | 게으르다
+e J | Tôi hơi lười. | 저는 조금 게을러요.
+e J | Không được lười. | 게으르면 안 돼요.
+e N | Ngày nghỉ tôi lười lắm. | 쉬는 날에는 아주 게을러져요.
+w ân cần | 다정하다, 살뜰하다 | 다정하다
+e J | Chị tôi rất ân cần. | 언니는 다정해요.
+e J | Cô ấy là người ân cần. | 다정한 사람이에요.
+e J | Lan rất ân cần với bạn bè. | 란 씨는 친구들에게 다정해요.
+w nóng tính | 성격이 급하다, 화를 잘 내다 | 급하다
+e J | Anh ấy nóng tính. | 성격이 급해요.
+e N | Tôi hơi nóng tính. | 저는 성격이 좀 급해요.
+t • 베트남어 형용사는 명사 뒤에 와요: người tốt(좋은 사람), người chăm chỉ(부지런한 사람).
+t • 성격을 칭찬할 때는 dễ thương(제 트엉, 귀엽고 사랑스럽다)도 많이 써요. 아이에게도, 어른에게도 써요.
+d 란 | Anh Insu là người thế nào? | 인수 씨는 어떤 사람이에요?
+d 민 | Anh ấy rất chăm chỉ và vui tính. | 아주 성실하고 유쾌해요.
+
+@ 1-02-04 | 친구·이웃 | 친구와 이웃, 사람을 사귀는 것에 대한 말이에요.
+w bạn | 친구 · 또래 사이에서 '너'라는 뜻으로도 써요 | 친구
+e J | Tôi gặp bạn. | 친구를 만나요.
+e N | Đây là bạn Việt Nam của tôi. | 이쪽은 제 베트남 친구예요.
+e N | Mình làm bạn nhé? | 우리 친구 할래요?
+w hàng xóm | 이웃 | 이웃
+e J | Hàng xóm của tôi tốt bụng. | 이웃이 친절해요.
+e J | Tôi chào hàng xóm. | 이웃에게 인사해요.
+e N | Hàng xóm mời tôi đến nhà. | 이웃들이 저를 초대했어요.
+w giới thiệu | 소개하다 | 소개
+e J | Tôi xin giới thiệu bạn tôi. | 제 친구를 소개할게요.
+e J | Tôi xin tự giới thiệu ngắn gọn. | 저를 간단히 소개하겠습니다.
+w quen | 알고 지내다, 익숙하다 · làm quen(사귀다) | 사귀다
+e N | Rất vui được làm quen với chị. | 알게 되어 반가워요.
+e N | Tôi đã quen với đồ ăn Việt Nam. | 베트남 음식에 익숙해졌어요.
+t • 베트남에서는 이웃이 음식을 나눠 주거나 집으로 초대하는 일이 많아요. 초대를 받으면 과일이나 과자를 들고 가요.
+t • 친구 사이에서는 자기를 mình(밍), 상대를 bạn(반)이라고 불러요. 나이가 비슷할 때 편하게 쓰는 말이에요.
+d 인수 | Tôi xin giới thiệu bạn tôi, chị Hoa. | 제 친구 호아 씨를 소개할게요.
+d 란 | Rất vui được gặp chị. | 만나서 반가워요.
+d 호아 | Tôi cũng rất vui được làm quen. | 저도 알게 되어 반가워요.
+
+@ 1-03-01 | 숫자 1–10 | 물건을 세고 값을 말할 때 쓰는 숫자예요. 베트남어 숫자는 한 글자짜리라 외우기 쉬워요.
+w một | 하나, 1 | 하나
+e J | Cho tôi một cái. | 하나 주세요.
+e J | Tôi hỏi thêm một điều được không? | 하나만 더 물어봐도 돼요?
+e N | Cho tôi một ly trà. | 차 한 잔 주세요.
+w hai | 둘, 2 | 둘
+e N | Cho tôi hai ly cà phê. | 커피 두 잔 주세요.
+e J | Hai người chúng tôi đi cùng nhau. | 둘이 같이 가요.
+e N | Hai ngày nữa tôi sẽ đến. | 이틀 뒤에 올게요.
+w ba | 셋, 3 · 아버지(남부 ba)와 소리가 같아요 | 셋
+e J | Chúng tôi có ba người. | 우리는 셋이에요.
+e J | Một, hai, ba! | 하나, 둘, 셋!
+e J | Khi tôi đếm một, hai, ba thì cùng nâng lên. | 하나, 둘, 셋 하면 같이 들어요.
+w bốn | 넷, 4 · 남부에서는 tư도 써요 | 넷
+e N | Tất cả có bốn cái. | 모두 네 개예요.
+e N | Anh đi xe buýt số bốn. | 4번 버스를 타세요.
+w năm | 다섯, 5 · '해, 년'과 소리가 같아요 | 다섯
+e N | Chờ năm phút nhé. | 5분만 기다리세요.
+e J | Có bàn cho năm người không? | 다섯 명 자리 있어요?
+w sáu | 여섯, 6 | 여섯
+e J | sáu quả táo | 사과 여섯 개
+e J | Tôi ăn tối lúc sáu giờ. | 여섯 시에 저녁을 먹어요.
+w bảy | 일곱, 7 | 일곱
+e J | Bảy người sẽ đến. | 일곱 명이 와요.
+e J | Tôi dậy lúc bảy giờ. | 일곱 시에 일어나요.
+w tám | 여덟, 8 | 여덟
+e J | Một ngày tôi ngủ tám tiếng. | 하루에 여덟 시간 자요.
+e N | Tám giờ sáng chúng ta gặp nhau. | 아침 여덟 시에 만나요.
+w chín | 아홉, 9 · '익다'라는 뜻도 있어요 | 아홉
+e N | Em bé đó chín tuổi. | 그 아이는 아홉 살이에요.
+e J | Ngân hàng mở cửa lúc chín giờ. | 은행은 아홉 시에 열어요.
+w mười | 열, 10 | 열
+e J | Cho tôi mười cái. | 열 개 주세요.
+e N | Nghỉ mười phút. | 10분 쉬어요.
+e N | Mười nghìn đồng một cái. | 하나에 만 동이에요.
+t • 셀 때는 숫자 뒤에 cái(까이, 개), người(응으어이, 명), quả/trái(꽈/짜이, 과일 개) 같은 세는 말을 붙여요: hai cái, ba người.
+t • 11은 mười một, 20은 hai mươi예요. 10은 홀로 mười, 20부터는 mươi(성조 없음)로 바뀌어요.
+t • 15, 25처럼 끝이 5면 năm 대신 lăm(람)이라고 해요: mười lăm(15).
+d 직원 | Anh lấy mấy cái ạ? | 몇 개 드릴까요?
+d 인수 | Cho tôi ba cái. | 세 개 주세요.

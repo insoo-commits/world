@@ -1,0 +1,239 @@
+# 기초회화 (5) 돈·통신·날씨·여가
+@ 1-09-02 | 환전 | 돈을 바꾸고 보낼 때 쓰는 말이에요. 달러나 원화를 동으로 바꿔 써요.
+w đổi tiền | 환전하다, 돈을 바꾸다 | 환전
+e N | Tôi muốn đổi tiền. | 돈을 바꾸고 싶어요.
+e N | Đổi tiền ở đâu? | 어디서 환전해요?
+e N | Đổi giúp tôi tờ năm trăm nghìn ra tiền lẻ. | 50만 동짜리를 잔돈으로 바꿔 주세요.
+w tỷ giá | 환율 | 환율
+e N | Tỷ giá hôm nay bao nhiêu? | 오늘 환율이 얼마예요?
+e N | Tỷ giá ở tiệm vàng tốt hơn. | 금은방 환율이 더 좋아요.
+w phí | 수수료, 요금 · phí dịch vụ(서비스 요금) | 수수료
+e N | Có mất phí không? | 수수료가 있어요?
+e N | Phí rút tiền là bao nhiêu? | 출금 수수료가 얼마예요?
+w đô la | 달러 · đô la Mỹ(미국 달러) | 달러
+e N | Tôi muốn đổi một trăm đô la. | 100달러를 바꾸고 싶어요.
+e N | Ở đây có nhận đô la không? | 여기 달러 받아요?
+w gửi tiền | 돈을 보내다, 송금하다 · gửi = 보내다 | 송금
+e N | Tôi muốn gửi tiền về Hàn Quốc. | 한국으로 돈을 보내고 싶어요.
+e N | Gửi tiền mất mấy ngày? | 송금하는 데 며칠 걸려요?
+w tiền Hàn Quốc | 한국 돈 (원) · won(원) | 한국 돈
+e N | Có đổi được tiền Hàn Quốc không? | 한국 돈도 바꿀 수 있어요?
+e N | Một nghìn won bằng bao nhiêu đồng? | 천 원이면 몇 동이에요?
+t • 환전은 은행이나 공항, 큰 도시의 금은방(tiệm vàng)에서 해요. 길에서 바꿔 주겠다는 사람은 피하세요.
+t • 원화도 바꿀 수 있지만 달러가 바꾸기 쉬워요. 큰 지폐는 Đổi ra tiền lẻ(도이 자 띠엔 레, 잔돈으로 바꿔 주세요)라고 하면 돼요.
+d 인수 | Tôi muốn đổi một trăm đô la. | 100달러를 바꾸고 싶어요.
+d 직원 | Vâng, anh cho tôi xem hộ chiếu. | 네, 여권 보여 주세요.
+d 인수 | Tỷ giá hôm nay bao nhiêu? | 오늘 환율이 얼마예요?
+d 직원 | Một đô la là hai mươi lăm nghìn đồng. | 1달러에 2만 5천 동이에요.
+
+@ 1-09-03 | 휴대전화·인터넷 | 휴대전화와 유심, 인터넷을 쓸 때 필요한 말이에요.
+w điện thoại | 전화, 휴대전화 · điện thoại di động | 휴대전화
+e N | Điện thoại tôi hết pin. | 휴대폰 배터리가 다 됐어요.
+e N | Tôi bị mất điện thoại. | 휴대폰을 잃어버렸어요.
+w sạc | 충전하다, 충전기 · sạc pin(배터리 충전) | 충전
+e J | Tôi phải mua sạc điện thoại. | 휴대폰 충전기를 사야 해요.
+e N | Tôi sạc điện thoại ở đây được không? | 여기서 휴대폰 충전해도 돼요?
+w tin nhắn | 문자, 메시지 · nhắn tin(문자를 보내다) | 문자
+e N | Tôi sẽ nhắn tin cho anh. | 문자 보낼게요.
+e N | Chị nhận được tin nhắn chưa? | 문자 받았어요?
+w số điện thoại | 전화번호 · số = 번호 | 전화번호
+e N | Cho tôi số điện thoại của chị. | 전화번호 알려 주세요.
+e N | Số điện thoại của tôi là không chín không... | 제 전화번호는 공구공…이에요.
+w wifi | 와이파이 · mật khẩu wifi(와이파이 비밀번호) | 와이파이
+e N | Ở đây có wifi không? | 여기 와이파이 있어요?
+e N | Mật khẩu wifi là gì? | 와이파이 비밀번호가 뭐예요?
+w mạng | 인터넷, 데이터, 통신망 · 3G·4G는 mạng di động | 데이터
+e N | Ở đây mạng yếu quá. | 여기는 인터넷이 너무 약해요.
+e N | Tôi hết dung lượng mạng rồi. | 데이터를 다 썼어요.
+w thẻ SIM | 유심 카드 · sim이라고도 해요 | 유심
+e J | Ở đây có bán thẻ SIM không? | 여기서 유심 카드도 팔아요?
+e N | Tôi muốn mua sim có mạng. | 데이터 되는 유심을 사고 싶어요.
+w nạp tiền | (요금을) 충전하다 · nạp = 넣다 | 요금 충전
+e N | Tôi muốn nạp tiền điện thoại. | 휴대폰 요금을 충전하고 싶어요.
+e N | Nạp năm mươi nghìn. | 5만 동 충전해 주세요.
+t • 공항이나 통신사 가게(Viettel, Vinaphone, Mobifone)에서 여권을 보여 주고 유심을 사요.
+t • 베트남 사람들은 문자 대신 Zalo(잘로)라는 메신저를 가장 많이 써요. 번호만 알면 Zalo로 연락할 수 있어요.
+d 인수 | Tôi muốn mua thẻ SIM có mạng. | 데이터 되는 유심을 사고 싶어요.
+d 직원 | Anh cho tôi xem hộ chiếu. | 여권 보여 주세요.
+d 인수 | Một tháng bao nhiêu tiền? | 한 달에 얼마예요?
+d 직원 | Một trăm hai mươi nghìn. | 12만 동이에요.
+
+@ 1-09-04 | 전화하기 | 전화를 걸고 받을 때 쓰는 말이에요. 얼굴이 안 보이니 정해진 말을 외워 두면 좋아요.
+w gọi điện | 전화하다 · gọi = 부르다 | 전화
+e J | Tôi đã gọi điện cho bố. | 아버지께 전화했어요.
+e N | Tối nay tôi sẽ gọi điện cho chị. | 오늘 저녁에 전화할게요.
+w máy bận | 통화 중 · máy = 기계, 전화기 | 통화 중
+e N | Máy bận, tôi gọi lại sau. | 통화 중이에요, 나중에 다시 걸게요.
+e N | Gọi mãi mà máy bận. | 계속 걸어도 통화 중이에요.
+w gọi lại | 다시 전화하다 | 다시 전화하다
+e N | Lát nữa tôi gọi lại nhé. | 조금 이따 다시 전화할게요.
+e N | Anh gọi lại cho tôi được không? | 다시 전화해 줄 수 있어요?
+w nghe máy | 전화를 받다 · nghe = 듣다 | 받다
+e N | Sao anh không nghe máy? | 왜 전화를 안 받아요?
+e N | Chị ấy không nghe máy. | 그분이 전화를 안 받아요.
+w alô | 여보세요 · 걸 때도 받을 때도 써요 | 여보세요
+e N | Alô, anh Minh phải không? | 여보세요, 민 씨예요?
+e N | Alô, tôi là Insu. | 여보세요, 저 인수예요.
+w ai đấy | 누구세요? · 남부에서는 ai vậy | 누구세요?
+e J | Ai đấy? | 누구예요?
+e N | Alô, ai đấy ạ? | 여보세요, 누구세요?
+w chờ một chút | 잠깐만요 · chờ = 기다리다 | 잠깐만요
+e J | Xin chờ một chút. | 조금만 기다려 주세요.
+e N | Chị chờ một chút, tôi gọi anh ấy. | 잠깐만요, 그분 불러 드릴게요.
+t • 전화를 받을 때도 걸 때도 Alô(알로)라고 해요. 그다음 자기 이름을 말해요: Alô, tôi là Insu.
+t • 찾는 사람을 바꿔 달라고 할 때는 Cho tôi gặp anh Minh(쪼 또이 갑 아잉 민, 민 씨 좀 바꿔 주세요)이라고 해요.
+d 인수 | Alô, anh Minh phải không? Tôi là Insu. | 여보세요, 민 씨예요? 저 인수예요.
+d 민 | À, anh Insu! Anh khỏe không? | 아, 인수 씨! 잘 지내요?
+d 인수 | Ngày mai mấy giờ chúng ta gặp nhau? | 내일 몇 시에 만나요?
+d 민 | Chờ một chút... mười giờ sáng. | 잠깐만요... 아침 10시요.
+
+@ 1-10-01 | 날씨 | 날씨를 말하는 말이에요. 남부는 1년 내내 덥고, 북부는 겨울이 쌀쌀해요.
+w thời tiết | 날씨 | 날씨
+e J | Hôm nay thời tiết đẹp. | 오늘 날씨가 좋아요.
+e N | Thời tiết ngày mai thế nào? | 내일 날씨는 어때요?
+w nắng | 햇볕이 나다, 맑다 · nắng to(햇볕이 세다) | 맑다
+e N | Hôm nay trời nắng. | 오늘은 해가 났어요.
+e N | Nắng quá, anh đội mũ đi. | 햇볕이 너무 세요, 모자 쓰세요.
+w nhiều mây | 흐리다 · mây = 구름 | 흐리다
+e N | Trời nhiều mây. | 하늘이 흐려요.
+e N | Trời nhiều mây, chắc sắp mưa. | 흐린 걸 보니 곧 비가 올 것 같아요.
+w mưa | 비, 비가 오다 · trời mưa(비가 와요) | 비
+e J | Hôm qua trời mưa. | 어제 비가 왔어요.
+e N | Chiều nay sẽ mưa to. | 오늘 오후에 비가 많이 올 거예요.
+e N | Mưa rồi, vào trong đi. | 비 와요, 안으로 들어가요.
+w nóng | 덥다 | 덥다
+e J | Nóng quá. | 너무 더워요.
+e N | Tháng sáu ở Huế rất nóng. | 6월의 후에는 아주 더워요.
+w lạnh | 춥다 | 춥다
+e J | Hôm nay lạnh. | 오늘 추워요.
+e N | Trên núi buổi tối lạnh lắm. | 산 위는 저녁에 아주 추워요.
+w gió | 바람 · gió to(바람이 세다) | 바람
+e N | Hôm nay gió to. | 오늘 바람이 세요.
+e N | Gió mát quá. | 바람이 아주 시원해요.
+w ô | 우산 · 남부에서는 dù | 우산
+e N | Anh mang ô theo nhé. | 우산 챙기세요.
+e N | Cho tôi mượn ô được không? | 우산 좀 빌려줄 수 있어요?
+t • 날씨는 앞에 trời(쩌이, 하늘)를 붙여 말해요: trời nắng(해가 나요), trời mưa(비가 와요), trời lạnh(추워요).
+t • 남부의 비는 오후에 잠깐 세게 쏟아지고 그쳐요. 오토바이를 탈 때는 비옷(áo mưa)을 챙기세요.
+t • 8~11월에는 중부에 태풍(bão)과 홍수(lũ)가 잦아요. 일기 예보를 꼭 확인하세요.
+d 란 | Hôm nay trời nóng quá. | 오늘 정말 덥네요.
+d 인수 | Vâng. Chiều nay có mưa không? | 네. 오늘 오후에 비 와요?
+d 란 | Có, anh mang ô theo nhé. | 네, 우산 챙기세요.
+
+@ 1-10-02 | 계절과 건기·우기 | 북부는 봄·여름·가을·겨울 네 계절이 있고, 남부는 건기와 우기 두 철로 나눠요.
+w mùa xuân | 봄 · 설(Tết)이 있는 철 | 봄
+e N | Mùa xuân Hà Nội có nhiều hoa. | 하노이의 봄에는 꽃이 많아요.
+e N | Tết là đầu mùa xuân. | 설은 봄이 시작될 때예요.
+w mùa hè | 여름 · 북부에서는 mùa hạ도 써요 | 여름
+e N | Mùa hè rất nóng và hay mưa. | 여름은 아주 덥고 비가 자주 와요.
+e N | Mùa hè học sinh được nghỉ. | 여름에는 학생들이 방학이에요.
+w mùa thu | 가을 · 하노이에서 가장 좋은 철 | 가을
+e N | Mùa thu Hà Nội rất đẹp. | 하노이의 가을은 아주 아름다워요.
+e N | Mùa thu trời mát. | 가을에는 날씨가 선선해요.
+w mùa đông | 겨울 · 북부만 쌀쌀해요 | 겨울
+e N | Mùa đông Hà Nội khá lạnh. | 하노이의 겨울은 꽤 추워요.
+e N | Mùa đông nhớ mang áo ấm. | 겨울에는 따뜻한 옷을 꼭 챙기세요.
+w mùa mưa | 우기 · 남부 5~11월 | 우기
+e N | Mùa mưa ở Sài Gòn chiều nào cũng mưa. | 사이공의 우기에는 오후마다 비가 와요.
+e N | Mùa mưa đường hay bị ngập. | 우기에는 길이 자주 물에 잠겨요.
+w mùa khô | 건기 · 남부 12~4월 | 건기
+e N | Mùa khô ít mưa. | 건기에는 비가 적게 와요.
+e N | Mùa khô là lúc đi du lịch tốt nhất. | 건기가 여행하기 가장 좋은 때예요.
+w mùa | 계절, 철 · mùa xoài(망고 철) | 계절
+e N | Việt Nam có mấy mùa? | 베트남에는 계절이 몇 개 있어요?
+e N | Bây giờ là mùa gì? | 지금은 무슨 철이에요?
+t • 베트남은 남북으로 길어서 날씨가 지역마다 달라요. 북부(하노이)는 사계절, 남부(사이공)는 건기·우기, 중부는 가을에 비가 많아요.
+t • 봉사·여행은 북부는 10~12월, 남부는 12~4월이 좋아요.
+d 란 | Hàn Quốc có mấy mùa? | 한국에는 계절이 몇 개 있어요?
+d 인수 | Có bốn mùa. Mùa đông rất lạnh. | 네 계절이 있어요. 겨울이 아주 추워요.
+d 란 | Sài Gòn chỉ có mùa mưa và mùa khô. | 사이공은 우기하고 건기만 있어요.
+
+@ 1-11-01 | 취미 | 좋아하는 일과 시간이 있을 때 하는 일을 말하는 말이에요.
+w hát | 노래하다 · bài hát(노래) | 노래
+e N | Tôi thích hát. | 저는 노래하는 걸 좋아해요.
+e N | Người Việt rất thích hát karaoke. | 베트남 사람들은 노래방을 아주 좋아해요.
+w sở thích | 취미 | 취미
+e J | Sở thích của bạn là gì? | 취미가 뭐예요?
+e N | Sở thích của tôi là đọc sách. | 제 취미는 책 읽기예요.
+w xem phim | 영화를 보다 · phim = 영화, 드라마 | 영화
+e N | Cuối tuần tôi hay xem phim. | 주말에 영화를 자주 봐요.
+e N | Chị có thích phim Hàn Quốc không? | 한국 드라마 좋아해요?
+w nhảy | 춤추다, 뛰다 | 춤을 추다
+e N | Các em nhảy rất đẹp. | 아이들이 춤을 아주 잘 춰요.
+e N | Tôi không biết nhảy. | 저는 춤을 못 춰요.
+w vẽ | 그리다 · tranh(그림) | 그림을 그리다
+e N | Các em vẽ tranh. | 아이들이 그림을 그려요.
+e N | Anh vẽ đẹp quá! | 그림 정말 잘 그리네요!
+w chụp ảnh | 사진을 찍다 · 남부에서는 chụp hình | 사진을 찍다
+e N | Tôi chụp ảnh được không? | 사진 찍어도 돼요?
+e N | Chụp ảnh giúp tôi với. | 사진 좀 찍어 주세요.
+w nghe nhạc | 음악을 듣다 · nhạc = 음악 | 음악
+e N | Tôi nghe nhạc mỗi ngày. | 저는 매일 음악을 들어요.
+e N | Anh thích nghe nhạc gì? | 무슨 음악 좋아해요?
+t • 사람을 찍을 때는 먼저 Tôi chụp ảnh được không?(또이 쭙 아잉 드억 콩?, 사진 찍어도 돼요?)이라고 물어 보세요.
+t • K-pop과 한국 드라마를 좋아하는 사람이 아주 많아요. 좋아하는 가수 이야기를 하면 금방 친해져요.
+d 란 | Sở thích của anh là gì? | 취미가 뭐예요?
+d 인수 | Tôi thích chụp ảnh và nghe nhạc. | 사진 찍기하고 음악 듣기를 좋아해요.
+d 란 | Tôi thích hát karaoke! | 저는 노래방을 좋아해요!
+
+@ 1-11-02 | 운동 | 운동 이름과 잘하고 못하는 것을 말하는 법이에요. 베트남에서는 축구가 가장 인기 있어요.
+w bơi | 수영하다 | 수영
+e N | Tôi bơi được. | 저는 수영할 수 있어요.
+e N | Ở đây bơi có an toàn không? | 여기서 수영해도 안전해요?
+w thể thao | 운동, 스포츠 · tập thể dục(운동하다, 체조하다) | 운동
+e J | Mỗi ngày tôi tập thể dục. | 매일 운동해요.
+e N | Anh thích môn thể thao nào? | 무슨 운동 좋아해요?
+w bóng đá | 축구 · đá bóng(공을 차다, 축구하다) | 축구
+e N | Người Việt Nam rất thích bóng đá. | 베트남 사람들은 축구를 아주 좋아해요.
+e N | Chiều nay mình đá bóng với các em nhé. | 오늘 오후에 아이들과 축구해요.
+w giỏi | 잘하다 · 동사 + giỏi: nấu ăn giỏi(요리를 잘하다) | 잘하다
+e J | Mẹ tôi nấu ăn giỏi. | 어머니는 요리를 잘하세요.
+e N | Em đá bóng giỏi quá! | 축구 정말 잘하네!
+w không biết | 할 줄 모르다 · 모르다라는 뜻도 있어요 | 못하다
+e N | Tôi không biết bơi. | 저는 수영을 못해요.
+e N | Tôi không biết đi xe máy. | 저는 오토바이를 못 타요.
+w cầu lông | 배드민턴 · 공원에서 많이 쳐요 | 배드민턴
+e N | Buổi sáng người ta chơi cầu lông ở công viên. | 아침에 공원에서 배드민턴을 쳐요.
+e N | Anh có chơi cầu lông không? | 배드민턴 쳐요?
+w chơi | 놀다, (운동을) 하다 | 놀다
+e N | Các em chơi ở sân. | 아이들이 마당에서 놀아요.
+e N | Mình chơi cùng nhau nhé. | 우리 같이 놀아요.
+t • 축구 국가대표 경기가 있는 날에는 온 동네가 TV 앞에 모이고, 이기면 거리로 나와 축하해요. 박항서 감독 덕분에 한국 사람을 반기는 사람도 많아요.
+t • 할 수 있다는 동사 + được(드억)이에요: Tôi bơi được(수영할 수 있어요). 할 줄 모르면 không biết + 동사예요.
+d 민 | Anh Insu có biết đá bóng không? | 인수 씨, 축구할 줄 알아요?
+d 인수 | Biết, nhưng không giỏi. | 알아요, 그런데 잘하지는 못해요.
+d 민 | Không sao, chiều nay chơi cùng nhé. | 괜찮아요, 오늘 오후에 같이 해요.
+
+@ 1-11-03 | 여행 | 여행 가고 구경할 때 쓰는 말이에요. 하롱베이, 호이안, 사파가 유명해요.
+w hộ chiếu | 여권 | 여권
+e N | Tôi để hộ chiếu ở khách sạn. | 여권은 호텔에 두었어요.
+e N | Khách sạn giữ hộ chiếu của tôi. | 호텔이 제 여권을 맡아 두었어요.
+w đặt | 예약하다 · đặt phòng(방을 예약하다) | 예약
+e N | Tôi đã đặt phòng rồi. | 방을 예약했어요.
+e N | Tôi muốn đặt vé xe. | 버스표를 예약하고 싶어요.
+w du lịch | 여행, 여행하다 · đi du lịch(여행 가다) | 여행
+e J | Sau này tôi muốn đi du lịch vòng quanh thế giới cùng vợ. | 나중에 아내하고 세계 여행을 하고 싶어요.
+e N | Tôi đến Việt Nam du lịch. | 저는 여행하러 베트남에 왔어요.
+w tham quan | 구경하다, 관광하다 · đi chơi(놀러 가다)도 많이 써요 | 구경
+e N | Hôm nay chúng ta tham quan phố cổ. | 오늘은 구시가지를 구경해요.
+e N | Ở đây có gì để tham quan? | 여기 구경할 만한 게 있어요?
+w biển | 바다 | 바다
+e N | Biển Đà Nẵng rất đẹp. | 다낭 바다는 아주 아름다워요.
+e N | Mình đi biển nhé. | 우리 바다에 가요.
+w núi | 산 | 산
+e N | Sa Pa có nhiều núi cao. | 사파에는 높은 산이 많아요.
+e N | Leo núi có mệt không? | 산에 오르면 힘들어요?
+w khách sạn | 호텔 · nhà nghỉ(작은 여관) | 호텔
+e N | Khách sạn ở đâu? | 호텔은 어디예요?
+e N | Khách sạn này có bữa sáng không? | 이 호텔은 아침밥이 나와요?
+w nổi tiếng | 유명하다 | 유명하다
+e N | Hạ Long nổi tiếng thế giới. | 하롱베이는 세계적으로 유명해요.
+e N | Món nào nổi tiếng nhất ở đây? | 여기서 가장 유명한 음식이 뭐예요?
+w cảnh | 경치 · phong cảnh(풍경) | 경치
+e N | Cảnh ở đây đẹp quá! | 여기 경치 정말 아름다워요!
+e N | Từ trên núi nhìn cảnh rất đẹp. | 산 위에서 보면 경치가 아주 좋아요.
+t • 유명한 곳: 하롱베이(Vịnh Hạ Long), 호이안 옛 마을(Hội An), 후에 왕궁(Huế), 사파 계단식 논(Sa Pa), 메콩 델타(Miền Tây).
+t • 외국인은 숙소에 여권을 맡기거나 보여 줘야 해요(체류 신고). 여권 사본과 사진을 몇 장 챙기세요.
+d 란 | Anh đã đi Hội An chưa? | 호이안에 가 봤어요?
+d 인수 | Chưa. Ở đó có gì nổi tiếng? | 아직이요. 거기는 뭐가 유명해요?
+d 란 | Phố cổ và đèn lồng rất đẹp. | 옛 거리하고 등불이 아주 아름다워요.

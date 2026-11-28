@@ -1,0 +1,327 @@
+# 기초회화 (6) 약속·예절·봉사활동
+@ 1-12-01 | 약속 정하기 | 만날 때와 곳을 정하는 말이에요.
+w khi nào | 언제 | 언제
+e J | Khi nào bạn rảnh? | 언제 시간 있어요?
+e N | Khi nào chúng ta gặp nhau? | 우리 언제 만나요?
+w ở đâu | 어디에서 | 어디에서
+e N | Mình gặp nhau ở đâu? | 어디에서 만나요?
+e N | Chị đang ở đâu? | 지금 어디에 있어요?
+w hẹn | 약속하다 · cuộc hẹn(약속) | 약속
+e N | Tôi có hẹn với bạn. | 친구와 약속이 있어요.
+e N | Mình hẹn bảy giờ nhé. | 7시로 약속해요.
+w gặp | 만나다 | 만나다
+e J | Tôi gặp bạn. | 친구를 만나요.
+e N | Mai gặp ở quán cà phê nhé. | 내일 카페에서 만나요.
+w rảnh | 한가하다, 시간이 있다 · 바쁘다는 bận | 시간이 있다
+e N | Tối nay anh có rảnh không? | 오늘 저녁에 시간 있어요?
+e N | Chủ nhật tôi rảnh. | 일요일에는 시간이 있어요.
+w cùng | 같이, 함께 · cùng nhau(서로 함께) | 같이
+e J | Cùng ăn tối nhé. | 저녁을 같이 먹어요.
+e N | Mình cùng đi chợ nhé. | 같이 시장에 가요.
+w chờ | 기다리다 · 북부에서는 đợi도 써요 | 기다리다
+e J | Hãy chờ ở ngoài. | 밖에서 기다리세요.
+e N | Tôi chờ chị ở cổng trường. | 학교 정문에서 기다릴게요.
+t • '같이 ~해요'는 끝에 nhé(냬)를 붙이면 부드러워요: Mình cùng ăn nhé(같이 먹어요).
+t • 약속 시간이 조금 늦어지는 일이 있어요. 중요한 약속이면 전날 Zalo로 한 번 더 확인하세요.
+d 란 | Chủ nhật anh có rảnh không? | 일요일에 시간 있어요?
+d 인수 | Có. Mình gặp nhau ở đâu? | 네. 어디에서 만나요?
+d 란 | Mười giờ ở quán cà phê gần chợ nhé. | 10시에 시장 근처 카페에서요.
+d 인수 | Được, tôi sẽ chờ chị. | 좋아요, 기다릴게요.
+
+@ 1-12-02 | 초대와 방문 | 집에 초대받아 찾아갈 때 쓰는 말이에요. 베트남 사람들은 손님 대접을 아주 중요하게 여겨요.
+w quà | 선물 | 선물
+e J | Cảm ơn về món quà. | 선물 고마워요.
+e N | Đây là chút quà nhỏ. | 작은 선물이에요.
+w chúc mừng | 축하하다 | 축하
+e N | Chúc mừng sinh nhật! | 생일 축하해요!
+e N | Chúc mừng chị! | 축하해요!
+w chuẩn bị | 준비하다 | 준비
+e N | Chị chuẩn bị nhiều món quá. | 음식을 정말 많이 준비하셨네요.
+e N | Tôi chuẩn bị xong rồi. | 준비 다 했어요.
+w sinh nhật | 생일 | 생일
+e J | Sinh nhật bạn là khi nào? | 생일이 언제예요?
+e N | Hôm nay là sinh nhật con gái tôi. | 오늘은 우리 딸 생일이에요.
+w mời | 초대하다, 권하다 · Mời anh ...(~하세요) | 초대
+e N | Cảm ơn chị đã mời tôi. | 초대해 주셔서 고마워요.
+e N | Mời anh vào nhà. | 집 안으로 들어오세요.
+w tiệc | 잔치, 파티 · bữa tiệc | 파티
+e N | Tối nay có tiệc ở nhà tôi. | 오늘 저녁에 우리 집에서 잔치가 있어요.
+e N | Bữa tiệc rất vui. | 파티가 아주 즐거웠어요.
+w khách | 손님 | 손님
+e J | Hãy mời khách trà. | 손님께 차를 드리세요.
+e N | Hôm nay nhà có khách. | 오늘 집에 손님이 와요.
+t • 초대받으면 과일이나 과자를 들고 가요. 집에 들어갈 때 신발을 벗는지 먼저 살펴보세요.
+t • mời(머이)는 '초대하다'이면서 '드세요, 앉으세요' 하고 권하는 말이에요: Mời anh ăn(드세요), Mời anh ngồi(앉으세요).
+d 란 | Mời anh vào nhà. | 집 안으로 들어오세요.
+d 인수 | Cảm ơn chị đã mời tôi. Đây là chút quà nhỏ. | 초대해 주셔서 고마워요. 작은 선물이에요.
+d 란 | Ôi, cảm ơn anh. Mời anh ngồi. | 어머, 고마워요. 앉으세요.
+
+@ 1-12-03 | 거절과 변경 | 약속을 거절하거나 바꿀 때 쓰는 말이에요. 부드럽게 말하는 것이 중요해요.
+w lần sau | 다음에 · lần = 번 | 다음에
+e J | Hẹn gặp lần sau. | 다음에 또 만나요.
+e N | Lần sau nhé. | 다음에 해요.
+w hủy | 취소하다 | 취소
+e N | Tôi phải hủy cuộc hẹn. | 약속을 취소해야 해요.
+e N | Chuyến xe bị hủy rồi. | 차편이 취소됐어요.
+w hoãn | 미루다 · đổi(바꾸다) | 미루다
+e N | Mình hoãn sang ngày mai được không? | 내일로 미뤄도 될까요?
+e N | Đổi sang thứ Bảy được không? | 토요일로 바꿀 수 있어요?
+w bận | 바쁘다 | 바쁘다
+e J | Bây giờ tôi bận. | 지금 바빠요.
+e N | Hôm nay tôi hơi bận. | 오늘은 조금 바빠요.
+w muộn | 늦다 | 늦다
+e N | Tôi sẽ đến muộn mười phút. | 10분 늦을 거예요.
+e J | Sao bạn đến muộn? | 왜 늦었어요?
+w tiếc | 아쉽다 · Tiếc quá(정말 아쉬워요) | 아쉽다
+e N | Tiếc quá, hôm đó tôi bận. | 정말 아쉬운데, 그날은 바빠요.
+e N | Tôi rất tiếc. | 정말 유감이에요.
+w việc | 일, 볼일 · có việc(일이 있다) | 일
+e N | Xin lỗi, tôi có việc. | 미안해요, 일이 있어요.
+e N | Hôm nay tôi có nhiều việc. | 오늘은 일이 많아요.
+t • 거절할 때는 Tiếc quá(띠엑 꽈, 아쉬워요)나 Xin lỗi로 시작하고 이유를 짧게 말해요. 그다음 Lần sau nhé(다음에 해요)를 붙이면 부드러워요.
+t • 바로 '안 돼요'라고 하기보다 Để tôi xem đã(데 또이 쌤 다, 좀 볼게요)처럼 말하는 일이 많아요.
+d 민 | Tối nay đi ăn với chúng tôi nhé? | 오늘 저녁에 우리랑 밥 먹을래요?
+d 인수 | Tiếc quá, tối nay tôi có việc. | 정말 아쉬운데, 오늘 저녁엔 일이 있어요.
+d 민 | Không sao, lần sau nhé. | 괜찮아요, 다음에 해요.
+
+@ 1-12-04 | 결혼식과 장례 | 기쁜 일과 슬픈 일에 쓰는 말이에요. 결혼식에 초대받는 일이 많아요.
+w thiệp cưới | 청첩장 · thiệp = 카드 | 청첩장
+e N | Anh Minh gửi thiệp cưới cho tôi. | 민 씨가 청첩장을 보내 줬어요.
+e N | Thiệp cưới đẹp quá. | 청첩장이 아주 예뻐요.
+w đám cưới | 결혼식 · tiệc cưới(결혼 피로연) | 결혼식
+e N | Chủ nhật tôi đi đám cưới. | 일요일에 결혼식에 가요.
+e N | Đám cưới ở quê rất đông người. | 시골 결혼식에는 사람이 아주 많아요.
+w đám tang | 장례식 | 장례식
+e N | Hôm nay nhà bên có đám tang. | 오늘 옆집에 장례가 있어요.
+e N | Đi đám tang nên mặc đồ tối màu. | 장례식에는 어두운 옷을 입는 게 좋아요.
+w chúc mừng | 축하합니다 · chúc(빌다) | 축하합니다
+e N | Chúc mừng hạnh phúc! | 결혼 축하해요! (행복을 빌어요)
+e N | Chúc hai bạn trăm năm hạnh phúc. | 두 분 백년해로하세요.
+w chia buồn | 조의를 표하다 · buồn = 슬프다 | 조의
+e N | Tôi xin chia buồn cùng gia đình. | 가족분들께 삼가 조의를 표합니다.
+e N | Tôi rất buồn khi nghe tin này. | 이 소식을 듣고 정말 슬펐어요.
+w phong bì | 봉투, 축의금·조의금 봉투 | 봉투
+e N | Người ta mừng phong bì ở đám cưới. | 결혼식에서는 돈 봉투로 축하해요.
+e N | Bỏ tiền vào phong bì. | 봉투에 돈을 넣으세요.
+t • 결혼식 피로연은 큰 식당에서 하고 손님이 아주 많아요. 선물은 보통 돈 봉투(phong bì)로 해요.
+t • 장례식에서는 향을 피우고 조용히 위로의 말을 건네요. 흰 머리띠는 가족이 하는 거예요.
+d 민 | Tháng sau tôi cưới vợ. Đây là thiệp cưới. | 다음 달에 결혼해요. 이건 청첩장이에요.
+d 인수 | Chúc mừng anh! Tôi nhất định sẽ đến. | 축하해요! 꼭 갈게요.
+
+@ 1-13-01 | 공공장소 | 여러 사람이 함께 쓰는 곳에서 지키는 일이에요.
+w yên lặng | 조용하다 · giữ yên lặng(조용히 하다) | 조용히
+e N | Xin giữ yên lặng. | 조용히 해 주세요.
+e N | Trong chùa rất yên lặng. | 절 안은 아주 조용해요.
+w hút thuốc | 담배를 피우다 · cấm hút thuốc(금연) | 담배
+e N | Ở đây cấm hút thuốc. | 여기는 금연이에요.
+e N | Anh hút thuốc ở ngoài nhé. | 담배는 밖에서 피우세요.
+w rác | 쓰레기 · thùng rác(쓰레기통) | 쓰레기
+e N | Không vứt rác ở đây. | 여기에 쓰레기를 버리지 마세요.
+e N | Thùng rác ở đâu? | 쓰레기통이 어디 있어요?
+w xếp hàng | 줄을 서다 | 줄을 서다
+e N | Mọi người xếp hàng ở đây. | 여기에 줄을 서세요.
+e N | Xếp hàng lâu quá. | 줄이 너무 길어요.
+w cấm | 금지 · 표지판에 많이 쓰여 있어요 | 금지
+e N | Cấm chụp ảnh. | 사진 촬영 금지.
+e N | Cấm đỗ xe. | 주차 금지.
+w lối vào | 입구 · lối ra(출구) | 입구
+e N | Lối vào ở bên trái. | 입구는 왼쪽에 있어요.
+e N | Lối ra ở đâu? | 출구는 어디예요?
+t • 표지판에서 Cấm(껌, 금지), Lối vào(로이 바오, 입구), Lối ra(출구), Nam(남자), Nữ(여자)를 알아 두면 좋아요.
+t • 사람이 많은 곳에서는 소매치기를 조심하세요. 휴대폰을 길 쪽으로 들고 걷지 마세요. 오토바이를 탄 사람이 채 가기도 해요.
+d 직원 | Xin lỗi, trong này cấm chụp ảnh. | 죄송하지만, 여기 안은 사진 촬영 금지예요.
+d 인수 | Ồ, xin lỗi. Tôi không biết. | 아, 죄송해요. 몰랐어요.
+
+@ 1-13-02 | 식사와 손님 예절 | 집에 초대받아 함께 먹을 때 지키는 예절이에요. 어른이 먼저 드시는 것이 가장 중요해요.
+w mời | 권하다 · 먹기 전에 어른께 하는 말 | 드세요
+e N | Mời ông bà ăn cơm. | 할아버지 할머니, 진지 드세요.
+e N | Mời cả nhà ăn cơm. | 다들 식사하세요.
+w đũa | 젓가락 | 젓가락
+e N | Cho tôi xin đôi đũa. | 젓가락 좀 주세요.
+e N | Đừng cắm đũa vào bát cơm. | 밥그릇에 젓가락을 꽂지 마세요.
+w người lớn | 어른 · người lớn tuổi(나이 많은 분) | 어른
+e N | Người lớn ăn trước. | 어른이 먼저 드세요.
+e N | Phải lễ phép với người lớn. | 어른께 예의 바르게 해야 해요.
+w thêm | 더 · ăn thêm(더 먹다) | 조금 더
+e N | Anh ăn thêm đi. | 더 드세요.
+e N | Cho tôi thêm một chút. | 조금 더 주세요.
+w no | 배부르다 | 배불러요
+e N | Tôi no rồi, cảm ơn chị. | 배불러요, 고마워요.
+e N | Ăn no chưa? | 배부르게 먹었어요?
+w gắp | (젓가락으로) 집어 주다 | 집어 주다
+e N | Bà gắp thức ăn cho tôi. | 할머니가 반찬을 집어 주셨어요.
+e N | Anh tự gắp nhé. | 직접 집어 드세요.
+w cạn ly | 건배 · 한번에 잔을 비우자는 말 | 건배
+e N | Một, hai, ba, dô! | 하나, 둘, 셋, 건배!
+e N | Cạn ly nào! | 건배해요!
+t • 먹기 전에 어른께 Mời ...ăn cơm(머이 ... 안 껌)이라고 권하고, 어른이 드신 다음 먹기 시작해요.
+t • 밥그릇에 젓가락을 꽂으면 제사를 떠올리게 해서 싫어해요. 다 먹으면 젓가락을 그릇 위에 가지런히 놓아요.
+t • 술자리에서는 함께 Một, hai, ba, dô!(못 하이 바 조!)를 외치며 건배해요. 못 마시면 웃으며 사양해도 괜찮아요.
+d 할머니 | Cháu ăn thêm đi. | 더 먹으렴.
+d 인수 | Dạ, cháu no rồi ạ. Ngon lắm ạ. | 네, 배불러요. 정말 맛있어요.
+
+@ 1-13-03 | 설(뗏)과 명절 | 베트남의 가장 큰 명절 뗏(Tết, 음력설)과 여러 명절 이야기예요. 뗏에는 가게와 학교가 일주일 넘게 쉬어요.
+w Tết | 뗏, 음력설 · 가장 큰 명절 | 뗏
+e N | Tết là ngày lễ lớn nhất ở Việt Nam. | 뗏은 베트남에서 가장 큰 명절이에요.
+e N | Tết này anh có về quê không? | 이번 설에 고향에 가요?
+w lì xì | 세뱃돈 · 빨간 봉투에 넣어 줘요 | 세뱃돈
+e N | Trẻ em được lì xì. | 아이들이 세뱃돈을 받아요.
+e N | Tôi lì xì cho các cháu. | 조카들에게 세뱃돈을 줘요.
+w chúc mừng năm mới | 새해 복 많이 받으세요 | 새해 인사
+e N | Chúc mừng năm mới! | 새해 복 많이 받으세요!
+e N | Chúc mừng năm mới, chúc bác mạnh khỏe. | 새해 복 많이 받으시고, 건강하세요.
+w bánh chưng | 바잉쯩 · 설에 먹는 네모난 찹쌀떡 | 바잉쯩
+e N | Ngày Tết nhà nào cũng có bánh chưng. | 설에는 집집마다 바잉쯩이 있어요.
+e N | Bánh chưng làm bằng gạo nếp và thịt. | 바잉쯩은 찹쌀과 고기로 만들어요.
+w Trung thu | 중추절, 추석 · 아이들 명절 | 중추절
+e N | Tết Trung thu các em rước đèn. | 중추절에 아이들이 등불을 들고 다녀요.
+e N | Trung thu người ta ăn bánh trung thu. | 중추절에는 월병을 먹어요.
+w ngày lễ | 명절, 공휴일 · nghỉ lễ(명절에 쉬다) | 명절
+e N | Ngày lễ ngân hàng có mở cửa không? | 명절에 은행 문 열어요?
+e N | Ngày 2 tháng 9 là ngày lễ Quốc khánh. | 9월 2일은 독립기념일이에요.
+w về quê | 고향에 가다 · quê = 고향, 시골 | 고향
+e N | Tết mọi người đều về quê. | 설에는 모두 고향에 가요.
+e N | Quê chị ở đâu? | 고향이 어디예요?
+t • 뗏은 보통 1월 말~2월에 있어요. 앞뒤로 버스·기차표가 일찍 매진되고 가게가 오래 쉬어요.
+t • 설날 첫 손님이 그해 운을 가져온다고 믿어요. 초대받지 않았다면 설날 아침에는 남의 집 방문을 피하는 게 좋아요.
+t • 9월 2일 독립기념일, 4월 30일 남부 해방 기념일, 5월 1일 노동절도 쉬는 날이에요.
+d 인수 | Chúc mừng năm mới, bác! | 새해 복 많이 받으세요!
+d 박 | Chúc mừng năm mới! Cháu ăn bánh chưng đi. | 새해 복 많이 받아요! 바잉쯩 먹어요.
+d 인수 | Cảm ơn bác. Tết ở Việt Nam vui quá! | 고맙습니다. 베트남 설은 정말 즐거워요!
+
+@ 1-14-01 | 학교와 아이들 | 학교에서 아이들을 가르치고 함께 놀 때 쓰는 말이에요. 아이들은 봉사자를 thầy(선생님)나 anh·chị라고 불러요.
+w trường | 학교 | 학교
+e N | Các em học ở trường nào? | 너희들 어느 학교 다니니?
+e N | Trường ở cuối làng. | 학교는 마을 끝에 있어요.
+w thầy | 선생님 (남) · 여자 선생님은 cô | 선생님
+e N | Thầy giáo dạy toán. | 선생님이 수학을 가르쳐요.
+e N | Chào cô ạ! | 선생님, 안녕하세요!
+w các em | 얘들아, 아이들 · em의 여럿 | 아이들
+e N | Các em ơi, lại đây! | 얘들아, 이리 와!
+e N | Các em ngồi xuống nhé. | 얘들아, 앉아.
+w sách | 책 | 책
+e N | Mở sách trang mười. | 책 10쪽을 펴세요.
+e N | Đây là sách tiếng Anh. | 이건 영어 책이에요.
+w vở | 공책 | 공책
+e N | Viết vào vở nhé. | 공책에 써요.
+e N | Em quên vở ở nhà. | 공책을 집에 두고 왔어요.
+w nghe | 듣다 · Nghe này!(들어 봐!) | 들어 봐
+e N | Các em nghe này. | 얘들아, 들어 봐.
+e N | Nghe và nhắc lại. | 듣고 따라 하세요.
+w giỏi lắm | 잘했어 · 칭찬할 때 | 잘했어
+e N | Giỏi lắm! | 잘했어!
+e N | Em làm giỏi lắm. | 정말 잘했어.
+t • 아이들은 자기를 em, 봉사자를 thầy(남자 선생님)·cô(여자 선생님) 또는 anh·chị라고 불러요. 봉사자도 아이를 em이라고 불러요.
+t • 수업을 시작하고 끝낼 때 아이들이 일어서서 Chào thầy ạ!(짜오 터이 아!)라고 인사해요.
+d 인수 | Các em ơi, ngồi xuống nhé. Nghe này. | 얘들아, 앉아. 들어 봐.
+d 아이들 | Dạ! | 네!
+d 인수 | Một, hai, ba. Nhắc lại nào! | 하나, 둘, 셋. 따라 해 봐!
+d 아이들 | Một, hai, ba! | 하나, 둘, 셋!
+
+@ 1-14-02 | 진료소 돕기 | 의료 봉사에서 접수하고 안내할 때 쓰는 말이에요. 진단은 의사가 하고, 봉사자는 쉬운 말로 안내해요.
+w phòng khám | 진료소 | 진료소
+e N | Phòng khám mở từ tám giờ. | 진료소는 8시부터 열어요.
+e N | Mời bác vào phòng khám. | 어르신, 진료실로 들어오세요.
+w tuổi | 나이, ~살 · Bao nhiêu tuổi?(몇 살이에요?) | 나이
+e N | Bác bao nhiêu tuổi? | 어르신, 연세가 어떻게 되세요?
+e N | Em bé mấy tuổi? | 아기가 몇 살이에요?
+w cân nặng | 몸무게 · cân(재다, 킬로) | 몸무게
+e N | Mình đo cân nặng nhé. | 몸무게를 재요.
+e N | Em bé nặng mười hai cân. | 아기는 12킬로예요.
+w há miệng | 입을 벌리다 | 입을 벌리세요
+e N | Bác há miệng ra. | 어르신, 입을 벌리세요.
+e N | Há miệng to lên nào. | 입을 크게 벌려 봐요.
+w mấy ngày | 며칠 · mấy = 몇 (작은 수) | 며칠
+e N | Đau mấy ngày rồi? | 아픈 지 며칠 됐어요?
+e N | Uống thuốc trong năm ngày. | 5일 동안 약을 드세요.
+w ngồi đây | 여기 앉다 | 여기 앉으세요
+e N | Mời bác ngồi đây chờ. | 어르신, 여기 앉아서 기다리세요.
+e N | Ngồi đây một chút nhé. | 여기 잠깐 앉으세요.
+w lần lượt | 차례대로 · đến lượt(차례가 되다) | 차례
+e N | Mọi người chờ lần lượt nhé. | 모두 차례대로 기다려 주세요.
+e N | Đến lượt bác rồi. | 어르신 차례예요.
+t • 나이 많은 분께는 bác(박), ông·bà라고 부르고 끝에 ạ를 붙이면 공손해요. 몸에 손대기 전에 먼저 말로 알려 주세요.
+t • 약 복용법은 숫자를 손가락으로 함께 보여 주면 잘 통해요.
+d 인수 | Chào bác ạ. Bác bao nhiêu tuổi? | 안녕하세요, 어르신. 연세가 어떻게 되세요?
+d 할머니 | Bảy mươi hai. | 일흔둘이에요.
+d 인수 | Bác đau ở đâu ạ? Đau mấy ngày rồi? | 어디가 아프세요? 며칠 됐어요?
+d 할머니 | Đau lưng, một tuần rồi. | 허리가 아파요, 일주일 됐어요.
+d 인수 | Mời bác ngồi đây chờ bác sĩ. | 여기 앉아서 의사 선생님을 기다리세요.
+
+@ 1-14-03 | 일 돕기 | 짓고, 고치고, 나르고, 칠할 때 쓰는 말이에요.
+w giúp | 돕다 · giúp tôi với(도와주세요) | 도움
+e N | Tôi giúp được không? | 도와드릴까요?
+e N | Giúp tôi một tay với. | 좀 거들어 주세요.
+w cầm | 잡다, 들다 | 잡으세요
+e N | Anh cầm cái thang giúp tôi. | 사다리 좀 잡아 주세요.
+e N | Cầm chắc vào nhé. | 꽉 잡으세요.
+w để | 두다, 놓다 | 놓으세요
+e N | Để ở đằng kia. | 저기 놓으세요.
+e N | Để cái này ở đâu? | 이거 어디에 놓아요?
+w sạch | 깨끗하다 · làm sạch(깨끗하게 하다) | 깨끗한
+e N | Sân sạch rồi. | 마당이 깨끗해졌어요.
+e N | Lau sạch trước khi sơn. | 칠하기 전에 깨끗이 닦으세요.
+w sơn | 페인트, 칠하다 | 페인트
+e N | Hôm nay chúng ta sơn tường. | 오늘은 벽을 칠해요.
+e N | Sơn màu xanh nhé. | 파란색으로 칠해요.
+w nặng | 무겁다 · 가볍다는 nhẹ | 무거운
+e N | Cẩn thận, nặng lắm. | 조심해요, 아주 무거워요.
+e N | Cái này nặng, hai người khiêng. | 이건 무거우니까 두 사람이 들어요.
+w xong | 끝나다, 다 하다 · xong rồi(다 했어요) | 끝
+e N | Xong rồi! | 다 했어요!
+e N | Khi nào làm xong? | 언제 다 끝나요?
+t • 무리하게 혼자 들지 말고 Giúp tôi với(줍 또이 버이, 도와주세요)라고 부르세요.
+t • 한낮 더위에는 일을 쉬고 물을 자주 마셔요. 현지 일꾼이 쉬는 시간에 같이 쉬어요.
+d 민 | Anh Insu, cầm cái hộp này giúp tôi. | 인수 씨, 이 상자 좀 들어 주세요.
+d 인수 | Vâng. Để ở đâu ạ? | 네. 어디에 놓아요?
+d 민 | Để ở đằng kia. Cẩn thận, nặng lắm. | 저기 놓으세요. 조심해요, 무거워요.
+
+@ 1-14-04 | 함께 일하기 | 말이 잘 안 통할 때도 같이 일하게 해 주는 말이에요.
+w chỉ | 가리키다, 알려 주다 · chỉ cho tôi(알려 주세요) | 보여 주세요
+e N | Anh chỉ cho tôi cách làm. | 하는 법을 보여 주세요.
+e N | Chỉ cho tôi đường đi. | 길 좀 알려 주세요.
+w cùng nhau | 같이, 함께 | 같이
+e N | Chúng ta cùng nhau làm nhé. | 우리 같이 해요.
+e N | Làm cùng nhau nhanh hơn. | 같이 하면 더 빨라요.
+w như thế này | 이렇게 · như thế kia(저렇게) | 이렇게
+e N | Làm như thế này. | 이렇게 하세요.
+e N | Như thế này có được không? | 이렇게 하면 돼요?
+w nhóm | 팀, 조 | 팀
+e N | Chia làm hai nhóm. | 두 팀으로 나눠요.
+e N | Nhóm tôi làm ở trường. | 우리 팀은 학교에서 일해요.
+w giờ nghỉ | 쉬는 시간 | 쉬는 시간
+e N | Bây giờ là giờ nghỉ. | 지금은 쉬는 시간이에요.
+e N | Giờ nghỉ mười lăm phút. | 쉬는 시간은 15분이에요.
+w sau | 나중에, 뒤에 · sau đó(그다음에) | 나중에
+e N | Làm cái này trước, cái kia sau. | 이걸 먼저 하고, 저건 나중에 해요.
+e N | Sau đó chúng ta ăn trưa. | 그다음에 점심을 먹어요.
+t • 말이 막히면 Chỉ cho tôi(찌 쪼 또이, 보여 주세요)가 가장 좋은 말이에요. 몸짓과 함께 쓰세요.
+t • 현지 팀장의 방식을 먼저 따르세요. 내 방식이 더 낫다고 느껴도 먼저 묻고 함께 정해요.
+d 민 | Xem này, làm như thế này. | 보세요, 이렇게요.
+d 인수 | Như thế này có được không? | 이렇게 하면 돼요?
+d 민 | Được, tốt lắm. Bây giờ nghỉ mười phút. | 네, 아주 좋아요. 이제 10분 쉬어요.
+
+@ 1-14-05 | 감사와 작별 | 봉사를 마치고 떠날 때 마음을 전하는 말이에요.
+w chia tay | 헤어지다, 작별하다 | 작별
+e N | Hôm nay là ngày chia tay. | 오늘이 헤어지는 날이에요.
+e N | Chia tay buồn quá. | 헤어지니 너무 슬퍼요.
+w nhớ | 기억하다, 그리워하다 | 기억할게요
+e N | Tôi sẽ nhớ mọi người. | 여러분을 기억할게요.
+e N | Tôi sẽ nhớ Việt Nam lắm. | 베트남이 많이 그리울 거예요.
+w quay lại | 돌아오다 · 다시 오다 | 다시 올게요
+e N | Tôi sẽ quay lại. | 다시 올게요.
+e N | Năm sau tôi sẽ quay lại thăm các em. | 내년에 아이들 보러 다시 올게요.
+w liên lạc | 연락하다 | 연락
+e N | Mình giữ liên lạc nhé. | 우리 연락하고 지내요.
+e N | Liên lạc qua Zalo nhé. | 잘로로 연락해요.
+w biết ơn | 고마워하다, 감사하다 · cảm ơn보다 깊은 마음 | 감사한
+e N | Tôi rất biết ơn mọi người. | 여러분께 정말 감사해요.
+e N | Chúng tôi biết ơn sự giúp đỡ của làng. | 마을의 도움에 감사드려요.
+w giữ gìn sức khỏe | 건강하세요 · 헤어질 때 하는 인사 | 건강하세요
+e N | Bác giữ gìn sức khỏe nhé. | 어르신, 건강하세요.
+e N | Mọi người giữ gìn sức khỏe. | 모두 건강하세요.
+t • 떠나는 날에는 마을 어른과 학교 선생님께 먼저 인사해요.
+t • 연락처는 전화번호보다 Zalo(잘로)나 Facebook을 많이 써요.
+d 인수 | Cảm ơn mọi người rất nhiều. Tôi sẽ nhớ các em. | 여러분, 정말 고마워요. 아이들이 그리울 거예요.
+d 란 | Anh nhớ quay lại nhé. | 꼭 다시 와요.
+d 인수 | Vâng, năm sau tôi sẽ quay lại. Mọi người giữ gìn sức khỏe. | 네, 내년에 다시 올게요. 모두 건강하세요.
