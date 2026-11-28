@@ -254,7 +254,7 @@ function open(where){
   if (box){ if (where === "lang") toLangs(); return; }
   try { if (P.active) stopPlay(); } catch (e) {}
   box = document.createElement("div"); box.id = "intro"; box.lang = "ko"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "SpeakWorld");
-  document.body.appendChild(box); document.documentElement.classList.add("introon");
+  document.body.appendChild(box); document.documentElement.classList.add("introon"); document.documentElement.classList.remove("introwait");
   render(); if (where === "lang") toLangs();
   try { sessionStorage.setItem("pl-intro", "open"); } catch (e) {}   // a refresh keeps the intro
 }
@@ -333,5 +333,6 @@ document.addEventListener("keydown", ev => { if (!box) return; if (ev.key === "E
 /* open: no bundle link in the address and not yet closed in this visit; a refresh keeps whichever screen was showing (v4.48, like PhasaKAO) */
 let st = null; try { st = sessionStorage.getItem("pl-intro"); } catch (e) {}
 if (st === "open" || (location.hash.length <= 1 && st !== "closed")) open();
+document.documentElement.classList.remove("introwait");   // index.html hid the page only for the intro
 window.PL_INTRO = open;
 })();
