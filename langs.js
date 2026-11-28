@@ -2,7 +2,7 @@
    The language is chosen on the intro page (card "배울 언어 고르기", intro.js). The app opens the last language at once;
    a link with a language (#th/1-01-01) opens that one. The SpeakWorld pill in the header opens the intro at that card.
    Each language keeps its own progress (its storage prefix), so switching never mixes them.
-   Add a language: one line in LANGS (ready:1 once lang/<code>/ exists), plus sw.js LANGS. From 9 languages the card gets a search box. */
+   Add a language: one line in LANGS (ready:1 once lang/<code>/ exists), plus sw.js LANGS. From 15 languages the card gets a search box (RYU 2026-11-28: not before). */
 (function(){
 var LANGS = [
   /* code, storage prefix (= lang/<code>/config.js store; the old app's, so moved progress fits), Korean name, own name, tile text,
