@@ -776,16 +776,41 @@ setTimeout(async()=>{if(!("caches" in window)||!window.indexedDB)return;try{if(!
 ;/* custom dropdown list for touch devices: list text = same size as the select, list as wide as needed */
 (function(){/* RYU v12.71: also on PC so the bundle list is compact everywhere */
 document.documentElement.classList.add("cdd");
+var DIH=44,DN=5,PCF=matchMedia("(hover:hover) and (pointer:fine)");
 var st=document.createElement("style");st.textContent='html.cdd select.bsel{pointer-events:none}'+
 '.ddbg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.18)}'+
 '.ddl{position:fixed;z-index:61;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--sheet,var(--bg));color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:6px 0}'+
 '.ddl button{display:flex;gap:.5em;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:.6em 1em;white-space:nowrap;cursor:pointer}'+
 '.ddl button.ctr{justify-content:center;text-align:center;align-items:baseline;gap:0}.ddl .dlo{color:var(--muted);font-size:.82em;margin-left:.35em;font-weight:400}.ddl button.ctr[aria-selected=true] .dlo{color:inherit;opacity:.8}'+
 /* v2.85 RYU: 횟수·배속 lists tighter */'.ddl button:not(.ctr){padding:.22em 1em;line-height:1.25}'+
+'.ddl.dial{padding:0;overflow:hidden;border-radius:18px;perspective:420px}'+
+'.dial .dsc{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;padding:'+(DIH*2)+'px 0;box-sizing:border-box;outline:0;-webkit-mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent)}.dial .dsc::-webkit-scrollbar{display:none}'+
+'.dial .dit{height:'+DIH+'px;line-height:'+DIH+'px;text-align:center;scroll-snap-align:center;font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;user-select:none;-webkit-user-select:none}'+
+'.dial .dit[aria-selected=true]{color:var(--accent)}'+
+'.dial .dwin{position:absolute;left:8px;right:8px;top:50%;height:'+DIH+'px;transform:translateY(-50%);border-radius:12px;background:var(--accent-soft,rgba(0,0,0,.06));border:1.5px solid var(--accent);box-sizing:border-box;pointer-events:none}'+
 '.ddl button .ck{width:1em;flex:0 0 1em;color:var(--accent)}.ddl button[aria-selected=true]{background:var(--accent-soft,rgba(0,0,0,.06));font-weight:600}.ddl button.ctr{padding:.3em 1em;font-size:.86em;line-height:1.35}';
 document.head.appendChild(st);
 function close(){document.querySelectorAll(".ddopen").forEach(function(x){x.classList.remove("ddopen")});var a=document.querySelectorAll(".ddbg,.ddl");for(var i=0;i<a.length;i++)a[i].parentNode.removeChild(a[i])}
-function open(sel){close();var r0=sel.getBoundingClientRect(),cs=getComputedStyle(sel),k=(sel.offsetWidth&&r0.width/sel.offsetWidth)||1,r={left:r0.left/k,top:r0.top/k,bottom:r0.bottom/k,width:r0.width/k};/* PC zoom: rect is in screen px, styles in css px */
+/* v0.10.2 RYU: 반복·배속 on phone/pad = a dial you roll up and down (PC keeps the list) */
+function dial(sel,r0,cs,k){var r={left:r0.left/k,top:r0.top/k,bottom:r0.bottom/k,width:r0.width/k},os=sel.options,n=os.length,ix=Math.max(0,sel.selectedIndex);
+  sel.classList.add("ddopen");var bg=document.createElement("div");bg.className="ddbg";bg.onclick=close;
+  var l=document.createElement("div");l.className="ddl dial";l.style.fontFamily=cs.fontFamily;
+  var lab=sel.getAttribute("aria-label")||"";l.innerHTML='<div class="dwin" aria-hidden="true"></div>';
+  var sc=document.createElement("div");sc.className="dsc";sc.setAttribute("role","listbox");sc.setAttribute("aria-label",lab);sc.tabIndex=0;
+  var its=[];Array.prototype.forEach.call(os,function(o,i){var b=document.createElement("div");b.className="dit";b.setAttribute("role","option");b.textContent=o.textContent.replace(/^x /,"×");
+    b.onclick=function(){if(Math.round(sc.scrollTop/DIH)===i){close();return}sc.scrollTo({top:i*DIH,behavior:"smooth"})};its.push(b);sc.appendChild(b)});
+  l.appendChild(sc);document.body.appendChild(bg);document.body.appendChild(l);
+  var vw=document.documentElement.clientWidth/k,vh=innerHeight/k,m=8,H=DIH*DN,w=Math.max(r.width,104);
+  l.style.width=w+"px";l.style.height=H+"px";l.style.left=Math.min(Math.max(m,r.left+r.width/2-w/2),vw-m-w)+"px";
+  var top=Math.min(Math.max(m,(r.top+r.bottom)/2-H/2),vh-m-H);l.style.top=top+"px";
+  function paint(){var c=sc.scrollTop/DIH;for(var i=0;i<n;i++){var d=Math.min(2.5,Math.abs(i-c)),b=its[i];b.style.opacity=String(1-d*.32);b.style.transform="scale("+(1-d*.1)+") rotateX("+((i-c)*-18)+"deg)";b.setAttribute("aria-selected",Math.round(c)===i?"true":"false")}}
+  var tm=0,last=ix;function settle(){var i=Math.max(0,Math.min(n-1,Math.round(sc.scrollTop/DIH)));if(i===last)return;last=i;
+    var cur=(sel.id&&document.getElementById(sel.id))||sel;cur.value=os[i].value;cur.dispatchEvent(new Event("change",{bubbles:true}))}
+  sc.addEventListener("scroll",function(){paint();clearTimeout(tm);tm=setTimeout(settle,110)},{passive:true});
+  sc.addEventListener("keydown",function(e){if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();e.stopPropagation();var i=Math.round(sc.scrollTop/DIH)+(e.key==="ArrowDown"?1:-1);sc.scrollTo({top:Math.max(0,Math.min(n-1,i))*DIH,behavior:"smooth"})}else if(e.key==="Enter"||e.key==="Escape"){e.preventDefault();e.stopPropagation();close()}});
+  sc.scrollTop=ix*DIH;paint();try{sc.focus({preventScroll:true})}catch(e){}
+  var t0=top,y0=r0.top;l._follow=function(){if(!l.parentNode)return;var el=(sel.id&&document.getElementById(sel.id))||sel,nr=el.getBoundingClientRect();if(!nr.height||nr.bottom<0||nr.top>innerHeight){close();return}l.style.top=(t0+(nr.top-y0)/k)+"px"}}
+function open(sel){close();if(sel.classList.contains("osel")&&!PCF.matches){var q=sel.getBoundingClientRect(),qs=getComputedStyle(sel);dial(sel,q,qs,(sel.offsetWidth&&q.width/sel.offsetWidth)||1);return}var r0=sel.getBoundingClientRect(),cs=getComputedStyle(sel),k=(sel.offsetWidth&&r0.width/sel.offsetWidth)||1,r={left:r0.left/k,top:r0.top/k,bottom:r0.bottom/k,width:r0.width/k};/* PC zoom: rect is in screen px, styles in css px */
   var bg=document.createElement("div");bg.className="ddbg";bg.onclick=close;
   var l=document.createElement("div");l.className="ddl";l.setAttribute("role","listbox");l.style.fontSize=cs.fontSize;l.style.fontFamily=cs.fontFamily;
   Array.prototype.forEach.call(sel.options,function(o){var b=document.createElement("button");b.type="button";b.setAttribute("role","option");b.setAttribute("aria-selected",o.selected?"true":"false");
