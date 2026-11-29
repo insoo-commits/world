@@ -659,6 +659,7 @@ function render(){
   if(S.q.trim()){renderSearch();return}
   /* v2.63 라오스 탭: info page, no controls */if(typeof LAOINFO!=="undefined"&&!BLAB["9-01-01"])Object.assign(BLAB,LAOINFO.blab);if(typeof HELPINFO!=="undefined"&&!BLAB["10-01-01"])Object.assign(BLAB,HELPINFO.blab);{const ib=B[curBun()];if(ib&&ib.info){$("#controls").hidden=true;renderBand();$("#view").innerHTML=`<article class="info">${ib.info}</article>`+nextRow(curBun());snapLater();return}}
   $("#controls").hidden=false;renderBand();
+  /* RYU 2026-11-29: no key line on the quiz tab (its keys are for playback), like JeyCampus */{const kb=document.getElementById("kbinfo");if(kb)kb.style.display=S.mode==="quiz"?"none":""}
   $("#view").innerHTML=(S.mode==="cards"?renderCards():S.mode==="dlg"?renderDlg():renderQuiz())+(S.mode!=="dlg"?nextRow(S.bun[S.sub]||(SUBS[S.sub]||{b:[]}).b[0]):"");if(S.mode==="cards")fitBig();else if(S.mode==="dlg"){fitNotes();placeTones()}
   if(P.active&&P.queue[P.i])mark(P.queue[P.i].id);
   snapLater();
