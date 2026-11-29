@@ -73,7 +73,7 @@ const W = {title:"바로 쓰는 현지어", sub:"여행·해외봉사 가기 전
 let WORLD = !!(window.SWL && window.SWL.picked === false);
 /* 소개 영상 (RYU 2026-11-29): YouTube 영상 ID 하나만 적으면 첫 화면에 "소개 영상 보기" 단추가 생겨요. 주소 전체를 붙여도 돼요.
    예: "AbCdEfGhIjK" 또는 "https://youtu.be/AbCdEfGhIjK". 비워 두면 단추가 안 보여요. */
-const INTRO_VIDEO = "";
+const INTRO_VIDEO = "zI0Ei-gYxDg";
 const VID = (m => m ? m[1] : "")(/(?:^|v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})(?:[?&#]|$)/.exec(INTRO_VIDEO.trim()));
 function vidBtn(){ return VID ? `<button type="button" class="vbtn" data-act="video"><span class="vp">${ICON.play}</span>소개 영상 보기<small>약 3분</small></button>` : ""; }
 function vidOpen(){ if (!box || !VID) return; stopSample(); if (navigator.onLine === false){ toast("인터넷에 연결되면 볼 수 있어요"); return; }
