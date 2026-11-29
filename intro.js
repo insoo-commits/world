@@ -152,7 +152,7 @@ function downloads(dev){ const ios = (dev === "phone" && os.phone === "ios") || 
   </div>`; }
 function addr(){ return `<div class="addr">${URL_APP}<button type="button" data-act="copy">${esc(x.copy)}</button></div>`; }
 function foot(pic){ return `<div class="foot">${pic ? `<img src="img/ele/try.webp" alt="">` : ""}<div><b>SpeakWorld</b> · ${WORLD ? esc(W.title) : `<span class="lo">${esc(LANG.title)}</span>`}<div>${esc(x.foot)}</div><div>${URL_APP} · ${esc(ver())} · Copyleft</div></div></div>`; }
-function cta(){ if (WORLD) return `<button type="button" class="btn pri" data-act="langs">배울 언어 고르기 ${ICON.arrow}</button>`; return `<button type="button" class="btn pri" data-act="start">${esc(LANG.name)}로 ${esc(x.start)} ${ICON.arrow}</button>`; }
+function cta(){ if (WORLD) return `<button type="button" class="btn pri" data-act="langs">배울 언어 고르기 ${ICON.arrow}</button>`; return `<button type="button" class="btn pri" data-act="start">${esc(LANG.name)} 공부 ${esc(x.start)} ${ICON.arrow}</button>`; }
 function howBtn(cls){ return `<button type="button" class="btn ${cls}" data-act="how">${esc(x.how)}</button>`; }
 
 /* ---- the three layouts (RYU's own photos in img/intro/) ---- */
