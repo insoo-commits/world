@@ -611,7 +611,8 @@ function renderAutoQuiz(){
   return `<div class="quiz"><div class="q-top"><span class="q-type">${q.type}</span><span>${Q.i+1} / ${Q.qs.length} · 맞힌 개수 ${Q.score}</span></div>
    <p class="q-text">${q.html}</p>
    <div class="opts">${q.opts.map((o,j)=>{let c="";if(done){if(o===q.answer)c=" right";else if(j===Q.picked)c=" wrong"}return `<button class="opt${q.lo?" lo":""}${c}" data-opt="${j}" ${done?"disabled":""}>${esc(o)}</button>`}).join("")}</div>
-   <p class="feedback ${done?(ok?"ok":"no"):""}">${done?(ok?"정답이에요!":`정답은 '${esc(q.answer)}'입니다.`):""}${done&&q.listen?` <span class="sub-ko">(독음: ${esc(q.rd)})</span>`:""}</p>
+   ${done&&ok&&Q.rev&&q.key?`<div class="rvkeep"><span class="rvok">정답이에요!</span><div class="rvseg" role="group" aria-label="복습 목록"><button type="button" data-rvrm="1" class="${Q.rm?"on":""}" aria-pressed="${!!Q.rm}">목록에서 빼기</button><button type="button" data-rvrm="0" class="${Q.rm?"":"on"}" aria-pressed="${!Q.rm}">목록에 남기기</button></div></div>`:""}
+   <p class="feedback ${done?(ok?"ok":"no"):""}${done&&ok&&Q.rev&&q.key?" rvhide":""}">${done?(ok?"정답이에요!":`정답은 '${esc(q.answer)}'입니다.`):""}${done&&q.listen?` <span class="sub-ko">(독음: ${esc(q.rd)})</span>`:""}</p>
    ${done?`<div class="row"><button class="primary" id="next">${Q.i+1<Q.qs.length?"다음 문제":"결과 보기"}</button>${spkBtn(q.say,q.rd,"듣기")}</div>`:""}</div>`;
 }
 function renderBookQuiz(){
@@ -728,10 +729,12 @@ document.addEventListener("click",e=>{
   if(t.dataset.reveal){S.reveal[t.dataset.reveal]=!S.reveal[t.dataset.reveal];render();return}
   /* v4.34 RYU: tapping a word card plays it like JeyCampus (Lao → Korean meaning with the card turning → Lao, again until tapped again); during bundle play it repeats that card */if(t.dataset.flip!==undefined&&hasTTS){const sb=t.closest(".card")&&t.closest(".card").querySelector(".card-foot [data-say]");if(sb){sb.click();return}}
   if(t.dataset.flip!==undefined){const k=t.dataset.flip;S.flipped[k]=!S.flipped[k];render();document.querySelector(`[data-flip="${CSS.escape(k)}"]`)?.focus();return}
-  if(t.dataset.opt!==undefined&&S.quiz){const Q=S.quiz;if(Q.picked!==null)return;Q.picked=+t.dataset.opt;const q=Q.qs[Q.i];if(q.opts[Q.picked]===q.answer){Q.score++;if(Q.rev&&q.key&&WRONG[q.key]){delete WRONG[q.key];store.set(LK+"wrong",WRONG)}}else if(q.key){WRONG[q.key]=1;store.set(LK+"wrong",WRONG)}render();return}
+  if(t.dataset.opt!==undefined&&S.quiz){const Q=S.quiz;if(Q.picked!==null)return;Q.picked=+t.dataset.opt;const q=Q.qs[Q.i];if(q.opts[Q.picked]===q.answer){Q.score++;if(Q.rev&&q.key)Q.rm=!!WRONG[q.key]&&!STAR[q.key]}else if(q.key){WRONG[q.key]=1;store.set(LK+"wrong",WRONG)}render();return}
   /* v3.02 RYU: 완료 표시, 별표 */if(t.dataset.done){const b=t.dataset.done;if(DONE[b])delete DONE[b];else DONE[b]=1;store.set(LK+"done",DONE);render();return}
   if(t.dataset.star){const k=t.dataset.star;if(STAR[k])delete STAR[k];else STAR[k]=1;store.set(LK+"star",STAR);t.classList.toggle("on",!!STAR[k]);t.textContent=STAR[k]?"★":"☆";t.setAttribute("aria-pressed",!!STAR[k]);return}
-  if(t.id==="next"){/* v2.92 RYU: stop the sound when the question changes */if(P.active)stopPlay();S.quiz.i++;S.quiz.picked=null;render();return}
+  /* v1.1.0 (RYU 2026-11-29, as JeyCampus v1.36): after a right answer in the review the learner chooses to take the word off the list or keep it; preselected = remove a wrong word, keep a ☆ word (as before); applied on Next */
+  if(t.dataset.rvrm!==undefined&&S.quiz){S.quiz.rm=t.dataset.rvrm==="1";render();return}
+  if(t.id==="next"){/* v2.92 RYU: stop the sound when the question changes */if(P.active)stopPlay();{const Q=S.quiz,q=Q.qs[Q.i];if(Q.rev&&q&&q.key&&Q.picked!==null&&q.opts[Q.picked]===q.answer&&Q.rm){delete WRONG[q.key];delete STAR[q.key];store.set(LK+"wrong",WRONG);store.set(LK+"star",STAR)}S.quiz.rm=false}S.quiz.i++;S.quiz.picked=null;render();return}
   if(t.id==="retry"){if(P.active)stopPlay();S.quiz=null;render();return}
 });
 document.addEventListener("change",e=>{
@@ -1027,7 +1030,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-qagain]");
 /* 오답 노트: 복습 탭 위에 단어 목록 (틀린 단어 + ☆), 하나씩 지울 수 있음 */
 const _renderQuiz=renderQuiz;renderQuiz=function(){const html=_renderQuiz();if(S.qkind!=="rev")return html;const ks=revKeys();if(!ks.length)return html;
   const rows=ks.map(k=>{const i=k.indexOf("::"),bid=k.slice(0,i),w=B[bid].w.find(w=>w[0]===k.slice(i+2));return `<li><span class="lo">${esc(w[0])}</span><span class="r">${esc(w[2])}</span><span class="m">${esc(w[3])}</span><span class="src">${WRONG[k]?"틀림":""}${WRONG[k]&&STAR[k]?" · ":""}${STAR[k]?"★":""}</span><button type="button" class="wbgo" data-goto="${bid}" title="${esc(bname(bid))}">${bid}</button><button type="button" class="wbdel" data-wbdel="${esc(k)}" aria-label="목록에서 빼기">✕</button></li>`}).join("");
-  const nb=`<details class="wbook"${S.wbOpen?" open":""}><summary>오답 노트 · ${ks.length}단어</summary><ul>${rows}</ul><p class="wbhint">퀴즈에서 틀린 단어와 단어공부에서 ☆를 누른 단어예요. 복습 퀴즈에서 맞히면 틀린 목록에서 빠져요.</p></details>`;
+  const nb=`<details class="wbook"${S.wbOpen?" open":""}><summary>오답 노트 · ${ks.length}단어</summary><ul>${rows}</ul><p class="wbhint">퀴즈에서 틀린 단어와 단어공부에서 ☆를 누른 단어예요. 복습 퀴즈에서 맞히면 목록에서 뺄지 남길지 고를 수 있어요.</p></details>`;
   const j=html.indexOf("</div></div>");return j<0?nb+html:html.slice(0,j+12)+nb+html.slice(j+12)};
 document.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("wbook"))S.wbOpen=e.target.open},true);
 document.addEventListener("click",e=>{const t=e.target.closest("[data-wbdel]");if(!t)return;e.stopPropagation();const k=t.dataset.wbdel;delete WRONG[k];delete STAR[k];store.set(LK+"wrong",WRONG);store.set(LK+"star",STAR);S.quiz=null;render()},true);
