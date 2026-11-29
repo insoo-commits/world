@@ -74,6 +74,13 @@ for (const code of fs.readdirSync(path.join(root, "lang")).sort()){
   console.log(code + ": " + packs.length + " packs, " + (bytes / 1e6).toFixed(1) + " MB · clips " + home.size + " of " + Object.keys(AUD).length + " (" + rest.length + " in x packs)");
   if (home.size < Object.keys(AUD).length) console.log(code + " missing mp3:", Object.keys(AUD).filter(k => !home.has(k)).slice(0, 20).join(" "));
 }
+/* RYU 2026-11-29: each language's pack files get a content version (index.html loads lang/<code>/data.js?v=<hash>), so an app
+   update downloads only the files that really changed */
+{ const SWH = {};
+  for (const code of fs.readdirSync(path.join(out, "lang")).sort()) for (const f of ["config.js", "data.js", "lang.js", "audio/index.js"]){
+    const p = path.join(out, "lang", code, f); if (fs.existsSync(p)) SWH[code + "/" + f] = crypto.createHash("sha1").update(fs.readFileSync(p)).digest("hex").slice(0, 10);
+  }
+  fs.appendFileSync(path.join(out, "langs.js"), "\nwindow.SWH=" + JSON.stringify(SWH) + ";\n"); }
 /* packs carry their hash in the link (?h=), so they can be kept long; app files are checked every time */
 fs.writeFileSync(path.join(out, "_headers"), "/lang/*/audio/p/*\n  Cache-Control: public, max-age=31536000, immutable\n/sw.js\n  Cache-Control: no-cache\n"); n++;
 console.log("cf/: " + n + " files, packs " + (total / 1e6).toFixed(1) + " MB");

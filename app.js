@@ -1056,7 +1056,7 @@ const _render40=render;render=function(){_render40();if(!S.q.trim()){const b=cur
   if(b===HP+"-03-01"){const x=document.getElementById("stbox");if(x)STP.page(x)}
   if(b===HP+"-03-02"){const x=document.getElementById("svpage");if(x)SV.form(x,true)}}
   drawMine()};
-render();
+/* render(); RYU 2026-11-29 (faster start): the render() after the help-page wrapper below draws this too, so the main page is drawn twice at start, not three times */
 
 /* ===== v4.6 RYU 2026-11-26: 도움말 쪽 디자인 = 영역별 카드 묶음 + 화면 캡처 (KoJey 방식, img/help, tools/help_shots.js) ===== */
 const HELPSHOTS={"처음 시작하기":[["menu","① 대분류 ② 소분류"],["band","③ 묶음 이름 칸 ④ 팁 버튼(폰)"]],
