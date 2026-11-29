@@ -364,3 +364,10 @@ html.lc #intro.m:not(.w) .hero h1,html.lc #intro.m:not(.w) .hero .losub,html.lc 
 #intro.P .ldot{display:none}#intro.P .lrow .lcc{width:30px}
 #intro.P .lsoon{position:absolute;top:4px;right:6px;font-size:10px;padding:0 6px}#intro.P .lrow{position:relative}
 @media (max-width:374px){#intro.P .lrow{padding:6px;gap:6px}#intro.P .lrow .lcc{width:26px;font-size:10px}#intro.P .lnat{font-size:.88em}}
+/* RYU 2026-11-29: the settings' controls start on one line under each other (same label column as the speed and volume
+   sliders) and the choice buttons fill to the right edge in equal parts; the 한국어 음성 switch stays at the right */
+#intro .passbody .row:not(.full):not(.vc){grid-template-columns:calc(5.6em * .92) minmax(0,1fr);column-gap:10px}
+#intro .passbody .row .seg{display:flex;width:100%;box-sizing:border-box}
+#intro .passbody .row .seg button{flex:1 1 0;min-width:0;padding-inline:4px}
+#intro .passbody .row .lab{min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+#intro .passbody .sample{margin:6px 0 4px}
