@@ -13,7 +13,7 @@ async def one(k,t):
             await edge_tts.Communicate(t,V,proxy=P).save(f'{out}/{k}.part')
             if os.path.getsize(f'{out}/{k}.part')<500: raise RuntimeError('short')
             # RYU 2026-11-13: store as 24 kbps mono 24 kHz
-            subprocess.run(['ffmpeg','-loglevel','error','-y','-f','mp3','-i',f'{out}/{k}.part','-ar','16000','-ac','1','-b:a','16k','-f','mp3',f'{out}/{k}.p24'],check=True)
+            subprocess.run(['ffmpeg','-loglevel','error','-y','-f','mp3','-i',f'{out}/{k}.part','-ar','24000','-ac','1','-b:a','16k','-f','mp3',f'{out}/{k}.p24'],check=True)
             os.remove(f'{out}/{k}.part'); os.replace(f'{out}/{k}.p24',f'{out}/{k}.mp3'); return True
         except Exception as e: await asyncio.sleep(2**a)
     return False

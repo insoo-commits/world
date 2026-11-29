@@ -4,7 +4,7 @@
      male   m_<akey>.mp3    : mn-MN-BataaNeural (예문 2, male speakers' dialog lines)
      Korean k_<akey(ko)>.mp3: the same Korean clip from another pack (lang/<code>/audio/k_*.mp3, same key = same words) when there is one, else ko-KR-SunHiNeural
    node tools/mn/voice.js index   -> writes lang/mn/audio/index.js from the clips on disk
-   Clips are mono 16 kHz 16 kbps (ffmpeg), like the other packs. Making the TTS clips: python3 tools/vi/tts.py /tmp/mn-voice/plan.json lang/mn/audio */
+   Clips are mono 24 kHz 16 kbps (ffmpeg), like the other packs. Making the TTS clips: python3 tools/vi/tts.py /tmp/mn-voice/plan.json lang/mn/audio */
 const fs = require("fs"), path = require("path"), {execFileSync} = require("child_process");
 const root = path.join(__dirname, "../.."), AD = path.join(root, "lang/mn/audio");
 const fnv = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); };
