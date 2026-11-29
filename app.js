@@ -354,7 +354,9 @@ const AUD=window.AUDIO_INDEX||null;const hasSS="speechSynthesis" in window;const
 function akey(t){t=rep(String(t)).replace(/\s+/g," ").trim();let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(36)}
 let AEL=null;const ABLOB={};function aud(){if(!AEL){AEL=new Audio();AEL.preload="auto";AEL.setAttribute("playsinline","")}return AEL}
 function unlockAud(){if(!AUD)return;const a=aud();if(a._u)return;a._u=1;try{a.src="data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAABwAAA2AAVVVVVVVVVVVVVVVVVVVxcXFxcXFxcXFxcXFxcY6Ojo6Ojo6Ojo6Ojo6Oqqqqqqqqqqqqqqqqqqqqx8fHx8fHx8fHx8fHx8fj4+Pj4+Pj4+Pj4+Pj4///////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQEIAAAAAAAAANgmVBi7QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV";const p=a.play();if(p&&p.catch)p.catch(()=>{a._u=0})}catch(e){a._u=0}}
-let REP=store.get(LK+"rep",2);/* v2.76 RYU: K = Korean voice on/off */let SAYKO=store.get(LK+"sayko",true)!==false; /* v2.16 RYU: first launch = 2회 */if(![1,2,3,4,5].includes(REP))REP=1;
+let REP=store.get(LK+"rep",2);/* v2.76 RYU: K = Korean voice on/off */let SAYKO=store.get(LK+"sayko",true)!==false; /* v2.16 RYU: first launch = 2회 *//* v1.3.0 RYU: 0 = ∞ */if(![0,1,2,3,4,5].includes(REP))REP=1;
+/* v1.3.0 RYU (2026-11-30): one sentence / card tapped = repeat the chosen count, then stop (∞ = until tapped again); 묶음·연속·예문·대화 재생 with ∞ = 5 times each, then the next one */
+const repN=single=>REP||(single?Infinity:5);
 let RATE=store.get(LK+"rate",1);if(!(RATE>=0.7&&RATE<=2))RATE=1;RATE=Math.round(RATE*10)/10;
 const P={queue:[],i:0,round:1,token:0,active:false};
 let VLO=null,VKO=null;
@@ -373,7 +375,7 @@ function showPlayer(){const el=$("#player");if(!P.active){el.hidden=true;documen
   el.hidden=false;document.body.classList.add("has-player");{const b=document.getElementById("ppause");if(b)pbtn(b,P.hold!=null?"▶ 계속":P.paused?"▶ 재개":"❙❙ 일시정지")}
   const cur=P.queue[Math.min(P.i,P.queue.length-1)]||{gi:0};const g0=P.queue[cur.gs]||cur,txt=esc(g0.text||"");
   /* RYU v12.58: like kor-app: icon · count · current sentence */
-  $("#pt").innerHTML=P.loading?"⏳ 소리 준비 중…":`<span class="pic">${SPK}</span>`+(()=>{try{const c=curBun();if(!(c&&B[c]))return "";/* v2.51b RYU: [5-02-15/23] big screens, [15/23] phone */const sb=Object.values(SUBS).find(x=>x.b.includes(c)),n=sb?sb.b.length:0,big=(typeof isBig==="function")&&isBig();return `[${big?c:c.split("-").pop()}${n?"/"+n:""}] `}catch(e){return ""}})()+(P.single||P.hold!=null?`∞ · ${P.k+1} · `:cur.rv?`복습 ${cur.ri+1}/${cur.rn} · ↻${(P.rk||0)+1} · `:`${cur.gi+1}/${P.ng} · ↻${P.k+1} · `)+`<span class="lo">${txt}</span>`}
+  $("#pt").innerHTML=P.loading?"⏳ 소리 준비 중…":`<span class="pic">${SPK}</span>`+(()=>{try{const c=curBun();if(!(c&&B[c]))return "";/* v2.51b RYU: [5-02-15/23] big screens, [15/23] phone */const sb=Object.values(SUBS).find(x=>x.b.includes(c)),n=sb?sb.b.length:0,big=(typeof isBig==="function")&&isBig();return `[${big?c:c.split("-").pop()}${n?"/"+n:""}] `}catch(e){return ""}})()+(P.single||P.hold!=null?((P.hold!=null?(P.holdInf?Infinity:repN(true)):P.eff)===Infinity?`∞ · ${P.k+1} · `:`↻${P.k+1} · `):cur.rv?`복습 ${cur.ri+1}/${cur.rn} · ↻${(P.rk||0)+1} · `:`${cur.gi+1}/${P.ng} · ↻${P.k+1} · `)+`<span class="lo">${txt}</span>`}
 function ttsWarn(){const n=$("#voiceNote");if(n)n.textContent="소리가 나지 않으면: 아이패드·아이폰의 무음 모드를 끄고 볼륨을 올린 뒤 🔊 버튼을 다시 눌러 주세요."}
 /* v2.33 RYU: only the 반복 button that is playing right now is shown inverted */
 function btnKey(b){const d=b.dataset;if(d.playbundle)return "pb"+(d.chain?"c":"");if(d.sayall){const h=b.closest(".entry");return "sa"+(h&&h.querySelector(".entry-head")?h.querySelector(".entry-head").id:"")}if(d.playsec)return "ps"+((b.closest(".pairs,.dlg")||{}).className||"");return ""}
@@ -388,12 +390,12 @@ function bundleItems(id){const sec=document.getElementById("bd-"+id),items=[];if
 function chainNext(){const sb=SUBS[S.sub];if(!sb)return stopPlay();const L=PARTS.flatMap(p=>p.subs.flatMap(x=>x.b)).filter(x=>!B[x].info),cur=S.bun[S.sub]||sb.b[0];const nx=L[(L.indexOf(cur)+1)%L.length];
   const ns=Object.values(SUBS).find(x=>x.b.includes(nx));S.part=ns.part;S.sub=ns.id;S.lastSub[ns.part]=ns.id;S.bun[ns.id]=nx;S.mode=S.mode==="cards"?"cards":"dlg";S.quiz=null;S.q="";$("#q").value="";save();render();window.scrollTo({top:0});const items=bundleItems(nx);if(!items.length)return stopPlay();play(items,true,2,true)}
 function play(items,follow,each,chain){if(!hasTTS||!items.length)return;let busy=false;try{busy=hasSS&&(speechSynthesis.speaking||speechSynthesis.pending)}catch(e){}
-  const single=items.length===1&&!items[0].pair;
+  const single=items.length===1&&!items[0].pair,eff=repN(single);
   /* RYU v12.55: Lao → Korean once, then Lao only for the remaining repeats (words and sentences) */
-  const groups=items.map(it=>{/* v2.56 RYU: 짝 문장 비교 = Lao only, left right left right … REP times per pair */if(it&&it.pair)return it.pair.map(x=>({...x}));const ko=it&&!it.ko&&koOf(it.id);if(!ko)return [{...it}];return (single||REP>=2)?[{...it},{text:ko,ko:1,id:it.id},{...it}]:[{...it},{text:ko,ko:1,id:it.id}]});
+  const groups=items.map(it=>{/* v2.56 RYU: 짝 문장 비교 = Lao only, left right left right … REP times per pair */if(it&&it.pair)return it.pair.map(x=>({...x}));const ko=it&&!it.ko&&koOf(it.id);if(!ko)return [{...it}];return eff>=2?[{...it},{text:ko,ko:1,id:it.id},{...it}]:[{...it},{text:ko,ko:1,id:it.id}]});
   const q=[];groups.forEach((g,gi)=>{const gs=q.length,kg=g.length>1&&g[1].ko;g.forEach(x=>{x.rs=kg&&g.length===3?gs+2:gs;x.kg=kg;x.gi=gi;x.gs=gs;x.ge=gs+g.length-1;q.push(x)})});
   /* v2.78 RYU: the Lao-only review pass after 단어공부 묶음 재생 (v2.1) is removed; K turns Korean off instead */
-  stopPlay();unlockAud();P.each=each||1;P.single=single;P.ng=groups.length;P.k=0;P.follow=!!follow;P.chain=!!chain&&!single;P.queue=q;P.i=0;P.rk=0;P.round=1;P.active=true;const tok=P.token;
+  stopPlay();unlockAud();P.each=each||1;P.single=single;P.eff=eff;P.ng=groups.length;P.k=0;P.follow=!!follow;P.chain=!!chain&&!single;P.queue=q;P.i=0;P.rk=0;P.round=1;P.active=true;const tok=P.token;
   if(busy){showPlayer();setTimeout(()=>nextPlay(tok),300)}else nextPlay(tok)}
 /* background playback: keep one audio element busy (silent gap clips instead of timers) + lock-screen controls */
 function setPaused(v){if(!P.active)return;P.paused=!!v;
@@ -437,9 +439,9 @@ function blobUrl(k){if(ABLOB[k])return Promise.resolve(ABLOB[k]);if(BLOBP[k])ret
   return BLOBP[k]=(APK&&APK.has(k)?APK.load(k).then(()=>ABLOB[k]||one()):one()).catch(e=>{delete BLOBP[k];throw e})}
 let LT=null;function loadStart(){clearTimeout(LT);LT=setTimeout(()=>{P.loading=true;showPlayer()},350)}
 function loadDone(){clearTimeout(LT);if(P.loading){P.loading=false;showPlayer()}}
-setTimeout(()=>{if(AUD){blobUrl("_gap150").catch(()=>{});blobUrl("_gap450").catch(()=>{});blobUrl("_gap900").catch(()=>{})}},1500);
-/* v2.76 RYU: the same sentence again = short pause only */
-function gapMs(it){const q=P.queue;if(P.i>=q.length||(q[P.i].rv&&q[P.i].rv0===P.i))return 900;let j=P.i;if(!SAYKO)while(j<q.length&&q[j].ko)j++;const n=q[j];return n&&!it.ko&&!n.ko&&n.text===it.text?150:450}
+setTimeout(()=>{if(AUD){blobUrl("_gap75").catch(()=>{});blobUrl("_gap225").catch(()=>{});blobUrl("_gap450").catch(()=>{})}},1500);
+/* v2.76 RYU: the same sentence again = short pause only; v1.3.0 RYU: every pause halved (was 150 / 450 / 900) */
+function gapMs(it){const q=P.queue;if(P.i>=q.length||(q[P.i].rv&&q[P.i].rv0===P.i))return 450;let j=P.i;if(!SAYKO)while(j<q.length&&q[j].ko)j++;const n=q[j];return n&&!it.ko&&!n.ko&&n.text===it.text?75:225}
 function gapThen(tok,ms){const a=aud();let fired=false;const fb=()=>{if(fired)return;fired=true;a.onended=a.onerror=null;setTimeout(()=>nextPlay(tok),ms)};
   if(tok!==P.token)return;a.onended=()=>{if(fired)return;fired=true;a.onended=a.onerror=null;nextPlay(tok)};a.onerror=fb;
   try{a.src=ABLOB["_gap"+ms]||(LANG.audio+"_gap"+ms+".mp3");a.playbackRate=1;a.defaultPlaybackRate=1;const pr=a.play();if(pr&&pr.catch)pr.catch(fb)}catch(e){fb()}}
@@ -452,7 +454,7 @@ function msMeta(it){if(!("mediaSession" in navigator))return;try{
     try{ms.setActionHandler("nexttrack",()=>{if(!P.active)return;const tok=P.token;try{aud().pause()}catch(e){}P.k=0;P.i++;nextPlay(tok)})}catch(e){}
     try{ms.setActionHandler("previoustrack",()=>{if(!P.active)return;const tok=P.token;try{aud().pause()}catch(e){}P.k=0;P.i=Math.max(0,P.i-1);nextPlay(tok)})}catch(e){}}
   navigator.mediaSession.playbackState="playing"}catch(e){}}
-/* single item: repeat forever. list: each item REP times, then next; after the last, start over */
+/* single item: REP times (∞ = until tapped again). list: each item REP times, then next; after the last, start over */
 /* tap one line while a list is playing: loop that line; the bottom "▶ 재생" button moves on to the next one */
 /* word cards while playing (RYU v2.5): the meaning side shows only while the Korean meaning is spoken; every Lao play shows the word side */
 function cardSync(it){const prev=P.cardKey;let key=null,flip=false;
@@ -465,15 +467,15 @@ function cardSync(it){const prev=P.cardKey;let key=null,flip=false;
 function holdMark(idx){document.querySelectorAll(".speak.hold").forEach(b=>b.classList.remove("hold"));try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(e){}
   const it=idx!=null&&P.queue[idx];const el=it&&document.getElementById(it.id);const b=el&&(el.querySelector(".card-foot [data-say]")||el.querySelector("[data-say]"));if(b)b.classList.add("hold")}
 function holdAt(idx){const tok=++P.token;try{aud().pause()}catch(e){}try{if(hasSS)speechSynthesis.cancel()}catch(e){}
-  P.paused=false;P._resume=null;P.hold=idx;P.i=idx;P.k=0;holdMark(idx);nextPlay(tok)}
+  P.paused=false;P._resume=null;P.hold=idx;P.holdInf=false;P.i=idx;P.k=0;holdMark(idx);nextPlay(tok)}
 function releaseHold(){const it=P.queue[P.hold];const tok=++P.token;try{aud().pause()}catch(e){}try{if(hasSS)speechSynthesis.cancel()}catch(e){}
   P.hold=null;holdMark(null);P.paused=false;P._resume=null;P.k=0;P.i=it?it.ge+1:P.i+1;nextPlay(tok)}
-function advQ(){if(P.hold!=null){P.i=P.hold;P.k++;return}const it=P.queue[P.i];if(!it){P.i++;return}/* v2.73 Enter released the loop: go on to the next item */if(P.rel){P.rel=0;P.k=0;P.i=it.ge+1;return}if(P.i<it.ge){P.i++;return}
-  if(it.rv){P.k=0;if(it.rvl&&(P.rk||0)<REP-1){P.rk=(P.rk||0)+1;P.i=it.rv0}else{if(it.rvl)P.rk=0;P.i++}return}
-  if(P.single||P.k<(it.kg?REP-2:REP-1)){P.k++;P.i=it.rs;return}P.k=0;P.i=it.ge+1}
+function advQ(){if(P.hold!=null){P.k++;/* v1.3.0 RYU: a tapped line repeats the chosen count, then the list goes on from the next one (Enter = no end) */if(!P.holdInf&&P.k>=repN(true)){const h=P.queue[P.hold];P.hold=null;holdMark(null);P.k=0;P.i=h?h.ge+1:P.i+1;return}P.i=P.hold;return}const it=P.queue[P.i];if(!it){P.i++;return}/* v2.73 Enter released the loop: go on to the next item */if(P.rel){P.rel=0;P.k=0;P.i=it.ge+1;return}if(P.i<it.ge){P.i++;return}
+  if(it.rv){P.k=0;if(it.rvl&&(P.rk||0)<P.eff-1){P.rk=(P.rk||0)+1;P.i=it.rv0}else{if(it.rvl)P.rk=0;P.i++}return}
+  if(P.k<(it.kg?P.eff-2:P.eff-1)){P.k++;P.i=it.rs;return}P.k=0;P.i=it.ge+1}
 function nextPlay(tok){
   if(tok!==P.token)return;if(P.paused){P._resume=()=>nextPlay(tok);return}
-  if(P.i>=P.queue.length){if(P.chain){chainNext();return}P.round++;P.i=0}
+  if(P.i>=P.queue.length){if(P.chain){chainNext();return}if(P.single){stopPlay();return}P.round++;P.i=0}
   const it=P.queue[P.i];if(it.ko&&!SAYKO){advQ();nextPlay(tok);return}cardSync(it);mark(it.id);showPlayer();
   if(AUD&&!it.noAud){const k=keyOf(it);if(k){const a=aud();let done=false;
     const fin=()=>{if(done||tok!==P.token)return;done=true;a.onended=a.onerror=null;advQ();gapThen(tok,gapMs(it))};
@@ -686,11 +688,11 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   /* v2.76 RYU: K (ㅏ) = Korean voice on/off, checkbox #koChk shows it */
   if(e.key==="k"||e.key==="K"||e.key==="ㅏ"){e.preventDefault();setSayKo(!SAYKO);return}
   /* ? = shortcut list (any key or click closes it) */
-  {const h=document.getElementById("kbhelp");if(h){h.remove();e.preventDefault();return}else if(e.key==="?"){e.preventDefault();const d=document.createElement("div");d.id="kbhelp";d.style.cssText="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35)";d.innerHTML='<div style="background:var(--sheet,#fff);color:var(--ink,#222);border-radius:16px;padding:18px 22px;max-width:92vw;max-height:88vh;overflow:auto;font-size:15px;line-height:1.75;box-shadow:0 10px 40px rgba(0,0,0,.3)"><b style="font-size:17px">키보드 단축키</b><table style="border-collapse:collapse;margin-top:8px">'+[["Space","묶음 재생 시작 · 일시정지 · 재개"],["C","연속 재생"],["G","묶음 재생"],["Esc","정지"],["← →","이전 · 다음 문장"],["< >  (, .)","이전 · 다음 묶음"],["Enter","지금 문장 무한 반복 켜기 · 끄기"],["1 ~ 5","반복 횟수"],["-  =","배속 느리게 · 빠르게"],["S W E","예문보기 · 단어공부 · 확인퀴즈"],["K","한국어 음성 켜기 · 끄기"],["?","이 목록 열기 · 닫기"]].map(r=>'<tr><td style="padding:1px 16px 1px 0;white-space:nowrap"><b>'+r[0]+'</b></td><td>'+r[1]+'</td></tr>').join("")+'</table></div>';d.addEventListener("click",()=>d.remove());document.body.appendChild(d);return}}
+  {const h=document.getElementById("kbhelp");if(h){h.remove();e.preventDefault();return}else if(e.key==="?"){e.preventDefault();const d=document.createElement("div");d.id="kbhelp";d.style.cssText="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35)";d.innerHTML='<div style="background:var(--sheet,#fff);color:var(--ink,#222);border-radius:16px;padding:18px 22px;max-width:92vw;max-height:88vh;overflow:auto;font-size:15px;line-height:1.75;box-shadow:0 10px 40px rgba(0,0,0,.3)"><b style="font-size:17px">키보드 단축키</b><table style="border-collapse:collapse;margin-top:8px">'+[["Space","묶음 재생 시작 · 일시정지 · 재개"],["C","연속 재생"],["G","묶음 재생"],["Esc","정지"],["← →","이전 · 다음 문장"],["< >  (, .)","이전 · 다음 묶음"],["Enter","지금 문장 무한 반복 켜기 · 끄기"],["1 ~ 5, 0","반복 횟수 (0 = ∞)"],["-  =","배속 느리게 · 빠르게"],["S W E","예문보기 · 단어공부 · 확인퀴즈"],["K","한국어 음성 켜기 · 끄기"],["?","이 목록 열기 · 닫기"]].map(r=>'<tr><td style="padding:1px 16px 1px 0;white-space:nowrap"><b>'+r[0]+'</b></td><td>'+r[1]+'</td></tr>').join("")+'</table></div>';d.addEventListener("click",()=>d.remove());document.body.appendChild(d);return}}
   /* C = 연속 재생, G = 묶음 재생 (again = stop), 1-5 = 횟수, ↑/↓ = 배속 */
   {const k=e.key.toLowerCase(),ctl=document.getElementById("controls");if(ctl&&!ctl.hidden&&!S.q.trim()){
     if(k==="c"||k==="ㅊ"||k==="g"||k==="ㅎ"){const b=document.querySelector(k==="c"||k==="ㅊ"?'#bact [data-playbundle][data-chain]':'#bact [data-playbundle]:not([data-chain])');if(b){e.preventDefault();b.click()}return}
-    if(/^[1-5]$/.test(e.key)){const r=document.getElementById("repSel");if(r){e.preventDefault();r.value=e.key;r.dispatchEvent(new Event("change",{bubbles:true}))}return}
+    if(/^[0-5]$/.test(e.key)){const r=document.getElementById("repSel");if(r){e.preventDefault();r.value=e.key;r.dispatchEvent(new Event("change",{bubbles:true}))}return}
     /* v2.74 RYU: speed = - and = (arrows up/down scroll the page again) */if(e.key==="-"||e.key==="_"||e.key==="="||e.key==="+"){const r=document.getElementById("rateSel");if(r){e.preventDefault();const j=Math.max(0,Math.min(r.options.length-1,r.selectedIndex+(e.key==="="||e.key==="+"?1:-1)));if(j!==r.selectedIndex){r.selectedIndex=j;r.dispatchEvent(new Event("change",{bubbles:true}))}}return}
     /* S W E = 예문보기 단어공부 확인퀴즈 (v4.15 RYU: jeyCampus·phasaKAO와 같게, 전에는 Q) */{const m={s:"m-dlg","ㄴ":"m-dlg",w:"m-cards","ㅈ":"m-cards",e:"m-quiz","ㄷ":"m-quiz"}[k];if(m){const b=document.getElementById(m);if(b){e.preventDefault();if(P.active)stopPlay();b.click()}return}}
     /* Space while nothing plays = 묶음 재생 */if((e.key===" "||e.code==="Space")&&!P.active&&tn!=="BUTTON"&&tn!=="A"){const b=document.querySelector('#bact [data-playbundle]:not([data-chain])');if(b){e.preventDefault();b.click()}return}}}
@@ -698,7 +700,7 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   if(e.key===" "||e.code==="Space"){e.preventDefault();if(P.hold!=null)releaseHold();else setPaused(!P.paused);showPlayer();return}
   if(e.key==="Escape"){e.preventDefault();stopPlay();return}
   /* v2.73 RYU: Enter = loop the current word/sentence without end (no cut, Lao only); Enter again = back to the normal repeat, going on from the next item */
-  if(e.key==="Enter"){e.preventDefault();if(P.single)return;if(P.hold!=null){P.hold=null;holdMark(null);P.rel=1;P.k=0}else{const q=P.queue,c=q[Math.min(P.i,q.length-1)];if(!c)return;const j=c.ko?q.findIndex(x=>x&&x.gi===c.gi&&!x.ko):P.i;if(j<0)return;P.rel=0;P.hold=j;P.k=0;holdMark(j)}showPlayer();return}
+  if(e.key==="Enter"){e.preventDefault();if(P.single)return;if(P.hold!=null){P.hold=null;holdMark(null);P.rel=1;P.k=0}else{const q=P.queue,c=q[Math.min(P.i,q.length-1)];if(!c)return;const j=c.ko?q.findIndex(x=>x&&x.gi===c.gi&&!x.ko):P.i;if(j<0)return;P.rel=0;P.hold=j;P.holdInf=true;P.k=0;holdMark(j)}showPlayer();return}
   if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();if(P.hold!=null)return;/* v4.22 RYU: while one sentence repeats, ← → go to the sentence before / after and repeat that one */if(P.single){const q0=P.queue&&P.queue[0],cur=q0&&q0.id&&document.getElementById(q0.id);if(!cur)return;const hs=[...document.querySelectorAll(".line[id],.card[id]")].filter(x=>x.offsetParent!==null&&x.querySelector("[data-say]")),i=hs.indexOf(cur),nx=hs[i+(e.key==="ArrowRight"?1:-1)];if(i>=0&&nx)nx.querySelector("[data-say]").click();return}const tok=P.token;try{aud().pause()}catch(_){}P.k=0;P.rel=0;{const q=P.queue,c=q[Math.min(P.i,q.length-1)]||{},R=e.key==="ArrowRight";let j=-1;if(c.gi!=null&&!c.rv){const g=c.gi+(R?1:-1);j=q.findIndex(x=>x&&!x.rv&&x.gi===g);if(j<0&&R){j=q.findIndex((x,ix)=>ix>P.i&&x&&x.gi!==c.gi);if(j<0)j=q.length}if(j<0&&!R)j=q.findIndex(x=>x&&x.gi===c.gi)}if(j<0)j=R?P.i+1:Math.max(0,P.i-1);P.i=j}if(P.paused)setPaused(false);nextPlay(tok)}});
 document.addEventListener("click",e=>{
   {const hx=e.target.closest(".dlg.h-lo .line .t1,.dlg.h-rd .line .t2,.dlg.h-ko .line .ko");if(hx){hx.classList.toggle("show");return}}
