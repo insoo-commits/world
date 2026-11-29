@@ -371,3 +371,13 @@ html.lc #intro.m:not(.w) .hero h1,html.lc #intro.m:not(.w) .hero .losub,html.lc 
 #intro .passbody .row .seg button{flex:1 1 0;min-width:0;padding-inline:4px}
 #intro .passbody .row .lab{min-width:0;word-break:keep-all;overflow-wrap:anywhere}
 #intro .passbody .sample{margin:6px 0 4px}
+/* RYU 2026-11-29: phone hero top: the greeting badge no longer touches the SpeakWorld name (space under the top bar), no second
+   app icon in it and no repeated language name (the pill and the line under the title already say it); the small name under
+   SpeakWorld stays readable over a bright photo */
+#intro.P .hero .top{margin-bottom:22px}
+#intro .hero .badge.lg{padding:4px 14px;font-size:.9em}
+#intro .hero .brand span{opacity:1;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+/* RYU 2026-11-29: "SpeakWorld" and "바로 쓰는 현지어" closer together, the two lines as tall as the icon and the language pill */
+#intro .hero .brand>div{line-height:1}
+#intro .hero .brand b{display:block;line-height:22px}
+#intro .hero .brand span{line-height:14px;margin-top:1px}
