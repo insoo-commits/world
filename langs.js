@@ -57,7 +57,7 @@ if (picked) put(cur);
 try { history.scrollRestoration = "manual"; } catch (e) {}
 function switchTo(c){ if (!ready(c) || c === cur) return; put(c);
   /* cover the page at once in the new language's colour while it restarts */
-  try { var v = document.createElement("div"); v.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:" + deepOf(c) + ";opacity:0;transition:opacity .18s"; document.body.appendChild(v); requestAnimationFrame(function(){ v.style.opacity = "1"; }); } catch (e) {} try { window.scrollTo(0, 0); } catch (e) {} try { sessionStorage.setItem("pl-intro", "open"); } catch (e) {}
+  try { var v = document.createElement("div"); v.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:" + deepOf(c) + ";opacity:0;transition:opacity .18s"; document.body.appendChild(v); requestAnimationFrame(function(){ v.style.opacity = "1"; }); } catch (e) {} try { window.scrollTo(0, 0); } catch (e) {} try { sessionStorage.setItem("pl-intro", "open"); sessionStorage.setItem("sw-fade", "1"); } catch (e) {}   // the new intro fades in (intro.js)
   /* RYU 2026-11-30 (language change was slow, JeyCampus is instant): before the restart, tell the service worker (sw.js) to open the
      page from the phone without waiting for the network, and to start downloading the new pack now; go on its answer, or after 150 ms */
   var gone = false, go = function(){ if (gone) return; gone = true; location.replace(location.pathname + location.search); };
