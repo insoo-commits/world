@@ -297,7 +297,9 @@ let RUN = 0;   // each play has its own number: a stopped play never wakes up an
 let playing = false, IA = null;
 function stopSample(){ RUN++; if (playing){ playing = false; try { IA && IA.pause(); } catch (e) {} } }
 function playClip(text, ko){ const me = RUN; return new Promise(res => { let k = null; try { k = keyOf({text, ko}); } catch (e) {} if (!k){ res(); return; }
-  blobUrl(k).then(u => { if (!playing || RUN !== me){ res(); return; } IA = IA || new Audio(); IA.src = u; IA.playbackRate = ko ? 1 : RATE; try { IA.preservesPitch = true; } catch (e) {}
+  blobUrl(k).then(u => { if (!playing || RUN !== me){ res(); return; } if (!IA){ IA = new Audio(); IA.preload = "auto"; IA.setAttribute("playsinline", ""); }
+    /* same as the app's own player: rate set as default too, pitch left alone (setting preservesPitch with rate ≥1.2 went silent on RYU's device, 2026-11-29) */
+    const r = ko ? 1 : RATE; IA.defaultPlaybackRate = r; IA.src = u; IA.defaultPlaybackRate = r; IA.playbackRate = r;
     IA.onended = IA.onerror = () => res(); const p = IA.play(); if (p && p.catch) p.catch(() => res()); }, () => res()); }); }
 async function sample(){
   if (playing){ stopSample(); render(); return; }
