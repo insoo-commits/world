@@ -381,3 +381,13 @@ html.lc #intro.m:not(.w) .hero h1,html.lc #intro.m:not(.w) .hero .losub,html.lc 
 #intro .hero .brand>div{line-height:1}
 #intro .hero .brand b{display:block;line-height:22px}
 #intro .hero .brand span{line-height:14px;margin-top:1px}
+/* RYU 2026-11-29: install box tidied: the cards line up with the text above them (the app's own .dls rule gave them an 8px
+   left margin), one button style for 방법 보기/설치/저장/받기, "설치됨" instead of a bare ✓, steps never leave one syllable alone */
+#intro .dls{margin:0;color:inherit}
+#intro .dl .go{min-width:60px;text-align:center;box-sizing:border-box;padding:9px 12px;border-radius:10px;background:var(--red);color:#fff;font-family:var(--ko)}
+#intro .dl .go.ok{background:var(--tint);color:var(--blue);font-weight:700}
+#intro .steps li>span{text-wrap:pretty}
+#intro.P .inst h2{font-size:1.28em;line-height:1.3}
+/* section heads on the phone: the title and its note on one line when they fit */
+#intro.P .sec>.sh>div{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:2px}
+#intro.P .sec>.sh>div>p{margin:0}

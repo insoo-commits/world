@@ -15,11 +15,11 @@ const x = {   /* words the same in every language; the language's own ones (hell
  s2:"공부 방법", s2n:"묶음마다 세 가지로 공부해요.", h3:[["예문보기","듣고 따라 말하기","main"],["단어공부","낱말카드·성조 색","happy"],["확인퀴즈","4지선다로 확인","think"]], h3k:["S","W","E"],
  inside:"메뉴",
  it:"SpeakWorld를 홈 화면에 설치", itn:"앱처럼 화면 가득 열리고, 음성을 저장하면 인터넷 없이도 들을 수 있어요. 앱스토어는 필요 없어요.", det:"지금 쓰는 기기",
- dlt:"내려받기", dla:"앱 설치", dlad:"홈 화면 아이콘으로 바로 열어요.", inst:"설치", seehow:"방법 보기",
+ dlt:"내려받기", dla:"앱 설치", dlad:"홈 화면에서 바로 열어요.", inst:"설치", seehow:"방법 보기",
  dlv:"음성 전체 저장", save:"저장",
  dlp:"사용 안내 포스터", dlpd:"A4 한 장. 주변에 소개해 주세요.", dl:"받기",
  qr:"휴대폰으로 열기", qrd:"휴대폰 카메라로 찍으면 바로 열려요.", copy:"복사", copied:"주소를 복사했어요",
- steps:{ios:["Safari로 이 페이지를 열어요.","아래쪽 공유 단추 {share} 를 눌러요.","아래로 내려 ‘홈 화면에 추가’를 골라요.","‘추가’를 누르면 홈 화면에 SpeakWorld가 생겨요."],
+ steps:{ios:["Safari로 이 페이지를 열어요.","아래쪽 공유 단추 {share} 를 눌러요.","아래로 내려 ‘홈 화면에 추가’를 골라요.","‘추가’를 누르면 홈 화면에 생겨요."],
   android:["아래 ‘설치’를 눌러요.","안 보이면 Chrome 메뉴 {dots} 에서 ‘앱 설치’를 골라요.","‘설치’를 누르고 홈 화면에서 SpeakWorld를 열어요."],
   ipad:["Safari로 이 페이지를 열어요.","오른쪽 위 공유 단추 {share} 를 눌러요.","‘홈 화면에 추가’ → ‘추가’를 눌러요."],
   chrome:["Chrome이나 Edge 주소창 끝의 설치 아이콘 {inst} 을 눌러요.","‘설치’를 누르면 SpeakWorld가 자기 창으로 열리고 바탕화면 바로가기가 생겨요."],
@@ -36,7 +36,7 @@ const ICON = {
  inst:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M12 8v6M9 11l3 3 3-3"/></svg>',
  dots:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',
  audio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg>',
- phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/></svg>',
+ phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18h3"/></svg>',
  pc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg>',
  globe:'<svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
  plane:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5 3 11l1.5-1.5 8 1 4-4.5c1-1 2.6-1.3 3.3-.6s.4 2.3-.6 3.3l-4.5 4 1 8L14 22l-2.5-7.5"/></svg>',
@@ -146,7 +146,7 @@ function detectChip(dev){ const name = {phone:{ios:"iPhone · Safari",android:"A
 function downloads(dev){ const ios = (dev === "phone" && os.phone === "ios") || (dev === "pad" && os.pad === "ipad") || (dev === "pc" && os.pc === "safari");
   const hasAudio = !WORLD && !!document.querySelector(".dlp a.dla");
   return `<div class="dls">
-   <div class="dl"><span class="ic"><img src="icon-192.png" alt=""></span><span class="tx"><b>${esc(x.dla)}</b><small>${esc(x.dlad)}</small></span>${standalone ? '<span class="go y">✓</span>' : `<button type="button" class="go y" data-act="${ios ? "how" : "install"}">${esc(ios ? x.seehow : x.inst)}</button>`}</div>
+   <div class="dl"><span class="ic"><img src="icon-192.png" alt=""></span><span class="tx"><b>${esc(x.dla)}</b><small>${esc(x.dlad)}</small></span>${standalone ? '<span class="go ok">✓ 설치됨</span>' : `<button type="button" class="go y" data-act="${ios ? "how" : "install"}">${esc(ios ? x.seehow : x.inst)}</button>`}</div>
    ${hasAudio ? `<div class="dl"><span class="ic">${ICON.audio}</span><span class="tx"><b>${esc(x.dlv)}</b><small>${esc(x.dlvd)}</small><small class="dlmsg" data-dlmsg></small></span><button type="button" class="go" data-act="audio">${esc(x.save)}</button></div>` : ""}
    ${LANG.poster && !WORLD ? `<div class="dl"><span class="ic"><img class="pst" src="${LANG.poster}" alt=""></span><span class="tx"><b>${esc(x.dlp)}</b><small>${esc(x.dlpd)}</small></span><a class="go" href="${LANG.poster}" download="SpeakWorld-poster.webp">${esc(x.dl)}</a></div>` : ""}
   </div>`; }
