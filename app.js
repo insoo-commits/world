@@ -931,7 +931,7 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
   const fmt=n=>n==null||n===""?"–":Number(n).toLocaleString("en-US");
   const sv=(t,at,tx)=>{const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);if(tx!=null)e.textContent=tx;return e};
   const svg=(w,h,kids)=>{const s=sv("svg",{viewBox:`0 0 ${w} ${h}`,class:"stsvg",role:"img"});kids.flat().forEach(k=>k&&s.appendChild(k));return s.outerHTML};
-  const card=(t,body,wide)=>`<section class="stcard${wide?" wide":""}"><h3>${t}</h3>${body}</section>`;
+  /* v1.3.6 RYU 2026-11-30: every card says it is this language's learners only */let CTAG=0;const card=(t,body,wide)=>`<section class="stcard${wide?" wide":""}"><h3>${t}${CTAG?`<small class="sttag" style="margin-left:6px;padding:1px 8px;border-radius:9px;font-size:11.5px;font-weight:600;vertical-align:1px;white-space:nowrap;background:color-mix(in srgb,var(--accent,#2E6BC4) 14%,transparent);color:var(--accent,#2E6BC4)">${esc(LANG.name)}</small>`:""}</h3>${body}</section>`;
   let CW=640;
   function timeChart(rows){const W=CW,H=Math.round(Math.min(240,Math.max(180,CW*.3))),L=34,Bm=26,T=12,n=rows.length||1,bw=(W-L-8)/n,mA=Math.max(1,...rows.map(r=>r[1])),mB=Math.max(1,...rows.map(r=>r[2])),y=(v,m)=>T+(H-T-Bm)*(1-v/m),k=[];
     for(let g=0;g<=4;g++){const v=Math.round(mA*g/4),yy=y(v,mA);k.push(sv("line",{x1:L,x2:W-4,y1:yy,y2:yy,class:"stgrid"}),sv("text",{x:L-6,y:yy+4,class:"stax","text-anchor":"end"},fmt(v)))}
@@ -944,7 +944,7 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
     k.push(sv("text",{x:100,y:100,class:"stdc","text-anchor":"middle"},fmt(tot)),sv("text",{x:100,y:122,class:"stax","text-anchor":"middle"},unit||"명"));
     return `<div class="stdnw">${svg(200,200,k)}<ul class="stdl">${rows.map((r,i)=>`<li><span class="sw" style="background:${PAL[i%PAL.length]}"></span>${esc(r[0])} <b>${Math.round(100*r[1]/tot)}%</b> (${fmt(r[1])})</li>`).join("")}</ul></div>`}
   function vbars(rows,color){const W=CW,H=160,Bm=24,T=16,n=rows.length,bw=(W-8)/n,m=Math.max(1,...rows.map(r=>r[1])),k=[];rows.forEach((r,i)=>{const hh=(H-Bm-T)*r[1]/m,x=4+i*bw;k.push(sv("rect",{x:x+bw*.12,y:H-Bm-hh,width:bw*.76,height:hh,rx:3,style:"fill:"+color}));if(r[1]&&n<=12)k.push(sv("text",{x:x+bw/2,y:H-Bm-hh-4,class:"stax","text-anchor":"middle"},fmt(r[1])));if(n<=12||i%3===0)k.push(sv("text",{x:x+bw/2,y:H-7,class:"stax","text-anchor":"middle"},r[0]))});return svg(W,H,k)}
-  function draw(box,d){CW=Math.max(280,Math.min(1000,(box.clientWidth||640)-30));const t=d.totals||{};
+  function draw(box,d){CTAG=d.tl===LANG.code;CW=Math.max(280,Math.min(1000,(box.clientWidth||640)-30));const t=d.totals||{};
     const pname={};PARTS.forEach((p,i)=>{pname[String(i+1)]=p.ko});
     /* v4.5: 시트에 다른 앱(복사해 온 시트) 기록이 섞여 있어도 이 앱 묶음·메뉴만 보여 줌 *//* v4.14: 구글 시트가 "1-01-01" 같은 묶음 번호를 날짜(2001-01-01)로 바꿔 저장해서, 통계가 "Mon Jan 01 2001 ..." 같은 글로 와요. 다시 묶음 번호로 되돌림 */
     const MON={Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12},p2=n=>String(n).padStart(2,"0");
