@@ -88,22 +88,24 @@ function worldCopy(){ const R = SWL.list.filter(l => l.ready), sum = k => lfmt(R
   <h1 class="wt">${esc(W.title)}</h1>
   <p class="losub">${esc(W.sub)}</p>
   <p class="lead">${esc(W.lead)}</p>
-  <div class="stats"><div><b>${R.length}</b><span>언어</span></div><div><b>${sum("b")}</b><span>${x.st[0]}</span></div><div><b>${sum("w")}</b><span>${x.st[1]}</span></div><div><b data-learners>${learners()}</b><span>${x.st[3]}</span></div></div>${vidBtn()}`; }
+  <div class="stats"><div><b>${R.length}</b><span>언어</span></div><div><b>${sum("b")}</b><span>${x.st[0]}</span></div><div><b>${sum("w")}</b><span>${x.st[1]}</span></div><div><b data-learners="a">${learners(true)}</b><span>${x.st[3]}</span></div></div>${vidBtn()}`; }
 function uses(){ return `<div class="uses">${W.use.map((u, i) => `<div class="use"><span class="ui">${[ICON.plane, ICON.hands, ICON.home][i]}</span><b>${esc(u[0])}</b><small>${esc(u[1])}</small></div>`).join("")}</div>`; }
 function heroCopy(){ if (WORLD) return worldCopy(); const c = counts(); return `
   <span class="badge lg"><span lang="${LANG.code}">${esc((SWL.get && SWL.get(LANG.code) || {}).greet || LANG.native)}</span></span>
   <h1 lang="${LANG.code}">${esc(LANG.title)}</h1>
   <p class="losub">${esc(x.losub)}</p>
   <p class="lead">${esc(x.lead)}</p>
-  <div class="stats">${c.slice(0, 3).map((n, i) => `<div><b>${esc(n)}</b><span>${x.st[i]}</span></div>`).join("")}<div><b data-learners>${learners()}</b><span>${x.st[3]}</span></div></div>${vidBtn()}`; }
+  <div class="stats">${c.slice(0, 3).map((n, i) => `<div><b>${esc(n)}</b><span>${x.st[i]}</span></div>`).join("")}<div><b data-learners="l">${learners()}</b><span>${x.st[3]}</span></div></div>${vidBtn()}`; }
 
 /* RYU 2026-11-28: "메뉴" out, "학습자" last = devices counted by the anonymous stats (same number as 도움말 > 통계), from the saved copy at once, then refreshed once per visit */
-let LRN = null, LRNF = false;
+/* v1.2.6 RYU 2026-11-29: a language's page counts only that language's learners (same as its 도움말 > 사용 통계); the world page counts all languages */
+const LRN = {}, LRNF = {};
 const lfmt = n => Number(n).toLocaleString("en-US");
-function learners(){ if (LRN == null){ try { const d = JSON.parse(localStorage.getItem(LK+"statspage") || "null"); if (d && d.totals && d.totals.devices) LRN = +d.totals.devices; } catch (e) {} getLearners(); } return LRN ? lfmt(LRN) : "–"; }
-function getLearners(){ if (LRNF) return; LRNF = true; try { if (typeof STATS_URL === "undefined" || !STATS_URL || !navigator.onLine) return;
-  fetch(STATS_URL + "?stats=1", {cache: "no-store"}).then(r => r.json()).then(d => { if (!d || !d.totals) return; try { localStorage.setItem(LK+"statspage", JSON.stringify(d)); } catch (e) {}
-    if (d.totals.devices){ LRN = +d.totals.devices; document.querySelectorAll("#intro [data-learners]").forEach(b => { b.textContent = lfmt(LRN); }); } }).catch(() => {}); } catch (e) {} }
+const lkey = all => all ? "speakworld-statsall" : LK+"statspage";
+function learners(all){ const k = all ? "a" : "l"; if (LRN[k] == null){ try { const d = JSON.parse(localStorage.getItem(lkey(all)) || "null"); if (d && d.totals && d.totals.devices) LRN[k] = +d.totals.devices; } catch (e) {} getLearners(all); } return LRN[k] ? lfmt(LRN[k]) : "–"; }
+function getLearners(all){ const k = all ? "a" : "l"; if (LRNF[k]) return; LRNF[k] = true; try { if (typeof STATS_URL === "undefined" || !STATS_URL || !navigator.onLine) return;
+  fetch(STATS_URL + "?stats=1" + (all ? "" : "&tl=" + LANG.code), {cache: "no-store"}).then(r => r.json()).then(d => { if (!d || !d.totals) return; try { localStorage.setItem(lkey(all), JSON.stringify(d)); } catch (e) {}
+    if (d.totals.devices){ LRN[k] = +d.totals.devices; document.querySelectorAll("#intro [data-learners" + (all ? "=a" : "=l") + "]").forEach(b => { b.textContent = lfmt(LRN[k]); }); } }).catch(() => {}); } catch (e) {} }
 function brand(){ return `<div class="brand"><img src="icon-192.png" alt=""><div><b>SpeakWorld</b><span>바로 쓰는 현지어</span></div></div>`; }
 /* SpeakWorld (RYU 2026-11-28, option C like JeyCampus): choose the language on this page. A ready language other than the
    current one starts the app again with its pack (langs.js switchTo); the others show "준비 중". From 9 languages: a search box. */
