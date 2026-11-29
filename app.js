@@ -574,6 +574,8 @@ function renderBundle(id){
   if(b.pr.length)h+=`<div class="pairs"><div class="sechd"><span class="sec">짝 문장 비교</span><button class="speak all" data-playsec="1" aria-label="전체 예문 듣기">${RPT}<span>예문 반복</span></button></div>${b.pr.map((p,pi)=>`<div class="pair">${lineHTML("n",null,p[0][0],p[0][1],p[0][2],`pr-${id}-${pi}-a`)}<span class="vs">↔</span>${lineHTML("n",null,p[1][0],p[1][1],p[1][2],`pr-${id}-${pi}-b`)}</div>`).join("")}</div>`;
   if(b.dl.length){const r0=b.dl[0][0];h+=`<div class="dlg${b.lis?["lo","rd","ko"].map(k=>S.lh&&S.lh[k]?" h-"+k:"").join(""):""}"><div class="sechd"><span class="sec">${b.lis?"듣기 본문":"짧은 대화"}</span>${b.lis?`<span class="lhide">${[["lo",LANG.short||LANG.name],["rd","독음"],["ko","뜻"]].map(([k,n])=>`<button class="ghost${S.lh&&S.lh[k]?" on":""}" data-lh="${k}" aria-pressed="${!!(S.lh&&S.lh[k])}">${n} 가리기</button>`).join("")}</span>`:""}<button class="speak all" data-playsec="1" aria-label="대화 전체 듣기">${RPT}<span>${b.lis?"본문 반복":"대화 반복"}</span></button></div>${b.dl.map((d,di)=>lineHTML(b.nar||(b.lis&&!d[0])?"n":d[0]===(b.lis?(b.dl.find(x=>x[0])||[])[0]:r0)?"g":"s",b.nar||!d[0]?null:d[0],d[1],d[2],d[3],`dl-${id}-${di}`)).join("")}</div>`}
   if(b.sm&&b.sm[0])h+=`<div class="dlg smb"><span class="sec">한 문장에 모아 읽기</span>${lineHTML("n",null,b.sm[0],b.sm[1],b.sm[2],`sm-${id}`)}</div>`;
+  /* v1.2.0 RYU: 확인 문제 (book questions) at the bottom of 예문보기, answers hidden until tapped */
+  if((b.qz||[]).length)h+=`<div class="box bq qzb"><h4>${b.lis?"내용 확인 문제":"확인 문제"}</h4><ol>${b.qz.map((q,qi)=>{const k=id+"-"+qi,r=S.reveal[k];return `<li>${laoWrap(q[0])} <button class="ghost" data-reveal="${k}">${r?"정답 가리기":"정답 보기"}</button>${r?`<span class="ans">${laoWrap(q[1])}</span>`:""}</li>`}).join("")}</ol></div>`;
   {const rl=relOf(id);if(rl.length){const big=isBig();h+=`<div class="box rel"><h4>관련 묶음</h4><ul>${rl.map(x=>{const L=BLAB[x]||[B[x].t,""];return `<li><button class="rjump" data-goto="${x}"><span class="rn">[${x}]</span> ${esc(L[0])}${L[1]?` <span class="lo rlo">(${esc(L[1])})</span>`:""}</button></li>`}).join("")}</ul></div>`}}
   /* v2.38 RYU: next-bundle button at the bottom (like the Korean app) */
   h+=nextRow(id);
@@ -633,9 +635,11 @@ function renderDict(){if(!S.dict||S.dict.key!==curBun()){newDict();S.dict.key=cu
    <div class="dans lo">${D.pick.map(j=>`<button class="dw lo" data-dback="${j}" ${D.done?"disabled":""}>${esc(D.ws[j])}</button>`).join("")||'<span class="dhint">여기에 문장이 만들어져요</span>'}</div>
    ${D.done?"":`<div class="dpool">${D.o.map(j=>D.pick.includes(j)?`<span class="dw gone lo">${esc(D.ws[j])}</span>`:`<button class="dw lo" data-dw="${j}" ${D.done?"disabled":""}>${esc(D.ws[j])}</button>`).join("")}</div>`}
    ${D.done?`<p class="feedback ${D.ok?"ok":"no"}">${D.ok?"정답이에요!":"아쉬워요. 정답은 아래 문장이에요."}</p><p class="dsol"><span class="lo">${esc(d[1])}</span><br><span class="t2">${esc(d[2])}</span> · ${esc(d[3])}</p><div class="row"><button class="primary" id="dnext">${D.i+1<D.L.length?"다음 문장":"결과 보기"}</button></div>`:`<div class="row"><button class="ghost" id="dclear">다시 놓기</button><button class="primary" id="dcheck" ${D.pick.length===D.ws.length?"":"disabled"}>확인</button></div>`}</div>`}
+/* v1.2.0 RYU 2026-11-29: the quiz tab is one quiz (no 복습·오답 노트; 확인 문제 moved under 예문보기); 듣기연습 also has 받아쓰기 */
 function renderQuiz(){
-  return `<div class="row"><div class="seg" role="group" aria-label="퀴즈 종류"><button data-qkind="auto" aria-pressed="${S.qkind==="auto"}">4지선다 퀴즈</button><button data-qkind="rev" aria-pressed="${S.qkind==="rev"}">복습 <small>${revKeys().length}</small></button><button data-qkind="book" aria-pressed="${S.qkind==="book"}">${isLis()?"내용 확인 문제":"책 확인 문제"}</button>${isLis()?`<button data-qkind="dict" aria-pressed="${S.qkind==="dict"}">받아쓰기</button>`:""}</div></div>
-  ${S.qkind==="dict"&&isLis()?renderDict():S.qkind==="auto"||S.qkind==="rev"?renderAutoQuiz():renderBookQuiz()}`;
+  if(S.qkind!=="auto"&&!(S.qkind==="dict"&&isLis()))S.qkind="auto";
+  return `${isLis()?`<div class="row"><div class="seg" role="group" aria-label="퀴즈 종류"><button data-qkind="auto" aria-pressed="${S.qkind==="auto"}">4지선다 퀴즈</button><button data-qkind="dict" aria-pressed="${S.qkind==="dict"}">받아쓰기</button></div></div>`:""}
+  ${S.qkind==="dict"?renderDict():renderAutoQuiz()}`;
 }
 /* v1.0.10 RYU: search ignores capitals (Halo, Сайн at the start of a sentence); languages in Latin letters (config wrap:false) also ignore accent marks (xin chao finds xin chào) */
 const fold=s=>{s=String(s||"").toLowerCase();return LANG.wrap===false?s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").normalize("NFC").replace(/\u0111/g,"d"):s};/* NFC again: Korean syllables stay whole */
@@ -723,7 +727,7 @@ document.addEventListener("click",e=>{
   if(t.dataset.reveal){S.reveal[t.dataset.reveal]=!S.reveal[t.dataset.reveal];render();return}
   /* v4.34 RYU: tapping a word card plays it like JeyCampus (Lao → Korean meaning with the card turning → Lao, again until tapped again); during bundle play it repeats that card */if(t.dataset.flip!==undefined&&hasTTS){const sb=t.closest(".card")&&t.closest(".card").querySelector(".card-foot [data-say]");if(sb){sb.click();return}}
   if(t.dataset.flip!==undefined){const k=t.dataset.flip;S.flipped[k]=!S.flipped[k];render();document.querySelector(`[data-flip="${CSS.escape(k)}"]`)?.focus();return}
-  if(t.dataset.opt!==undefined&&S.quiz){const Q=S.quiz;if(Q.picked!==null)return;Q.picked=+t.dataset.opt;const q=Q.qs[Q.i];if(q.opts[Q.picked]===q.answer){Q.score++;if(Q.rev&&q.key)Q.rm=!!WRONG[q.key]&&!STAR[q.key]}else if(q.key){WRONG[q.key]=1;store.set(LK+"wrong",WRONG)}render();return}
+  if(t.dataset.opt!==undefined&&S.quiz){const Q=S.quiz;if(Q.picked!==null)return;Q.picked=+t.dataset.opt;const q=Q.qs[Q.i];if(q.opts[Q.picked]===q.answer){Q.score++;if(Q.rev&&q.key)Q.rm=!!WRONG[q.key]&&!STAR[q.key]}render();return}
   /* v3.02 RYU: 별표 */  if(t.dataset.star){const k=t.dataset.star;if(STAR[k])delete STAR[k];else STAR[k]=1;store.set(LK+"star",STAR);t.classList.toggle("on",!!STAR[k]);t.textContent=STAR[k]?"★":"☆";t.setAttribute("aria-pressed",!!STAR[k]);return}
   /* v1.1.0 (RYU 2026-11-29, as JeyCampus v1.36): after a right answer in the review the learner chooses to take the word off the list or keep it; preselected = remove a wrong word, keep a ☆ word (as before); applied on Next */
   if(t.dataset.rvrm!==undefined&&S.quiz){S.quiz.rm=t.dataset.rvrm==="1";render();return}
@@ -982,7 +986,7 @@ function drawMine(){const box=document.getElementById("mine");if(!box)return;
    `<div class="mn mn-pr"><b>${pct}%</b><span>${n.toLocaleString()} / ${L.length.toLocaleString()} 묶음</span><small>내 진도</small><div class="mbar"><i style="width:${bar}%"></i></div></div>`+
    `<div class="mn mn-td"><b>${tl}묶음</b><span>오늘 공부${t.q?" · 퀴즈 "+t.q+"번":""}</span></div>`+
    (nx?`<button class="mn mn-nx" type="button" data-mine="next" data-id="${nx}"><small>다음 새 묶음</small><span>${esc(bname(nx))}</span><i aria-hidden="true">→</i>${ele("think","nxele")}</button>`:"")+
-   (rv?`<button class="mn mn-wb" type="button" data-mine="rev"><small>오답·별표 복습</small><span>${rv}단어</span><i aria-hidden="true">→</i></button>`:"")}
+   ""}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-mine]");if(!t)return;e.stopPropagation();if(P.active)stopPlay();
   if(t.dataset.mine==="next"){goto(t.dataset.id);window.scrollTo({top:0})}
   else{S.mode="quiz";S.qkind="rev";S.quiz=null;S.q="";$("#q").value="";save();render();const s=document.getElementById("sheet");if(s)s.scrollIntoView({block:"start"})}},true);
@@ -1008,7 +1012,7 @@ const _renderAutoQuiz=renderAutoQuiz;renderAutoQuiz=function(){const Q=S.quiz;
   const wq=q=>{const i=(q.key||"").indexOf("::"),bid=i>0?q.key.slice(0,i):"",w=bid&&B[bid]?B[bid].w.find(w=>w[0]===q.key.slice(i+2)):null;return w?[w[0],w[2],w[3]]:[q.answer,"",""]};
   return `${Q.rev?`<p class="qrev">오답·별표 복습 · 남은 단어 ${revKeys().length}개</p>`:""}<div class="qend"><div class="qringw"><svg viewBox="0 0 120 120" class="qring"><circle cx="60" cy="60" r="52" class="qr0"/><circle cx="60" cy="60" r="52" class="qr1${pct>=80?" hi":pct<50?" lo":""}" stroke-dasharray="${C*pct/100} ${C}" transform="rotate(-90 60 60)"/></svg><div class="qrt"><b>${pct}%</b><span>${R} / ${N}</span></div></div><p class="qmsg">${msg}</p>${ele(pct>=80?"happy":pct>=50?"think":"try","qele")}</div>`+
    (wrong.length?`<div class="qwrong"><h3>다시 볼 단어</h3>${wrong.map(q=>{const w=wq(q);return `<div class="qw"><span class="lo">${esc(w[0])}</span><span class="r">${esc(w[1])}</span><b>${esc(w[2])}</b></div>`}).join("")}</div>`:"")+
-   `<div class="row qbtns">${wrong.length&&wrong.length<N?`<button class="primary" type="button" data-qagain="1">틀린 것만 다시</button>`:""}${S.qkind!=="rev"&&revKeys().length?`<button class="ghost" type="button" data-qkind="rev">오답·별표 복습 ${revKeys().length}</button>`:""}<button class="${wrong.length&&wrong.length<N?"ghost":"primary"}" id="retry" type="button">새 문제 풀기</button></div>`};
+   `<div class="row qbtns">${wrong.length&&wrong.length<N?`<button class="primary" type="button" data-qagain="1">틀린 것만 다시</button>`:""}<button class="${wrong.length&&wrong.length<N?"ghost":"primary"}" id="retry" type="button">새 문제 풀기</button></div>`};
 document.addEventListener("click",e=>{const t=e.target.closest("[data-qagain]");if(!t||!S.quiz)return;e.stopPropagation();if(P.active)stopPlay();const Q=S.quiz;
   S.quiz={qs:Q.qs.filter(q=>q.got===false).map(q=>Object.assign({},q,{got:null,opts:shuffle(q.opts)})),i:0,score:0,picked:null,rev:Q.rev,again:1};render()},true);
 /* 오답 노트: 복습 탭 위에 단어 목록 (틀린 단어 + ☆), 하나씩 지울 수 있음 */
