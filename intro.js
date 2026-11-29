@@ -135,7 +135,7 @@ function pass(withCta){
   ${withCta ? `<div class="passcta">${cta()}</div>` : ""}
   <div class="passfoot">${esc(x.s1n)}</div>
  </div>`; }
-function how3(){ return `<div class="how3">${x.h3.map((h, i) => `<div class="hstep"><span class="k">${x.h3k[i]}</span><img src="img/ele/${h[2]}.webp" alt=""><b>${esc(h[0])}</b><small>${esc(h[1])}</small></div>`).join("")}</div>`; }
+function how3(){ return `<div class="how3">${x.h3.map((h, i) => `<div class="hstep"><span class="k">${x.h3k[i]}</span><img src="img/ele/${h[2]}.webp" alt=""><b>${esc(h[0])}</b><small>${h[1].indexOf("·") < 0 ? esc(h[1]) : esc(h[1]).split("·").map((t, j, a) => `<span class="hnw">${t}${j < a.length - 1 ? "·" : ""}</span>`).join("<wbr>")}</small></div>`).join("")}</div>`; }
 function menus(){ const tile = (m, i) => `<button type="button" class="mt${i >= LEARN ? " live" : ""}" data-area="${m[0]}"><span class="g${new RegExp("[" + LANG.chars + "]").test(m[1]) ? " lo" : ""}">${esc(m[1])}</span><span class="t"><b>${esc(m[2])}</b><small>${esc(m[3])}</small></span></button>`;
   return `<div class="menus"><div class="mgl">${esc(x.learn)}</div>${MENUS.slice(0, LEARN).map(tile).join("")}<div class="mgl">${esc(x.live)}</div>${MENUS.slice(LEARN).map((m, i) => tile(m, i + LEARN)).join("")}</div>`; }
 function osTabs(dev){ const o = dev === "phone" ? [["ios","iPhone"],["android","Android"]] : dev === "pad" ? [["ipad","iPad"],["atab","Android"]] : [["chrome","Chrome · Edge"],["safari","Mac Safari"]];
@@ -260,11 +260,15 @@ function render(){
   mirrorDl();
 }
 function toLangs(){ const c = box && box.querySelector("#ilangs"); if (c) c.scrollIntoView({block: "center"}); }
+/* RYU 2026-11-29: Safari 26 blurs the top edge once the page under the intro is scrolled (back from the main page the intro
+   had a blurred top, the first one not): the page goes to its top while the intro is open and back to where it was on close */
+let pageY = 0;
 function open(where){
   if (box){ if (where === "lang") toLangs(); return; }
   try { if (P.active) stopPlay(); } catch (e) {}
   box = document.createElement("div"); box.id = "intro"; box.lang = "ko"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "SpeakWorld");
   document.body.appendChild(box); document.documentElement.classList.add("introon"); document.documentElement.classList.remove("introwait");
+  pageY = window.scrollY || 0; if (pageY) top0();
   render(); if (where === "lang") toLangs();
   try { sessionStorage.setItem("pl-intro", "open"); } catch (e) {}   // a refresh keeps the intro
 }
@@ -272,6 +276,7 @@ function close(){
   stopSample();
   try { sessionStorage.setItem("pl-intro", "closed"); } catch (e) {}   // a refresh keeps the main screen
   if (box){ box.remove(); box = null; } document.documentElement.classList.remove("introon");
+  if (pageY){ try { window.scrollTo(0, pageY); } catch (e) {} pageY = 0; }
   /* RYU 2026-11-28: the sticky menu bar decided "show" while the page was hidden behind the intro (its menu row measured at 0);
      no scroll happens on close, so it stayed over the banner. Ask it to measure again now that the page is visible. */
   try { dispatchEvent(new Event("scroll")); requestAnimationFrame(() => dispatchEvent(new Event("scroll"))); } catch (e) {}
