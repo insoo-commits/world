@@ -267,12 +267,17 @@ function toLangs(){ const c = box && box.querySelector("#ilangs"); if (c) c.scro
 /* RYU 2026-11-29: Safari 26 blurs the top edge once the page under the intro is scrolled (back from the main page the intro
    had a blurred top, the first one not): the page goes to its top while the intro is open and back to where it was on close */
 let pageY = 0;
+function mainShow(){ const R = document.documentElement; if (!R.classList.contains("mainwait")) return; R.classList.remove("mainwait");
+  try { if (window.PL_RELAYOUT) window.PL_RELAYOUT(); } catch (e) {} }   // what measures the page runs again now that it is laid out (app.js)
 function open(where){
   if (box){ if (where === "lang") toLangs(); return; }
   try { if (P.active) stopPlay(); } catch (e) {}
   box = document.createElement("div"); box.id = "intro"; box.lang = "ko"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "SpeakWorld");
-  document.body.appendChild(box); document.documentElement.classList.add("introon"); document.documentElement.classList.remove("introwait");
   pageY = window.scrollY || 0; if (pageY) top0();
+  /* RYU 2026-11-30 (language change was slow): opened at the start, the page under the intro is not laid out yet (index.html mainwait);
+     that comes a moment after the intro is on the screen, or when it closes */
+  const R = document.documentElement; if (R.classList.contains("introwait")){ R.classList.add("mainwait"); requestAnimationFrame(() => setTimeout(mainShow, 400)); }
+  document.body.appendChild(box); document.documentElement.classList.add("introon"); document.documentElement.classList.remove("introwait");
   render(); if (where === "lang") toLangs();
   try { sessionStorage.setItem("pl-intro", "open"); } catch (e) {}   // a refresh keeps the intro
 }
@@ -280,6 +285,7 @@ function close(){
   stopSample();
   try { sessionStorage.setItem("pl-intro", "closed"); } catch (e) {}   // a refresh keeps the main screen
   if (box){ box.remove(); box = null; } document.documentElement.classList.remove("introon");
+  mainShow();
   if (pageY){ try { window.scrollTo(0, pageY); } catch (e) {} pageY = 0; }
   /* RYU 2026-11-28: the sticky menu bar decided "show" while the page was hidden behind the intro (its menu row measured at 0);
      no scroll happens on close, so it stayed over the banner. Ask it to measure again now that the page is visible. */

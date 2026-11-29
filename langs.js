@@ -57,7 +57,20 @@ if (picked) put(cur);
 try { history.scrollRestoration = "manual"; } catch (e) {}
 function switchTo(c){ if (!ready(c) || c === cur) return; put(c);
   /* cover the page at once in the new language's colour while it restarts */
-  try { var v = document.createElement("div"); v.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:" + deepOf(c) + ";opacity:0;transition:opacity .18s"; document.body.appendChild(v); requestAnimationFrame(function(){ v.style.opacity = "1"; }); } catch (e) {} try { window.scrollTo(0, 0); } catch (e) {} try { sessionStorage.setItem("pl-intro", "open"); } catch (e) {} location.replace(location.pathname + location.search); }
+  try { var v = document.createElement("div"); v.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:" + deepOf(c) + ";opacity:0;transition:opacity .18s"; document.body.appendChild(v); requestAnimationFrame(function(){ v.style.opacity = "1"; }); } catch (e) {} try { window.scrollTo(0, 0); } catch (e) {} try { sessionStorage.setItem("pl-intro", "open"); } catch (e) {}
+  /* RYU 2026-11-30 (language change was slow, JeyCampus is instant): before the restart, tell the service worker (sw.js) to open the
+     page from the phone without waiting for the network, and to start downloading the new pack now; go on its answer, or after 150 ms */
+  var gone = false, go = function(){ if (gone) return; gone = true; location.replace(location.pathname + location.search); };
+  if (!toSW("switch", c, go)) go(); else setTimeout(go, 150); }
+/* the pack files of a language as index.html asks for them (window.SWH: content versions, written by tools/cf-build.js) */
+function packOf(c){ var H = window.SWH; if (!H) return []; return ["config.js", "audio/index.js", "data.js", "lang.js"].filter(function(f){ return H[c + "/" + f]; }).map(function(f){ return "lang/" + c + "/" + f + "?v=" + H[c + "/" + f]; }); }
+function toSW(t, c, done){ try { var w = navigator.serviceWorker && navigator.serviceWorker.controller; if (!w) return false;
+  var ch = done && window.MessageChannel ? new MessageChannel() : null; if (ch) ch.port1.onmessage = function(){ done(); };
+  w.postMessage({t: t, pre: packOf(c)}, ch ? [ch.port2] : []); return true; } catch (e) { return false; } }
+/* a finger on another language in the list: its pack starts downloading before the tap ends (first time only; then it is on the phone) */
+var warmed = {};
+document.addEventListener("pointerdown", function(e){ var b = e.target.closest && e.target.closest("[data-lang]"), c = b && b.getAttribute("data-lang");
+  if (!c || c === cur || warmed[c] || !ready(c)) return; warmed[c] = 1; toSW("pre", c); }, true);
 /* a link to another language (#th/1-01-01) while this one is open: start again in that language */
 addEventListener("hashchange", function(){ var h = hashLang(); if (h && h !== cur){ put(h); location.reload(); } });
 
