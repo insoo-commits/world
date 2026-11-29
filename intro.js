@@ -102,9 +102,11 @@ function heroCopy(){ if (WORLD) return worldCopy(); const c = counts(); return `
 const LRN = {}, LRNF = {};
 const lfmt = n => Number(n).toLocaleString("en-US");
 const lkey = all => all ? "speakworld-statsall" : LK+"statspage";
-function learners(all){ const k = all ? "a" : "l"; if (LRN[k] == null){ try { const d = JSON.parse(localStorage.getItem(lkey(all)) || "null"); if (d && d.totals && d.totals.devices) LRN[k] = +d.totals.devices; } catch (e) {} getLearners(all); } return LRN[k] ? lfmt(LRN[k]) : "–"; }
+/* v1.3.1 RYU 2026-11-30: a saved copy counts only if it is this language's (d.tl); copies saved before v1.2.6 hold all languages (113) -> "–" until the answer comes */
+const mine = (d, all) => !!(d && d.totals && (all ? !d.tl : d.tl === LANG.code));
+function learners(all){ const k = all ? "a" : "l"; if (LRN[k] == null){ try { const d = JSON.parse(localStorage.getItem(lkey(all)) || "null"); if (mine(d, all) && d.totals.devices) LRN[k] = +d.totals.devices; } catch (e) {} getLearners(all); } return LRN[k] ? lfmt(LRN[k]) : "–"; }
 function getLearners(all){ const k = all ? "a" : "l"; if (LRNF[k]) return; LRNF[k] = true; try { if (typeof STATS_URL === "undefined" || !STATS_URL || !navigator.onLine) return;
-  fetch(STATS_URL + "?stats=1" + (all ? "" : "&tl=" + LANG.code), {cache: "no-store"}).then(r => r.json()).then(d => { if (!d || !d.totals) return; try { localStorage.setItem(lkey(all), JSON.stringify(d)); } catch (e) {}
+  fetch(STATS_URL + "?stats=1" + (all ? "" : "&tl=" + LANG.code), {cache: "no-store"}).then(r => r.json()).then(d => { if (!mine(d, all)) return; try { localStorage.setItem(lkey(all), JSON.stringify(d)); } catch (e) {}
     if (d.totals.devices){ LRN[k] = +d.totals.devices; document.querySelectorAll("#intro [data-learners" + (all ? "=a" : "=l") + "]").forEach(b => { b.textContent = lfmt(LRN[k]); }); } }).catch(() => {}); } catch (e) {} }
 function brand(){ return `<div class="brand"><img src="icon-192.png" alt=""><div><b>SpeakWorld</b><span>바로 쓰는 현지어</span></div></div>`; }
 /* SpeakWorld (RYU 2026-11-28, option C like JeyCampus): choose the language on this page. A ready language other than the
