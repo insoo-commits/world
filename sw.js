@@ -1,5 +1,5 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.3.3";
+const SHELL="speakworld-shell-v1.3.4";
 const LANGS=["lo","th","rw","sw","km","bn","vi","ne","id","mn"];/* language codes; saved clips of each language: IndexedDB "audio-<code>" */
 const JS="speakworld-js",STC="speakworld-static";/* STC: pictures, fonts, CSS, kept across versions (refreshed in the background) *//* versioned scripts (app.js?v=…, lang/<code>/data.js?v=…) live here, kept across versions, only the newest of each file kept */
 /* RYU 2026-11-29: a language's audio/index.js is kept when that language is first used, not all of them at install (1 MB at the first start) */
@@ -12,6 +12,19 @@ const aget=(c,k)=>ADB(c).then(db=>new Promise(res=>{const q=db.transaction("c").
 const aput=(c,k,v)=>ADB(c).then(db=>new Promise(res=>{const tx=db.transaction("c","readwrite");tx.objectStore("c").put(v,k);tx.oncomplete=()=>res(true);tx.onerror=tx.onabort=()=>res(false)})).catch(()=>false);
 const mp3=b=>new Response(b,{headers:{"Content-Type":"audio/mpeg","Content-Length":String(b.byteLength)}});
 
+/* RYU 2026-11-30 (language change was slow): keep one version of each versioned script */
+const keepJs=(c,url,r)=>c.put(url,r).then(()=>c.keys()).then(ks=>{const p=new URL(url).pathname;return Promise.all(ks.filter(q=>q.url!==url&&new URL(q.url).pathname===p).map(q=>c.delete(q)))});
+/* the page asks for a language's pack (lang/<code>/*.js?v=<hash>) before it restarts in it ({t:"switch"}) or when a language is
+   touched in the list ({t:"pre"}): the download starts at once and goes on while the page reloads; the reloaded page's request
+   waits for it (PRE) instead of downloading the same file again. FAST: the next page open comes from the phone (see fetch). */
+let FAST=0;const PRE={};
+const pre=url=>caches.open(JS).then(c=>c.match(url).then(m=>{if(m||PRE[url])return PRE[url];
+  return PRE[url]=fetch(url).then(r=>r.ok?keepJs(c,url,r):0).catch(()=>{}).then(()=>{delete PRE[url]})}));
+self.addEventListener("message",e=>{const d=e.data||{};if(d.t!=="switch"&&d.t!=="pre")return;
+  if(d.t==="switch")FAST=Date.now()+10000;
+  const L=(Array.isArray(d.pre)?d.pre:[]).filter(x=>typeof x==="string"&&/^lang\/[a-z]{2,3}\/[a-z/]+\.js\?v=[0-9a-f]+$/.test(x)).map(x=>new URL(x,self.registration.scope).href);
+  e.waitUntil(Promise.all(L.map(pre)));
+  if(e.ports&&e.ports[0])e.ports[0].postMessage(1)});
 self.addEventListener("install",e=>{e.waitUntil(caches.open(SHELL).then(c=>Promise.all(
   FILES.map(f=>fetch(new Request(f,{cache:"reload"})).then(r=>{if(r.ok)return c.put(f,r)}).catch(()=>{}))
   .concat(LANGS.flatMap(c=>["_gap75","_gap225","_gap450"].map(k=>fetch("lang/"+c+"/audio/"+k+".mp3",{cache:"reload"}).then(r=>r.ok?r.arrayBuffer().then(b=>aput(c,k,b)):0).catch(()=>{}))))
@@ -27,7 +40,7 @@ self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.me
   if(u.origin!==location.origin)return;
   // app.js?v=…, lang/<code>/*.js?v=…: the version in the URL never changes content, so cache first; downloaded once per version
   if(u.pathname.endsWith(".js")&&u.searchParams.has("v")){
-    e.respondWith(caches.open(JS).then(c=>c.match(e.request).then(m=>m||fetch(e.request).then(r=>{if(r.ok){const cl=r.clone();e.waitUntil(c.put(e.request,cl).then(()=>c.keys()).then(ks=>Promise.all(ks.filter(q=>q.url!==e.request.url&&new URL(q.url).pathname===u.pathname).map(q=>c.delete(q)))))}return r})
+    e.respondWith(caches.open(JS).then(c=>c.match(e.request).then(m=>m||(PRE[e.request.url]||Promise.resolve()).then(()=>c.match(e.request)).then(m=>m||fetch(e.request).then(r=>{if(r.ok){const cl=r.clone();e.waitUntil(keepJs(c,e.request.url,cl))}return r}))
       .catch(()=>c.match(e.request,{ignoreSearch:true}).then(m=>m||Response.error())))));return}
   // RYU 2026-11-29 (faster start): pictures, fonts and versioned CSS: the saved copy at once, refreshed quietly for next time
   if(e.request.mode!=="navigate"&&(/\.(woff2?|ttf|webp|jpe?g|png|svg|ico)$/.test(u.pathname)||(u.pathname.endsWith(".css")&&u.searchParams.has("v")))){
@@ -37,6 +50,10 @@ self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.me
   const key=e.request.mode==="navigate"?"index.html":e.request;
   const cached=()=>caches.open(SHELL).then(c=>c.match(key,{ignoreSearch:true}).then(m=>m||(e.request.mode==="navigate"?c.match("index.html"):null)));
   const net=fetch(e.request,{cache:"no-cache"}).then(r=>{if(r.ok){const cl=r.clone();e.waitUntil(caches.open(SHELL).then(c=>c.put(key,cl)))}return r});
+  /* RYU 2026-11-30 (language change was slow): the restart after a language change opens the page saved on the phone at once,
+     with no wait for the network (the page was fetched moments ago); the network copy is still saved for next time */
+  if(e.request.mode==="navigate"&&Date.now()<FAST){FAST=0;e.waitUntil(net.catch(()=>{}));
+    e.respondWith(cached().then(m=>m||net));return}
   e.respondWith(new Promise(res=>{let done=false;const go=r=>{if(!done&&r){done=true;res(r)}};
     const t=setTimeout(()=>cached().then(go),5000);
     net.then(r=>{clearTimeout(t);go(r)}).catch(()=>{clearTimeout(t);cached().then(m=>{go(m||Response.error())})})}))});

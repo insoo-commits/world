@@ -672,6 +672,9 @@ function render(){
   if(P.active&&P.queue[P.i])mark(P.queue[P.i].id);
   snapLater();
 }
+/* RYU 2026-11-30 (language change was slow): at the start the page under the intro is laid out only after the intro shows (index.html mainwait);
+   what measures the page (menu row scroll, notes, tone marks, card words, arrows, sticky bar) then runs again (intro.js mainShow) */
+window.PL_RELAYOUT=function(){try{showSelN=0;showSel($("#groups"),'[aria-pressed="true"]');showSel($("#subs"),'[aria-selected="true"]');if(S.mode==="cards")fitBig();else if(S.mode==="dlg"){fitNotes();placeTones()}}catch(e){}try{dispatchEvent(new Event("resize"))}catch(e){}};
 /* v14.13 launch snapshot: keep the last clean screen so the next launch can show it at once, before the 3 MB of data loads (index.html restores it) */
 let snapT=0;function snapSig(){return [S.part,S.sub,S.bun[S.sub]||"",S.mode,innerWidth].join("|")}
 function snapLater(){clearTimeout(snapT);snapT=setTimeout(function(){try{
