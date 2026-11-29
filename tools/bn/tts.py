@@ -16,7 +16,7 @@ async def one(j, sem):
             try:
                 with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as t: tmp = t.name
                 await edge_tts.Communicate(j["text"], j["voice"], proxy=proxy).save(tmp)
-                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", tmp, "-ac", "1", "-ar", "16000", "-b:a", "16k", os.path.join(out, j["file"])], check=True)
+                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", tmp, "-ac", "1", "-ar", "24000", "-b:a", "16k", os.path.join(out, j["file"])], check=True)
                 os.unlink(tmp); done += 1
                 if done % 100 == 0: print("done", done, "of", len(jobs), flush=True)
                 return

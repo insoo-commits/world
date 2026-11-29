@@ -4,7 +4,7 @@
      male   m_<akey>.mp3    : bn-BD-PradeepNeural (예문 2, every 2nd dialog line)
      Korean k_<akey(ko)>.mp3: the JeyCampus Korean clip of the same words (key "ko"+FNV("ko|"+cleanKo)), else ko-KR-SunHiNeural
    node tools/bn/voice.js index                   -> writes lang/bn/audio/index.js from the clips on disk
-   Clips are mono 16 kHz 16 kbps (ffmpeg), like the other packs. Making the TTS clips: tools/bn/tts.py with the plan. */
+   Clips are mono 24 kHz 16 kbps (ffmpeg), like the other packs. Making the TTS clips: tools/bn/tts.py with the plan. */
 const fs = require("fs"), path = require("path"), {execFileSync} = require("child_process");
 const root = path.join(__dirname, "../.."), AD = path.join(root, "lang/bn/audio");
 const fnv = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); };

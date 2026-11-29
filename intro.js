@@ -288,29 +288,32 @@ window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() =
 if (window.matchMedia) { const mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", () => { if (box && theme() === "auto") render(); }); }
 
 function setRep(v){ REP = +v; store.set(LK+"rep", REP); const e = document.getElementById("repSel"); if (e) e.value = String(REP); try { showPlayer(); } catch (x) {} }
-function setRate(v){ RATE = +v; store.set(LK+"rate", RATE); const e = document.getElementById("rateSel"); if (e) e.value = String(RATE); try { if (AEL && (RATE > FASTR) === (AEL === AELF)) AEL.playbackRate = RATE; } catch (x) {} }
+function setRate(v){ RATE = +v; store.set(LK+"rate", RATE); const e = document.getElementById("rateSel"); if (e) e.value = String(RATE); try { if (AEL) AEL.playbackRate = RATE; } catch (x) {} }
 function setPref(k, v){ PREF[k] = v; store.set(LK+"pref", PREF); applyPrefs(); }
 
 /* sample: the first line of 1-01-01 with the app's own recordings: Lao (repeat × at the chosen speed), the Korean meaning once after the first when 한국어 음성 is on */
 const [SAMPLE_LO, SAMPLE_RD, SAMPLE_KO] = I.sample;
 let RUN = 0;   // each play has its own number: a stopped play never wakes up and talks over a new one (RYU 2026-11-27, as JeyCampus v1.30.6)
-let playing = false, IA = null, IA0 = null, IAF = null;
+let playing = false, IA = null;
 function stopSample(){ RUN++; if (playing){ playing = false; try { IA && IA.pause(); } catch (e) {} } }
 function playClip(text, ko){ const me = RUN; return new Promise(res => { let k = null; try { k = keyOf({text, ko}); } catch (e) {} if (!k){ res(); return; }
-  blobUrl(k).then(u => { if (!playing || RUN !== me){ res(); return; } /* same as the app's own player (app.js aud): speeds above FASTR use a player the iPhone volume control never routes (silent there, RYU 2026-11-30) */
-    const r = ko ? 1 : RATE; IA = r > FASTR ? (IAF = IAF || mkAud(1)) : (IA0 = IA0 || mkAud(0)); IA.defaultPlaybackRate = r; IA.src = u; IA.defaultPlaybackRate = r; IA.playbackRate = r;
+  blobUrl(k).then(u => { if (!playing || RUN !== me){ res(); return; } if (!IA){ IA = new Audio(); IA.preload = "auto"; IA.setAttribute("playsinline", ""); }
+    /* same as the app's own player: rate set as default too, pitch left alone (setting preservesPitch with rate ≥1.2 went silent on RYU's device, 2026-11-29) */
+    const r = ko ? 1 : RATE; IA.defaultPlaybackRate = r; IA.src = u; IA.defaultPlaybackRate = r; IA.playbackRate = r;
     IA.onended = IA.onerror = () => res(); const p = IA.play(); if (p && p.catch) p.catch(() => res()); }, () => res()); }); }
+/* RYU 2026-11-30: play/stop only swaps the button icon; a full render made the phone intro jump */
+function sBtn(){ if (box) box.querySelectorAll('[data-act="sample"]').forEach(b => { b.innerHTML = playing ? ICON.stop : ICON.play; }); }
 async function sample(){
-  if (playing){ stopSample(); render(); return; }
+  if (playing){ stopSample(); sBtn(); return; }
   try { if (P.active) stopPlay(); } catch (e) {}
   const me = ++RUN, on = () => playing && RUN === me;
-  playing = true; render(); const n = +rep() || 1;
+  playing = true; sBtn(); const n = +rep() || 1;
   for (let i = 0; i < n && on(); i++){
     await playClip(SAMPLE_LO, false);
     if (i === 0 && voice() && on()) await playClip(SAMPLE_KO, true);
     if (on()) await new Promise(r => setTimeout(r, 350));
   }
-  if (RUN === me){ playing = false; render(); }
+  if (RUN === me){ playing = false; sBtn(); }
 }
 function toast(msg){ if (!box) return; const el = document.createElement("div"); el.className = "toast"; el.textContent = msg; box.appendChild(el); setTimeout(() => el.remove(), 2200); }
 /* the app's own "음성 mp3 내려받기" link does the work; its progress text is copied here */
