@@ -255,7 +255,7 @@ function render(){
   const d = devOf(), y = box.scrollTop;
   box.className = "m " + (d === "phone" ? "P" : d === "pad" ? "T" : "D") + (isDark() ? " dk" : "") + (WORLD ? " w" : "");
   box.style.setProperty("--fz", fz());
-  box.innerHTML = '<div class="wrapin">' + (WORLD ? (d === "phone" ? wPhone() : d === "pad" ? wPad() : wPc()) : (d === "phone" ? phone() : d === "pad" ? pad() : pc())) + "</div>";
+  box.innerHTML = '<div class="edge" aria-hidden="true"></div><div class="wrapin">' + (WORLD ? (d === "phone" ? wPhone() : d === "pad" ? wPad() : wPc()) : (d === "phone" ? phone() : d === "pad" ? pad() : pc())) + "</div>";
   box.scrollTop = d === curDev ? y : 0; curDev = d;
   mirrorDl();
 }

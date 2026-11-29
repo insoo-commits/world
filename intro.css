@@ -391,3 +391,5 @@ html.lc #intro.m:not(.w) .hero h1,html.lc #intro.m:not(.w) .hero .losub,html.lc 
 /* section heads on the phone: the title and its note on one line when they fit */
 #intro.P .sec>.sh>div{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:2px}
 #intro.P .sec>.sh>div>p{margin:0}
+/* the intro's top-edge strip (see #edge in index.html), in the hero's dark colour */
+#intro .edge{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 1px);background:var(--deep);z-index:30;pointer-events:none}
