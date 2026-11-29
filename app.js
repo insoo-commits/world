@@ -575,7 +575,8 @@ function renderBundle(id){
   if(b.dl.length){const r0=b.dl[0][0];h+=`<div class="dlg${b.lis?["lo","rd","ko"].map(k=>S.lh&&S.lh[k]?" h-"+k:"").join(""):""}"><div class="sechd"><span class="sec">${b.lis?"듣기 본문":"짧은 대화"}</span>${b.lis?`<span class="lhide">${[["lo",LANG.short||LANG.name],["rd","독음"],["ko","뜻"]].map(([k,n])=>`<button class="ghost${S.lh&&S.lh[k]?" on":""}" data-lh="${k}" aria-pressed="${!!(S.lh&&S.lh[k])}">${n} 가리기</button>`).join("")}</span>`:""}<button class="speak all" data-playsec="1" aria-label="대화 전체 듣기">${RPT}<span>${b.lis?"본문 반복":"대화 반복"}</span></button></div>${b.dl.map((d,di)=>lineHTML(b.nar||(b.lis&&!d[0])?"n":d[0]===(b.lis?(b.dl.find(x=>x[0])||[])[0]:r0)?"g":"s",b.nar||!d[0]?null:d[0],d[1],d[2],d[3],`dl-${id}-${di}`)).join("")}</div>`}
   if(b.sm&&b.sm[0])h+=`<div class="dlg smb"><span class="sec">한 문장에 모아 읽기</span>${lineHTML("n",null,b.sm[0],b.sm[1],b.sm[2],`sm-${id}`)}</div>`;
   /* v1.2.0 RYU: 확인 문제 (book questions) at the bottom of 예문보기, answers hidden until tapped */
-  if((b.qz||[]).length)h+=`<div class="box bq qzb"><h4>${b.lis?"내용 확인 문제":"확인 문제"}</h4><ol>${b.qz.map((q,qi)=>{const k=id+"-"+qi,r=S.reveal[k];return `<li>${laoWrap(q[0])} <button class="ghost" data-reveal="${k}">${r?"정답 가리기":"정답 보기"}</button>${r?`<span class="ans">${laoWrap(q[1])}</span>`:""}</li>`}).join("")}</ol></div>`;
+  /* v1.2.5 RYU 2026-11-30 (확인 문제 통일, same as JeyCampus·PhasaKAO): one card row per question, number dot, 정답 보기 always at the right end, answer in green beside it */
+  if((b.qz||[]).length)h+=`<div class="qzb"><div class="qhd">${b.lis?"내용 확인 문제":"확인 문제"}</div>${b.qz.map((q,qi)=>qaRow(id+"-"+qi,q,qi)).join("")}</div>`;
   {const rl=relOf(id);if(rl.length){const big=isBig();h+=`<div class="box rel"><h4>관련 묶음</h4><ul>${rl.map(x=>{const L=BLAB[x]||[B[x].t,""];return `<li><button class="rjump" data-goto="${x}"><span class="rn">[${x}]</span> ${esc(L[0])}${L[1]?` <span class="lo rlo">(${esc(L[1])})</span>`:""}</button></li>`}).join("")}</ul></div>`}}
   /* v2.38 RYU: next-bundle button at the bottom (like the Korean app) */
   h+=nextRow(id);
@@ -616,9 +617,11 @@ function renderAutoQuiz(){
    <p class="feedback ${done?(ok?"ok":"no"):""}${done&&ok&&Q.rev&&q.key?" rvhide":""}">${done?(ok?"정답이에요!":`정답은 '${esc(q.answer)}'입니다.`):""}${done&&q.listen?` <span class="sub-ko">(독음: ${esc(q.rd)})</span>`:""}</p>
    ${done?`<div class="row"><button class="primary" id="next">${Q.i+1<Q.qs.length?"다음 문제":"결과 보기"}</button>${spkBtn(q.say,q.rd,"듣기")}</div>`:""}</div>`;
 }
+/* v1.2.5: one 확인 문제 row; quoted words (‘ ’ " " or ' ') show bold in the app colour with ‘ ’ marks; the stored text is not changed */
+function qfmt(t){let o="",i=0;String(t).replace(/(^|[\s(])(?:‘([^’]+)’|“([^”]+)”|"([^"]+)"|'([^']+)')(?=[가-힣\s?.,)]|$)/g,(m,p,a,b,c,d,off)=>{o+=laoWrap(t.slice(i,off)+p)+"‘<b class=\"qk\">"+laoWrap(a||b||c||d)+"</b>’";i=off+m.length;return m});return o+laoWrap(t.slice(i))}
+function qaRow(k,q,qi){const r=S.reveal[k];return `<div class="qa"><div class="qq"><span class="qn">${qi+1}</span><span class="qt">${qfmt(q[0])}</span></div><div class="qr">${r?`<span class="ans">${laoWrap(q[1])}</span>`:""}<button class="ghost" data-reveal="${k}" aria-expanded="${!!r}">${r?"정답 가리기":"정답 보기"}</button></div></div>`}
 function renderBookQuiz(){
-  return scopeB().map(id=>`<div class="bq">${bhead(id,false)}<ol>${B[id].qz.map((q,qi)=>{const k=id+"-"+qi,r=S.reveal[k];
-    return `<li>${laoWrap(q[0])} <button class="ghost" data-reveal="${k}">${r?"정답 가리기":"정답 보기"}</button>${r?`<span class="ans">${laoWrap(q[1])}</span>`:""}</li>`}).join("")}</ol></div>`).join("");
+  return scopeB().map(id=>`<div class="bq qzb">${bhead(id,false)}${B[id].qz.map((q,qi)=>qaRow(id+"-"+qi,q,qi)).join("")}</div>`).join("");
 }
 /* v3.01 RYU: 듣기연습 받아쓰기 = listen to a sentence, then tap its words in order */
 const isLis=()=>scopeB().every(id=>B[id]&&B[id].lis);
