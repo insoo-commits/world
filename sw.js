@@ -1,5 +1,5 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.0.9",AUD="lao-audio-v2";/* AUD: PhasaLAO-era audio cache name, only deleted here */
+const SHELL="speakworld-shell-v1.0.10";
 const LANGS=["lo","th","rw","sw","km","bn","vi","ne","id","mn"];/* language codes; saved clips of each language: IndexedDB "audio-<code>" */
 const JS="speakworld-js",STC="speakworld-static";/* STC: pictures, fonts, CSS, kept across versions (refreshed in the background) *//* versioned scripts (app.js?v=…, lang/<code>/data.js?v=…) live here, kept across versions, only the newest of each file kept */
 /* RYU 2026-11-29: a language's audio/index.js is kept when that language is first used, not all of them at install (1 MB at the first start) */
@@ -16,15 +16,14 @@ self.addEventListener("install",e=>{e.waitUntil(caches.open(SHELL).then(c=>Promi
   FILES.map(f=>fetch(new Request(f,{cache:"reload"})).then(r=>{if(r.ok)return c.put(f,r)}).catch(()=>{}))
   .concat(LANGS.flatMap(c=>["_gap150","_gap450","_gap900"].map(k=>fetch("lang/"+c+"/audio/"+k+".mp3",{cache:"reload"}).then(r=>r.ok?r.arrayBuffer().then(b=>aput(c,k,b)):0).catch(()=>{}))))
 )).then(()=>self.skipWaiting()))});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>(k.startsWith("speakworld-shell-")&&k!==SHELL)||(k.startsWith("lao-audio-")&&k!==AUD)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("speakworld-shell-")&&k!==SHELL).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET")return;
   if(u.pathname.includes("/audio/p/"))return;/* v3.44 bundle packs (Cloudflare copy): the app keeps them in IndexedDB itself */
   const am=/\/lang\/([a-z]+)\/audio\/[^/]+\.mp3$/.exec(u.pathname);
   if(am){const c=am[1],v=u.searchParams.get("v"),k=u.pathname.split("/").pop().slice(0,-4)+(v?"@"+v:"");
     e.respondWith(aget(c,k).then(b=>{if(b)return mp3(b);
       return fetch(e.request).then(r=>{if(r.ok){const cl=r.clone();e.waitUntil(cl.arrayBuffer().then(b=>aput(c,k,b)).catch(()=>{}))}return r})
-        // offline and not in IndexedDB yet: last try the old audio cache (only until the page has moved it over)
-        .catch(()=>caches.has(AUD).then(h=>h?caches.open(AUD).then(c=>c.match("audio/"+k+".mp3")):null).then(m=>m||Response.error()))}));return}
+        .catch(()=>Response.error())}));return}
   if(u.origin!==location.origin)return;
   // app.js?v=…, lang/<code>/*.js?v=…: the version in the URL never changes content, so cache first; downloaded once per version
   if(u.pathname.endsWith(".js")&&u.searchParams.has("v")){
