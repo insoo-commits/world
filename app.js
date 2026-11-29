@@ -613,12 +613,14 @@ function renderAutoQuiz(){
   if(Q.i>=Q.qs.length){const r=Q.score/Q.qs.length;
     return `<div class="result"><span class="q-type">RESULT</span><span class="score">${Q.score} / ${Q.qs.length}</span><p style="margin:0">${r===1?"완벽해요! 다음 묶음으로 넘어가 보세요.":r>=.6?"잘했어요. 틀린 단어는 문장 연습으로 복습해 보세요.":"단어 카드와 문장 연습을 먼저 복습해 보세요."}</p><button class="primary" id="retry">새 문제 풀기</button></div>`}
   const q=Q.qs[Q.i],done=Q.picked!==null,ok=done&&q.opts[Q.picked]===q.answer;
-  return `<div class="quiz"><div class="q-top"><span class="q-type">${q.type}</span><span>${Q.i+1} / ${Q.qs.length} · 맞힌 개수 ${Q.score}</span></div>
-   <p class="q-text">${q.html}</p>
+  /* v1.3.3 RYU (as JeyCampus): the word first, then "뜻 고르기 · 1 / 4" under it, then the speaker in the middle (뜻 고르기: from the start; others: after the answer, so it does not give the answer away) */
+  return `<div class="quiz"><p class="q-text">${q.html}</p>
+   <div class="q-top q-under"><span>${q.type} · ${Q.i+1} / ${Q.qs.length} · 맞힌 개수 ${Q.score}</span></div>
+   ${q.type==="뜻 고르기"||done?`<div class="row q-spk">${spkBtn(q.say,q.rd,"듣기")}</div>`:""}
    <div class="opts">${q.opts.map((o,j)=>{let c="";if(done){if(o===q.answer)c=" right";else if(j===Q.picked)c=" wrong"}return `<button class="opt${q.lo?" lo":""}${c}" data-opt="${j}" ${done?"disabled":""}>${esc(o)}</button>`}).join("")}</div>
    ${done&&ok&&Q.rev&&q.key?`<div class="rvkeep"><span class="rvok">정답이에요!</span><div class="rvseg" role="group" aria-label="복습 목록"><button type="button" data-rvrm="1" class="${Q.rm?"on":""}" aria-pressed="${!!Q.rm}">목록에서 빼기</button><button type="button" data-rvrm="0" class="${Q.rm?"":"on"}" aria-pressed="${!Q.rm}">목록에 남기기</button></div></div>`:""}
    <p class="feedback ${done?(ok?"ok":"no"):""}${done&&ok&&Q.rev&&q.key?" rvhide":""}">${done?(ok?"정답이에요!":`정답은 '${esc(q.answer)}'입니다.`):""}${done&&q.listen?` <span class="sub-ko">(독음: ${esc(q.rd)})</span>`:""}</p>
-   ${done?`<div class="row"><button class="primary" id="next">${Q.i+1<Q.qs.length?"다음 문제":"결과 보기"}</button>${spkBtn(q.say,q.rd,"듣기")}</div>`:""}</div>`;
+   ${done?`<div class="row"><button class="primary" id="next">${Q.i+1<Q.qs.length?"다음 문제":"결과 보기"}</button></div>`:""}</div>`;
 }
 /* v1.2.5: one 확인 문제 row; quoted words (‘ ’ " " or ' ') show bold in the app colour with ‘ ’ marks; the stored text is not changed */
 function qfmt(t){let o="",i=0;String(t).replace(/(^|[\s(])(?:‘([^’]+)’|“([^”]+)”|"([^"]+)"|'([^']+)')(?=[가-힣\s?.,)]|$)/g,(m,p,a,b,c,d,off)=>{o+=laoWrap(t.slice(i,off)+p)+"‘<b class=\"qk\">"+laoWrap(a||b||c||d)+"</b>’";i=off+m.length;return m});return o+laoWrap(t.slice(i))}
