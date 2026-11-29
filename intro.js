@@ -128,11 +128,11 @@ function pass(withCta){
   <div class="passhead"><span class="ph"><img src="img/ele/main.webp" alt=""></span><div><div class="pt">SPEAKWORLD PASS</div><div class="pn">${esc(x.pass)}<small class="lo">${LO.pass}</small></div></div><div class="pid">KOR · <span class="lo">${esc((SWL.get(LANG.code) || {}).tile || "")}</span><br>${new Date().getFullYear()}</div></div>
   <div class="scarf"></div>
   <div class="passbody">
-   <div class="row"><div class="lab">${esc(x.rep)}<small>몇 번 들을지</small></div>${seg("rep", [1,2,3,4,5].map(n => [n, n + "회"]), rep())}</div>
+   <div class="row"><div class="lab">${esc(x.rep)}<small>몇 번 들을지</small></div>${seg("rep", [1,2,3,4,5,0].map(n => [n, n ? n + "회" : "∞"]), rep())}</div>
    <div class="row full"><div class="rate"><div class="lab">${esc(x.spd)}<small>느리게 · 빠르게</small></div><div class="rtrack"><input type="range" min="0.7" max="2" step="0.1" value="${rate()}" data-rate aria-label="${esc(x.spd)}"><div class="ticks" aria-hidden="true">${[0.7, 1, 1.5, 2].map(v => `<span style="left:${((v - 0.7) / 1.3 * 100).toFixed(2)}%">${v.toFixed(1)}</span>`).join("")}</div></div><output>×${(+rate()).toFixed(1)}</output></div></div>
    <div class="row full">${window.AVOL && AVOL.row ? AVOL.row(x.vol) : ""}</div>
    <div class="row vc"><div class="lab">${esc(x.voice)}<small>${esc(x.voiceN)}</small></div><button type="button" class="sw${voice() ? " on" : ""}" data-voice role="switch" aria-checked="${voice()}" aria-label="${esc(x.voice)}"></button></div>
-   <div class="sample"><button type="button" class="play" data-act="sample" aria-label="${esc(x.listen)}">${playing ? ICON.stop : ICON.play}</button><div><div class="s1 lo">${esc(SAMPLE_LO)}</div><div class="s2">${esc(SAMPLE_RD)} · ${esc(SAMPLE_KO)}</div></div><div class="s3">${rep()}회 · ×${(+rate()).toFixed(1)}<br>${esc(x.listen)}</div></div>
+   <div class="sample"><button type="button" class="play" data-act="sample" aria-label="${esc(x.listen)}">${playing ? ICON.stop : ICON.play}</button><div><div class="s1 lo">${esc(SAMPLE_LO)}</div><div class="s2">${esc(SAMPLE_RD)} · ${esc(SAMPLE_KO)}</div></div><div class="s3">${+rep() ? rep() + "회" : "∞"} · ×${(+rate()).toFixed(1)}<br>${esc(x.listen)}</div></div>
    <div class="row"><div class="lab">${esc(x.theme)}<small>밝기</small></div>${seg("theme", [["auto", x.th[0]], ["light", x.th[1]], ["dark", x.th[2]]], theme(), "txt")}</div>
    <div class="row"><div class="lab">${esc(x.fz)}<small>읽기 편하게</small></div>${seg("fz", [[0.9, "A−"], [1, "A"], [1.15, "A+"], [1.3, "A++"]], fz())}</div>
   </div>
@@ -309,11 +309,11 @@ async function sample(){
   if (playing){ stopSample(); sBtn(); return; }
   try { if (P.active) stopPlay(); } catch (e) {}
   const me = ++RUN, on = () => playing && RUN === me;
-  playing = true; sBtn(); const n = +rep() || 1;
+  playing = true; sBtn(); const n = +rep() || Infinity;   /* v1.3.1 RYU: 0 = ∞, until stopped (v1.3.2) */
   for (let i = 0; i < n && on(); i++){
     await playClip(SAMPLE_LO, false);
     if (i === 0 && voice() && on()) await playClip(SAMPLE_KO, true);
-    if (on()) await new Promise(r => setTimeout(r, 350));
+    if (on()) await new Promise(r => setTimeout(r, 175));   /* v1.3.0 RYU: pause halved */
   }
   if (RUN === me){ playing = false; sBtn(); }
 }
