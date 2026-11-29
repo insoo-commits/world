@@ -43,7 +43,11 @@ var put = function(c){ try { localStorage.setItem(KEY, c); localStorage.setItem(
 var ready = function(c){ return !!(by[c] && by[c].ready); };
 var hashLang = function(){ var m = /^#([a-z]{2,3})\//.exec(location.hash); return m && ready(m[1]) ? m[1] : null; };
 /* which language: the address (#th/1-01-01) > the last one used > the first ready one (the intro lets the learner change it) */
-var cur = hashLang() || (ready(get()) ? get() : LANGS.filter(function(l){ return l.ready; })[0].code);
+/* RYU 2026-11-29 (faster first start): before a language is chosen, the pack loaded behind the world screen is the smallest
+   ready one (fewest words), not Lao (4 MB); picking it then needs no restart */
+var lightest = function(){ var R = LANGS.filter(function(l){ return l.ready; }), n = function(l){ return +String(l.w || 0).replace(/,/g, "") || 1e9; };
+  return R.reduce(function(a, l){ return n(l) < n(a) ? l : a; }, R[0]).code; };
+var cur = hashLang() || (ready(get()) ? get() : lightest());
 /* RYU 2026-11-28: until a language is chosen, the intro shows the world (SpeakWorld title, world map, all languages); the
    first ready pack still loads behind it. Chosen = a link with a language, or one saved before. */
 var picked = !!hashLang() || ready(get());
