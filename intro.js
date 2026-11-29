@@ -278,6 +278,8 @@ function open(where){
      that comes a moment after the intro is on the screen, or when it closes */
   const R = document.documentElement; if (R.classList.contains("introwait")){ R.classList.add("mainwait"); requestAnimationFrame(() => setTimeout(mainShow, 400)); }
   document.body.appendChild(box); document.documentElement.classList.add("introon"); document.documentElement.classList.remove("introwait");
+  /* RYU 2026-11-30: after a language change the intro comes up softly out of the language's colour (like a slide fade), not all at once */
+  try { if (sessionStorage.getItem("sw-fade")){ sessionStorage.removeItem("sw-fade"); R.classList.add("introfade"); setTimeout(() => R.classList.remove("introfade"), 800); } } catch (e) {}
   render(); if (where === "lang") toLangs();
   try { sessionStorage.setItem("pl-intro", "open"); } catch (e) {}   // a refresh keeps the intro
 }

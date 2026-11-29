@@ -397,3 +397,9 @@ html.lc #intro.m:not(.w) .hero h1,html.lc #intro.m:not(.w) .hero .losub,html.lc 
 /* RYU 2026-11-29: the 공부 방법 card notes break between words, never inside one ("말하/기") */
 #intro .hstep b,#intro .hstep small{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 #intro .hstep small .hnw{white-space:nowrap}
+
+/* RYU 2026-11-30: after a language change the intro fades in out of the language colour (intro.js introfade) */
+@keyframes swfade{from{opacity:0}to{opacity:1}}
+html.introfade,html.introfade body{background:var(--introwait,#0A1F33)!important}
+html.introfade #intro{animation:swfade .45s ease-out both}
+@media (prefers-reduced-motion:reduce){html.introfade #intro{animation:none}}
