@@ -355,3 +355,12 @@ html.lc #intro.m:not(.w) .hero h1,html.lc #intro.m:not(.w) .hero .losub,html.lc 
 #intro .vmod .vbox{position:relative;width:min(1100px,100%,calc((100vh - 110px) * 16 / 9));aspect-ratio:16/9;background:#000;border-radius:12px;overflow:visible}
 #intro .vmod iframe{width:100%;height:100%;border:0;border-radius:12px;display:block}
 #intro .vmod .vx{position:absolute;right:0;top:-48px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:20px;cursor:pointer}
+/* RYU 2026-11-29 (option A): on the phone the ten languages take two columns, own name over the Korean name, so the card is
+   about a third lower; the chosen one shows by its border and filled code (no check circle in the narrow cell) */
+#intro.P .langs .llist{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}
+#intro.P .lrow{min-height:52px;padding:6px 8px;gap:8px}
+#intro.P .lnm{flex-direction:column;align-items:flex-start}
+#intro.P .lnat{font-size:.95em}#intro.P .lrow small{font-size:.78em}
+#intro.P .ldot{display:none}#intro.P .lrow .lcc{width:30px}
+#intro.P .lsoon{position:absolute;top:4px;right:6px;font-size:10px;padding:0 6px}#intro.P .lrow{position:relative}
+@media (max-width:374px){#intro.P .lrow{padding:6px;gap:6px}#intro.P .lrow .lcc{width:26px;font-size:10px}#intro.P .lnat{font-size:.88em}}
