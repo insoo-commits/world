@@ -252,7 +252,7 @@ window.APPCFG = {
   }
   function wake(){ try { if (ctx && ctx.state !== "running") ctx.resume(); } catch (e) {} }
   function route(el){
-    if (!FIXED || routed.indexOf(el) >= 0 || V >= 0.999) return;
+    if (!FIXED || el._novol || routed.indexOf(el) >= 0 || V >= 0.999) return;   /* _novol: fast-speed player, see FASTR */
     if (!ensureCtx()) return;
     try { var src = ctx.createMediaElementSource(el); src.connect(gain); routed.push(el); } catch (e) {}
     wake();
@@ -351,7 +351,11 @@ const spkBtn=(lo,rd,label)=>`<button class="speak" data-say="${esc(lo)}" data-rd
 /* ---------- TTS ---------- */
 const AUD=window.AUDIO_INDEX||null;const hasSS="speechSynthesis" in window;const hasTTS=hasSS||!!AUD;
 function akey(t){t=rep(String(t)).replace(/\s+/g," ").trim();let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(36)}
-let AEL=null;const ABLOB={};function aud(){if(!AEL){AEL=new Audio();AEL.preload="auto";AEL.setAttribute("playsinline","")}return AEL}
+/* v1.2.8 (RYU 2026-11-30): on iPhone/iPad an <audio> routed through the volume GainNode (volume below 100%) goes silent at speed 1.3 and up,
+   and stays routed even after the volume is back at 100%. Speeds above FASTR play through a second player that is never routed
+   (the volume slider cannot lower those on iPhone/iPad; elsewhere audio.volume still works). */
+const FASTR=1.1;function mkAud(nv){const a=new Audio();a.preload="auto";a.setAttribute("playsinline","");if(nv)a._novol=1;return a}
+let AEL=null,AEL0=null,AELF=null;const ABLOB={};function aud(){AEL=RATE>FASTR?(AELF=AELF||mkAud(1)):(AEL0=AEL0||mkAud(0));return AEL}
 function unlockAud(){if(!AUD)return;const a=aud();if(a._u)return;a._u=1;try{a.src="data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAABwAAA2AAVVVVVVVVVVVVVVVVVVVxcXFxcXFxcXFxcXFxcY6Ojo6Ojo6Ojo6Ojo6Oqqqqqqqqqqqqqqqqqqqqx8fHx8fHx8fHx8fHx8fj4+Pj4+Pj4+Pj4+Pj4///////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQEIAAAAAAAAANgmVBi7QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV";const p=a.play();if(p&&p.catch)p.catch(()=>{a._u=0})}catch(e){a._u=0}}
 let REP=store.get(LK+"rep",2);/* v2.76 RYU: K = Korean voice on/off */let SAYKO=store.get(LK+"sayko",true)!==false; /* v2.16 RYU: first launch = 2회 */if(![1,2,3,4,5].includes(REP))REP=1;
 let RATE=store.get(LK+"rate",1);if(!(RATE>=0.7&&RATE<=2))RATE=1;RATE=Math.round(RATE*10)/10;
@@ -496,7 +500,7 @@ loadVoices();
 function setSayKo(v){SAYKO=!!v;store.set(LK+"sayko",SAYKO);const c=document.getElementById("koChk");if(c)c.checked=SAYKO}
 {const c=document.getElementById("koChk");if(c){c.checked=SAYKO;c.addEventListener("change",()=>{setSayKo(c.checked);try{c.blur()}catch(e){}})}}
 $("#repSel").addEventListener("change",e=>{REP=+e.target.value;store.set(LK+"rep",REP);showPlayer()});
-$("#rateSel").addEventListener("change",e=>{RATE=+e.target.value;store.set(LK+"rate",RATE);try{if(AEL){AEL.playbackRate=RATE}}catch(x){}});
+$("#rateSel").addEventListener("change",e=>{RATE=+e.target.value;store.set(LK+"rate",RATE);try{if(AEL&&(RATE>FASTR)===(AEL===AELF)){AEL.playbackRate=RATE}}catch(x){}});
 const koSay=t=>String(t).replace(/[\u2460-\u2473]/g,"").replace(/\s*\([^)]*\)/g,"").replace(/[;·]/g,",").replace(/\s+/g," ").trim()||String(t);
 const koOf=id=>{const m=/^(?:cd|eh)-(.+)-(\d+)$/.exec(id||"");const w=m&&B[m[1]]&&B[m[1]].w[+m[2]];if(w)return w[3];const el=id&&document.getElementById(id),k=el&&el.querySelector(".ko");return k?k.textContent:""};
 const isM=id=>{id=id||"";{const n=/^dl-(\d-\d\d-\d\d)-\d+$/.exec(id);if(n&&B[n[1]]&&B[n[1]].nar)return false;/* v2.93 RYU: 듣기연습 voices by speaker: 1st named speaker female, 2nd male, narration female */if(n&&B[n[1]]&&B[n[1]].lis){const b=B[n[1]],d=b.dl[+id.split("-").pop()],o=[...new Set(b.dl.map(x=>x[0]).filter(Boolean))];return !!(d&&d[0]&&o.indexOf(d[0])%2===1)}}if(/^ln-.*-1$/.test(id))return true;const m=/^dl-.*-(\d+)$/.exec(id);return !!(m&&m[1]%2)};
