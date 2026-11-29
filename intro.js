@@ -78,7 +78,7 @@ const VID = (m => m ? m[1] : "")(/(?:^|v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11
 function vidBtn(){ return VID ? `<button type="button" class="vbtn" data-act="video"><span class="vp">${ICON.play}</span>소개 영상 보기<small>약 3분</small></button>` : ""; }
 function vidOpen(){ if (!box || !VID) return; stopSample(); if (navigator.onLine === false){ toast("인터넷에 연결되면 볼 수 있어요"); return; }
   const m = document.createElement("div"); m.className = "vmod"; m.setAttribute("role", "dialog"); m.setAttribute("aria-label", "소개 영상");
-  m.innerHTML = `<div class="vbox"><button type="button" class="vx" data-act="vclose" aria-label="닫기">✕</button><iframe src="https://www.youtube-nocookie.com/embed/${VID}?autoplay=1&rel=0&playsinline=1" title="SpeakWorld 소개 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+  m.innerHTML = `<div class="vbox"><button type="button" class="vx" data-act="vclose" aria-label="닫기">✕</button><iframe src="https://www.youtube-nocookie.com/embed/${VID}?autoplay=1&rel=0&playsinline=1&cc_load_policy=0" title="SpeakWorld 소개 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
   box.appendChild(m); }
 function vidClose(){ const m = box && box.querySelector(".vmod"); if (m){ m.remove(); return true; } return false; }
 const num = v => +String(v || 0).replace(/,/g, "");
