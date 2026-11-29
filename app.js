@@ -320,7 +320,7 @@ const B=DATA.B, PARTS=DATA.P;
 const SUBS={};PARTS.forEach(p=>p.subs.forEach((s,i)=>{s.part=p.id;s.code=(p.id==="PH"?HP:PARTS.indexOf(p)+1)/* 도움말 sub codes follow its bundle numbers (Swahili: 10- with 9 tabs) */+"-"+String(i+1).padStart(2,"0");SUBS[s.id]=s}));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const MIG=typeof LMIGRATE==="function"?LMIGRATE(store):null;/* language pack: old renumbering moves (lang/lo/lang.js) */let known=MIG?MIG.known:store.get(LK+"known",{});const saved=MIG?MIG.saved:store.get(LK+"sel",{});
-let S={part:saved.part||"P5",sub:saved.sub||"P5-K",mode:saved.mode||"dlg",bun:saved.bun||{},lastSub:saved.lastSub||{},hideKo:false,hideRd:store.get(LK+"hiderd",false),flipped:{},quiz:null,qkind:"auto",reveal:{},q:""};
+let S={part:saved.part||"P5",sub:saved.sub||"P5-K",mode:saved.mode||"dlg",bun:saved.bun||{},lastSub:saved.lastSub||{},flipped:{},quiz:null,qkind:"auto",reveal:{},q:""};
 if(!SUBS[S.sub]){S.sub="P5-K";S.part="P5"}
 /* v4.48 RYU: every bundle has its own address (#2-01-01, like PhasaKAO/JeyCampus): a link opens that bundle, back/forward step through the bundles opened */
 const hashBun=()=>{let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}h=h.replace(/^[a-z]{2,3}\//,"");/* SpeakWorld: #<lang>/<bundle> (bundle numbers repeat between languages) */const s=h&&Object.values(SUBS).find(x=>x.b.includes(h));return s?[h,s]:null};
@@ -335,7 +335,6 @@ const revKeys=()=>[...new Set([...Object.keys(WRONG),...Object.keys(STAR)])].fil
 const shuffle=arr=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const uniq=a=>[...new Set(a)];
 const subWords=s=>s.b.flatMap(bid=>B[bid].w.map(w=>({bid,w})));
-const knownN=s=>subWords(s).filter(x=>known[kk(x.bid,x.w[0])]).length;
 const curBun=()=>{const s=SUBS[S.sub],b=S.bun[S.sub];return s.b.includes(b)?b:s.b[0]};
 const scopeB=()=>{const b=curBun();return b==="all"?SUBS[S.sub].b:[b]};
 const hlSyl=(e,i,w)=>{try{if(typeof TN==="undefined")return true;const m=new RegExp("["+FLC+"]+","g");let r;while((r=m.exec(e))){if(i>=r.index&&i<r.index+r[0].length){const bs=new Set([0]);for(const y of TN.seg(r[0])){bs.add(y.i);bs.add(y.i+y.n)}return bs.has(i-r.index)&&bs.has(i-r.index+w.length)}}}catch(_){}return true};
@@ -376,7 +375,7 @@ function showPlayer(){const el=$("#player");if(!P.active){el.hidden=true;documen
   $("#pt").innerHTML=P.loading?"⏳ 소리 준비 중…":`<span class="pic">${SPK}</span>`+(()=>{try{const c=curBun();if(!(c&&B[c]))return "";/* v2.51b RYU: [5-02-15/23] big screens, [15/23] phone */const sb=Object.values(SUBS).find(x=>x.b.includes(c)),n=sb?sb.b.length:0,big=(typeof isBig==="function")&&isBig();return `[${big?c:c.split("-").pop()}${n?"/"+n:""}] `}catch(e){return ""}})()+(P.single||P.hold!=null?`∞ · ${P.k+1} · `:cur.rv?`복습 ${cur.ri+1}/${cur.rn} · ↻${(P.rk||0)+1} · `:`${cur.gi+1}/${P.ng} · ↻${P.k+1} · `)+`<span class="lo">${txt}</span>`}
 function ttsWarn(){const n=$("#voiceNote");if(n)n.textContent="소리가 나지 않으면: 아이패드·아이폰의 무음 모드를 끄고 볼륨을 올린 뒤 🔊 버튼을 다시 눌러 주세요."}
 /* v2.33 RYU: only the 반복 button that is playing right now is shown inverted */
-function btnKey(b){const d=b.dataset;if(d.playwords)return "pw"+d.playwords;if(d.playbundle)return "pb"+(d.chain?"c":"");if(d.sayall){const h=b.closest(".entry");return "sa"+(h&&h.querySelector(".entry-head")?h.querySelector(".entry-head").id:"")}if(d.playsec)return "ps"+((b.closest(".pairs,.dlg")||{}).className||"");if(d.playcards)return "pc";return ""}
+function btnKey(b){const d=b.dataset;if(d.playbundle)return "pb"+(d.chain?"c":"");if(d.sayall){const h=b.closest(".entry");return "sa"+(h&&h.querySelector(".entry-head")?h.querySelector(".entry-head").id:"")}if(d.playsec)return "ps"+((b.closest(".pairs,.dlg")||{}).className||"");return ""}
 function syncBtn(){const on=P.active&&P._bk;document.querySelectorAll(".speak.all").forEach(b=>b.classList.toggle("act",!!on&&btnKey(b)===P._bk))}
 setInterval(syncBtn,300);
 function nextRow(id){if(!id)return "";const L=PARTS.flatMap(p=>p.subs.flatMap(x=>x.b)),k=L.indexOf(id);if(k<0)return "";const big=(typeof isBig==="function")&&isBig();const lab=x=>{const NL=BLAB[x]||[B[x].t,""];return `[${big?x:x.slice(-2)}] ${esc(NL[0])}`};const pv=L[(k-1+L.length)%L.length],nx=L[(k+1)%L.length];return `<div class="nextrow"><button class="nextbun prevbun" data-next="${pv}"><span class="nbl"><kbd class="kc">&lt;</kbd>← 이전 묶음</span><span class="nbn">${lab(pv)}</span></button><button class="nextbun" data-next="${nx}"><span class="nbl">다음 묶음 →<kbd class="kc">&gt;</kbd></span><span class="nbn">${lab(nx)}</span></button></div>`}
@@ -638,10 +637,12 @@ function renderQuiz(){
   return `<div class="row"><div class="seg" role="group" aria-label="퀴즈 종류"><button data-qkind="auto" aria-pressed="${S.qkind==="auto"}">4지선다 퀴즈</button><button data-qkind="rev" aria-pressed="${S.qkind==="rev"}">복습 <small>${revKeys().length}</small></button><button data-qkind="book" aria-pressed="${S.qkind==="book"}">${isLis()?"내용 확인 문제":"책 확인 문제"}</button>${isLis()?`<button data-qkind="dict" aria-pressed="${S.qkind==="dict"}">받아쓰기</button>`:""}</div></div>
   ${S.qkind==="dict"&&isLis()?renderDict():S.qkind==="auto"||S.qkind==="rev"?renderAutoQuiz():renderBookQuiz()}`;
 }
+/* v1.0.10 RYU: search ignores capitals (Halo, Сайн at the start of a sentence); languages in Latin letters (config wrap:false) also ignore accent marks (xin chao finds xin chào) */
+const fold=s=>{s=String(s||"").toLowerCase();return LANG.wrap===false?s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").normalize("NFC").replace(/\u0111/g,"d"):s};/* NFC again: Korean syllables stay whole */
 function renderSearch(){
-  const q=S.q.trim().toLowerCase();const hits=[];
-  for(const [id,b] of Object.entries(B))for(const w of b.w)if(w[0].includes(q)||w[2].replace(/\s/g,"").includes(q.replace(/\s/g,""))||w[3].includes(q))hits.push([id,w]);
-  /* v2.98 RYU: 예문도 찾기 */const sh=[],sk=new Set(),qn=q.replace(/\s/g,"");if(q.length>=2||new RegExp("["+FLC+"]").test(q)){const ad=(id,lo,rd,ko)=>{if(sh.length>=100||sk.has(lo))return;if(lo.includes(q)||(rd||"").replace(/\s/g,"").includes(qn)||(ko||"").includes(q)){sk.add(lo);sh.push([id,lo,rd,ko])}};for(const [id,b] of Object.entries(B)){if(b.info)continue;for(const w of b.w)for(const e of w[4]||[])ad(id,e[0],e[1],e[2]);for(const d of b.dl||[])ad(id,d[1],d[2],d[3])}}
+  const q=fold(S.q.trim());const hits=[];
+  for(const [id,b] of Object.entries(B))for(const w of b.w)if(fold(w[0]).includes(q)||w[2].replace(/\s/g,"").includes(q.replace(/\s/g,""))||w[3].includes(q))hits.push([id,w]);
+  /* v2.98 RYU: 예문도 찾기 */const sh=[],sk=new Set(),qn=q.replace(/\s/g,"");if(q.length>=2||new RegExp("["+FLC+"]").test(q)){const ad=(id,lo,rd,ko)=>{if(sh.length>=100||sk.has(lo))return;if(fold(lo).includes(q)||(rd||"").replace(/\s/g,"").includes(qn)||(ko||"").includes(q)){sk.add(lo);sh.push([id,lo,rd,ko])}};for(const [id,b] of Object.entries(B)){if(b.info)continue;for(const w of b.w)for(const e of w[4]||[])ad(id,e[0],e[1],e[2]);for(const d of b.dl||[])ad(id,d[1],d[2],d[3])}}
   const subOf=id=>Object.values(SUBS).find(s=>s.b.includes(id));
   $("#band").innerHTML=`<div><span class="gname">SEARCH</span><h2>“${esc(S.q.trim())}” 검색 결과<small>${hits.length}개 단어 · ${sh.length>=100?"100개 이상":sh.length+"개"} 문장 · 누르면 해당 묶음으로 이동</small></h2></div>`;
   $("#controls").hidden=true;$("#app").dataset.g=S.part;
@@ -650,7 +651,6 @@ function renderSearch(){
   $("#view").innerHTML=hits.length||sh.length?(hits.length?`<h3 class="s-h">단어</h3>`:"")+hw+hs:`<p class="empty">찾는 단어나 문장이 없어요. 한국어 뜻이나 독음으로도 검색해 보세요.</p>`;
 }
 function render(){
-  S.hideRd=false;S.hideKo=false;$("#app").classList.toggle("hide-rd",false);
   renderTop();if(APK)try{APK.warm(curBun())}catch(e){}showSel($("#groups"),'[aria-pressed="true"]');showSel($("#subs"),'[aria-selected="true"]');
   if(S.q.trim()){renderSearch();return}
   /* v2.63 라오스 탭: info page, no controls */if(typeof LAOINFO!=="undefined"&&!BLAB["9-01-01"])Object.assign(BLAB,LAOINFO.blab);if(typeof HELPINFO!=="undefined"&&!BLAB["10-01-01"])Object.assign(BLAB,HELPINFO.blab);{const ib=B[curBun()];if(ib&&ib.info){$("#controls").hidden=true;renderBand();$("#view").innerHTML=`<article class="info">${ib.info}</article>`+nextRow(curBun());snapLater();return}}
@@ -692,10 +692,8 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   if(e.key==="Enter"){e.preventDefault();if(P.single)return;if(P.hold!=null){P.hold=null;holdMark(null);P.rel=1;P.k=0}else{const q=P.queue,c=q[Math.min(P.i,q.length-1)];if(!c)return;const j=c.ko?q.findIndex(x=>x&&x.gi===c.gi&&!x.ko):P.i;if(j<0)return;P.rel=0;P.hold=j;P.k=0;holdMark(j)}showPlayer();return}
   if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();if(P.hold!=null)return;/* v4.22 RYU: while one sentence repeats, ← → go to the sentence before / after and repeat that one */if(P.single){const q0=P.queue&&P.queue[0],cur=q0&&q0.id&&document.getElementById(q0.id);if(!cur)return;const hs=[...document.querySelectorAll(".line[id],.card[id]")].filter(x=>x.offsetParent!==null&&x.querySelector("[data-say]")),i=hs.indexOf(cur),nx=hs[i+(e.key==="ArrowRight"?1:-1)];if(i>=0&&nx)nx.querySelector("[data-say]").click();return}const tok=P.token;try{aud().pause()}catch(_){}P.k=0;P.rel=0;{const q=P.queue,c=q[Math.min(P.i,q.length-1)]||{},R=e.key==="ArrowRight";let j=-1;if(c.gi!=null&&!c.rv){const g=c.gi+(R?1:-1);j=q.findIndex(x=>x&&!x.rv&&x.gi===g);if(j<0&&R){j=q.findIndex((x,ix)=>ix>P.i&&x&&x.gi!==c.gi);if(j<0)j=q.length}if(j<0&&!R)j=q.findIndex(x=>x&&x.gi===c.gi)}if(j<0)j=R?P.i+1:Math.max(0,P.i-1);P.i=j}if(P.paused)setPaused(false);nextPlay(tok)}});
 document.addEventListener("click",e=>{
-  const ko=e.target.closest(".hide-ko .ko");if(ko){ko.classList.toggle("show");return}
-  const rd=e.target.closest(".hide-rd .line .t2,.hide-rd .entry-head .r");if(rd){rd.classList.toggle("show");return}
   {const hx=e.target.closest(".dlg.h-lo .line .t1,.dlg.h-rd .line .t2,.dlg.h-ko .line .ko");if(hx){hx.classList.toggle("show");return}}
-  if(document.documentElement.classList.contains("audwait")&&e.target.closest(".speak,.line,.card .face,[data-playcards],[data-playbundle],[data-sayall],[data-playsec]")){e.preventDefault();return}
+  if(document.documentElement.classList.contains("audwait")&&e.target.closest(".speak,.line,.card .face,[data-playbundle],[data-sayall],[data-playsec]")){e.preventDefault();return}
   if(!e.target.closest("button,input,label,a,select")){const eh=e.target.closest(".entry-head");const ab=eh&&eh.querySelector("[data-sayall]");if(ab){ab.click();return}const ln=e.target.closest(".line");const sb=ln&&ln.querySelector("[data-say]");if(sb){sb.click();return}}
   const t=e.target.closest("button");if(!t)return;
   /* v2.51 RYU: tapping a playing 반복/재생 button again stops it */
@@ -704,12 +702,8 @@ document.addEventListener("click",e=>{
   {const d=t.dataset;if((d.part||d.sub||d.goto||d.mode)&&P.active)stopPlay()}
   if(t.dataset.sayall){const en=t.closest(".entry");{const hid=en.querySelector(".entry-head").id,q0=P.queue&&P.queue[0];if(P.active&&!P.single&&q0&&q0.head&&q0.id===hid){stopPlay();return}}play([{text:t.dataset.say,rd:t.dataset.rd,id:en.querySelector(".entry-head").id,head:1},...[...en.querySelectorAll(".line")].map(sayItem)],false,2);return}
   if(t.dataset.playsec){const sec=t.closest(".pairs,.dlg");if(sec.classList.contains("pairs")){const its=[...sec.querySelectorAll(".pair")].map(pe=>{const pr=[...pe.querySelectorAll(".line")].map(sayItem).filter(Boolean);return pr.length?{pair:pr,id:pr[0].id}:null}).filter(Boolean);play(its,true,1);return}play([...sec.querySelectorAll(".line")].map(sayItem).filter(Boolean),true,1);return}
-  if(t.dataset.playwords){const x=t.dataset.playwords;play(B[x].w.map((w,i)=>({text:w[0],rd:w[2],id:`eh-${x}-${i}`})),true,2);return}
-  if(t.dataset.playcards){play([...document.querySelectorAll(".cards .card")].map(c=>{const b=c.querySelector(".card-foot [data-say]");return {text:b.dataset.say,rd:b.dataset.rd,id:c.id}}),true,2);return}
   if(t.dataset.playbundle){play(bundleItems(t.dataset.playbundle),true,2,!!t.dataset.chain);return}
   if(t.dataset.say!==undefined){const ln=t.closest(".line");const sid=ln?ln.id:((t.closest(".card")||{}).id||null);if(P.active&&P.single){const q0=P.queue[0];if(q0&&q0.text===t.dataset.say&&(q0.id||null)===sid){stopPlay();return}}if(P.active&&!P.single){const host=ln||t.closest(".card,.entry-head");const hid=host&&host.id;const idx=hid?P.queue.findIndex(x=>x.id===hid&&!x.ko):-1;if(idx>=0){if(P.hold===idx){stopPlay();return}holdAt(idx);return}}play([{text:t.dataset.say,rd:t.dataset.rd,id:sid,m:isM(ln&&ln.id)}]);if(P.active&&t.classList.contains("speak")){t.classList.add("hold");try{t.blur()}catch(e){}}return}
-  if(t.dataset.rep!==undefined){REP=+t.dataset.rep;store.set(LK+"rep",REP);document.querySelectorAll("[data-rep]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.rep===REP));showPlayer();return}
-  if(t.dataset.rate!==undefined){RATE=+t.dataset.rate;store.set(LK+"rate",RATE);document.querySelectorAll("[data-rate]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.rate===RATE));return}
   if(t.id==="pstop"){stopPlay();return}
   if(t.id==="ppause"){if(P.hold!=null)releaseHold();else setPaused(!P.paused);return}
   if(t.dataset.part){const p=PARTS.find(p=>p.id===t.dataset.part);S.part=p.id;{const ls=S.lastSub[p.id];S.sub=(ls&&p.subs.some(x=>x.id===ls))?ls:p.subs[0].id};S.q="";$("#q").value="";S.quiz=null;S.flipped={};save();render();return}
@@ -730,8 +724,7 @@ document.addEventListener("click",e=>{
   /* v4.34 RYU: tapping a word card plays it like JeyCampus (Lao → Korean meaning with the card turning → Lao, again until tapped again); during bundle play it repeats that card */if(t.dataset.flip!==undefined&&hasTTS){const sb=t.closest(".card")&&t.closest(".card").querySelector(".card-foot [data-say]");if(sb){sb.click();return}}
   if(t.dataset.flip!==undefined){const k=t.dataset.flip;S.flipped[k]=!S.flipped[k];render();document.querySelector(`[data-flip="${CSS.escape(k)}"]`)?.focus();return}
   if(t.dataset.opt!==undefined&&S.quiz){const Q=S.quiz;if(Q.picked!==null)return;Q.picked=+t.dataset.opt;const q=Q.qs[Q.i];if(q.opts[Q.picked]===q.answer){Q.score++;if(Q.rev&&q.key)Q.rm=!!WRONG[q.key]&&!STAR[q.key]}else if(q.key){WRONG[q.key]=1;store.set(LK+"wrong",WRONG)}render();return}
-  /* v3.02 RYU: 완료 표시, 별표 */if(t.dataset.done){const b=t.dataset.done;if(DONE[b])delete DONE[b];else DONE[b]=1;store.set(LK+"done",DONE);render();return}
-  if(t.dataset.star){const k=t.dataset.star;if(STAR[k])delete STAR[k];else STAR[k]=1;store.set(LK+"star",STAR);t.classList.toggle("on",!!STAR[k]);t.textContent=STAR[k]?"★":"☆";t.setAttribute("aria-pressed",!!STAR[k]);return}
+  /* v3.02 RYU: 별표 */  if(t.dataset.star){const k=t.dataset.star;if(STAR[k])delete STAR[k];else STAR[k]=1;store.set(LK+"star",STAR);t.classList.toggle("on",!!STAR[k]);t.textContent=STAR[k]?"★":"☆";t.setAttribute("aria-pressed",!!STAR[k]);return}
   /* v1.1.0 (RYU 2026-11-29, as JeyCampus v1.36): after a right answer in the review the learner chooses to take the word off the list or keep it; preselected = remove a wrong word, keep a ☆ word (as before); applied on Next */
   if(t.dataset.rvrm!==undefined&&S.quiz){S.quiz.rm=t.dataset.rvrm==="1";render();return}
   if(t.id==="next"){/* v2.92 RYU: stop the sound when the question changes */if(P.active)stopPlay();{const Q=S.quiz,q=Q.qs[Q.i];if(Q.rev&&q&&q.key&&Q.picked!==null&&q.opts[Q.picked]===q.answer&&Q.rm){delete WRONG[q.key];delete STAR[q.key];store.set(LK+"wrong",WRONG);store.set(LK+"star",STAR)}S.quiz.rm=false}S.quiz.i++;S.quiz.picked=null;render();return}
@@ -739,10 +732,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("change",e=>{
   const c=e.target;
-  if(c.id==="hideKo"){S.hideKo=c.checked;render();return}
-  if(c.id==="hideRd"){S.hideRd=c.checked;store.set(LK+"hiderd",S.hideRd);render();return}
   if(c.id==="bsel"){if(P.active)stopPlay();S.bun[S.sub]=c.value;S.quiz=null;S.flipped={};save();render();return}
-  if(c.dataset&&c.dataset.known!==undefined){const k=c.dataset.known;if(c.checked)known[k]=1;else delete known[k];store.set(LK+"known",known);render()}
 });
 $("#q").addEventListener("input",e=>{if(P.active)stopPlay();S.q=e.target.value;render()});
 document.documentElement.classList.remove("pre");/* v14.13: shell stays hidden until this first render */
@@ -753,7 +743,7 @@ render();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 (function(){const n=document.getElementById("voiceNote");if(!n||!window.AUDIO_INDEX)return;
 const ks=Object.keys(window.AUDIO_INDEX);const p=document.createElement("p");p.className="dlp";p.innerHTML='<a href="#" class="dla">↓ 음성 mp3 내려받기 (오프라인용)</a><span class="dls"></span>';const a=p.firstChild,b=p.lastChild;n.after(p);
-/* clips are kept in IndexedDB (see sw.js); the old CacheStorage copy is moved over once, then deleted */
+/* clips are kept in IndexedDB (see sw.js) */
 let _db;const ADB=()=>_db||(_db=new Promise((res,rej)=>{const r=indexedDB.open(ADBN,1);r.onupgradeneeded=()=>r.result.createObjectStore("c");r.onsuccess=()=>res(r.result);r.onerror=()=>{_db=null;rej(r.error)}}));
 const aput=(k,v)=>ADB().then(db=>new Promise(res=>{const tx=db.transaction("c","readwrite");tx.objectStore("c").put(v,k);tx.oncomplete=()=>res(true);tx.onerror=tx.onabort=()=>res(false)})).catch(()=>false);
 const akeys=()=>ADB().then(db=>new Promise(res=>{const q=db.transaction("c").objectStore("c").getAllKeys();q.onsuccess=()=>res(new Set(q.result));q.onerror=()=>res(new Set())})).catch(()=>new Set());
@@ -769,11 +759,6 @@ a.onclick=async e=>{e.preventDefault();if(busy||!window.indexedDB)return;busy=tr
  b.textContent=done+" / "+ks.length;await Promise.all([w(),w(),w(),w(),w(),w()]);
  const h2=await akeys(),left=ks.filter(k=>!h2.has(ik(k))).length;b.textContent=left>0?(ks.length-left)+" / "+ks.length+" ("+left+"개 남음, 다시 누르기)":"(완료)";busy=false;try{localStorage.setItem(LK+"audio-saved3","1")}catch(e){}};
 try{if(localStorage.getItem(LK+"audio-saved3"))b.textContent="(완료)"}catch(e){}
-/* one-time move from the old audio cache (slow to open on iPhone) to IndexedDB */
-setTimeout(async()=>{if(!("caches" in window)||!window.indexedDB)return;try{if(!(await caches.has(LK+"audio-v2")))return;
-  const c=await caches.open(LK+"audio-v2");const reqs=await c.keys();let n=0;const tot=reqs.length;busy=true;
-  async function w(){while(reqs.length){const rq=reqs.shift();try{const m=await c.match(rq);if(m){const k=new URL(rq.url).pathname.split("/").pop().replace(/\.mp3$/,"");await aput(k,await m.arrayBuffer())}}catch(e){}n++;if(n%100==0||n==tot)b.textContent="음성 옮기는 중 "+n+"/"+tot+" (처음 한 번만)"}}
-  await Promise.all([w(),w(),w(),w()]);await caches.delete(LK+"audio-v2");b.textContent=tot?"(완료)":"";if(tot)try{localStorage.setItem(LK+"audio-saved3","1")}catch(e){}busy=false}catch(e){busy=false}},4000);
 })();
 
 ;/* custom dropdown list for touch devices: list text = same size as the select, list as wide as needed */
@@ -847,8 +832,7 @@ addEventListener("resize",close);
   const swr=("serviceWorker" in navigator)?Promise.race([navigator.serviceWorker.ready,new Promise(r=>setTimeout(r,4000))]):Promise.resolve();
   const first=()=>{const b=document.querySelector("[data-say]");const k=b&&keyOf({text:b.dataset.say});return Promise.all([blobUrl("_gap150"),blobUrl("_gap450"),blobUrl("_gap900")].concat(k?[blobUrl(k)]:[]))};
   Promise.race([swr.then(first),new Promise(r=>setTimeout(r,10000))]).then(done,done)})();
-;/* clips re-recorded after release: drop the old copy from this device once, so the new one is fetched */
-(function(){var KEYS=["1htfkmp"],V="1";try{if(localStorage.getItem(LK+"aref")===V||!window.indexedDB)return;var r=indexedDB.open(ADBN,1);r.onupgradeneeded=function(){r.result.createObjectStore("c")};r.onsuccess=function(){try{var tx=r.result.transaction("c","readwrite");KEYS.forEach(function(k){tx.objectStore("c").delete(k)});tx.oncomplete=function(){try{localStorage.setItem(LK+"aref",V)}catch(e){}}}catch(e){}}}catch(e){}})();
+;
 /* v3.26 RYU: swipe decides during touchmove (no waiting for finger lift): 60px, within 1s, sideways 1.5x more than up/down; >40px up/down = scrolling. One swipe = one bundle. Only real side-scrolling areas, menus, player and form fields are left out. */
 (function(){let sx=0,sy=0,st=0,ok=false;
  const hscroll=el=>{for(;el&&el!==document.body;el=el.parentElement){if(el.scrollWidth>el.clientWidth+4){const o=getComputedStyle(el).overflowX;if(o==="auto"||o==="scroll")return true}}return false};
