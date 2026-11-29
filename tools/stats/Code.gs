@@ -40,7 +40,7 @@ function doPost(e) {
       var ss = sheet_(SURVEY);
       if (ss.getLastRow() === 0) ss.getRange(1, 1, 1, SHEAD.length).setValues([SHEAD]).setFontWeight('bold');
       ss.appendRow([now, id, Math.round(sv.stars), clean_(sv.menu, 10), clean_(sv.rec, 10), clean_(sv.text, 300), clean_(d.v, 30), clean_(d.dev, 12), clean_(d.os, 12), clean_(d.lang, 12), tl]);
-      CacheService.getScriptCache().remove('stats');
+      CacheService.getScriptCache().removeAll(['stats', 'stats:' + (tl || 'lo')]);
     }
     return ContentService.createTextOutput('ok ' + rows.length);
   } catch (err) {
@@ -50,16 +50,18 @@ function doPost(e) {
   }
 }
 
-/** GET ?stats=1: totals only (no device ids, no single scores) for the app's public 학습 통계 page. Cached 10 minutes. */
+/** GET ?stats=1: totals only (no device ids, no single scores) for the app's public 학습 통계 page. Cached 10 minutes.
+ *  v1.2.6 (RYU 2026-11-29): &tl=th gives only that study language's numbers (learners, graphs, top bundles, survey); without tl: all languages. */
 function doGet(e) {
   if (!e || !e.parameter || !e.parameter.stats) return ContentService.createTextOutput('SpeakWorld stats endpoint is working.');
-  var cache = CacheService.getScriptCache(), hit = cache.get('stats');
-  var json = hit || JSON.stringify(stats_());
-  if (!hit) cache.put('stats', json, 600);
+  var tl = /^[a-z]{2,3}$/.test(e.parameter.tl || '') ? e.parameter.tl : '';
+  var cache = CacheService.getScriptCache(), key = 'stats' + (tl ? ':' + tl : ''), hit = cache.get(key);
+  var json = hit || JSON.stringify(stats_(tl));
+  if (!hit) cache.put(key, json, 600);
   return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
 }
 
-function stats_() {
+function stats_(only) {
   var TZ = 'Asia/Seoul', sh = sheet_(EVENTS), n = sh.getLastRow() - 1;
   var rows = n > 0 ? sh.getRange(2, 1, n, HEAD.length).getValues() : [];
   var langs = {}, dev = {}, days = {}, months = {}, lessons = {}, areas = {}, hours = [], hist = [0, 0, 0, 0, 0];
@@ -69,10 +71,12 @@ function stats_() {
   rows.forEach(function (r) {
     var when = r[0] instanceof Date ? r[0] : new Date(r[0]); if (isNaN(when)) return;
     var id = String(r[2]), ev = r[3], code = r[4] instanceof Date ? Utilities.formatDate(r[4], TZ, 'yy-MM-dd').replace(/^0/, '') : String(r[4] || ''), day = Utilities.formatDate(when, TZ, 'yyyy-MM-dd'), mon = day.slice(0, 7);
+    var tl = String(r[12] || (/^([a-z]{2,3}):/.exec(code) || [])[1] || 'lo');  // rows from before SpeakWorld are PhasaLAO (lo)
+    if (only && tl !== only) return;
     if (!first || when < first) first = when;
     var d = dev[id] || (dev[id] = {days: {}, dev: '', os: '', pwa: false});
     d.days[day] = 1; if (r[7]) d.dev = r[7]; if (r[8]) d.os = r[8]; if (r[11] === 'yes') d.pwa = true;
-    var tl = String(r[12] || (/^([a-z]{2,3}):/.exec(code) || [])[1] || 'lo'), L = langs[tl] || (langs[tl] = {ids: {}, lessons: 0}); L.ids[id] = 1;
+    var L = langs[tl] || (langs[tl] = {ids: {}, lessons: 0}); L.ids[id] = 1;
     var D = days[day] || (days[day] = {ids: {}, lessons: 0}); D.ids[id] = 1;
     var M = months[mon] || (months[mon] = {ids: {}, lessons: 0}); M.ids[id] = 1;
     hours[+Utilities.formatDate(when, TZ, 'H')]++;
@@ -95,16 +99,16 @@ function stats_() {
   var pairs = function (o) { return Object.keys(o).map(function (k) { return [k, o[k]]; }).sort(function (a, b) { return b[1] - a[1]; }); };
   var dayList = Object.keys(days).sort().slice(-60).map(function (k) { return [k, Object.keys(days[k].ids).length, days[k].lessons]; });
   var monList = Object.keys(months).sort().map(function (k) { return [k, Object.keys(months[k].ids).length, months[k].lessons]; });
-  return {updated: Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm') + ' KST', first: first ? Utilities.formatDate(first, TZ, 'yyyy-MM-dd') : '',
-    survey: survey_(), totals: t, langs: Object.keys(langs).map(function (k) { return [k, Object.keys(langs[k].ids).length, langs[k].lessons]; }), daily: dayList, monthly: monList, top: pairs(lessons).slice(0, 15), areas: pairs(areas), devices: pairs(devs), os: pairs(oss), quizHist: hist, hours: hours};
+  return {tl: only || '', updated: Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm') + ' KST', first: first ? Utilities.formatDate(first, TZ, 'yyyy-MM-dd') : '',
+    survey: survey_(only), totals: t, langs: Object.keys(langs).map(function (k) { return [k, Object.keys(langs[k].ids).length, langs[k].lessons]; }), daily: dayList, monthly: monList, top: pairs(lessons).slice(0, 15), areas: pairs(areas), devices: pairs(devs), os: pairs(oss), quizHist: hist, hours: hours};
 }
 
 /** survey totals for the public page: no comments, no device ids */
-function survey_() {
+function survey_(only) {
   var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SURVEY), out = {n: 0, avg: null, dist: [0, 0, 0, 0, 0], recPct: null};
   if (!sh || sh.getLastRow() < 2) return out;
-  var rows = sh.getRange(2, 1, sh.getLastRow() - 1, 5).getValues(), sum = 0, rec = 0, recN = 0;
-  rows.forEach(function (r) { var st = Number(r[2]); if (!(st >= 1 && st <= 5)) return; out.n++; sum += st; out.dist[st - 1]++;
+  var rows = sh.getRange(2, 1, sh.getLastRow() - 1, SHEAD.length).getValues(), sum = 0, rec = 0, recN = 0;
+  rows.forEach(function (r) { var st = Number(r[2]); if (!(st >= 1 && st <= 5)) return; if (only && String(r[10] || 'lo') !== only) return; out.n++; sum += st; out.dist[st - 1]++;
     if (r[4]) { recN++; if (r[4] === 'yes') rec++; } });
   if (out.n) out.avg = Math.round(10 * sum / out.n) / 10;
   if (recN) out.recPct = Math.round(100 * rec / recN);

@@ -956,11 +956,11 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
       (d.survey&&d.survey.n?card("만족도 설문",`<div class="sttiles">${tile(fmt(d.survey.n),"응답")}${tile(d.survey.avg==null?"–":d.survey.avg+" ★","평균 별점")}${tile(d.survey.recPct==null?"–":d.survey.recPct+"%","추천 의향")}</div>`+vbars(["1★","2★","3★","4★","5★"].map((l,i)=>[l,(d.survey.dist||[])[i]||0]),"#C0801F")):"")+
       (d.quizHist&&d.quizHist.some(Boolean)?card("퀴즈 점수 분포",vbars(["0–19%","20–39%","40–59%","60–79%","80–100%"].map((l,i)=>[l,d.quizHist[i]||0]),"#1E7F4F")):"")+
       (d.hours&&d.hours.some(Boolean)?card("공부하는 시간 (한국 시간)",vbars(d.hours.map((v,i)=>[String(i),v]),"#0F8A8A"),1):"")+
-      `<p class="stnote">${d.updated?"업데이트 "+esc(d.updated):""}${d.first?" · "+esc(d.first)+"부터":""}. 이름 없이 모은 전체 합계예요. 기기 번호나 한 사람의 점수는 보여 주지 않아요. 2026-11-28부터 묶음 열람은 10초 넘게 본 묶음만 셉니다(그 전보다 적게 나와요).</p></div>`}
+      `<p class="stnote">${d.updated?"업데이트 "+esc(d.updated):""}${d.first?" · "+esc(d.first)+"부터":""}. ${d.tl===LANG.code?esc(LANG.name)+"를 공부한 기기만 센 합계예요":"모든 언어를 합친 합계예요"}. 이름 없이 모아요. 기기 번호나 한 사람의 점수는 보여 주지 않아요. 2026-11-28부터 묶음 열람은 10초 넘게 본 묶음만 셉니다(그 전보다 적게 나와요).</p></div>`}
   function page(box){requestAnimationFrame(()=>{let old=null;try{old=JSON.parse(localStorage.getItem(CK)||"null")}catch(e){}
     if(window.__STATS_DEMO){draw(box,window.__STATS_DEMO);return}
     if(old)draw(box,old);else box.innerHTML=`<p class="empty">통계를 불러오는 중…</p>`;
-    fetch(STATS_URL+"?stats=1",{cache:"no-store"}).then(r=>r.json()).then(d=>{if(!d||!d.totals)throw 0;try{localStorage.setItem(CK,JSON.stringify(d))}catch(e){}if(box.isConnected)draw(box,d)}).catch(()=>{if(!old&&box.isConnected)box.innerHTML=`<p class="empty">통계를 불러오지 못했어요. 인터넷이 연결되면 다시 열어 보세요.</p>`})})}
+    /* v1.2.6 RYU: only this language's numbers (Code.gs &tl=) */fetch(STATS_URL+"?stats=1&tl="+LANG.code,{cache:"no-store"}).then(r=>r.json()).then(d=>{if(!d||!d.totals)throw 0;try{localStorage.setItem(CK,JSON.stringify(d))}catch(e){}if(box.isConnected)draw(box,d)}).catch(()=>{if(!old&&box.isConnected)box.innerHTML=`<p class="empty">통계를 불러오지 못했어요. 인터넷이 연결되면 다시 열어 보세요.</p>`})})}
   return {page};
 })();
 
