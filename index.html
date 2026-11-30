@@ -1367,6 +1367,16 @@ html.tab #app .cards .face .hc .lo{font-size:18px}
 #app .info.hdeco .hbox>h3{background:none!important;border-bottom:1px dashed color-mix(in srgb,var(--accent) 22%,var(--line))!important;margin:0 16px!important;padding:12px 0 9px!important}
 #app .info.hdeco .hbox>h3 .hnum{width:22px;height:22px;font-size:12px}
 #app .info.hdeco .hlead{background:color-mix(in srgb,var(--accent) 8%,var(--sheet));border:1px solid color-mix(in srgb,var(--accent) 16%,var(--line))}
+/* v1.14.2 RYU 2026-11-30: country pages take the help pages' box rhythm (same padding, dashed line under each box title, 12px gaps, phrase box as a pale box) */
+#app .info:not(.hdeco) .two{gap:12px}#app .info:not(.hdeco) .cards{gap:12px;margin:12px 0}
+#app .info:not(.hdeco) .two>div{padding:0 16px 10px;border-radius:14px}
+#app .info:not(.hdeco) .two>div>h3:first-child{margin:0 0 10px!important;padding:12px 0 9px;border-bottom:1px dashed color-mix(in srgb,var(--accent) 22%,var(--line))}
+#app .info:not(.hdeco) .card{padding:12px 16px 10px;border-radius:14px}
+#app .info:not(.hdeco) .card h4{padding-bottom:9px;margin-bottom:10px;font-size:16px}
+#app .info .phr{background:color-mix(in srgb,var(--accent) 9%,var(--sheet));border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));border-radius:14px;padding:12px 16px 8px;margin:12px 0}
+#app .info .phr .ph-t{font-size:16px;padding:0 0 9px;border-bottom:1px dashed color-mix(in srgb,var(--accent) 30%,var(--line))}
+#app .info .phr>div:not(.ph-t){border-top-color:color-mix(in srgb,var(--accent) 18%,var(--line))}
+#app .info .phr .ph-t+div{border-top:0!important}
 </style></head><body><div id="edge" aria-hidden="true"></div>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div>
 <div class="wrap" id="app" data-g="P5">
