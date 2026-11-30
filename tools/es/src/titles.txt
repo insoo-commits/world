@@ -1,0 +1,114 @@
+# Spanish bundle titles (code | Español), shown beside the Korean title
+1-01-01 | Saludos y presentaciones
+1-01-02 | Gracias y perdón
+1-01-03 | Sí, no, otra vez
+1-01-04 | Sentimientos
+1-01-05 | Preguntas y respuestas
+1-02-01 | La familia
+1-02-02 | Matrimonio e hijos
+1-02-03 | El carácter
+1-02-04 | Amigos y vecinos
+1-03-01 | Números del 1 al 10
+1-03-02 | Números grandes y dinero
+1-03-03 | Fechas y días
+1-03-04 | Hoy, mañana, ayer
+1-03-05 | La hora
+1-03-06 | Un día normal
+1-04-01 | En el restaurante
+1-04-02 | Comida centroamericana
+1-04-03 | Bebidas y refacción
+1-04-04 | Sabores
+1-04-05 | Carne y pescado
+1-04-06 | Condimentos
+1-04-07 | Cocinar
+1-05-01 | En la tienda
+1-05-02 | Precios y regateo
+1-05-03 | Pagar
+1-05-04 | Frutas y verduras
+1-05-05 | Ropa y zapatos
+1-05-06 | Colores
+1-05-07 | Tallas y probarse
+1-06-01 | Tuk-tuk y taxi
+1-06-02 | Transporte
+1-06-03 | Preguntar el camino
+1-06-04 | ¿Dónde está?
+1-06-05 | Lugares
+1-06-06 | Distancia y tiempo
+1-07-01 | La casa
+1-07-02 | Muebles y aparatos
+1-07-03 | Oficios de la casa
+1-07-04 | Cosas de uso diario
+1-08-01 | El cuerpo
+1-08-02 | Síntomas
+1-08-03 | En el hospital
+1-08-04 | En la farmacia
+1-08-05 | Heridas
+1-09-01 | Banco y cajero
+1-09-02 | Cambio de dinero
+1-09-03 | Celular e internet
+1-09-04 | Llamar por teléfono
+1-10-01 | El tiempo
+1-10-02 | Verano e invierno
+1-11-01 | Pasatiempos
+1-11-02 | Deportes
+1-11-03 | Viajar
+1-12-01 | Hacer una cita
+1-12-02 | Invitaciones y visitas
+1-12-03 | Decir que no y cambiar planes
+1-12-04 | Bodas y funerales
+1-13-01 | Lugares públicos
+1-13-02 | Modales en la mesa
+1-13-03 | Semana Santa y Navidad
+1-14-01 | La escuela y los niños
+1-14-02 | Ayudar en la clínica
+1-14-03 | Ayudar en la obra
+1-14-04 | Trabajar juntos
+1-14-05 | Gracias y despedidas
+2-01-01 | Las vocales
+2-01-02 | El acento
+2-01-03 | Vocales juntas
+2-02-01 | La c, la qu y la k
+2-02-02 | La g, la gu y la j
+2-02-03 | La h, la ll, la y y la ñ
+2-02-04 | La r y la rr
+2-02-05 | La b, la v, la s y la z
+2-02-06 | La x y los nombres mayas
+2-03-01 | Números del 11 al 30
+2-03-02 | Números grandes
+2-03-03 | Abreviaturas
+2-03-04 | Signos y mayúsculas
+3-01-01 | El orden de la oración
+3-01-02 | Ser y estar
+3-01-03 | La negación
+3-01-04 | Preguntas
+3-02-01 | Masculino y femenino
+3-02-02 | El presente
+3-02-03 | Pasado, futuro y progresivo
+3-02-04 | Querer, poder, tener que
+3-03-01 | El adjetivo va después
+3-03-02 | Hay y tener
+3-03-03 | El imperativo
+3-03-04 | Conectores
+4-01-01 | Grande y pequeño
+4-01-02 | Caliente y frío
+4-01-03 | Venir e ir
+4-01-04 | Arriba y abajo
+4-01-05 | Caro y barato
+4-02-01 | Usted, tú y vos
+4-02-02 | Hombre y mujer
+4-02-03 | Hablar con cortesía
+5-01-01 | Ser y estar
+5-01-02 | Saber y conocer
+5-01-03 | Preguntar y pedir
+5-01-04 | Llevar y traer
+5-01-05 | Ver y mirar
+6-01-01 | La familia de comer
+6-01-02 | La familia de trabajar
+6-01-03 | La familia de enseñar
+6-01-04 | La familia de enfermo
+6-01-05 | Los diminutivos
+7-01-01 | La r y la rr
+7-01-02 | Dónde va el acento
+7-01-03 | B y v, s, c y z
+7-01-04 | Ll, y y l
+7-01-05 | Palabras parecidas

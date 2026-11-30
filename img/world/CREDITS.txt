@@ -1,2 +1,2 @@
 wide.jpg, phone.jpg: world map drawn for SpeakWorld (2026-11-28) from Natural Earth land data (public domain) via the
-world-atlas npm package (ISC). Pins: Seoul, Vientiane, Bangkok, Phnom Penh, Kigali, Dar es Salaam.
+world-atlas npm package (ISC). Pins: Seoul, Vientiane, Bangkok, Phnom Penh, Kigali, Dar es Salaam, Dhaka, Hanoi, Kathmandu, Jakarta, Ulaanbaatar; Guatemala City (2026-11-30) sits on the right edge, its arc pointing east across the Pacific.

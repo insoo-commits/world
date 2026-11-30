@@ -1,0 +1,276 @@
+# 기초회화 (1) 인사·사람. 모두 새로 쓴 문장 (중미 스페인어: 과테말라·엘살바도르·니카라과 등)
+# 사람: 인수(한국 봉사자, 남), 마리아(과테말라 친구, 여), 카를로스(니카라과 친구, 남), 아나(엘살바도르 친구, 여)
+@ 1-01-01 | 인사·첫 만남 | 중미에서 처음 만난 사람과 나누는 인사예요. 때에 따라 [[Buenos días]](아침), [[Buenas tardes]](낮·오후), [[Buenas noches]](저녁·밤)로 바꿔 말해요.
+w hola | 안녕하세요 · 누구에게나 편하게 쓰는 인사 | 안녕하세요
+e N | ¡Hola! ¿Cómo está? | 안녕하세요! 잘 지내세요?
+e N | Hola, soy Insu. | 안녕하세요, 저는 인수예요.
+e N | ¡Hola a todos! | 여러분, 안녕하세요!
+w buenos días | 좋은 아침이에요 · 아침 인사 (낮 12시까지) | 안녕하세요(아침)
+e N | Buenos días, señora. | 안녕하세요, 아주머니.
+e N | Buenos días, don Carlos. | 카를로스 씨, 좋은 아침이에요.
+e N | Buenos días a todos. | 여러분, 좋은 아침이에요.
+w ¿cómo está? | 잘 지내세요? · 어른이나 처음 만난 사람에게 | 잘 지내세요?
+e N | ¿Cómo está, doña María? | 마리아 씨, 잘 지내세요?
+e N | Tanto tiempo. ¿Cómo está? | 오랜만이에요. 잘 지냈어요?
+e N | ¿Cómo está su familia? | 가족은 잘 지내요?
+w bien | 잘, 좋아요 · ¿Cómo está?에 하는 대답 | 잘 지내요
+e N | Bien, gracias. | 잘 지내요, 고마워요.
+e N | Muy bien, ¿y usted? | 아주 잘 지내요, 당신은요?
+e N | Todo bien. | 다 괜찮아요.
+w nombre | 이름 | 이름
+e N | ¿Cuál es su nombre? | 성함이 어떻게 되세요?
+e N | Mi nombre es Insu. | 제 이름은 인수예요.
+e N | ¿Cómo te llamas? Me llamo Ana. | 이름이 뭐니? 저는 아나예요.
+w de dónde | 어디에서, 어디 출신 | 어디에서 왔어요?
+e N | ¿De dónde es usted? | 어디에서 오셨어요?
+e N | Soy de Corea del Sur. | 저는 한국에서 왔어요.
+e N | Soy de Seúl, en Corea. | 저는 한국 서울에서 왔어요.
+w mucho gusto | 만나서 반가워요 · 처음 만났을 때 | 만나서 반가워요
+e N | Soy Insu. Mucho gusto. | 저는 인수예요. 만나서 반가워요.
+e N | Mucho gusto, igualmente. | 반가워요, 저도요.
+e N | Mucho gusto en conocerlos. | 여러분을 만나서 반가워요.
+w hasta luego | 또 만나요 · 헤어질 때 | 또 만나요
+e N | Hasta luego, que le vaya bien. | 또 만나요, 잘 가세요.
+e N | Hasta mañana. | 내일 봐요.
+e N | Bueno, hasta luego. | 그럼, 또 봐요.
+t • 어른에게는 '당신'의 높임말 usted(우스뗃)를 써요. 처음 만난 사람, 나이 많은 분, 손님에게는 늘 usted가 안전해요.
+t • 중미에서는 친한 사이에 tú 대신 vos(보스)를 많이 써요: ¿Vos de dónde sos?(너 어디서 왔어?). 알아듣기만 해도 충분해요.
+t • 남자 어른의 이름 앞에는 don(돈), 여자 어른에게는 doña(도냐)를 붙여 높여 불러요: don Carlos, doña María.
+t • 인사할 때 악수하고, 여자끼리나 친한 사이에는 오른쪽 뺨을 살짝 맞대기도 해요.
+d 마리아 | Hola, buenos días. Soy María. | 안녕하세요. 저는 마리아예요.
+d 인수 | Buenos días. Mi nombre es Insu. Mucho gusto. | 안녕하세요. 제 이름은 인수예요. 만나서 반가워요.
+d 마리아 | Igualmente. ¿De dónde es usted? | 저도 반가워요. 어디에서 오셨어요?
+d 인수 | Soy de Corea. Hasta luego. | 한국에서 왔어요. 또 만나요.
+
+@ 1-01-02 | 감사·사과 | 고마울 때, 미안할 때 하는 말과 그 대답이에요.
+w gracias | 고마워요 · 가장 많이 쓰는 감사 인사 | 고마워요
+e N | Muchas gracias. | 정말 고마워요.
+e N | Gracias por su ayuda. | 도와주셔서 고마워요.
+e N | Gracias, señora. La comida está muy rica. | 고마워요, 아주머니. 음식이 정말 맛있어요.
+w con gusto | 천만에요 · 중미에서 '고마워요'에 하는 대답 | 천만에요
+e N | Con gusto, para servirle. | 천만에요, 언제든지요.
+e N | Gracias. Con gusto. | 고마워요. 천만에요.
+w perdón | 미안해요 · 실수했을 때 | 미안해요
+e N | Perdón, llegué tarde. | 늦어서 미안해요.
+e N | Perdón, no sabía. | 미안해요, 몰랐어요.
+e N | Perdón, ¿puede hablar más despacio? | 실례지만 천천히 말해 줄 수 있어요?
+w con permiso | 실례합니다 · 지나갈 때, 자리를 뜰 때 | 실례합니다
+e N | Con permiso, voy a pasar. | 실례합니다, 좀 지나갈게요.
+e N | Con permiso, ¿dónde está el baño? | 실례지만 화장실이 어디예요?
+e N | Con permiso, ya me voy. | 실례할게요, 이제 가 볼게요.
+w no se preocupe | 괜찮아요, 걱정 마세요 · 사과에 하는 대답 | 괜찮아요
+e N | No se preocupe, no pasa nada. | 걱정 마세요, 괜찮아요.
+e N | Perdón. No se preocupe. | 미안해요. 괜찮아요.
+w por favor | 부탁해요, ~해 주세요 | 부탁해요
+e N | Ayúdeme, por favor. | 저 좀 도와주세요.
+e N | Escriba aquí, por favor. | 여기에 써 주세요.
+e N | Un momento, por favor. | 잠깐만요.
+t • 중미에서는 '천만에요'로 De nada(데 나다)보다 Con gusto(꼰 구스또, 기꺼이요)를 더 자주 들어요.
+t • Perdón은 실수했을 때, Con permiso는 지나가거나 자리를 뜰 때, Disculpe(디스꿀뻬)는 모르는 사람에게 말을 걸 때 써요.
+t • 부탁할 때 끝에 por favor(뽀르 파보르)를 붙이면 공손해져요.
+d 인수 | Perdón, llegué tarde. | 늦어서 미안해요.
+d 아나 | No se preocupe. Pase adelante. | 괜찮아요. 들어오세요.
+d 인수 | Gracias por esperar. | 기다려 줘서 고마워요.
+d 아나 | Con gusto. | 천만에요.
+
+@ 1-01-03 | 네·아니요·다시 말해 주세요 | 대답하는 말과, 못 알아들었을 때 쓰는 말이에요. 현장에서 가장 자주 쓰는 말이에요.
+w sí | 네 · 가장 흔한 대답 | 네
+e N | Sí, claro. | 네, 물론이죠.
+e N | Sí, quiero. | 네, 원해요.
+e N | Sí, entiendo. | 네, 알겠어요.
+w no | 아니요 | 아니요
+e N | No, gracias. | 아니요, 괜찮아요.
+e N | No, no entiendo. | 아니요, 모르겠어요.
+e N | No, todavía no. | 아니요, 아직이요.
+w entiendo | 알아들어요, 이해해요 | 알겠어요
+e N | Sí, entiendo. | 네, 알겠어요.
+e N | No entiendo bien el español. | 스페인어를 잘 못 알아들어요.
+e N | ¿Me entiende? | 제 말 알아들으세요?
+w otra vez | 한 번 더 | 한 번 더
+e N | Otra vez, por favor. | 한 번 더 말해 주세요.
+e N | ¿Puede repetir otra vez? | 다시 한 번 말해 줄 수 있어요?
+w despacio | 천천히 | 천천히
+e N | Más despacio, por favor. | 좀 더 천천히요.
+e N | Hable despacio, por favor. | 천천히 말해 주세요.
+w ¿cómo se dice? | 어떻게 말해요? | 뭐라고 해요?
+e N | ¿Cómo se dice esto en español? | 이걸 스페인어로 뭐라고 해요?
+e N | ¿Cómo se dice "물" en español? | '물'을 스페인어로 어떻게 말해요?
+w ¿qué significa? | 무슨 뜻이에요? | 무슨 뜻이에요?
+e N | ¿Qué significa esta palabra? | 이 말은 무슨 뜻이에요?
+e N | Perdón, ¿qué significa "chivo"? | 미안해요, '치보'가 무슨 뜻이에요?
+t • 못 알아들었을 때는 ¿Cómo?(꼬모?, 뭐라고요?)라고 짧게 되물어도 돼요. ¿Qué?(께?)는 조금 퉁명스럽게 들려요.
+t • Hablo poco español(아블로 뽀꼬 에스빠뇰, 스페인어를 조금 해요)이라고 먼저 말하면 사람들이 천천히 말해 줘요.
+d 인수 | Perdón, no entiendo. | 미안해요, 못 알아들었어요.
+d 카를로스 | Le digo otra vez: ¿quiere café? | 다시 말할게요. 커피 드실래요?
+d 인수 | Ah, sí, por favor. Más despacio, por favor. | 아, 네, 주세요. 좀 더 천천히요.
+d 카를로스 | Claro, con gusto. | 물론이죠.
+
+@ 1-01-04 | 느낌 한마디 | 기분이나 느낌을 한마디로 말하는 말이에요.
+w ¡qué bonito! | 정말 예뻐요! · 경치나 물건을 보고 | 예뻐요!
+e N | ¡Qué bonito el lago! | 호수가 정말 예뻐요!
+e N | ¡Qué bonito está el día! | 날씨가 정말 좋네요!
+w ¡qué rico! | 맛있어요! · 음식을 먹고 | 맛있어요!
+e N | ¡Qué rico está! | 정말 맛있어요!
+e N | ¡Qué rico el café de aquí! | 여기 커피 정말 맛있어요!
+w cansado | 피곤한 (여자는 cansada) | 피곤해요
+e N | Estoy muy cansado. | 너무 피곤해요.
+e N | ¿Está cansada? | 피곤하세요?
+w contento | 기쁜, 즐거운 (여자는 contenta) | 기뻐요
+e N | Estoy muy contento de estar aquí. | 여기 있어서 정말 기뻐요.
+e N | Los niños están contentos. | 아이들이 즐거워해요.
+w ¡qué calor! | 정말 더워요! | 더워요!
+e N | ¡Qué calor hace hoy! | 오늘 정말 덥네요!
+e N | Uf, ¡qué calor! | 휴, 덥다!
+w ¡qué lástima! | 아쉬워요!, 안됐네요 | 아쉬워요!
+e N | ¡Qué lástima! No puedo ir. | 아쉬워요! 못 가요.
+e N | Se fue la luz. ¡Qué lástima! | 전기가 나갔어요. 안됐네요.
+w ¡qué chivo! | 멋지다! · 엘살바도르 말 (과테말라는 ¡qué chilero!) | 멋지다!
+e N | ¡Qué chivo tu camisa! | 셔츠 멋지다!
+e N | La fiesta estuvo bien chiva. | 잔치 정말 좋았어.
+t • 느낌을 말할 때는 '¡Qué + 낱말!'을 쓰면 돼요: ¡Qué bueno!(좋다!), ¡Qué grande!(크다!), ¡Qué susto!(깜짝이야!).
+t • 형용사는 말하는 사람이 남자면 -o, 여자면 -a로 끝나요: 남자 cansado, 여자 cansada.
+t • 나라마다 '멋지다'가 달라요: 엘살바도르 chivo, 과테말라 chilero, 니카라과 tuanis(뚜아니스), 코스타리카 pura vida.
+d 아나 | ¿Le gusta El Salvador? | 엘살바도르 좋아요?
+d 인수 | Sí, ¡qué bonito! Pero ¡qué calor! | 네, 정말 예뻐요! 그런데 정말 덥네요!
+d 아나 | Jaja, aquí siempre hace calor. ¿Está cansado? | 하하, 여기는 늘 더워요. 피곤해요?
+d 인수 | Un poco, pero estoy contento. | 조금요, 그래도 기뻐요.
+
+@ 1-01-05 | 묻고 답하기 | '뭐, 어디, 누구, 언제, 얼마, 왜'로 묻고 짧게 답하는 말이에요. 묻는 말에는 늘 강세 표시(´)가 붙어요.
+w ¿qué? | 무엇, 뭐 | 뭐예요?
+e N | ¿Qué es esto? | 이건 뭐예요?
+e N | ¿Qué quiere comer? | 뭐 드시고 싶어요?
+w ¿dónde? | 어디 | 어디예요?
+e N | ¿Dónde está el baño? | 화장실이 어디예요?
+e N | ¿Dónde vive usted? | 어디에 사세요?
+w ¿quién? | 누구 | 누구예요?
+e N | ¿Quién es él? | 저 사람은 누구예요?
+e N | ¿Quién habla inglés? | 누가 영어를 해요?
+w ¿cuándo? | 언제 | 언제예요?
+e N | ¿Cuándo llega el bus? | 버스가 언제 와요?
+e N | ¿Cuándo regresa a Corea? | 언제 한국에 돌아가요?
+w ¿cuánto? | 얼마, 몇 | 얼마예요?
+e N | ¿Cuánto cuesta? | 얼마예요?
+e N | ¿Cuántos años tiene? | 몇 살이에요?
+w ¿por qué? | 왜 | 왜요?
+e N | ¿Por qué no vino? | 왜 안 왔어요?
+e N | Porque estaba enfermo. | 아팠기 때문이에요.
+w ¿cómo? | 어떻게 | 어떻게요?
+e N | ¿Cómo llego al mercado? | 시장에 어떻게 가요?
+e N | ¿Cómo se llama esto? | 이건 이름이 뭐예요?
+t • 물음표는 앞에 거꾸로(¿), 뒤에 바로(?) 두 번 써요. 느낌표도 ¡ … ! 이렇게 써요.
+t • ¿Por qué?(왜?)와 porque(왜냐하면)는 소리가 같아요. 묻는 말은 띄어 쓰고 강세가 있어요.
+d 인수 | Perdón, ¿dónde está el mercado? | 실례지만, 시장이 어디예요?
+d 카를로스 | Está cerca. ¿Qué quiere comprar? | 가까워요. 뭘 사고 싶어요?
+d 인수 | Frutas. ¿Cuánto cuestan los mangos? | 과일이요. 망고는 얼마예요?
+d 카를로스 | Como diez córdobas. | 10코르도바쯤이에요.
+
+@ 1-02-01 | 가족 | 가족을 부르는 말이에요. 중미 사람들은 가족을 아주 소중히 여기고, 처음 만나도 가족 이야기를 자주 물어요.
+w familia | 가족 | 가족
+e N | ¿Cómo está su familia? | 가족은 잘 지내요?
+e N | Mi familia vive en Corea. | 제 가족은 한국에 살아요.
+e N | Tengo una familia grande. | 우리 가족은 대가족이에요.
+w papá | 아빠 · 글말은 padre | 아빠
+e N | Mi papá es agricultor. | 우리 아빠는 농부예요.
+e N | Papá, ¿dónde estás? | 아빠, 어디 있어요?
+w mamá | 엄마 · 글말은 madre | 엄마
+e N | Mi mamá cocina muy rico. | 우리 엄마는 요리를 정말 잘해요.
+e N | Mamá, ya llegué. | 엄마, 저 왔어요.
+w hermano | 형제, 남자 형제 (여자는 hermana) | 형제
+e N | Tengo dos hermanos. | 저는 형제가 둘 있어요.
+e N | Mi hermana menor estudia. | 제 여동생은 학생이에요.
+e N | ¿Tiene hermanos? | 형제가 있어요?
+w abuelo | 할아버지 (할머니는 abuela) | 할아버지
+e N | Mi abuelo tiene ochenta años. | 우리 할아버지는 여든 살이에요.
+e N | La abuela hace tortillas. | 할머니가 또르띠야를 만들어요.
+w hijo | 아들 (딸은 hija), 복수 hijos는 자녀 | 아들
+e N | ¿Cuántos hijos tiene? | 자녀가 몇 명이에요?
+e N | Mi hija tiene cinco años. | 제 딸은 다섯 살이에요.
+w tío | 삼촌, 아저씨 (이모·고모는 tía) | 삼촌
+e N | Mi tío vive en Estados Unidos. | 우리 삼촌은 미국에 살아요.
+e N | La tía Rosa nos visita. | 로사 이모가 우리를 보러 와요.
+t • 남자는 -o, 여자는 -a로 끝나요: hermano·hermana, abuelo·abuela, hijo·hija, tío·tía.
+t • 섞여 있는 무리는 남자 꼴로 불러요: padres(부모), hermanos(형제자매), hijos(자녀), abuelos(조부모).
+t • 중미에는 미국에서 일하는 가족이 있는 집이 많아요. 가족이 보내 주는 돈(remesas)이 나라 살림에도 커요.
+d 마리아 | Insu, ¿tiene hermanos? | 인수 씨, 형제가 있어요?
+d 인수 | Sí, tengo una hermana. ¿Y usted? | 네, 누나가 한 명 있어요. 당신은요?
+d 마리아 | Tengo cinco hermanos. Mi familia es grande. | 형제가 다섯이에요. 우리 가족은 대가족이에요.
+d 인수 | ¡Qué bonito! | 멋지네요!
+
+@ 1-02-02 | 결혼과 자녀 | 결혼과 자녀, 나이에 대해 말할 때 쓰는 말이에요. 중미에서는 처음 만나도 결혼했는지, 아이가 있는지 자주 물어요.
+w casado | 결혼한 (여자는 casada) | 결혼했어요
+e N | ¿Es usted casado? | 결혼하셨어요?
+e N | Sí, estoy casada. | 네, 결혼했어요.
+w soltero | 혼자인, 미혼 (여자는 soltera) | 미혼이에요
+e N | No, soy soltero. | 아니요, 미혼이에요.
+e N | Mi hermana todavía está soltera. | 언니는 아직 미혼이에요.
+w esposo | 남편 (아내는 esposa) | 남편
+e N | Mi esposo trabaja en el campo. | 제 남편은 밭에서 일해요.
+e N | Le presento a mi esposa. | 제 아내를 소개할게요.
+w niño | 아이, 남자아이 (여자아이는 niña) | 아이
+e N | El niño está jugando. | 아이가 놀고 있어요.
+e N | Hay muchos niños en la escuela. | 학교에 아이들이 많아요.
+w años | 살, 해 · 나이는 'tener + 숫자 + años' | 살
+e N | ¿Cuántos años tiene? | 몇 살이에요?
+e N | Tengo treinta años. | 저는 서른 살이에요.
+w bebé | 아기 | 아기
+e N | ¡Qué lindo el bebé! | 아기가 정말 귀여워요!
+e N | El bebé está dormido. | 아기가 자고 있어요.
+t • 나이는 '가지다' 동사로 말해요: Tengo veinte años(저는 스무 살을 가져요 = 스무 살이에요).
+t • 아기를 보고 칭찬할 때는 ¡Qué lindo!(남아)·¡Qué linda!(여아)라고 해요.
+d 아나 | ¿Usted es casado? | 결혼하셨어요?
+d 인수 | No, soy soltero. Tengo veintiocho años. | 아니요, 미혼이에요. 스물여덟 살이에요.
+d 아나 | Yo estoy casada. Tengo dos niños. | 저는 결혼했어요. 아이가 둘이에요.
+d 인수 | ¡Qué bueno! ¿Cuántos años tienen? | 좋네요! 몇 살이에요?
+
+@ 1-02-03 | 성격 | 사람의 성격을 말하는 말이에요. 함께 일하는 사람을 칭찬할 때 좋아요.
+w amable | 친절한 | 친절해요
+e N | Usted es muy amable. | 정말 친절하시네요.
+e N | La gente aquí es muy amable. | 여기 사람들은 정말 친절해요.
+w trabajador | 부지런한, 일 잘하는 (여자는 trabajadora) | 부지런해요
+e N | Carlos es muy trabajador. | 카를로스는 정말 부지런해요.
+e N | Las mujeres del pueblo son trabajadoras. | 마을 여자들은 부지런해요.
+w alegre | 밝은, 명랑한 | 밝아요
+e N | Los niños son muy alegres. | 아이들이 아주 밝아요.
+e N | Ella siempre está alegre. | 그녀는 늘 밝아요.
+w tímido | 수줍은 (여자는 tímida) | 수줍어요
+e N | Mi hijo es un poco tímido. | 제 아들은 조금 수줍어해요.
+e N | No sea tímido, pase. | 부끄러워하지 말고 들어오세요.
+w paciente | 참을성 있는 | 참을성 있어요
+e N | La maestra es muy paciente. | 선생님은 참을성이 많아요.
+e N | Hay que ser paciente. | 참을성을 가져야 해요.
+w inteligente | 똑똑한 | 똑똑해요
+e N | Esta niña es muy inteligente. | 이 아이는 아주 똑똑해요.
+e N | Mi hermano es inteligente. | 제 동생은 똑똑해요.
+t • 성격은 ser 동사로 말해요: Es amable(친절한 사람이에요). 잠깐의 기분은 estar: Está alegre hoy(오늘 기분이 좋아요).
+t • -e로 끝나는 형용사(amable, alegre, paciente)는 남자·여자 모두 같은 꼴이에요.
+d 인수 | Doña María es muy amable. | 마리아 아주머니는 정말 친절하세요.
+d 카를로스 | Sí, y muy trabajadora también. | 네, 그리고 아주 부지런하시죠.
+d 인수 | Sus hijos son alegres. | 아이들도 밝아요.
+d 카를로스 | El mayor es tímido, pero muy inteligente. | 큰애는 수줍지만 아주 똑똑해요.
+
+@ 1-02-04 | 친구·이웃 | 친구와 이웃, 사람을 사귀는 것에 대한 말이에요.
+w amigo | 친구 (여자는 amiga) | 친구
+e N | Él es mi amigo Carlos. | 이 사람은 제 친구 카를로스예요.
+e N | Tengo muchos amigos aquí. | 여기 친구가 많아요.
+e N | Ana es mi amiga. | 아나는 제 친구예요.
+w vecino | 이웃 (여자는 vecina) | 이웃
+e N | Mi vecino es muy amable. | 제 이웃은 정말 친절해요.
+e N | Los vecinos nos ayudaron. | 이웃들이 우리를 도와줬어요.
+w conocer | 알다, 알게 되다 · 사람·곳을 | 알아요
+e N | ¿Conoce a mi hermano? | 제 동생 아세요?
+e N | Quiero conocer Guatemala. | 과테말라를 알고 싶어요(가 보고 싶어요).
+w presentar | 소개하다 | 소개해요
+e N | Le presento a mi amigo. | 제 친구를 소개할게요.
+e N | ¿Me presenta a su familia? | 가족을 소개해 주실래요?
+w visitar | 찾아가다, 방문하다 | 방문해요
+e N | Vamos a visitar a los vecinos. | 이웃집에 가 봐요.
+e N | Gracias por visitarnos. | 찾아와 줘서 고마워요.
+w juntos | 함께 (여자들만이면 juntas) | 함께
+e N | Vamos juntos al mercado. | 시장에 같이 가요.
+e N | Comimos juntos ayer. | 어제 같이 밥 먹었어요.
+t • 사람을 목적어로 쓸 때는 앞에 a를 붙여요: Conozco a Carlos(카를로스를 알아요), Visito a mi abuela(할머니를 찾아뵈어요).
+t • 친구를 부를 때 니카라과에서는 chele(백인·외국인), 과테말라에서는 vos 같은 편한 말을 들을 수 있어요. 나쁜 뜻이 아니에요.
+d 카를로스 | Insu, le presento a mi vecina Ana. | 인수 씨, 제 이웃 아나를 소개할게요.
+d 아나 | Mucho gusto, Insu. | 반가워요, 인수 씨.
+d 인수 | Mucho gusto. ¿Ustedes son amigos? | 반가워요. 두 분은 친구예요?
+d 아나 | Sí, somos amigos desde niños. | 네, 어릴 때부터 친구예요.
