@@ -175,7 +175,7 @@ function phone(){ return `
   <div class="copy">${heroCopy()}</div></div>
  <div class="sec">${langCard(0)}</div>
  <div class="sec">${step(0, "s1")}${pass(false)}</div>
- <div class="sec">${step(0, "s2", "s2n")}${how3()}</div>
+ <div class="sec">${step(0, "s2")}${how3()}</div>
  <div class="sec"><div class="sh"><div><h2>${esc(x.inside)} <span class="kosub lo">${LO.inside}</span></h2></div></div>${menus()}</div>
  <div class="inst"><img class="bg" src="${PIC.inst}" alt="">
   ${detectChip("phone")}<h2>${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.88em">${esc(x.itn)}</p>
@@ -192,7 +192,7 @@ function pad(){ return `
    ${pass(false)}
   </div>
   <div class="ctarow" style="margin-top:-8px">${howBtn("sec")}${cta()}</div>
-  <div class="lcard hcard">${step(0, "s2", "s2n")}${how3()}</div>
+  <div class="hblk" style="display:grid;gap:12px"><h2 style="font-size:1.25em">${esc(x.s2)} <span class="kosub lo">${LO.s2}</span></h2>${how3()}</div>
   <div style="display:grid;gap:12px"><h2 style="font-size:1.25em">${esc(x.inside)} <span class="kosub lo">${LO.inside}</span></h2>${menus()}</div>
  </div>
  <div class="inst"><img class="bg" src="${PIC.inst}" alt="">
@@ -208,7 +208,7 @@ function pc(){ return `
    <div class="passwrap"><img class="elep" src="img/ele/main.webp" alt="">${pass(false)}</div>
   </div></div>
  <div class="band">
-  <div style="display:grid;gap:14px;align-content:start"><h2>${esc(x.s2)} <span class="kosub lo">${LO.s2}</span></h2><p style="margin:0;color:var(--mm);font-size:.92em">${esc(x.s2n)} ${esc(x.s1n)}</p>${how3()}</div>
+  <div class="hblk" style="display:grid;gap:12px;align-content:start"><h2>${esc(x.s2)} <span class="kosub lo">${LO.s2}</span></h2>${how3()}</div>
   <div><h2 style="margin-bottom:12px">${esc(x.inside)} <span class="kosub lo">${LO.inside}</span></h2>${menus()}</div>
   <div class="gal">${PIC.gal.map(g => `<img src="${g[0]}" alt="${esc(g[1])}">`).join("")}</div>
  </div>
