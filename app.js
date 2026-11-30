@@ -1055,9 +1055,54 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-qagain]");
 const _renderQuiz=renderQuiz;renderQuiz=function(){const html=_renderQuiz();if(S.qkind!=="rev")return html;const ks=revKeys();if(!ks.length)return html;
   const rows=ks.map(k=>{const i=k.indexOf("::"),bid=k.slice(0,i),w=B[bid].w.find(w=>w[0]===k.slice(i+2));return `<li><span class="lo">${esc(w[0])}</span><span class="r">${esc(w[2])}</span><span class="m">${esc(w[3])}</span><span class="src">${WRONG[k]?"틀림":""}${WRONG[k]&&STAR[k]?" · ":""}${STAR[k]?"★":""}</span><button type="button" class="wbgo" data-goto="${bid}" title="${esc(bname(bid))}">${bid}</button><button type="button" class="wbdel" data-wbdel="${esc(k)}" aria-label="목록에서 빼기">✕</button></li>`}).join("");
   const nb=`<details class="wbook"${S.wbOpen?" open":""}><summary>오답 노트 · ${ks.length}단어</summary><ul>${rows}</ul><p class="wbhint">퀴즈에서 틀린 단어와 단어공부에서 ☆를 누른 단어예요. 복습 퀴즈에서 맞히면 목록에서 뺄지 남길지 고를 수 있어요.</p></details>`;
-  const j=html.indexOf("</div></div>");return j<0?nb+html:html.slice(0,j+12)+nb+html.slice(j+12)};
+  const j=html.indexOf('<div class="quiz');return j<0?nb+html:html.slice(0,j)+nb+html.slice(j)};
 document.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("wbook"))S.wbOpen=e.target.open},true);
 document.addEventListener("click",e=>{const t=e.target.closest("[data-wbdel]");if(!t)return;e.stopPropagation();const k=t.dataset.wbdel;delete WRONG[k];delete STAR[k];store.set(LK+"wrong",WRONG);store.set(LK+"star",STAR);S.quiz=null;render()},true);
+/* v1.11.0 RYU 2026-11-30: 확인퀴즈 redesign — head row (type pill + progress bar + n/N + ✓ score), question card (tint + left bar + ask pill),
+   numbered choices with ✓/✕, feedback panel (word box + example + 다음 문제), PC card left | choices right; 받아쓰기 and 결과 match.
+   v1.3.3 speaker rule kept: 뜻 고르기 from the start, other types after the answer. */
+(()=>{
+const wOf=q=>{const k=q.key||"",i=k.indexOf("::"),bid=i>0?k.slice(0,i):"";return bid&&B[bid]?B[bid].w.find(w=>w[0]===k.slice(i+2)):null};
+const kindOf=q=>q.type==="뜻 고르기"?"mean":q.type==="듣고 고르기"?"listen":q.type==="빈칸 채우기"?"blank":"word";
+const ASK={mean:"이 단어의 뜻은?",word:`알맞은 ${LANG.name}는?`,listen:"들은 단어를 고르세요",blank:"빈칸에 알맞은 단어는?"};
+const ICON={mean:"가",word:"ㄱ→"+(LANG.short||"").slice(0,1),listen:"♪",blank:"_"};
+const OK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const NO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+const qzHead=(type,i,n,score,segs)=>`<div class="qz-head"><span class="qz-type">${esc(type)}</span><div class="qz-bar${n>16?" cont":""}" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${i}">${n>16?`<i class="ok" style="width:${100*i/n}%"></i>`:segs.map(c=>`<i class="${c}"></i>`).join("")}</div><span class="qz-n"><b>${Math.min(i+1,n)}</b>/${n}</span><span class="qz-sc" aria-label="맞힌 개수">${OK}${score}</span></div>`;
+const prev=renderAutoQuiz;
+renderAutoQuiz=function(){const html=prev();const Q=S.quiz;if(!Q||!Q.qs||!Q.qs.length||Q.i>=Q.qs.length||html.indexOf('class="quiz"')<0)return html;
+ const q=Q.qs[Q.i],done=Q.picked!==null,ok=done&&q.opts[Q.picked]===q.answer,k=kindOf(q),w=wOf(q),N=Q.qs.length;
+ const segs=Q.qs.map((x,j)=>j<Q.i?(x.got?"ok":"no"):j===Q.i?(done?(ok?"ok":"no"):"cur"):"");
+ let main="";
+ if(k==="mean")main=`<span class="qz-w lo">${esc(q.say)}</span><span class="qz-r">${esc(q.rd)}</span>`;
+ else if(k==="word")main=`<span class="qz-w ko">${esc(w?w[3]:"")}</span>`;
+ else if(k==="listen")main=`<button class="qz-play" data-say="${esc(q.say)}" data-rd="${esc(q.rd)}" aria-label="소리 듣기">${SPK}<span>소리 듣기</span></button>`;
+ else {const m=/<span class="blank">\?<\/span>/;main=`<span class="qz-s lo">${q.html.split('<span class="sub-ko">')[0].replace(m,done?`<span class="blank fill${ok?"":" no"}">${esc(q.answer)}</span>`:'<span class="blank">?</span>')}</span><span class="qz-r ko">${esc((q.html.match(/<span class="sub-ko">(.*?)<\/span>/)||[])[1]||"")}</span>`}
+ const spk=(k==="mean"||(done&&k!=="listen"))?`<div class="qz-spk">${spkBtn(q.say,q.rd,"듣기")}</div>`:"";
+ const card=`<div class="qz-card k-${k}"><span class="qz-ask">${ASK[k]}</span><div class="qz-main">${main}</div>${spk}</div>`;
+ const opts=`<div class="opts qz-opts">${q.opts.map((o,j)=>{let c="";if(done){if(o===q.answer)c=" right";else if(j===Q.picked)c=" wrong";else c=" dim"}return `<button class="opt${q.lo?" lo":""}${c}" data-opt="${j}" ${done?"disabled":""}><span class="on">${j+1}</span><span class="ot">${esc(o)}</span>${c===" right"?`<span class="oi">${OK}</span>`:c===" wrong"?`<span class="oi">${NO}</span>`:""}</button>`}).join("")}</div>`;
+ let fb="";
+ if(done){const ex=w&&w[4]&&w[4][0],sent=k==="blank"?[q.say,q.rd,(q.html.match(/<span class="sub-ko">(.*?)<\/span>/)||[])[1]||""]:ex?[ex[0],ex[1],ex[2]]:null;
+  const rv=ok&&Q.rev&&q.key?`<div class="rvseg" role="group" aria-label="복습 목록"><button type="button" data-rvrm="1" class="${Q.rm?"on":""}">목록에서 빼기</button><button type="button" data-rvrm="0" class="${Q.rm?"":"on"}">목록에 남기기</button></div>`:"";
+  fb=`<div class="qz-fb ${ok?"ok":"no"}" role="status"><div class="qz-st"><span class="qz-ic">${ok?OK:NO}</span><b>${ok?"정답이에요!":"아쉬워요, 정답은"}</b>${ok||w?"":`<span class="qz-ans">정답 <b class="${q.lo?"lo":""}">${esc(q.answer)}</b></span>`}</div>
+   ${w?`<div class="qz-wd">${spkBtn(w[0],w[2],"단어 듣기")}<span class="lo">${esc(w[0])}</span><span class="r">${esc(w[2])}</span><span class="m">${esc(w[3])}</span></div>`:""}
+   ${sent&&k!=="blank"?`<div class="qz-ex"><span class="qz-pill">예문</span><span class="lo">${hl(sent[0],w?w[0]:"")}</span><span class="ko">${esc(sent[2])}</span></div>`:""}
+   ${rv}<button class="primary qz-next" id="next">${Q.i+1<N?"다음 문제":"결과 보기"}<span class="ar">→</span><kbd class="kc">Enter</kbd></button></div>`}
+ return `<div class="quiz qz2${done?" done":""}">${qzHead(q.type,Q.i,N,Q.score,segs)}<div class="qz-grid">${card}${opts}</div>${fb}</div>`};
+/* 받아쓰기: same head + card */
+const pd=renderDict;renderDict=function(){let h=pd();const D=S.dict;if(!D||!D.L||D.i>=D.L.length)return h;
+ const segs=D.L.map((x,j)=>j<D.i?(j%3===1?"no":"ok"):j===D.i?(D.done?(D.ok?"ok":"no"):"cur"):"");
+ h=h.replace(/<div class="q-top">[\s\S]*?<\/div>\s*/,qzHead("받아쓰기",D.i,D.L.length,D.score,segs));
+ h=h.replace('<p class="q-text">','<div class="qz-card k-dict"><span class="qz-ask">소리를 듣고 낱말을 순서대로 누르세요</span><p class="q-text">').replace(/<span class="sub-ko">소리를 듣고[^<]*<\/span><\/p>/,'</p></div>');
+ return h.replace('class="quiz dict"','class="quiz dict qz2"')};
+/* 결과: 다시 볼 단어 rows with a speaker */
+const pr=renderAutoQuiz;renderAutoQuiz=function(){let h=pr();if(h.indexOf('class="qend"')<0)return h;
+ return h.replace('<h3>다시 볼 단어</h3>','<h3 class="qz-sh">다시 볼 단어</h3>').replace(/<div class="qw"><span class="lo">([^<]*)<\/span><span class="r">([^<]*)<\/span>/g,(m,a,b)=>`<div class="qw">${spkBtn(a.replace(/&amp;/g,"&"),b,"듣기")}<span class="lo">${a}</span><span class="r">${b}</span>`)};
+/* keys on the quiz tab: 1–4 = choice, Enter = 다음 문제 / 확인 (capture, before the 1–5 = 반복 횟수 keys) */
+document.addEventListener("keydown",e=>{if(S.mode!=="quiz"||e.ctrlKey||e.metaKey||e.altKey||document.getElementById("kbhelp"))return;const t=e.target,tn=t&&t.tagName;if(tn==="INPUT"||tn==="TEXTAREA"||tn==="SELECT"||(t&&t.isContentEditable))return;
+ if(/^[1-4]$/.test(e.key)){const b=document.querySelector('.qz2 [data-opt="'+(+e.key-1)+'"]');if(b){e.preventDefault();e.stopImmediatePropagation();if(!b.disabled)b.click()}return}
+ if(e.key==="Enter"&&tn!=="BUTTON"&&tn!=="A"){const b=document.querySelector("#next,#dnext,#dcheck:not(:disabled)");if(b){e.preventDefault();e.stopImmediatePropagation();b.click()}}},true);
+})();
 
 /* ---------- 화면(자동/밝게/어둡게)과 글자 크기 ---------- */
 {/* 어두운 화면 규칙은 대부분 OS 설정(@media)에만 있어서, 같은 규칙을 [data-theme="dark"]용으로 한 번 복사 */
