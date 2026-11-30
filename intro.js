@@ -76,6 +76,14 @@ let WORLD = !!(window.SWL && window.SWL.picked === false);
 const INTRO_VIDEO = "zI0Ei-gYxDg";
 const VID = (m => m ? m[1] : "")(/(?:^|v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})(?:[?&#]|$)/.exec(INTRO_VIDEO.trim()));
 function vidBtn(){ return VID ? `<button type="button" class="vbtn" data-act="video"><span class="vp">${ICON.play}</span>소개 영상 보기<small>약 3분</small></button>` : ""; }
+/* 제안·신청하기 (v1.4.0, RYU 2026-11-30): a public board (board.js, loaded on the first tap; posts in the SpeakWorld sheet, tab 제안) */
+const BOARD_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>';
+function heroBtns(){ return `<div class="hbtns">${vidBtn()}<button type="button" class="vbtn sbtn" data-act="board"><span class="vp">${BOARD_ICON}</span>제안·신청하기</button></div>`; }
+let boardLoading = false;
+function boardOpen(){ stopSample(); const go = () => window.SW_BOARD && window.SW_BOARD.open(box && box.classList.contains("dk"));
+  if (window.SW_BOARD){ go(); return; } if (boardLoading) return; boardLoading = true;
+  const sc = document.createElement("script"); sc.src = "board.js?v=" + ver().slice(1); sc.onload = () => { boardLoading = false; go(); };
+  sc.onerror = () => { boardLoading = false; sc.remove(); toast("인터넷에 연결되면 열 수 있어요"); }; document.body.appendChild(sc); }
 function vidOpen(){ if (!box || !VID) return; stopSample(); if (navigator.onLine === false){ toast("인터넷에 연결되면 볼 수 있어요"); return; }
   const m = document.createElement("div"); m.className = "vmod"; m.setAttribute("role", "dialog"); m.setAttribute("aria-label", "소개 영상");
   m.innerHTML = `<div class="vbox"><button type="button" class="vx" data-act="vclose" aria-label="닫기">✕</button><iframe src="https://www.youtube-nocookie.com/embed/${VID}?autoplay=1&rel=0&playsinline=1&cc_load_policy=0" title="SpeakWorld 소개 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
@@ -88,14 +96,14 @@ function worldCopy(){ const R = SWL.list.filter(l => l.ready), sum = k => lfmt(R
   <h1 class="wt">${esc(W.title)}</h1>
   <p class="losub">${esc(W.sub)}</p>
   <p class="lead">${esc(W.lead)}</p>
-  <div class="stats"><div><b>${R.length}</b><span>언어</span></div><div><b>${sum("b")}</b><span>${x.st[0]}</span></div><div><b>${sum("w")}</b><span>${x.st[1]}</span></div><div><b data-learners="a">${learners(true)}</b><span>${x.st[3]}</span></div></div>${vidBtn()}`; }
+  <div class="stats"><div><b>${R.length}</b><span>언어</span></div><div><b>${sum("b")}</b><span>${x.st[0]}</span></div><div><b>${sum("w")}</b><span>${x.st[1]}</span></div><div><b data-learners="a">${learners(true)}</b><span>${x.st[3]}</span></div></div>${heroBtns()}`; }
 function uses(){ return `<div class="uses">${W.use.map((u, i) => `<div class="use"><span class="ui">${[ICON.plane, ICON.hands, ICON.home][i]}</span><b>${esc(u[0])}</b><small>${esc(u[1])}</small></div>`).join("")}</div>`; }
 function heroCopy(){ if (WORLD) return worldCopy(); const c = counts(); return `
   <span class="badge lg"><span lang="${LANG.code}">${esc((SWL.get && SWL.get(LANG.code) || {}).greet || LANG.native)}</span></span>
   <h1 lang="${LANG.code}">${esc(LANG.title)}</h1>
   <p class="losub">${esc(x.losub)}</p>
   <p class="lead">${esc(x.lead)}</p>
-  <div class="stats">${c.slice(0, 3).map((n, i) => `<div><b>${esc(n)}</b><span>${x.st[i]}</span></div>`).join("")}<div><b data-learners="l">${learners()}</b><span>${x.st[3]}</span></div></div>${vidBtn()}`; }
+  <div class="stats">${c.slice(0, 3).map((n, i) => `<div><b>${esc(n)}</b><span>${x.st[i]}</span></div>`).join("")}<div><b data-learners="l">${learners()}</b><span>${x.st[3]}</span></div></div>${heroBtns()}`; }
 
 /* RYU 2026-11-28: "메뉴" out, "학습자" last = devices counted by the anonymous stats (same number as 도움말 > 통계), from the saved copy at once, then refreshed once per visit */
 /* v1.2.6 RYU 2026-11-29: a language's page counts only that language's learners (same as its 도움말 > 사용 통계); the world page counts all languages */
@@ -349,6 +357,7 @@ document.addEventListener("click", ev => {
   if (a === "start"){ close(); top0(); setTimeout(top0, 80); }   // RYU 2026-11-28: the main page always opens at its top (banner), not where the page was before the language change
   else if (a === "langs") toLangs();
   else if (a === "video") vidOpen();
+  else if (a === "board") boardOpen();
   else if (a === "vclose") vidClose();
   else if (a === "sample") sample();
   else if (a === "copy"){ const done = () => toast(x.copied); try { navigator.clipboard.writeText("https://" + URL_APP + "/").then(done, done); } catch (e) { done(); } }
