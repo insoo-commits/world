@@ -408,3 +408,65 @@ html.lc #intro.m:not(.w) .hero h1,html.lc #intro.m:not(.w) .hero .losub,html.lc 
 html.introfade,html.introfade body{background:var(--introwait,#0A1F33)!important}
 html.introfade #intro{animation:swfade .45s ease-out both}
 @media (prefers-reduced-motion:reduce){html.introfade #intro{animation:none}}
+/* ===== v1.13.0 (RYU 2026-11-30 design check, all 16 applied) ===== */
+/* #3 menus: the phone keeps the two group labels and an odd group's last tile takes the full row; on 3 columns (pad, PC) the
+   tiles run on without labels (the country/help tiles keep their blue icons), so no row is left with an empty cell */
+#intro.P .menus .mt.oe{grid-column:1/-1}
+#intro.T .menus .mgl,#intro.D .menus .mgl{display:none}
+#intro.T .menus .mt:last-child,#intro.D .menus .mt:last-child{grid-column:auto}
+#intro.T .menus[data-r="2"] .mt:last-child,#intro.D .menus[data-r="2"] .mt:last-child{grid-column:span 2}
+#intro.T .menus[data-r="1"] .mt:last-child,#intro.D .menus[data-r="1"] .mt:last-child{grid-column:1/-1}
+/* #4 the address never pushes 복사 into two lines */
+#intro .addr{min-width:0;max-width:100%;box-sizing:border-box}
+#intro .addr .au{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#intro .addr button{flex:none;white-space:nowrap}
+/* #5 chosen = the language colour with white text, as on the main page */
+#intro .seg button.on,#intro .seg button[aria-pressed="true"]{background:var(--blue)!important;color:#fff!important;border:0!important;box-shadow:none}
+#intro.m.dk .seg button.on,#intro.m.dk .seg button[aria-pressed="true"]{background:var(--blue2)!important;color:#17110B!important}   /* the app's own .seg [aria-pressed] rule (!important) leaked in */
+#intro .lrow.on,#intro.m.dk .lrow.on{background:var(--c);border-color:var(--c);color:#fff}
+#intro .lrow.on .lnat{color:#fff}#intro .lrow.on small{color:rgba(255,255,255,.86)}
+#intro .lrow.on .lcc{background:#fff;color:var(--c)}
+#intro .lrow.on .ldot{background:#fff;border-color:#fff;color:var(--c)}
+/* #9 strong colour only in the hero: 나의 학습 설정 head and the install box become pale bands with a left colour bar */
+#intro .passhead,html.lc #intro.m:not(.w) .passhead{background:var(--tint);color:var(--mi);box-shadow:inset 5px 0 0 var(--blue),inset 0 -1px 0 var(--ml)}
+#intro .passhead::after,html.lc #intro.m:not(.w) .passhead::after{display:none}
+#intro .passhead .ph{background:var(--ms);border:1px solid var(--ml)}
+#intro .passhead .pt{color:var(--blue);opacity:1}
+#intro .passhead .pid{color:var(--mm);opacity:1}
+#intro .scarf{display:none}
+#intro .inst,#intro.w .inst{background:var(--tint);color:var(--mi);border:1px solid var(--ml);box-shadow:inset 6px 0 0 var(--blue)}
+#intro .inst>img.bg{display:none}
+#intro .inst::before,#intro.w .inst::before,html.lc #intro.m:not(.w) .inst::before{display:none}
+#intro .inst p,#intro .inst h3{opacity:1!important;color:var(--mm)}
+#intro .inst h2,#intro .inst h3{color:var(--mi)}
+#intro .detect{background:var(--ms);border-color:var(--ml);color:var(--mi)}
+#intro .otabs button{border-color:var(--ml);color:var(--mm);background:var(--ms)}
+#intro .otabs button.on,html.lc #intro.m:not(.w) .otabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+#intro.m.dk .otabs button.on{color:#17110B;background:var(--blue2);border-color:var(--blue2)}
+#intro .steps li::before{border-color:var(--blue);color:var(--blue)}
+#intro .dl{border:1px solid var(--ml)}
+#intro .qrbox{border:1px solid var(--ml)}
+#intro .addr{background:var(--ms);border-color:var(--ml);color:var(--mi)}
+#intro .addr button,html.lc #intro.m:not(.w) .addr button{background:var(--blue);color:#fff}
+#intro.m.dk .addr button{background:var(--blue2);color:#17110B}
+#intro .inst kbd,#intro .inst .kb{color:inherit}
+/* #7 PC: 공부 방법 | 메뉴 side by side in a 2:3 split, the three photos as one full row under both */
+#intro.D:not(.w) .band{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);column-gap:48px;row-gap:24px}
+#intro.D:not(.w) .band>.gal{grid-column:1/-1;margin-top:0}
+#intro.D:not(.w) .band>.gal img{height:150px}
+/* #8 world PC install box: two columns (the downloads sit under the address) */
+#intro.D.w .inst{grid-template-columns:1.2fr 1fr}
+#intro.D.w .inst>div:nth-child(3){display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:22px;row-gap:12px;align-items:start;justify-items:stretch}
+#intro.D.w .inst>div:nth-child(3)>h3:first-child{grid-column:1/-1}
+#intro.D.w .inst>div:nth-child(3)>.qrbox{grid-row:2/5;justify-self:start}
+#intro.D.w .inst>div:nth-child(3)>*:not(h3):not(.qrbox){grid-column:2}
+#intro.D.w .inst>div:nth-child(3)>h3+h3,#intro.D.w .inst>div:nth-child(3)>h3:not(:first-child){grid-column:2;margin:4px 0 0}
+/* #12 PC: the mascot sits above the settings card instead of over the language card's corner */
+#intro.D:not(.w) .passwrap .elep{left:auto;right:26px;bottom:auto;top:-86px;width:104px;z-index:0}
+/* #13 world PC: 설치 방법 is the same round button as 소개 영상 and 제안·신청하기 */
+#intro .hbtn .vp{color:var(--blue,#1F5F8F)}
+#intro .hbtn .vp svg{width:16px;height:16px;margin:0}
+/* #14 section titles: a short colour bar before the title, like the lesson's section heads */
+#intro .sec>.sh h2,#intro .hcard>.sh h2,#intro .wduo .lcard>.sh h2,#intro.D .band h2,#intro.T .wrap>div>h2{display:inline-flex;align-items:center;gap:10px}
+#intro .sec>.sh h2::before,#intro .hcard>.sh h2::before,#intro .wduo .lcard>.sh h2::before,#intro.D .band h2::before,#intro.T .wrap>div>h2::before{content:"";width:4px;height:1em;border-radius:2px;background:var(--blue);flex:none}
+#intro.D .menus .mt .t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

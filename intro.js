@@ -149,7 +149,8 @@ function pass(withCta){
  </div>`; }
 function how3(){ return `<div class="how3">${x.h3.map((h, i) => `<div class="hstep"><span class="k">${x.h3k[i]}</span><img src="img/ele/${h[2]}.webp" alt=""><b>${esc(h[0])}</b><small>${h[1].indexOf("·") < 0 ? esc(h[1]) : esc(h[1]).split("·").map((t, j, a) => `<span class="hnw">${t}${j < a.length - 1 ? "·" : ""}</span>`).join("<wbr>")}</small></div>`).join("")}</div>`; }
 function menus(){ const tile = (m, i) => `<button type="button" class="mt${i >= LEARN ? " live" : ""}" data-area="${m[0]}"><span class="g${new RegExp("[" + LANG.chars + "]").test(m[1]) ? " lo" : ""}">${esc(m[1])}</span><span class="t"><b>${esc(m[2])}</b><small>${esc(m[3])}</small></span></button>`;
-  return `<div class="menus"><div class="mgl">${esc(x.learn)}</div>${MENUS.slice(0, LEARN).map(tile).join("")}<div class="mgl">${esc(x.live)}</div>${MENUS.slice(LEARN).map((m, i) => tile(m, i + LEARN)).join("")}</div>`; }
+  const odd = (h, n) => n % 2 ? h.replace(/class="mt([^"]*)"(?![\s\S]*class="mt)/, 'class="mt$1 oe"') : h;   /* v1.13.0: an odd group's last tile takes the full row on the phone */
+  return `<div class="menus" data-r="${MENUS.length % 3}"><div class="mgl">${esc(x.learn)}</div>${odd(MENUS.slice(0, LEARN).map(tile).join(""), LEARN)}<div class="mgl ml2">${esc(x.live)}</div>${odd(MENUS.slice(LEARN).map((m, i) => tile(m, i + LEARN)).join(""), MENUS.length - LEARN)}</div>`; }
 function osTabs(dev){ const o = dev === "phone" ? [["ios","iPhone"],["android","Android"]] : dev === "pad" ? [["ipad","iPad"],["atab","Android"]] : [["chrome","Chrome · Edge"],["safari","Mac Safari"]];
   return `<div class="otabs" role="group">${o.map(([k, l]) => `<button type="button" data-os="${dev}:${k}" class="${os[dev] === k ? "on" : ""}">${l}</button>`).join("")}</div>`; }
 function steps(dev){ const k = os[dev] === "atab" ? "android" : os[dev]; return `<ol class="steps">${x.steps[k].map(s => `<li><span>${kb(s)}</span></li>`).join("")}</ol>`; }
@@ -162,8 +163,8 @@ function downloads(dev){ const ios = (dev === "phone" && os.phone === "ios") || 
    ${hasAudio ? `<div class="dl"><span class="ic">${ICON.audio}</span><span class="tx"><b>${esc(x.dlv)}</b><small>${esc(x.dlvd)}</small><small class="dlmsg" data-dlmsg></small></span><button type="button" class="go" data-act="audio">${esc(x.save)}</button></div>` : ""}
    ${LANG.poster && !WORLD ? `<div class="dl"><span class="ic"><img class="pst" src="${LANG.poster}" alt=""></span><span class="tx"><b>${esc(x.dlp)}</b><small>${esc(x.dlpd)}</small></span><a class="go" href="${LANG.poster}" download="SpeakWorld-poster.webp">${esc(x.dl)}</a></div>` : ""}
   </div>`; }
-function addr(){ return `<div class="addr">${URL_APP}<button type="button" data-act="copy">${esc(x.copy)}</button></div>`; }
-function foot(pic){ return `<div class="foot">${pic ? `<img src="img/ele/try.webp" alt="">` : ""}<div><b>SpeakWorld</b> · ${WORLD ? esc(W.title) : `<span class="lo">${esc(LANG.title)}</span>`}<div>${esc(x.foot)}</div><div>${URL_APP} · ${esc(ver())} · Copyleft</div></div></div>`; }
+function addr(){ return `<div class="addr"><span class="au">${URL_APP}</span><button type="button" data-act="copy">${esc(x.copy)}</button></div>`; }
+function foot(pic){ return `<div class="foot">${pic ? `<img src="img/ele/try.webp" alt="">` : ""}<div><b>SpeakWorld</b> · ${WORLD ? esc(W.title) : `<span class="lo">${esc(LANG.title)}</span>`}<div>${esc(WORLD ? "여러 나라 말을 배우는 모든 분께 무료로." : x.foot)}</div><div>${URL_APP} · ${esc(ver())} · Copyleft</div></div></div>`; }
 function cta(){ if (WORLD) return `<button type="button" class="btn pri" data-act="langs">배울 언어 고르기 ${ICON.arrow}</button>`; return `<button type="button" class="btn pri" data-act="start">${esc(LANG.name)} 공부 ${esc(x.start)} ${ICON.arrow}</button>`; }
 function howBtn(cls){ return `<button type="button" class="btn ${cls}" data-act="how">${esc(x.how)}</button>`; }
 
@@ -204,11 +205,12 @@ function pc(){ return `
   <div class="nav">${brand()}${[0, 1, LEARN, LEARN + 1].map(i => `<a href="#" data-area="${MENUS[i][0]}">${esc(MENUS[i][2])}</a>`).join("")}<span class="sp"></span>${langPill()}${cta()}</div>
   <div class="hgrid">
    <div class="copy">${heroCopy()}${langCard(0)}<div class="cta">${cta()}${howBtn("ghost")}</div></div>
-   <div class="passwrap"><img class="elep" src="img/ele/main.webp" alt="">${pass(true)}</div>
+   <div class="passwrap"><img class="elep" src="img/ele/main.webp" alt="">${pass(false)}</div>
   </div></div>
  <div class="band">
   <div style="display:grid;gap:14px;align-content:start"><h2>${esc(x.s2)} <span class="kosub lo">${LO.s2}</span></h2><p style="margin:0;color:var(--mm);font-size:.92em">${esc(x.s2n)} ${esc(x.s1n)}</p>${how3()}</div>
-  <div><h2 style="margin-bottom:12px">${esc(x.inside)} <span class="kosub lo">${LO.inside}</span></h2>${menus()}<div class="gal">${PIC.gal.map(g => `<img src="${g[0]}" alt="${esc(g[1])}">`).join("")}</div></div>
+  <div><h2 style="margin-bottom:12px">${esc(x.inside)} <span class="kosub lo">${LO.inside}</span></h2>${menus()}</div>
+  <div class="gal">${PIC.gal.map(g => `<img src="${g[0]}" alt="${esc(g[1])}">`).join("")}</div>
  </div>
  <div class="inst"><img class="bg" src="${PIC.inst}" alt="">
   <div style="display:grid;gap:14px;align-content:start">${detectChip("pc")}<h2 style="font-size:1.5em">${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.92em">${esc(x.itn)}</p>${osTabs("pc")}${steps("pc")}</div>
@@ -246,7 +248,7 @@ function wPc(){ return `
  <div class="hero"><img class="bg" src="${W.pics.pc}" alt=""><span class="glow2"></span>
   <div class="nav">${brand()}<span class="sp"></span>${langPill()}</div>
   <div class="hgrid">
-   <div class="copy">${heroCopy()}<div class="cta">${howBtn("ghost")}</div></div>
+   <div class="copy">${heroCopy().replace("제안·신청하기</button></div>", `제안·신청하기</button><button type="button" class="vbtn hbtn" data-act="how"><span class="vp">${ICON.pc}</span>${esc(x.how)}</button></div>`)}</div>
    <div class="passwrap"><img class="elep" src="img/ele/main.webp" alt="">${langCard(0)}</div>
   </div></div>
  <div class="band">
@@ -255,8 +257,7 @@ function wPc(){ return `
  </div>
  <div class="inst"><img class="bg" src="${W.pics.inst}" alt="">
   <div style="display:grid;gap:14px;align-content:start">${detectChip("pc")}<h2 style="font-size:1.5em">${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.92em">${esc(x.itn)}</p>${osTabs("pc")}${steps("pc")}</div>
-  <div style="display:grid;gap:12px;align-content:start;justify-items:start"><h3 style="font-size:1em">${esc(x.qr)}</h3><div class="qrbox"><img src="img/qr.svg" alt="QR ${URL_APP}"></div><p style="margin:0;opacity:.85;font-size:.85em">${esc(x.qrd)}</p>${addr()}</div>
-  <div style="display:grid;gap:12px;align-content:start"><h3 style="font-size:1em;opacity:.9">${esc(x.dlt)}</h3>${downloads("pc")}</div>
+  <div style="display:grid;gap:12px;align-content:start;justify-items:start"><h3 style="font-size:1em">${esc(x.qr)}</h3><div class="qrbox"><img src="img/qr.svg" alt="QR ${URL_APP}"></div><p style="margin:0;opacity:.85;font-size:.85em">${esc(x.qrd)}</p>${addr()}<h3 style="font-size:1em;opacity:.9;margin-top:8px">${esc(x.dlt)}</h3>${downloads("pc")}</div>
  </div>
  <div class="frow">${foot(false)}<img src="img/ele/happy.webp" alt="" class="frpic"></div>`; }
 
