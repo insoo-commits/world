@@ -28,7 +28,7 @@ d 관리인 | Boleh, tapi lepas sepatu dulu. | 돼요, 하지만 먼저 신발�
 d 인수 | Baik. Saya pakai sarung juga? | 알겠어요. 사롱도 둘러야 해요?
 d 관리인 | Ya, ini sarungnya. Silakan masuk. | 네, 여기 사롱이요. 들어가세요.
 
-@ 1-13-02 | 식사와 손님 예절 | 집에 초대받아 함께 먹을 때 지키는 예절이에요.
+@ 1-13-02 | 식사와 손님 예절 | 집에 초대받아 함께 먹을 때 지키는 예절이에요. 현지 가정에서 실수하지 않게 미리 알아 둬요.
 w tangan kanan | 오른손 · 먹고 주고받을 때 써요 | 오른손
 e N | Makan pakai tangan kanan. | 오른손으로 먹어요.
 e N | Beri dengan tangan kanan. | 오른손으로 건네요.
@@ -116,7 +116,7 @@ d 인수 | Halo, anak-anak! Hari ini kita belajar bahasa Korea. | 안녕, 얘들
 d 아이들 | Halo, Kak Insu! | 안녕하세요, 인수 형!
 d 인수 | Ikuti saya: annyeonghaseyo! | 따라 해: 안녕하세요!
 
-@ 1-14-02 | 진료소 돕기 | 의료 봉사에서 접수하고 안내할 때 쓰는 말이에요.
+@ 1-14-02 | 진료소 돕기 | 의료 봉사에서 접수하고 안내할 때 쓰는 말이에요. 이름과 나이를 묻고 차례를 알려 줘요.
 w silakan duduk | 앉으세요 | 앉으세요
 e N | Silakan duduk di sini, Bu. | 여기 앉으세요.
 e N | Silakan duduk, tunggu dipanggil. | 앉아서 부를 때까지 기다리세요.
@@ -145,7 +145,7 @@ d 아주머니 | Siti, enam puluh tahun. | 시띠예요, 예순 살이에요.
 d 인수 | Apa keluhannya, Bu? | 어디가 불편하세요?
 d 아주머니 | Kepala saya sering pusing. | 머리가 자주 어지러워요.
 
-@ 1-14-03 | 일 돕기 | 짓고, 고치고, 나르고, 칠할 때 쓰는 말이에요.
+@ 1-14-03 | 일 돕기 | 집을 짓고, 고치고, 나르고, 칠할 때 쓰는 말이에요. 봉사 현장에서 손을 맞출 때 꼭 필요해요.
 w angkat | 들다, 나르다 | 들어요
 e N | Ayo angkat bersama. | 같이 들어요.
 e N | Tolong angkat kayu ini. | 이 나무 좀 들어 주세요.
@@ -203,7 +203,7 @@ d 인수 | Begini, ya? Benar? | 이렇게요? 맞아요?
 d 부디 | Ya, benar. Semangat! | 네, 맞아요. 힘내요!
 d 인수 | Hampir selesai. Terima kasih atas kerja samanya. | 거의 끝났어요. 함께해 줘서 고마워요.
 
-@ 1-14-05 | 감사와 작별 | 봉사를 마치고 떠날 때 마음을 전하는 말이에요.
+@ 1-14-05 | 감사와 작별 | 봉사를 마치고 떠날 때 마음을 전하는 말이에요. 고마움과 다시 만나자는 인사를 건네요.
 w terima kasih atas semuanya | 모든 것에 감사해요 | 모두 고마워요
 e N | Terima kasih atas semuanya. | 모든 것에 감사해요.
 e N | Terima kasih atas kebaikan Anda. | 베풀어 주신 친절에 감사해요.

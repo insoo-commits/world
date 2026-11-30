@@ -1,6 +1,6 @@
 # 기초회화 (1) 인사·사람. 모두 새로 쓴 문장 (중미 스페인어: 과테말라·엘살바도르·니카라과 등)
 # 사람: 인수(한국 봉사자, 남), 마리아(과테말라 친구, 여), 카를로스(니카라과 친구, 남), 아나(엘살바도르 친구, 여)
-@ 1-01-01 | 인사·첫 만남 | 중미에서 처음 만난 사람과 나누는 인사예요. 때에 따라 [[Buenos días]](아침), [[Buenas tardes]](낮·오후), [[Buenas noches]](저녁·밤)로 바꿔 말해요.
+@ 1-01-01 | 인사·첫 만남 | 중미에서 처음 만난 사람과 나누는 인사예요. 아침, 낮, 저녁에 따라 [[Buenos días]]처럼 인사를 바꿔요.
 w hola | 안녕하세요 · 누구에게나 편하게 쓰는 인사 | 안녕하세요
 e N | ¡Hola! ¿Cómo está? | 안녕하세요! 잘 지내세요?
 e N | Hola, soy Insu. | 안녕하세요, 저는 인수예요.
@@ -42,7 +42,7 @@ d 인수 | Buenos días. Mi nombre es Insu. Mucho gusto. | 안녕하세요. 제 
 d 마리아 | Igualmente. ¿De dónde es usted? | 저도 반가워요. 어디에서 오셨어요?
 d 인수 | Soy de Corea. Hasta luego. | 한국에서 왔어요. 또 만나요.
 
-@ 1-01-02 | 감사·사과 | 고마울 때, 미안할 때 하는 말과 그 대답이에요.
+@ 1-01-02 | 감사·사과 | 고마울 때, 미안할 때 하는 말과 그 대답이에요. 하루에도 몇 번씩 쓰는 가장 기본 표현이에요.
 w gracias | 고마워요 · 가장 많이 쓰는 감사 인사 | 고마워요
 e N | Muchas gracias. | 정말 고마워요.
 e N | Gracias por su ayuda. | 도와주셔서 고마워요.
@@ -105,7 +105,7 @@ d 카를로스 | Le digo otra vez: ¿quiere café? | 다시 말할게요. 커피
 d 인수 | Ah, sí, por favor. Más despacio, por favor. | 아, 네, 주세요. 좀 더 천천히요.
 d 카를로스 | Claro, con gusto. | 물론이죠.
 
-@ 1-01-04 | 느낌 한마디 | 기분이나 느낌을 한마디로 말하는 말이에요.
+@ 1-01-04 | 느낌 한마디 | 기분이나 몸 상태를 한마디로 말하는 말이에요. 좋다, 피곤하다, 배고프다를 바로 전해요.
 w ¡qué bonito! | 정말 예뻐요! · 경치나 물건을 보고 | 예뻐요!
 e N | ¡Qué bonito el lago! | 호수가 정말 예뻐요!
 e N | ¡Qué bonito está el día! | 날씨가 정말 좋네요!
@@ -248,7 +248,7 @@ d 카를로스 | Sí, y muy trabajadora también. | 네, 그리고 아주 부지
 d 인수 | Sus hijos son alegres. | 아이들도 밝아요.
 d 카를로스 | El mayor es tímido, pero muy inteligente. | 큰애는 수줍지만 아주 똑똑해요.
 
-@ 1-02-04 | 친구·이웃 | 친구와 이웃, 사람을 사귀는 것에 대한 말이에요.
+@ 1-02-04 | 친구·이웃 | 친구와 이웃, 사람을 사귀는 말이에요. 머무는 동네에서 사람을 소개하고 사귈 때 써요.
 w amigo | 친구 (여자는 amiga) | 친구
 e N | Él es mi amigo Carlos. | 이 사람은 제 친구 카를로스예요.
 e N | Tengo muchos amigos aquí. | 여기 친구가 많아요.

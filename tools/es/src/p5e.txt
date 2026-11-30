@@ -1,5 +1,5 @@
 # 기초회화 (5) 날씨·여가·약속
-@ 1-10-01 | 날씨 | 날씨를 말하는 말이에요. 날씨는 hacer 동사로 말해요: Hace calor(더워요).
+@ 1-10-01 | 날씨 | 날씨를 말하는 말이에요. 덥다, 비가 온다를 말하고 날씨가 어떤지 물을 때 써요.
 w hace calor | 더워요 | 더워요
 e N | Hoy hace mucho calor. | 오늘 정말 더워요.
 e N | En la costa siempre hace calor. | 바닷가는 늘 더워요.
@@ -141,7 +141,7 @@ d 마리아 | El lago de Atitlán. Hay tres volcanes. | 아티틀란 호수요. 
 d 인수 | ¿Cómo llego? | 어떻게 가요?
 d 마리아 | En bus a Panajachel y luego en lancha. | 파나하첼까지 버스로, 그다음 보트로요.
 
-@ 1-12-01 | 약속 정하기 | 만날 때와 곳을 정하는 말이에요.
+@ 1-12-01 | 약속 정하기 | 만날 시간과 장소를 정하는 말이에요. 현지 친구나 동료와 약속을 잡고 미룰 때 써요.
 w ¿nos vemos…? | ~에서 만날까요? | 만날까요?
 e N | ¿Nos vemos mañana? | 내일 볼까요?
 e N | Nos vemos en el parque a las cinco. | 다섯 시에 공원에서 봐요.

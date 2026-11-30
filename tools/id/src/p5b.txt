@@ -89,7 +89,7 @@ d 인수 | Tanggal sepuluh bulan depan. | 다음 달 10일이요.
 d 부디 | Hari apa? | 무슨 요일이에요?
 d 인수 | Hari Sabtu. | 토요일이에요.
 
-@ 1-03-04 | 오늘·내일·어제 | 오늘을 기준으로 때를 말하는 말이에요.
+@ 1-03-04 | 오늘·내일·어제 | 오늘을 기준으로 어제, 내일, 다음 주처럼 때를 말해요. 일정과 약속을 잡을 때 매일 써요.
 w hari ini | 오늘 | 오늘
 e N | Hari ini panas sekali. | 오늘 정말 더워요.
 e N | Hari ini saya libur. | 오늘 저는 쉬어요.
@@ -148,7 +148,7 @@ d 부디 | Jam setengah delapan pagi. | 아침 일곱 시 반이요.
 d 인수 | Selesai jam berapa? | 몇 시에 끝나요?
 d 부디 | Jam empat sore. | 오후 네 시요.
 
-@ 1-03-06 | 하루 일과 | 아침부터 밤까지 하는 일을 말하는 말이에요.
+@ 1-03-06 | 하루 일과 | 아침에 일어나서 밤에 잘 때까지 하는 일을 말해요. 하루 일정을 서로 나눌 때 써요.
 w bangun | 일어나다 | 일어나요
 e N | Saya bangun jam lima. | 저는 다섯 시에 일어나요.
 e N | Ayo bangun, sudah pagi. | 일어나요, 아침이에요.
@@ -279,7 +279,7 @@ d 인수 | Es teh, tapi jangan terlalu manis. | 아이스티요, 하지만 너�
 d 직원 | Ada lagi? | 더 필요하세요?
 d 인수 | Pisang goreng dua. | 바나나 튀김 두 개요.
 
-@ 1-04-04 | 맛 | 음식의 맛과 온도를 말하는 말이에요.
+@ 1-04-04 | 맛 | 음식의 맛과 온도를 말하는 말이에요. 맛이 어떤지 묻고, 덜 맵게 해 달라고 할 때도 써요.
 w manis | 달다 | 달아요
 e N | Tehnya manis sekali. | 차가 정말 달아요.
 e N | Mangga ini manis. | 이 망고는 달아요.
@@ -308,7 +308,7 @@ d 인수 | Enak sekali, tapi agak pedas. | 정말 맛있는데 조금 매워요.
 d 아주머니 | Tambah lagi? | 더 드릴까요?
 d 인수 | Terima kasih, saya sudah kenyang. | 고마워요, 배불러요.
 
-@ 1-04-05 | 고기와 생선 | 고기와 생선, 달걀처럼 자주 먹는 재료 이름이에요.
+@ 1-04-05 | 고기와 생선 | 고기와 생선, 달걀처럼 자주 먹는 재료 이름이에요. 주문하거나 못 먹는 것을 말할 때 써요.
 w ayam | 닭, 닭고기 | 닭고기
 e N | Saya mau ayam goreng. | 닭튀김 주세요.
 e N | Ayamnya dimasak dengan kecap. | 닭고기를 간장 양념으로 요리했어요.

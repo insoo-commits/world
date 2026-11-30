@@ -90,7 +90,7 @@ t • 꾸미는 말은 명사의 남녀·수를 따라요: el carro rojo(빨간 
 d 인수 | ¿Dónde están los platos? | 접시들이 어디 있어요?
 d 아주머니 | Los platos están en la mesa, y las tazas en la cocina. | 접시는 식탁에, 컵은 부엌에 있어요.
 
-@ 3-02-02 | 동사 바꾸기 (지금) | 동사는 '누가'에 따라 끝이 바뀌어요. 먼저 yo(나) -o, usted(당신) -a/-e, nosotros(우리) -amos/-emos 세 가지만 익혀도 충분해요.
+@ 3-02-02 | 동사 바꾸기 (지금) | 동사는 '누가'에 따라 끝이 바뀌어요. 먼저 yo(나), usted(당신), nosotros(우리) 세 가지만 익혀도 충분해요.
 w hablo · habla · hablamos | hablar(말하다): 나·당신·우리 | 말해요
 e N | Hablo un poco de español. | 저는 스페인어를 조금 해요.
 e N | ¿Usted habla inglés? | 영어 하세요?
@@ -112,7 +112,7 @@ t • 자주 쓰는 불규칙 동사: ir(voy, va, vamos), tener(tengo, tiene, te
 d 카를로스 | ¿Adónde va? | 어디 가요?
 d 인수 | Voy a la escuela. Trabajo allí. ¿Y usted? | 학교에 가요. 거기서 일해요. 당신은요?
 
-@ 3-02-03 | 때: 했다 · 할 거다 · 하고 있다 | 지나간 일은 동사 끝이 바뀌고(hablé), 앞으로 할 일은 'voy a + 원형', 지금 하는 중은 'estoy + -ando/-iendo'로 말해요.
+@ 3-02-03 | 때: 했다 · 할 거다 · 하고 있다 | 지난 일, 앞으로 할 일, 지금 하는 중인 일을 말하는 법이에요. 세 가지 꼴만 알아도 대화가 돼요.
 w hablé · comí | 했다 (나): -ar → -é, -er/-ir → -í | 했어요
 e N | Ayer hablé con Carlos. | 어제 카를로스와 얘기했어요.
 e N | Ya comí, gracias. | 벌써 먹었어요, 고마워요.
