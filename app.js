@@ -518,7 +518,7 @@ function renderTop(){
   $("#groups").innerHTML=PARTS.map(p=>`<button class="group" data-g="${p.id}" data-part="${p.id}" aria-pressed="${p.id===S.part}"><i></i>${esc(p.ko)} <small>${p.subs.reduce((n,s)=>n+s.b.length,0)}</small></button>`).join("");
   const p=PARTS.find(p=>p.id===S.part);
   $("#subs").innerHTML=p.subs.map(s=>`<button class="sub" role="tab" data-sub="${s.id}" aria-selected="${s.id===S.sub}"><span class="code">${esc(s.code.split("-")[1])}</span><span class="name">${esc(s.name)}</span></button>`).join("");
-  {const cs=SUBS[S.sub]||p.subs[0],nsb=cs.b.reduce((m,id)=>m+bs(B[id]),0);const nwd=cs.b.reduce((m,id)=>m+B[id].w.length,0);$("#sinfo").innerHTML=`<b>[${esc(cs.code)}]</b> ${esc(cs.name)} · ${cs.b.length}묶음`+(B[cs.b[0]].info?"":` ${nwd.toLocaleString()}단어 ${nsb.toLocaleString()}문장`)}
+  {const cs=SUBS[S.sub]||p.subs[0],nsb=cs.b.reduce((m,id)=>m+bs(B[id]),0);const nwd=cs.b.reduce((m,id)=>m+B[id].w.length,0);/* v1.8.0 RYU: title + count chips */$("#sinfo").innerHTML=`<span class="si-t">${esc(cs.name)}</span><span class="si-c"><b>${cs.b.length}</b>묶음</span>`+(B[cs.b[0]].info?"":`<span class="si-c"><b>${nwd.toLocaleString()}</b>단어</span><span class="si-c"><b>${nsb.toLocaleString()}</b>문장</span>`)}
   $("#app").dataset.g=S.part;
 }
 /* RYU v12.56: bundle list shows "Korean name (Lao)" with no number */
@@ -1002,9 +1002,9 @@ function drawMine(){const box=document.getElementById("mine");if(!box)return;
   const L=LORDER(),{n,pct,bar}=MINE.prog(L,isSeen),nx=MINE.next(L,L.indexOf(curBun()),isSeen);
   const t=today(),tl=Object.keys(t.s).length,st=streak(),rv=revKeys().length;
   SV.offer(document.getElementById("svbox"),Object.keys(SEEN).length,DAYS.length);
-  box.innerHTML=`<div class="mn mn-st${st?" on":""}"><b><span class="fire" aria-hidden="true">🔥</span>${st}일</b><span>연속 학습</span></div>`+
-   `<div class="mn mn-pr"><b>${pct}%</b><span>${n.toLocaleString()} / ${L.length.toLocaleString()} 묶음</span><small>내 진도</small><div class="mbar"><i style="width:${bar}%"></i></div></div>`+
-   `<div class="mn mn-td"><b>${tl}묶음</b><span>오늘 공부${t.q?" · 퀴즈 "+t.q+"번":""}</span></div>`+
+  box.innerHTML=/* v1.8.0 RYU: label on top, number below, unit small */`<div class="mn mn-st${st?" on":""}"><span class="ml">연속 학습</span><b><span class="fire" aria-hidden="true">🔥</span>${st}<em>일</em></b></div>`+
+   `<div class="mn mn-pr"><span class="ml">내 진도</span><b>${pct}%<em>${n.toLocaleString()} / ${L.length.toLocaleString()} 묶음</em></b><div class="mbar"><i style="width:${bar}%"></i></div></div>`+
+   `<div class="mn mn-td"><span class="ml">오늘 공부</span><b>${tl}<em>묶음${t.q?" · 퀴즈 "+t.q+"번":""}</em></b></div>`+
    (nx?`<button class="mn mn-nx" type="button" data-mine="next" data-id="${nx}"><small>다음 새 묶음</small><span>${esc(bname(nx))}</span><i aria-hidden="true">→</i>${ele("think","nxele")}</button>`:"")+
    ""}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-mine]");if(!t)return;e.stopPropagation();if(P.active)stopPlay();
