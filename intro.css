@@ -421,8 +421,8 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro .addr .au{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #intro .addr button{flex:none;white-space:nowrap}
 /* #5 chosen = the language colour with white text, as on the main page */
-#intro .seg button.on{background:var(--blue);color:#fff;box-shadow:none}
-#intro.m.dk .seg button.on{background:var(--blue2);color:#17110B}
+#intro .seg button.on,#intro .seg button[aria-pressed="true"]{background:var(--blue)!important;color:#fff!important;border:0!important;box-shadow:none}
+#intro.m.dk .seg button.on,#intro.m.dk .seg button[aria-pressed="true"]{background:var(--blue2)!important;color:#17110B!important}   /* the app's own .seg [aria-pressed] rule (!important) leaked in */
 #intro .lrow.on,#intro.m.dk .lrow.on{background:var(--c);border-color:var(--c);color:#fff}
 #intro .lrow.on .lnat{color:#fff}#intro .lrow.on small{color:rgba(255,255,255,.86)}
 #intro .lrow.on .lcc{background:#fff;color:var(--c)}
