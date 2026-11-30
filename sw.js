@@ -1,5 +1,5 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.3.7";
+const SHELL="speakworld-shell-v1.3.8";
 const LANGS=["lo","th","rw","sw","km","bn","vi","ne","id","mn"];/* language codes; saved clips of each language: IndexedDB "audio-<code>" */
 const JS="speakworld-js",STC="speakworld-static";/* STC: pictures, fonts, CSS, kept across versions (refreshed in the background) *//* versioned scripts (app.js?v=…, lang/<code>/data.js?v=…) live here, kept across versions, only the newest of each file kept */
 /* RYU 2026-11-29: a language's audio/index.js is kept when that language is first used, not all of them at install (1 MB at the first start) */
@@ -25,8 +25,12 @@ self.addEventListener("message",e=>{const d=e.data||{};if(d.t!=="switch"&&d.t!==
   const L=(Array.isArray(d.pre)?d.pre:[]).filter(x=>typeof x==="string"&&/^lang\/[a-z]{2,3}\/[a-z/]+\.js\?v=[0-9a-f]+$/.test(x)).map(x=>new URL(x,self.registration.scope).href);
   e.waitUntil(Promise.all(L.map(pre)));
   if(e.ports&&e.ports[0])e.ports[0].postMessage(1)});
+/* RYU 2026-11-30 ("연결할 수 없습니다" after picking a language on the first start): Cloudflare answers index.html with a redirect to ./,
+   so the copy saved at install was a "redirected" response, and a browser refuses to open a page from one. The first restart after a
+   language change opens the saved page (FAST), which on a fresh install was that copy. Saved and served copies are now plain ones. */
+const clean=r=>r&&r.redirected?r.blob().then(b=>new Response(b,{status:r.status,statusText:r.statusText,headers:r.headers})):r;
 self.addEventListener("install",e=>{e.waitUntil(caches.open(SHELL).then(c=>Promise.all(
-  FILES.map(f=>fetch(new Request(f,{cache:"reload"})).then(r=>{if(r.ok)return c.put(f,r)}).catch(()=>{}))
+  FILES.map(f=>fetch(new Request(f,{cache:"reload"})).then(clean).then(r=>{if(r.ok)return c.put(f,r)}).catch(()=>{}))
   .concat(LANGS.flatMap(c=>["_gap75","_gap225","_gap450"].map(k=>fetch("lang/"+c+"/audio/"+k+".mp3",{cache:"reload"}).then(r=>r.ok?r.arrayBuffer().then(b=>aput(c,k,b)):0).catch(()=>{}))))
 )).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("speakworld-shell-")&&k!==SHELL).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -48,7 +52,7 @@ self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.me
     e.respondWith(caches.match(e.request).then(m=>{if(m){e.waitUntil(fresh.catch(()=>{}));return m}return fresh.catch(()=>caches.match(e.request,{ignoreSearch:true}).then(m=>m||Response.error()))}));return}
   // other app files: network first (so updates show right away), but after 5 s on a slow network (v4.32 RYU: = PhasaKAO) use the saved copy
   const key=e.request.mode==="navigate"?"index.html":e.request;
-  const cached=()=>caches.open(SHELL).then(c=>c.match(key,{ignoreSearch:true}).then(m=>m||(e.request.mode==="navigate"?c.match("index.html"):null)));
+  const cached=()=>caches.open(SHELL).then(c=>c.match(key,{ignoreSearch:true}).then(m=>m||(e.request.mode==="navigate"?c.match("index.html"):null))).then(clean);
   const net=fetch(e.request,{cache:"no-cache"}).then(r=>{if(r.ok){const cl=r.clone();e.waitUntil(caches.open(SHELL).then(c=>c.put(key,cl)))}return r});
   /* RYU 2026-11-30 (language change was slow): the restart after a language change opens the page saved on the phone at once,
      with no wait for the network (the page was fetched moments ago); the network copy is still saved for next time */
