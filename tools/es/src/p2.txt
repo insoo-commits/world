@@ -1,0 +1,105 @@
+# P2 단어가족
+@ 6-01-01 | comer 먹다 → 음식, 식당 | comer(먹다)에서 '음식', '밥집', '식당'이 나와요.
+w comer | 먹다 | 먹다
+e N | Vamos a comer. | 밥 먹으러 가요.
+e N | ¿Ya comió? | 식사했어요?
+w comida | 음식, 끼니 | 음식
+e N | La comida está lista. | 음식 준비됐어요.
+e N | Me gusta la comida de aquí. | 여기 음식이 좋아요.
+w comedor | 밥집, 식당 · 싸고 소박한 식당 | 밥집
+e N | Almorzamos en el comedor del mercado. | 시장 밥집에서 점심 먹어요.
+e N | El comedor escolar da almuerzo a los niños. | 학교 급식소가 아이들에게 점심을 줘요.
+w almuerzo | 점심 · almorzar(점심 먹다) | 점심
+e N | El almuerzo es a las doce. | 점심은 열두 시예요.
+e N | ¿Qué hay de almuerzo? | 점심 뭐예요?
+w cena | 저녁 식사 · cenar(저녁 먹다) | 저녁
+e N | La cena está servida. | 저녁 차렸어요.
+e N | Lo invito a cenar. | 저녁 대접할게요.
+t • 식사 이름에서 동사가 나와요: desayuno → desayunar(아침 먹다), almuerzo → almorzar(점심 먹다), cena → cenar(저녁 먹다).
+t • -dor는 '~하는 곳·~하는 것'을 만들어요: comer → comedor(먹는 곳), secar → secador(드라이어).
+d 인수 | ¿Dónde comemos? | 어디서 먹어요?
+d 카를로스 | En el comedor de doña Rosa. La comida es muy rica. | 로사 아주머니 밥집에서요. 음식이 정말 맛있어요.
+
+@ 6-01-02 | trabajar 일하다 → 일, 일꾼 | trabajar(일하다)에서 trabajo(일), trabajador(일꾼, 부지런한)가 나와요.
+w trabajar | 일하다 | 일하다
+e N | Trabajo en una clínica. | 진료소에서 일해요.
+e N | ¿Dónde trabaja? | 어디서 일해요?
+w trabajo | 일, 직장 | 일
+e N | Tengo mucho trabajo. | 일이 많아요.
+e N | Voy al trabajo en bus. | 버스로 출근해요.
+w trabajador | 일꾼 · 부지런한 (여자는 trabajadora) | 일꾼
+e N | Los trabajadores llegan a las seis. | 일꾼들은 여섯 시에 와요.
+e N | Es una mujer muy trabajadora. | 아주 부지런한 여자예요.
+w voluntario | 자원봉사자 (여자는 voluntaria) | 봉사자
+e N | Soy voluntario de Corea. | 한국에서 온 자원봉사자예요.
+e N | Las voluntarias ayudan en la escuela. | 봉사자들이 학교에서 도와요.
+w voluntariado | 자원봉사 (활동) | 자원봉사
+e N | Vine a hacer voluntariado. | 자원봉사하러 왔어요.
+e N | El voluntariado dura un mes. | 봉사는 한 달 동안 해요.
+t • -o/-a로 끝나는 명사, -ar 동사, -dor 사람이 한 가족이 되는 일이 많아요: enseñar(가르치다) → enseñanza(교육), trabajar → trabajo → trabajador.
+t • voluntario(봉사자)는 voluntad(뜻, 의지)에서 왔어요: '스스로 원해서 하는 사람'.
+d 아저씨 | ¿Usted trabaja aquí? | 여기서 일해요?
+d 인수 | Soy voluntario. Hago trabajo en la escuela. | 자원봉사자예요. 학교에서 일해요.
+
+@ 6-01-03 | enseñar 가르치다 → 교육, 학생, 선생님 | 가르치고 배우는 일에 관한 말이에요.
+w enseñar | 가르치다, 보여 주다 | 가르치다
+e N | Enseño matemáticas. | 수학을 가르쳐요.
+e N | ¿Me enseña su casa? | 집 좀 보여 줄래요?
+w estudiar | 공부하다 | 공부하다
+e N | Los niños estudian en la mañana. | 아이들은 아침에 공부해요.
+e N | Estudio español en la noche. | 밤에 스페인어를 공부해요.
+w estudiante | 학생 · 남녀 같은 꼴 | 학생
+e N | Soy estudiante universitario. | 대학생이에요.
+e N | Hay veinte estudiantes. | 학생이 스무 명이에요.
+w escuela | 학교 · 대학은 universidad | 학교
+e N | La escuela está cerrada hoy. | 오늘 학교는 닫았어요.
+e N | Vamos a pintar la escuela. | 학교를 칠할 거예요.
+w educación | 교육 | 교육
+e N | La educación es muy importante. | 교육은 아주 중요해요.
+e N | Trabajo en educación. | 교육 일을 해요.
+t • -ción으로 끝나는 말은 대개 여성이고 영어 -tion과 같아요: educación(education), información, nación.
+t • estudiar(공부하다) → estudiante(학생) → estudio(공부, 작업실).
+d 아이 | Maestro, ¿qué nos va a enseñar hoy? | 선생님, 오늘 뭐 가르쳐 주실 거예요?
+d 인수 | Hoy vamos a estudiar los números en coreano. | 오늘은 한국어 숫자를 공부할 거예요.
+
+@ 6-01-04 | enfermo 아픈 → 병, 간호사, 병원 | enfermo(아픈)에서 병과 병원에 관한 말이 나와요.
+w enfermo | 아픈 · 환자 (여자는 enferma) | 아파요
+e N | Estoy enfermo. | 아파요.
+e N | Hay muchos enfermos en el pueblo. | 마을에 아픈 사람이 많아요.
+w enfermedad | 병 | 병
+e N | Es una enfermedad del estómago. | 위장병이에요.
+e N | El dengue es una enfermedad peligrosa. | 뎅기열은 위험한 병이에요.
+w enfermero | 간호사 (여자는 enfermera) | 간호사
+e N | La enfermera le toma la presión. | 간호사가 혈압을 재요.
+e N | Mi hermano es enfermero. | 제 동생은 간호사예요.
+w salud | 건강 · 재채기할 때 '¡Salud!' | 건강
+e N | La salud es lo más importante. | 건강이 제일 중요해요.
+e N | Vamos al centro de salud. | 보건소에 가요.
+w medicina | 약, 의학 | 약
+e N | Tome la medicina. | 약 드세요.
+e N | Estudio medicina. | 의학을 공부해요.
+t • -dad는 '~한 것'을 만드는 여성 명사예요: enfermo → enfermedad(병), feliz → felicidad(행복), ciudad(도시).
+t • 누가 재채기하면 ¡Salud!(건강하세요!)라고 하고, 건배할 때도 ¡Salud!라고 해요.
+d 인수 | ¿Qué enfermedad tiene el niño? | 아이가 무슨 병이에요?
+d 간호사 | Tiene gripe. Necesita medicina y descanso. | 감기예요. 약이랑 휴식이 필요해요.
+
+@ 6-01-05 | -ito · -ita 작고 귀여운 말 | 낱말 끝에 -ito·-ita를 붙이면 '작은·귀여운·조금'이 돼요. 중미 사람들은 이 말을 정말 자주 써요.
+w momentito | 잠깐만 (momento + -ito) | 잠깐만요
+e N | Un momentito, por favor. | 잠깐만요.
+e N | Espere un momentito. | 잠깐만 기다려 주세요.
+w poquito | 아주 조금 (poco + -ito) | 조금
+e N | Un poquito de azúcar. | 설탕 조금만요.
+e N | Hablo un poquito de español. | 스페인어를 아주 조금 해요.
+w cafecito | 커피 한 잔 (café + -cito) | 커피 한 잔
+e N | ¿Un cafecito? | 커피 한 잔 할래요?
+e N | Tomamos un cafecito en la tarde. | 오후에 커피 한 잔 마셔요.
+w casita | 작은 집 (casa + -ita) | 작은 집
+e N | Vivimos en una casita. | 작은 집에 살아요.
+e N | ¡Qué bonita casita! | 집이 정말 아담하고 예뻐요!
+w ahorita | 곧, 금방 (ahora + -ita) | 곧
+e N | Ahorita regreso. | 금방 돌아올게요.
+e N | Ahorita no hay. | 지금은 없어요.
+t • -ito는 남성 명사, -ita는 여성 명사에 붙여요: perro → perrito(강아지), mesa → mesita(작은 탁자).
+t • 아이들 이름에도 붙여 귀엽게 불러요: Juan → Juanito, Ana → Anita.
+d 아주머니 | ¿Un cafecito, Insu? | 인수 씨, 커피 한 잔 할래요?
+d 인수 | Sí, gracias. Un poquito de azúcar, por favor. | 네, 고마워요. 설탕은 조금만요.

@@ -10,7 +10,8 @@ var LANGS = [
      ready languages also: title (header h1), ph (search hint), hd (folder of header.svg / header-day.svg, "" = the app's own), fl (font of the language's text, CSS --lao).
      index.html puts these on the page before the pack loads, so nothing of another language shows first. */
   /* not ready yet = "준비 중" in the list; set ready:1 and add title/ph/hd/fl and the numbers once lang/<code>/ exists */
-  /* order (RYU 2026-11-28): grouped by kinship, no headings: Lao, Thai, Khmer, Vietnamese, Indonesian, Nepali, Bengali, Mongolian, Swahili, Kinyarwanda. Ready or not, each keeps its place. */
+  /* order (RYU 2026-11-28): grouped by kinship, no headings: Lao, Thai, Khmer, Vietnamese, Indonesian, Nepali, Bengali, Mongolian, Swahili, Kinyarwanda. Ready or not, each keeps its place.
+     Spanish (2026-11-30, RYU let Claude choose): last, after the African languages, as the first language of the Americas (Central America). */
   {code:"lo", store:"lao-", ko:"라오스어", native:"ພາສາລາວ", tile:"ລາວ", greet:"ສະບາຍດີ", b:"735", w:"4,506", mb:"209", c:"#8A4A16", s:"#F8EEDF", f:"'Lao Local','Noto Sans Lao Looped','Noto Sans Lao'", ready:1,
     title:"ຮຽນ ພາສາລາວ", ph:"라오스어, 독음, 뜻으로 검색 (예: ໝາກ, 막, 과일)", hd:"", fl:'"Lao Local","Noto Sans Lao Looped","Phetsarath OT","Saysettha OT","Lao UI",sans-serif'},
   {code:"th", store:"tha-", ko:"태국어", native:"ภาษาไทย", tile:"ไทย", greet:"สวัสดี", b:"434", w:"2,302", mb:"225", c:"#8E1F3B", s:"#F6E4E8", f:"'Thai Local','Noto Sans Thai'", ready:1,
@@ -30,7 +31,9 @@ var LANGS = [
   {code:"sw", store:"sw-", ko:"스와힐리어", native:"Kiswahili", tile:"Sw", greet:"Habari", b:"278", w:"1,737", mb:"84", c:"#1A7A45", s:"#E1F1E7", f:"var(--display,'Space Grotesk')", ready:1,
     title:"Kiswahili", ph:"스와힐리어, 독음, 뜻으로 검색 (예: maji, 마지, 물)", hd:"lang/sw/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'},
   {code:"rw", store:"rw-", ko:"르완다어", native:"Ikinyarwanda", tile:"Rw", greet:"Muraho", b:"322", w:"1,630", mb:"64", c:"#0E6E9E", s:"#E0EEF5", f:"var(--display,'Space Grotesk')", ready:1,
-    title:"Kinyarwanda", ph:"르완다어, 독음, 뜻으로 검색 (예: amazi, 아마지, 물)", hd:"lang/rw/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'}
+    title:"Kinyarwanda", ph:"르완다어, 독음, 뜻으로 검색 (예: amazi, 아마지, 물)", hd:"lang/rw/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'},
+  {code:"es", store:"es-", ko:"스페인어", native:"Español", tile:"Es", greet:"Hola", b:"113", w:"642", mb:"21", c:"#4E7A1E", s:"#E9F1DE", f:"var(--display,'Space Grotesk')", ready:1,
+    title:"Español", ph:"스페인어, 독음, 뜻으로 검색 (예: agua, 아구아, 물)", hd:"lang/es/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'}
 ];
 var KEY = "speakworld-lang";
 var by = {}; LANGS.forEach(function(l){ by[l.code] = l; });

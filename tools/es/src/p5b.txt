@@ -1,0 +1,369 @@
+# 기초회화 (2) 숫자·때·음식
+@ 1-03-01 | 숫자 1–10 | 물건을 세고 값을 말할 때 쓰는 숫자예요. '하나'는 남자 명사 앞에서 un, 여자 명사 앞에서 una가 돼요.
+w uno | 하나, 1 (명사 앞에서 un·una) | 1
+e N | Uno, por favor. | 하나 주세요.
+e N | Un café y una tortilla. | 커피 하나랑 또르띠야 하나요.
+w dos | 둘, 2 | 2
+e N | Dos aguas, por favor. | 물 두 개 주세요.
+e N | Tengo dos hijos. | 아이가 둘이에요.
+w tres | 셋, 3 | 3
+e N | Tres pupusas de queso. | 치즈 뿌뿌사 세 개요.
+e N | Son las tres. | 세 시예요.
+w cuatro | 넷, 4 | 4
+e N | Somos cuatro personas. | 우리는 네 명이에요.
+e N | Cuatro quetzales cada uno. | 하나에 4케찰이에요.
+w cinco | 다섯, 5 | 5
+e N | Cinco minutos, por favor. | 5분만요.
+e N | Mi hija tiene cinco años. | 제 딸은 다섯 살이에요.
+w seis · siete · ocho | 여섯, 일곱, 여덟 | 6·7·8
+e N | Seis, siete, ocho. | 여섯, 일곱, 여덟.
+e N | Trabajo ocho horas. | 여덟 시간 일해요.
+w nueve · diez | 아홉, 열 | 9·10
+e N | Nueve más uno son diez. | 9 더하기 1은 10이에요.
+e N | Son diez córdobas. | 10코르도바예요.
+t • 숫자는 '우노, 도스, 뜨레스, 꾸아뜨로, 신꼬, 세이스, 시에떼, 오초, 누에베, 디에스'로 외워요.
+t • 손가락으로 셀 때 엄지부터 펴요. 값을 말할 때 숫자를 손가락으로 보여 주면 잘 통해요.
+d 인수 | ¿Me regala dos aguas, por favor? | 물 두 개 주시겠어요?
+d 상인 | Sí, son diez quetzales. | 네, 10케찰이에요.
+d 인수 | ¿Diez? Aquí tiene. | 10이요? 여기요.
+d 상인 | Gracias, que le vaya bien. | 고마워요, 잘 가요.
+
+@ 1-03-02 | 큰 숫자와 돈 | 값을 말하는 법이에요. 과테말라는 케찰(quetzal, Q), 니카라과는 코르도바(córdoba, C$), 엘살바도르는 미국 달러(dólar, $)를 써요.
+w veinte | 스물, 20 | 20
+e N | Son veinte quetzales. | 20케찰이에요.
+e N | Tengo veinte años. | 스무 살이에요.
+w cincuenta | 쉰, 50 | 50
+e N | Cincuenta córdobas, por favor. | 50코르도바예요.
+e N | Un billete de cincuenta. | 50짜리 지폐 한 장.
+w cien | 백, 100 (101부터는 ciento uno) | 100
+e N | Cuesta cien quetzales. | 100케찰이에요.
+e N | Ciento veinte, por favor. | 120이에요.
+w mil | 천, 1,000 | 1,000
+e N | Son mil córdobas. | 1,000코르도바예요.
+e N | Dos mil quinientos. | 2,500.
+w quetzal | 케찰 · 과테말라 돈, 복수는 quetzales | 케찰
+e N | ¿Cuántos quetzales son? | 몇 케찰이에요?
+e N | Cinco quetzales el kilo. | 1킬로에 5케찰이에요.
+w dólar | 달러 · 엘살바도르의 돈, 복수는 dólares | 달러
+e N | En El Salvador se usa el dólar. | 엘살바도르에서는 달러를 써요.
+e N | Son tres dólares. | 3달러예요.
+w centavo | 센트, 동전 단위 (100 centavos = 1) | 센트
+e N | Cincuenta centavos. | 50센트예요.
+e N | No tengo centavos. | 잔돈이 없어요.
+t • 21–29는 붙여 써요: veintiuno, veintidós, veintitrés… 31부터는 y(그리고)로 이어요: treinta y uno(31), cuarenta y cinco(45).
+t • 큰 수는 점으로 끊어 쓰기도 해요: 1.000 = 천, 2,50 = 2.5. 나라와 가게마다 쉼표와 점을 반대로 쓰기도 하니 조심하세요.
+t • 시장에서는 돈 단위를 빼고 숫자만 말할 때가 많아요: Son veinte(20이에요).
+d 인수 | ¿Cuánto cuesta esta bolsa? | 이 가방 얼마예요?
+d 상인 | Ciento cincuenta quetzales. | 150케찰이에요.
+d 인수 | Tengo cien. ¿Está bien? | 100 있어요. 괜찮아요?
+d 상인 | Bueno, ciento veinte. | 그럼, 120이요.
+
+@ 1-03-03 | 날짜와 요일 | 날짜와 요일을 말하는 법이에요. 요일과 달 이름은 소문자로 써요.
+w lunes | 월요일 | 월요일
+e N | El lunes empezamos a trabajar. | 월요일에 일을 시작해요.
+e N | Hoy es lunes. | 오늘은 월요일이에요.
+w martes · miércoles · jueves | 화요일, 수요일, 목요일 | 화·수·목요일
+e N | El martes voy al mercado. | 화요일에 시장에 가요.
+e N | Hay clases el miércoles y el jueves. | 수요일과 목요일에 수업이 있어요.
+w viernes | 금요일 | 금요일
+e N | Nos vemos el viernes. | 금요일에 봐요.
+e N | Los viernes hay mercado. | 금요일마다 장이 서요.
+w sábado · domingo | 토요일, 일요일 | 토·일요일
+e N | El sábado descansamos. | 토요일에는 쉬어요.
+e N | El domingo vamos a la iglesia. | 일요일에 교회에 가요.
+w fecha | 날짜 | 날짜
+e N | ¿Qué fecha es hoy? | 오늘 며칠이에요?
+e N | Hoy es quince de septiembre. | 오늘은 9월 15일이에요.
+w mes | 달, 월 | 달
+e N | Me quedo un mes. | 한 달 머물러요.
+e N | El próximo mes regreso. | 다음 달에 돌아가요.
+t • 날짜는 '일 + de + 달' 순서예요: el 15 de septiembre(9월 15일, 중미 여러 나라의 독립기념일).
+t • 달 이름: enero(1월), febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre(12월).
+t • '~요일에'는 앞에 el을 붙여요: el lunes(월요일에). '~요일마다'는 los lunes예요.
+d 인수 | ¿Qué día es hoy? | 오늘 무슨 요일이에요?
+d 마리아 | Hoy es viernes, catorce de septiembre. | 오늘은 9월 14일 금요일이에요.
+d 인수 | ¡Mañana es el día de la independencia! | 내일이 독립기념일이네요!
+d 마리아 | Sí, el sábado hay desfile. | 네, 토요일에 행진이 있어요.
+
+@ 1-03-04 | 오늘·내일·어제 | 오늘을 기준으로 때를 말하는 말이에요.
+w hoy | 오늘 | 오늘
+e N | Hoy hace mucho calor. | 오늘은 정말 더워요.
+e N | ¿Qué hacemos hoy? | 오늘 뭐 해요?
+w mañana | 내일 · (la mañana는 아침) | 내일
+e N | Mañana vamos a la escuela. | 내일 학교에 가요.
+e N | Hasta mañana. | 내일 봐요.
+w ayer | 어제 | 어제
+e N | Ayer llovió mucho. | 어제 비가 많이 왔어요.
+e N | Llegué ayer. | 어제 도착했어요.
+w ahora | 지금 | 지금
+e N | Ahora no puedo. | 지금은 안 돼요.
+e N | Vamos ahora. | 지금 가요.
+w ahorita | 곧, 이따가 · 중미에서 아주 자주 써요 | 곧
+e N | Ahorita vengo. | 금방 올게요.
+e N | Ahorita lo hago. | 곧 할게요.
+w la semana que viene | 다음 주 | 다음 주
+e N | La semana que viene me voy. | 다음 주에 떠나요.
+e N | Lo terminamos la semana que viene. | 다음 주에 끝내요.
+t • mañana는 '내일'이고, la mañana는 '아침'이에요: mañana por la mañana(내일 아침).
+t • ahorita는 '지금 당장'일 수도, '조금 이따가'일 수도 있어요. 중미의 '느긋한 시간'에 익숙해지면 편해요.
+t • 모레는 pasado mañana, 그저께는 anteayer예요.
+d 카를로스 | ¿Cuándo llegó? | 언제 도착했어요?
+d 인수 | Llegué ayer. Hoy descanso. | 어제 왔어요. 오늘은 쉬어요.
+d 카를로스 | Mañana vamos al pueblo. | 내일 마을에 가요.
+d 인수 | Perfecto. ¿A qué hora? | 좋아요. 몇 시에요?
+
+@ 1-03-05 | 시각 | 몇 시인지 말하는 법이에요. 'Son las + 숫자'로 말하고, 1시만 Es la una예요.
+w ¿qué hora es? | 몇 시예요? | 몇 시예요?
+e N | Perdón, ¿qué hora es? | 실례지만 몇 시예요?
+e N | ¿Qué hora es en Corea? | 한국은 몇 시예요?
+w son las … | ~시예요 | ~시예요
+e N | Son las ocho. | 여덟 시예요.
+e N | Son las dos y media. | 두 시 반이에요.
+w y media | 반, 30분 | 반
+e N | A las seis y media. | 여섯 시 반에요.
+e N | Son las nueve y media. | 아홉 시 반이에요.
+w a las … | ~시에 | ~시에
+e N | ¿A qué hora empieza? | 몇 시에 시작해요?
+e N | A las siete de la mañana. | 아침 일곱 시에요.
+w de la tarde | 오후의 | 오후
+e N | A las tres de la tarde. | 오후 세 시에요.
+e N | Son las cinco de la tarde. | 오후 다섯 시예요.
+w de la noche | 밤의 | 밤
+e N | A las nueve de la noche. | 밤 아홉 시에요.
+e N | Son las diez de la noche. | 밤 열 시예요.
+t • 15분은 y cuarto, 30분은 y media예요. '몇 분 전'은 menos: Son las ocho menos cuarto(8시 15분 전 = 7시 45분).
+t • 아침 de la mañana, 오후 de la tarde, 밤 de la noche를 붙여 오전·오후를 나눠요.
+t • 중미는 한국보다 15시간 늦어요(서머타임 없음). 한국 아침 9시가 중미 전날 저녁 6시예요.
+d 인수 | ¿A qué hora sale el bus? | 버스가 몇 시에 떠나요?
+d 기사 | A las seis y media de la mañana. | 아침 여섯 시 반에요.
+d 인수 | ¿Y a qué hora llega? | 그리고 몇 시에 도착해요?
+d 기사 | Como a las once. | 열한 시쯤이요.
+
+@ 1-03-06 | 하루 일과 | 아침부터 밤까지 하는 일을 말하는 말이에요. 중미의 하루는 일찍 시작해요.
+w levantarse | 일어나다 · me levanto | 일어나다
+e N | Me levanto a las cinco. | 다섯 시에 일어나요.
+e N | ¿A qué hora se levanta? | 몇 시에 일어나세요?
+w desayunar | 아침을 먹다 | 아침 먹다
+e N | Desayunamos frijoles y huevos. | 아침으로 콩과 달걀을 먹어요.
+e N | ¿Ya desayunó? | 아침 드셨어요?
+w trabajar | 일하다 | 일하다
+e N | Trabajo en una escuela. | 학교에서 일해요.
+e N | Hoy trabajamos hasta las cuatro. | 오늘은 네 시까지 일해요.
+w almorzar | 점심을 먹다 · almuerzo | 점심 먹다
+e N | Almorzamos a las doce. | 열두 시에 점심을 먹어요.
+e N | ¿Dónde vamos a almorzar? | 어디서 점심 먹을까요?
+w bañarse | 씻다, 샤워하다 · me baño | 씻다
+e N | Me baño en la mañana. | 아침에 씻어요.
+e N | No hay agua para bañarse. | 씻을 물이 없어요.
+w dormir | 자다 · duermo | 자다
+e N | Duermo a las nueve. | 아홉 시에 자요.
+e N | ¿Durmió bien? | 잘 주무셨어요?
+w cenar | 저녁을 먹다 · cena | 저녁 먹다
+e N | Cenamos a las siete. | 일곱 시에 저녁을 먹어요.
+e N | ¿Quiere cenar con nosotros? | 저희랑 저녁 드실래요?
+t • '나 자신을'이 붙는 동사가 많아요: levantarse(일어나다) → me levanto(저는 일어나요), se levanta(그분은 일어나요).
+t • 시골은 해가 뜨면 일어나 해가 지면 일찍 자요. 점심(almuerzo)을 가장 든든하게 먹어요.
+d 마리아 | ¿A qué hora se levanta? | 몇 시에 일어나요?
+d 인수 | A las seis. Desayuno y voy a trabajar. | 여섯 시요. 아침 먹고 일하러 가요.
+d 마리아 | Aquí nos levantamos a las cinco. | 여기는 다섯 시에 일어나요.
+d 인수 | ¡Qué temprano! | 정말 일찍이네요!
+
+@ 1-04-01 | 식당·주문 | 식당(restaurante)이나 작은 밥집(comedor)에서 직원을 부르고 주문하는 말이에요. 중미에서는 '주세요'를 ¿Me regala…?(선물해 줄래요?)로 공손하게 말해요.
+w el menú | 메뉴, 차림표 | 메뉴
+e N | ¿Me trae el menú, por favor? | 메뉴 좀 주시겠어요?
+e N | ¿Qué hay en el menú hoy? | 오늘 메뉴에 뭐가 있어요?
+w quiero | ~을 원해요, ~ 주세요 | ~ 주세요
+e N | Quiero pollo con arroz. | 닭고기랑 밥 주세요.
+e N | Quiero esto, por favor. | 이거 주세요.
+w ¿me regala…? | ~ 주시겠어요? · 중미의 공손한 부탁 (돈은 내요) | ~ 주시겠어요?
+e N | ¿Me regala un vaso de agua? | 물 한 잔 주시겠어요?
+e N | ¿Me regala la cuenta? | 계산서 주시겠어요?
+w la cuenta | 계산서 | 계산서
+e N | La cuenta, por favor. | 계산서 주세요.
+e N | ¿Me trae la cuenta? | 계산서 갖다 주시겠어요?
+w para llevar | 가져갈 것, 포장 | 포장
+e N | Para llevar, por favor. | 포장해 주세요.
+e N | ¿Es para llevar o para comer aquí? | 포장이에요, 여기서 드세요?
+w sin | ~ 없이, ~ 빼고 | 빼고
+e N | Sin chile, por favor. | 고추 빼 주세요.
+e N | Un café sin azúcar. | 설탕 없는 커피 하나요.
+w buen provecho | 맛있게 드세요 | 맛있게 드세요
+e N | ¡Buen provecho! | 맛있게 드세요!
+e N | Gracias, buen provecho. | 고마워요, 맛있게 드세요.
+t • 직원을 부를 때는 손을 살짝 들고 ¡Disculpe!(디스꿀뻬) 또는 ¡Joven!(호벤, 젊은이)이라고 해요.
+t • 중미에서는 식당에 들어가거나 남이 먹는 곳을 지날 때 ¡Buen provecho!라고 인사하는 게 예의예요.
+t • 점심 정식(almuerzo, comida corriente)은 밥·콩·고기·샐러드가 한 접시에 나와 싸고 든든해요.
+d 직원 | Buenas tardes. ¿Qué le sirvo? | 안녕하세요. 뭘 드릴까요?
+d 인수 | ¿Me regala un almuerzo con pollo, por favor? | 닭고기 점심 정식 하나 주시겠어요?
+d 직원 | Claro. ¿Y para tomar? | 네. 마실 건요?
+d 인수 | Un fresco de piña, sin hielo. | 얼음 없이 파인애플 음료 하나요.
+
+@ 1-04-02 | 중미 음식 | 중미 사람들이 매일 먹는 음식이에요. 옥수수 또르띠야와 검은 콩(frijoles)이 거의 모든 끼니에 나와요.
+w tortilla | 또르띠야 · 옥수수 반죽을 얇게 구운 빵, 밥 대신 먹어요 | 또르띠야
+e N | Comemos tortillas todos los días. | 우리는 매일 또르띠야를 먹어요.
+e N | ¿Me regala dos tortillas más? | 또르띠야 두 장 더 주시겠어요?
+w frijoles | 콩, 강낭콩 · 주로 검은콩이나 붉은콩을 삶거나 으깬 것 | 콩
+e N | Frijoles con arroz, por favor. | 밥이랑 콩 주세요.
+e N | Los frijoles están muy ricos. | 콩이 정말 맛있어요.
+w pupusa | 뿌뿌사 · 엘살바도르의 속 채운 두툼한 또르띠야 | 뿌뿌사
+e N | Quiero tres pupusas revueltas. | 섞은 속 뿌뿌사 세 개 주세요.
+e N | Las pupusas de queso son mis favoritas. | 치즈 뿌뿌사를 제일 좋아해요.
+w gallo pinto | 가요 핀토 · 니카라과·코스타리카의 밥과 콩 볶음 | 가요 핀토
+e N | En Nicaragua desayunan gallo pinto. | 니카라과에서는 아침에 가요 핀토를 먹어요.
+e N | El gallo pinto lleva arroz y frijoles. | 가요 핀토에는 밥과 콩이 들어가요.
+w tamal | 따말 · 옥수수 반죽에 고기를 넣어 잎에 싸서 찐 음식 | 따말
+e N | Para Navidad hacemos tamales. | 성탄절에 따말을 만들어요.
+e N | Este tamal es de pollo. | 이 따말은 닭고기예요.
+w plátano | 요리용 바나나, 플랜틴 · 튀기거나 삶아 먹어요 | 플랜틴
+e N | Me gusta el plátano frito. | 튀긴 플랜틴을 좋아해요.
+e N | Plátanos con crema, por favor. | 크림 얹은 플랜틴 주세요.
+w arroz | 쌀, 밥 | 밥
+e N | Arroz con pollo, por favor. | 닭고기 덮밥 주세요.
+e N | No como mucho arroz. | 밥을 많이 먹지 않아요.
+t • 뿌뿌사에는 절인 양배추(curtido)와 토마토 소스를 얹어 손으로 먹어요. 엘살바도르의 나라 음식이에요.
+t • 과테말라 사람은 '또르띠야 없으면 밥 먹은 게 아니다'라고 할 만큼 또르띠야를 많이 먹어요. 시장에서 손으로 두드려 굽는 소리가 들려요.
+t • 중미의 tortilla는 옥수수로 만든 얇은 빵이에요. 스페인의 tortilla(감자 오믈렛)와 달라요.
+d 아나 | ¿Ya probó las pupusas? | 뿌뿌사 먹어 봤어요?
+d 인수 | Todavía no. ¿Cuáles me recomienda? | 아직이요. 뭘 추천해요?
+d 아나 | Las revueltas y las de queso. Con curtido. | 섞은 거랑 치즈요. 꾸르띠도 얹어서요.
+d 인수 | ¡Qué rico! Quiero probar. | 맛있겠다! 먹어 보고 싶어요.
+
+@ 1-04-03 | 마실 것과 간식 | 마실 것과 간단히 먹는 것의 이름이에요. 과일을 갈아 만든 음료(fresco)를 어디서나 팔아요.
+w agua | 물 · 끓인 물이나 정수한 물을 마셔요 | 물
+e N | ¿Me regala agua pura? | 마실 물(정수한 물) 주시겠어요?
+e N | No tome agua del grifo. | 수돗물은 마시지 마세요.
+w café | 커피 | 커피
+e N | Un café con leche, por favor. | 밀크커피 하나 주세요.
+e N | El café de Guatemala es famoso. | 과테말라 커피는 유명해요.
+w fresco | 생과일 음료 · 과일·곡물을 물과 설탕에 섞은 것 | 생과일 음료
+e N | Un fresco de mango, por favor. | 망고 음료 하나 주세요.
+e N | Los frescos aquí son baratos. | 여기 생과일 음료는 싸요.
+w jugo | 주스 | 주스
+e N | Un jugo de naranja. | 오렌지 주스 하나요.
+e N | ¿El jugo es natural? | 주스는 생과일이에요?
+w leche | 우유 | 우유
+e N | ¿Tiene leche? | 우유 있어요?
+e N | Los niños toman leche. | 아이들은 우유를 마셔요.
+w pan dulce | 단빵 · 아침이나 오후 커피와 먹는 빵 | 단빵
+e N | Café con pan dulce. | 커피랑 단빵이요.
+e N | Compré pan dulce en la panadería. | 빵집에서 단빵을 샀어요.
+w hielo | 얼음 | 얼음
+e N | Sin hielo, por favor. | 얼음 빼 주세요.
+e N | ¿El hielo es de agua pura? | 얼음은 정수한 물로 만든 거예요?
+t • 수돗물(agua del grifo)은 마시지 말고 병물이나 큰 물통(garrafón)의 정수한 물(agua pura)을 마셔요.
+t • 길에서 파는 음료는 비닐봉지에 빨대를 꽂아 주기도 해요. 배탈이 걱정되면 얼음을 빼 달라고 하세요.
+t • 오후 서너 시쯤 커피와 단빵을 먹는 시간을 refacción(과테말라)이라고 해요.
+d 인수 | ¿Qué frescos tiene? | 무슨 음료 있어요?
+d 상인 | De piña, de melón y de horchata. | 파인애플, 멜론, 오르차따요.
+d 인수 | Uno de horchata, sin hielo. | 오르차따 하나요, 얼음 빼고요.
+d 상인 | Aquí tiene. Cinco quetzales. | 여기요. 5케찰이에요.
+
+@ 1-04-04 | 맛 | 음식의 맛과 온도를 말하는 말이에요.
+w rico | 맛있는 (여자 명사는 rica) | 맛있어요
+e N | ¡Está muy rico! | 정말 맛있어요!
+e N | La sopa está rica. | 수프가 맛있어요.
+w picante | 매운 | 매워요
+e N | ¿Es picante? | 매워요?
+e N | No muy picante, por favor. | 너무 맵지 않게 해 주세요.
+w dulce | 단 | 달아요
+e N | Este pan es muy dulce. | 이 빵은 아주 달아요.
+e N | Me gusta lo dulce. | 단 걸 좋아해요.
+w salado | 짠 (여자 명사는 salada) | 짜요
+e N | La carne está un poco salada. | 고기가 조금 짜요.
+e N | No me gusta muy salado. | 너무 짠 건 싫어요.
+w caliente | 뜨거운 | 뜨거워요
+e N | Cuidado, está caliente. | 조심해요, 뜨거워요.
+e N | ¿Tiene café caliente? | 뜨거운 커피 있어요?
+w frío | 차가운 (여자 명사는 fría) | 차가워요
+e N | Una cerveza bien fría. | 아주 시원한 맥주 하나요.
+e N | La sopa está fría. | 수프가 식었어요.
+w ácido | 신 (여자 명사는 ácida) | 셔요
+e N | El limón es muy ácido. | 라임이 아주 셔요.
+e N | Este mango está ácido. | 이 망고는 시어요.
+t • 맛을 말할 때는 estar를 써요: Está rico(맛있어요), Está salado(짜요).
+t • 중미 음식은 대체로 맵지 않아요. 매운 걸 원하면 식탁의 chile(고추 소스)나 chilito를 넣어요.
+d 마리아 | ¿Le gusta la comida? | 음식 입에 맞아요?
+d 인수 | Sí, ¡está muy rica! | 네, 정말 맛있어요!
+d 마리아 | ¿No está muy salada? | 너무 짜지 않아요?
+d 인수 | No, está perfecta. ¿Tiene chile? | 아니요, 딱 좋아요. 고추 소스 있어요?
+
+@ 1-04-05 | 고기와 생선 | 고기와 생선, 달걀처럼 자주 먹는 재료 이름이에요.
+w pollo | 닭고기 | 닭고기
+e N | Pollo frito con papas. | 감자튀김과 프라이드치킨이요.
+e N | ¿El caldo es de pollo? | 국물은 닭고기예요?
+w carne | 고기, 소고기 | 고기
+e N | Carne asada, por favor. | 구운 소고기 주세요.
+e N | No como carne de cerdo. | 돼지고기는 안 먹어요.
+w cerdo | 돼지고기 · 중미에서는 chancho, marrano라고도 해요 | 돼지고기
+e N | Chicharrón de cerdo. | 돼지 껍질 튀김이요.
+e N | ¿Esto es cerdo o pollo? | 이건 돼지고기예요, 닭고기예요?
+w pescado | 생선 (잡기 전 물고기는 pez) | 생선
+e N | Pescado frito con tostones. | 생선튀김과 납작 튀긴 플랜틴이요.
+e N | En el lago comemos pescado. | 호숫가에서는 생선을 먹어요.
+w huevo | 달걀 | 달걀
+e N | Huevos revueltos, por favor. | 스크램블 에그 주세요.
+e N | ¿Cuánto cuesta la docena de huevos? | 달걀 한 판(12개)에 얼마예요?
+w camarón | 새우 | 새우
+e N | Sopa de camarones. | 새우 수프요.
+e N | Soy alérgico a los camarones. | 저는 새우 알레르기가 있어요.
+t • 고기 요리 이름에 asado(구운), frito(튀긴), guisado(조린)가 붙어요.
+t • 알레르기가 있으면 Soy alérgico(여자는 alérgica) a …라고 말해요.
+d 직원 | ¿Qué va a comer? | 뭘 드시겠어요?
+d 인수 | ¿El plato del día es de carne? | 오늘의 요리는 고기예요?
+d 직원 | No, es pescado frito. | 아니요, 생선튀김이에요.
+d 인수 | Bueno, pescado, por favor. | 좋아요, 생선으로 주세요.
+
+@ 1-04-06 | 양념 | 중미 요리에 들어가는 양념 이름이에요. 고수(cilantro)와 라임(limón)을 많이 써요.
+w sal | 소금 | 소금
+e N | ¿Me pasa la sal? | 소금 좀 건네주시겠어요?
+e N | Poca sal, por favor. | 소금은 조금만요.
+w azúcar | 설탕 | 설탕
+e N | Sin azúcar, por favor. | 설탕 빼 주세요.
+e N | ¿Le pongo azúcar? | 설탕 넣어 드릴까요?
+w chile | 고추, 고추 소스 | 고추
+e N | ¿Tiene chile? | 고추 소스 있어요?
+e N | El chile está muy picante. | 고추가 정말 매워요.
+w limón | 라임 · 중미의 limón은 초록색 작은 라임 | 라임
+e N | Con limón y sal. | 라임이랑 소금 뿌려서요.
+e N | Un jugo de limón, por favor. | 라임 주스 하나 주세요.
+w cebolla | 양파 | 양파
+e N | Sin cebolla, por favor. | 양파 빼 주세요.
+e N | Corte la cebolla. | 양파를 썰어 주세요.
+w cilantro | 고수 | 고수
+e N | No me gusta el cilantro. | 고수를 안 좋아해요.
+e N | La sopa lleva cilantro. | 수프에 고수가 들어가요.
+w ajo | 마늘 | 마늘
+e N | Mucho ajo, por favor. | 마늘 많이 넣어 주세요.
+e N | El pollo está con ajo. | 닭고기에 마늘이 들어갔어요.
+t • 고수를 못 먹으면 미리 Sin cilantro, por favor라고 말하세요. 거의 모든 음식에 올려요.
+t • 과일에 라임·소금·고춧가루를 뿌려 먹는 게 중미식이에요. 덜 익은 망고에 뿌려 먹는 맛을 꼭 보세요.
+d 인수 | ¿Qué lleva esta salsa? | 이 소스에 뭐가 들어가요?
+d 아주머니 | Tomate, cebolla, chile y cilantro. | 토마토, 양파, 고추, 고수요.
+d 인수 | ¿Está picante? | 매워요?
+d 아주머니 | Solo un poquito. | 아주 조금이요.
+
+@ 1-04-07 | 요리하기 | 음식을 만드는 방법을 말하는 말이에요. 부엌에서 함께 요리하면 금방 친해져요.
+w cocinar | 요리하다 | 요리하다
+e N | ¿Sabe cocinar? | 요리할 줄 알아요?
+e N | Hoy cocinamos juntos. | 오늘 같이 요리해요.
+w cortar | 자르다, 썰다 | 썰다
+e N | Corte el tomate en pedacitos. | 토마토를 잘게 썰어 주세요.
+e N | ¿Corto la cebolla? | 양파 썰까요?
+w freír | 튀기다, 볶다 · frito(튀긴) | 튀기다
+e N | Vamos a freír los plátanos. | 플랜틴을 튀길 거예요.
+e N | Frío los huevos. | 달걀을 부칠게요.
+w hervir | 끓이다 | 끓이다
+e N | Hay que hervir el agua. | 물을 끓여야 해요.
+e N | Hierva los frijoles una hora. | 콩을 한 시간 삶으세요.
+w lavar | 씻다 | 씻다
+e N | Lave bien las verduras. | 채소를 잘 씻으세요.
+e N | Yo lavo los platos. | 제가 설거지할게요.
+w la olla | 냄비, 솥 | 냄비
+e N | Ponga la olla en el fuego. | 냄비를 불에 올리세요.
+e N | La olla está caliente. | 냄비가 뜨거워요.
+t • 시골 부엌에서는 장작불(fogón)이나 철판(comal)에 또르띠야를 구워요. 연기가 많으니 조심하세요.
+t • 부탁할 때 동사 끝이 바뀌어요: cortar → Corte(써세요), lavar → Lave(씻으세요), hervir → Hierva(끓이세요).
+d 마리아 | ¿Me ayuda a cocinar? | 요리 좀 도와줄래요?
+d 인수 | Claro. ¿Qué hago? | 물론이죠. 뭘 할까요?
+d 마리아 | Lave y corte las verduras. | 채소를 씻고 썰어 주세요.
+d 인수 | Listo. ¿Y luego? | 다 됐어요. 그다음은요?

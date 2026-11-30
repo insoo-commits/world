@@ -53,6 +53,12 @@ lang/mn/                  몽골어 (옛 앱 없이 SpeakWorld에서 새로 만�
                           lang.js는 어미가 붙은 낱말을 어간으로 찾기. 사진은 img/mn/(위키미디어 공용, tools/mn/src/pics.txt), 도움말 캡처는 img/help/mn/
 tools/mn/                 몽골어 꾸러미: src/(p5a~f 기초회화 … p1 발음구별, p8.html 몽골, pics.txt 사진 출처, titles.txt 제목) → node tools/mn/build.js → lang/mn/data.js.
                           rd.js 키릴→한글 독음 규칙(긴 모음은 한 번, 끝 짧은 모음 생략, EXC 목록), voice.js plan/index + tools/vi/tts.py 음성 만들기
+lang/es/                  스페인어(중미) (옛 앱 없이 SpeakWorld에서 새로 만듦, 2026-11-30): data.js는 tools/es/build.js가 tools/es/src/에서 만듦(손으로 고치지 않기),
+                          RYU: 스페인이 아니라 과테말라·엘살바도르·니카라과 등 중미 기준(usted, vos, Con gusto, ¿Me regala…?, 케찰·코르도바·달러).
+                          음성 Edge TTS es-GT Marta(여)·Andrés(남) + 한국어 SunHi(tools/es/voice.js plan → tools/vi/tts.py → voice.js index),
+                          독음 tools/es/rd.js(중미 소리: c·z = ㅅ, ll·y = 이), lang.js는 어간·강세 무시로 낱말 찾기, header*.svg 배너(tools/es/header.js: 화산·호수·안티구아 아치),
+                          사진은 img/es/(위키미디어 공용, tools/es/src/pics.txt), 도움말 캡처는 img/help/es/. 언어 목록 맨 끝(아메리카 첫 언어).
+tools/es/                 스페인어 꾸러미: src/(p5a~f 기초회화 … p1 발음구별, p8.html 중미, pics.txt 사진 출처, titles.txt 제목) → node tools/es/build.js → lang/es/data.js.
 tools/lo/                 라오스어 작업 자료(tools/lo/source), 떼어내기 스크립트(split_v452.py, engine_v452.py)
 tools/core/               공용 부품 사본 (kor-app src/core에서 가져옴, 이 앱에서는 따로 고침)
 ```

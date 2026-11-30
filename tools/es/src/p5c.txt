@@ -1,0 +1,355 @@
+# 기초회화 (3) 시장·교통
+@ 1-05-01 | 가게에서 | 물건을 사는 곳과 살 때 쓰는 기본 말이에요. 동네 구멍가게(tienda)에서 대부분 살 수 있어요.
+w tienda | 가게, 구멍가게 | 가게
+e N | ¿Hay una tienda cerca? | 근처에 가게 있어요?
+e N | Voy a la tienda a comprar agua. | 물 사러 가게에 가요.
+w mercado | 시장 | 시장
+e N | El mercado abre temprano. | 시장은 일찍 열어요.
+e N | Vamos al mercado el domingo. | 일요일에 시장에 가요.
+w comprar | 사다 | 사다
+e N | Quiero comprar fruta. | 과일을 사고 싶어요.
+e N | ¿Dónde puedo comprar una tarjeta SIM? | 유심 카드는 어디서 살 수 있어요?
+w ¿tiene…? | ~ 있어요? | ~ 있어요?
+e N | ¿Tiene pan? | 빵 있어요?
+e N | ¿Tiene otro color? | 다른 색 있어요?
+w buscar | 찾다 | 찾아요
+e N | Busco jabón. | 비누를 찾고 있어요.
+e N | ¿Qué busca? | 뭘 찾으세요?
+w bolsa | 봉지, 가방 | 봉지
+e N | ¿Me da una bolsa? | 봉지 하나 주시겠어요?
+e N | No necesito bolsa, gracias. | 봉지는 필요 없어요, 고마워요.
+t • 가게에 들어가면 먼저 Buenas(부에나스, 안녕하세요의 줄임)라고 인사해요. 인사 없이 바로 물건을 묻지 않아요.
+t • 시골 구멍가게는 창살 너머로 물건을 건네줘요. 원하는 걸 말하면 꺼내 줘요.
+d 인수 | Buenas. ¿Tiene agua pura? | 안녕하세요. 마실 물 있어요?
+d 상인 | Sí. ¿Grande o pequeña? | 네. 큰 거요, 작은 거요?
+d 인수 | Grande, por favor. Y una bolsa de pan. | 큰 걸로 주세요. 그리고 빵 한 봉지요.
+d 상인 | Son quince quetzales. | 15케찰이에요.
+
+@ 1-05-02 | 가격과 흥정 | 값을 묻고 깎을 때 쓰는 말이에요. 재래시장과 기념품 가게에서는 웃으며 깎아도 괜찮아요.
+w ¿cuánto cuesta? | 얼마예요? | 얼마예요?
+e N | ¿Cuánto cuesta esto? | 이거 얼마예요?
+e N | ¿Cuánto cuestan los tomates? | 토마토는 얼마예요?
+w caro | 비싼 (여자 명사는 cara) | 비싸요
+e N | Es muy caro. | 너무 비싸요.
+e N | La fruta está cara hoy. | 오늘은 과일이 비싸요.
+w barato | 싼 (여자 명사는 barata) | 싸요
+e N | Aquí es más barato. | 여기가 더 싸요.
+e N | ¿Tiene algo más barato? | 더 싼 거 있어요?
+w descuento | 할인 | 할인
+e N | ¿Me hace un descuento? | 좀 깎아 주실래요?
+e N | Si compro dos, ¿hay descuento? | 두 개 사면 깎아 줘요?
+w precio | 가격 | 가격
+e N | ¿Cuál es el último precio? | 마지막 가격이 얼마예요?
+e N | Es buen precio. | 좋은 가격이에요.
+w ¿me lo deja en…? | ~에 주실래요? · 값을 부를 때 | ~에 주실래요?
+e N | ¿Me lo deja en cien? | 100에 주실래요?
+e N | ¿Me la deja en cincuenta? | 50에 주실래요?
+t • 흥정은 웃으면서 해요: ¿Cuánto es lo menos?(제일 싸게 얼마예요?), ¿Me hace una rebajita?(조금만 깎아 줄래요?)
+t • 먹을거리나 작은 가게 물건은 흥정하지 않는 게 보통이에요. 손으로 만든 공예품 시장에서 흥정해요.
+t • 끝에 -ito를 붙이면 말이 부드러워져요: rebaja → rebajita(살짝 깎기), momento → momentito(잠깐만).
+d 인수 | ¿Cuánto cuesta este tejido? | 이 천은 얼마예요?
+d 상인 | Doscientos quetzales. | 200케찰이에요.
+d 인수 | Uy, es caro. ¿Me lo deja en ciento cincuenta? | 아, 비싸네요. 150에 주실래요?
+d 상인 | Ciento setenta, último precio. | 170, 마지막 가격이에요.
+
+@ 1-05-03 | 계산 | 가게나 식당에서 돈을 낼 때 쓰는 말이에요. 작은 가게는 현금(efectivo)만 받는 곳이 많아요.
+w pagar | 돈을 내다, 계산하다 | 내다
+e N | ¿Dónde pago? | 어디서 계산해요?
+e N | Yo pago hoy. | 오늘은 제가 낼게요.
+w efectivo | 현금 | 현금
+e N | Solo efectivo. | 현금만 받아요.
+e N | ¿Puedo pagar en efectivo? | 현금으로 내도 돼요?
+w tarjeta | 카드 | 카드
+e N | ¿Aceptan tarjeta? | 카드 받아요?
+e N | Con tarjeta, por favor. | 카드로 할게요.
+w vuelto | 거스름돈 · 중미의 말 (스페인은 cambio) | 거스름돈
+e N | Aquí está su vuelto. | 거스름돈 여기요.
+e N | No tengo vuelto. | 거스름돈이 없어요.
+w sencillo | 잔돈, 작은 돈 | 잔돈
+e N | ¿Tiene sencillo? | 잔돈 있어요?
+e N | Solo tengo billetes grandes, no tengo sencillo. | 큰 지폐밖에 없어요, 잔돈이 없어요.
+w recibo | 영수증 | 영수증
+e N | ¿Me da un recibo? | 영수증 주시겠어요?
+e N | Necesito factura, por favor. | 세금 계산서가 필요해요.
+t • 큰 지폐는 작은 가게에서 바꿔 주지 못할 때가 많아요. 동전과 작은 지폐를 늘 챙기세요.
+t • 엘살바도르는 달러를 쓰고, 과테말라·니카라과도 관광지에서는 달러를 받기도 해요. 하지만 거스름돈은 그 나라 돈으로 줘요.
+d 인수 | ¿Cuánto es todo? | 전부 얼마예요?
+d 직원 | Son ochenta y cinco. | 85예요.
+d 인수 | Aquí tiene cien. | 여기 100이요.
+d 직원 | Gracias. Su vuelto, quince. | 고마워요. 거스름돈 15예요.
+
+@ 1-05-04 | 과일과 채소 | 시장에서 자주 사는 과일과 채소 이름이에요. 열대 과일이 많고 아주 싸요.
+w mango | 망고 | 망고
+e N | Los mangos están baratos ahora. | 지금 망고가 싸요.
+e N | Mango verde con sal y limón. | 소금이랑 라임 뿌린 풋망고요.
+w piña | 파인애플 | 파인애플
+e N | Una piña, por favor. | 파인애플 하나 주세요.
+e N | La piña está muy dulce. | 파인애플이 정말 달아요.
+w banano | 바나나 · 날로 먹는 바나나 (요리용은 plátano) | 바나나
+e N | Una mano de bananos. | 바나나 한 송이요.
+e N | Los bananos de aquí son pequeños. | 여기 바나나는 작아요.
+w aguacate | 아보카도 | 아보카도
+e N | ¿Está maduro el aguacate? | 아보카도 익었어요?
+e N | Aguacate con tortilla y sal. | 아보카도에 또르띠야랑 소금이요.
+w tomate | 토마토 | 토마토
+e N | Una libra de tomates. | 토마토 1파운드요.
+e N | Los tomates están rojos. | 토마토가 빨개요.
+w papa | 감자 | 감자
+e N | Dos libras de papas. | 감자 2파운드요.
+e N | Papas fritas, por favor. | 감자튀김 주세요.
+w maíz | 옥수수 · 덜 여문 옥수수는 elote | 옥수수
+e N | El maíz es muy importante aquí. | 여기는 옥수수가 아주 중요해요.
+e N | Un elote asado, por favor. | 구운 옥수수 하나 주세요.
+t • 중미 시장에서는 무게를 파운드(libra, 약 454g)로 많이 재요. una libra = 1파운드.
+t • 열대 과일 이름도 알아 두세요: papaya(파파야), sandía(수박), coco(코코넛), jocote(호꼬떼), mamey(마메이).
+d 인수 | ¿A cómo están los mangos? | 망고는 얼마예요?
+d 상인 | Cuatro por diez quetzales. | 네 개에 10케찰이에요.
+d 인수 | Deme ocho. Y una piña. | 여덟 개 주세요. 그리고 파인애플 하나요.
+d 상인 | Aquí tiene. ¡Están bien dulces! | 여기요. 정말 달아요!
+
+@ 1-05-05 | 옷과 신발 | 옷과 신발 이름이에요. 과테말라 원주민 여자들은 손으로 짠 전통 옷(huipil, corte)을 입어요.
+w camisa | 셔츠 | 셔츠
+e N | Una camisa blanca. | 흰 셔츠요.
+e N | Me gusta esta camisa. | 이 셔츠가 마음에 들어요.
+w pantalón | 바지 | 바지
+e N | Necesito un pantalón largo. | 긴바지가 필요해요.
+e N | El pantalón está sucio. | 바지가 더러워요.
+w zapatos | 신발, 구두 | 신발
+e N | Quítese los zapatos, por favor. | 신발 벗어 주세요.
+e N | Mis zapatos están mojados. | 제 신발이 젖었어요.
+w sombrero | 챙 넓은 모자 (야구 모자는 gorra) | 모자
+e N | Lleve sombrero, hace sol. | 모자 쓰세요, 햇볕이 강해요.
+e N | Este sombrero es de palma. | 이 모자는 야자잎으로 만든 거예요.
+w chumpa | 점퍼, 겉옷 · 중미의 말 | 점퍼
+e N | En la noche necesita una chumpa. | 밤에는 점퍼가 필요해요.
+e N | Se me olvidó la chumpa. | 점퍼를 깜빡했어요.
+w huipil | 우이필 · 과테말라 원주민 여자의 손으로 짠 윗옷 | 우이필
+e N | Este huipil es de Chichicastenango. | 이 우이필은 치치카스테낭고 거예요.
+e N | Cada pueblo tiene su huipil. | 마을마다 자기 우이필이 있어요.
+t • 높은 지대(과테말라 고원)는 밤에 꽤 추워요. 얇은 겉옷(chumpa, suéter)을 챙기세요.
+t • 우이필의 무늬와 색은 마을마다 달라서 어느 마을 사람인지 알 수 있어요. 사진을 찍기 전에는 꼭 물어보세요.
+d 인수 | ¡Qué bonito huipil! | 우이필 정말 예뻐요!
+d 마리아 | Gracias. Mi mamá lo tejió. | 고마워요. 엄마가 짠 거예요.
+d 인수 | ¿Cuánto tiempo tarda? | 얼마나 걸려요?
+d 마리아 | Como tres meses. | 석 달쯤이요.
+
+@ 1-05-06 | 색깔 | 색깔 이름이에요. 물건을 고르거나 설명할 때 써요. 색 이름은 명사 뒤에 와요.
+w rojo | 빨간 (여자 명사는 roja) | 빨간색
+e N | Quiero la bolsa roja. | 빨간 가방이요.
+e N | El carro rojo es de Carlos. | 빨간 차는 카를로스 거예요.
+w azul | 파란 | 파란색
+e N | El cielo está azul. | 하늘이 파래요.
+e N | Una camisa azul. | 파란 셔츠요.
+w blanco | 흰 (여자 명사는 blanca) | 흰색
+e N | Una camisa blanca, por favor. | 흰 셔츠 주세요.
+e N | La casa blanca es la clínica. | 흰 집이 진료소예요.
+w negro | 검은 (여자 명사는 negra) | 검은색
+e N | Frijoles negros. | 검은콩이요.
+e N | Tengo una mochila negra. | 검은 배낭이 있어요.
+w verde | 초록 | 초록색
+e N | Los mangos verdes son ácidos. | 풋망고는 셔요.
+e N | La puerta verde. | 초록 문이요.
+w amarillo | 노란 (여자 명사는 amarilla) | 노란색
+e N | El bus amarillo va al lago. | 노란 버스가 호수로 가요.
+e N | Una flor amarilla. | 노란 꽃이요.
+t • 색은 명사 뒤에 오고 남녀·수를 맞춰요: la casa blanca(흰 집), los zapatos negros(검은 신발).
+t • -e나 자음으로 끝나는 색(verde, azul, gris)은 남녀 꼴이 같아요.
+t • 과테말라의 알록달록한 중고 미국 스쿨버스를 camioneta 또는 '치킨 버스'라고 불러요.
+d 직원 | ¿Qué color quiere? | 무슨 색 원하세요?
+d 인수 | ¿Tiene azul? | 파란색 있어요?
+d 직원 | No, solo rojo y negro. | 아니요, 빨강이랑 검정만 있어요.
+d 인수 | Entonces el negro. | 그럼 검은색으로요.
+
+@ 1-05-07 | 크기와 입어 보기 | 옷이나 신발이 맞는지 말하고 입어 볼 때 쓰는 말이에요.
+w talla | 치수, 사이즈 | 사이즈
+e N | ¿Qué talla es? | 몇 사이즈예요?
+e N | ¿Tiene una talla más grande? | 한 치수 큰 거 있어요?
+w grande | 큰 | 커요
+e N | Me queda grande. | 저한테 커요.
+e N | Quiero la grande. | 큰 걸로 주세요.
+w pequeño | 작은 (여자 명사는 pequeña) | 작아요
+e N | Es muy pequeño. | 너무 작아요.
+e N | La camisa me queda pequeña. | 셔츠가 작아요.
+w probar | 입어 보다, 먹어 보다 · ¿me lo pruebo? | 입어 보다
+e N | ¿Me lo puedo probar? | 입어 봐도 돼요?
+e N | Pruébelo, por favor. | 입어 보세요.
+w me queda bien | 저한테 맞아요 | 잘 맞아요
+e N | Me queda bien, me lo llevo. | 잘 맞아요, 이걸로 할게요.
+e N | ¿Le queda bien? | 잘 맞으세요?
+w me lo llevo | 이걸로 살게요 | 살게요
+e N | Me lo llevo. | 이걸로 할게요.
+e N | Me llevo los dos. | 두 개 다 살게요.
+t • '~에게 크다/작다'는 quedar를 써요: Me queda grande(나한테 커요), Me queda pequeño(작아요).
+t • 신발 사이즈는 미국식(7, 8, 9…)을 많이 써요. 한국 260mm는 대략 미국 남자 8, 여자 9.5예요.
+d 인수 | ¿Me puedo probar estos zapatos? | 이 신발 신어 봐도 돼요?
+d 직원 | Claro. ¿Qué talla? | 그럼요. 몇 사이즈요?
+d 인수 | Nueve. Uy, me quedan pequeños. | 9요. 어, 작네요.
+d 직원 | Pruebe el diez. | 10을 신어 보세요.
+
+@ 1-06-01 | 툭툭·택시 | 짧은 거리는 세 바퀴 툭툭(tuk-tuk, 니카라과는 caponera)이나 택시를 타요. 타기 전에 값을 정해요.
+w taxi | 택시 | 택시
+e N | ¿Me llama un taxi? | 택시 좀 불러 주실래요?
+e N | Vamos en taxi. | 택시 타고 가요.
+w tuk-tuk | 툭툭 · 세 바퀴 오토바이 택시 | 툭툭
+e N | Tomamos un tuk-tuk al mercado. | 시장까지 툭툭 타요.
+e N | ¿Cuánto cobra el tuk-tuk? | 툭툭은 얼마 받아요?
+w ¿cuánto me cobra? | 얼마 받으세요? · 타기 전에 값 묻기 | 얼마예요?
+e N | ¿Cuánto me cobra al centro? | 시내까지 얼마예요?
+e N | ¿Cuánto me cobra hasta el hotel? | 호텔까지 얼마예요?
+w lléveme a… | ~로 데려다주세요 | ~로 가 주세요
+e N | Lléveme a esta dirección, por favor. | 이 주소로 가 주세요.
+e N | Lléveme al hospital. | 병원으로 가 주세요.
+w aquí está bien | 여기서 내려 주세요 · 여기면 돼요 | 여기서요
+e N | Aquí está bien, gracias. | 여기서 내릴게요, 고마워요.
+e N | Pare aquí, por favor. | 여기서 세워 주세요.
+w Uber | 우버 · 도시에서 쓰는 호출 앱 (InDrive도 써요) | 우버
+e N | Voy a pedir un Uber. | 우버 부를게요.
+e N | ¿Hay Uber en este pueblo? | 이 마을에 우버 있어요?
+t • 택시에는 미터기가 거의 없어요. 탈 때 값을 먼저 정해요: ¿Cuánto me cobra a…?
+t • 밤에는 길에서 아무 택시나 잡지 말고, 숙소에서 불러 주는 택시나 앱을 쓰는 게 안전해요.
+d 인수 | Buenas. ¿Cuánto me cobra al mercado? | 안녕하세요. 시장까지 얼마예요?
+d 기사 | Veinte quetzales. | 20케찰이요.
+d 인수 | ¿Quince? | 15요?
+d 기사 | Bueno, súbase. | 좋아요, 타세요.
+
+@ 1-06-02 | 교통수단 | 버스·배·비행기처럼 멀리 갈 때 타는 것과 표 사는 말이에요.
+w bus | 버스 · 과테말라 시골 버스는 camioneta | 버스
+e N | ¿Este bus va a Antigua? | 이 버스 안티구아 가요?
+e N | El bus sale cada hora. | 버스는 한 시간마다 떠나요.
+w lancha | 보트, 작은 배 | 보트
+e N | Tomamos la lancha al otro pueblo. | 보트 타고 다른 마을에 가요.
+e N | ¿A qué hora sale la última lancha? | 마지막 보트는 몇 시에 떠나요?
+w avión | 비행기 | 비행기
+e N | El avión sale a las ocho. | 비행기는 여덟 시에 떠나요.
+e N | Vine en avión desde Corea. | 한국에서 비행기로 왔어요.
+w boleto | 표, 승차권 | 표
+e N | Un boleto a Managua, por favor. | 마나과 가는 표 한 장 주세요.
+e N | ¿Dónde compro el boleto? | 표는 어디서 사요?
+w terminal | 버스 터미널 | 터미널
+e N | ¿Dónde está la terminal de buses? | 버스 터미널이 어디예요?
+e N | Lléveme a la terminal. | 터미널로 가 주세요.
+w bajarse | 내리다 · me bajo | 내리다
+e N | Me bajo aquí. | 여기서 내려요.
+e N | ¿Dónde me bajo para el hospital? | 병원 가려면 어디서 내려요?
+w subirse | 타다 · me subo | 타다
+e N | Súbase, ya nos vamos. | 타세요, 이제 출발해요.
+e N | Nos subimos al bus. | 버스에 올라탔어요.
+t • 중미 시골 버스는 돈을 버스 안에서 내요. 차장(ayudante)이 다니며 돈을 받고, 어디서 내릴지 말하면 알려 줘요.
+t • 나라와 나라 사이는 국제 버스(Tica Bus 등)를 타면 국경도 함께 건너요. 여권을 꼭 들고 타요.
+d 인수 | ¿Este bus va a Panajachel? | 이 버스 파나하첼 가요?
+d 행인 | Sí, súbase. Sale ahorita. | 네, 타세요. 곧 떠나요.
+d 인수 | ¿Dónde pago el boleto? | 표는 어디서 내요?
+d 행인 | Al ayudante, adentro. | 안에서 차장한테 내요.
+
+@ 1-06-03 | 길 묻기 | 길을 묻고 방향 설명을 알아듣는 말이에요.
+w ¿dónde está…? | ~이 어디에 있어요? | 어디예요?
+e N | ¿Dónde está el parque central? | 중앙 공원이 어디예요?
+e N | ¿Dónde está la parada del bus? | 버스 정류장이 어디예요?
+w derecho | 똑바로, 곧장 | 똑바로
+e N | Siga derecho dos cuadras. | 두 블록 똑바로 가세요.
+e N | Todo derecho. | 쭉 가세요.
+w a la derecha | 오른쪽으로 | 오른쪽
+e N | Doble a la derecha. | 오른쪽으로 꺾으세요.
+e N | La iglesia está a la derecha. | 교회는 오른쪽에 있어요.
+w a la izquierda | 왼쪽으로 | 왼쪽
+e N | Luego doble a la izquierda. | 그다음 왼쪽으로 꺾으세요.
+e N | Está a la izquierda del banco. | 은행 왼쪽에 있어요.
+w cuadra | 블록 · 길과 길 사이 한 구역 | 블록
+e N | Está a tres cuadras. | 세 블록 가면 있어요.
+e N | Camine una cuadra más. | 한 블록 더 걸으세요.
+w esquina | 모퉁이 | 모퉁이
+e N | En la esquina está la tienda. | 모퉁이에 가게가 있어요.
+e N | Espéreme en la esquina. | 모퉁이에서 기다려 주세요.
+w perdido | 길을 잃은 (여자는 perdida) | 길을 잃었어요
+e N | Estoy perdido. | 길을 잃었어요.
+e N | ¿Está perdida? | 길 잃으셨어요?
+t • derecho(똑바로)와 derecha(오른쪽)를 헷갈리지 마세요. a la derecha가 오른쪽이에요.
+t • 중미 도시는 바둑판처럼 블록(cuadra)으로 나뉘어 있어서 '몇 블록'으로 길을 설명해요. 니카라과에서는 '어떤 건물에서 호수 쪽으로 두 블록'처럼 표지 건물로 주소를 말하기도 해요.
+d 인수 | Perdón, ¿dónde está el hospital? | 실례지만 병원이 어디예요?
+d 행인 | Siga derecho tres cuadras y doble a la izquierda. | 세 블록 똑바로 가서 왼쪽으로 꺾으세요.
+d 인수 | ¿Está lejos? | 멀어요?
+d 행인 | No, como cinco minutos caminando. | 아니요, 걸어서 5분쯤이에요.
+
+@ 1-06-04 | 위치 | 물건이나 장소가 어디에 있는지 말하는 말이에요. 'estar + 위치'로 말해요.
+w cerca | 가까이 | 가까워요
+e N | La escuela está cerca. | 학교는 가까워요.
+e N | ¿Hay un banco cerca de aquí? | 이 근처에 은행 있어요?
+w lejos | 멀리 | 멀어요
+e N | El aeropuerto está lejos. | 공항은 멀어요.
+e N | No está lejos. | 멀지 않아요.
+w al lado de | ~ 옆에 | 옆에
+e N | Está al lado de la iglesia. | 교회 옆에 있어요.
+e N | Vivo al lado del mercado. | 시장 옆에 살아요.
+w enfrente de | ~ 맞은편에 | 맞은편에
+e N | El banco está enfrente del parque. | 은행은 공원 맞은편에 있어요.
+e N | Enfrente de la escuela hay una tienda. | 학교 맞은편에 가게가 있어요.
+w detrás de | ~ 뒤에 | 뒤에
+e N | El baño está detrás de la casa. | 화장실은 집 뒤에 있어요.
+e N | Detrás de la iglesia. | 교회 뒤에요.
+w adentro · afuera | 안에, 밖에 | 안·밖
+e N | Los niños están adentro. | 아이들은 안에 있어요.
+e N | Esperamos afuera. | 밖에서 기다려요.
+w aquí · allá | 여기, 저기 | 여기·저기
+e N | Aquí está. | 여기 있어요.
+e N | Allá, en la esquina. | 저기, 모퉁이에요.
+t • de + el은 del로 줄여 써요: al lado del mercado(시장 옆), enfrente del parque(공원 맞은편).
+t • 어디 있는지는 늘 estar를 써요: ¿Dónde está…? Está cerca.
+d 인수 | ¿Dónde está la farmacia? | 약국이 어디예요?
+d 아나 | Está enfrente del parque, al lado del banco. | 공원 맞은편, 은행 옆이에요.
+d 인수 | ¿Está lejos de aquí? | 여기서 멀어요?
+d 아나 | No, está cerca. | 아니요, 가까워요.
+
+@ 1-06-05 | 장소 이름 | 꼭 알아야 하는 곳의 이름이에요. 길을 묻거나 기사에게 갈 곳을 말할 때 써요.
+w parque central | 중앙 공원 · 마을 한가운데 광장 | 중앙 공원
+e N | Nos vemos en el parque central. | 중앙 공원에서 만나요.
+e N | El parque central está lleno de gente. | 중앙 공원에 사람이 많아요.
+w iglesia | 성당, 교회 | 교회
+e N | La iglesia está en el centro del pueblo. | 교회는 마을 한가운데 있어요.
+e N | La iglesia es muy antigua. | 그 성당은 아주 오래됐어요.
+w farmacia | 약국 | 약국
+e N | ¿Hay una farmacia abierta? | 문 연 약국 있어요?
+e N | Voy a la farmacia. | 약국에 가요.
+w hospital | 병원 | 병원
+e N | Lléveme al hospital, por favor. | 병원으로 데려다주세요.
+e N | El hospital está lejos. | 병원은 멀어요.
+w escuela | 학교 | 학교
+e N | Los niños van a la escuela. | 아이들은 학교에 가요.
+e N | Trabajo en la escuela del pueblo. | 마을 학교에서 일해요.
+w baño | 화장실 | 화장실
+e N | ¿Dónde está el baño? | 화장실이 어디예요?
+e N | ¿Puedo usar el baño? | 화장실 써도 돼요?
+w municipalidad | 시청, 군청 · alcaldía라고도 해요 | 시청
+e N | La municipalidad está frente al parque. | 시청은 공원 앞에 있어요.
+e N | Tengo una reunión en la alcaldía. | 시청에서 회의가 있어요.
+t • 중미 마을은 대개 중앙 공원을 가운데 두고 성당과 시청이 마주 보고 있어요. 길을 잃으면 parque central을 찾으세요.
+t • 공중화장실은 돈(1–3케찰쯤)을 내기도 하고, 휴지는 변기에 넣지 말고 옆 휴지통에 버려요.
+d 인수 | ¿Dónde está la municipalidad? | 시청이 어디예요?
+d 행인 | Frente al parque central. | 중앙 공원 앞이에요.
+d 인수 | ¿Y hay un baño por aquí? | 그리고 이 근처에 화장실 있어요?
+d 행인 | Sí, en el mercado. | 네, 시장에 있어요.
+
+@ 1-06-06 | 거리와 시간 | 얼마나 멀고 시간이 얼마나 걸리는지 말하는 말이에요. 산길이 많아 거리보다 시간이 더 오래 걸려요.
+w ¿cuánto tiempo? | 얼마나 오래? | 얼마나 걸려요?
+e N | ¿Cuánto tiempo se tarda? | 얼마나 걸려요?
+e N | ¿Cuánto tiempo va a estar aquí? | 여기 얼마나 있을 거예요?
+w hora | 시간, 시 | 시간
+e N | Son dos horas en bus. | 버스로 두 시간이에요.
+e N | Llegamos en una hora. | 한 시간이면 도착해요.
+w minuto | 분 | 분
+e N | Diez minutos caminando. | 걸어서 10분이요.
+e N | Espere cinco minutos. | 5분 기다려 주세요.
+w kilómetro | 킬로미터 | 킬로미터
+e N | Está a veinte kilómetros. | 20킬로미터 떨어져 있어요.
+e N | Caminamos tres kilómetros. | 3킬로미터 걸었어요.
+w caminando | 걸어서 | 걸어서
+e N | ¿Se puede ir caminando? | 걸어서 갈 수 있어요?
+e N | Vamos caminando. | 걸어서 가요.
+w tardar | 시간이 걸리다 | 걸리다
+e N | El bus tarda tres horas. | 버스로 세 시간 걸려요.
+e N | No tarde mucho. | 너무 늦지 마세요.
+t • 시골 사람에게 거리를 물으면 aquí nomás(바로 여기예요)이라고 해도 꽤 멀 수 있어요. 시간으로 다시 물어보세요.
+t • '~쯤'은 como를 앞에 붙여요: como dos horas(두 시간쯤).
+d 인수 | ¿Cuánto tiempo se tarda a León? | 레온까지 얼마나 걸려요?
+d 카를로스 | Como dos horas en bus. | 버스로 두 시간쯤이요.
+d 인수 | ¿Y en carro? | 차로는요?
+d 카를로스 | Hora y media. | 한 시간 반이요.

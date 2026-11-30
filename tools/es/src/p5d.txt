@@ -1,0 +1,353 @@
+# 기초회화 (4) 숙소·병원·돈·통신
+@ 1-07-01 | 집 안 | 집 안의 곳곳을 가리키는 말이에요. 숙소나 홈스테이에서 바로 써요.
+w casa | 집 | 집
+e N | Bienvenido a mi casa. | 우리 집에 잘 오셨어요.
+e N | Mi casa es su casa. | 편히 계세요(우리 집이 당신 집이에요).
+w cuarto | 방 | 방
+e N | Este es su cuarto. | 여기가 당신 방이에요.
+e N | El cuarto tiene ventana. | 방에 창문이 있어요.
+w cocina | 부엌 | 부엌
+e N | La cocina está afuera. | 부엌은 밖에 있어요.
+e N | Ayudo en la cocina. | 부엌일을 도와요.
+w patio | 마당 | 마당
+e N | Los niños juegan en el patio. | 아이들이 마당에서 놀아요.
+e N | Lavamos la ropa en el patio. | 마당에서 빨래해요.
+w puerta | 문 | 문
+e N | Cierre la puerta, por favor. | 문 좀 닫아 주세요.
+e N | La puerta no abre. | 문이 안 열려요.
+w llave | 열쇠 | 열쇠
+e N | Aquí está la llave del cuarto. | 방 열쇠 여기 있어요.
+e N | Perdí la llave. | 열쇠를 잃어버렸어요.
+w ducha | 샤워기 | 샤워기
+e N | ¿La ducha tiene agua caliente? | 샤워기에 뜨거운 물이 나와요?
+e N | La ducha no funciona. | 샤워기가 고장 났어요.
+t • Mi casa es su casa(내 집이 당신 집이에요)는 손님을 맞을 때 하는 따뜻한 인사예요.
+t • 시골 집은 부엌과 화장실이 마당에 따로 있는 경우가 많아요. 물을 아껴 써요.
+t • 전기로 데우는 샤워기 꼭지(ducha eléctrica)가 흔해요. 젖은 손으로 만지지 마세요.
+d 아주머니 | Pase adelante. Este es su cuarto. | 들어오세요. 여기가 당신 방이에요.
+d 인수 | Muchas gracias. ¿Dónde está el baño? | 정말 고마워요. 화장실은 어디예요?
+d 아주머니 | Afuera, en el patio. Aquí está la llave. | 밖에 마당에 있어요. 열쇠 여기요.
+d 인수 | Perfecto, gracias. | 좋아요, 고마워요.
+
+@ 1-07-02 | 가구와 가전 | 방에 있는 가구와 전기 제품 이름이에요.
+w cama | 침대 | 침대
+e N | La cama es cómoda. | 침대가 편해요.
+e N | Necesito otra cama. | 침대가 하나 더 필요해요.
+w mesa | 탁자, 식탁 | 탁자
+e N | Ponga los platos en la mesa. | 접시를 식탁에 놓아 주세요.
+e N | La comida está en la mesa. | 음식이 식탁에 있어요.
+w silla | 의자 | 의자
+e N | Siéntese en esta silla. | 이 의자에 앉으세요.
+e N | Traiga más sillas. | 의자를 더 가져오세요.
+w ventilador | 선풍기 | 선풍기
+e N | ¿Puedo prender el ventilador? | 선풍기 켜도 돼요?
+e N | El ventilador no funciona. | 선풍기가 안 돼요.
+w luz | 불, 전기 · 전등 | 불
+e N | Apague la luz, por favor. | 불 좀 꺼 주세요.
+e N | Se fue la luz. | 정전됐어요.
+w mosquitero | 모기장 | 모기장
+e N | Use el mosquitero en la noche. | 밤에는 모기장을 쓰세요.
+e N | El mosquitero tiene un hoyo. | 모기장에 구멍이 났어요.
+w enchufe | 콘센트 | 콘센트
+e N | ¿Dónde hay un enchufe? | 콘센트가 어디 있어요?
+e N | El enchufe no sirve. | 콘센트가 안 돼요.
+t • 불을 켜다는 prender(중미) 또는 encender, 끄다는 apagar예요.
+t • 중미 콘센트는 미국식(A형, 110V)이에요. 한국 기기는 변환 플러그가 필요해요.
+t • 정전(Se fue la luz)이 잦으니 손전등(linterna)을 챙기세요.
+d 인수 | Perdón, se fue la luz. | 실례지만, 정전됐어요.
+d 집주인 | Sí, pasa a veces. Aquí tiene una candela. | 네, 가끔 그래요. 초 여기 있어요.
+d 인수 | Gracias. ¿Y el ventilador? | 고마워요. 선풍기는요?
+d 집주인 | Sin luz no funciona. Abra la ventana. | 전기 없으면 안 돼요. 창문을 여세요.
+
+@ 1-07-03 | 집안일 | 숙소에서 하는 청소·빨래·설거지 같은 일을 말하는 말이에요.
+w limpiar | 청소하다, 닦다 | 청소하다
+e N | Vamos a limpiar el cuarto. | 방을 청소해요.
+e N | Limpie la mesa, por favor. | 식탁 좀 닦아 주세요.
+w barrer | 쓸다 | 쓸다
+e N | Yo barro el patio. | 제가 마당을 쓸게요.
+e N | ¿Dónde está la escoba para barrer? | 쓸 빗자루가 어디 있어요?
+w lavar la ropa | 빨래하다 | 빨래하다
+e N | ¿Dónde puedo lavar la ropa? | 빨래는 어디서 할 수 있어요?
+e N | Lavo la ropa en la pila. | 빨래터에서 빨래해요.
+w lavar los platos | 설거지하다 | 설거지하다
+e N | Yo lavo los platos. | 제가 설거지할게요.
+e N | Ya lavamos los platos. | 설거지 다 했어요.
+w basura | 쓰레기 | 쓰레기
+e N | ¿Dónde tiro la basura? | 쓰레기는 어디에 버려요?
+e N | Saque la basura, por favor. | 쓰레기 좀 내다 주세요.
+w secar | 말리다 | 말리다
+e N | La ropa se seca al sol. | 옷은 햇볕에 말려요.
+e N | Seque los platos. | 접시를 말려 주세요.
+t • 중미 집에는 빨래와 설거지를 하는 시멘트 빨래터(pila)가 있어요. 가운데 칸의 물은 깨끗한 물이니 손이나 그릇을 직접 넣지 말고 바가지로 퍼서 써요.
+t • 도와주겠다고 할 때: ¿Le ayudo?(도와드릴까요?) 손님이라고 사양해도 한 번 더 말하면 좋아해요.
+d 인수 | ¿Le ayudo a lavar los platos? | 설거지 도와드릴까요?
+d 아주머니 | No, usted es la visita. | 아니에요, 손님이잖아요.
+d 인수 | Por favor, quiero ayudar. | 제발요, 돕고 싶어요.
+d 아주머니 | Bueno, entonces seque los platos. | 그럼 접시를 말려 주세요.
+
+@ 1-07-04 | 생활용품 | 날마다 쓰는 물건 이름이에요. 동네 가게(tienda)에서 대부분 살 수 있어요.
+w jabón | 비누 | 비누
+e N | ¿Tiene jabón? | 비누 있어요?
+e N | Lávese las manos con jabón. | 비누로 손을 씻으세요.
+w papel higiénico | 화장지 | 화장지
+e N | No hay papel higiénico. | 화장지가 없어요.
+e N | Un rollo de papel higiénico. | 화장지 한 롤이요.
+w toalla | 수건 | 수건
+e N | ¿Me presta una toalla? | 수건 좀 빌려주실래요?
+e N | La toalla está mojada. | 수건이 젖었어요.
+w repelente | 모기 기피제 | 모기약
+e N | Póngase repelente. | 모기 기피제를 바르세요.
+e N | ¿Venden repelente aquí? | 여기 모기 기피제 팔아요?
+w pasta de dientes | 치약 | 치약
+e N | Se me acabó la pasta de dientes. | 치약이 떨어졌어요.
+e N | Pasta de dientes y un cepillo. | 치약이랑 칫솔이요.
+w linterna | 손전등 | 손전등
+e N | Lleve una linterna en la noche. | 밤에는 손전등을 가져가세요.
+e N | Mi linterna no tiene batería. | 손전등 배터리가 다 됐어요.
+t • 중미에는 모기가 옮기는 뎅기열이 있어요. 낮에도 모기 기피제(repelente)를 바르세요.
+t • 화장지는 변기에 넣지 말고 옆 휴지통에 버려요. 배관이 막히기 쉬워요.
+d 인수 | ¿Tiene repelente? | 모기 기피제 있어요?
+d 상인 | Sí, en crema o en spray. | 네, 크림이랑 스프레이요.
+d 인수 | En spray. Y papel higiénico, por favor. | 스프레이로요. 그리고 화장지도요.
+d 상인 | Son treinta quetzales. | 30케찰이에요.
+
+@ 1-08-01 | 몸 | 몸의 여러 곳 이름이에요. 아프거나 다쳤을 때 꼭 필요해요. '~가 아파요'는 Me duele …예요.
+w cabeza | 머리 | 머리
+e N | Me duele la cabeza. | 머리가 아파요.
+e N | Cuidado con la cabeza. | 머리 조심하세요.
+w estómago | 배, 위 | 배
+e N | Me duele el estómago. | 배가 아파요.
+e N | Tengo el estómago vacío. | 배가 비었어요.
+w mano | 손 (복수 manos) | 손
+e N | Lávese las manos. | 손을 씻으세요.
+e N | Me corté la mano. | 손을 베었어요.
+w pie | 발 (복수 pies) | 발
+e N | Me duelen los pies. | 발이 아파요.
+e N | Tengo una herida en el pie. | 발에 상처가 있어요.
+w espalda | 등, 허리 | 등
+e N | Me duele la espalda. | 허리가 아파요.
+e N | Cargué mucho en la espalda. | 등에 많이 짊어졌어요.
+w garganta | 목구멍 | 목
+e N | Me duele la garganta. | 목이 아파요.
+e N | Tengo la garganta seca. | 목이 칼칼해요.
+w ojo | 눈 (복수 ojos) | 눈
+e N | Me arde el ojo. | 눈이 따가워요.
+e N | Tiene algo en el ojo. | 눈에 뭐가 들어갔어요.
+t • 아픈 곳이 하나면 Me duele, 여럿이면 Me duelen: Me duele la cabeza, Me duelen los pies.
+t • 몸 이름에는 '내'를 쓰지 않고 la·el을 써요: Me duele la cabeza(내 머리가 아파요).
+d 인수 | Doctor, me duele la cabeza. | 선생님, 머리가 아파요.
+d 의사 | ¿Desde cuándo? | 언제부터요?
+d 인수 | Desde ayer. También me duele la garganta. | 어제부터요. 목도 아파요.
+d 의사 | Vamos a ver. | 한번 볼게요.
+
+@ 1-08-02 | 아픈 증상 | 몸이 어떻게 아픈지 말하는 말이에요. 더위와 물, 모기 때문에 생기는 병을 조심해요.
+w fiebre | 열 | 열
+e N | Tengo fiebre. | 열이 나요.
+e N | El niño tiene fiebre alta. | 아이가 열이 높아요.
+w diarrea | 설사 | 설사
+e N | Tengo diarrea desde ayer. | 어제부터 설사를 해요.
+e N | Tome suero para la diarrea. | 설사에는 수액(경구 수분 보충제)을 드세요.
+w tos | 기침 | 기침
+e N | Tengo tos. | 기침이 나요.
+e N | La tos no se quita. | 기침이 안 멈춰요.
+w mareado | 어지러운 (여자는 mareada) | 어지러워요
+e N | Estoy mareado. | 어지러워요.
+e N | ¿Se siente mareada? | 어지러우세요?
+w vomitar | 토하다 | 토하다
+e N | Tengo ganas de vomitar. | 토할 것 같아요.
+e N | Vomitó dos veces. | 두 번 토했어요.
+w gripe | 감기, 독감 | 감기
+e N | Creo que tengo gripe. | 감기에 걸린 것 같아요.
+e N | Mucha gente tiene gripe ahora. | 요즘 감기 걸린 사람이 많아요.
+w enfermo | 아픈 (여자는 enferma) | 아파요
+e N | Estoy enfermo. | 아파요.
+e N | Mi hija está enferma. | 딸이 아파요.
+t • '~이 있다'는 tener로 말해요: Tengo fiebre(열이 있어요), Tengo tos(기침이 있어요).
+t • 갑자기 열이 높고 뼈마디가 아프면 뎅기열일 수 있어요. 진통제를 먹기 전에 병원에 가세요(아스피린은 위험해요).
+t • 설사가 나면 약국에서 suero oral(경구 수분 보충제)을 사서 마셔요.
+d 인수 | Me siento mal. Tengo fiebre. | 몸이 안 좋아요. 열이 나요.
+d 마리아 | ¿Le duele el cuerpo? | 몸살 나요?
+d 인수 | Sí, mucho. Y estoy mareado. | 네, 많이요. 그리고 어지러워요.
+d 마리아 | Vamos al centro de salud. | 보건소에 가요.
+
+@ 1-08-03 | 병원에서 | 병원이나 보건소(centro de salud)에서 접수하고 진료받을 때 듣는 말이에요.
+w doctor | 의사 · 여자 의사는 doctora | 의사
+e N | Necesito ver a un doctor. | 의사를 만나야 해요.
+e N | La doctora llega a las ocho. | 의사 선생님은 여덟 시에 와요.
+w cita | 예약, 약속 | 예약
+e N | ¿Tiene cita? | 예약하셨어요?
+e N | Quiero hacer una cita. | 예약하고 싶어요.
+w alergia | 알레르기 | 알레르기
+e N | ¿Tiene alergia a algún medicamento? | 약 알레르기 있어요?
+e N | Tengo alergia a la penicilina. | 페니실린 알레르기가 있어요.
+w examen | 검사 | 검사
+e N | Necesita un examen de sangre. | 피 검사를 해야 해요.
+e N | Los resultados del examen. | 검사 결과요.
+w seguro | 보험 | 보험
+e N | ¿Tiene seguro médico? | 의료 보험 있어요?
+e N | Tengo seguro de viaje. | 여행자 보험이 있어요.
+w emergencia | 응급 | 응급
+e N | Es una emergencia. | 응급 상황이에요.
+e N | ¿Dónde está emergencias? | 응급실이 어디예요?
+t • 공립 보건소(centro de salud)는 싸거나 무료지만 오래 기다려요. 사립 병원(hospital privado)은 비싸니 여행자 보험을 꼭 들어요.
+t • 응급 전화: 과테말라 1500(관광 경찰)·122(소방), 엘살바도르 911, 니카라과 118(경찰)·128(적십자).
+d 간호사 | Buenos días. ¿Qué le pasa? | 안녕하세요. 어디가 아프세요?
+d 인수 | Tengo fiebre y diarrea. | 열이 나고 설사를 해요.
+d 간호사 | ¿Tiene alergia a algún medicamento? | 약 알레르기 있어요?
+d 인수 | No, ninguna. | 아니요, 없어요.
+
+@ 1-08-04 | 약국에서 | 약국(farmacia)에서 약을 사고 먹는 법을 들을 때 쓰는 말이에요. 중미 약국에서는 많은 약을 처방전 없이 살 수 있어요.
+w medicina | 약 | 약
+e N | ¿Tiene medicina para la tos? | 기침약 있어요?
+e N | Tome la medicina después de comer. | 밥 먹고 약을 드세요.
+w pastilla | 알약 | 알약
+e N | Una pastilla cada ocho horas. | 여덟 시간마다 한 알이요.
+e N | ¿Cuántas pastillas tomo? | 몇 알 먹어요?
+w receta | 처방전 | 처방전
+e N | ¿Necesito receta? | 처방전 필요해요?
+e N | Aquí está la receta. | 처방전 여기 있어요.
+w tomar | 먹다(약), 마시다 | 먹다
+e N | Tome dos pastillas al día. | 하루에 두 알 드세요.
+e N | ¿Puedo tomar esto con leche? | 이거 우유랑 먹어도 돼요?
+w antes de comer | 식전에 | 식전
+e N | Tómelo antes de comer. | 식전에 드세요.
+e N | Antes de comer, una pastilla. | 식전에 한 알이요.
+w acetaminofén | 아세트아미노펜(타이레놀) · 해열 진통제 | 해열제
+e N | ¿Tiene acetaminofén? | 아세트아미노펜 있어요?
+e N | Acetaminofén para la fiebre. | 열 내리는 아세트아미노펜이요.
+t • 약은 '먹다'가 아니라 tomar(마시다)로 말해요: tomar la medicina.
+t • 하루 세 번은 tres veces al día, 여덟 시간마다는 cada ocho horas예요.
+d 인수 | Buenas. ¿Tiene algo para la diarrea? | 안녕하세요. 설사약 있어요?
+d 약사 | Sí. Tome una pastilla cada ocho horas. | 네. 여덟 시간마다 한 알 드세요.
+d 인수 | ¿Antes o después de comer? | 식전이요, 식후요?
+d 약사 | Después de comer. Y tome mucho suero. | 식후에요. 그리고 수액을 많이 드세요.
+
+@ 1-08-05 | 다쳤을 때 | 다쳤을 때 어떻게 다쳤는지 말하는 말이에요. 공사 봉사나 산길에서 다치기 쉬워요.
+w herida | 상처 | 상처
+e N | Tengo una herida en la pierna. | 다리에 상처가 있어요.
+e N | Limpie la herida con agua. | 물로 상처를 씻으세요.
+w cortarse | 베이다 · me corté | 베이다
+e N | Me corté con el machete. | 마체테(큰 칼)에 베었어요.
+e N | Cuidado, se va a cortar. | 조심해요, 베여요.
+w caerse | 넘어지다 · me caí | 넘어지다
+e N | Me caí en el camino. | 길에서 넘어졌어요.
+e N | El niño se cayó del árbol. | 아이가 나무에서 떨어졌어요.
+w sangre | 피 | 피
+e N | Está saliendo mucha sangre. | 피가 많이 나요.
+e N | No hay sangre. | 피는 안 나요.
+w quemadura | 화상 | 화상
+e N | Tengo una quemadura en la mano. | 손에 화상을 입었어요.
+e N | Ponga agua fría en la quemadura. | 화상에 찬물을 대세요.
+w ¡ayuda! | 도와주세요! · 위급할 때 | 도와주세요!
+e N | ¡Ayuda, por favor! | 도와주세요!
+e N | ¡Llamen una ambulancia! | 구급차 불러 주세요!
+t • 지나간 일은 동사 끝이 바뀌어요: me corto(베여요) → me corté(베였어요), me caigo → me caí(넘어졌어요).
+t • 구급상자(botiquín)를 늘 챙기고, 공사할 때는 장갑(guantes)과 장화(botas)를 신어요.
+d 인수 | ¡Ayuda! Carlos se cortó. | 도와주세요! 카를로스가 베였어요.
+d 아저씨 | ¿Mucha sangre? | 피가 많이 나요?
+d 인수 | Sí, en la mano. | 네, 손에서요.
+d 아저씨 | Rápido, al centro de salud. | 빨리 보건소로 가요.
+
+@ 1-09-01 | 은행·ATM | 은행과 현금인출기(cajero)에서 돈을 찾을 때 쓰는 말이에요.
+w banco | 은행 | 은행
+e N | ¿A qué hora abre el banco? | 은행은 몇 시에 열어요?
+e N | El banco está cerrado hoy. | 오늘 은행은 닫았어요.
+w cajero | 현금인출기, ATM · 은행 창구 직원도 cajero | 현금인출기
+e N | ¿Hay un cajero cerca? | 근처에 현금인출기 있어요?
+e N | El cajero no funciona. | 현금인출기가 고장 났어요.
+w sacar dinero | 돈을 찾다 | 돈 찾다
+e N | Necesito sacar dinero. | 돈을 찾아야 해요.
+e N | ¿Puedo sacar dinero con esta tarjeta? | 이 카드로 돈을 찾을 수 있어요?
+w dinero | 돈 · 중미에서는 pisto(과테말라·엘살바도르)라고도 해요 | 돈
+e N | No tengo dinero en efectivo. | 현금이 없어요.
+e N | ¿Cuánto dinero necesita? | 돈이 얼마나 필요해요?
+w comisión | 수수료 | 수수료
+e N | ¿Cobran comisión? | 수수료 받아요?
+e N | La comisión es de treinta quetzales. | 수수료는 30케찰이에요.
+w cuenta bancaria | 은행 계좌 | 계좌
+e N | Quiero abrir una cuenta bancaria. | 계좌를 열고 싶어요.
+e N | ¿Me da su número de cuenta? | 계좌 번호 알려 주실래요?
+t • 현금인출기는 은행 안이나 쇼핑몰 안에 있는 것을 쓰고, 밤에는 쓰지 않는 게 안전해요.
+t • 과테말라·엘살바도르에서는 돈을 편하게 pisto라고 해요: No tengo pisto(돈 없어).
+d 인수 | Perdón, ¿hay un cajero por aquí? | 실례지만, 이 근처에 현금인출기 있어요?
+d 행인 | Sí, adentro del supermercado. | 네, 슈퍼마켓 안에 있어요.
+d 인수 | ¿Es seguro? | 안전해요?
+d 행인 | Sí, hay guardia. | 네, 경비원이 있어요.
+
+@ 1-09-02 | 환전 | 돈을 바꿀 때 쓰는 말이에요. 중미에서는 원화를 거의 바꿔 주지 않으니 미국 달러를 가져가요.
+w cambiar | 바꾸다, 환전하다 | 바꾸다
+e N | Quiero cambiar dólares. | 달러를 바꾸고 싶어요.
+e N | ¿Dónde puedo cambiar dinero? | 어디서 돈을 바꿀 수 있어요?
+w tipo de cambio | 환율 | 환율
+e N | ¿A cómo está el tipo de cambio? | 환율이 얼마예요?
+e N | El tipo de cambio es siete ochenta. | 환율은 7.8이에요.
+w billete | 지폐 | 지폐
+e N | Este billete está roto. | 이 지폐는 찢어졌어요.
+e N | Billetes de cien, por favor. | 100짜리 지폐로 주세요.
+w moneda | 동전, 그 나라 돈 | 동전
+e N | No aceptan monedas extranjeras. | 외국 돈은 안 받아요.
+e N | Tengo muchas monedas. | 동전이 많아요.
+w enviar | 보내다 | 보내다
+e N | Quiero enviar dinero a Corea. | 한국으로 돈을 보내고 싶어요.
+e N | ¿Cuánto cuesta enviar dinero? | 돈 보내는 데 얼마예요?
+w pasaporte | 여권 | 여권
+e N | Necesito su pasaporte. | 여권이 필요해요.
+e N | Aquí está mi pasaporte. | 여권 여기 있어요.
+t • 찢어지거나 낡은 달러 지폐는 받아 주지 않아요. 깨끗한 새 지폐를 가져가요.
+t • 길거리 환전상은 위조지폐와 사기가 있을 수 있어요. 은행이나 공항 환전소를 써요.
+d 인수 | Buenas. Quiero cambiar cien dólares. | 안녕하세요. 100달러 바꾸고 싶어요.
+d 은행원 | Su pasaporte, por favor. | 여권 주세요.
+d 인수 | Aquí está. ¿A cómo está el cambio? | 여기요. 환율이 얼마예요?
+d 은행원 | A siete punto setenta y cinco. | 7.75예요.
+
+@ 1-09-03 | 휴대전화·인터넷 | 휴대전화와 유심, 인터넷을 쓸 때 필요한 말이에요. Claro와 Tigo가 큰 통신사예요.
+w celular | 휴대전화 | 휴대전화
+e N | Se me apagó el celular. | 휴대전화가 꺼졌어요.
+e N | ¿Me presta su celular? | 휴대전화 좀 빌려줄래요?
+w chip | 유심 · 중미에서는 tarjeta SIM보다 chip이라고 해요 | 유심
+e N | Quiero comprar un chip. | 유심을 사고 싶어요.
+e N | ¿Cuánto cuesta el chip? | 유심은 얼마예요?
+w recarga | 충전, 요금 충전 · 선불 | 충전
+e N | Una recarga de cincuenta, por favor. | 50 충전해 주세요.
+e N | ¿Dónde hago una recarga? | 어디서 충전해요?
+w wifi | 와이파이 | 와이파이
+e N | ¿Hay wifi aquí? | 여기 와이파이 있어요?
+e N | ¿Cuál es la contraseña del wifi? | 와이파이 비밀번호가 뭐예요?
+w señal | 신호, 수신 | 신호
+e N | Aquí no hay señal. | 여기는 신호가 안 잡혀요.
+e N | Hay poca señal en el pueblo. | 마을에서는 신호가 약해요.
+w cargador | 충전기 | 충전기
+e N | Olvidé mi cargador. | 충전기를 두고 왔어요.
+e N | ¿Puedo cargar el celular aquí? | 여기서 휴대전화 충전해도 돼요?
+t • 동네 가게에서 '¿Hace recargas?'(충전돼요?)라고 물으면 번호로 요금을 넣어 줘요. 데이터 묶음(paquete)도 살 수 있어요.
+t • 중미에서는 연락을 거의 왓츠앱(WhatsApp)으로 해요. 번호를 물을 때 ¿Tiene WhatsApp?이라고 해요.
+d 인수 | Buenas. ¿Tiene chips de Tigo? | 안녕하세요. 티고 유심 있어요?
+d 직원 | Sí. ¿Con paquete de datos? | 네. 데이터 묶음이랑요?
+d 인수 | Sí, para un mes. | 네, 한 달짜리요.
+d 직원 | Son cien quetzales. Su pasaporte, por favor. | 100케찰이에요. 여권 주세요.
+
+@ 1-09-04 | 전화하기 | 전화를 걸고 받을 때 쓰는 말이에요.
+w ¿aló? | 여보세요? · 전화 받을 때 | 여보세요
+e N | ¿Aló? ¿Quién habla? | 여보세요? 누구세요?
+e N | Aló, buenas tardes. | 여보세요, 안녕하세요.
+w llamar | 전화하다, 부르다 | 전화하다
+e N | Lo llamo más tarde. | 이따가 전화할게요.
+e N | ¿Me puede llamar mañana? | 내일 전화해 줄 수 있어요?
+w número | 번호 | 번호
+e N | ¿Cuál es su número? | 번호가 뭐예요?
+e N | Este es mi número de WhatsApp. | 이게 제 왓츠앱 번호예요.
+w mensaje | 메시지, 문자 | 메시지
+e N | Le mando un mensaje. | 메시지 보낼게요.
+e N | ¿Recibió mi mensaje? | 제 메시지 받았어요?
+w no se escucha | 잘 안 들려요 | 안 들려요
+e N | No se escucha bien. | 잘 안 들려요.
+e N | Perdón, no le escucho. | 미안해요, 안 들려요.
+w con permiso, ¿está…? | ~ 있어요? · 사람을 찾을 때 | ~ 계세요?
+e N | Con permiso, ¿está doña Ana? | 실례지만 아나 씨 계세요?
+e N | ¿Está Carlos? | 카를로스 있어요?
+t • 중미에서 전화를 받을 때는 ¿Aló?, ¿Bueno?(멕시코), ¿Diga?(스페인)라고 해요.
+t • 국가 번호: 과테말라 +502, 엘살바도르 +503, 온두라스 +504, 니카라과 +505, 코스타리카 +506.
+d 아나 | ¿Aló? | 여보세요?
+d 인수 | Hola, Ana. Soy Insu. ¿Está Carlos? | 안녕, 아나. 인수예요. 카를로스 있어요?
+d 아나 | No, salió. ¿Le dejo un mensaje? | 아니요, 나갔어요. 메시지 남길까요?
+d 인수 | Sí, que me llame, por favor. | 네, 저한테 전화해 달라고 해 주세요.

@@ -1,0 +1,9 @@
+# 중미 page photos: code | file | 캡션 | 사진 credit (tools/core/p8pics.js; photos via tools/core/getpic.py, Wikimedia Commons)
+8-01-02 | img/es/chichi.jpg | 과테말라 치치카스테낭고의 장날 [[mercado]] | 사진: Toby Argüelles · CC BY-SA 2.0
+8-01-03 | img/es/bus.jpg | 안티구아의 알록달록한 시외버스 [[bus]] | 사진: Juan Francisco · CC BY-SA 2.0
+8-02-01 | img/es/atitlan.jpg | 과테말라 아티틀란 호수와 화산들 [[lago]] | 사진: Arian Zwegers · CC BY 2.0
+8-02-02 | img/es/ometepe.jpg | 니카라과 오메테페섬의 콘셉시온 화산 [[volcán]] | 사진: Hulivili · CC BY 2.0
+8-03-01 | img/es/granada.jpg | 니카라과 그라나다의 옛 거리 라 칼사다 | 사진: Nolabob · CC BY-SA 4.0
+8-04-01 | img/es/tikal.jpg | 과테말라 티칼의 마야 신전 | 사진: mtsrs · CC BY 2.0
+8-06-02 | img/es/pupusa.jpg | 엘살바도르의 푸푸사와 양배추 절임 쿠르티도 [[pupusa]] | 사진: JMRAFFi · CC BY-SA 4.0
+8-08-01 | img/es/antigua.jpg | 안티구아 아치 너머로 보이는 아구아 화산 | 사진: David Amsler · CC BY 2.0

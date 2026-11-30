@@ -1,9 +1,9 @@
 // 도움말 화면 캡처 (v4.6, KoJey·한국어배우기 tools/help_shots.js 방식): img/help/<name>.jpg + <name>-d.jpg (어두운 화면).
-// 사용: 저장소 폴더에서 python3 -m http.server 8811 을 켜 두고 node tools/help_shots.js [lo|th|rw|sw|km|bn|vi|ne|id]  (언어마다 그 언어 config.js helpimg 폴더로)
+// 사용: 저장소 폴더에서 python3 -m http.server 8811 을 켜 두고 node tools/help_shots.js [lo|th|rw|sw|km|bn|vi|ne|id|mn|es]  (언어마다 그 언어 config.js helpimg 폴더로)
 // 앱의 HELPSHOTS(app.js v4.6 블록)가 이 그림들을 도움말 쪽에 넣음.
 const {chromium} = require("playwright"), fs = require("fs"), path = require("path");
 const LC = process.argv[2] || "lo";
-const LS = {lo: {pre: "lao-", out: "img/help/", wrong: ["ຂໍໂທດ", "ຂອບໃຈ"], star: "ສະບາຍດີ"}, th: {pre: "tha-", out: "img/help/th/", wrong: ["ขอโทษ", "ขอบคุณ"], star: "สวัสดี"}, rw: {pre: "rw-", out: "img/help/rw/", wrong: ["Mwiriwe", "Murakoze"], star: "Muraho"}, sw: {pre: "sw-", out: "img/help/sw/", wrong: ["Shikamoo", "Kwaheri"], star: "Jambo"}, km: {pre: "khm-", out: "img/help/km/", wrong: ["សុំទោស", "អរគុណ"], star: "សួស្តី"}, bn: {pre: "bn-", out: "img/help/bn/", wrong: ["নাম", "দেশ"], star: "আসসালামু আলাইকুম"}, vi: {pre: "vi-", out: "img/help/vi/", wrong: ["tên", "cảm ơn"], star: "xin chào"}, ne: {pre: "ne-", out: "img/help/ne/", wrong: ["पानी", "धन्यवाद"], star: "नमस्ते"}, id: {pre: "id-", out: "img/help/id/", wrong: ["nama", "dari"], star: "halo"}, mn: {pre: "mn-", out: "img/help/mn/", wrong: ["нэр", "хаанаас"], star: "сайн байна уу?"}}[LC];
+const LS = {lo: {pre: "lao-", out: "img/help/", wrong: ["ຂໍໂທດ", "ຂອບໃຈ"], star: "ສະບາຍດີ"}, th: {pre: "tha-", out: "img/help/th/", wrong: ["ขอโทษ", "ขอบคุณ"], star: "สวัสดี"}, rw: {pre: "rw-", out: "img/help/rw/", wrong: ["Mwiriwe", "Murakoze"], star: "Muraho"}, sw: {pre: "sw-", out: "img/help/sw/", wrong: ["Shikamoo", "Kwaheri"], star: "Jambo"}, km: {pre: "khm-", out: "img/help/km/", wrong: ["សុំទោស", "អរគុណ"], star: "សួស្តី"}, bn: {pre: "bn-", out: "img/help/bn/", wrong: ["নাম", "দেশ"], star: "আসসালামু আলাইকুম"}, vi: {pre: "vi-", out: "img/help/vi/", wrong: ["tên", "cảm ơn"], star: "xin chào"}, ne: {pre: "ne-", out: "img/help/ne/", wrong: ["पानी", "धन्यवाद"], star: "नमस्ते"}, id: {pre: "id-", out: "img/help/id/", wrong: ["nama", "dari"], star: "halo"}, mn: {pre: "mn-", out: "img/help/mn/", wrong: ["нэр", "хаанаас"], star: "сайн байна уу?"}, es: {pre: "es-", out: "img/help/es/", wrong: ["nombre", "de dónde"], star: "hola"}}[LC];
 const OUT = path.join(__dirname, "..", LS.out); fs.mkdirSync(OUT, {recursive: true});
 const URL = process.env.URL || "http://localhost:8811/";
 const ymd = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -48,7 +48,7 @@ async function shot(p, name, sfx, clip, maxH){ await p.waitForTimeout(500); if (
     await p.waitForTimeout(900);
     await shot(p, "quizres", sfx, await rect(p, ".qend", ".qbtns"));
     await p.evaluate(() => { S.qkind = "rev"; S.quiz = null; S.wbOpen = true; render(); }); await p.waitForTimeout(500);
-    await shot(p, "wbook", sfx, await rect(p, ".wbook"));
+    if (await p.$(".wbook")) await shot(p, "wbook", sfx, await rect(p, ".wbook")); /* 오답 노트 left the quiz tab in v1.2.0 */
     await p.evaluate(() => document.getElementById("prefs").scrollIntoView({block: "center"}));
     await shot(p, "prefs", sfx, await rect(p, "#prefs", null, 5));
     await c.close();

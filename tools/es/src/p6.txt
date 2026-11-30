@@ -1,0 +1,290 @@
+# P6 문자학습 · w 글자 | 설명 | 소리(뜻 칸) | 읽기(생략하면 자동)
+@ 2-01-01 | 모음 a e i o u | 스페인어는 로마자 26글자에 ñ을 더한 27글자로 써요. 모음은 다섯 개뿐이고 늘 같은 소리라서 쓰인 대로 읽으면 돼요.
+w a | 모음 · 아 | 아 (casa 집의 a) | 아
+e N | casa | 집
+e N | Mañana vamos a la playa. | 내일 해변에 가요.
+e N | agua | 물
+w e | 모음 · 에 | 에 (leche 우유의 e) | 에
+e N | leche | 우유
+e N | Este es mi hermano. | 이 사람은 제 형제예요.
+e N | mesa | 탁자
+w i | 모음 · 이 | 이 (vino 왔다의 i) | 이
+e N | sí | 네
+e N | Mi hija vive aquí. | 제 딸은 여기 살아요.
+e N | niño | 아이
+w o | 모음 · 오 | 오 (todo 모두의 o) | 오
+e N | ojo | 눈
+e N | Como pollo con arroz. | 닭고기와 밥을 먹어요.
+e N | mono | 원숭이
+w u | 모음 · 우 (입술을 둥글게) | 우 (uno 하나의 u) | 우
+e N | uno | 하나
+e N | Una fruta muy dulce. | 아주 단 과일이에요.
+e N | mucho | 많이
+t • 영어처럼 a를 '에이'로, i를 '아이'로 읽지 않아요. 모음 다섯은 언제나 아·에·이·오·우예요: Ana(아나), mesa(메사).
+t • 낱말 끝까지 모든 모음을 또박또박 읽어요. 소리 나지 않는 모음이 없어요(단, que·qui, gue·gui의 u는 소리 나지 않아요).
+
+@ 2-01-02 | 강세와 강세 표시 | 낱말마다 세게 읽는 음절이 하나 있어요. 규칙에서 벗어나는 낱말에만 모음 위에 ´ 표시를 해요.
+w casa | 모음·n·s로 끝나면 끝에서 두 번째를 세게 | 까사 (CA-sa) | 까사
+e N | casa | 집
+e N | Hablan español. | 스페인어를 해요.
+e N | gracias | 고마워요
+w hotel | 그 밖의 자음으로 끝나면 마지막을 세게 | 오뗄 (ho-TEL) | 오뗄
+e N | hotel | 호텔
+e N | Quiero comer. | 먹고 싶어요.
+e N | ciudad | 도시
+w café | 강세 표시 ´가 있으면 그 음절을 세게 | 까페 (ca-FÉ) | 까페
+e N | café | 커피
+e N | El autobús está aquí. | 버스가 여기 있어요.
+e N | teléfono | 전화
+w papá · papa | 표시 하나로 뜻이 바뀌어요 | 아빠·감자 | 빠빠
+e N | papá | 아빠
+e N | papa | 감자
+e N | Mi papá come papas. | 우리 아빠는 감자를 먹어요.
+w sí · si | 네 · 만약 | 네·만약 | 시
+e N | Sí, gracias. | 네, 고마워요.
+e N | Si llueve, no vamos. | 비가 오면 안 가요.
+t • 강세 표시는 á é í ó ú 다섯 가지예요. 강세 자리를 바꿔 읽으면 못 알아듣기 쉬우니 음성으로 리듬을 익히세요.
+t • 묻는 말에는 늘 표시가 붙어요: qué(뭐), dónde(어디), cómo(어떻게), cuánto(얼마).
+
+@ 2-01-03 | 이어지는 모음 | 모음 둘이 이어지면 한 음절처럼 부드럽게 이어 읽어요. 특히 i·u는 옆 모음에 붙어 짧아져요.
+w ue | 우에 → 웨처럼 짧게 | 우에 (bueno 좋은) | 우에
+e N | bueno | 좋은
+e N | Buenos días. | 안녕하세요(아침).
+e N | huevo | 달걀
+w ie | 이에 → 예처럼 짧게 | 이에 (bien 잘) | 이에
+e N | bien | 잘
+e N | Tengo siete hermanos. | 형제가 일곱이에요.
+e N | tiempo | 시간, 날씨
+w ia · io | 이아 → 야, 이오 → 요처럼 짧게 | 이아·이오 (gracias, adiós) | 이아·이오
+e N | gracias | 고마워요
+e N | Adiós, amigos. | 친구들, 안녕.
+e N | estudio | 공부해요
+w ua · uo | 우아 → 와처럼 짧게 | 우아 (agua 물) | 우아
+e N | agua | 물
+e N | ¿Cuánto cuesta? | 얼마예요?
+e N | Guatemala | 과테말라
+w ai · ei · oi | 아이·에이·오이 · y로 쓰기도 해요 | 아이 (hay 있다) | 아이
+e N | hay | 있다
+e N | Hoy es lunes. | 오늘은 월요일이에요.
+e N | seis | 여섯
+t • 한글 독음은 모음을 하나씩 적었지만(bueno 부에노), 실제로는 '부에'를 한 박자로 빨리 이어 말해요(붸노에 가까워요).
+t • 강세 표시가 붙은 i·u는 떨어져 읽어요: día(디아), país(빠이스), río(리오).
+
+@ 2-02-01 | c 두 소리 · qu · k | c는 a·o·u 앞에서 ㄲ, e·i 앞에서 ㅅ이에요. '께·끼' 소리는 que·qui로 써요.
+w ca · co · cu | c + a o u = ㄲ | 까·꼬·꾸 (casa, comida, cuchara) | 까 꼬 꾸
+e N | casa | 집
+e N | ¿Cómo está? | 잘 지내세요?
+e N | cuchara | 숟가락
+w ce · ci | c + e i = ㅅ (중미 소리) | 세·시 (cena, cinco) | 세 시
+e N | cena | 저녁 식사
+e N | Cinco centavos. | 5센트예요.
+e N | cine | 영화관
+w que · qui | 께·끼 · u는 소리 나지 않아요 | 께·끼 (queso, aquí) | 께 끼
+e N | queso | 치즈
+e N | ¿Qué quiere? | 뭘 원해요?
+e N | aquí | 여기
+w k | 외래어에만 써요 · ㄲ | 까 (kilo) | 까
+e N | kilo | 킬로
+e N | Dos kilómetros. | 2킬로미터예요.
+e N | karate | 가라테
+t • 스페인 본토에서는 ce·ci·z를 혀를 물고 읽지만(θ), 중미에서는 모두 ㅅ으로 읽어요. 이 앱의 음성도 중미 소리예요.
+t • cu + 모음은 '꾸아·꾸에'예요: cuánto(꾸안또), cuenta(꾸엔따).
+
+@ 2-02-02 | g · gu · j | g는 a·o·u 앞에서 ㄱ, e·i 앞에서는 목에서 내는 ㅎ이에요. j는 언제나 ㅎ이에요.
+w ga · go · gu | g + a o u = ㄱ | 가·고·구 (gato, gordo, gusto) | 가 고 구
+e N | gato | 고양이
+e N | Mucho gusto. | 만나서 반가워요.
+e N | amigo | 친구
+w ge · gi | g + e i = ㅎ | 헤·히 (gente, página) | 헤 히
+e N | gente | 사람들
+e N | Página dos. | 2쪽이에요.
+e N | general | 일반적인
+w gue · gui | 게·기 · u는 소리 나지 않아요 | 게·기 (guerra, guitarra) | 게 기
+e N | guitarra | 기타
+e N | Sigue derecho. | 똑바로 가.
+e N | Miguel | 미겔
+w j | 목에서 긁는 ㅎ | 하·헤·히·호·후 (jugo, ojo) | ㅎ
+e N | jugo | 주스
+e N | Trabajo en el hospital. | 병원에서 일해요.
+e N | ojo | 눈
+w güe · güi | ü 위의 두 점: u를 소리 내요 | 구에·구이 (pingüino) | 구에 구이
+e N | pingüino | 펭귄
+e N | ¿Habla dos lenguas? Sí, soy bilingüe. | 두 언어를 해요? 네, 이중 언어 사용자예요.
+t • j와 ge·gi의 ㅎ은 한국어 '하'보다 목 안쪽을 긁는 소리지만, 중미에서는 꽤 부드럽게 해요.
+t • 사람 이름 José(호세), Jorge(호르헤), Juan(후안)은 모두 ㅎ 소리예요.
+
+@ 2-02-03 | h · ll · y · ñ | h는 소리 나지 않아요. ll과 y는 중미에서 '이' 소리, ñ은 '니' 소리예요.
+w h | 소리 없음 | 소리 없음 (hola 올라) |
+e N | hola | 안녕하세요
+e N | Hay huevos. | 달걀 있어요.
+e N | hospital | 병원
+w ll | 이 + 모음 (야·예·요) | 야·예 (calle 까예) | 이
+e N | calle | 길
+e N | Me llamo Insu. | 제 이름은 인수예요.
+e N | pollo | 닭고기
+w y | 모음 앞에서 ll과 같은 소리, 혼자 또는 끝에서는 '이' | 요 (yo), 이 (y) | 이
+e N | yo | 나
+e N | Café y pan. | 커피랑 빵이요.
+e N | muy | 아주
+w ñ | 니 + 모음 (냐·녜·뇨) | 냐·뇨 (niño 니뇨) | 니
+e N | niño | 아이
+e N | Mañana es mi cumpleaños. | 내일이 제 생일이에요.
+e N | España | 스페인
+w ch | ㅊ | 차·초 (mucho 무초) | ㅊ
+e N | mucho | 많이
+e N | Ocho y ocho son dieciséis. | 8 더하기 8은 16이에요.
+e N | leche | 우유
+t • ll과 y는 나라와 사람에 따라 '이'에서 '지'에 가까운 소리까지 들려요. 중미에서는 대부분 부드러운 '이'예요: llamar(야마르).
+t • ñ은 스페인어만의 글자예요. 휴대전화 자판에서 n을 길게 누르면 나와요.
+
+@ 2-02-04 | r와 rr | r는 혀를 한 번 튕기는 소리, rr와 낱말 처음의 r는 혀를 여러 번 떠는 소리예요.
+w r (가운데) | 혀를 한 번 튕겨요 · 한국어 '바람'의 ㄹ과 비슷해요 | ㄹ (pero 그런데) | ㄹ
+e N | pero | 그런데
+e N | Quiero agua. | 물 주세요.
+e N | para | ~를 위해
+w rr | 혀를 여러 번 떨어요 | 떠는 ㄹ (perro 개) | ㄹ
+e N | perro | 개
+e N | La tierra es roja. | 흙이 빨개요.
+e N | carro | 차
+w r (처음) | 낱말 처음의 r도 떨어요 | 떠는 ㄹ (rojo 빨간) | ㄹ
+e N | rojo | 빨간
+e N | El río está lejos. | 강이 멀어요.
+e N | rico | 맛있는
+w r (끝) | 낱말 끝·자음 앞의 r는 가볍게 | 르 (comer 먹다) | 르
+e N | comer | 먹다
+e N | Por favor. | 부탁해요.
+e N | tarde | 오후
+t • 혀 떨기가 어려우면 '드르르' 하고 혀끝을 윗잇몸에 대고 숨을 세게 내보내 연습하세요.
+t • 한글 독음은 r와 rr를 모두 ㄹ로 적었어요. 뜻이 바뀌는 짝이 있으니 음성으로 구별하세요(pero 그런데·perro 개, caro 비싼·carro 차).
+
+@ 2-02-05 | b · v · s · z | b와 v는 같은 소리(ㅂ)예요. s와 z도 중미에서는 같은 소리(ㅅ)예요.
+w b · v | 둘 다 ㅂ · 입술을 살짝 닫아요 | ㅂ (bueno, vamos) | ㅂ
+e N | bueno | 좋은
+e N | Vamos a ver. | 어디 봐요.
+e N | vaso | 컵
+w s | ㅅ · 끝의 s는 '스' | 사·스 (sopa, más) | ㅅ
+e N | sopa | 수프
+e N | Dos más dos son cuatro. | 2 더하기 2는 4예요.
+e N | mesa | 탁자
+w z | 중미에서는 s와 같은 ㅅ | 사·소 (zapato, azul) | ㅅ
+e N | zapato | 신발
+e N | El cielo es azul. | 하늘이 파래요.
+e N | arroz | 쌀, 밥
+w f | 윗니를 아랫입술에 대는 ㅍ | ㅍ (fruta) | ㅍ
+e N | fruta | 과일
+e N | Mi familia es grande. | 우리 가족은 대가족이에요.
+e N | café | 커피
+t • b와 v는 소리가 같아서 원어민도 철자를 헷갈려요. 철자를 말할 때 be grande(큰 b), ve chiquita(작은 v)라고 구별해요.
+t • 엘살바도르·온두라스·니카라과 사람들은 낱말 끝이나 자음 앞의 s를 약한 ㅎ처럼 말하기도 해요: los dos → 로흐 도흐.
+
+@ 2-02-06 | x와 마야 말 이름 | x는 보통 ㄱ+ㅅ 소리지만, 중미의 지명과 이름에서는 '시'나 'ㅎ' 소리일 때가 많아요. tz도 자주 보여요.
+w x (ks) | 보통 낱말 · ㄱ+ㅅ | 엑스 (examen 시험) | 엑스
+e N | examen | 시험
+e N | El taxi llegó. | 택시가 왔어요.
+e N | éxito | 성공
+w x (ㅎ) | México와 옛 지명 | ㅎ (México 메히꼬) | ㅎ
+e N | México | 멕시코
+e N | Voy a México en bus. | 버스로 멕시코에 가요.
+e N | mexicano | 멕시코 사람
+w x (시) | 마야 말에서 온 이름 · 영어 sh 소리 | 시 (Xela 셸라) | 시
+e N | Xela | 셸라(과테말라 제2의 도시)
+e N | Vamos a Xela mañana. | 내일 셸라에 가요.
+e N | Xocomil | 쇼코밀(아티틀란 호수의 오후 바람)
+w tz | 마야 말의 ㅊ 소리 | ㅊ (quetzal 께찰) | ㅊ
+e N | quetzal | 케찰(새, 과테말라 돈)
+e N | El quetzal es un ave muy bonita. | 케찰은 아주 예쁜 새예요.
+e N | Tz'utujil | 쭈투힐(아티틀란 호수의 마야 사람들)
+t • 과테말라에는 Atitlán, Chichicastenango, Quetzaltenango처럼 마야 말에서 온 지명이 많아요. 현지 사람 발음을 따라 하면 돼요.
+t • 엘살바도르의 옛 원주민 말(나우아트)에서 온 지명도 많아요: Cuscatlán(쿠스카틀란), Izalco(이살코).
+
+@ 2-03-01 | 숫자 11–30 | 11부터 15까지는 따로 외우고, 16부터는 '10과 6'처럼 붙여 써요.
+w once · doce · trece | 11, 12, 13 | 11·12·13
+e N | once | 11
+e N | Tengo doce años. | 열두 살이에요.
+e N | trece | 13
+w catorce · quince | 14, 15 | 14·15
+e N | catorce | 14
+e N | Quince de septiembre. | 9월 15일이에요.
+e N | quince | 15
+w dieciséis · diecisiete | 16, 17 (diez y seis가 붙은 꼴) | 16·17
+e N | dieciséis | 16
+e N | Tiene diecisiete años. | 열일곱 살이에요.
+e N | dieciocho · diecinueve | 18, 19
+w veinte · veintiuno | 20, 21 | 20·21
+e N | veinte | 20
+e N | Veintiún días. | 21일이에요.
+e N | veintidós | 22
+w treinta | 30 | 30
+e N | treinta | 30
+e N | Treinta y cinco quetzales. | 35케찰이에요.
+e N | treinta y uno | 31
+t • 21–29는 한 낱말로 붙여 쓰고, 31부터는 y로 이어요: veintitrés(23), cuarenta y dos(42).
+t • 40 cuarenta, 50 cincuenta, 60 sesenta, 70 setenta, 80 ochenta, 90 noventa. sesenta(60)와 setenta(70)를 헷갈리지 마세요.
+
+@ 2-03-02 | 큰 숫자 쓰기와 읽기 | cien(100), mil(1,000), millón(1,000,000)으로 큰 수를 읽어요.
+w cien · ciento | 100 (딱 100은 cien, 101부터 ciento) | 100
+e N | cien | 100
+e N | Ciento cincuenta quetzales. | 150케찰이에요.
+e N | ciento uno | 101
+w doscientos · quinientos | 200, 500 | 200·500
+e N | doscientos | 200
+e N | Quinientos córdobas. | 500코르도바예요.
+e N | trescientos | 300
+w mil | 1,000 · 2,000은 dos mil | 1,000
+e N | mil | 1,000
+e N | Dos mil quinientos. | 2,500이에요.
+e N | diez mil | 10,000
+w millón | 1,000,000 · 복수 millones | 백만
+e N | un millón | 백만
+e N | Guatemala tiene unos dieciocho millones de habitantes. | 과테말라 인구는 약 1,800만 명이에요.
+e N | dos millones | 2백만
+w año 2026 | 연도는 큰 수처럼 읽어요 | 2026년
+e N | dos mil veintiséis | 2026
+e N | Nací en mil novecientos noventa. | 1990년에 태어났어요.
+e N | mil ochocientos veintiuno | 1821년
+t • 큰 수를 끊는 점과 쉼표는 나라마다 달라요. 과테말라·엘살바도르·니카라과는 대체로 한국처럼 1,000과 2.50을 써요.
+t • 한국 돈 1만 원은 대략 50–55케찰, 7달러, 250코르도바쯤이에요(환율은 바뀌어요).
+
+@ 2-03-03 | 줄임말과 간판 | 간판과 영수증, 문자에서 자주 보는 줄임말이에요.
+w Sr. · Sra. · Srta. | señor(씨, 남), señora(부인), señorita(아가씨) | ~씨
+e N | Sr. López | 로페스 씨
+e N | La Sra. Pérez es la directora. | 페레스 부인이 교장 선생님이에요.
+e N | señorita | 아가씨
+w Dr. · Dra. | doctor, doctora · 의사 | 의사 선생님
+e N | Dr. Morales | 모랄레스 박사
+e N | La Dra. García atiende hoy. | 가르시아 선생님이 오늘 진료해요.
+e N | doctora | 여자 의사
+w Q · C$ · $ | 케찰, 코르도바, 달러 | 돈 기호
+e N | Q 25.00 | 25케찰
+e N | El precio es C$ 100. | 값은 100코르도바예요.
+e N | dólares | 달러
+w Av. · Calle · Km | avenida(큰길), calle(길), kilómetro | 주소
+e N | 5a. Avenida | 5번가
+e N | La casa está en la Calle 3. | 집은 3번 길에 있어요.
+e N | kilómetro diez | 10킬로미터 지점
+w q · xq · tqm | 문자 줄임말: que, porque, te quiero mucho | 문자 말
+e N | ¿Q onda? | 뭐 해? (¿Qué onda?)
+e N | Te quiero mucho. | 정말 사랑해.
+e N | porque | 왜냐하면
+t • 과테말라시티의 주소는 '구역(zona) + 길 번호' 꼴이에요: 6a. Avenida 9-15, Zona 1.
+t • 영수증의 IVA는 부가세, Total은 합계, Propina는 팁이에요.
+
+@ 2-03-04 | 문장 부호와 대문자 | 스페인어는 물음표와 느낌표를 문장 앞에도 거꾸로 써요. 요일·달·나라 사람 이름은 소문자로 써요.
+w ¿ … ? | 묻는 문장의 앞뒤 | 물음표
+e N | ¿Cómo está? | 잘 지내세요?
+e N | ¿Dónde está el baño? | 화장실이 어디예요?
+e N | ¿Qué? | 뭐라고요?
+w ¡ … ! | 느끼는 문장의 앞뒤 | 느낌표
+e N | ¡Hola! | 안녕!
+e N | ¡Qué bonito! | 정말 예쁘다!
+e N | ¡Cuidado! | 조심해요!
+w lunes · enero | 요일과 달은 소문자 | 소문자
+e N | lunes | 월요일
+e N | El lunes cinco de enero. | 1월 5일 월요일이에요.
+e N | diciembre | 12월
+w coreano · español | 나라 사람과 언어도 소문자 (나라 이름은 대문자) | 소문자
+e N | Soy coreano. | 저는 한국 사람이에요.
+e N | Hablo coreano y un poco de español. | 한국어와 스페인어를 조금 해요.
+e N | Corea | 한국
+t • 휴대전화 자판에서 ? 와 ! 를 길게 누르면 ¿ 와 ¡ 가 나와요. 문자에서는 앞의 부호를 빼고 쓰는 사람도 많아요.
+t • 한국 사람은 coreano(남)·coreana(여)예요. 과테말라 사람 guatemalteco, 엘살바도르 사람 salvadoreño, 니카라과 사람 nicaragüense.

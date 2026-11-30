@@ -1,0 +1,246 @@
+# 기초회화 (5) 날씨·여가·약속
+@ 1-10-01 | 날씨 | 날씨를 말하는 말이에요. 날씨는 hacer 동사로 말해요: Hace calor(더워요).
+w hace calor | 더워요 | 더워요
+e N | Hoy hace mucho calor. | 오늘 정말 더워요.
+e N | En la costa siempre hace calor. | 바닷가는 늘 더워요.
+w hace frío | 추워요 | 추워요
+e N | En la noche hace frío. | 밤에는 추워요.
+e N | En Xela hace frío en diciembre. | 셸라는 12월에 추워요.
+w llover | 비가 오다 · llueve | 비가 오다
+e N | Está lloviendo. | 비가 오고 있어요.
+e N | Va a llover en la tarde. | 오후에 비가 올 거예요.
+w sol | 해, 햇볕 | 해
+e N | Hay mucho sol. | 햇볕이 강해요.
+e N | Póngase bloqueador, hay sol. | 햇볕이 강하니 선크림 바르세요.
+w nublado | 흐린 | 흐려요
+e N | Está nublado. | 흐려요.
+e N | El volcán está nublado hoy. | 오늘은 화산이 구름에 가렸어요.
+w viento | 바람 | 바람
+e N | Hace mucho viento. | 바람이 많이 불어요.
+e N | En noviembre hay viento. | 11월에는 바람이 불어요.
+w ¿qué tiempo hace? | 날씨가 어때요? | 날씨 어때요?
+e N | ¿Qué tiempo hace en Corea? | 한국 날씨는 어때요?
+e N | ¿Qué tiempo hace hoy? | 오늘 날씨 어때요?
+t • 날씨는 hacer(하다)로 말해요: Hace calor(덥다), Hace frío(춥다), Hace viento(바람 분다). 비와 구름은 Llueve, Está nublado예요.
+t • 같은 나라 안에서도 높이에 따라 날씨가 달라요. 바닷가는 덥고, 고원 도시는 밤에 쌀쌀해요.
+d 인수 | ¡Qué calor hace hoy! | 오늘 정말 덥네요!
+d 아나 | Sí, pero en la tarde va a llover. | 네, 그런데 오후에 비가 올 거예요.
+d 인수 | ¿Todos los días llueve? | 매일 비가 와요?
+d 아나 | En invierno, sí, casi todas las tardes. | 우기에는 네, 거의 오후마다요.
+
+@ 1-10-02 | 건기와 우기 | 중미는 사계절 대신 건기(11–4월)와 우기(5–10월) 두 철이에요. 건기를 verano(여름), 우기를 invierno(겨울)라고 불러요.
+w verano | 건기 · 중미에서 말하는 '여름' (11–4월) | 건기
+e N | En verano no llueve. | 건기에는 비가 안 와요.
+e N | El verano es para viajar. | 건기는 여행하기 좋아요.
+w invierno | 우기 · 중미에서 말하는 '겨울' (5–10월) | 우기
+e N | En invierno llueve mucho. | 우기에는 비가 많이 와요.
+e N | El invierno empieza en mayo. | 우기는 5월에 시작해요.
+w lluvia | 비 | 비
+e N | La lluvia es muy fuerte. | 비가 아주 세요.
+e N | Esperamos que pase la lluvia. | 비가 그치길 기다려요.
+w tormenta | 폭풍, 뇌우 | 폭풍
+e N | Viene una tormenta. | 폭풍이 와요.
+e N | Hubo una tormenta en la noche. | 밤에 폭풍이 쳤어요.
+w huracán | 허리케인 · 6–11월 | 허리케인
+e N | El huracán llegó a la costa. | 허리케인이 해안에 왔어요.
+e N | Hay alerta de huracán. | 허리케인 경보가 있어요.
+w seco | 마른, 건조한 (여자 명사는 seca) | 말랐어요
+e N | El río está seco. | 강이 말랐어요.
+e N | La tierra está muy seca. | 땅이 아주 말랐어요.
+t • 중미 사람이 invierno(겨울)라고 하면 추운 철이 아니라 비 오는 철이에요. 우기에도 오전은 맑고 오후에 소나기가 많아요.
+t • 7–8월쯤 우기 가운데 비가 잠깐 멈추는 때를 canícula라고 해요.
+t • 우기에는 길이 무너지거나 강물이 불어 길이 막힐 수 있어요. 이동 전에 길 사정을 물어보세요.
+d 인수 | ¿Cuándo es el verano aquí? | 여기 건기는 언제예요?
+d 카를로스 | De noviembre a abril. No llueve nada. | 11월부터 4월까지요. 비가 전혀 안 와요.
+d 인수 | ¿Y el invierno? | 우기는요?
+d 카를로스 | De mayo a octubre. Llueve casi todas las tardes. | 5월부터 10월까지요. 거의 오후마다 비가 와요.
+
+@ 1-11-01 | 취미 | 좋아하는 일과 시간이 있을 때 하는 일을 말하는 말이에요. '~을 좋아해요'는 Me gusta …예요.
+w me gusta | 좋아해요 · 여럿이면 me gustan | 좋아해요
+e N | Me gusta la música. | 음악을 좋아해요.
+e N | Me gustan los perros. | 개를 좋아해요.
+e N | ¿Le gusta bailar? | 춤추는 거 좋아해요?
+w leer | 읽다 | 읽다
+e N | Me gusta leer en la noche. | 밤에 책 읽는 걸 좋아해요.
+e N | Los niños leen cuentos. | 아이들이 동화를 읽어요.
+w bailar | 춤추다 | 춤추다
+e N | ¿Sabe bailar salsa? | 살사 출 줄 알아요?
+e N | Vamos a bailar. | 춤추러 가요.
+w cantar | 노래하다 | 노래하다
+e N | Me gusta cantar. | 노래하는 걸 좋아해요.
+e N | Cantamos juntos en la fiesta. | 잔치에서 같이 노래했어요.
+w música | 음악 | 음악
+e N | ¿Qué música le gusta? | 어떤 음악 좋아해요?
+e N | La marimba es música de Guatemala. | 마림바는 과테말라 음악이에요.
+w tiempo libre | 여가, 쉬는 시간 | 여가
+e N | ¿Qué hace en su tiempo libre? | 쉬는 시간에 뭐 해요?
+e N | En mi tiempo libre camino. | 쉬는 시간에는 걸어요.
+t • gustar는 '~이 나에게 즐겁다'는 꼴이라 좋아하는 것이 여럿이면 gustan이 돼요: Me gusta el café, Me gustan las frutas.
+t • 과테말라의 나라 악기는 나무 실로폰 마림바(marimba)예요. 잔치마다 마림바 연주가 나와요.
+t • 한국 드라마와 K-pop을 좋아하는 젊은이가 많아요. ¿Le gusta el K-pop?으로 말을 걸어 보세요.
+d 마리아 | ¿Qué le gusta hacer? | 뭐 하는 거 좋아해요?
+d 인수 | Me gusta cantar y leer. ¿Y a usted? | 노래하고 책 읽는 거 좋아해요. 당신은요?
+d 마리아 | A mí me gusta bailar. ¡Y el K-pop! | 저는 춤추는 거요. 그리고 K-pop도요!
+d 인수 | ¡Qué bueno! | 좋네요!
+
+@ 1-11-02 | 운동 | 운동 이름과 잘하고 못하는 것을 말하는 법이에요. 중미 사람들이 가장 좋아하는 운동은 축구예요. 니카라과에서는 야구가 더 인기예요.
+w fútbol | 축구 | 축구
+e N | ¿Juega fútbol? | 축구 해요?
+e N | Los domingos jugamos fútbol. | 일요일마다 축구를 해요.
+w béisbol | 야구 · 니카라과의 나라 운동 | 야구
+e N | En Nicaragua el béisbol es muy popular. | 니카라과에서는 야구가 아주 인기 있어요.
+e N | Vamos a ver béisbol. | 야구 보러 가요.
+w jugar | (운동·놀이를) 하다, 놀다 · juego | 하다, 놀다
+e N | Vamos a jugar con los niños. | 아이들과 놀아요.
+e N | Juego fútbol los sábados. | 토요일마다 축구를 해요.
+w equipo | 팀 | 팀
+e N | ¿De qué equipo es usted? | 어느 팀 좋아해요?
+e N | Nuestro equipo ganó. | 우리 팀이 이겼어요.
+w ganar | 이기다, 벌다 | 이기다
+e N | ¿Quién ganó? | 누가 이겼어요?
+e N | Ganamos dos a uno. | 우리가 2대 1로 이겼어요.
+w perder | 지다, 잃다 | 지다
+e N | Perdimos el partido. | 경기에서 졌어요.
+e N | No importa si perdemos. | 져도 괜찮아요.
+w cancha | 운동장, 경기장 | 운동장
+e N | Nos vemos en la cancha. | 운동장에서 만나요.
+e N | La cancha está mojada. | 운동장이 젖었어요.
+t • 운동을 '하다'는 jugar를 써요: jugar fútbol(축구하다), jugar béisbol(야구하다). 중미에서는 a를 빼고 말할 때가 많아요.
+t • 오후 늦게 마을 운동장에 가면 누구나 끼워 줘요. 아이들과 축구 한 판이 가장 빠른 친구 사귀기예요.
+d 카를로스 | ¿Juega béisbol? | 야구 해요?
+d 인수 | Un poco. En Corea también es popular. | 조금요. 한국에서도 인기 있어요.
+d 카를로스 | ¡Vamos a jugar el sábado! | 토요일에 같이 해요!
+d 인수 | ¡Claro! ¿Dónde? | 좋아요! 어디서요?
+
+@ 1-11-03 | 여행 | 여행 가고 구경할 때 쓰는 말이에요. 아티틀란 호수, 안티구아, 티칼 같은 곳에 가 볼 때 써요.
+w viajar | 여행하다 | 여행하다
+e N | Me gusta viajar. | 여행을 좋아해요.
+e N | Vamos a viajar a Tikal. | 티칼로 여행 가요.
+w conocer | (처음) 가 보다, 알게 되다 | 가 보다
+e N | Quiero conocer el lago de Atitlán. | 아티틀란 호수에 가 보고 싶어요.
+e N | ¿Ya conoce Antigua? | 안티구아 가 봤어요?
+w lago | 호수 | 호수
+e N | El lago es muy bonito. | 호수가 정말 예뻐요.
+e N | Vamos en lancha por el lago. | 보트로 호수를 건너요.
+w volcán | 화산 | 화산
+e N | Subimos el volcán Pacaya. | 파카야 화산에 올랐어요.
+e N | Desde aquí se ve el volcán. | 여기서 화산이 보여요.
+w playa | 해변 | 해변
+e N | Vamos a la playa el fin de semana. | 주말에 해변에 가요.
+e N | La playa está limpia. | 해변이 깨끗해요.
+w foto | 사진 | 사진
+e N | ¿Puedo tomar una foto? | 사진 찍어도 돼요?
+e N | ¿Nos toma una foto? | 저희 사진 좀 찍어 주실래요?
+w guía | 안내인, 가이드 | 가이드
+e N | Necesitamos un guía. | 가이드가 필요해요.
+e N | El guía habla inglés. | 가이드가 영어를 해요.
+t • 사람 사진을 찍기 전에는 꼭 ¿Puedo tomar una foto?라고 물어요. 특히 원주민 마을에서는 허락 없이 찍으면 실례예요.
+t • 화산 산행은 혼자 가지 말고 가이드와 함께 가요.
+d 인수 | ¿Qué me recomienda conocer? | 어디 가 보면 좋을까요?
+d 마리아 | El lago de Atitlán. Hay tres volcanes. | 아티틀란 호수요. 화산이 세 개 있어요.
+d 인수 | ¿Cómo llego? | 어떻게 가요?
+d 마리아 | En bus a Panajachel y luego en lancha. | 파나하첼까지 버스로, 그다음 보트로요.
+
+@ 1-12-01 | 약속 정하기 | 만날 때와 곳을 정하는 말이에요.
+w ¿nos vemos…? | ~에서 만날까요? | 만날까요?
+e N | ¿Nos vemos mañana? | 내일 볼까요?
+e N | Nos vemos en el parque a las cinco. | 다섯 시에 공원에서 봐요.
+w ¿a qué hora? | 몇 시에? | 몇 시에요?
+e N | ¿A qué hora nos vemos? | 몇 시에 볼까요?
+e N | ¿A qué hora le queda bien? | 몇 시가 편하세요?
+w ¿dónde? | 어디서? | 어디서요?
+e N | ¿Dónde nos vemos? | 어디서 만날까요?
+e N | ¿Dónde está usted ahora? | 지금 어디에 있어요?
+w está bien | 좋아요, 괜찮아요 | 좋아요
+e N | Está bien, a las tres. | 좋아요, 세 시에요.
+e N | ¿Está bien mañana? | 내일 괜찮아요?
+w puntual | 시간을 지키는 | 정시에
+e N | Sea puntual, por favor. | 시간 꼭 지켜 주세요.
+e N | La reunión empieza puntual. | 회의는 정시에 시작해요.
+w esperar | 기다리다 | 기다리다
+e N | Lo espero en la entrada. | 입구에서 기다릴게요.
+e N | Espéreme, ya voy. | 기다려 주세요, 지금 가요.
+t • 중미는 약속 시간이 느슨한 편이에요. 30분쯤 늦어도 흔해요. 꼭 지켜야 하면 hora exacta(정각), puntual이라고 말해요.
+t • 문자로 약속을 다시 확인하는 게 좋아요: ¿Siempre nos vemos a las cinco?(여전히 다섯 시에 보는 거죠?)
+d 인수 | ¿Nos vemos mañana para ir al mercado? | 내일 시장 가게 만날까요?
+d 아나 | Sí. ¿A qué hora? | 네. 몇 시에요?
+d 인수 | A las ocho en el parque central. | 여덟 시에 중앙 공원에서요.
+d 아나 | Está bien. Ahí lo espero. | 좋아요. 거기서 기다릴게요.
+
+@ 1-12-02 | 초대와 방문 | 집에 초대받아 찾아갈 때 쓰는 말이에요. 중미 사람들은 손님을 아주 따뜻하게 맞아요.
+w invitar | 초대하다 | 초대하다
+e N | Lo invito a comer a mi casa. | 우리 집에 식사하러 오세요.
+e N | Gracias por invitarme. | 초대해 줘서 고마워요.
+w pase adelante | 들어오세요 · 중미의 정중한 말 | 들어오세요
+e N | ¡Pase adelante! | 어서 들어오세요!
+e N | Pase adelante, siéntese. | 들어와서 앉으세요.
+w siéntese | 앉으세요 | 앉으세요
+e N | Siéntese, por favor. | 앉으세요.
+e N | Siéntese aquí, está más fresco. | 여기 앉으세요, 더 시원해요.
+w está en su casa | 편히 계세요 | 편히 계세요
+e N | Está en su casa. | 편히 계세요.
+e N | Tranquilo, está en su casa. | 편하게 하세요.
+w regalo | 선물 | 선물
+e N | Le traje un regalo de Corea. | 한국에서 선물을 가져왔어요.
+e N | Gracias por el regalo. | 선물 고마워요.
+w ¿se le ofrece algo? | 뭐 드릴까요? · 손님에게 권할 때 | 뭐 드릴까요?
+e N | ¿Se le ofrece un cafecito? | 커피 한 잔 드릴까요?
+e N | ¿Se le ofrece algo de tomar? | 마실 것 좀 드릴까요?
+t • 초대받으면 작은 선물(과자, 빵, 과일)을 들고 가요. 한국 과자나 기념품을 주면 아주 좋아해요.
+t • 대접하는 커피나 음료는 조금이라도 받아 마시는 게 예의예요. cafecito처럼 -ito를 붙이면 '한 잔만'처럼 부드러워져요.
+d 아주머니 | ¡Insu! Pase adelante. Está en su casa. | 인수 씨! 어서 들어오세요. 편히 계세요.
+d 인수 | Gracias por invitarme. Le traje un regalo. | 초대해 주셔서 고마워요. 선물 가져왔어요.
+d 아주머니 | ¡Ay, qué amable! Siéntese. ¿Se le ofrece un cafecito? | 어머, 고마워라! 앉으세요. 커피 한 잔 드릴까요?
+d 인수 | Sí, con gusto. | 네, 좋아요.
+
+@ 1-12-03 | 거절과 변경 | 약속을 거절하거나 바꿀 때 쓰는 말이에요. 딱 잘라 '안 돼요'라고 하기보다 부드럽게 말해요.
+w no puedo | 못 해요, 안 돼요 | 못 해요
+e N | Lo siento, hoy no puedo. | 미안해요, 오늘은 안 돼요.
+e N | No puedo ir mañana. | 내일은 못 가요.
+w lo siento | 정말 미안해요 · 아쉬움을 담은 사과 | 미안해요
+e N | Lo siento mucho. | 정말 미안해요.
+e N | Lo siento, tengo otro compromiso. | 미안해요, 다른 약속이 있어요.
+w otro día | 다른 날 | 다른 날
+e N | ¿Puede ser otro día? | 다른 날 돼요?
+e N | Mejor otro día. | 다른 날이 좋겠어요.
+w cambiar | 바꾸다 | 바꾸다
+e N | ¿Podemos cambiar la hora? | 시간을 바꿀 수 있을까요?
+e N | Cambiamos la reunión al viernes. | 회의를 금요일로 바꿨어요.
+w tal vez | 아마, 어쩌면 | 아마
+e N | Tal vez mañana. | 아마 내일요.
+e N | Tal vez llego tarde. | 늦을지도 몰라요.
+w avisar | 알려 주다 | 알려 주다
+e N | Le aviso mañana. | 내일 알려 드릴게요.
+e N | Avíseme si no puede venir. | 못 오면 알려 주세요.
+t • 거절할 때는 사과와 이유를 함께 말해요: Lo siento, no puedo porque tengo trabajo.
+t • 중미 사람들은 '아니요'를 돌려 말할 때가 많아요. Tal vez(아마), Vamos a ver(두고 봐요)는 거절일 수도 있어요.
+d 카를로스 | ¿Vamos al río el sábado? | 토요일에 강에 갈래요?
+d 인수 | Lo siento, el sábado no puedo. ¿Puede ser otro día? | 미안해요, 토요일은 안 돼요. 다른 날 돼요?
+d 카를로스 | ¿El domingo? | 일요일은요?
+d 인수 | Tal vez. Le aviso mañana. | 아마요. 내일 알려 줄게요.
+
+@ 1-12-04 | 결혼식과 장례 | 기쁜 일과 슬픈 일에 쓰는 말이에요. 결혼식과 장례에는 이웃이 함께 음식을 준비하고 모여요.
+w boda | 결혼식 | 결혼식
+e N | Mañana es la boda de mi prima. | 내일 사촌 결혼식이에요.
+e N | Me invitaron a una boda. | 결혼식에 초대받았어요.
+w felicidades | 축하해요 | 축하해요
+e N | ¡Felicidades a los novios! | 신랑 신부 축하해요!
+e N | ¡Felicidades por su bebé! | 아기 축하해요!
+w cumpleaños | 생일 | 생일
+e N | ¡Feliz cumpleaños! | 생일 축하해요!
+e N | Hoy es mi cumpleaños. | 오늘 제 생일이에요.
+w funeral | 장례식 · 밤샘은 vela, velorio | 장례식
+e N | El funeral es mañana. | 장례식은 내일이에요.
+e N | Vamos a la vela esta noche. | 오늘 밤 문상 가요.
+w mi sentido pésame | 삼가 조의를 표해요 | 조의를 표해요
+e N | Mi sentido pésame. | 삼가 조의를 표해요.
+e N | Mi sentido pésame a su familia. | 가족분들께 조의를 표해요.
+w quince años | 열다섯 살 생일잔치 · 여자아이의 큰 잔치 | 열다섯 살 잔치
+e N | Es la fiesta de quince años de Ana. | 아나의 열다섯 살 잔치예요.
+e N | Los quince años son muy importantes. | 열다섯 살 잔치는 아주 중요해요.
+t • 여자아이의 열다섯 살 생일(quinceañera, los quince)은 결혼식만큼 크게 해요. 드레스를 입고 아빠와 왈츠를 춰요.
+t • 장례 밤샘(vela)에는 커피와 빵을 나누며 밤새 함께 있어요. 조용히 Mi sentido pésame라고 인사하면 돼요.
+d 마리아 | El sábado son los quince años de mi hija. ¿Viene? | 토요일에 딸 열다섯 살 잔치예요. 올래요?
+d 인수 | ¡Claro! ¡Felicidades! ¿Qué le regalo? | 물론이죠! 축하해요! 뭘 선물할까요?
+d 마리아 | No es necesario. Solo venga. | 필요 없어요. 그냥 오세요.
+d 인수 | Muchas gracias por invitarme. | 초대해 주셔서 정말 고마워요.

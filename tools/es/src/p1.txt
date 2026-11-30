@@ -1,0 +1,97 @@
+# P1 발음구별
+@ 7-01-01 | r와 rr | r는 혀를 한 번, rr는 여러 번 떨어요. 한글로는 둘 다 ㄹ이지만 뜻이 달라져요.
+w pero | 그런데 · r 한 번 | 그런데
+e N | Es bonito, pero caro. | 예쁜데 비싸요.
+e N | Pero no tengo tiempo. | 그런데 시간이 없어요.
+w perro | 개 · rr 떨기 | 개
+e N | Cuidado con el perro. | 개 조심.
+e N | El perro es negro. | 개가 까매요.
+w caro | 비싼 · r 한 번 | 비싼
+e N | Es muy caro. | 너무 비싸요.
+e N | El hotel es caro. | 호텔이 비싸요.
+w carro | 차, 자동차 · rr 떨기 | 차
+e N | Vamos en carro. | 차로 가요.
+e N | Mi carro es blanco. | 제 차는 흰색이에요.
+p pero | perro
+p caro | carro
+t • 낱말 가운데 r 하나는 '바람'의 ㄹ처럼 가볍게, rr는 '드르르'처럼 떨어요.
+t • 혀 떨기가 안 되면 rr를 조금 길고 세게만 말해도 알아들어요.
+
+@ 7-01-02 | 강세 자리 | 같은 글자라도 세게 읽는 자리가 다르면 뜻이 달라져요. ´ 표시를 잘 보세요.
+w papa | 감자 · PA-pa | 감자
+e N | Una libra de papas. | 감자 1파운드요.
+e N | Papas fritas, por favor. | 감자튀김 주세요.
+w papá | 아빠 · pa-PÁ | 아빠
+e N | Mi papá trabaja en el campo. | 우리 아빠는 밭에서 일해요.
+e N | ¿Dónde está papá? | 아빠 어디 있어요?
+w esta | 이 (여성) · ES-ta | 이
+e N | Esta casa es grande. | 이 집은 커요.
+e N | Quiero esta. | 이걸로 할게요.
+w está | ~에 있다, ~하다 · es-TÁ | 있어요
+e N | ¿Dónde está? | 어디 있어요?
+e N | Está muy rico. | 아주 맛있어요.
+p papa | papá
+p esta | está
+t • 강세 표시가 없어도 규칙대로 강세가 있어요: casa(까-사), comer(꼬-메르). 음성을 들으며 리듬을 따라 하세요.
+t • 지난 일과 지금 일이 강세로 갈리기도 해요: hablo(내가 말해요, AB-lo) · habló(그가 말했어요, ab-LÓ).
+
+@ 7-01-03 | b와 v, s·c·z | b와 v는 같은 소리, s·z·ce·ci도 중미에서는 같은 소리예요. 소리는 같지만 철자가 달라요.
+w vaca | 소 · v | 소
+e N | La vaca da leche. | 소가 우유를 줘요.
+e N | Hay vacas en el campo. | 들판에 소가 있어요.
+w baca | 차 지붕 짐칸 · b | 짐칸
+e N | Ponga la mochila en la baca. | 배낭을 지붕 짐칸에 올려요.
+e N | El bus tiene baca. | 버스에 지붕 짐칸이 있어요.
+w casa | 집 · s | 집
+e N | Mi casa es pequeña. | 우리 집은 작아요.
+e N | Vamos a casa. | 집에 가요.
+w caza | 사냥 · z | 사냥
+e N | La caza está prohibida aquí. | 여기서는 사냥이 금지예요.
+e N | Mi abuelo iba de caza. | 할아버지는 사냥을 다니셨어요.
+p vaca | baca
+p casa | caza
+t • 소리가 같은 짝은 말할 때는 신경 쓰지 않아도 돼요. 글을 쓸 때만 조심하세요.
+t • 중미 사람들은 철자를 말할 때 b는 be grande·be larga, v는 ve chiquita·ve corta라고 불러요.
+
+@ 7-01-04 | ll과 l | ll과 y는 '이' 소리라 같아요. l(ㄹ)과 헷갈리지 마세요.
+w pollo | 닭고기 · ll | 닭고기
+e N | Arroz con pollo. | 닭고기 덮밥이요.
+e N | El pollo está rico. | 닭고기가 맛있어요.
+w polo | 폴로셔츠 · l | 폴로셔츠
+e N | Una camisa polo azul. | 파란 폴로셔츠요.
+e N | Me gusta este polo. | 이 폴로셔츠 마음에 들어요.
+w olla | 냄비 · ll | 냄비
+e N | La olla está caliente. | 냄비가 뜨거워요.
+e N | Ponga la olla en el fuego. | 냄비를 불에 올리세요.
+w ola | 파도 · l | 파도
+e N | Las olas son grandes hoy. | 오늘은 파도가 커요.
+e N | Cuidado con las olas. | 파도 조심하세요.
+p pollo | polo
+p olla | ola
+t • ll은 혀 가운데를 입천장에 가까이 대고 '이야'처럼, l은 혀끝을 윗잇몸에 붙여 '을라'처럼 말해요.
+t • 아르헨티나 사람은 ll·y를 '쇼·셰'처럼 말해요(calle 까셰). 중미는 부드러운 '이'예요.
+
+@ 7-01-05 | 소리가 비슷한 낱말 | 모음이나 자음 하나만 달라도 뜻이 전혀 다른 낱말이에요. 시장과 식당에서 자주 헷갈려요.
+w pescado | 생선 (먹는 것) | 생선
+e N | Quiero pescado frito. | 생선튀김 주세요.
+e N | El pescado está fresco. | 생선이 싱싱해요.
+w pecado | 죄 | 죄
+e N | Mentir es pecado. | 거짓말은 죄예요.
+e N | ¡Qué pecado! | 저런, 불쌍해라!
+w cansado | 피곤한 | 피곤한
+e N | Estoy cansado. | 피곤해요.
+e N | Hoy estoy muy cansado. | 오늘 아주 피곤해요.
+w casado | 결혼한 | 결혼한
+e N | Estoy casado. | 결혼했어요.
+e N | ¿Usted es casado? | 결혼하셨어요?
+w caña | 사탕수수 · ñ | 사탕수수
+e N | Aquí cultivan caña de azúcar. | 여기서는 사탕수수를 길러요.
+e N | Los trabajadores cortan la caña. | 일꾼들이 사탕수수를 베어요.
+w cana | 흰머리 · n | 흰머리
+e N | Mi abuelo tiene canas. | 할아버지는 흰머리가 있어요.
+e N | Ya tengo una cana. | 벌써 흰머리가 하나 났어요.
+p pescado | pecado
+p cansado | casado
+p caña | cana
+t • cansado(피곤한)와 casado(결혼한)는 n 하나 차이예요. Estoy cansado를 Estoy casado로 말하면 '결혼했어요'가 돼요.
+t • ñ과 n도 뜻을 가려요: caña(사탕수수)·cana(흰머리), año(해)·ano. 특히 ¿Cuántos años tiene?(몇 살이에요?)의 '냐'는 또렷하게 말하세요.

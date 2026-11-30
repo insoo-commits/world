@@ -1,0 +1,239 @@
+# P7 문장규칙
+@ 3-01-01 | 말 순서: '누가 + 한다 + 무엇을' | 스페인어는 영어처럼 '누가 + 동사 + 무엇을' 순서예요. 동사 끝이 '누가'를 알려 주기 때문에 '나'·'너' 같은 말은 자주 빼요.
+w Como arroz. | (나는) 먹다 + 밥 · 주어 yo는 빼도 돼요 | 저는 밥을 먹어요.
+e N | Como arroz. | 저는 밥을 먹어요.
+e N | Tomo café cada mañana. | 매일 아침 커피를 마셔요.
+e N | Mi mamá cocina frijoles. | 엄마가 콩 요리를 해요.
+w Estudio español. | (나는) 공부하다 + 스페인어 | 스페인어를 공부해요.
+e N | Estudio español. | 스페인어를 공부해요.
+e N | Los niños estudian inglés. | 아이들은 영어를 공부해요.
+w Vivo en Guatemala. | (나는) 살다 + ~에 + 과테말라 · 장소는 뒤에 | 과테말라에 살아요.
+e N | Vivo en Guatemala. | 과테말라에 살아요.
+e N | Carlos trabaja en Managua. | 카를로스는 마나과에서 일해요.
+t • 순서가 한국어와 달라요: Como(먹다) + arroz(밥). 동사 끝 -o가 '내가'라는 뜻이라 yo(나)는 보통 말하지 않아요.
+t • 때를 나타내는 말은 맨 앞이나 맨 뒤에 와요: Mañana voy al mercado = Voy al mercado mañana(내일 시장에 가요).
+d 마리아 | ¿En qué trabaja? | 무슨 일 해요?
+d 인수 | Enseño a los niños en la escuela. | 학교에서 아이들을 가르쳐요.
+
+@ 3-01-02 | '이다' ser와 estar | '이다'가 둘이에요. 이름·나라·직업·성격처럼 바뀌지 않는 것은 ser, 기분·몸 상태·있는 곳처럼 바뀌는 것은 estar예요.
+w Soy Insu. | ser: 나는 ~이다 (soy) | 저는 인수예요.
+e N | Soy Insu. | 저는 인수예요.
+e N | Soy coreano. | 저는 한국 사람이에요.
+e N | Ella es maestra. | 그분은 선생님이에요.
+w Es grande. | ser: 성질·모양 | 커요.
+e N | La casa es grande. | 집이 커요.
+e N | El lago es muy bonito. | 호수는 아주 예뻐요.
+w Estoy cansado. | estar: 지금의 상태 (estoy) | 피곤해요.
+e N | Estoy cansado. | 피곤해요.
+e N | La sopa está fría. | 수프가 식었어요.
+w Está en la escuela. | estar: 있는 곳 | 학교에 있어요.
+e N | Carlos está en la escuela. | 카를로스는 학교에 있어요.
+e N | ¿Dónde está el baño? | 화장실이 어디 있어요?
+t • ser: soy(나), es(당신·그·그녀), somos(우리), son(당신들·그들). estar: estoy, está, estamos, están.
+t • 같은 낱말도 뜻이 달라져요: Es aburrido(지루한 사람이에요) · Está aburrido(지루해하고 있어요).
+d 아나 | ¿Usted es de Corea? | 한국 분이세요?
+d 인수 | Sí, soy coreano. Ahora estoy en El Salvador. | 네, 한국 사람이에요. 지금은 엘살바도르에 있어요.
+
+@ 3-01-03 | 부정: no · nunca · nada · nadie | 동사 앞에 no를 넣으면 부정이 돼요. '아무것도·아무도·결코'와 함께 써도 no는 그대로 둬요.
+w No hablo inglés. | no + 동사 | 영어를 못 해요.
+e N | No hablo inglés. | 영어를 못 해요.
+e N | No tengo dinero. | 돈이 없어요.
+e N | No es caro. | 비싸지 않아요.
+w No hay nada. | 아무것도 없어요 · no … nada | 아무것도 없어요.
+e N | No hay nada en la mesa. | 식탁에 아무것도 없어요.
+e N | No quiero nada, gracias. | 아무것도 필요 없어요, 고마워요.
+w No hay nadie. | 아무도 없어요 · no … nadie | 아무도 없어요.
+e N | No hay nadie en la casa. | 집에 아무도 없어요.
+e N | Nadie sabe. | 아무도 몰라요.
+w Nunca como carne. | 결코 ~ 안 해요 · nunca | 고기를 절대 안 먹어요.
+e N | Nunca como carne. | 고기를 절대 안 먹어요.
+e N | No llueve nunca en marzo. | 3월에는 비가 전혀 안 와요.
+t • 한국어처럼 부정을 두 번 써도 부정이에요: No tengo nada(아무것도 안 가지고 있어요).
+t • '아직 아니에요'는 Todavía no, '이제 안 해요'는 Ya no예요.
+d 카를로스 | ¿Tiene hambre? | 배고파요?
+d 인수 | No, no quiero nada. Ya comí. | 아니요, 아무것도 안 먹을래요. 벌써 먹었어요.
+
+@ 3-01-04 | 묻기: 끝 올리기와 묻는 말 | '예/아니요' 질문은 문장은 그대로 두고 끝을 올리면 돼요. 묻는 말(qué, dónde…)은 맨 앞에 와요.
+w ¿Habla español? | 끝 올리기 · 문장은 그대로 | 스페인어 하세요?
+e N | ¿Habla español? | 스페인어 하세요?
+e N | ¿Tiene agua? | 물 있어요?
+e N | ¿Está cansado? | 피곤해요?
+w ¿Qué quiere? | 묻는 말 + 동사 | 뭘 원하세요?
+e N | ¿Qué quiere comer? | 뭐 드시고 싶어요?
+e N | ¿Dónde vive? | 어디 사세요?
+w ¿verdad? | 맞죠? · 끝에 붙여 확인 | 그렇죠?
+e N | Usted es coreano, ¿verdad? | 한국 분이시죠?
+e N | Está rico, ¿verdad? | 맛있죠?
+w ¿Puede…? | ~해 줄 수 있어요? · 공손한 부탁 | ~해 줄래요?
+e N | ¿Puede ayudarme? | 도와줄 수 있어요?
+e N | ¿Puede repetir, por favor? | 다시 말해 줄 수 있어요?
+t • 글에서는 ¿ … ?로 묻는 문장을 표시하고, 말에서는 끝만 올리면 돼요.
+t • 중미에서는 확인할 때 ¿verdad? 대신 ¿va?(바?)나 ¿vea?를 쓰기도 해요.
+d 인수 | ¿Usted habla inglés? | 영어 하세요?
+d 아나 | Un poco. ¿Usted habla español? | 조금요. 당신은 스페인어 하세요?
+
+@ 3-02-01 | 남성과 여성, el과 la | 모든 명사는 남성 아니면 여성이에요. -o는 대개 남성(el libro), -a는 대개 여성(la casa)이고, 꾸미는 말도 따라 바뀌어요.
+w el niño | el + 남성 명사 · '그' | 그 남자아이
+e N | El niño está jugando. | 남자아이가 놀고 있어요.
+e N | El mercado está cerca. | 시장이 가까워요.
+w la niña | la + 여성 명사 | 그 여자아이
+e N | La niña está contenta. | 여자아이가 즐거워해요.
+e N | La casa es nueva. | 집이 새것이에요.
+w los · las | 여럿일 때: los(남성), las(여성) · 명사 끝에 -s | 그것들
+e N | Los niños están en la escuela. | 아이들이 학교에 있어요.
+e N | Las frutas están baratas. | 과일이 싸요.
+w un · una | 하나의, 어떤 · un(남성), una(여성) | 하나의
+e N | Un café, por favor. | 커피 한 잔 주세요.
+e N | Quiero una botella de agua. | 물 한 병 주세요.
+t • 예외도 있어요: el día(날), el mapa(지도), el problema(문제)는 남성, la mano(손), la foto(사진)는 여성이에요. el·la와 함께 외워요.
+t • 꾸미는 말은 명사의 남녀·수를 따라요: el carro rojo(빨간 차), las casas rojas(빨간 집들).
+d 인수 | ¿Dónde están los platos? | 접시들이 어디 있어요?
+d 아주머니 | Los platos están en la mesa, y las tazas en la cocina. | 접시는 식탁에, 컵은 부엌에 있어요.
+
+@ 3-02-02 | 동사 바꾸기 (지금) | 동사는 '누가'에 따라 끝이 바뀌어요. 먼저 yo(나) -o, usted(당신) -a/-e, nosotros(우리) -amos/-emos 세 가지만 익혀도 충분해요.
+w hablo · habla · hablamos | hablar(말하다): 나·당신·우리 | 말해요
+e N | Hablo un poco de español. | 저는 스페인어를 조금 해요.
+e N | ¿Usted habla inglés? | 영어 하세요?
+e N | Hablamos mañana. | 내일 얘기해요.
+w como · come · comemos | comer(먹다): 나·당신·우리 | 먹어요
+e N | Como tortillas todos los días. | 매일 또르띠야를 먹어요.
+e N | ¿Usted come picante? | 매운 거 드세요?
+e N | Comemos a las doce. | 우리는 열두 시에 먹어요.
+w vivo · vive · vivimos | vivir(살다): 나·당신·우리 | 살아요
+e N | Vivo en Seúl. | 서울에 살아요.
+e N | ¿Dónde vive usted? | 어디 사세요?
+e N | Vivimos cerca del lago. | 우리는 호수 근처에 살아요.
+w voy · va · vamos | ir(가다): 불규칙 | 가요
+e N | Voy al mercado. | 시장에 가요.
+e N | ¿Adónde va? | 어디 가세요?
+e N | ¡Vamos! | 가요!
+t • 동사 원형 끝은 -ar, -er, -ir 셋이에요. -ar 동사는 hablo·habla·hablamos, -er·-ir 동사는 como·come·comemos/vivimos처럼 바뀌어요.
+t • 자주 쓰는 불규칙 동사: ir(voy, va, vamos), tener(tengo, tiene, tenemos), hacer(hago, hace, hacemos), querer(quiero, quiere, queremos).
+d 카를로스 | ¿Adónde va? | 어디 가요?
+d 인수 | Voy a la escuela. Trabajo allí. ¿Y usted? | 학교에 가요. 거기서 일해요. 당신은요?
+
+@ 3-02-03 | 때: 했다 · 할 거다 · 하고 있다 | 지나간 일은 동사 끝이 바뀌고(hablé), 앞으로 할 일은 'voy a + 원형', 지금 하는 중은 'estoy + -ando/-iendo'로 말해요.
+w hablé · comí | 했다 (나): -ar → -é, -er/-ir → -í | 했어요
+e N | Ayer hablé con Carlos. | 어제 카를로스와 얘기했어요.
+e N | Ya comí, gracias. | 벌써 먹었어요, 고마워요.
+e N | Llegué el lunes. | 월요일에 도착했어요.
+w voy a + 원형 | ~할 거예요 | 할 거예요
+e N | Voy a comer. | 먹을 거예요.
+e N | Mañana vamos a viajar. | 내일 여행 갈 거예요.
+e N | Va a llover. | 비가 올 거예요.
+w estoy + -ando | 지금 ~하는 중 · -ar → -ando, -er/-ir → -iendo | 하고 있어요
+e N | Estoy trabajando. | 일하고 있어요.
+e N | Los niños están comiendo. | 아이들이 먹고 있어요.
+e N | Está lloviendo. | 비가 오고 있어요.
+w ya · todavía | 이미, 벌써 · 아직 | 벌써·아직
+e N | Ya terminé. | 벌써 끝냈어요.
+e N | Todavía no llega. | 아직 안 왔어요.
+t • 'voy a + 원형'은 가장 쉬운 미래 표현이에요. ir(가다)만 바꾸면 돼요: voy a(나), va a(당신), vamos a(우리).
+t • 지나간 일의 다른 꼴: fui(갔다, ir), tuve(가졌다, tener), hice(했다, hacer)는 불규칙이에요.
+d 마리아 | ¿Ya comió? | 식사했어요?
+d 인수 | Todavía no. Voy a comer después del trabajo. | 아직이요. 일 끝나고 먹을 거예요.
+
+@ 3-02-04 | 원하다·할 수 있다·해야 한다 | quiero(원해요), puedo(할 수 있어요), tengo que(해야 해요) 뒤에 동사 원형을 붙여요.
+w quiero + 원형 | ~하고 싶어요 | 하고 싶어요
+e N | Quiero aprender español. | 스페인어를 배우고 싶어요.
+e N | Quiero ir al lago. | 호수에 가고 싶어요.
+e N | ¿Quiere tomar algo? | 뭐 마실래요?
+w puedo + 원형 | ~할 수 있어요, ~해도 돼요 | 할 수 있어요
+e N | ¿Puedo entrar? | 들어가도 돼요?
+e N | No puedo ir mañana. | 내일은 못 가요.
+e N | ¿Puede hablar más despacio? | 더 천천히 말해 줄 수 있어요?
+w tengo que + 원형 | ~해야 해요 | 해야 해요
+e N | Tengo que trabajar. | 일해야 해요.
+e N | Tenemos que salir temprano. | 일찍 나가야 해요.
+e N | ¿Tengo que pagar ahora? | 지금 내야 해요?
+w hay que + 원형 | (누구든) ~해야 해요 | 해야 해요
+e N | Hay que hervir el agua. | 물을 끓여야 해요.
+e N | Hay que llegar temprano. | 일찍 가야 해요.
+t • querer(원하다)는 quiero·quiere·queremos, poder(할 수 있다)는 puedo·puede·podemos로 바뀌어요.
+t • 부탁할 때는 ¿Puede …?(~해 줄 수 있어요?)가 가장 무난해요.
+d 인수 | ¿Puedo ayudar en la clínica mañana? | 내일 진료소에서 도와도 돼요?
+d 아나 | Sí, pero tiene que llegar a las siete. | 네, 그런데 일곱 시까지 와야 해요.
+
+@ 3-03-01 | 꾸미는 말은 뒤에 | 형용사와 '~의'는 대개 명사 뒤에 와요. 한국어와 순서가 반대예요.
+w casa grande | 명사 + 형용사 | 큰 집
+e N | Es una casa grande. | 큰 집이에요.
+e N | Quiero agua fría. | 찬물 주세요.
+e N | Un carro rojo. | 빨간 차.
+w la casa de María | 명사 + de + 사람 · ~의 | 마리아의 집
+e N | Esta es la casa de María. | 여기가 마리아의 집이에요.
+e N | El hijo de Carlos tiene seis años. | 카를로스의 아들은 여섯 살이에요.
+w mi · su | 나의, 당신의(그의) · 명사 앞에 | 나의·당신의
+e N | Mi casa está cerca. | 우리 집은 가까워요.
+e N | ¿Cuál es su nombre? | 성함이 뭐예요?
+e N | Mis hijos están en Corea. | 제 아이들은 한국에 있어요.
+w muy + 형용사 | 아주 ~한 | 아주
+e N | Es muy bonito. | 아주 예뻐요.
+e N | La comida está muy rica. | 음식이 아주 맛있어요.
+t • 순서를 바꾸면 이상하게 들려요: casa blanca(흰 집)이지 blanca casa가 아니에요. 단 bueno·malo·gran 같은 몇 낱말은 앞에 오기도 해요(buen día, gran amigo).
+t • su는 '당신의'도 되고 '그의·그녀의·그들의'도 돼요. 헷갈리면 la casa de él(그 사람의 집)처럼 말해요.
+d 인수 | ¿Esta es su casa? | 여기가 당신 집이에요?
+d 마리아 | No, es la casa de mi abuela. Mi casa es la casa azul. | 아니요, 할머니 집이에요. 우리 집은 파란 집이에요.
+
+@ 3-03-02 | '있다' hay와 '가지다' tener | hay는 '~이 있다'(존재), tener는 '~을 가지고 있다'예요. 나이·배고픔·더위도 tener로 말해요.
+w hay | ~이 있어요 · 하나든 여럿이든 hay | 있어요
+e N | Hay agua en la cocina. | 부엌에 물이 있어요.
+e N | ¿Hay un banco cerca? | 근처에 은행 있어요?
+e N | No hay luz. | 전기가 없어요.
+w tengo | 가지고 있어요 (tener) | 있어요
+e N | Tengo dos hermanos. | 형제가 둘 있어요.
+e N | ¿Tiene cambio? | 잔돈 있어요?
+w tengo hambre | 배고파요 · tener + 상태 | 배고파요
+e N | Tengo hambre. | 배고파요.
+e N | Tengo sed. | 목말라요.
+e N | Tengo calor. | 더워요.
+w tengo … años | ~살이에요 | ~살이에요
+e N | Tengo treinta años. | 서른 살이에요.
+e N | ¿Cuántos años tiene su hijo? | 아들은 몇 살이에요?
+t • tener + 명사로 몸 상태를 말해요: hambre(배고픔), sed(목마름), sueño(졸림), miedo(무서움), frío(추위), calor(더위).
+t • Tengo calor(나는 덥다)와 Hace calor(날씨가 덥다)는 달라요.
+d 카를로스 | ¿Tiene hambre? | 배고파요?
+d 인수 | Sí, tengo mucha hambre. ¿Hay algo de comer? | 네, 정말 배고파요. 먹을 거 있어요?
+
+@ 3-03-03 | 부탁하는 말 (명령형) | 동사 끝을 바꿔 '~하세요'를 만들어요. usted에게는 -ar 동사 → -e, -er·-ir 동사 → -a예요.
+w hable · coma · escriba | ~하세요 (usted) | 하세요
+e N | Hable más despacio, por favor. | 더 천천히 말해 주세요.
+e N | Coma, coma, está rico. | 드세요, 드세요, 맛있어요.
+e N | Escriba aquí su nombre. | 여기에 이름을 쓰세요.
+w venga · siéntese · pase | 오세요, 앉으세요, 들어오세요 | 오세요
+e N | Venga mañana. | 내일 오세요.
+e N | Siéntese aquí. | 여기 앉으세요.
+e N | Pase adelante. | 들어오세요.
+w no + 명령 | ~하지 마세요 | 하지 마세요
+e N | No toque, por favor. | 만지지 마세요.
+e N | No tome agua del grifo. | 수돗물 마시지 마세요.
+w vamos a + 원형 | ~합시다 | 해요
+e N | Vamos a comer. | 먹어요.
+e N | Vamos a empezar. | 시작해요.
+t • 아이나 친구에게(tú·vos)는 꼴이 달라요: 'habla / hablá(말해)', 'ven(와)', 'come / comé(먹어)'. 중미에서는 vos 꼴 hablá, comé를 많이 들어요.
+t • por favor를 붙이면 명령이 공손한 부탁이 돼요.
+d 아주머니 | Pase adelante, siéntese. | 들어와서 앉으세요.
+d 인수 | Gracias. ¡No se moleste, por favor! | 고마워요. 신경 쓰지 마세요!
+
+@ 3-03-04 | 이어 주는 말 | y(그리고), pero(그런데), porque(~라서), entonces(그래서), si(~하면), cuando(~할 때)로 문장을 이어요.
+w y | 그리고 | 그리고
+e N | Café y pan, por favor. | 커피랑 빵 주세요.
+e N | Trabajo y estudio. | 일하고 공부해요.
+w pero | 그런데, 하지만 | 그런데
+e N | Es bonito, pero caro. | 예쁜데 비싸요.
+e N | Quiero ir, pero no puedo. | 가고 싶은데 못 가요.
+w porque | 왜냐하면, ~라서 | ~라서
+e N | No vine porque estaba enfermo. | 아파서 못 왔어요.
+e N | Me gusta porque es tranquilo. | 조용해서 좋아요.
+w entonces | 그래서, 그럼 | 그럼
+e N | Entonces nos vemos mañana. | 그럼 내일 봐요.
+e N | Está lloviendo, entonces no vamos. | 비가 와서 안 가요.
+w si | 만약 ~하면 | ~하면
+e N | Si llueve, nos quedamos en casa. | 비가 오면 집에 있어요.
+e N | Si quiere, lo llevo. | 원하시면 데려다 드릴게요.
+w cuando | ~할 때 | ~할 때
+e N | Cuando llego, le aviso. | 도착하면 알려 줄게요.
+e N | Cuando era niño, vivía en el campo. | 어릴 때 시골에 살았어요.
+t • 대화에서는 entonces 대신 pues(뿌에스, 음·그러니까)도 정말 자주 써요: Pues, no sé(글쎄요, 모르겠어요).
+t • y 다음에 i·hi로 시작하는 말이 오면 e로 바뀌어요: padre e hijo(아버지와 아들).
+d 인수 | Quería ir al río, pero está lloviendo. | 강에 가고 싶었는데 비가 와요.
+d 카를로스 | Entonces vamos mañana, si no llueve. | 그럼 내일 가요, 비가 안 오면요.
