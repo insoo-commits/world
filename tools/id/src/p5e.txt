@@ -144,7 +144,7 @@ d 인수 | Saya mau ke Yogyakarta, lihat Candi Borobudur. | 족자카르타에 �
 d 데위 | Bagus! Jangan lupa oleh-oleh, ya. | 좋아요! 선물 잊지 마요.
 d 인수 | Tentu. Saya belikan bakpia. | 물론이죠. 박삐아 사다 줄게요.
 
-@ 1-12-01 | 약속 정하기 | 만날 때와 곳을 정하는 말이에요.
+@ 1-12-01 | 약속 정하기 | 만날 시간과 장소를 정하는 말이에요. 현지 친구나 동료와 약속을 잡고 미룰 때 써요.
 w janji | 약속 | 약속
 e N | Saya ada janji jam tiga. | 세 시에 약속이 있어요.
 e N | Jangan lupa janjinya. | 약속 잊지 마세요.

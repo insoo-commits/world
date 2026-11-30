@@ -41,7 +41,7 @@ t • voluntario(봉사자)는 voluntad(뜻, 의지)에서 왔어요: '스스로
 d 아저씨 | ¿Usted trabaja aquí? | 여기서 일해요?
 d 인수 | Soy voluntario. Hago trabajo en la escuela. | 자원봉사자예요. 학교에서 일해요.
 
-@ 6-01-03 | enseñar 가르치다 → 교육, 학생, 선생님 | 가르치고 배우는 일에 관한 말이에요.
+@ 6-01-03 | enseñar 가르치다 → 교육, 학생, 선생님 | enseñar(가르치다)에서 나온 가르치고 배우는 일에 관한 말이에요. 학교 봉사에서 자주 써요.
 w enseñar | 가르치다, 보여 주다 | 가르치다
 e N | Enseño matemáticas. | 수학을 가르쳐요.
 e N | ¿Me enseña su casa? | 집 좀 보여 줄래요?

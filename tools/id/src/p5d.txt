@@ -28,7 +28,7 @@ d 인수 | Terima kasih, Bu. Kamar mandinya di mana? | 고마워요. 욕실은 �
 d 집주인 | Di belakang, dekat dapur. Ini kuncinya. | 뒤쪽 부엌 옆이에요. 여기 열쇠요.
 d 인수 | Baik, Bu. | 알겠어요.
 
-@ 1-07-02 | 가구와 가전 | 방에 있는 가구와 전기 제품 이름이에요.
+@ 1-07-02 | 가구와 가전 | 숙소 방에 있는 가구와 전기 제품 이름이에요. 고장 났거나 필요한 것을 말할 때 써요.
 w tempat tidur | 침대 · kasur(매트리스)라고도 해요 | 침대
 e N | Tempat tidurnya besar. | 침대가 커요.
 e N | Ada tempat tidur untuk dua orang? | 2인용 침대 있어요?
@@ -260,7 +260,7 @@ d 행인 | Lukanya parah? | 많이 다쳤어요?
 d 인수 | Kakinya berdarah dan mungkin patah. | 다리에서 피가 나고 부러진 것 같아요.
 d 행인 | Saya panggil ambulans sekarang. | 지금 구급차를 부를게요.
 
-@ 1-09-01 | 은행·ATM | 은행과 ATM에서 돈을 찾을 때 쓰는 말이에요.
+@ 1-09-01 | 은행·ATM | 은행과 ATM에서 돈을 찾고 환전할 때 쓰는 말이에요. 카드와 비밀번호 같은 말이 나와요.
 w bank | 은행 · 방이라고 읽어요 | 은행
 e N | Bank buka jam berapa? | 은행은 몇 시에 열어요?
 e N | Bank tutup hari Minggu. | 은행은 일요일에 쉬어요.
@@ -318,7 +318,7 @@ d 직원 | Kurs hari ini lima belas ribu lima ratus. | 오늘 환율은 1만 5�
 d 인수 | Jadi berapa rupiah? | 그럼 몇 루피아예요?
 d 직원 | Tiga juta seratus ribu. Silakan dihitung. | 310만 루피아요. 세어 보세요.
 
-@ 1-09-03 | 휴대전화·인터넷 | 휴대전화와 유심, 인터넷을 쓸 때 필요한 말이에요.
+@ 1-09-03 | 휴대전화·인터넷 | 유심을 사고, 충전하고, 와이파이를 묻는 말이에요. 도착한 날부터 바로 필요해요.
 w HP | 휴대전화 · 하뻬라고 읽어요 | 휴대전화
 e N | HP saya mati. | 휴대전화가 꺼졌어요.
 e N | Boleh pinjam HP? | 휴대전화 좀 빌려도 돼요?

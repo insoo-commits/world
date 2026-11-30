@@ -25,7 +25,7 @@ d 아주머니 | Sí, haga fila detrás de mí. | 네, 제 뒤에 서세요.
 d 인수 | Gracias. ¿Está abierto el banco? | 고마워요. 은행 열었어요?
 d 아주머니 | Sí, abre a las nueve. | 네, 아홉 시에 열어요.
 
-@ 1-13-02 | 식사와 손님 예절 | 집에 초대받아 함께 먹을 때 지키는 예절이에요.
+@ 1-13-02 | 식사와 손님 예절 | 집에 초대받아 함께 먹을 때 지키는 예절이에요. 현지 가정에서 실수하지 않게 미리 알아 둬요.
 w buen provecho | 맛있게 드세요 · 먹기 전, 먹는 사람에게 | 맛있게 드세요
 e N | ¡Buen provecho a todos! | 모두 맛있게 드세요!
 e N | Gracias, igualmente, buen provecho. | 고마워요, 당신도 맛있게 드세요.
@@ -52,7 +52,7 @@ d 인수 | Gracias, todo está muy rico, pero estoy satisfecho. | 고마워요, 
 d 아주머니 | ¿Seguro? Hay más tortillas. | 정말요? 또르띠야 더 있어요.
 d 인수 | Seguro. Muchas gracias por la comida. | 정말요. 잘 먹었어요.
 
-@ 1-13-03 | 성주간과 성탄절 | 중미에서 가장 큰 명절은 부활절 앞 한 주인 성주간(Semana Santa)과 성탄절(Navidad)이에요. 이때는 가게와 관청이 쉬고 모두 고향에 가요.
+@ 1-13-03 | 성주간과 성탄절 | 중미에서 가장 큰 명절은 성주간(Semana Santa)과 성탄절(Navidad)이에요. 이때는 가게와 관청이 쉬어요.
 w Semana Santa | 성주간 · 부활절 앞 한 주 (3–4월) | 성주간
 e N | En Semana Santa hay procesiones. | 성주간에는 행렬이 있어요.
 e N | En Semana Santa todo está cerrado. | 성주간에는 다 문을 닫아요.
@@ -108,7 +108,7 @@ d 아이들 | ¡Buenos días, maestro! | 선생님, 안녕하세요!
 d 인수 | ¡Buenos días! Hoy vamos a cantar. Repitan conmigo. | 안녕! 오늘은 노래를 할 거예요. 나를 따라 해요.
 d 아이들 | ¡Sí! | 네!
 
-@ 1-14-02 | 진료소 돕기 | 의료 봉사에서 접수하고 안내할 때 쓰는 말이에요.
+@ 1-14-02 | 진료소 돕기 | 의료 봉사에서 접수하고 안내할 때 쓰는 말이에요. 이름과 나이를 묻고 차례를 알려 줘요.
 w paciente | 환자 | 환자
 e N | Hay muchos pacientes hoy. | 오늘 환자가 많아요.
 e N | El siguiente paciente, por favor. | 다음 환자분이요.
@@ -137,7 +137,7 @@ d 아주머니 | Rosa López. Mi niño tiene fiebre. | 로사 로페스예요. �
 d 인수 | Este es su turno. Espere aquí, por favor. | 이게 순번이에요. 여기서 기다려 주세요.
 d 아주머니 | Gracias. | 고마워요.
 
-@ 1-14-03 | 일 돕기 | 짓고, 고치고, 나르고, 칠할 때 쓰는 말이에요.
+@ 1-14-03 | 일 돕기 | 집을 짓고, 고치고, 나르고, 칠할 때 쓰는 말이에요. 봉사 현장에서 손을 맞출 때 꼭 필요해요.
 w ayudar | 돕다 | 돕다
 e N | Vine a ayudar. | 도우러 왔어요.
 e N | ¿En qué le puedo ayudar? | 뭘 도와드릴까요?
@@ -192,7 +192,7 @@ d 카를로스 | Sí, perfecto. Pero más despacio. | 네, 좋아요. 그런데 
 d 인수 | Listo. ¿Qué sigue? | 다 됐어요. 다음은 뭐예요?
 d 카를로스 | Vamos a descansar un rato. ¡Buen trabajo! | 잠깐 쉬어요. 수고했어요!
 
-@ 1-14-05 | 감사와 작별 | 봉사를 마치고 떠날 때 마음을 전하는 말이에요.
+@ 1-14-05 | 감사와 작별 | 봉사를 마치고 떠날 때 마음을 전하는 말이에요. 고마움과 다시 만나자는 인사를 건네요.
 w gracias por todo | 모든 것에 고마워요 | 다 고마워요
 e N | Gracias por todo. | 다 고마워요.
 e N | Muchas gracias por todo su cariño. | 따뜻하게 대해 주셔서 정말 고마워요.

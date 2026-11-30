@@ -29,7 +29,7 @@ d 인수 | Muchas gracias. ¿Dónde está el baño? | 정말 고마워요. 화�
 d 아주머니 | Afuera, en el patio. Aquí está la llave. | 밖에 마당에 있어요. 열쇠 여기요.
 d 인수 | Perfecto, gracias. | 좋아요, 고마워요.
 
-@ 1-07-02 | 가구와 가전 | 방에 있는 가구와 전기 제품 이름이에요.
+@ 1-07-02 | 가구와 가전 | 숙소 방에 있는 가구와 전기 제품 이름이에요. 고장 났거나 필요한 것을 말할 때 써요.
 w cama | 침대 | 침대
 e N | La cama es cómoda. | 침대가 편해요.
 e N | Necesito otra cama. | 침대가 하나 더 필요해요.
@@ -326,7 +326,7 @@ d 직원 | Sí. ¿Con paquete de datos? | 네. 데이터 묶음이랑요?
 d 인수 | Sí, para un mes. | 네, 한 달짜리요.
 d 직원 | Son cien quetzales. Su pasaporte, por favor. | 100케찰이에요. 여권 주세요.
 
-@ 1-09-04 | 전화하기 | 전화를 걸고 받을 때 쓰는 말이에요.
+@ 1-09-04 | 전화하기 | 전화를 걸고 받을 때 쓰는 말이에요. 숙소나 기사에게 연락하고 다시 걸 때 써요.
 w ¿aló? | 여보세요? · 전화 받을 때 | 여보세요
 e N | ¿Aló? ¿Quién habla? | 여보세요? 누구세요?
 e N | Aló, buenas tardes. | 여보세요, 안녕하세요.
