@@ -124,7 +124,7 @@ function langPill(){ return `<button type="button" class="lpill" data-act="langs
 function langCard(n){ const L = SWL.list.slice();   // RYU 2026-11-28: the order of langs.js (grouped by kinship), "준비 중" ones in their place
   return `<div class="lcard langs" id="ilangs"><div class="sh">${n ? `<span class="n">${n}</span>` : ""}<div><h2>배울 언어 고르기</h2><p>언어마다 진도와 설정이 따로 저장돼요.</p></div></div>
   ${L.length >= 15 ? `<input class="lq" type="search" placeholder="언어 찾기 (예: 태국어)" aria-label="언어 찾기">` : ""}
-  <div class="llist" role="radiogroup" aria-label="배울 언어">${L.map(l => { const on = !WORLD && l.code === SWL.cur;
+  <div class="llist${L.length > 14 ? " dense" : ""}" role="radiogroup" aria-label="배울 언어">${L.map(l => { const on = !WORLD && l.code === SWL.cur;
     return `<button type="button" class="lrow${on ? " on" : ""}" role="radio" aria-checked="${on}" data-lang="${l.code}" data-q="${esc((l.ko + " " + l.native + " " + l.code).toLowerCase())}" style="--c:${l.c};--s:${l.s}"${l.ready ? "" : " disabled"}>
      <span class="lcc">${l.code.toUpperCase()}</span><span class="lnm"><span class="lnat" lang="${l.code}" style="font-family:${esc(l.f)},var(--ko)">${esc(l.native)}</span><small>${esc(l.ko)}</small></span>
      ${l.ready ? `<span class="ldot" aria-hidden="true">${ICON.check}</span>` : `<span class="lsoon">준비 중</span>`}</button>`; }).join("")}</div></div>`; }

@@ -478,3 +478,22 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro.T .hblk .hstep .k,#intro.D:not(.w) .hblk .hstep .k{left:auto;right:8px;top:8px}
 #intro.T .hblk .hstep+.hstep::before,#intro.D:not(.w) .hblk .hstep+.hstep::before{left:-7px;top:50%;transform:translateY(-50%) rotate(45deg)}
 #intro.D:not(.w) .band{grid-template-columns:minmax(0,1fr)!important;row-gap:28px}
+/* v1.13.1 RYU 2026-11-30: PC hero lines up. Left: badge, title, then subtitle…buttons, language card, start buttons.
+   Right: the pass card runs from the subtitle line to the bottom of the start buttons, so both columns share a top and a bottom edge.
+   The language card takes any spare height (row 1fr); its list gets tighter rows from 15 languages and scrolls past its cap. */
+#intro.D:not(.w) .hgrid{grid-template-columns:minmax(0,1fr) 430px;grid-template-rows:auto auto auto auto auto auto 1fr auto;column-gap:64px;row-gap:16px;align-items:stretch}
+#intro.D:not(.w) .hgrid>.copy,#intro.D:not(.w) .hgrid>.passwrap{display:contents}
+#intro.D:not(.w) .hgrid>.copy>*{grid-column:1;max-width:none;min-width:0}
+#intro.D:not(.w) .hgrid>.copy>.badge,#intro.D:not(.w) .hgrid>.copy>.hbtns,#intro.D:not(.w) .hgrid>.copy>.stats{justify-self:start}
+#intro.D:not(.w) .hgrid>.copy>.langs{margin:0;align-self:stretch;display:flex;flex-direction:column;gap:12px}
+#intro.D:not(.w) .copy .langs .llist{flex:1 1 auto;max-height:330px;align-content:start}
+#intro.D:not(.w) .copy .langs .llist.dense{gap:5px;max-height:250px}
+#intro.D:not(.w) .copy .langs .llist.dense .lrow{min-height:36px;padding-block:2px}
+#intro.D:not(.w) .hgrid>.passwrap>.pass{grid-column:2;grid-row:3/8;display:flex;flex-direction:column;align-self:stretch}
+#intro.D:not(.w) .pass>.passbody{flex:1 1 auto;align-content:space-evenly}
+#intro.D:not(.w) .hgrid>.passwrap>.elep{position:relative;grid-column:2;grid-row:1/3;justify-self:end;align-self:end;left:auto;right:26px;top:auto;bottom:-30px;width:104px;margin-bottom:0;z-index:0}
+#intro.D:not(.w) .hgrid>.passwrap>.pass{z-index:1}
+#intro.D:not(.w) .hgrid>.copy>.lead{max-width:560px}
+#intro.D:not(.w) .hgrid>.copy>.stats{justify-self:stretch;max-width:520px}
+#intro.D.w .passwrap>.langs .llist.dense{gap:5px;max-height:520px}
+#intro.D.w .passwrap>.langs .llist.dense .lrow{min-height:36px;padding-block:2px}
