@@ -832,18 +832,22 @@ function dial(sel,r0,cs,k){var r={left:r0.left/k,top:r0.top/k,bottom:r0.bottom/k
   sc.scrollTop=ix*DIH;paint();try{sc.focus({preventScroll:true})}catch(e){}
   var t0=top,y0=r0.top;l._follow=function(){if(!l.parentNode)return;var el=(sel.id&&document.getElementById(sel.id))||sel,nr=el.getBoundingClientRect();if(!nr.height||nr.bottom<0||nr.top>innerHeight){close();return}l.style.top=(t0+(nr.top-y0)/k)+"px"}}
 function open(sel){close();if(sel.classList.contains("osel")&&!PCF.matches){var q=sel.getBoundingClientRect(),qs=getComputedStyle(sel);dial(sel,q,qs,(sel.offsetWidth&&q.width/sel.offsetWidth)||1);return}var r0=sel.getBoundingClientRect(),cs=getComputedStyle(sel),k=(sel.offsetWidth&&r0.width/sel.offsetWidth)||1,r={left:r0.left/k,top:r0.top/k,bottom:r0.bottom/k,width:r0.width/k};/* PC zoom: rect is in screen px, styles in css px */
+  var rb=sel.id==="bsel"&&sel.closest(".brow.bh");
   var bg=document.createElement("div");bg.className="ddbg";bg.onclick=close;
-  var l=document.createElement("div");l.className="ddl";l.setAttribute("role","listbox");l.style.fontSize=cs.fontSize;l.style.fontFamily=cs.fontFamily;
+  var l=document.createElement("div");l.className="ddl"+(rb?" ddr":"");l.setAttribute("role","listbox");l.style.fontSize=cs.fontSize;l.style.fontFamily=cs.fontFamily;
   Array.prototype.forEach.call(sel.options,function(o){var b=document.createElement("button");b.type="button";b.setAttribute("role","option");b.setAttribute("aria-selected",o.selected?"true":"false");
-    if(o.dataset.ko!==undefined){b.className="ctr";var nm=/^\d-\d{2}-(\d{2})$/.exec(o.value);b.appendChild(document.createTextNode((nm?"["+nm[1]+"] ":"")+o.dataset.ko));if(o.dataset.lo){var sm=document.createElement("small");sm.className="dlo";sm.textContent=" ("+o.dataset.lo+")";b.appendChild(sm)}}
+    if(o.dataset.ko!==undefined&&rb){/* v1.11.5 RYU: list under 「다른 묶음」 = left-aligned rows, number pill + title + local word */var nm1=/-(\d{2})$/.exec(o.value);b.innerHTML='<span class="dno"></span><span class="dtt"><span class="dko"></span></span>';b.querySelector(".dno").textContent=nm1?nm1[1]:o.value;b.querySelector(".dko").textContent=o.dataset.ko;if(o.dataset.lo){var sm1=document.createElement("small");sm1.className="dlo";sm1.textContent=o.dataset.lo;b.querySelector(".dtt").appendChild(sm1)}}
+    else if(o.dataset.ko!==undefined){b.className="ctr";var nm=/^\d-\d{2}-(\d{2})$/.exec(o.value);b.appendChild(document.createTextNode((nm?"["+nm[1]+"] ":"")+o.dataset.ko));if(o.dataset.lo){var sm=document.createElement("small");sm.className="dlo";sm.textContent=" ("+o.dataset.lo+")";b.appendChild(sm)}}
     else{b.innerHTML='<span class="ck">'+(o.selected?"✓":"")+'</span>';b.appendChild(document.createTextNode(o.textContent))}
     b.onclick=function(){close();var v=o.value;/* v12.93: list may outlive its <select> (re-render during playback) */if(sel.id==="bsel"){var s=Object.values(SUBS).find(function(x){return x.b.indexOf(v)>=0});if(!s)return;if(S.sub===s.id&&S.bun[s.id]===v&&!P.active)return;if(P.active)stopPlay();S.part=s.part;S.sub=s.id;S.bun[s.id]=v;S.quiz=null;S.flipped={};save();render();return}var cur=(sel.id&&document.getElementById(sel.id))||sel;if(cur.value!==v){cur.value=v;cur.dispatchEvent(new Event("change",{bubbles:true}))}};l.appendChild(b)});
   document.body.appendChild(bg);document.body.appendChild(l);
   var vw=document.documentElement.clientWidth/k,vh=innerHeight/k,m=8;
   var big=sel.classList.contains("bigsel");/* v2.44 RYU: the bundle list hangs from its box as one piece (same left/right edges, no gap) */
-  var w=big?r.width:Math.min(vw-2*m,Math.max(r.width,l.scrollWidth+2));l.style.width=w+"px";if(big){l.classList.add("ddj");["--inv","--accent","--ink","--line"].forEach(function(v){var x=cs.getPropertyValue(v);if(x)l.style.setProperty(v,x)})}
+  /* v1.11.5 RYU: on wider screens the bundle list opens from the 「다른 묶음」 button on the right, as wide as its rows need */
+  var pk=rb&&vw>=600&&rb.querySelector(".bh-pick"),pr=pk&&pk.getBoundingClientRect();if(pk){l.style.left="0px";l.style.width="max-content"}
+  var w=pk?Math.min(vw-2*m,r.width,Math.max(300,Math.min(560,l.scrollWidth+16))):big?r.width:Math.min(vw-2*m,Math.max(r.width,l.scrollWidth+2));l.style.width=w+"px";if(rb)l.classList.add("fit");if(big){l.classList.add("ddj");["--inv","--accent","--ink","--line"].forEach(function(v){var x=cs.getPropertyValue(v);if(x)l.style.setProperty(v,x)})}
   if(l.scrollWidth>w+1){l.querySelectorAll("button").forEach(function(b){b.style.whiteSpace="normal"})}
-  var left=big?r.left:Math.min(Math.max(m,r.left),vw-m-w);l.style.left=left+"px";
+  var left=pk?Math.max(m,pr.right/k-w):big?r.left:Math.min(Math.max(m,r.left),vw-m-w);l.style.left=left+"px";
   var below=vh-r.bottom-m,above=r.top-m,h=l.scrollHeight;
   if(big){var bh=Math.max(below-6,160);l.style.top=(r.bottom+6)+"px";l.style.maxHeight=bh+"px"}
   else if(h<=below||below>=above){l.style.top=(r.bottom+4)+"px";l.style.maxHeight=(below-4)+"px"}
