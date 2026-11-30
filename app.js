@@ -1022,6 +1022,17 @@ const _renderBand=renderBand;renderBand=function(){_renderBand();const band=$("#
   if(bx&&!band.querySelector(".tiptog")){const n=bx.children.length;bx.insertAdjacentHTML("beforebegin",`<button class="tiptog" type="button" aria-expanded="${TIPOPEN}">팁 ${n}<i aria-hidden="true">▾</i></button>`)}};
 document.addEventListener("click",e=>{const t=e.target.closest(".tiptog");if(!t)return;e.stopPropagation();TIPOPEN=!TIPOPEN;$("#band").classList.toggle("tipopen",TIPOPEN);t.setAttribute("aria-expanded",String(TIPOPEN))},true);
 
+/* ---------- v1.7.0 RYU 2026-11-30: 묶음 머리 = 단어공부 카드 모양 (제목 띠, 다른 묶음 단추, 주어+동사+목적어 칩, 예시 칩, 그림 높이) ---------- */
+{const _rb=renderBand;renderBand=function(){_rb();const bd=$("#band"),bw=bd.querySelector(".brow"),o=bd.querySelector("#bsel option:checked");
+  if(bw&&o){const id=o.value;bw.classList.add("bh");bw.insertAdjacentHTML("afterbegin",`<span class="bh-no" aria-hidden="true">${esc(isBig()?id:id.split("-").pop())}</span><span class="bh-tt" aria-hidden="true"><b>${esc(o.dataset.ko)}</b>${o.dataset.lo?`<span class="lo">${esc(o.dataset.lo)}</span>`:""}</span><span class="bh-pick" aria-hidden="true">${innerWidth>=600?"다른 묶음":"묶음"}<i>▼</i></span>`)}
+  /* 'A + B + C' (short Korean parts only) → coloured chips */
+  const it=bd.querySelector(".bintro");if(it)it.innerHTML=it.innerHTML.replace(/[‘']([^’'<]{3,40})[’']/,(m,s)=>{const p=s.split(/\s*\+\s*/);if(p.length<2||p.length>4||p.some(x=>!x||x.length>8))return m;return `<span class="sx">${p.map((x,i)=>`<span style="--c:var(--sx${i+1})">${x}</span>`).join("<em>+</em>")}</span>`});
+  /* tips ending in word(뜻) words: "label → word(뜻) word(뜻)." / "label: word(뜻), word(뜻)." / "… 빼고 word(뜻)." → label + word chips; other tips stay as text */
+  const W=/<span class="lo">([^<]+)<\/span>\(([^()<]{1,16})\)/g;
+  bd.querySelectorAll(".box p.bl").forEach(p=>{const h=p.innerHTML,m=h.match(/^(.+?)\s*(→|:)?\s*((?:<span class="lo">[^<]+<\/span>\([^()<]{1,16}\)[\s,.]*){1,6})$/);/* not when the label itself has arrows (before → after pairs) or, without → / :, other word(뜻) in the sentence */if(!m||/→/.test(m[1])||(!m[2]&&/<\/span>\(/.test(m[1])))return;m[2]=m[3];
+    const ch=[...m[2].matchAll(W)].map(x=>`<span class="ni"><span class="lo">${x[1]}</span>${x[2]}</span>`);p.classList.add("ex");p.innerHTML=`<span class="bk">${m[1]}</span><span class="bch">${ch.join("")}</span>`});
+  const sv=bd.querySelector(".bandpic svg");if(sv)sv.setAttribute("preserveAspectRatio","xMidYMid slice")/* only stretched on PC (CSS ≥900px); elsewhere the picture keeps its own shape */};}
+
 /* ---------- 퀴즈 결과 화면 + 오답 노트 ---------- */
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||t.dataset.opt===undefined||!S.quiz)return;const Q=S.quiz,q=Q.qs[Q.i];if(q&&Q.picked!==null&&q.got==null)q.got=q.opts[Q.picked]===q.answer});
 const _renderAutoQuiz=renderAutoQuiz;renderAutoQuiz=function(){const Q=S.quiz;
