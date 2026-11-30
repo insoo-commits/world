@@ -124,7 +124,7 @@ function langPill(){ return `<button type="button" class="lpill" data-act="langs
 function langCard(n){ const L = SWL.list.slice();   // RYU 2026-11-28: the order of langs.js (grouped by kinship), "준비 중" ones in their place
   return `<div class="lcard langs" id="ilangs"><div class="sh">${n ? `<span class="n">${n}</span>` : ""}<div><h2>배울 언어 고르기</h2><p>언어마다 진도와 설정이 따로 저장돼요.</p></div></div>
   ${L.length >= 15 ? `<input class="lq" type="search" placeholder="언어 찾기 (예: 태국어)" aria-label="언어 찾기">` : ""}
-  <div class="llist" role="radiogroup" aria-label="배울 언어">${L.map(l => { const on = !WORLD && l.code === SWL.cur;
+  <div class="llist${L.length > 14 ? " dense" : ""}" role="radiogroup" aria-label="배울 언어">${L.map(l => { const on = !WORLD && l.code === SWL.cur;
     return `<button type="button" class="lrow${on ? " on" : ""}" role="radio" aria-checked="${on}" data-lang="${l.code}" data-q="${esc((l.ko + " " + l.native + " " + l.code).toLowerCase())}" style="--c:${l.c};--s:${l.s}"${l.ready ? "" : " disabled"}>
      <span class="lcc">${l.code.toUpperCase()}</span><span class="lnm"><span class="lnat" lang="${l.code}" style="font-family:${esc(l.f)},var(--ko)">${esc(l.native)}</span><small>${esc(l.ko)}</small></span>
      ${l.ready ? `<span class="ldot" aria-hidden="true">${ICON.check}</span>` : `<span class="lsoon">준비 중</span>`}</button>`; }).join("")}</div></div>`; }
@@ -175,7 +175,7 @@ function phone(){ return `
   <div class="copy">${heroCopy()}</div></div>
  <div class="sec">${langCard(0)}</div>
  <div class="sec">${step(0, "s1")}${pass(false)}</div>
- <div class="sec">${step(0, "s2", "s2n")}${how3()}</div>
+ <div class="sec">${step(0, "s2")}${how3()}</div>
  <div class="sec"><div class="sh"><div><h2>${esc(x.inside)} <span class="kosub lo">${LO.inside}</span></h2></div></div>${menus()}</div>
  <div class="inst"><img class="bg" src="${PIC.inst}" alt="">
   ${detectChip("phone")}<h2>${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.88em">${esc(x.itn)}</p>
@@ -192,7 +192,7 @@ function pad(){ return `
    ${pass(false)}
   </div>
   <div class="ctarow" style="margin-top:-8px">${howBtn("sec")}${cta()}</div>
-  <div class="lcard hcard">${step(0, "s2", "s2n")}${how3()}</div>
+  <div class="hblk" style="display:grid;gap:12px"><h2 style="font-size:1.25em">${esc(x.s2)} <span class="kosub lo">${LO.s2}</span></h2>${how3()}</div>
   <div style="display:grid;gap:12px"><h2 style="font-size:1.25em">${esc(x.inside)} <span class="kosub lo">${LO.inside}</span></h2>${menus()}</div>
  </div>
  <div class="inst"><img class="bg" src="${PIC.inst}" alt="">
@@ -208,7 +208,7 @@ function pc(){ return `
    <div class="passwrap"><img class="elep" src="img/ele/main.webp" alt="">${pass(false)}</div>
   </div></div>
  <div class="band">
-  <div style="display:grid;gap:14px;align-content:start"><h2>${esc(x.s2)} <span class="kosub lo">${LO.s2}</span></h2><p style="margin:0;color:var(--mm);font-size:.92em">${esc(x.s2n)} ${esc(x.s1n)}</p>${how3()}</div>
+  <div class="hblk" style="display:grid;gap:12px;align-content:start"><h2>${esc(x.s2)} <span class="kosub lo">${LO.s2}</span></h2>${how3()}</div>
   <div><h2 style="margin-bottom:12px">${esc(x.inside)} <span class="kosub lo">${LO.inside}</span></h2>${menus()}</div>
   <div class="gal">${PIC.gal.map(g => `<img src="${g[0]}" alt="${esc(g[1])}">`).join("")}</div>
  </div>
