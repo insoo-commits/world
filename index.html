@@ -1100,9 +1100,11 @@ html.tab #band .sx span{font-size:17px}html.tab #band .bch .ni{font-size:17px}ht
  #app #groups{justify-content:space-between}
  #app #groups .group{flex:1 1 auto!important;justify-content:center;text-align:center}
  /* sub chips left, info right on the same row */
- #app .menubox{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:16px}
- #app .menubox>.hs:first-child{grid-column:1/-1}
- #app .menubox .sinfo{justify-content:flex-end;padding-right:6px!important}
+ /* v1.11.2 RYU: pad has no .hs wrappers, so no grid; flex-wrap puts the info chips on their own line when the sub chips need the whole width */
+ #app .menubox{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:16px}
+ #app .menubox>:first-child{flex:0 0 100%;min-width:0}
+ #app .menubox>:nth-child(2){flex:0 1 auto;min-width:0;max-width:100%}
+ #app .menubox>.sinfo{flex:0 0 auto;flex-wrap:nowrap;white-space:nowrap;padding-right:6px!important}
 }
 @media (max-width:899px){#app .mine .mn-pr b{flex-wrap:wrap;row-gap:1px}#app .mine .mn-pr b em{flex-basis:100%}}
 :root[data-theme="dark"] #app .mine .mn-nx{background:color-mix(in srgb,var(--accent) 16%,var(--sheet))!important}
