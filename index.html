@@ -1312,6 +1312,47 @@ html.tab #app .cards .face .hc .lo{font-size:18px}
 #app .cards .card>.face>.fr{flex:1 1 auto;display:flex;flex-direction:column}
 /* #16 PC 예문 notes: the chips sit in the middle of their sentence box's height, so a short notes column doesn't look top-heavy */
 @media (min-width:900px){#app :is(.entry,.dlg) .line.cl>.nt{align-self:center;align-content:center}}
+/* ===== v1.14.0 (RYU 2026-11-30 country pages): one bar, pale boxes, diamond bullets, Lao lists that don't wrap, prev/next tiles ===== */
+/* one bar for every section title: short rounded pill (same as the intro's section titles) */
+#app .info h3{border-left:0!important;padding-left:0!important;display:flex;align-items:center;gap:8px}
+#app .info h3::before{content:"";flex:none;width:4px;height:1em;border-radius:2px;background:var(--accent)}
+#app .info h3.more{font-size:17px;margin-top:22px;padding-top:14px}
+#app .info table.facts th{box-shadow:none!important}
+#app .info .warn{border-left:0!important;border:1px solid rgba(192,57,43,.28);border-radius:12px;padding:8px 12px 8px 38px;position:relative}
+#app .info .warn::before{content:"!";position:absolute;left:10px;top:9px;width:18px;height:18px;border-radius:50%;background:#c0392b;color:#fff;font:700 12px/18px var(--ko,sans-serif);text-align:center}
+/* pale boxes */
+#app .info .two>div,#app .info .card{background:color-mix(in srgb,var(--accent) 5%,var(--sheet));border-color:color-mix(in srgb,var(--accent) 14%,var(--line))}
+#app .info .card h4{border-bottom-color:color-mix(in srgb,var(--accent) 22%,var(--line))}
+/* bullets: small accent diamonds */
+#app .info ul{list-style:none;padding-left:2px!important}
+#app .info ul>li{position:relative;padding-left:17px}
+#app .info ul>li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:1.5px;background:var(--accent);transform:rotate(45deg);opacity:.8}
+/* word lists (amber box): three aligned columns, Lao a touch smaller and never broken */
+#app .info .terms{display:grid;grid-template-columns:max-content max-content minmax(0,1fr);column-gap:10px;align-items:baseline}
+#app .info .terms>div{display:contents}
+#app .info .terms>div>span{padding:4px 0;border-bottom:1px dashed color-mix(in srgb,var(--accent) 22%,transparent)}
+#app .info .terms>div:last-child>span{border-bottom:0}
+#app .info .terms .lo{font-size:15px;white-space:nowrap}
+#app .info .terms .r{margin:0!important}
+/* phrases: Lao on its own line after a dot, reading and meaning on the next */
+#app .info .phr>div:not(.ph-t){padding:5px 0 5px 16px;position:relative}
+#app .info .phr>div:not(.ph-t)>.lo{display:block;font-size:15px}
+#app .info .phr>div:not(.ph-t)::before{content:"";position:absolute;left:2px;top:14px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+#app .info .phr>div:not(.ph-t)>.r{margin:0 8px 0 0!important;font-size:14px}
+#app .info .phr>div:not(.ph-t)>.m{font-size:14px}
+/* prev / next: pale tiles with a round arrow on the outer side */
+#app .nextrow .nextbun,#app .nextrow .nextbun.prevbun{display:grid!important;grid-template-columns:minmax(0,1fr) 34px;grid-template-rows:auto auto;column-gap:12px;align-items:center;background:color-mix(in srgb,var(--accent) 7%,var(--sheet))!important;border:1px solid color-mix(in srgb,var(--accent) 16%,var(--line))!important;border-radius:18px!important;padding:12px 14px 12px 18px!important}
+#app .nextrow .nextbun.prevbun{grid-template-columns:34px minmax(0,1fr);padding:12px 18px 12px 14px!important}
+#app .nextrow .nextbun .nba{grid-row:1/3;grid-column:2;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--sheet);display:grid;place-items:center;font-size:17px;font-weight:700}
+#app .nextrow .nextbun.prevbun .nba{grid-column:1}
+#app .nextrow .nextbun .nbl,#app .nextrow .nextbun .nbn{grid-column:1;justify-self:end}
+#app .nextrow .nextbun.prevbun .nbl,#app .nextrow .nextbun.prevbun .nbn{grid-column:2;justify-self:start}
+#app .nextrow .nextbun .nbl{font-size:12.5px;color:var(--muted);font-weight:600}
+#app .nextrow .nextbun .nbn{font-size:14.5px;font-weight:700;color:var(--ink)}
+#app .nextrow .nextbun .nbn{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
+#app .nextrow .nextbun.prevbun .nbn{text-align:left}#app .nextrow .nextbun:not(.prevbun) .nbn{text-align:right}
+@media (max-width:600px){#app .nextrow .nextbun,#app .nextrow .nextbun.prevbun{column-gap:8px;padding:10px 12px!important;grid-template-columns:minmax(0,1fr) 28px}#app .nextrow .nextbun.prevbun{grid-template-columns:28px minmax(0,1fr)}#app .nextrow .nextbun .nba{width:28px;height:28px;font-size:15px}}
+#app .nextrow .nextbun:hover{background:color-mix(in srgb,var(--accent) 12%,var(--sheet))!important}
 </style></head><body><div id="edge" aria-hidden="true"></div>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div>
 <div class="wrap" id="app" data-g="P5">
