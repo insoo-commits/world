@@ -837,7 +837,7 @@ function open(sel){close();if(sel.classList.contains("osel")&&!PCF.matches){var 
   /* v2.43 RYU: the open list moves with its box when the page scrolls (phone) */
   var t0=parseFloat(l.style.top),y0=r0.top;l._follow=function(){if(!l.parentNode)return;var el=(sel.id&&document.getElementById(sel.id))||sel,nr=el.getBoundingClientRect();if(!nr.height||nr.bottom<0||nr.top>innerHeight){close();return}l.style.top=(t0+(nr.top-y0)/k)+"px"}}
 addEventListener("scroll",function(){var l=document.querySelector(".ddl");if(l&&l._follow)l._follow()},{passive:true,capture:true});
-document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".ddl,.ddbg,#intro"))return;/* v1.0.9: a click on the intro page (it covers the app) is not a click on a bundle box hidden underneath */
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".ddl,.ddbg,#intro,#swboard"))return;/* v1.0.9: a click on the intro page (it covers the app) is not a click on a bundle box hidden underneath */
   var x=e.clientX,y=e.clientY,ss=document.querySelectorAll("select.bsel");
   for(var i=0;i<ss.length;i++){var r=ss[i].getBoundingClientRect();if(r.width&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom){e.preventDefault();e.stopPropagation();open(ss[i]);return}}},true);
 addEventListener("resize",close);
