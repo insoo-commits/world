@@ -244,13 +244,17 @@ window.APPCFG = {
   /* v2 (RYU: no change on phones): newer iPhones read back the value they ignore, so detect iPhone/iPad by name too */
   try { var ua = navigator.userAgent || ""; if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) FIXED = true; } catch (e) {}
   var ctx = null, gain = null, routed = [], seen = [];
+  /* SpeakWorld v1.11.2 (RYU 2026-11-30: intro sound plays, lesson/word/quiz silent on iPhone): Web Audio follows the ring/silent
+     switch on iPhone, so routed clips (volume below 100%) went silent while the switch was on. "playback" = sound like a music app. */
+  function session(){ try { if (navigator.audioSession && navigator.audioSession.type !== "playback") navigator.audioSession.type = "playback"; } catch (e) {} }
+  session();
   function ensureCtx(){
     if (ctx) return ctx;
     try { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
       ctx = new C(); gain = ctx.createGain(); gain.gain.value = V; gain.connect(ctx.destination); } catch (e) { ctx = null; }
     return ctx;
   }
-  function wake(){ try { if (ctx && ctx.state !== "running") ctx.resume(); } catch (e) {} }
+  function wake(){ session(); try { if (ctx && ctx.state !== "running") ctx.resume(); } catch (e) {} }
   /* SpeakWorld v1.2.9 (RYU 2026-11-30): clips must be 24 kHz. A routed 16 kHz clip goes silent on iPhone/iPad at speed 1.3x and up (24 kHz plays). */
   function route(el){
     if (!FIXED || routed.indexOf(el) >= 0 || V >= 0.999) return;
