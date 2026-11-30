@@ -72,7 +72,16 @@ const CSS = `#swboard{position:fixed;inset:0;z-index:1200;background:rgba(5,15,2
 #swboard .xqb{display:flex;gap:8px;margin-top:12px}#swboard .xqb button{flex:1;height:44px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font:inherit;font-weight:700;cursor:pointer}
 #swboard .xqb .xpri{height:44px;border:0}#swboard .xqb .xred{background:#C0392B;border:0;color:#fff}
 #swboard .xwait{cursor:progress}#swboard .xwait .xqb button{opacity:.6}
-#swboard .xbtoast{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);background:rgba(20,28,38,.92);color:#fff;padding:10px 16px;border-radius:99px;font-size:.9em;white-space:nowrap;z-index:4}`;
+#swboard .xbtoast{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);background:rgba(20,28,38,.92);color:#fff;padding:10px 16px;border-radius:99px;font-size:.9em;white-space:nowrap;z-index:4}
+/* v1.13.0 (RYU 2026-11-30 design check #6): on a language's screens the board takes that language's colour (html.lc + --lc, like the
+   intro and main page); the world screen keeps navy. Head = pale band + left colour bar (no heavy colour outside the hero). */
+html.lc #swboard{--ac:var(--lc);--acs:color-mix(in srgb,var(--lc) 11%,#fff)}
+html.lc #swboard.dk{--ac:color-mix(in srgb,var(--lc) 50%,#fff);--acs:color-mix(in srgb,var(--lc) 24%,#18232F)}
+#swboard .xbh{background:var(--card);color:var(--tx);box-shadow:inset 5px 0 0 var(--ac),inset 0 -1px 0 var(--ln)}
+#swboard.dk .xbh{background:var(--card)}
+#swboard .xbh h2{color:var(--tx)}#swboard .xbh p{color:var(--mm);opacity:1}
+#swboard .xbi{background:var(--acs);color:var(--ac)}
+#swboard.dk .xchips button.on,#swboard.dk .xpri{color:#0E161F}`;
 { const st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st); }
 
 let el = null, posts = null, filt = "all", view = "list", edit = null, busy = false, loadErr = "";
