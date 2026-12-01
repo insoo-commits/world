@@ -81,6 +81,9 @@ function waitHTML(c, first){ var l = by[c], e = function(x){ return String(x).re
   return '<div class="sww-mark" aria-hidden="true"' + f + '>' + e(l.tile) + '</div><div class="sww-c"><div class="sww-hi"><img src="img/ele/main.webp" alt="" width="96" height="104"><span class="sww-bub"' + f + '>' + e(l.greet) + '</span></div>' +
     '<div class="sww-nm"><b' + f + '>' + e(l.native) + '</b> · ' + e(l.ko) + '</div><div class="sww-bar"><i></i></div><div class="sww-msg">' + e(l.ko) + ' 단어 불러오는 중… <span id="bootsec"></span></div></div>' +
     '<div class="sww-tip"><b>알아두면 좋아요</b>' + e(TIPS[n]) + '</div>'; }
+/* RYU 2026-12-01: the same screen also on the way from the intro into the lessons (no restart): about 3 s, then it fades */
+function waitShow(c){ try { if (!by[c]) return; var v = document.createElement("div"); v.className = "sww" + (waitDark(c) ? " dk" : ""); v.style.cssText = "--wc:" + by[c].c + ";--wd:" + deepOf(c);
+  v.innerHTML = waitHTML(c); document.body.appendChild(v); setTimeout(function(){ v.style.transition = "opacity .35s"; v.style.opacity = "0"; setTimeout(function(){ v.remove(); }, 400); }, 2600); } catch (e) {} }
 /* the pack files of a language as index.html asks for them (window.SWH: content versions, written by tools/cf-build.js) */
 function packOf(c){ var H = window.SWH; if (!H) return []; return ["config.js", "audio/index.js", "data.js", "lang.js"].filter(function(f){ return H[c + "/" + f]; }).map(function(f){ return "lang/" + c + "/" + f + "?v=" + H[c + "/" + f]; }); }
 function toSW(t, c, done){ try { var w = navigator.serviceWorker && navigator.serviceWorker.controller; if (!w) return false;
@@ -95,7 +98,7 @@ addEventListener("hashchange", function(){ var h = hashLang(); if (h && h !== cu
 
 /* the intro's language card: the loaded language just becomes the chosen one (true = no restart); another one restarts */
 function pick(c){ if (!ready(c)) return false; if (c === cur){ put(c); picked = window.SWL.picked = true; return true; } switchTo(c); return false; }
-window.SWL = {list: LANGS, cur: cur, picked: picked, get: function(c){ return by[c]; }, waitHTML: waitHTML, waitDark: waitDark, deep: deepOf, switchTo: switchTo, pick: pick};
+window.SWL = {list: LANGS, cur: cur, picked: picked, get: function(c){ return by[c]; }, waitHTML: waitHTML, waitDark: waitDark, waitShow: waitShow, deep: deepOf, switchTo: switchTo, pick: pick};
 /* the app name pill in the header: open the intro at the language card (intro.js sets PL_INTRO) */
 window.SW_LANG = function(){ if (window.PL_INTRO) window.PL_INTRO("lang"); };
 document.addEventListener("click", function(e){ var b = e.target.closest && e.target.closest("#langbtn"); if (!b) return; e.preventDefault(); e.stopPropagation(); window.SW_LANG(); }, true);

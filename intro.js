@@ -295,6 +295,7 @@ function open(where){
 function close(){
   stopSample();
   try { sessionStorage.setItem("pl-intro", "closed"); } catch (e) {}   // a refresh keeps the main screen
+  if (box && window.SWL && SWL.waitShow) SWL.waitShow(SWL.cur);   // RYU 2026-12-01: the wait screen also on the way into the lessons
   if (box){ box.remove(); box = null; } document.documentElement.classList.remove("introon");
   mainShow();
   if (pageY){ try { window.scrollTo(0, pageY); } catch (e) {} pageY = 0; }
