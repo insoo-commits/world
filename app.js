@@ -444,7 +444,9 @@ const APK=(()=>{const PK=window.AUDIO_PACKS;if(!AUD||!PK||!PK.length||!window.fe
   const sig=PK.length+":"+PK.reduce((s,p)=>(s*31+parseInt(p[1],16))%2147483647,7);
   return {has:k=>k in home,load:k=>load(home[k]),
     /* a bundle is shown: get its clips ready, then the next bundle's (연속 재생 goes there next) */
-    warm(code){if(!(code in by))return;load(by[code]).then(()=>{const L=PARTS.flatMap(p=>p.subs.flatMap(x=>x.b)),nx=L[(L.indexOf(code)+1)%L.length];if(nx in by)load(by[nx])})},
+    /* v1.28.0 (RYU 2026-12-02, = JeyCampus v1.56.0): the next bundle's pack waits while the intro is open (less to download on a first visit) */
+    warm(code){if(!(code in by))return;load(by[code]).then(()=>{const L=PARTS.flatMap(p=>p.subs.flatMap(x=>x.b)),nx=L[(L.indexOf(code)+1)%L.length];
+      const W=()=>{if(document.getElementById("intro")){setTimeout(W,1500);return}if(nx in by)load(by[nx])};W()})},
     sig:()=>sig,count:()=>PK.length,
     /* 음성 내려받기: keep every pack in IndexedDB; tick(done,total); returns how many failed */
     async saveAll(tick){let i=0,done=0,bad=0;const N=PK.length;
@@ -494,7 +496,7 @@ function nextPlay(tok){
   const it=P.queue[P.i];if(it.ko&&!SAYKO){advQ();nextPlay(tok);return}cardSync(it);mark(it.id);showPlayer();
   if(AUD&&!it.noAud){const k=keyOf(it);if(k){const a=aud();let done=false;
     const fin=()=>{if(done||tok!==P.token)return;done=true;a.onended=a.onerror=null;advQ();gapThen(tok,gapMs(it))};
-    a.onended=fin;a.onerror=()=>{if(done||tok!==P.token)return;done=true;it.noAud=1;nextPlay(tok)};
+    a.onended=fin;a.onerror=()=>{if(done||tok!==P.token)return;done=true;it.noAud=1;if(!ABLOB[k]){SNDBAD.add(it);sndNote()}nextPlay(tok)};
     const go=src=>{if(tok!==P.token)return;loadDone();try{a.src=src;a.playbackRate=RATE;a.defaultPlaybackRate=RATE;const pr=a.play();if(pr&&pr.catch)pr.catch(e=>{if(tok!==P.token)return;if(e&&e.name==="NotAllowedError"){stopPlay();ttsWarn();return}a.onerror()})}catch(e){a.onerror()}};
     msMeta(it);if(ABLOB[k])go(ABLOB[k]);else{loadStart();blobUrl(k).then(go,()=>go(aurl(k)))}
     for(let j=1;j<=3;j++){const nx=P.queue[P.i+j];const nk=nx&&keyOf(nx);if(nk)blobUrl(nk).catch(()=>{})}
@@ -784,7 +786,32 @@ render();
 (function(){var b=document.getElementById("boot");if(!b)return;/* RYU 2026-12-01: the language-change wait screen stays until the intro is up (intro.js fades it out) */if(b.classList.contains("sww")){setTimeout(function(){b.remove()},4000);return}b.remove()})();
 
 ;
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+/* v1.28.0 (RYU 2026-12-02, = JeyCampus v1.55.0): one short note at the top of the screen: a new version is ready (tap to reload),
+   no internet, or a sound could not be downloaded. window.swNote(kind, text, button, action, ms) is used by langs.js and intro.js too */
+const swNote=(()=>{let el=null,tm=0;
+  const f=(kind,msg,btn,act,ms)=>{
+    if(!el){el=document.createElement("div");el.id="swnote";el.setAttribute("role","status");el.setAttribute("aria-live","polite");el.hidden=true;document.body.appendChild(el)}
+    if(f.kind==="update"&&kind!=="update"&&!el.hidden)return;   // the update note stays until it is used or closed
+    clearTimeout(tm);f.kind=kind;el.textContent="";
+    const t=document.createElement("span");t.className="t";t.textContent=msg;el.appendChild(t);
+    if(btn){const b=document.createElement("button");b.type="button";b.className="go";b.textContent=btn;b.onclick=act;el.appendChild(b)}
+    const x=document.createElement("button");x.type="button";x.className="x";x.setAttribute("aria-label","닫기");x.textContent="✕";x.onclick=()=>{el.hidden=true};el.appendChild(x);
+    el.hidden=false;if(ms)tm=setTimeout(()=>{el.hidden=true},ms)};
+  f.hide=kind=>{if(el&&f.kind===kind)el.hidden=true};
+  return f})();
+window.swNote=swNote;
+addEventListener("offline",()=>swNote("off","인터넷이 끊겼어요. 전에 열어 본 묶음과 저장한 음성은 그대로 쓸 수 있어요.",null,null,7000));
+addEventListener("online",()=>swNote.hide("off"));
+let sndTold=false;const SNDBAD=new Set();
+/* "다시 시도" lets the lines that failed try their recording again (they had fallen back to the device voice) */
+function sndNote(){if(sndTold)return;sndTold=true;swNote("snd","음성을 받지 못했어요. 인터넷 연결을 확인해 주세요.","다시 시도",()=>{sndTold=false;swNote.hide("snd");SNDBAD.forEach(i=>delete i.noAud);SNDBAD.clear()},8000)}
+if("serviceWorker" in navigator){const SW=navigator.serviceWorker,had=!!SW.controller;let told=false;
+  SW.register("sw.js").then(reg=>{
+    /* an app kept open on the home screen is not reloaded for days: look for a new version when it comes back to the front (at most every 30 min) */
+    let last=Date.now();
+    document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-last>30*60e3){last=Date.now();reg.update().catch(()=>{})}})}).catch(()=>{});
+  /* the new sw.js takes over by itself (skipWaiting); on the very first visit there was no old one, so nothing to say */
+  SW.addEventListener("controllerchange",()=>{if(!had||told)return;told=true;swNote("update","SpeakWorld 새 버전이 나왔어요.","다시 열기",()=>location.reload())})}
 (function(){const n=document.getElementById("voiceNote");if(!n||!window.AUDIO_INDEX)return;
 const ks=Object.keys(window.AUDIO_INDEX);const p=document.createElement("p");p.className="dlp";p.innerHTML='<a href="#" class="dla">↓ 음성 mp3 내려받기 (오프라인용)</a><span class="dls"></span>';const a=p.firstChild,b=p.lastChild;n.after(p);
 /* clips are kept in IndexedDB (see sw.js) */
