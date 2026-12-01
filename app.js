@@ -1047,6 +1047,11 @@ document.addEventListener("click",e=>{const t=e.target.closest(".tiptog");if(!t)
   const W=/<span class="lo">([^<]+)<\/span>\(([^()<]{1,16})\)/g;
   bd.querySelectorAll(".box p.bl").forEach(p=>{const h=p.innerHTML,m=h.match(/^(.+?)\s*(→|:)?\s*((?:<span class="lo">[^<]+<\/span>\([^()<]{1,16}\)[\s,.]*){1,6})$/);/* not when the label itself has arrows (before → after pairs) or, without → / :, other word(뜻) in the sentence */if(!m||/→/.test(m[1])||(!m[2]&&/<\/span>\(/.test(m[1])))return;m[2]=m[3];
     const ch=[...m[2].matchAll(W)].map(x=>`<span class="ni"><span class="lo">${x[1]}</span>${x[2]}</span>`);p.classList.add("ex");p.innerHTML=`<span class="bk">${m[1]}</span><span class="bch">${ch.join("")}</span>`});
+  /* v1.20.0 RYU 2026-12-01: tips in 2 columns, balanced — the two with the most similar length on the top row, then the next most similar pair;
+     with an odd count the one left over goes last and takes both columns (CSS .sp2, PC only) */
+  {const bx=bd.querySelector(".bandtxt .box");if(bx){const L=[...bx.children].map((el,i)=>({el,i,n:el.textContent.replace(/\s+/g," ").trim().length+6*el.querySelectorAll(".ni").length}));const rows=[];
+   while(L.length>1){let a=0,b=1,d=1e9;for(let x=0;x<L.length;x++)for(let y=x+1;y<L.length;y++){const k=Math.abs(L[x].n-L[y].n);if(k<d){d=k;a=x;b=y}}rows.push([L[a],L[b]]);L.splice(b,1);L.splice(a,1)}
+   rows.forEach(r=>r.forEach(o=>bx.appendChild(o.el)));if(L.length){L[0].el.classList.add("sp2");bx.appendChild(L[0].el)}bx.classList.add("bal")}}
   const sv=bd.querySelector(".bandpic svg");if(sv)sv.setAttribute("preserveAspectRatio","xMidYMid slice")/* only stretched on PC (CSS ≥900px); elsewhere the picture keeps its own shape */};}
 
 /* ---------- 퀴즈 결과 화면 + 오답 노트 ---------- */
