@@ -60,11 +60,27 @@ if (picked) put(cur);
 try { history.scrollRestoration = "manual"; } catch (e) {}
 function switchTo(c){ if (!ready(c) || c === cur) return; put(c);
   /* cover the page at once in the new language's colour while it restarts */
-  try { var v = document.createElement("div"); v.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:" + deepOf(c) + ";opacity:0;transition:opacity .18s"; document.body.appendChild(v); requestAnimationFrame(function(){ v.style.opacity = "1"; }); } catch (e) {} try { window.scrollTo(0, 0); } catch (e) {} try { sessionStorage.setItem("pl-intro", "open"); sessionStorage.setItem("sw-fade", "1"); } catch (e) {}   // the new intro fades in (intro.js)
+  try { var v = document.createElement("div"); v.className = "sww" + (waitDark(c) ? " dk" : ""); v.style.cssText = "position:fixed;inset:0;z-index:2147483647;opacity:0;transition:opacity .18s;--wc:" + by[c].c + ";--wd:" + deepOf(c); v.innerHTML = waitHTML(c, 1); document.body.appendChild(v); requestAnimationFrame(function(){ v.style.opacity = "1"; }); } catch (e) {} try { window.scrollTo(0, 0); } catch (e) {} try { sessionStorage.setItem("pl-intro", "open"); sessionStorage.setItem("sw-fade", "1"); sessionStorage.setItem("sw-wbg", waitDark(c) ? deepOf(c) : "color-mix(in srgb," + by[c].c + " 9%,#F7F4F0)"); } catch (e) {}   // the new intro fades in (intro.js)
   /* RYU 2026-11-30 (language change was slow, JeyCampus is instant): before the restart, tell the service worker (sw.js) to open the
      page from the phone without waiting for the network, and to start downloading the new pack now; go on its answer, or after 150 ms */
   var gone = false, go = function(){ if (gone) return; gone = true; location.replace(location.pathname + location.search); };
   if (!toSW("switch", c, go)) go(); else setTimeout(go, 150); }
+/* RYU 2026-12-01: the screen while the app restarts in another language (2–3 s at times): the language's colour, the 말풍선 친구 saying
+   hello in that language, and one short tip, the message in the middle. index.html shows the same in #boot after the restart.
+   Light or dark as that language's saved 화면 setting (store + "pref"), else the phone's. No new downloads (img/ele/main.webp is in sw.js). */
+var TIPS = ["인사말 하나만 알아도 현지 사람들과 훨씬 가까워져요", "단어 카드의 스피커를 누르면 현지 발음을 들을 수 있어요", "반복 횟수를 늘리면 같은 문장을 여러 번 들으며 따라 할 수 있어요",
+  "확인퀴즈로 오늘 공부한 단어를 바로 점검해 보세요", "음성 전체 저장을 해 두면 인터넷 없이도 들을 수 있어요", "단어 반복 버튼으로 헷갈리는 단어만 골라 들어 보세요",
+  "언어마다 공부 기록은 따로 저장돼요. 바꿔도 걱정 없어요", "짧은 문장을 소리 내어 따라 하면 더 오래 기억나요"];
+var tipNo = function(){ var n = 0; try { n = (+localStorage.getItem("speakworld-tip") || 0) % TIPS.length; } catch (e) {} return n; };
+function waitDark(c){ try { var p = JSON.parse(localStorage.getItem(by[c].store + "pref") || "{}"), t = p.theme || "auto";
+  return t === "dark" || (t !== "light" && matchMedia("(prefers-color-scheme: dark)").matches); } catch (e) { return true; } }
+/* first = on the old page (the tip is not used up yet; the restarted page shows the same one and moves on) */
+function waitHTML(c, first){ var l = by[c], e = function(x){ return String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }, n = tipNo();
+  if (!first) try { localStorage.setItem("speakworld-tip", n + 1); } catch (x) {}
+  var f = l.fl ? ' style="font-family:' + e(l.fl).replace(/"/g, "'") + '"' : "";
+  return '<div class="sww-mark" aria-hidden="true"' + f + '>' + e(l.tile) + '</div><div class="sww-c"><div class="sww-hi"><img src="img/ele/main.webp" alt="" width="96" height="104"><span class="sww-bub"' + f + '>' + e(l.greet) + '</span></div>' +
+    '<div class="sww-nm"><b' + f + '>' + e(l.native) + '</b> · ' + e(l.ko) + '</div><div class="sww-bar"><i></i></div><div class="sww-msg">' + e(l.ko) + ' 단어 불러오는 중… <span id="bootsec"></span></div></div>' +
+    '<div class="sww-tip"><b>알아두면 좋아요</b>' + e(TIPS[n]) + '</div>'; }
 /* the pack files of a language as index.html asks for them (window.SWH: content versions, written by tools/cf-build.js) */
 function packOf(c){ var H = window.SWH; if (!H) return []; return ["config.js", "audio/index.js", "data.js", "lang.js"].filter(function(f){ return H[c + "/" + f]; }).map(function(f){ return "lang/" + c + "/" + f + "?v=" + H[c + "/" + f]; }); }
 function toSW(t, c, done){ try { var w = navigator.serviceWorker && navigator.serviceWorker.controller; if (!w) return false;
@@ -79,7 +95,7 @@ addEventListener("hashchange", function(){ var h = hashLang(); if (h && h !== cu
 
 /* the intro's language card: the loaded language just becomes the chosen one (true = no restart); another one restarts */
 function pick(c){ if (!ready(c)) return false; if (c === cur){ put(c); picked = window.SWL.picked = true; return true; } switchTo(c); return false; }
-window.SWL = {list: LANGS, cur: cur, picked: picked, get: function(c){ return by[c]; }, switchTo: switchTo, pick: pick};
+window.SWL = {list: LANGS, cur: cur, picked: picked, get: function(c){ return by[c]; }, waitHTML: waitHTML, waitDark: waitDark, deep: deepOf, switchTo: switchTo, pick: pick};
 /* the app name pill in the header: open the intro at the language card (intro.js sets PL_INTRO) */
 window.SW_LANG = function(){ if (window.PL_INTRO) window.PL_INTRO("lang"); };
 document.addEventListener("click", function(e){ var b = e.target.closest && e.target.closest("#langbtn"); if (!b) return; e.preventDefault(); e.stopPropagation(); window.SW_LANG(); }, true);

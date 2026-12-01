@@ -773,7 +773,7 @@ document.addEventListener("change",e=>{
 $("#q").addEventListener("input",e=>{if(P.active)stopPlay();S.q=e.target.value;render()});
 document.documentElement.classList.remove("pre");/* v14.13: shell stays hidden until this first render */
 render();
-(function(){var b=document.getElementById("boot");if(b)b.remove()})();
+(function(){var b=document.getElementById("boot");if(!b)return;/* RYU 2026-12-01: the language-change wait screen stays until the intro is up (intro.js fades it out) */if(b.classList.contains("sww")){setTimeout(function(){b.remove()},4000);return}b.remove()})();
 
 ;
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
