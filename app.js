@@ -1011,8 +1011,9 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
 /* ---------- 내 학습 카드 ---------- */
 {const sr=document.querySelector("#app>header")||document.querySelector(".search");if(sr&&!document.getElementById("mine")){sr.insertAdjacentHTML("afterend",`<div class="mine" id="mine"></div><div id="svbox"></div>`)}
  const hd=document.querySelector("#app header");if(hd&&!hd.querySelector(".elehd"))hd.insertAdjacentHTML("beforeend",`<img class="elehd" src="img/ele/main.webp" width="268" height="290" alt="">`)
- /* v1.25.0 RYU 2026-12-01: the bright circle at the hero top-right is now a designed flag (or symbol) of the language's country; the mascot moves a little left */
- if(hd&&!hd.querySelector(".hflag")&&window.LANG&&LANG.code){hd.classList.add("hasflag");hd.insertAdjacentHTML("beforeend",`<span class="hflag" aria-hidden="true"><img src="img/flag/${LANG.code}.svg" width="100" height="100" alt=""></span>`)}}
+ /* v1.25.0 RYU 2026-12-01: the bright circle at the hero top-right is now a designed flag (or symbol) of the language's country; the mascot moves a little left
+    v1.26.0 RYU: that flag crossed with the Korean flag (friendship pin, same as JeyCampus v1.52.0), img/flag/x-<code>.svg from tools/flags/cross.py */
+ if(hd&&!hd.querySelector(".hflag")&&window.LANG&&LANG.code){hd.classList.add("hasflag");hd.insertAdjacentHTML("beforeend",`<span class="hflag" aria-hidden="true"><img src="img/flag/x-${LANG.code}.svg" width="100" height="100" alt=""></span>`)}}
 /* v1.21.0 RYU 2026-12-01: the 말풍선 친구 (top-right of the hero, 다음 새 묶음 card, help heads) blinks now and then, curious and waiting: a quick close-open every 2.5–6.5 s, sometimes twice in a row, and now and then a small head tilt. The closed-eye picture is a second webp swapped in for ~0.13 s; off with reduced motion and while the tab is hidden */
 /* v1.21.2 RYU: blink kept with reduced motion (only the tilt stops); the closed eyes are a twin picture laid over the mascot */
 (function(){const RM=matchMedia("(prefers-reduced-motion: reduce)");
