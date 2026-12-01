@@ -1009,14 +1009,22 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
 {const sr=document.querySelector("#app>header")||document.querySelector(".search");if(sr&&!document.getElementById("mine")){sr.insertAdjacentHTML("afterend",`<div class="mine" id="mine"></div><div id="svbox"></div>`)}
  const hd=document.querySelector("#app header");if(hd&&!hd.querySelector(".elehd"))hd.insertAdjacentHTML("beforeend",`<img class="elehd" src="img/ele/main.webp" width="268" height="290" alt="">`)}
 /* v1.21.0 RYU 2026-12-01: the 말풍선 친구 (top-right of the hero, 다음 새 묶음 card, help heads) blinks now and then, curious and waiting: a quick close-open every 2.5–6.5 s, sometimes twice in a row, and now and then a small head tilt. The closed-eye picture is a second webp swapped in for ~0.13 s; off with reduced motion and while the tab is hidden */
-(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- const Q="img.elehd,img.nxele,img.hhele,img.elep",RE=/img\/ele\/(main|think)\.webp$/;["main","think"].forEach(n=>{const i=new Image();i.src="img/ele/"+n+"-b.webp";i.decode&&i.decode().catch(()=>{})});
+/* v1.21.2 RYU: blink kept with reduced motion (only the tilt stops); the closed eyes are a twin picture laid over the mascot */
+(function(){const RM=matchMedia("(prefers-reduced-motion: reduce)");
+ const Q="img.elehd,img.nxele,img.hhele,img.elep",RE=/img\/ele\/(main|think)\.webp$/,L=new WeakMap();
+ /* each mascot gets a twin <img> with the closed eyes, laid exactly over it and kept painted at opacity .001, so showing it is instant (swapping src waited for the decode and the eyes often never closed on screen) */
+ const twin=e=>{let t=L.get(e);if(t&&t.parentNode!==e.parentNode){t.remove();t=null}
+  if(!t){t=document.createElement("img");t.className="eleb";t.alt="";t.setAttribute("aria-hidden","true");t.src=e.getAttribute("src").replace(/\.webp$/,"-b.webp");e.after(t);L.set(e,t)}
+  const cs=getComputedStyle(e);Object.assign(t.style,{left:e.offsetLeft+"px",top:e.offsetTop+"px",width:cs.width,height:cs.height,filter:cs.filter,zIndex:cs.zIndex==="auto"?"":cs.zIndex});const a=e.getBoundingClientRect(),b=t.getBoundingClientRect();if(b.width){t.style.left=e.offsetLeft+a.x-b.x+"px";t.style.top=e.offsetTop+a.y-b.y+"px"}return t};
  const vis=()=>[...document.querySelectorAll(Q)].filter(e=>RE.test(e.getAttribute("src")||"")&&e.complete&&e.offsetParent);
- const shut=(els,ms)=>{els.forEach(e=>{e.dataset.eo=e.getAttribute("src");e.src=e.dataset.eo.replace(".webp","-b.webp")});setTimeout(()=>els.forEach(e=>{if(e.dataset.eo){e.src=e.dataset.eo;delete e.dataset.eo}}),ms)};
+ const shut=(els,ms)=>{const ts=els.map(twin).filter(t=>t.complete&&t.naturalWidth);ts.forEach(t=>t.classList.add("on"));setTimeout(()=>ts.forEach(t=>t.classList.remove("on")),ms)};
+ const tilt=e=>{e.classList.remove("eletilt");void e.offsetWidth;e.classList.add("eletilt")};
  let n=0;const tick=()=>{setTimeout(tick,2500+Math.random()*4000);if(document.hidden)return;const els=vis();if(!els.length)return;n++;
-  if(n%4===0)els.forEach(e=>{e.classList.remove("eletilt");void e.offsetWidth;e.classList.add("eletilt")});
-  shut(els,120+Math.random()*40);if(Math.random()<.25)setTimeout(()=>shut(vis(),110),260)};
- setTimeout(tick,1800)})();
+  els.forEach(twin);/* first round only makes the twins (they load and decode), later rounds blink */
+  if(n<2)return;
+  if(n%4===0&&!RM.matches)els.forEach(e=>{tilt(e);tilt(L.get(e))});
+  shut(els,140+Math.random()*40);if(Math.random()<.25)setTimeout(()=>shut(vis(),120),300)};
+ setTimeout(tick,600)})();
 function track(id){if(!id||!B[id])return;/* v4.13: 도움말·라오스 같은 읽을거리도 통계에는 보냄 (phasaKAO처럼), 내 진도에는 넣지 않음 */if(B[id].info){ST.lesson(id);return}ST.lesson(id,rec)}
 /* v4.51: 10초 넘게 본 묶음만 내 학습 기록에 (ST.lesson이 부름) */
 function rec(id){const t=today();if(!SEEN[id]){SEEN[id]=t.d;store.set(LK+"seen",SEEN)}
