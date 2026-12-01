@@ -96,14 +96,14 @@ function worldCopy(){ const R = SWL.list.filter(l => l.ready), sum = k => lfmt(R
   <h1 class="wt">${esc(W.title)}</h1>
   <p class="losub">${esc(W.sub)}</p>
   <p class="lead">${esc(W.lead)}</p>
-  <div class="stats"><div><b>${R.length}</b><span>언어</span></div><div><b>${sum("b")}</b><span>${x.st[0]}</span></div><div><b>${sum("w")}</b><span>${x.st[1]}</span></div><div><b data-learners="a">${learners(true)}</b><span>${x.st[3]}</span></div></div>${heroBtns()}`; }
+  <div class="stats"><div><b>${R.length}</b><span>언어</span></div><div><b>${sum("b")}</b><span>${x.st[0]}</span></div><div><b>${sum("w")}</b><span>${x.st[1]}</span></div><div${lhide(true)}><b data-learners="a">${learners(true)}</b><span>${x.st[3]}</span></div></div>${heroBtns()}`; }
 function uses(){ return `<div class="uses">${W.use.map((u, i) => `<div class="use"><span class="ui">${[ICON.plane, ICON.hands, ICON.home][i]}</span><b>${esc(u[0])}</b><small>${esc(u[1])}</small></div>`).join("")}</div>`; }
 function heroCopy(){ if (WORLD) return worldCopy(); const c = counts(); return `
   <span class="badge lg"><span lang="${LANG.code}">${esc((SWL.get && SWL.get(LANG.code) || {}).greet || LANG.native)}</span></span>
   <h1 lang="${LANG.code}">${esc(LANG.title)}</h1>
   <p class="losub">${esc(x.losub)}</p>
   <p class="lead">${esc(x.lead)}</p>
-  <div class="stats">${c.slice(0, 3).map((n, i) => `<div><b>${esc(n)}</b><span>${x.st[i]}</span></div>`).join("")}<div><b data-learners="l">${learners()}</b><span>${x.st[3]}</span></div></div>${heroBtns()}`; }
+  <div class="stats">${c.slice(0, 3).map((n, i) => `<div><b>${esc(n)}</b><span>${x.st[i]}</span></div>`).join("")}<div${lhide()}><b data-learners="l">${learners()}</b><span>${x.st[3]}</span></div></div>${heroBtns()}`; }
 
 /* RYU 2026-11-28: "메뉴" out, "학습자" last = devices counted by the anonymous stats (same number as 도움말 > 통계), from the saved copy at once, then refreshed once per visit */
 /* v1.2.6 RYU 2026-11-29: a language's page counts only that language's learners (same as its 도움말 > 사용 통계); the world page counts all languages */
@@ -112,10 +112,12 @@ const lfmt = n => Number(n).toLocaleString("en-US");
 const lkey = all => all ? "speakworld-statsall" : LK+"statspage";
 /* v1.3.1 RYU 2026-11-30: a saved copy counts only if it is this language's (d.tl); copies saved before v1.2.6 hold all languages (113) -> "–" until the answer comes */
 const mine = (d, all) => !!(d && d.totals && (all ? !d.tl : d.tl === LANG.code));
-function learners(all){ const k = all ? "a" : "l"; if (LRN[k] == null){ try { const d = JSON.parse(localStorage.getItem(lkey(all)) || "null"); if (mine(d, all) && d.totals.devices) LRN[k] = +d.totals.devices; } catch (e) {} getLearners(all); } return LRN[k] ? lfmt(LRN[k]) : "–"; }
+function learners(all){ const k = all ? "a" : "l"; if (LRN[k] == null){ try { const d = JSON.parse(localStorage.getItem(lkey(all)) || "null"); if (mine(d, all) && d.totals.devices) LRN[k] = +d.totals.devices; } catch (e) {} getLearners(all); } return LRN[k] ? lfmt(LRN[k]) : ""; }
+/* v1.28.0 (RYU 2026-12-02, = JeyCampus v1.55.0): while the number is not known (first visit, offline) the learners box is hidden, not "–"; it shows when the number comes */
+function lhide(all){ return learners(all) ? "" : " hidden"; }
 function getLearners(all){ const k = all ? "a" : "l"; if (LRNF[k]) return; LRNF[k] = true; try { if (typeof STATS_URL === "undefined" || !STATS_URL || !navigator.onLine) return;
   fetch(STATS_URL + "?stats=1" + (all ? "" : "&tl=" + LANG.code), {cache: "no-store"}).then(r => r.json()).then(d => { if (!mine(d, all)) return; try { localStorage.setItem(lkey(all), JSON.stringify(d)); } catch (e) {}
-    if (d.totals.devices){ LRN[k] = +d.totals.devices; document.querySelectorAll("#intro [data-learners" + (all ? "=a" : "=l") + "]").forEach(b => { b.textContent = lfmt(LRN[k]); }); } }).catch(() => {}); } catch (e) {} }
+    if (d.totals.devices){ LRN[k] = +d.totals.devices; document.querySelectorAll("#intro [data-learners" + (all ? "=a" : "=l") + "]").forEach(b => { b.textContent = lfmt(LRN[k]); if (b.parentElement) b.parentElement.hidden = false; }); } }).catch(() => {}); } catch (e) {} }
 function brand(){ return `<div class="brand"><img src="icon-192.png" alt=""><div><b>SpeakWorld</b><span>바로 쓰는 현지어</span></div></div>`; }
 /* SpeakWorld (RYU 2026-11-28, option C like JeyCampus): choose the language on this page. A ready language other than the
    current one starts the app again with its pack (langs.js switchTo); the others show "준비 중". From 9 languages: a search box. */
@@ -331,7 +333,7 @@ function playClip(text, ko){ const me = RUN; return new Promise(res => { let k =
   blobUrl(k).then(u => { if (!playing || RUN !== me){ res(); return; } if (!IA){ IA = new Audio(); IA.preload = "auto"; IA.setAttribute("playsinline", ""); }
     /* same as the app's own player: rate set as default too, pitch left alone (setting preservesPitch with rate ≥1.2 went silent on RYU's device, 2026-11-29) */
     const r = ko ? 1 : RATE; IA.defaultPlaybackRate = r; IA.src = u; IA.defaultPlaybackRate = r; IA.playbackRate = r;
-    IA.onended = IA.onerror = () => res(); const p = IA.play(); if (p && p.catch) p.catch(() => res()); }, () => res()); }); }
+    IA.onended = () => res(); IA.onerror = () => res(false); const p = IA.play(); if (p && p.catch) p.catch(() => res()); }, () => res(false)); }); }
 /* RYU 2026-11-30: play/stop only swaps the button icon; a full render made the phone intro jump */
 function sBtn(){ if (box) box.querySelectorAll('[data-act="sample"]').forEach(b => { b.innerHTML = playing ? ICON.stop : ICON.play; }); }
 async function sample(){
@@ -340,7 +342,8 @@ async function sample(){
   const me = ++RUN, on = () => playing && RUN === me;
   playing = true; sBtn(); const n = +rep() || Infinity;   /* v1.3.1 RYU: 0 = ∞, until stopped (v1.3.2) */
   for (let i = 0; i < n && on(); i++){
-    await playClip(SAMPLE_LO, false);
+    /* v1.28.0 (RYU 2026-12-02): the recording could not be downloaded: stop and say so (it looped in silence before) */
+    if (await playClip(SAMPLE_LO, false) === false){ if (RUN === me){ playing = false; sBtn(); } toast("음성을 받지 못했어요. 인터넷 연결을 확인해 주세요"); return; }
     if (i === 0 && voice() && on()) await playClip(SAMPLE_KO, true);
     if (on()) await new Promise(r => setTimeout(r, 175));   /* v1.3.0 RYU: pause halved */
   }
@@ -396,7 +399,11 @@ document.addEventListener("keydown", ev => { if (!box) return; if (ev.key === "E
 
 /* open: no bundle link in the address and not yet closed in this visit; a refresh keeps whichever screen was showing (v4.48, like PhasaKAO) */
 let st = null; try { st = sessionStorage.getItem("pl-intro"); } catch (e) {}
-if (st === "open" || (location.hash.length <= 1 && st !== "closed")) open();
+/* v1.28.0 (RYU 2026-12-02): the home-screen icon's "배울 언어 바꾸기" shortcut (manifest) opens ./?langs=1: the intro at the language list */
+const LQ = /[?&]langs=1/.test(location.search);
+if (LQ){ try { history.replaceState(null, "", location.pathname + location.search.replace(/[?&]langs=1/, "").replace(/^&/, "?") + location.hash); } catch (e) {} }
+if (LQ || st === "open" || (location.hash.length <= 1 && st !== "closed")) open();
+if (LQ) setTimeout(toLangs, 450);
 document.documentElement.classList.remove("introwait");   // index.html hid the page only for the intro
 /* RYU 2026-12-01: the language-change wait screen (#boot.sww, index.html) fades away over the intro */
 (function(){ const b = document.getElementById("boot"); document.documentElement.classList.remove("swwait"); if (!b || !b.classList.contains("sww")) return;

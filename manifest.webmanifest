@@ -1,1 +1,22 @@
-{"name": "SpeakWorld", "short_name": "SpeakWorld", "description": "바로 쓰는 현지어: 여행·해외봉사 가기 전에 배우는 현지 말", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#faf6ee", "theme_color": "#8a5a12", "lang": "ko", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}
+{
+ "id": "./",
+ "name": "SpeakWorld",
+ "short_name": "SpeakWorld",
+ "description": "바로 쓰는 현지어: 여행·해외봉사 가기 전에 배우는 현지 말",
+ "lang": "ko",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#faf6ee",
+ "theme_color": "#8a5a12",
+ "categories": ["education", "travel"],
+ "icons": [
+  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ],
+ "shortcuts": [
+  {"name": "배울 언어 바꾸기", "short_name": "언어 바꾸기", "url": "./?langs=1", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]}
+ ]
+}

@@ -61,7 +61,14 @@ if (picked) put(cur);
 /* another language: save it and start again with its pack, the intro open on it */
 /* the restart must not bring back the old page's scroll position (RYU 2026-11-28: main opened cut off under the tab bar) */
 try { history.scrollRestoration = "manual"; } catch (e) {}
-function switchTo(c){ if (!ready(c) || c === cur) return; put(c);
+/* v1.28.0 (RYU 2026-12-02): offline, a language whose pack is not on this phone yet would restart into "불러오지 못했어요";
+   say so and stay instead (ok = already checked) */
+function offNote(c){ try { document.querySelectorAll("[data-lang].wait").forEach(function(b){ b.classList.remove("wait"); }); } catch (e) {}
+  if (window.swNote) window.swNote("off", by[c].ko + "는 아직 이 기기에 없어요. 인터넷에 연결되면 고를 수 있어요.", null, null, 6000); }
+function switchTo(c, ok){ if (!ready(c) || c === cur) return;
+  if (!ok && navigator.onLine === false && window.caches){
+    caches.match(new URL("lang/" + c + "/data.js", location.href).href, {ignoreSearch: true}).then(function(m){ if (m) switchTo(c, 1); else offNote(c); }, function(){ switchTo(c, 1); }); return; }
+  put(c);
   /* cover the page at once in the new language's colour while it restarts */
   try { var v = document.createElement("div"); v.className = "sww" + (waitDark(c) ? " dk" : ""); v.style.cssText = "position:fixed;inset:0;z-index:2147483647;opacity:0;transition:opacity .18s;--wc:" + by[c].c + ";--wd:" + deepOf(c); v.innerHTML = waitHTML(c, 1); document.body.appendChild(v); requestAnimationFrame(function(){ v.style.opacity = "1"; }); } catch (e) {} try { window.scrollTo(0, 0); } catch (e) {} try { sessionStorage.setItem("pl-intro", "open"); sessionStorage.setItem("sw-fade", "1"); sessionStorage.setItem("sw-t", String(Date.now())); sessionStorage.setItem("sw-wbg", waitDark(c) ? deepOf(c) : "color-mix(in srgb," + by[c].c + " 9%,#F7F4F0)"); } catch (e) {}   // the new intro fades in (intro.js)
   /* RYU 2026-11-30 (language change was slow, JeyCampus is instant): before the restart, tell the service worker (sw.js) to open the
