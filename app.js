@@ -1010,7 +1010,7 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
  const hd=document.querySelector("#app header");if(hd&&!hd.querySelector(".elehd"))hd.insertAdjacentHTML("beforeend",`<img class="elehd" src="img/ele/main.webp" width="268" height="290" alt="">`)}
 /* v1.21.0 RYU 2026-12-01: the 말풍선 친구 (top-right of the hero, 다음 새 묶음 card, help heads) blinks now and then, curious and waiting: a quick close-open every 2.5–6.5 s, sometimes twice in a row, and now and then a small head tilt. The closed-eye picture is a second webp swapped in for ~0.13 s; off with reduced motion and while the tab is hidden */
 (function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- const Q="img.elehd,img.nxele,img.hhele",RE=/img\/ele\/(main|think)\.webp$/;["main","think"].forEach(n=>{const i=new Image();i.src="img/ele/"+n+"-b.webp";i.decode&&i.decode().catch(()=>{})});
+ const Q="img.elehd,img.nxele,img.hhele,img.elep",RE=/img\/ele\/(main|think)\.webp$/;["main","think"].forEach(n=>{const i=new Image();i.src="img/ele/"+n+"-b.webp";i.decode&&i.decode().catch(()=>{})});
  const vis=()=>[...document.querySelectorAll(Q)].filter(e=>RE.test(e.getAttribute("src")||"")&&e.complete&&e.offsetParent);
  const shut=(els,ms)=>{els.forEach(e=>{e.dataset.eo=e.getAttribute("src");e.src=e.dataset.eo.replace(".webp","-b.webp")});setTimeout(()=>els.forEach(e=>{if(e.dataset.eo){e.src=e.dataset.eo;delete e.dataset.eo}}),ms)};
  let n=0;const tick=()=>{setTimeout(tick,2500+Math.random()*4000);if(document.hidden)return;const els=vis();if(!els.length)return;n++;
