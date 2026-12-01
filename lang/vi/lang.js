@@ -2,7 +2,8 @@
 /* Vietnamese-only rules, loaded before app.js (classic scripts share top-level names). */
 /* Vietnamese is written in Latin letters, one syllable per written word: no repeat mark; the tone of each syllable is in its marks */
 function rep(t){return t}
-const nmean=(t,lo,ko)=>NDICT[t];
+/* v1.24.0 RYU 2026-12-01: words with two meanings show the one THIS sentence uses (NSENSE rules read the Korean line, b = text before the word, a = after, lo = whole line) */
+const NSENSE={};const nmean=(t,lo,ko)=>{const r=NSENSE[t];if(r&&ko!==undefined){const i=lo.indexOf(t),b=i<0?"":lo.slice(0,i),a=i<0?"":lo.slice(i+t.length);for(const [f,m] of r){if(typeof f==="function"?f(ko,b,a,lo):f.test(ko))return m}}return NDICT[t]};
 /* tone marks (6 tones) above each syllable on word cards: the tone comes from the mark on the vowel
    (none ngang, ` huyền, ´ sắc, ̉ hỏi, ~ ngã, ̣ nặng); loanwords and names (letters f j w z, Insu, Grab, ATM) get none */
 const TN=(()=>{const L="A-Za-zÀ-ÿĂăĐđĨĩŨũƠơƯưẠ-ỹ";
@@ -24,3 +25,5 @@ function LWORDS(lo,w,seen,out){const hw=(w||"").toLowerCase().replace(/[…?!.,]
 const LHL=(text,w)=>{let e=esc(text);if(!w)return e;const ps=w.split(/\s*…\s*/).map(x=>x.replace(/[?!.]/g,"").trim()).filter(Boolean);
   for(const p of ps){const k=esc(p);const re=new RegExp("(^|[^"+VL+"A-ZÀ-ỸĐ0-9])("+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")(?![0-9"+VL+"A-ZÀ-ỸĐ])","i");const m=re.exec(e);if(!m)continue;const i=m.index+m[1].length;e=e.slice(0,i)+"<mark>"+m[2]+"</mark>"+e.slice(i+m[2].length)}
   return e};
+/* v1.24.0 RYU 2026-12-01: note meanings that must follow the sentence */
+Object.assign(NSENSE,{ngon:[[/잘 자/,"푹(잘 자다)"]],"tối":[[/어두/,"어둡다"]],"cùng":[[/마지막/,"마지막(cuối cùng)"]],"đồng":[[/논|들판/,"논·들판"]],"vàng":[[/금/,"금"]],"cô":[[(k,b,a,lo)=>/cô bé/i.test(lo),"소녀(cô bé)"],[(k,b,a,lo)=>/cô ấy/i.test(lo),"그녀(cô ấy)"]],"bà":[[(k,b,a,lo)=>/Đức Bà/i.test(lo),"성모(Đức Bà)"]],"cần":[[(k,b,a,lo)=>/Cần Thơ/.test(lo),"껀터(지명)"]]});

@@ -4,7 +4,8 @@
    Verbs and nouns change their endings (hablar: hablo, hablamos; cansado: cansada; casa: casas), so the word finders below
    also match a word by its stem (the same stem rule as tools/es/build.js); accents are ignored when matching. */
 function rep(t){return t}
-const nmean=(t,lo,ko)=>NDICT[t];
+/* v1.24.0 RYU 2026-12-01: words with two meanings show the one THIS sentence uses (NSENSE rules read the Korean line, b = text before the word, a = after, lo = whole line) */
+const NSENSE={};const nmean=(t,lo,ko)=>{const r=NSENSE[t];if(r&&ko!==undefined){const i=lo.indexOf(t),b=i<0?"":lo.slice(0,i),a=i<0?"":lo.slice(i+t.length);for(const [f,m] of r){if(typeof f==="function"?f(ko,b,a,lo):f.test(ko))return m}}return NDICT[t]};
 const ES_W=/[a-záéíóúñü]+/g;
 const esFold=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-̂̄-̈]/g,"").normalize("NFC");   /* keeps ñ (n + U+0303) */
 const esStem=w=>{w=esFold(w).replace(/[¿?¡!.,]/g,"").replace(/(ar|er|ir)se$/,"$1");if(/(ar|er|ir)$/.test(w)&&w.length>=4)return w.slice(0,-2);
@@ -28,3 +29,5 @@ const LHL=(text,w)=>{const e=esc(text);if(!w)return e;const ps=w.split(/\s*(?:·
       else{for(const x of parts){if(x.length<3)continue;const s=esStem(x);const r=new RegExp(B+"("+acc(s.length>=3?s:esFold(x))+"["+L+"]*)","i").exec(o);if(r){const i=r.index+r[1].length;o=o.slice(0,i)+"<mark>"+r[2]+"</mark>"+o.slice(i+r[2].length)}}continue}}
     if(!m)continue;const i=m.index+m[1].length;o=o.slice(0,i)+"<mark>"+m[2]+"</mark>"+o.slice(i+m[2].length)}
   return o};
+/* v1.24.0 RYU 2026-12-01: note meanings that must follow the sentence */
+Object.assign(NSENSE,{hoy:[[(k,b,a,lo)=>/hoyo/i.test(lo),"구멍(hoyo)"]],"sí":[[(k,b,a,lo)=>/\bsi\b/i.test(lo)&&!/sí/i.test(lo),"만약(si)"]],"mañana":[[/아침/,"아침(la mañana)"]],casa:[[/거의/,"거의(casi)"]],ayuda:[[/차장/,"차장(ayudante)"]],"baño":[[/씻어/,"씻다(bañarse)"]],hijo:[[/딸/,"딸(hija)"]],comprar:[[/약속/,"약속(compromiso)"]],pagar:[[/쪽/,"쪽(página)"]],jugo:[[/놀|축구/,"놀다(jugar)"]],"¿cuándo":[[(k,b,a,lo)=>!/\?/.test(lo),"~할 때(cuando)"]],iglesia:[[/성당/,"성당·교회"]],bien:[[/아주/,"아주(bien)"]],trabajo:[[/수고/,"수고했어요(buen trabajo)"]]});
