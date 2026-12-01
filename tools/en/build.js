@@ -44,6 +44,16 @@ function parse(file){
 }
 const p5 = fs.readdirSync(path.join(__dirname, "src")).filter(f => /^p5[a-z]\.txt$/.test(f)).sort().flatMap(f => parse(S(f)));
 const study = {P5: p5, P6: parse(S("p6.txt")), P7: parse(S("p7.txt")), P4: parse(S("p4.txt")), P3: parse(S("p3.txt")), P2: parse(S("p2.txt")), P1: parse(S("p1.txt"))};
+/* RYU 2026-12-01: a third, everyday example (실생활) for each word that has only two: src/ex3.txt, one line per word
+   "bundle | headword | English | 한국어"; added only where the word still has two, kept apart from p*.txt */
+{ const byCode = {}; for (const k in study) for (const b of study[k]) byCode[b.code] = b;
+  const ex3 = S("ex3.txt"); if (fs.existsSync(ex3)) for (const raw of fs.readFileSync(ex3, "utf8").split("\n")){
+    const l = raw.trim(); if (!l || l[0] === "#") continue;
+    const [code, hw, en, ko] = l.split(" | ").map(x => x.trim()), b = byCode[code], w = b && b.w.find(x => x.bn === hw);
+    if (!w){ warn.push("ex3: no word " + code + " " + hw); continue; }
+    if (!en || !ko){ warn.push("ex3: empty line " + l); continue; }
+    if (w.e.length === 2) w.e.push({src: "N", bn: en, ko, x3: 1});
+  } }
 
 /* ---------- menus ---------- */
 const PARTS_ = [
@@ -82,7 +92,7 @@ const IRR = {go: ["went", "goes", "gone"], eat: ["ate", "eaten"], have: ["had", 
   bring: ["brought"], find: ["found"], leave: ["left"], left: ["leave"], hold: ["held"], fall: ["fell"], bite: ["bit"], steal: ["stole"], stolen: ["stole", "steal"],
   i: ["i'm", "i'll", "i'd", "i've"], "i'm": ["i am"], "i'd": ["i would"], is: ["it's", "that's", "what's"], are: ["you're", "we're", "they're"], will: ["i'll", "we'll", "won't"],
   "can't": ["cannot"], "don't": ["do not"], "you're": ["you are"], meet: ["met"], pay: ["paid"], feel: ["felt"], hurt: ["hurts"], cut: ["cuts"], throw: ["threw"], sit: ["sat"],
-  swim: ["swam"], sing: ["sang"], think: ["thought"], hear: ["heard"], know: ["knew"], understand: ["understood"], forget: ["forgot"], wear: ["wore"], win: ["won"], miss: ["missed"],
+  swim: ["swam"], sing: ["sang"], think: ["thought"], teach: ["taught"], lend: ["lent"], hear: ["heard"], know: ["knew"], understand: ["understood"], forget: ["forgot"], wear: ["wore"], win: ["won"], miss: ["missed"],
   child: ["children"], children: ["child", "kids"], kid: ["kids"], man: ["men"], woman: ["women"], person: ["people"], sheep: ["sheep"], tooth: ["teeth"], foot: ["feet"],
   mango: ["mangoes"], potato: ["potatoes"], tomato: ["tomatoes"], big: ["bigger", "biggest"], hot: ["hotter"], good: ["better", "best"], bad: ["worse", "worst"]};
 const forms = x => { x = x.toLowerCase().replace(/[’]/g, "'").replace(/[?!.,]/g, ""); const f = [x, x + "s", x + "es", x + "ed", x + "d", x + "ing", x + "er", x + "ers", x + "est", x + "'s"];
@@ -99,6 +109,7 @@ for (const [pid, list] of Object.entries(study)){
     const W = b.w.map(w => {
       if (w.e.length < 2) warn.push(b.code + " " + w.bn + ": " + w.e.length + " example(s)");
       if (pid !== "P7" && !w.e.some(e => hasForm(e.bn, w.bn.replace(/^… | …$/g, "")))) warn.push(b.code + " " + w.bn + ": headword not in its examples");
+      if (pid !== "P7" && w.e[2] && w.e[2].x3 && !hasForm(w.e[2].bn, w.bn.replace(/^… | …$/g, ""))) warn.push(b.code + " " + w.bn + ": headword not in 실생활 example");
       const r = w.rd || rd(w.bn);
       return [w.bn, w.note, r, w.ko, w.e.map(e => [e.bn, rd(e.bn), e.ko])];
     });

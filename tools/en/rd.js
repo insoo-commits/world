@@ -17,7 +17,7 @@ const EXC = {out: "아웃", about: "어바웃", good: "굿", "doesn't": "더즌�
   coffees: "커피즈", bags: "백스", but: "벗", what: "왓", "didn't": "디든트", "isn't": "이즌트", "wasn't": "워즌트", "won't": "원트", about_: "", ugali: "우갈리", busan: "부산", clothesline: "클로즈라인", adobo: "아도보", ochieng: "오치엥", thx: "땡스", pls: "플리즈", btw: "바이 더 웨이", tmrw: "투모로", moresby: "모어즈비",
   taglish: "태글리시", hinglish: "힝글리시", pidgin: "피진", taka: "타카", kina: "키나", cedi: "세디", kwacha: "콰차", lakh: "락", crore: "크로어", visayas: "비사야스",
   ballpen: "볼펜", viand: "바이언드", rickshaw: "릭쇼", prepone: "프리폰", aunty: "앤티", nadi: "난디", insu: "인수", ok: "오케이", okay: "오케이", wifi: "와이파이", "wi-fi": "와이파이", sorry: "쏘리", coffee: "커피", hot: "핫", not: "낫", what: "왓", got: "갓",
-  hello: "헬로", could: "쿳", would: "웃", should: "슛", grace: "그레이스", joseph: "조셉", priya: "프리야", amina: "아미나", daniel: "대니얼", jun: "준", minji: "민지", korea: "코리아", korean: "코리안", seoul: "서울",
+  hello: "헬로", salamat: "살라맛", between: "비트윈", liquid: "리퀴드", liquids: "리퀴즈", every: "에브리", sweet: "스위트", slowly: "슬로리", clothes: "클로즈", mwangi: "음왕기", could: "쿳", would: "웃", should: "슛", grace: "그레이스", joseph: "조셉", priya: "프리야", amina: "아미나", daniel: "대니얼", jun: "준", minji: "민지", korea: "코리아", korean: "코리안", seoul: "서울",
   manila: "마닐라", cebu: "세부", nairobi: "나이로비", kenya: "케냐", uganda: "우간다", kampala: "캄팔라", philippines: "필리핀스", filipino: "필리피노",
   india: "인디아", fiji: "피지", ghana: "가나", tanzania: "탠저니아", zambia: "잠비아", jeepney: "지프니", tricycle: "트라이시클", matatu: "마타투", boda: "보다",
   peso: "페소", pesos: "페소스", shilling: "실링", shillings: "실링스", rupee: "루피", rupees: "루피스", usd: "유에스디", atm: "에이티엠", gps: "지피에스",
@@ -55,7 +55,7 @@ function syl(ph){
     }
     /* consonant (+ glide) + vowel */
     let g = null, j = i + 1;
-    if ((n1 === "Y" || n1 === "W") && isV(n2) && c !== "Y" && c !== "W"){ g = n1; j = i + 2; }
+    if ((n1 === "Y" || (n1 === "W" && (c === "K" || c === "G" || c === "HH"))) && isV(n2) && c !== "Y" && c !== "W"){ g = n1; j = i + 2; }
     if (isV(ph[j])){
       const vs = VO[ph[j]]; let m = vs[0];
       const glide = g || (c === "Y" ? "Y" : c === "W" ? "W" : (c === "SH" ? "Y" : null));
