@@ -398,7 +398,7 @@ html.lc #intro.m:not(.w) .hero h1,html.lc #intro.m:not(.w) .hero .losub,html.lc 
 #intro.P .sec>.sh>div{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:2px}
 #intro.P .sec>.sh>div>p{margin:0}
 /* the intro's top-edge strip (see #edge in index.html), in the hero's dark colour */
-#intro .edge{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 4px);background:var(--deep);z-index:30}
+#intro .edge{display:none}   /* v1.19.4: removed with #edge */
 /* RYU 2026-11-29: the 공부 방법 card notes break between words, never inside one ("말하/기") */
 #intro .hstep b,#intro .hstep small{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 #intro .hstep small .hnw{white-space:nowrap}

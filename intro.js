@@ -268,7 +268,7 @@ function render(){
   const d = devOf(), y = box.scrollTop;
   box.className = "m " + (d === "phone" ? "P" : d === "pad" ? "T" : "D") + (isDark() ? " dk" : "") + (WORLD ? " w" : "");
   box.style.setProperty("--fz", fz());
-  box.innerHTML = '<div class="edge" aria-hidden="true"></div><div class="wrapin">' + (WORLD ? (d === "phone" ? wPhone() : d === "pad" ? wPad() : wPc()) : (d === "phone" ? phone() : d === "pad" ? pad() : pc())) + "</div>";
+  box.innerHTML = '<div class="wrapin">' + (WORLD ? (d === "phone" ? wPhone() : d === "pad" ? wPad() : wPc()) : (d === "phone" ? phone() : d === "pad" ? pad() : pc())) + "</div>";
   box.scrollTop = d === curDev ? y : 0; curDev = d;
   mirrorDl();
 }
@@ -289,7 +289,9 @@ function open(where){
   document.body.appendChild(box); document.documentElement.classList.add("introon"); document.documentElement.classList.remove("introwait");
   /* RYU 2026-11-30: after a language change the intro comes up softly out of the language's colour (like a slide fade), not all at once */
   try { if (sessionStorage.getItem("sw-fade")){ sessionStorage.removeItem("sw-fade"); R.classList.add("introfade"); setTimeout(() => R.classList.remove("introfade"), 800); } } catch (e) {}
-  render(); if (where === "lang") toLangs();
+  /* RYU 2026-12-01: back from the lessons (phone, iPad) the intro opened at the language card, mid-page; it now always opens at its very top
+     (the language card is on the first screen); toLangs stays for the intro's own 언어 button and an intro that is already open */
+  render(); box.scrollTop = 0;
   try { sessionStorage.setItem("pl-intro", "open"); } catch (e) {}   // a refresh keeps the intro
 }
 function close(){
