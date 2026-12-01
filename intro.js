@@ -384,6 +384,9 @@ if (st === "open" || (location.hash.length <= 1 && st !== "closed")) open();
 document.documentElement.classList.remove("introwait");   // index.html hid the page only for the intro
 /* RYU 2026-12-01: the language-change wait screen (#boot.sww, index.html) fades away over the intro */
 (function(){ const b = document.getElementById("boot"); document.documentElement.classList.remove("swwait"); if (!b || !b.classList.contains("sww")) return;
-  requestAnimationFrame(() => { b.classList.add("out"); setTimeout(() => b.remove(), 400); }); })();
+  /* RYU 2026-12-01: shown at least 1.5 s from the tap, even when the language is ready sooner (the greeting and tip get read) */
+  let t = 0; try { t = +sessionStorage.getItem("sw-t") || 0; sessionStorage.removeItem("sw-t"); } catch (e) {}
+  const left = t ? Math.min(1500, Math.max(0, t + 1500 - Date.now())) : 0;
+  setTimeout(() => requestAnimationFrame(() => { b.classList.add("out"); setTimeout(() => b.remove(), 400); }), left); })();
 window.PL_INTRO = open;
 })();
