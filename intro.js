@@ -281,8 +281,17 @@ function mainShow(){ const R = document.documentElement; if (!R.classList.contai
 function open(where){
   if (box){ if (where === "lang") toLangs(); return; }
   try { if (P.active) stopPlay(); } catch (e) {}
+  /* RYU 2026-12-01 (iPad): back from a scrolled lesson the intro still had iPadOS's blurred top edge of the lesson page, even with the
+     page sent to its top first. On iPad the intro now comes up like a fresh start: the page reloads with the intro open (pl-intro) and
+     at its top; the lesson's place is kept in sw-pagey and given back when the intro closes */
+  const R0 = document.documentElement, y0 = window.scrollY || 0;
+  if (y0 > 0 && R0.classList.contains("tab") && !R0.classList.contains("introwait")){
+    try { sessionStorage.setItem("pl-intro", "open"); sessionStorage.setItem("sw-pagey", String(Math.round(y0))); } catch (e) {}
+    location.reload(); return;
+  }
   box = document.createElement("div"); box.id = "intro"; box.lang = "ko"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "SpeakWorld");
   pageY = window.scrollY || 0; if (pageY) top0();
+  try { const k = +sessionStorage.getItem("sw-pagey"); if (k){ sessionStorage.removeItem("sw-pagey"); pageY = k; } } catch (e) {}
   /* RYU 2026-11-30 (language change was slow): opened at the start, the page under the intro is not laid out yet (index.html mainwait);
      that comes a moment after the intro is on the screen, or when it closes */
   const R = document.documentElement; if (R.classList.contains("introwait")){ R.classList.add("mainwait"); requestAnimationFrame(() => setTimeout(mainShow, 400)); }
@@ -300,7 +309,7 @@ function close(){
   if (box && window.SWL && SWL.waitShow) SWL.waitShow(SWL.cur);   // RYU 2026-12-01: the wait screen also on the way into the lessons
   if (box){ box.remove(); box = null; } document.documentElement.classList.remove("introon");
   mainShow();
-  if (pageY){ try { window.scrollTo(0, pageY); } catch (e) {} pageY = 0; }
+  if (pageY){ const y = pageY; try { window.scrollTo(0, y); requestAnimationFrame(() => { if (!box && !window.scrollY) window.scrollTo(0, y); }); } catch (e) {} pageY = 0; }
   /* RYU 2026-11-28: the sticky menu bar decided "show" while the page was hidden behind the intro (its menu row measured at 0);
      no scroll happens on close, so it stayed over the banner. Ask it to measure again now that the page is visible. */
   try { dispatchEvent(new Event("scroll")); requestAnimationFrame(() => dispatchEvent(new Event("scroll"))); } catch (e) {}
