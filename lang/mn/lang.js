@@ -3,7 +3,8 @@
 /* Mongolian is written in Cyrillic with spaces between words: no repeat mark, no tones. Words take endings (Монголд, хоолоо, явна),
    so the word finders below also match a word by its stem (the same stem rule as tools/mn/build.js). */
 function rep(t){return t}
-const nmean=(t,lo,ko)=>NDICT[t];
+/* v1.24.0 RYU 2026-12-01: words with two meanings show the one THIS sentence uses (NSENSE rules read the Korean line, b = text before the word, a = after, lo = whole line) */
+const NSENSE={};const nmean=(t,lo,ko)=>{const r=NSENSE[t];if(r&&ko!==undefined){const i=lo.indexOf(t),b=i<0?"":lo.slice(0,i),a=i<0?"":lo.slice(i+t.length);for(const [f,m] of r){if(typeof f==="function"?f(ko,b,a,lo):f.test(ko))return m}}return NDICT[t]};
 const MN_W=/[Ѐ-ӿ]+/g;
 const mnStem=w=>{w=w.toLowerCase().replace(/[?!.ьъ]/g,"");if(/х$/.test(w)&&w.length>=4){let b=w.slice(0,-1);while(/[аэоөиуүы]$/.test(b)&&b.length>2)b=b.slice(0,-1);return b}
   let b=w.replace(/[аэоөуүиы]н$/,"").replace(/[аэоөуүи]$/,"");if(b.length>=4)b=b.replace(/[аэоөуү]([бвгджзлмнрстхцчш])$/,"$1");return b.length>=2?b:w};
@@ -24,3 +25,5 @@ const LHL=(text,w)=>{const e=esc(text);if(!w)return e;const ps=w.split(/\s*(?:·
       else{for(const x of parts){const s=mnStem(x);const r=new RegExp(B+"("+q(s.length>=2?s:x)+"[\\u0400-\\u04FF]*)","i").exec(o);if(r){const i=r.index+r[1].length;o=o.slice(0,i)+"<mark>"+r[2]+"</mark>"+o.slice(i+r[2].length)}}continue}}
     if(!m)continue;const i=m.index+m[1].length;o=o.slice(0,i)+"<mark>"+m[2]+"</mark>"+o.slice(i+m[2].length)}
   return o};
+/* v1.24.0 RYU 2026-12-01: note meanings that must follow the sentence */
+Object.assign(NSENSE,{"цаг":[[/칠해/,"하양(цагаан)"]],"сар":[[/차강사르|설날/,"설날(цагаан сар)"],[/사라/,"사라(이름)"]],"сурах":[[/활쏘기/,"활(сур)"]],"унтах":[[/불 끄|불을 끄|불 꺼|끄/,"끄다(унтраах)"]],"машин":[[/아주 잘/,"아주(маш)"]],"тариа":[[/심어|씨앗/,"심다"]],"шинэ":[[/싱싱/,"싱싱한"]],"жижиг":[[/잘게/,"잘게"]],"том":[[/크게/,"크게"]]});

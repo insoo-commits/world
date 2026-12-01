@@ -12,6 +12,7 @@ window.LANG = {
   store: "tha-",                    /* storage prefix: never change, learners' progress is saved under it (= THAI Lang) */
   chars: "\\u0E01-\\u0E5B",         /* character range of the script (regex class body): marks foreign text, search */
   seg: "th",                        /* Intl.Segmenter language, speechSynthesis voice language */
+  noteSeg: false,                   /* v1.24.0: ※ notes ignore TN.seg (Thai tone syllables are not word edges: คน|กรุงเทพ was split ค|นก|รุง) */
   tts: "th-TH",                     /* SpeechSynthesisUtterance.lang when there is no mp3 */
   rep: null,                        /* no repeat-mark rule: the Thai voice reads ๆ itself */
   voices: { f: "th-TH-PremwadeeNeural", m: "th-TH-NiwatNeural", ko: "ko-KR-SunHiNeural" },   /* Edge TTS, 16 kbps mono */

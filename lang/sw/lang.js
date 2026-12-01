@@ -2,7 +2,8 @@
 /* Swahili-only rules, loaded before app.js (classic scripts share top-level names). */
 /* Swahili is written in Latin letters: no repeat mark, no tone marks (no tones), no letter-run wrapping */
 function rep(t){return t}
-const nmean=(t,lo,ko)=>NDICT[t];
+/* v1.24.0 RYU 2026-12-01: words with two meanings show the one THIS sentence uses (NSENSE rules read the Korean line, b = text before the word, a = after, lo = whole line) */
+const NSENSE={};const nmean=(t,lo,ko)=>{const r=NSENSE[t];if(r&&ko!==undefined){const i=lo.indexOf(t),b=i<0?"":lo.slice(0,i),a=i<0?"":lo.slice(i+t.length);for(const [f,m] of r){if(typeof f==="function"?f(ko,b,a,lo):f.test(ko))return m}}return NDICT[t]};
 /* ※ notes: the known words of a sentence (SWAHILI Lang notesOf); app.js notesOf calls this instead of its Lao/Thai splitter */
 function LWORDS(lo,w,seen,out){const hw=(w||"").replace(/[…?!]/g,"").trim().toLowerCase().replace(/’/g,"'");const hws=new Set(hw.split(/\s+/));
   const ws=(lo.toLowerCase().replace(/’/g,"'").match(/[a-z][a-z'\-]*/g)||[]).map(x=>x.replace(/[-']+$/,""));
@@ -13,3 +14,5 @@ const LHL=(text,w)=>{const e=esc(text);if(!w)return e;const k=esc(w.replace(/[�
 /* SWAHILI Lang v1.8 moved bundles (IDMAP1, P4-F): moves saved progress once (sw-idv), same as SWAHILI Lang did */
 function LMIGRATE(store){let known=store.get("sw-known",{});const saved=store.get("sw-sel",{});/* v1.8: 동사짝·예절 (P4-F) bundles moved; learned marks and the last place follow */const IDMAP1={"4-06-01":"4-05-12","4-06-02":"4-05-13","4-06-03":"6-03-06","4-06-04":"6-03-07","4-06-05":"6-03-08","6-03-06":"6-03-09","4-06-06":"1-01-08","4-06-07":"1-01-09"};if(store.get("sw-idv",0)<1){const k2={};for(const k in known){const m=/^(\d-\d{2}-\d{2})::/.exec(k);k2[m&&IDMAP1[m[1]]?IDMAP1[m[1]]+k.slice(m[1].length):k]=known[k]}known=k2;store.set("sw-known",known);const SB={"4-05":"P4-A","6-03":"P2-C","1-01":"P5-K"};const cb=saved.bun&&saved.bun["P4-F"],cn=cb&&IDMAP1[cb];if(saved.bun){const nb={};for(const k in saved.bun){const v=saved.bun[k],n=IDMAP1[v];if(!n){nb[k]=v;continue}nb[SB[n.slice(0,4)]]=n}saved.bun=nb}if(saved.sub==="P4-F"){saved.sub=cn?SB[cn.slice(0,4)]:"P4-A";saved.part=saved.sub.slice(0,2)}if(saved.lastSub&&saved.lastSub.P4==="P4-F")saved.lastSub.P4="P4-A";store.set("sw-sel",saved);store.set("sw-idv",1)}
 return {known,saved}}
+/* v1.24.0 RYU 2026-12-01: note meanings that must follow the sentence */
+Object.assign(NSENSE,{kaa:[[k=>/^게[.!?]?$/.test(k.trim()),"게"],[/그늘에 있|조용히 있|머물|있어/,"있다·머물다"]],ndege:[[/새/,"새"]],paka:[[/바르|발라|색칠|칠해/,"바르다·칠하다"]],kulia:[[/울/,"울다"]],chungu:[[/쓰|써요/,"쓰다(맛)"]],mzima:[[/통째|덩이/,"통째"]],simba:[[/팀|축구|골/,"심바(축구팀)"]],mwepesi:[[/재빠|빨라|빠른/,"재빠른"]],zito:[[/두꺼/,"두꺼운"]],umeme:[[/번개/,"번개"]],mzee:[[/오래된|늙은/,"오래된·늙은"]],mgonjwa:[[/아픈/,"아픈"]],neema:[[/은혜/,"은혜"]],rahisi:[[/쉬워|쉽/,"쉬운"]],jana:[[/작년/,"지난(해)"]],mkono:[[/팔/,"팔·손"]],mikono:[[/팔|반팔/,"팔·소매"]],zawadi:[[/상을/,"상"]],kufuta:[[/취소/,"취소하다"]],ngoma:[[/춤/,"춤·북"]],karibu:[[/천만에/,"천만에요"]]});
