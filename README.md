@@ -54,7 +54,7 @@ lang/mn/                  몽골어 (옛 앱 없이 SpeakWorld에서 새로 만�
 tools/mn/                 몽골어 꾸러미: src/(p5a~f 기초회화 … p1 발음구별, p8.html 몽골, pics.txt 사진 출처, titles.txt 제목) → node tools/mn/build.js → lang/mn/data.js.
                           rd.js 키릴→한글 독음 규칙(긴 모음은 한 번, 끝 짧은 모음 생략, EXC 목록), voice.js plan/index + tools/vi/tts.py 음성 만들기
 lang/en/                  영어 (해외봉사·여행에서 통하는 영어, 2026-12-01): data.js는 tools/en/build.js가 tools/en/src/에서 만듦(손으로 고치지 않기),
-                          121묶음 668낱말 1,928문장, 음성 Edge TTS en-US Ava(여)·Andrew(남) + 한국어 SunHi(tools/en/voice.js plan → tools/vi/tts.py → voice.js index),
+                          121묶음 668낱말 2,550문장(낱말마다 예문 3개, 실생활 예문은 tools/en/src/ex3.txt), 음성 Edge TTS en-US Ava(여)·Andrew(남) + 한국어 SunHi(tools/en/voice.js plan → tools/vi/tts.py → voice.js index),
                           독음 tools/en/rd.js(CMU 발음사전 tools/en/cmu.json → 한글, 사전에 없거나 어색한 말은 EXC), lang.js는 -s·-ed·-ing·불규칙형으로 낱말 찾기,
                           header*.svg 배너(tools/en/header.js: 열대 바다·비행기·학교), 영어권 탭(P8)은 필리핀·동아프리카·남아시아·태평양(미국·영국 아님, RYU),
                           사진은 img/en/(위키미디어 공용, tools/en/src/pics.txt), 도움말 캡처는 img/help/en/. 언어 목록에서 스페인어 바로 앞.

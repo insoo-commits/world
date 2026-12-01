@@ -39,7 +39,7 @@ window.LANG = {
     x: { hello: "Hello! 헬로!", losub: "영어, 주제별로 공부하기",
       lead: "필리핀, 동아프리카, 남아시아처럼 영어로 통하는 곳에서 해외봉사·여행할 때 바로 쓰는 영어를 공항·숙소·식당·병원·봉사활동까지 주제별 묶음으로 배워요. 미국식 여자·남자 목소리와 한글 독음, 한국어 뜻이 함께 나오고, 영어권 나라 이야기도 담았어요.",
       voiceN: "영어 → 한국어 뜻 → 영어", learn: "영어 공부", live: "영어권과 도움말",
-      dlvd: "영어 + 한국어 뜻 음성, 약 22MB. 와이파이에서 받으세요.", foot: "영어를 배우는 모든 분께 무료로." },
+      dlvd: "영어 + 한국어 뜻 음성, 약 28MB. 와이파이에서 받으세요.", foot: "영어를 배우는 모든 분께 무료로." },
     nat: { s1: "Settings", s2: "How to Study", inside: "What's Inside", it: "Install the App", pass: "My Study" },   /* small labels in English */
     sample: ["Hello, good morning! I'm Grace.", "헬로, 굿 모닝! 아임 그레이스.", "안녕하세요, 좋은 아침이에요! 저는 그레이스예요."],   /* 들어 보기: the first dialog line of 1-01-01 with its clip */
     pics: { phone: "img/en/jeepney.jpg", pad: "img/en/victoriafalls.jpg", pc: "img/en/navala.jpg", inst: "img/en/makola.jpg",
