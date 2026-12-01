@@ -30,7 +30,7 @@ async function shot(p, name, sfx, clip, maxH){ await p.waitForTimeout(500); if (
       L.setItem(X + "wrong", JSON.stringify(s.wrong)); L.setItem(X + "star", JSON.stringify(s.star)); L.setItem(X + "pref", JSON.stringify({theme: s.theme, fz: 1})); L.setItem(X + "survey", JSON.stringify({later: "2999-01-01"})); L.setItem(X + "snap", "null"); } catch (e) {} }, seed);
     const p = await c.newPage(); p.on("pageerror", e => console.log("ERR", e.message));
     await p.goto(URL); await p.waitForTimeout(3000);
-    await p.addStyleTag({content: "#kbinfo,kbd.kc,#audwait,.stick{display:none!important}"});
+    await p.addStyleTag({content: "#kbinfo,kbd.kc,#audwait,.stick,#edge{display:none!important}"});
     await shot(p, "mine", sfx, await rect(p, "#mine"));
     await badge(p, [["#groups .group[aria-pressed=true]", "1", -4, -6], ["#subs .sub[aria-selected=true]", "2", -4, -6]]);
     await shot(p, "menu", sfx, await rect(p, ".menubox"));

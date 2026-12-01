@@ -26,7 +26,7 @@ window.LANG = {
   noteAlways: null,
   frontRd: true,                    /* word cards show the reading on the front too */
   swatchB: null,
-  poster: "img/poster.webp?v=10",        /* SpeakWorld poster (all languages) */
+  poster: "img/poster.webp?v=11",        /* SpeakWorld poster (all languages) */
   helpimg: "img/help/ne/",          /* help screenshots (tools/help_shots.js ne) */
   mascot: '헤드폰을 쓴 말풍선 친구가 네팔어 공부를 함께해요. 안녕, Hello처럼 여러 나라 말로 인사하는 SpeakWorld의 친구예요.',
   intro: {
