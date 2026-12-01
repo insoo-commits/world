@@ -382,5 +382,8 @@ document.addEventListener("keydown", ev => { if (!box) return; if (ev.key === "E
 let st = null; try { st = sessionStorage.getItem("pl-intro"); } catch (e) {}
 if (st === "open" || (location.hash.length <= 1 && st !== "closed")) open();
 document.documentElement.classList.remove("introwait");   // index.html hid the page only for the intro
+/* RYU 2026-12-01: the language-change wait screen (#boot.sww, index.html) fades away over the intro */
+(function(){ const b = document.getElementById("boot"); document.documentElement.classList.remove("swwait"); if (!b || !b.classList.contains("sww")) return;
+  requestAnimationFrame(() => { b.classList.add("out"); setTimeout(() => b.remove(), 400); }); })();
 window.PL_INTRO = open;
 })();
