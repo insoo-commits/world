@@ -159,7 +159,7 @@ function detectChip(dev){ const name = {phone:{ios:"iPhone · Safari",android:"A
 function downloads(dev){ const ios = (dev === "phone" && os.phone === "ios") || (dev === "pad" && os.pad === "ipad") || (dev === "pc" && os.pc === "safari");
   const hasAudio = !WORLD && !!document.querySelector(".dlp a.dla");
   return `<div class="dls">
-   <div class="dl"><span class="ic"><img src="icon-192.png" alt=""></span><span class="tx"><b>${esc(x.dla)}</b><small>${esc(x.dlad)}</small></span>${standalone ? '<span class="go ok">✓ 설치됨</span>' : `<button type="button" class="go y" data-act="${ios ? "how" : "install"}">${esc(ios ? x.seehow : x.inst)}</button>`}</div>
+   <div class="dl"><span class="ic"><img src="icon-192.png" alt=""></span><span class="tx"><b>${esc(x.dla)}</b><small>${esc(x.dlad)}</small></span>${standalone ? '<span class="go ok">✓ 설치됨</span>' : `<button type="button" class="go y" data-act="${ios ? "how" : "install"}">${esc(x.inst)}</button>`}</div>
    ${hasAudio ? `<div class="dl"><span class="ic">${ICON.audio}</span><span class="tx"><b>${esc(x.dlv)}</b><small>${esc(x.dlvd)}</small><small class="dlmsg" data-dlmsg></small></span><button type="button" class="go" data-act="audio">${esc(x.save)}</button></div>` : ""}
    ${LANG.poster && !WORLD ? `<div class="dl"><span class="ic"><img class="pst" src="${LANG.poster}" alt=""></span><span class="tx"><b>${esc(x.dlp)}</b><small>${esc(x.dlpd)}</small></span><a class="go" href="${LANG.poster}" download="SpeakWorld-poster.webp">${esc(x.dl)}</a></div>` : ""}
   </div>`; }
@@ -337,6 +337,10 @@ async function sample(){
   }
   if (RUN === me){ playing = false; sBtn(); }
 }
+/* RYU 2026-12-01: 방법 보기 seemed to do nothing on phones (the steps sit right above the button, so "scroll to centre" did not move);
+   the guide now comes to the top of the screen and its steps light up once */
+function showHow(){ const s = box && box.querySelector(".steps"); if (!s) return; const t = s.parentElement.querySelector(".otabs") || s;
+  t.scrollIntoView({behavior: "smooth", block: "start"}); s.classList.remove("flash"); void s.offsetWidth; s.classList.add("flash"); }
 function toast(msg){ if (!box) return; const el = document.createElement("div"); el.className = "toast"; el.textContent = msg; box.appendChild(el); setTimeout(() => el.remove(), 2200); }
 /* the app's own "음성 mp3 내려받기" link does the work; its progress text is copied here */
 function mirrorDl(){ const src = document.querySelector(".dlp .dls"), dst = box && box.querySelector("[data-dlmsg]"); if (src && dst) dst.textContent = src.textContent; }
@@ -365,9 +369,9 @@ document.addEventListener("click", ev => {
   else if (a === "vclose") vidClose();
   else if (a === "sample") sample();
   else if (a === "copy"){ const done = () => toast(x.copied); try { navigator.clipboard.writeText("https://" + URL_APP + "/").then(done, done); } catch (e) { done(); } }
-  else if (a === "install"){ if (bip){ bip.prompt(); bip.userChoice.then(() => { bip = null; }, () => {}); } else { const el = box.querySelector(".steps"); if (el) el.scrollIntoView({behavior: "smooth", block: "center"}); } }
+  else if (a === "install"){ if (bip){ bip.prompt(); bip.userChoice.then(() => { bip = null; }, () => {}); } else showHow(); }
   else if (a === "audio"){ const d = document.querySelector(".dlp a.dla"); if (d) d.click(); }
-  else if (a === "how"){ const el = box.querySelector(".steps"); if (el) el.scrollIntoView({behavior: "smooth", block: "center"}); }
+  else if (a === "how") showHow();
 });
 /* volume (RYU 2026-11-27): the slider row and its handler are the shared part core/vol.js (window.AVOL.row) */
 document.addEventListener("input", ev => { if (box && ev.target.matches("#intro .lq")){ const q = ev.target.value.trim().toLowerCase(); box.querySelectorAll("#ilangs .lrow").forEach(r => { r.hidden = !!q && r.dataset.q.indexOf(q) < 0; }); } });
