@@ -497,3 +497,10 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro.D:not(.w) .hgrid>.copy>.stats{justify-self:stretch;max-width:520px}
 #intro.D.w .passwrap>.langs .llist.dense{gap:5px;max-height:520px}
 #intro.D.w .passwrap>.langs .llist.dense .lrow{min-height:36px;padding-block:2px}
+/* RYU 2026-12-01: install box buttons (설치/저장/받기) and 주소 복사 (복사) all one width and one size, portrait as landscape;
+   방법 보기 now brings the steps up and lights them once */
+#intro .dl .go,#intro .addr button{width:64px;min-width:0;flex:none;box-sizing:border-box;padding:9px 0;border-radius:10px;font-size:.82em;font-weight:700;text-align:center;font-family:var(--ko)}
+#intro .otabs,#intro .steps{scroll-margin-top:72px}
+#intro .steps.flash{border-radius:12px;animation:hflash 1.8s ease-in-out}
+@keyframes hflash{0%,100%{outline:2.5px solid transparent;outline-offset:6px}25%,65%{outline:2.5px solid var(--red);outline-offset:6px}}
+#intro .addr{padding-right:14px}#intro .addr button{font-size:.911em}/* the row's text is .9em: 복사 the same size as 설치, its right edge under theirs */
