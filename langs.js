@@ -33,7 +33,7 @@ var LANGS = [
     title:"Kiswahili", ph:"스와힐리어, 독음, 뜻으로 검색 (예: maji, 마지, 물)", hd:"lang/sw/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'},
   {code:"rw", store:"rw-", ko:"르완다어", native:"Ikinyarwanda", tile:"Rw", greet:"Muraho", b:"322", w:"1,630", mb:"64", c:"#0E6E9E", s:"#E0EEF5", f:"var(--display,'Space Grotesk')", ready:1,
     title:"Kinyarwanda", ph:"르완다어, 독음, 뜻으로 검색 (예: amazi, 아마지, 물)", hd:"lang/rw/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'},
-  {code:"en", store:"en-", ko:"영어", native:"English", tile:"En", greet:"Hello", b:"121", w:"668", mb:"22", c:"#B02A30", s:"#F7E3E4", f:"var(--display,'Space Grotesk')", ready:1,
+  {code:"en", store:"en-", ko:"영어", native:"English", tile:"En", greet:"Hello", b:"121", w:"668", mb:"28", c:"#B02A30", s:"#F7E3E4", f:"var(--display,'Space Grotesk')", ready:1,
     title:"English", ph:"영어, 독음, 뜻으로 검색 (예: water, 워터, 물)", hd:"lang/en/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'},
   {code:"es", store:"es-", ko:"스페인어", native:"Español", tile:"Es", greet:"Hola", b:"113", w:"642", mb:"21", c:"#4E7A1E", s:"#E9F1DE", f:"var(--display,'Space Grotesk')", ready:1,
     title:"Español", ph:"스페인어, 독음, 뜻으로 검색 (예: agua, 아구아, 물)", hd:"lang/es/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'}

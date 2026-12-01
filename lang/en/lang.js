@@ -6,7 +6,7 @@
 function rep(t){return t}
 const nmean=(t,lo,ko)=>NDICT[t];
 const EN_W=/[a-z]+(?:'[a-z]+)?/g;
-const EN_IRR={went:"go",goes:"go",gone:"go",ate:"eat",had:"have",has:"have",saw:"see",came:"come",took:"take",got:"get",bought:"buy",slept:"sleep",lost:"lose",gave:"give",
+const EN_IRR={went:"go",taught:"teach",lent:"lend",bit:"bite",goes:"go",gone:"go",ate:"eat",had:"have",has:"have",saw:"see",came:"come",took:"take",got:"get",bought:"buy",slept:"sleep",lost:"lose",gave:"give",
   made:"make",did:"do",does:"do",said:"say",told:"tell",spoke:"speak",brought:"bring",found:"find",left:"leave",held:"hold",fell:"fall",paid:"pay",felt:"feel",met:"meet",
   children:"child",kids:"kid",men:"man",women:"woman",people:"person",better:"good",best:"good",bigger:"big",was:"be",were:"be",is:"be",are:"be",am:"be"};
 /* the base forms a sentence word may come from: itself, its irregular base, and the word without -s/-es/-ies/-ed/-ing/-'s */
