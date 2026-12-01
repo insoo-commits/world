@@ -497,6 +497,17 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro.D:not(.w) .hgrid>.copy>.stats{justify-self:stretch;max-width:520px}
 #intro.D.w .passwrap>.langs .llist.dense{gap:5px;max-height:520px}
 #intro.D.w .passwrap>.langs .llist.dense .lrow{min-height:36px;padding-block:2px}
+/* RYU 2026-12-01 (12 languages): on the iPad the language card and the card beside it (나의 학습 설정, or 공부 방법 on the world screen)
+   share the same top and bottom line. Both cards stretch to the taller one; the list shows every language and fills the card,
+   the settings card spreads its rows and keeps its note at the bottom (= the PC rules above). */
+#intro.T .duo,#intro.T .wduo{align-items:stretch}
+#intro.T .duo>.langs,#intro.T .wduo>.langs{display:flex;flex-direction:column;gap:8px;min-height:0}
+#intro.T .duo>.langs .llist,#intro.T .wduo>.langs .llist{flex:1 1 auto;max-height:none;align-content:start}
+#intro.T .duo>.pass{display:flex;flex-direction:column}
+#intro.T .duo>.pass>.passbody{flex:1 1 auto;align-content:space-evenly}
+#intro.T .wduo>.lcard:not(.langs){grid-template-rows:auto 1fr auto 1fr;align-content:stretch}#intro.T .wduo>.lcard:not(.langs)>*{align-self:stretch}
+#intro.T .wduo .how3>.hstep,#intro.T .wduo .uses>.use{align-content:center;justify-content:center}#intro.T .wduo .how3,#intro.T .wduo .uses{align-items:stretch}
+#intro.T .duo>.langs .llist{align-content:space-between}
 /* RYU 2026-12-01: install box buttons (설치/저장/받기) and 주소 복사 (복사) all one width and one size, portrait as landscape;
    방법 보기 now brings the steps up and lights them once */
 #intro .dl .go,#intro .addr button{width:64px;min-width:0;flex:none;box-sizing:border-box;padding:9px 0;border-radius:10px;font-size:.82em;font-weight:700;text-align:center;font-family:var(--ko)}

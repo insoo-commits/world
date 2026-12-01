@@ -1,0 +1,108 @@
+# P1 발음구별: 한국 사람이 헷갈리기 쉬운 영어 소리
+@ 7-01-01 | r과 l | 한글로는 둘 다 ㄹ이지만 영어에서는 뜻이 달라요. r은 혀끝이 입천장에 닿지 않고, l은 혀끝을 윗니 뒤에 붙여요.
+w rice | 쌀, 밥 · r: 혀를 말아 | 밥
+e N | Can I have more rice? | 밥 좀 더 주실래요?
+e N | We eat rice every day. | 우리는 매일 밥을 먹어요.
+w lice | 이 (머리에 사는 벌레) · l: 혀끝을 붙여 | 머릿니
+e N | Some kids have head lice. | 머릿니가 있는 아이들이 있어요.
+e N | Check the kids for lice. | 아이들 머릿니를 살펴봐요.
+w right | 오른쪽, 맞는 · r | 오른쪽
+e N | Turn right here. | 여기서 오른쪽으로 도세요.
+e N | That's right! | 맞아요!
+w light | 빛, 불, 가벼운 · l | 불
+e N | Turn on the light. | 불 켜요.
+e N | This bag is light. | 이 가방은 가벼워요.
+p rice | lice
+p right | light
+t • r은 '우' 하듯 입술을 조금 내밀고 혀를 뒤로 말아요. l은 '을라'처럼 혀끝을 윗니 뒤에 꼭 붙여요.
+t • 틀리게 말해도 앞뒤 말 때문에 대부분 알아들어요. 그래도 rice(밥)와 lice(머릿니)는 꼭 구별해요.
+
+@ 7-01-02 | f와 p | 한글로는 둘 다 ㅍ이지만 f는 윗니를 아랫입술에 대고 바람을 내보내는 소리예요.
+w fork | 포크 · f | 포크
+e N | Can I have a fork, please? | 포크 하나 주실래요?
+e N | I eat with a fork and spoon. | 저는 포크와 숟가락으로 먹어요.
+w pork | 돼지고기 · p | 돼지고기
+e N | I don't eat pork. | 저는 돼지고기를 안 먹어요.
+e N | Is this pork or chicken? | 이거 돼지고기예요, 닭고기예요?
+w coffee | 커피 · f | 커피
+e N | One coffee, please. | 커피 한 잔 주세요.
+e N | Let's have coffee. | 커피 마셔요.
+w copy | 복사, 복사하다 · p | 복사
+e N | Can I get a copy of this? | 이거 복사본 받을 수 있어요?
+e N | Make a copy of your passport. | 여권 복사본을 만들어 둬요.
+p fork | pork
+p coffee | copy
+t • f, v는 윗니를 아랫입술에 살짝 대요. p, b는 두 입술을 붙였다 떼요.
+t • 식당에서 fork(포크)와 pork(돼지고기)를 헷갈리면 엉뚱한 것이 나올 수 있어요.
+
+@ 7-01-03 | b와 v | 한글로는 둘 다 ㅂ이에요. v는 f처럼 윗니를 아랫입술에 대고 목소리를 내요.
+w best | 가장 좋은 · b | 최고
+e N | You're the best! | 당신이 최고예요!
+e N | This is the best day. | 최고의 날이에요.
+w vest | 조끼 · v | 조끼
+e N | Wear a safety vest. | 안전 조끼를 입어요.
+e N | Our team wears blue vests. | 우리 팀은 파란 조끼를 입어요.
+w berry | 산딸기 같은 열매 · b | 열매
+e N | These berries are sweet. | 이 열매는 달아요.
+e N | Don't eat the wild berries. | 산열매는 먹지 마세요.
+w very | 아주 · v | 아주
+e N | Thank you very much. | 정말 고마워요.
+e N | It's very hot today. | 오늘 아주 더워요.
+p best | vest
+p berry | very
+t • very를 '베리'라고 하면 berry로 들려요. 윗니를 아랫입술에 살짝 대고 '브에리'처럼 해 봐요.
+t • v는 f와 같은 입 모양에 목소리만 더한 소리예요: fan(선풍기) – van(승합차).
+
+@ 7-01-04 | th와 s | th는 혀끝을 윗니 사이에 살짝 내밀고 내는 소리예요. 한글로 쓰면 ㅅ·ㄷ·ㅆ과 비슷해져서 헷갈려요.
+w think | 생각하다 · th | 생각해요
+e N | I think so. | 그런 것 같아요.
+e N | What do you think? | 어떻게 생각해요?
+w sink | 개수대, 가라앉다 · s | 개수대
+e N | Put the dishes in the sink. | 그릇은 개수대에 넣어요.
+e N | The sink is blocked. | 개수대가 막혔어요.
+w three | 셋, 3 · th | 3
+e N | Three tickets, please. | 표 세 장 주세요.
+e N | We stay for three nights. | 3박 해요.
+w tree | 나무 · t | 나무
+e N | Let's sit under the tree. | 나무 아래 앉아요.
+e N | We planted a tree at the school. | 학교에 나무를 심었어요.
+p think | sink
+p three | tree
+t • th는 혀를 이 사이로 살짝 내밀어요. 거울을 보며 혀끝이 보이는지 확인해요.
+t • thank you도 '땡큐'보다 혀를 내밀어 'th-ank you'라고 하면 더 자연스러워요.
+
+@ 7-01-05 | 짧은 소리·긴 소리 | ship과 sheep처럼 모음 길이와 입 모양이 다르면 다른 낱말이에요. 한글로는 같아 보여도 소리로 구별해요.
+w ship | 배 · 짧은 '이' | 배
+e N | The ship leaves at noon. | 배는 정오에 떠나요.
+e N | We took a ship to the island. | 우리는 배를 타고 섬에 갔어요.
+w sheep | 양 · 긴 '이-' | 양
+e N | The farmer has ten sheep. | 그 농부는 양이 열 마리예요.
+e N | Look at the sheep! | 양 좀 봐요!
+w live | 살다 · 짧은 '이' | 살아요
+e N | Where do you live? | 어디 살아요?
+e N | I live in Seoul. | 서울에 살아요.
+w leave | 떠나다 · 긴 '이-' | 떠나요
+e N | When do you leave? | 언제 떠나요?
+e N | The bus leaves at six. | 버스는 6시에 떠나요.
+p ship | sheep
+p live | leave
+t • 짧은 i는 힘을 빼고 '에'에 가까운 짧은 '이', 긴 ee는 입을 옆으로 당겨 '이-'라고 길게 내요.
+t • full(가득 찬)–fool(바보), pull(당기다)–pool(수영장)도 같은 짝이에요.
+
+@ 7-01-06 | 13과 30 | -teen과 -ty는 숫자가 세 배나 달라요. 어디를 세게 읽는지 들으면 구별할 수 있어요.
+w thirteen | 13 · thir-TEEN, 뒤를 세게 | 13
+e N | It's thirteen dollars. | 13달러예요.
+e N | Gate thirteen. | 13번 게이트예요.
+w thirty | 30 · THIR-ty, 앞을 세게 | 30
+e N | It's thirty dollars. | 30달러예요.
+e N | Wait thirty minutes. | 30분 기다려요.
+w fifteen | 15 · fif-TEEN | 15
+e N | Fifteen people are coming. | 열다섯 명이 와요.
+e N | The bus comes in fifteen minutes. | 버스가 15분 뒤에 와요.
+w fifty | 50 · FIF-ty | 50
+e N | It costs fifty pesos. | 50페소예요.
+e N | My father is fifty. | 우리 아버지는 쉰 살이에요.
+p thirteen | thirty
+p fifteen | fifty
+t • 헷갈리면 숫자를 하나씩 다시 물어요: One-three or three-zero?(1-3이요, 3-0이요?)
+t • 값을 말할 때 특히 조심해요. 휴대폰 계산기나 손가락으로 확인하면 확실해요.
