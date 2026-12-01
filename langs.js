@@ -80,7 +80,7 @@ function waitDark(c){ try { var p = JSON.parse(localStorage.getItem(by[c].store 
 /* first = on the old page (the tip is not used up yet; the restarted page shows the same one and moves on) */
 function waitHTML(c, first){ var l = by[c], e = function(x){ return String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }, n = tipNo();
   if (!first) try { localStorage.setItem("speakworld-tip", n + 1); } catch (x) {}
-  var f = l.fl ? ' style="font-family:' + e(l.fl).replace(/"/g, "'") + '"' : "";
+  var f = l.fl ? ' style="font-family:\'SW Names\',' + e(l.fl).replace(/"/g, "'") + '"' : ""; /* SW Names: the small name font (index.html), no wait for the full font */
   return '<div class="sww-mark" aria-hidden="true"' + f + '>' + e(l.tile) + '</div><div class="sww-c"><div class="sww-hi"><img src="img/ele/main.webp" alt="" width="96" height="104"><span class="sww-bub"' + f + '>' + e(l.greet) + '</span></div>' +
     '<div class="sww-nm"><b' + f + '>' + e(l.native) + '</b> · ' + e(l.ko) + '</div><div class="sww-bar"><i></i></div><div class="sww-msg">' + e(l.ko) + ' 단어 불러오는 중… <span id="bootsec"></span></div></div>' +
     '<div class="sww-tip"><b>알아두면 좋아요</b>' + e(TIPS[n]) + '</div>'; }
