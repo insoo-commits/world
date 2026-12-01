@@ -1006,7 +1006,7 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
     {/* v4.4 RYU: 한국어배우기처럼 도움말에 "통계·의견" 소분류 */const sc={id:"PH-C",name:"통계·의견",b:[HP+"-03-01",HP+"-03-02"],part:"PH",code:HP+"-"+String(ph.subs.length+1).padStart(2,"0")};ph.subs.push(sc);SUBS[sc.id]=sc;/* v4.30 RYU: 새로고침해도 통계·의견 화면 그대로 (이 소분류는 S보다 늦게 생겨서 첫 메뉴로 돌아갔음) */if(saved.part==="PH"&&saved.sub===sc.id&&S.sub!==sc.id){S.part="PH";S.sub=sc.id;S.lastSub.PH=sc.id;try{render()}catch(_){}}}Object.assign(BLAB,{[HP+"-03-01"]:["사용 통계",""],[HP+"-03-02"]:["의견 보내기 (설문)",""]})}}
 
 /* ---------- 내 학습 카드 ---------- */
-{const sr=document.querySelector(".search");if(sr&&!document.getElementById("mine")){sr.insertAdjacentHTML("afterend",`<div class="mine" id="mine"></div><div id="svbox"></div>`)}
+{const sr=document.querySelector("#app>header")||document.querySelector(".search");if(sr&&!document.getElementById("mine")){sr.insertAdjacentHTML("afterend",`<div class="mine" id="mine"></div><div id="svbox"></div>`)}
  const hd=document.querySelector("#app header");if(hd&&!hd.querySelector(".elehd"))hd.insertAdjacentHTML("beforeend",`<img class="elehd" src="img/ele/main.webp" width="268" height="290" alt="">`)}
 function track(id){if(!id||!B[id])return;/* v4.13: 도움말·라오스 같은 읽을거리도 통계에는 보냄 (phasaKAO처럼), 내 진도에는 넣지 않음 */if(B[id].info){ST.lesson(id);return}ST.lesson(id,rec)}
 /* v4.51: 10초 넘게 본 묶음만 내 학습 기록에 (ST.lesson이 부름) */
