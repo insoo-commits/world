@@ -1054,14 +1054,12 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||
 const _renderAutoQuiz=renderAutoQuiz;renderAutoQuiz=function(){const Q=S.quiz;
   if(!Q||!Q.qs||!Q.qs.length||Q.i<Q.qs.length||!!Q.rev!==(S.qkind==="rev"))return _renderAutoQuiz();
   const N=Q.qs.length,R=Q.score,pct=N?Math.round(100*R/N):0,wrong=Q.qs.filter(q=>q.got===false);
-  if(!Q.logged){Q.logged=1;TD=MINE.quiz(TD,t=>({d:t,s:{},q:0}));store.set(LK+"td",TD);/* 오늘 퀴즈 수 = 끝낸 퀴즈 모두, 복습·틀린 것만 다시도 (JeyCampus 방식, RYU 2026-11-28 v4.50) */if(!Q.rev&&!Q.again)ST.log("quiz",curBun(),R,N);setTimeout(drawMine,0)}
+  if(!Q.logged){Q.logged=1;TD=MINE.quiz(TD,t=>({d:t,s:{},q:0}));store.set(LK+"td",TD);/* 오늘 퀴즈 수 = 끝낸 퀴즈 모두, 복습도 (JeyCampus 방식, RYU 2026-11-28 v4.50) */if(!Q.rev&&!Q.again)ST.log("quiz",curBun(),R,N);setTimeout(drawMine,0)}
   const C=2*Math.PI*52,msg=pct===100?"완벽해요!":pct>=80?"잘했어요!":pct>=50?"좋아요, 조금만 더!":"다시 해 봐요.";
   const wq=q=>{const i=(q.key||"").indexOf("::"),bid=i>0?q.key.slice(0,i):"",w=bid&&B[bid]?B[bid].w.find(w=>w[0]===q.key.slice(i+2)):null;return w?[w[0],w[2],w[3]]:[q.answer,"",""]};
   return `${Q.rev?`<p class="qrev">오답·별표 복습 · 남은 단어 ${revKeys().length}개</p>`:""}<div class="qend"><div class="qringw"><svg viewBox="0 0 120 120" class="qring"><circle cx="60" cy="60" r="52" class="qr0"/><circle cx="60" cy="60" r="52" class="qr1${pct>=80?" hi":pct<50?" lo":""}" stroke-dasharray="${C*pct/100} ${C}" transform="rotate(-90 60 60)"/></svg><div class="qrt"><b>${pct}%</b><span>${R} / ${N}</span></div></div><p class="qmsg">${msg}</p>${ele(pct>=80?"happy":pct>=50?"think":"try","qele")}</div>`+
    (wrong.length?`<div class="qwrong"><h3>다시 볼 단어</h3>${wrong.map(q=>{const w=wq(q);return `<div class="qw"><span class="lo">${esc(w[0])}</span><span class="r">${esc(w[1])}</span><b>${esc(w[2])}</b></div>`}).join("")}</div>`:"")+
-   `<div class="row qbtns">${wrong.length&&wrong.length<N?`<button class="primary" type="button" data-qagain="1">틀린 것만 다시</button>`:""}<button class="${wrong.length&&wrong.length<N?"ghost":"primary"}" id="retry" type="button">새 문제 풀기</button></div>`};
-document.addEventListener("click",e=>{const t=e.target.closest("[data-qagain]");if(!t||!S.quiz)return;e.stopPropagation();if(P.active)stopPlay();const Q=S.quiz;
-  S.quiz={qs:Q.qs.filter(q=>q.got===false).map(q=>Object.assign({},q,{got:null,opts:shuffle(q.opts)})),i:0,score:0,picked:null,rev:Q.rev,again:1};render()},true);
+   `<div class="row qbtns"><button class="primary" id="retry" type="button">새 문제 풀기</button></div>`};/* v1.17.1 RYU 2026-12-01: 틀린 것만 다시 removed */
 /* 오답 노트: 복습 탭 위에 단어 목록 (틀린 단어 + ☆), 하나씩 지울 수 있음 */
 const _renderQuiz=renderQuiz;renderQuiz=function(){const html=_renderQuiz();if(S.qkind!=="rev")return html;const ks=revKeys();if(!ks.length)return html;
   const rows=ks.map(k=>{const i=k.indexOf("::"),bid=k.slice(0,i),w=B[bid].w.find(w=>w[0]===k.slice(i+2));return `<li><span class="lo">${esc(w[0])}</span><span class="r">${esc(w[2])}</span><span class="m">${esc(w[3])}</span><span class="src">${WRONG[k]?"틀림":""}${WRONG[k]&&STAR[k]?" · ":""}${STAR[k]?"★":""}</span><button type="button" class="wbgo" data-goto="${bid}" title="${esc(bname(bid))}">${bid}</button><button type="button" class="wbdel" data-wbdel="${esc(k)}" aria-label="목록에서 빼기">✕</button></li>`}).join("");
@@ -1143,7 +1141,7 @@ const _render40=render;render=function(){_render40();if(!S.q.trim()){const b=cur
 
 /* ===== v4.6 RYU 2026-11-26: 도움말 쪽 디자인 = 영역별 카드 묶음 + 화면 캡처 (KoJey 방식, img/help, tools/help_shots.js) ===== */
 const HELPSHOTS={"처음 시작하기":[["menu","① 대분류 ② 소분류"],["band","③ 묶음 이름 칸 ④ 팁 버튼(폰)"]],
- "예문보기·단어공부·확인퀴즈":[["dlg","예문보기"],["cards","단어공부 카드"],["quizres","퀴즈 결과"],["wbook","오답 노트"]],
+ "예문보기·단어공부·확인퀴즈":[["dlg","예문보기"],["cards","단어공부 카드"],["quizres","퀴즈 결과"]],
  "재생 방법":[["controls","공부 화면 고르기와 재생 버튼"]],
  "내 학습과 화면 설정":[["mine","내 학습 카드"],["prefs","화면·글자 크기 (맨 아래)"]]};
 function helpDeco(art,bid){if(!art||art.dataset.deco)return;art.dataset.deco="1";art.classList.add("hdeco");
