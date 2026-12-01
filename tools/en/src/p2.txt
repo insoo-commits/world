@@ -1,0 +1,96 @@
+# P2 단어가족: 뿌리 하나에서 넓어지는 말, 동사 + up·in·off 같은 짝(구동사)
+@ 6-01-01 | help 돕다 → 도우미, 도움이 되는 | help(돕다)에 -er, -ful을 붙이면 '돕는 사람', '도움이 되는'이 돼요.
+w help | 돕다, 도움 | 도와요
+e N | We are here to help. | 우리는 도우러 왔어요.
+e N | Thank you for your help. | 도와줘서 고마워요.
+w helper | 도우미, 돕는 사람 | 도우미
+e N | Who is the kitchen helper today? | 오늘 부엌 도우미가 누구예요?
+e N | You are a good helper. | 넌 훌륭한 도우미야.
+w helpful | 도움이 되는 | 도움이 돼요
+e N | That was very helpful. | 정말 도움이 됐어요.
+e N | The staff were very helpful. | 직원들이 많이 도와줬어요.
+w helpless | 어쩔 줄 모르는, 혼자서는 못 하는 | 어쩔 줄 모르는
+e N | I felt helpless without English. | 영어를 못 해서 어쩔 줄 몰랐어요.
+e N | The baby is helpless alone. | 아기는 혼자서는 아무것도 못 해요.
+t • -er = 하는 사람: teach-teacher, help-helper, drive-driver, farm-farmer, work-worker.
+t • -ful = 가득한(좋은 뜻), -less = 없는: helpful 도움이 되는 / helpless 어쩔 줄 모르는, useful 쓸모 있는 / useless 쓸모없는.
+
+@ 6-01-02 | teach 가르치다 → 선생님, 교육 | teach(가르치다)에서 teacher(선생님)가, educate(교육하다)에서 education(교육)이 나와요.
+w teach | 가르치다 | 가르쳐요
+e N | I teach English to children. | 저는 아이들에게 영어를 가르쳐요.
+e N | Can you teach me this game? | 이 놀이 가르쳐 줄래요?
+w teacher | 선생님 | 선생님
+e N | Thank you, teacher! | 고마워요, 선생님!
+e N | She is the best teacher. | 그분은 최고의 선생님이에요.
+w learn | 배우다 | 배워요
+e N | I want to learn your language. | 여기 말을 배우고 싶어요.
+e N | We learned a lot today. | 오늘 많이 배웠어요.
+w education | 교육 | 교육
+e N | Education is very important. | 교육은 아주 중요해요.
+e N | We support children's education. | 우리는 아이들의 교육을 도와요.
+t • 가르치다 teach ↔ 배우다 learn: I teach. The kids learn.
+t • -tion은 '~하는 일': educate-education, inform-information, donate-donation, celebrate-celebration.
+
+@ 6-01-03 | sick 아픈 → 병, 건강 | 아픈 것과 건강에 관한 말의 가족이에요. 병원과 의료봉사에서 자주 들어요.
+w sick | 아픈 | 아파요
+e N | I'm sick today. | 오늘 아파요.
+e N | Many kids are sick this week. | 이번 주에 아픈 아이들이 많아요.
+w sickness | 병, 아픔 | 병
+e N | Motion sickness is common on this road. | 이 길에서는 멀미가 흔해요.
+e N | I have motion sickness. | 멀미가 나요.
+w health | 건강 | 건강
+e N | Health is the most important thing. | 건강이 가장 중요해요.
+e N | We teach the kids about health. | 아이들에게 건강에 대해 가르쳐요.
+w healthy | 건강한 | 건강해요
+e N | Eat healthy food. | 건강한 음식을 먹어요.
+e N | The baby is healthy. | 아기는 건강해요.
+t • -ness는 '~함'이라는 이름씨를 만들어요: sick-sickness, kind-kindness, happy-happiness.
+t • -y는 '~한'이라는 꾸밈말을 만들어요: health-healthy, rain-rainy, sun-sunny, salt-salty.
+
+@ 6-01-04 | check 확인하다 → 체크인, 체크아웃 | check 하나에 in, out, up이 붙어 공항, 호텔, 병원에서 쓰는 말이 돼요.
+w check | 확인하다 | 확인해요
+e N | Let me check. | 확인해 볼게요.
+e N | Please check your bags. | 가방을 확인하세요.
+w check in | 체크인하다 | 체크인해요
+e N | We can check in at two. | 2시에 체크인할 수 있어요.
+e N | Did you check in online? | 온라인 체크인했어요?
+w check out | 체크아웃하다, 살펴보다 | 체크아웃해요
+e N | We check out tomorrow morning. | 내일 아침에 체크아웃해요.
+e N | Check out this view! | 이 경치 좀 봐요!
+w checkup | 건강 검진 | 검진
+e N | The kids get a free checkup today. | 오늘 아이들이 무료 검진을 받아요.
+e N | I need a checkup. | 검진을 받아야 해요.
+t • 동사 + in/out/up 짝(구동사)은 낱말 둘이 하나의 뜻이 돼요. 통째로 외워요.
+t • 호텔에서 체크아웃 시간은 check-out time, 공항 수속대는 check-in counter예요.
+
+@ 6-01-05 | turn on · turn off 켜다·끄다 | 동사에 on, off, up, down이 붙으면 뜻이 정해져요. 숙소와 교실에서 매일 써요.
+w turn on | 켜다 | 켜요
+e N | Turn on the light, please. | 불 좀 켜 주세요.
+e N | How do I turn on the fan? | 선풍기는 어떻게 켜요?
+w turn off | 끄다 | 꺼요
+e N | Turn off your phone, please. | 휴대폰 꺼 주세요.
+e N | Don't forget to turn off the water. | 물 잠그는 거 잊지 마요.
+w turn up | (소리를) 키우다 | 키워요
+e N | Turn up the music! | 음악 크게 틀어요!
+e N | Can you turn it up a little? | 소리 좀 키워 줄래요?
+w turn down | (소리를) 줄이다, 거절하다 | 줄여요
+e N | Please turn down the TV. | 텔레비전 소리 좀 줄여 주세요.
+e N | He turned down the offer. | 그는 제안을 거절했어요.
+t • 짝 말: on 켜다 ↔ off 끄다, up 키우다 ↔ down 줄이다.
+t • 물·가스를 잠그는 것도 turn off예요: Turn off the tap.(수도꼭지 잠가요)
+
+@ 6-01-06 | get + 말 | get은 다른 말과 붙어 '타다, 내리다, 일어나다, 나아지다'처럼 많은 뜻이 돼요. 여행에서 가장 바쁜 동사예요.
+w get on | (버스·기차에) 타다 | 타요
+e N | Get on the bus here. | 여기서 버스 타요.
+e N | We got on the wrong train. | 기차를 잘못 탔어요.
+w get off | 내리다 | 내려요
+e N | Get off at the next stop. | 다음 정류장에서 내려요.
+e N | Where did you get off? | 어디서 내렸어요?
+w get better | (몸이) 나아지다 | 나아져요
+e N | I hope you get better soon. | 빨리 나으세요.
+e N | I'm getting better. | 점점 나아지고 있어요.
+w get lost | 길을 잃다 | 길을 잃어요
+e N | Don't get lost! | 길 잃지 마요!
+e N | We got lost in the market. | 시장에서 길을 잃었어요.
+t • 큰 차(버스, 기차, 비행기)는 get on/off, 작은 차(택시, 승용차)는 get in/out of를 써요: get in the taxi.
+t • get + 상태 = '~하게 되다': get tired, get hungry, get married, get better.

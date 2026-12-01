@@ -22,7 +22,7 @@ window.LANG = {
   lead: "\\u0EC0-\\u0EC4",                           /* vowels written before the consonant: a headword is not cut after them */
   noteAlways: "ທຸ່ມ",                /* always gets a ※ note (night hours) */
   swatchB: ["1-11-05", "1-11-06"],  /* colour swatches on the word cards of these bundles (SWATCH in data.js) */
-  poster: "img/poster.webp?v=11",        /* A4 how-to poster (help page + intro download) */
+  poster: "img/poster.webp?v=12",        /* A4 how-to poster (help page + intro download) */
   helpimg: "img/help/",             /* help screenshots (tools/help_shots.js) */
   mascot: '헤드폰을 쓴 말풍선 친구가 라오스어 공부를 함께해요. 안녕, Hello처럼 여러 나라 말로 인사하는 SpeakWorld의 친구예요.',
   /* intro page (intro.js): the words and pictures of this language */

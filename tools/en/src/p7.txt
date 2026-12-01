@@ -1,0 +1,273 @@
+# P7 문장규칙
+@ 3-01-01 | 말 순서: '누가 + 한다 + 무엇을' | 영어는 '누가 + 동사 + 무엇을' 순서예요. 한국어와 달리 동사가 가운데 오고, '누가'를 거의 빼지 않아요.
+w I eat rice. | 나는 + 먹다 + 밥 · 동사가 가운데 | 저는 밥을 먹어요.
+e N | I eat rice every day. | 저는 매일 밥을 먹어요.
+e N | We eat lunch at noon. | 우리는 정오에 점심을 먹어요.
+w I like you. | 나는 + 좋아하다 + 너 · '누가'를 빼지 않아요 | 당신이 좋아요.
+e N | I like this town. | 저는 이 마을이 좋아요.
+e N | The children like music. | 아이들은 음악을 좋아해요.
+w She speaks English. | 그녀는 + 말하다 + 영어 · 남 이야기에는 동사에 -s | 그녀는 영어를 해요.
+e N | He speaks a little Korean. | 그는 한국어를 조금 해요.
+e N | Grace works at the school. | 그레이스는 학교에서 일해요.
+w I go to school by bus. | 나는 + 가다 + 학교로 + 버스로 · 장소, 방법, 때 순서 | 저는 버스로 학교에 가요.
+e N | We go to the village by car. | 우리는 차로 마을에 가요.
+e N | I go to the market on Sunday. | 저는 일요일에 시장에 가요.
+t • 기본 틀: 누가 + 동사 + 무엇을 + 어디서 + 언제. I + teach + English + at the school + on Monday.
+t • 한국어처럼 '저는'을 빼면 안 돼요. '좋아해요'는 Like.가 아니라 I like it.이에요.
+t • he, she, it, 사람 이름이 '누가'일 때 지금 일을 말하면 동사에 -s가 붙어요: I work → She works.
+d 조셉 | What do you do in Korea? | 한국에서 뭐 해요?
+d 민지 | I study nursing. | 간호학을 공부해요.
+d 조셉 | Does your brother study too? | 남동생도 공부해요?
+d 민지 | No, he works at a bank. | 아니요, 은행에서 일해요.
+
+@ 3-01-02 | '이다·있다' be동사 | '~이에요, ~해요(상태), ~에 있어요'는 모두 be동사 am, is, are로 말해요. 누가 오느냐에 따라 모양이 바뀌어요.
+w I am a student. | 나 + 이다(am) + 학생 | 저는 학생이에요.
+e N | I am a nurse. | 저는 간호사예요.
+e N | I'm a volunteer from Korea. | 저는 한국에서 온 봉사자예요.
+w He is tired. | 그 + 이다(is) + 피곤한 · 상태도 be동사 | 그는 피곤해요.
+e N | She is happy today. | 그녀는 오늘 기분이 좋아요.
+e N | The water is cold. | 물이 차가워요.
+w They are at school. | 그들 + 있다(are) + 학교에 · 있는 곳도 be동사 | 그들은 학교에 있어요.
+e N | The kids are in the classroom. | 아이들은 교실에 있어요.
+e N | We are at the hotel. | 우리는 호텔에 있어요.
+w Is it far? | 이다(is) + 그것 + 먼 · 물을 때는 be동사를 앞으로 | 멀어요?
+e N | Is it expensive? | 비싸요?
+e N | Are you okay? | 괜찮아요?
+t • I am, you are, he/she/it is, we/they are. 말할 때는 줄여서 I'm, you're, he's, it's, we're, they're.
+t • '배고파요, 피곤해요' 같은 상태도 be동사를 꼭 넣어요: I hungry.(×) → I'm hungry.(○)
+t • 물을 때는 be동사를 맨 앞으로: It is far. → Is it far?
+d 인수 | Is the school far from here? | 학교는 여기서 멀어요?
+d 대니얼 | No, it's very close. | 아니요, 아주 가까워요.
+d 인수 | Are the kids at school now? | 아이들은 지금 학교에 있어요?
+d 대니얼 | Yes, they are in class. | 네, 수업 중이에요.
+
+@ 3-01-03 | 부정: not · don't | be동사 뒤에는 not, 다른 동사 앞에는 don't(doesn't)를 넣어 '아니에요, 안 해요'를 말해요.
+w I'm not hungry. | be동사 + not | 배 안 고파요.
+e N | I'm not tired. | 안 피곤해요.
+e N | It's not far. | 안 멀어요.
+w I don't eat pork. | don't + 동사 | 돼지고기 안 먹어요.
+e N | I don't understand. | 못 알아듣겠어요.
+e N | We don't have time. | 우리는 시간이 없어요.
+w She doesn't speak English. | doesn't + 동사 · he, she, it일 때 | 그녀는 영어를 안 해요.
+e N | He doesn't live here. | 그는 여기 안 살아요.
+e N | The shower doesn't work. | 샤워기가 안 돼요.
+w I can't swim. | can't + 동사 · 할 수 없어요 | 수영 못 해요.
+e N | I can't find my bag. | 가방을 못 찾겠어요.
+e N | We can't go today. | 우리 오늘은 못 가요.
+t • be동사 문장: I'm not, it's not(it isn't), they're not(they aren't).
+t • 다른 동사 문장: I don't + 동사, he/she doesn't + 동사. doesn't 뒤에는 -s를 붙이지 않아요: He doesn't works.(×)
+t • 못 한다는 can't(캔트)예요. can(캔)과 비슷하게 들리니 끝소리를 분명히 해요.
+d 프리야 | Do you want some coffee? | 커피 마실래요?
+d 민지 | No, thank you. I don't drink coffee. | 아니요, 괜찮아요. 커피 안 마셔요.
+d 프리야 | Tea, then? | 그럼 차는요?
+d 민지 | Yes, please. I'm not a coffee person. | 네, 주세요. 저는 커피 체질이 아니라서요.
+
+@ 3-01-04 | 묻기: Do you…? Is it…? | '네·아니요'로 답하는 물음이에요. be동사 문장은 be동사를, 다른 동사 문장은 Do를 앞에 둬요.
+w Do you like it? | Do + 너 + 동사? | 마음에 들어요?
+e N | Do you have water? | 물 있어요?
+e N | Do you speak Korean? | 한국어 할 줄 알아요?
+w Does he work here? | Does + 그 + 동사? · he, she, it일 때 | 그 사람 여기서 일해요?
+e N | Does it hurt? | 아파요?
+e N | Does the bus stop here? | 버스 여기 서요?
+w Are you ready? | be동사 + 너 + 상태? | 준비됐어요?
+e N | Are you hungry? | 배고파요?
+e N | Is she your sister? | 그분이 당신 누나예요?
+w Can I try? | Can + 나 + 동사? · 해도 돼요? | 해 봐도 돼요?
+e N | Can I sit here? | 여기 앉아도 돼요?
+e N | Can you help me? | 도와줄 수 있어요?
+t • 대답은 짧게: Yes, I do. / No, I don't. / Yes, it is. / No, it isn't. / Yes, I can.
+t • 글로 쓰면 물음표, 말할 때는 끝을 올려요: Do you like it?↗
+t • 급할 때는 낱말 하나에 끝만 올려도 물음이 돼요: Water?↗ Bus?↗
+d 아이 | Do you have a brother? | 형 있어요?
+d 인수 | Yes, I do. Do you have a brother? | 응, 있어. 너도 형 있어?
+d 아이 | No, I don't. I have two sisters. | 아니요, 없어요. 누나가 둘 있어요.
+d 인수 | Are they here today? | 오늘 여기 왔어?
+
+@ 3-02-01 | 지난 일: -ed와 불규칙 | 지난 일은 동사에 -ed를 붙이거나 모양이 바뀐 말을 써요. 자주 쓰는 불규칙 동사는 통째로 익혀요.
+w I worked yesterday. | 동사 + -ed · 지난 일 | 어제 일했어요.
+e N | We worked all day. | 우리는 하루 종일 일했어요.
+e N | I called my mom last night. | 어젯밤에 엄마한테 전화했어요.
+w I went to the market. | go → went · 불규칙 | 시장에 갔어요.
+e N | We went to the beach on Sunday. | 일요일에 바닷가에 갔어요.
+e N | Where did you go? | 어디 갔었어요?
+w I ate too much. | eat → ate · 불규칙 | 너무 많이 먹었어요.
+e N | I ate fish for lunch. | 점심으로 생선을 먹었어요.
+e N | Did you eat breakfast? | 아침 먹었어요?
+w I didn't sleep well. | didn't + 동사 · 지난 일의 부정 | 잠을 잘 못 잤어요.
+e N | I didn't see him today. | 오늘 그 사람을 못 봤어요.
+e N | We didn't have time. | 우리는 시간이 없었어요.
+t • 자주 쓰는 불규칙 동사: go-went, eat-ate, have-had, see-saw, come-came, take-took, get-got, buy-bought, sleep-slept, lose-lost.
+t • 지난 일을 물을 때는 Did를 앞에 두고 동사는 원래 모양: Did you eat? (Did you ate?×)
+t • be동사의 지난 모양: I was / you were / he was / we were: I was tired yesterday.
+d 그레이스 | How was your weekend? | 주말 어땠어요?
+d 인수 | Great! We went to the beach. | 좋았어요! 바닷가에 갔어요.
+d 그레이스 | Did you swim? | 수영했어요?
+d 인수 | Yes, and we ate fresh fish. | 네, 싱싱한 생선도 먹었어요.
+
+@ 3-02-02 | 앞으로 할 일: will · going to | 앞으로 할 일은 will이나 be going to로 말해요. 바로 정한 일은 will, 미리 계획한 일은 going to가 자연스러워요.
+w I will help you. | will + 동사 · 지금 정한 일 | 제가 도와줄게요.
+e N | I'll call you tomorrow. | 내일 전화할게요.
+e N | Don't worry. I'll do it. | 걱정 마요. 제가 할게요.
+w I'm going to visit the village. | be going to + 동사 · 계획한 일 | 마을에 갈 거예요.
+e N | We're going to paint the school. | 우리는 학교를 칠할 거예요.
+e N | What are you going to do tomorrow? | 내일 뭐 할 거예요?
+w It will rain. | will · 앞일 짐작 | 비가 올 거예요.
+e N | It will be hot tomorrow. | 내일 더울 거예요.
+e N | The bus will come soon. | 버스가 곧 올 거예요.
+w I won't be late. | won't = will not | 안 늦을게요.
+e N | I won't forget. | 안 잊을게요.
+e N | It won't take long. | 오래 안 걸려요.
+t • 말할 때는 줄여요: I will → I'll, we will → we'll, will not → won't, going to → gonna(편한 말).
+t • '~할게요'라는 약속은 I'll …이 가장 자연스러워요: I'll bring it. I'll wait here.
+t • 가까운 계획은 -ing로도 말해요: We're leaving tomorrow.(내일 떠나요)
+d 조셉 | What are you going to do this weekend? | 이번 주말에 뭐 할 거예요?
+d 민지 | We're going to visit the national park. | 국립공원에 갈 거예요.
+d 조셉 | Nice! It will be hot, so bring water. | 좋네요! 더울 테니 물 챙겨요.
+d 민지 | Okay, I will. | 네, 그럴게요.
+
+@ 3-02-03 | 지금 하는 일: -ing | 지금 하고 있는 일은 be동사 + 동사-ing로 말해요. '~하는 중이에요'예요.
+w I'm eating. | be + 동사-ing · 지금 하는 중 | 먹는 중이에요.
+e N | I'm eating lunch now. | 지금 점심 먹고 있어요.
+e N | Sorry, I'm driving. | 미안해요, 운전 중이에요.
+w What are you doing? | 뭐 하고 있어요? | 뭐 해요?
+e N | What are you doing now? | 지금 뭐 하고 있어요?
+e N | What are the kids doing? | 아이들은 뭐 하고 있어요?
+w It's raining. | 비가 오는 중 · 날씨도 -ing | 비가 와요.
+e N | It's raining hard. | 비가 세게 와요.
+e N | Is it still raining? | 아직 비 와요?
+w I'm waiting for you. | ~를 기다리는 중 | 기다리고 있어요.
+e N | I'm waiting for the bus. | 버스를 기다리고 있어요.
+e N | Who are you waiting for? | 누구 기다려요?
+t • 지금 하는 일: I'm working. She's cooking. They're playing.
+t • 매일 하는 일은 -ing 없이: I work every day.(매일 일해요) / I'm working now.(지금 일하는 중)
+t • 전화로 '지금 가는 중이에요'는 I'm coming! 또는 I'm on my way.예요.
+d 그레이스 | Hi Minji, what are you doing? | 민지, 뭐 하고 있어요?
+d 민지 | I'm cleaning the classroom. | 교실 청소하고 있어요.
+d 그레이스 | Are the kids still playing outside? | 아이들은 아직 밖에서 놀아요?
+d 민지 | No, they're eating lunch. | 아니요, 점심 먹고 있어요.
+
+@ 3-02-04 | 할 수 있다·해야 한다 | can은 '할 수 있다', have to와 must는 '해야 한다', should는 '하는 게 좋다'예요. 뒤에는 동사 원래 모양이 와요.
+w I can speak a little English. | can + 동사 · 할 수 있다 | 영어를 조금 할 수 있어요.
+e N | I can help you. | 제가 도와줄 수 있어요.
+e N | Can you drive? | 운전할 수 있어요?
+w I have to go. | have to + 동사 · 해야 한다 | 가야 해요.
+e N | I have to wake up early. | 일찍 일어나야 해요.
+e N | Do I have to pay now? | 지금 내야 해요?
+w You must wear a helmet. | must + 동사 · 꼭 해야 한다 (규칙) | 꼭 헬멧을 써야 해요.
+e N | You must show your passport. | 여권을 꼭 보여 줘야 해요.
+e N | Visitors must sign in. | 방문객은 꼭 이름을 적어야 해요.
+w You should rest. | should + 동사 · 하는 게 좋다 (조언) | 쉬는 게 좋겠어요.
+e N | You should drink more water. | 물을 더 마시는 게 좋아요.
+e N | Should I bring anything? | 뭐 가져가야 할까요?
+t • 세기: should(하는 게 좋다) < have to(해야 한다) < must(반드시, 규칙). 조언은 should가 부드러워요.
+t • '안 해도 돼요'는 don't have to예요: You don't have to pay.(돈 안 내도 돼요) must not은 '절대 하면 안 돼요'예요.
+t • can 뒤 동사에는 -s를 붙이지 않아요: She can speak.(○) She can speaks.(×)
+d 인수 | I have a bad headache. | 머리가 많이 아파요.
+d 조셉 | You should rest today. | 오늘은 쉬는 게 좋겠어요.
+d 인수 | But I have to finish the painting. | 그래도 칠하는 걸 끝내야 해요.
+d 조셉 | We can finish it tomorrow. | 내일 끝내면 돼요.
+
+@ 3-03-01 | 있다: There is · There are | '~가 있어요'는 There is(하나), There are(여럿)로 말해요. 물을 때는 Is there…?예요.
+w There is a bank. | There is + 하나 | 은행이 있어요.
+e N | There is a bank near the hotel. | 호텔 근처에 은행이 있어요.
+e N | There's a problem. | 문제가 있어요.
+w There are many children. | There are + 여럿 | 아이들이 많아요.
+e N | There are ten students in the class. | 반에 학생이 열 명 있어요.
+e N | There are no towels. | 수건이 없어요.
+w Is there a toilet? | Is there…? · ~ 있어요? | 화장실 있어요?
+e N | Is there a pharmacy here? | 여기 약국 있어요?
+e N | Is there Wi-Fi? | 와이파이 있어요?
+w I have two bags. | have · 내가 가진 것 | 가방이 두 개 있어요.
+e N | I have a question. | 질문이 있어요.
+e N | Do you have a pen? | 펜 있어요?
+t • 장소에 무엇이 있으면 There is/are, 내가 가지고 있으면 I have예요: There is water.(물이 있어요) / I have water.(나한테 물 있어요)
+t • 없다는 There is no …, There are no …: There is no water today.(오늘 물이 안 나와요)
+t • 줄여서 There's라고 많이 말해요.
+d 민지 | Is there a market in the village? | 마을에 시장 있어요?
+d 조셉 | There is a small one on Fridays. | 금요일마다 작은 시장이 서요.
+d 민지 | Are there any shops? | 가게는 있어요?
+d 조셉 | Yes, there are two small shops. | 네, 작은 가게가 두 개 있어요.
+
+@ 3-03-02 | 꾸미는 말은 앞에 | 영어도 '큰 집'처럼 꾸미는 말이 앞에 와요. 하나일 때는 a, 정해진 것은 the를 붙여요.
+w a big house | a + 꾸밈말 + 낱말 · 하나 | 큰 집 한 채
+e N | They live in a big house. | 그들은 큰 집에 살아요.
+e N | I want a small room. | 작은 방을 원해요.
+w the red bag | the · 서로 아는 그것 | 그 빨간 가방
+e N | Where is the red bag? | 그 빨간 가방 어디 있어요?
+e N | The food was great. | 그 음식 정말 맛있었어요.
+w two cups | 여럿에는 -s | 컵 두 개
+e N | Two cups of coffee, please. | 커피 두 잔 주세요.
+e N | I have three brothers. | 형제가 셋 있어요.
+w an apple | 모음 소리 앞에서는 an | 사과 하나
+e N | I ate an apple. | 사과 하나 먹었어요.
+e N | Wait an hour. | 한 시간 기다려요.
+t • a/an은 '하나'이고 처음 말하는 것, the는 '그'이고 서로 아는 것에 붙여요: I saw a dog. The dog was big.
+t • 여럿이면 -s: one book, two books. 모양이 바뀌는 말: child-children, man-men, woman-women, person-people.
+t • 모음 소리 앞에서는 an: an apple, an hour(h 소리 없음), an umbrella. a university(유 소리)는 a예요.
+d 상인 | Which bag do you want? | 어느 가방 원해요?
+d 민지 | The red bag, please. | 그 빨간 가방이요.
+d 상인 | A big one or a small one? | 큰 거요, 작은 거요?
+d 민지 | A small one. And two cups, please. | 작은 거요. 그리고 컵 두 개 주세요.
+
+@ 3-03-03 | 하세요·하지 마세요 | 시키는 말은 동사로 시작하고, 말리는 말은 Don't로 시작해요. please를 붙이면 부드러워져요.
+w Sit down, please. | 동사로 시작 · ~하세요 | 앉으세요.
+e N | Come here, please. | 이리 오세요.
+e N | Open your books. | 책을 펴세요.
+w Don't touch. | Don't + 동사 · ~하지 마세요 | 만지지 마세요.
+e N | Don't touch the wire. | 전선 만지지 마세요.
+e N | Don't drink the tap water. | 수돗물은 마시지 마세요.
+w Let's go. | Let's + 동사 · 같이 ~해요 | 가요.
+e N | Let's eat together. | 같이 먹어요.
+e N | Let's take a picture. | 사진 찍어요.
+w Be careful. | Be + 상태 · ~하게 해요 | 조심해요.
+e N | Be quiet, please. | 조용히 해 주세요.
+e N | Be on time tomorrow. | 내일 제시간에 와요.
+t • 시키는 말은 짧고 힘이 있어서 어른에게는 please를 붙이거나 Could you …?로 바꿔요.
+t • Don't …와 Let's …는 아이들과 활동할 때 아주 많이 써요: Don't run! Let's sing!
+t • 안전 말은 명령형이 맞아요: Stop! Watch out! Don't move!
+d 인수 | Okay, everyone. Let's start! | 자, 여러분. 시작해요!
+d 인수 | Don't run in the classroom. | 교실에서 뛰지 마세요.
+d 아이 | Sorry, teacher. | 죄송해요, 선생님.
+d 인수 | It's okay. Be careful, please. | 괜찮아. 조심하자.
+
+@ 3-03-04 | 문장 잇기: and · but · because · so | 두 문장을 이어 '그리고, 그런데, 왜냐하면, 그래서'를 말해요. 이유와 결과를 말할 때 꼭 필요해요.
+w and | 그리고 | 그리고
+e N | I'm tired and hungry. | 피곤하고 배고파요.
+e N | We cleaned and painted the room. | 방을 치우고 칠했어요.
+w but | 그런데, 하지만 | 하지만
+e N | It's small but clean. | 작지만 깨끗해요.
+e N | I want to go, but I'm busy. | 가고 싶지만 바빠요.
+w because | 왜냐하면, ~ 때문에 | ~ 때문에
+e N | I'm late because of the traffic. | 차가 막혀서 늦었어요.
+e N | I can't come because I'm sick. | 아파서 못 가요.
+w so | 그래서 | 그래서
+e N | It was raining, so we stayed home. | 비가 와서 집에 있었어요.
+e N | I was tired, so I went to bed early. | 피곤해서 일찍 잤어요.
+t • 이유 + 결과 두 가지 말: I'm sick, so I can't come.(아파서 못 가요) = I can't come because I'm sick.
+t • because 뒤에는 문장, because of 뒤에는 낱말: because it rained / because of the rain.
+t • 생각을 이어 갈 때: also(또), then(그다음에), after that(그 후에), finally(마지막으로).
+d 그레이스 | Why were you late? | 왜 늦었어요?
+d 인수 | Sorry, because of the traffic. | 미안해요, 차가 막혀서요.
+d 그레이스 | It's okay, but please call next time. | 괜찮아요, 그런데 다음엔 전화 줘요.
+d 인수 | I will. I had no signal, so I couldn't call. | 그럴게요. 신호가 안 잡혀서 전화를 못 했어요.
+
+@ 3-03-05 | 비교: -er · more · the most | 더 크다, 가장 좋다처럼 비교할 때는 짧은 말에 -er, -est, 긴 말에 more, most를 붙여요.
+w bigger | 더 큰 · 짧은 말 + -er | 더 커요
+e N | Do you have a bigger one? | 더 큰 거 있어요?
+e N | This room is bigger than mine. | 이 방이 제 방보다 커요.
+w cheaper | 더 싼 | 더 싸요
+e N | It's cheaper at the market. | 시장이 더 싸요.
+e N | Is there a cheaper hotel? | 더 싼 호텔 있어요?
+w more expensive | 더 비싼 · 긴 말 앞에 more | 더 비싸요
+e N | The taxi is more expensive than the bus. | 택시가 버스보다 더 비싸요.
+e N | This one is more comfortable. | 이게 더 편해요.
+w the best | 가장 좋은 · good → better → best | 제일 좋아요
+e N | This is the best mango I've ever had. | 이렇게 맛있는 망고는 처음이에요.
+e N | You are the best! | 당신이 최고예요!
+t • 짧은 말: big-bigger-biggest, cheap-cheaper-cheapest, hot-hotter-hottest.
+t • 긴 말: expensive-more expensive-the most expensive, beautiful-more beautiful.
+t • 모양이 바뀌는 말: good-better-best, bad-worse-worst. '~보다'는 than이에요.
+d 민지 | Which is better, the bus or the jeepney? | 버스랑 지프니 중에 뭐가 나아요?
+d 그레이스 | The jeepney is cheaper. | 지프니가 더 싸요.
+d 민지 | And the bus? | 버스는요?
+d 그레이스 | The bus is more comfortable but slower. | 버스는 더 편한데 더 느려요.

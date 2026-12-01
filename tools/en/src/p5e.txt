@@ -1,0 +1,356 @@
+# 기초회화 (5) 건강·돈·통신·날씨·여가
+@ 1-09-01 | 몸 | 몸의 곳곳을 가리키는 말이에요. 어디가 아픈지 말하거나 아이들과 노래하며 배울 때 써요.
+w head | 머리 | 머리
+e N | My head hurts. | 머리가 아파요.
+e N | Cover your head in the sun. | 햇볕에서는 머리를 가려요.
+w stomach | 배, 위 | 배
+e N | My stomach hurts. | 배가 아파요.
+e N | Don't swim on a full stomach. | 배부를 때 수영하지 마세요.
+w back | 등, 허리 | 허리
+e N | My back hurts from carrying bricks. | 벽돌을 날랐더니 허리가 아파요.
+e N | Lie on your back. | 똑바로 누우세요.
+w hand | 손 | 손
+e N | Wash your hands before eating. | 먹기 전에 손 씻어요.
+e N | Raise your hand. | 손 드세요.
+w eye | 눈 | 눈
+e N | Something is in my eye. | 눈에 뭐가 들어갔어요.
+e N | Close your eyes. | 눈을 감아요.
+w leg | 다리 | 다리
+e N | I hurt my leg. | 다리를 다쳤어요.
+e N | My legs are tired. | 다리가 피곤해요.
+t • 몸: head 머리, face 얼굴, eye 눈, ear 귀, nose 코, mouth 입, tooth 이, neck 목, shoulder 어깨, arm 팔, hand 손, leg 다리, foot 발.
+t • 아이들과 Head, shoulders, knees and toes 노래를 부르면 몸 이름을 금방 익혀요.
+t • 어떤 곳에서는 왼손을 더럽다고 여겨요. 물건을 주고받거나 먹을 때는 오른손을 써요.
+d 간호사 | Where does it hurt? | 어디가 아파요?
+d 인수 | My stomach and my head. | 배랑 머리가요.
+d 간호사 | Since when? | 언제부터요?
+d 인수 | Since last night. | 어젯밤부터요.
+
+@ 1-09-02 | 증상 | 몸이 어떻게 아픈지 말하는 말이에요. 열, 설사, 기침처럼 여행지에서 흔한 증상을 익혀요.
+w hurt | 아프다, 다치게 하다 | 아파요
+e N | It hurts here. | 여기가 아파요.
+e N | Does it hurt? | 아파요?
+w fever | 열 | 열
+e N | I have a fever. | 열이 나요.
+e N | Her fever is very high. | 그 아이 열이 아주 높아요.
+w headache | 두통 | 두통
+e N | I have a headache. | 머리가 아파요.
+e N | Do you have medicine for a headache? | 두통약 있어요?
+w diarrhea | 설사 | 설사
+e N | I have diarrhea. | 설사를 해요.
+e N | Drink a lot of water if you have diarrhea. | 설사하면 물을 많이 마셔요.
+w cough | 기침, 기침하다 | 기침
+e N | I have a bad cough. | 기침이 심해요.
+e N | Cover your mouth when you cough. | 기침할 때는 입을 가려요.
+w dizzy | 어지러운 | 어지러워요
+e N | I feel dizzy. | 어지러워요.
+e N | Sit down if you feel dizzy. | 어지러우면 앉아요.
+w throw up | 토하다 | 토해요
+e N | I threw up twice. | 두 번 토했어요.
+e N | I feel like I'm going to throw up. | 토할 것 같아요.
+t • 증상은 I have a + 증상(I have a fever. I have a cough.), 느낌은 I feel + 상태(I feel dizzy. I feel sick.)로 말해요.
+t • 더운 곳에서는 열사병(heatstroke)과 탈수(dehydration)가 흔해요. 물과 경구 수액(ORS)을 챙겨요.
+t • 모기가 많은 지역에서 열이 나면 말라리아나 뎅기열일 수 있어요. 참지 말고 바로 병원에 가요.
+d 민지 | I don't feel well. | 몸이 안 좋아요.
+d 그레이스 | What's wrong? | 어디가 안 좋아요?
+d 민지 | I have a fever and a headache. | 열이 나고 머리가 아파요.
+d 그레이스 | Let's go to the clinic now. | 지금 보건소에 가요.
+
+@ 1-09-03 | 병원에서 | 병원에서 접수하고 진료받을 때 쓰는 말이에요. 의사가 묻는 말을 미리 익혀 두면 덜 당황해요.
+w see a doctor | 의사에게 진찰받다 | 진찰받아요
+e N | I need to see a doctor. | 의사한테 진찰받아야 해요.
+e N | Can I see a doctor today? | 오늘 진찰받을 수 있어요?
+w appointment | 예약, 약속 | 예약
+e N | Do you have an appointment? | 예약하셨어요?
+e N | I'd like to make an appointment. | 예약하고 싶어요.
+w insurance | 보험 | 보험
+e N | I have travel insurance. | 여행자 보험이 있어요.
+e N | Do you accept insurance? | 보험 돼요?
+w blood test | 피검사 | 피검사
+e N | We need to do a blood test. | 피검사를 해야 해요.
+e N | When will I get the test results? | 검사 결과는 언제 나와요?
+w since | ~부터 | ~부터
+e N | I've had a fever since yesterday. | 어제부터 열이 났어요.
+e N | Since when? | 언제부터요?
+w serious | 심각한 | 심각해요
+e N | Is it serious? | 심각한 거예요?
+e N | Don't worry. It's not serious. | 걱정 마세요. 심각하지 않아요.
+t • 의사가 자주 묻는 말: What's wrong?(어디가 안 좋아요?) Where does it hurt?(어디가 아파요?) Since when?(언제부터요?) Are you taking any medicine?(먹는 약 있어요?)
+t • 여행자 보험 증서와 여권 사본을 함께 챙겨 가요. 영수증과 진단서(medical certificate)를 받아 두면 보험금을 청구할 수 있어요.
+t • 아픈 정도는 1부터 10까지 숫자로 묻기도 해요: On a scale of one to ten, how bad is the pain?
+d 의사 | What's wrong? | 어디가 안 좋아요?
+d 인수 | I've had diarrhea since yesterday. | 어제부터 설사를 해요.
+d 의사 | Do you have a fever? | 열도 있어요?
+d 인수 | A little. Is it serious? | 조금요. 심각한 거예요?
+
+@ 1-09-04 | 약국 | 약국에서 약을 사고 먹는 법을 묻는 말이에요. 하루 몇 번, 밥 먹기 전인지 후인지 꼭 확인해요.
+w pharmacy | 약국 | 약국
+e N | Is there a pharmacy nearby? | 근처에 약국 있어요?
+e N | The pharmacy is open twenty-four hours. | 약국은 24시간 열어요.
+w medicine | 약 | 약
+e N | I need medicine for diarrhea. | 설사약이 필요해요.
+e N | Did you take your medicine? | 약 먹었어요?
+w painkiller | 진통제 | 진통제
+e N | Do you have painkillers? | 진통제 있어요?
+e N | Take one painkiller every six hours. | 여섯 시간마다 진통제 한 알 먹어요.
+w times a day | 하루에 ~번 | 하루 ~번
+e N | How many times a day? | 하루에 몇 번이요?
+e N | Take it three times a day. | 하루 세 번 드세요.
+w after meals | 식사 후에 | 식후
+e N | Take this after meals. | 이건 식후에 드세요.
+e N | Before or after meals? | 식전이에요, 식후예요?
+w prescription | 처방전 | 처방전
+e N | Do I need a prescription? | 처방전 필요해요?
+e N | Here is my prescription. | 처방전 여기 있어요.
+t • 흔한 약: painkiller 진통제, fever reducer 해열제, antidiarrheal 설사약, cold medicine 감기약, allergy pills 알레르기약, band-aid 반창고.
+t • 상표 이름으로도 통해요: 해열진통제 paracetamol(파라세타몰, 미국 Tylenol), 이부프로펜 ibuprofen.
+t • 자기 약은 한국에서 영문 처방전이나 약 이름 쪽지를 받아 가면 현지에서 같은 약을 찾기 쉬워요.
+d 약사 | Can I help you? | 도와드릴까요?
+d 민지 | Do you have medicine for a cough? | 기침약 있어요?
+d 약사 | Yes. Take this three times a day, after meals. | 네. 하루 세 번, 식후에 드세요.
+d 민지 | Thank you. How much is it? | 고마워요. 얼마예요?
+
+@ 1-09-05 | 다쳤을 때 | 베이거나 넘어지거나 물렸을 때 쓰는 말이에요. 봉사 현장과 물놀이에서 쓸 일이 생겨요.
+w cut | 베다, 베인 상처 | 베였어요
+e N | I cut my finger. | 손가락을 베였어요.
+e N | Clean the cut with water. | 상처를 물로 씻어요.
+w fall | 넘어지다, 떨어지다 | 넘어졌어요
+e N | Be careful. Don't fall. | 조심해요. 넘어지지 마세요.
+e N | A child fell from the swing. | 아이가 그네에서 떨어졌어요.
+w bleeding | 피가 나는 | 피가 나요
+e N | It's bleeding. | 피가 나요.
+e N | Press here to stop the bleeding. | 피가 멈추게 여기를 눌러요.
+w first aid kit | 구급상자 | 구급상자
+e N | Where is the first aid kit? | 구급상자 어디 있어요?
+e N | Bring the first aid kit, quickly! | 구급상자 빨리 가져와요!
+w bite | 물다, 물린 곳 | 물렸어요
+e N | A dog bit me. | 개한테 물렸어요.
+e N | I have a lot of mosquito bites. | 모기에 많이 물렸어요.
+w swollen | 부은 | 부었어요
+e N | My ankle is swollen. | 발목이 부었어요.
+e N | It's red and swollen. | 빨갛게 부었어요.
+t • 개나 원숭이에게 물리거나 할퀴면 작은 상처라도 광견병(rabies) 때문에 바로 병원에 가야 해요.
+t • 현장에서 쓰는 말: Are you okay? 괜찮아요? / Don't move. 움직이지 마세요. / Call a doctor! 의사 불러요!
+t • 작업 중 다치지 않게 장갑(gloves)과 튼튼한 신발을 신어요.
+d 인수 | Ouch! I cut my hand. | 아야! 손을 베였어요.
+d 조셉 | Let me see. It's bleeding a lot. | 보여 줘요. 피가 많이 나네요.
+d 인수 | Where is the first aid kit? | 구급상자 어디 있어요?
+d 조셉 | In the office. I'll get it. | 사무실에요. 제가 가져올게요.
+
+@ 1-10-01 | 은행·ATM | 은행과 현금인출기에서 쓰는 말이에요. 카드가 안 될 때를 대비해 꼭 필요한 말을 익혀요.
+w ATM | 현금인출기 | 현금인출기
+e N | Where is the nearest ATM? | 가장 가까운 ATM이 어디예요?
+e N | The ATM ate my card! | ATM이 카드를 먹었어요!
+w withdraw | (돈을) 찾다, 인출하다 | 찾아요
+e N | I want to withdraw some money. | 돈을 좀 찾고 싶어요.
+e N | You can withdraw up to ten thousand. | 만까지 찾을 수 있어요.
+w card | 카드 | 카드
+e N | My card doesn't work. | 제 카드가 안 돼요.
+e N | Do you take credit cards? | 신용카드 받아요?
+w bank | 은행 | 은행
+e N | What time does the bank open? | 은행은 몇 시에 열어요?
+e N | The bank is closed on Sunday. | 은행은 일요일에 닫아요.
+w fee | 수수료, 요금 | 수수료
+e N | Is there a fee? | 수수료 있어요?
+e N | The ATM fee is two hundred pesos. | ATM 수수료는 200페소예요.
+w PIN | 카드 비밀번호 | 비밀번호
+e N | Enter your PIN. | 비밀번호를 누르세요.
+e N | I forgot my PIN. | 비밀번호를 잊어버렸어요.
+t • ATM 화면: Insert card 카드 넣기, Enter PIN 비밀번호 입력, Withdrawal 출금, Balance 잔액, Cancel 취소, Take your card 카드 받기.
+t • ATM은 은행 안이나 쇼핑몰 안에 있는 것을 낮에 쓰는 게 안전해요. 비밀번호는 손으로 가리고 눌러요.
+t • 동아프리카에서는 휴대폰 송금(M-Pesa 등)을 많이 써요. 현지 담당자가 그걸로 보내 달라고 할 때가 있어요.
+d 민지 | Excuse me, the ATM ate my card. | 실례합니다, ATM이 카드를 먹었어요.
+d 은행원 | Which ATM? The one outside? | 어느 ATM이요? 밖에 있는 거요?
+d 민지 | Yes. What should I do? | 네. 어떻게 해야 해요?
+d 은행원 | Please show me your passport. We'll get it for you. | 여권을 보여 주세요. 꺼내 드릴게요.
+
+@ 1-10-02 | 환전 | 한국 돈이나 달러를 현지 돈으로 바꿀 때 쓰는 말이에요. 환율과 수수료를 확인하고 받은 돈은 그 자리에서 세어요.
+w exchange | 바꾸다, 환전 | 환전해요
+e N | I'd like to exchange money. | 환전하고 싶어요.
+e N | Where is the money exchange? | 환전소가 어디예요?
+w rate | 환율, 비율 | 환율
+e N | What's the exchange rate today? | 오늘 환율이 얼마예요?
+e N | The rate is better in town. | 시내가 환율이 더 좋아요.
+w Korean won | 한국 원화 | 원화
+e N | Do you change Korean won? | 원화도 바꿔 줘요?
+e N | I only have Korean won. | 원화밖에 없어요.
+w small bills | 작은 지폐 | 작은 돈
+e N | Can I have some small bills? | 작은 지폐로 좀 주실래요?
+e N | Small bills, please. | 작은 돈으로 주세요.
+w count | 세다 | 세어 봐요
+e N | Please count it. | 세어 보세요.
+e N | Let me count it again. | 다시 세어 볼게요.
+w coin | 동전 | 동전
+e N | I have a lot of coins. | 동전이 많아요.
+e N | The kids love Korean coins. | 아이들이 한국 동전을 좋아해요.
+t • 달러는 깨끗하고 큰 지폐(100달러, 최근 발행)가 환율을 잘 받아요. 찢어지거나 낡은 지폐는 안 받는 곳이 많아요.
+t • 받은 돈은 창구 앞에서 바로 세어요. 큰 돈과 작은 돈(small bills)을 섞어 달라고 하면 쓰기 편해요.
+t • 길거리에서 환전해 주겠다는 사람은 피하세요.
+d 인수 | Hi. I'd like to exchange two hundred dollars. | 안녕하세요. 200달러 바꾸고 싶어요.
+d 직원 | Sure. Passport, please. | 네. 여권 주세요.
+d 인수 | What's the rate today? | 오늘 환율이 얼마예요?
+d 직원 | Fifty-eight pesos to the dollar. Please count it. | 1달러에 58페소예요. 세어 보세요.
+
+@ 1-10-03 | 휴대폰·인터넷 | 유심을 사고 인터넷을 쓰는 말이에요. 도착하자마자 현지 유심이나 이심을 마련하면 연락이 편해요.
+w SIM card | 유심 카드 | 유심
+e N | Where can I buy a SIM card? | 유심은 어디서 사요?
+e N | I need a local SIM card. | 현지 유심이 필요해요.
+w data | 데이터 | 데이터
+e N | How much is ten gigabytes of data? | 데이터 10기가에 얼마예요?
+e N | I ran out of data. | 데이터를 다 썼어요.
+w top up | (요금을) 충전하다 | 충전해요
+e N | I want to top up my phone. | 휴대폰 요금을 충전하고 싶어요.
+e N | Can I top up here? | 여기서 충전돼요?
+w signal | 신호, 전파 | 신호
+e N | There's no signal here. | 여기는 신호가 안 잡혀요.
+e N | The signal is weak in the village. | 마을에서는 신호가 약해요.
+w charge | 충전하다 | 충전해요
+e N | My phone is dead. I need to charge it. | 휴대폰이 꺼졌어요. 충전해야 해요.
+e N | Can I charge my phone here? | 여기서 충전해도 돼요?
+w Wi-Fi | 와이파이 | 와이파이
+e N | Is there Wi-Fi here? | 여기 와이파이 있어요?
+e N | The Wi-Fi is slow today. | 오늘 와이파이가 느려요.
+t • 유심을 살 때는 여권이 필요한 나라가 많아요. 판매원에게 Can you set it up for me?(설정해 주실래요?)라고 부탁해요.
+t • 선불 충전은 top up 또는 load(필리핀)라고 해요: I need to load my phone.
+t • 휴대폰 '배터리가 다 됐다'는 My phone is dead.예요.
+d 민지 | Hi. I need a SIM card with data. | 안녕하세요. 데이터 되는 유심이 필요해요.
+d 직원 | Sure. How long are you staying? | 네. 얼마나 머무세요?
+d 민지 | Two weeks. Can you set it up for me? | 2주요. 설정해 주실래요?
+d 직원 | Of course. Passport, please. | 물론이죠. 여권 주세요.
+
+@ 1-10-04 | 전화·메시지 | 전화 걸고 받을 때, 메시지를 주고받을 때 쓰는 말이에요. 현지 담당자와 연락할 때 바로 써요.
+w call | 전화하다, 통화 | 전화해요
+e N | I'll call you tonight. | 오늘 밤에 전화할게요.
+e N | Can I call you back? | 다시 전화해도 될까요?
+e N | Who's calling, please? | 누구세요?
+w phone number | 전화번호 | 전화번호
+e N | What's your phone number? | 전화번호가 뭐예요?
+e N | Can I have your phone number? | 전화번호 좀 알려 줄래요?
+w message | 메시지, 문자 | 메시지
+e N | Send me a message. | 메시지 보내 주세요.
+e N | Did you get my message? | 제 메시지 받았어요?
+w hear | 들리다, 듣다 | 들려요
+e N | I can't hear you. | 잘 안 들려요.
+e N | Can you hear me now? | 이제 들려요?
+w speaking | (전화) 저예요, 말하고 있는 | 저예요
+e N | Hello, this is Insu speaking. | 여보세요, 저 인수예요.
+e N | Speaking. Who's this? | 전데요. 누구세요?
+w busy | 바쁜, 통화 중인 | 바빠요
+e N | Sorry, I'm busy right now. | 미안해요, 지금 바빠요.
+e N | The line is busy. | 통화 중이에요.
+t • 전화 받을 때 Hello?, 내가 누군지는 This is Insu.(It's Insu.)라고 해요. I am Insu.라고는 잘 안 해요.
+t • 현지에서는 WhatsApp, Viber, Messenger 같은 앱으로 많이 연락해요. 미리 설치해 가요.
+t • 전화번호는 한 숫자씩 읽어요. 0은 zero 또는 oh라고 해요: 0917 = oh nine one seven.
+d 그레이스 | Hello? | 여보세요?
+d 인수 | Hi, Grace. This is Insu. Can you hear me? | 그레이스, 저 인수예요. 들려요?
+d 그레이스 | Sorry, I can't hear you well. | 미안해요, 잘 안 들려요.
+d 인수 | I'll send you a message. | 메시지 보낼게요.
+
+@ 1-11-01 | 날씨 | 날씨를 말하고 묻는 말이에요. 덥다, 비가 온다는 말은 매일 인사처럼 나눠요.
+w hot | 더운, 뜨거운 | 더워요
+e N | It's so hot today. | 오늘 정말 더워요.
+e N | Is it always this hot? | 늘 이렇게 더워요?
+w rain | 비, 비가 오다 | 비가 와요
+e N | It's raining. | 비가 와요.
+e N | It might rain this afternoon. | 오후에 비가 올지도 몰라요.
+w weather | 날씨 | 날씨
+e N | How's the weather today? | 오늘 날씨 어때요?
+e N | The weather is nice. | 날씨가 좋아요.
+w sunny | 해가 쨍한, 맑은 | 맑아요
+e N | It's sunny and hot. | 해가 쨍하고 더워요.
+e N | Tomorrow will be sunny. | 내일은 맑을 거예요.
+w humid | 습한, 후덥지근한 | 습해요
+e N | It's very humid here. | 여기는 아주 습해요.
+e N | I'm not used to the humid weather. | 습한 날씨가 익숙하지 않아요.
+w cool | 시원한, 선선한 | 시원해요
+e N | It's cool in the mountains. | 산은 선선해요.
+e N | It gets cool at night. | 밤에는 선선해져요.
+t • 날씨는 It's + 날씨 말이에요: It's hot. It's raining. It's windy(바람 불어요). It's cloudy(흐려요).
+t • 케냐·우간다 고원이나 산간 지역은 밤에 꽤 추워요. 더운 나라라도 얇은 겉옷을 챙겨요.
+t • 날씨 이야기는 처음 만난 사람과 나누기 좋은 이야깃거리예요.
+d 조셉 | Good morning! How did you sleep? | 좋은 아침이에요! 잘 잤어요?
+d 민지 | Good, but it's so hot and humid. | 잘 잤는데 정말 덥고 습해요.
+d 조셉 | It will rain this afternoon. Then it will be cool. | 오후에 비가 올 거예요. 그러면 시원해져요.
+d 민지 | Great. I'll take an umbrella. | 좋아요. 우산 챙길게요.
+
+@ 1-11-02 | 우기·건기 | 열대 지방은 사계절 대신 비 오는 철과 마른 철이 있어요. 철에 따라 일정과 준비물이 달라져요.
+w rainy season | 우기, 비 오는 철 | 우기
+e N | When does the rainy season start? | 우기는 언제 시작해요?
+e N | Roads are bad in the rainy season. | 우기에는 길이 나빠요.
+w dry season | 건기, 마른 철 | 건기
+e N | The dry season is very hot. | 건기는 아주 더워요.
+e N | It's the dry season now. | 지금은 건기예요.
+w typhoon | 태풍 | 태풍
+e N | A typhoon is coming. | 태풍이 오고 있어요.
+e N | Classes are cancelled because of the typhoon. | 태풍 때문에 수업이 취소됐어요.
+w flood | 홍수, 물에 잠기다 | 홍수
+e N | The street is flooded. | 길이 물에 잠겼어요.
+e N | Many houses were damaged by the flood. | 홍수로 집이 많이 부서졌어요.
+w storm | 폭풍, 폭우 | 폭풍
+e N | There was a big storm last night. | 어젯밤에 큰 폭풍이 있었어요.
+e N | Stay inside during the storm. | 폭풍이 치는 동안 안에 있어요.
+w forecast | 일기 예보 | 예보
+e N | What's the weather forecast? | 일기 예보 어때요?
+e N | The forecast says heavy rain. | 예보에서 비가 많이 온대요.
+t • 필리핀은 6–11월에 태풍(typhoon)이 잦아요. 현지에서는 태풍 경보 단계를 Signal No. 1, 2, 3처럼 말해요.
+t • 동아프리카는 긴 우기(3–5월)와 짧은 우기(10–12월)가 있어요. 우기에는 길과 다리가 끊기기도 해요.
+t • 비가 많이 올 때는 일정을 미뤄요: Let's wait until the rain stops.(비 그칠 때까지 기다려요)
+d 인수 | Is the trip still on tomorrow? | 내일 일정 그대로예요?
+d 그레이스 | The forecast says a typhoon is coming. | 예보에 태풍이 온대요.
+d 인수 | Oh no. What should we do? | 아이고. 어떻게 해요?
+d 그레이스 | Let's stay inside and wait. Safety first. | 안에 있으면서 기다려요. 안전이 먼저예요.
+
+@ 1-11-03 | 취미·운동 | 좋아하는 것과 쉬는 시간에 하는 일을 말하는 말이에요. 현지 아이들, 청년들과 어울릴 때 써요.
+w like | 좋아하다 | 좋아해요
+e N | I like music. | 저는 음악을 좋아해요.
+e N | What do you like to do? | 뭐 하는 걸 좋아해요?
+e N | Do you like basketball? | 농구 좋아해요?
+w play | (운동·놀이를) 하다, 놀다 | 해요
+e N | Let's play basketball. | 농구 하자.
+e N | Do you want to play with us? | 우리랑 같이 놀래?
+w sing | 노래하다 | 노래해요
+e N | Can you sing a Korean song? | 한국 노래 불러 줄 수 있어요?
+e N | Let's sing together. | 같이 노래해요.
+w dance | 춤, 춤추다 | 춤춰요
+e N | Teach me your dance. | 춤 좀 가르쳐 줘요.
+e N | The kids love to dance. | 아이들은 춤추는 걸 아주 좋아해요.
+w free time | 쉬는 시간, 여가 | 쉬는 시간
+e N | What do you do in your free time? | 쉬는 시간에 뭐 해요?
+e N | We have free time on Saturday. | 토요일에 자유 시간이 있어요.
+w good at | ~을 잘하는 | 잘해요
+e N | You're good at soccer! | 축구 잘하네요!
+e N | I'm not good at singing. | 저는 노래를 잘 못해요.
+t • 필리핀은 농구(basketball)와 노래방(videoke), 아프리카는 축구(football·soccer)를 정말 좋아해요. 함께하면 금방 친해져요.
+t • 축구는 미국식 soccer, 그 밖의 나라는 대부분 football이라고 해요.
+t • K-pop과 한국 드라마를 아는 사람이 많아요. 간단한 한국 노래나 춤 하나를 준비해 가면 큰 인기예요.
+d 아이 | Do you like basketball? | 농구 좋아해요?
+d 인수 | Yes, but I'm not good at it. | 응, 근데 잘하지는 못해.
+d 아이 | Let's play! | 같이 해요!
+d 인수 | Okay! Teach me. | 좋아! 가르쳐 줘.
+
+@ 1-11-04 | 관광 | 쉬는 날 구경 다닐 때 쓰는 말이에요. 입장료, 사진, 투어 예약처럼 관광지에서 자주 쓰는 말을 익혀요.
+w entrance fee | 입장료 | 입장료
+e N | How much is the entrance fee? | 입장료가 얼마예요?
+e N | Is there an entrance fee for children? | 아이들도 입장료 내요?
+w tour | 관광, 투어 | 투어
+e N | Is there a tour in English? | 영어 투어 있어요?
+e N | What time does the tour start? | 투어는 몇 시에 시작해요?
+w picture | 사진 | 사진
+e N | Could you take a picture of us? | 우리 사진 좀 찍어 주실래요?
+e N | Can I take a picture of you? | 당신 사진 찍어도 돼요?
+w beach | 바닷가, 해변 | 바닷가
+e N | Let's go to the beach. | 바닷가에 가요.
+e N | Is it safe to swim at this beach? | 이 바닷가에서 수영해도 안전해요?
+w open | 열린, 문을 연 | 열어요
+e N | Is it open today? | 오늘 문 열어요?
+e N | The museum is open from nine to five. | 박물관은 9시부터 5시까지 열어요.
+w souvenir | 기념품 | 기념품
+e N | Where can I buy souvenirs? | 기념품은 어디서 사요?
+e N | This is a souvenir from Korea. | 이건 한국에서 가져온 기념품이에요.
+t • 사람을 찍을 때는 꼭 먼저 물어요: Can I take a picture of you? 아이들 사진을 SNS에 올릴 때도 조심해요.
+t • 외국인 요금(foreigner price)이 따로 있는 곳이 있어요. 놀라지 말고 표를 확인해요.
+t • 국립공원, 사파리, 섬 투어는 믿을 만한 여행사(tour agency)나 숙소를 통해 예약해요.
+d 민지 | Excuse me, could you take a picture of us? | 실례지만 우리 사진 좀 찍어 주실래요?
+d 관광객 | Sure! Say cheese! | 그럼요! 웃어요!
+d 민지 | Thank you so much. | 정말 고마워요.
+d 관광객 | You're welcome. Enjoy your trip! | 천만에요. 좋은 여행 해요!

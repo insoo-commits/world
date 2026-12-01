@@ -1,0 +1,302 @@
+# 기초회화 (3) 숙소·식당
+@ 1-05-01 | 호텔 체크인 | 숙소에 도착해 방을 받을 때 쓰는 말이에요. 예약 이름을 말하고 아침 식사와 와이파이를 확인해요.
+w reservation | 예약 | 예약
+e N | I have a reservation. | 예약했어요.
+e N | The reservation is under Kim. | 김으로 예약했어요.
+e N | Do you have a reservation? | 예약하셨어요?
+w room | 방 | 방
+e N | Do you have a room for tonight? | 오늘 밤 방 있어요?
+e N | Your room is on the third floor. | 방은 3층이에요.
+e N | Can I see the room first? | 방을 먼저 봐도 돼요?
+w key | 열쇠, 카드키 | 열쇠
+e N | Here is your room key. | 방 열쇠 여기 있어요.
+e N | I left my key in the room. | 열쇠를 방에 두고 나왔어요.
+w Wi-Fi password | 와이파이 비밀번호 | 와이파이 비밀번호
+e N | What's the Wi-Fi password? | 와이파이 비밀번호가 뭐예요?
+e N | The Wi-Fi password is on the card. | 와이파이 비밀번호는 카드에 있어요.
+w included | 포함된 | 포함돼요
+e N | Is breakfast included? | 아침 식사 포함이에요?
+e N | Tax is included in the price. | 세금은 값에 포함돼 있어요.
+w check out | 체크아웃하다 | 체크아웃해요
+e N | What time is check-out? | 체크아웃이 몇 시예요?
+e N | I'd like to check out, please. | 체크아웃할게요.
+t • 층은 floor예요. 미국과 필리핀은 1층이 first floor, 영국식을 쓰는 곳(인도, 아프리카 일부)은 1층이 ground floor이고 2층이 first floor예요.
+t • 귀중품은 방에 두지 말고 safe(금고)나 프런트에 맡겨요: Can I leave this at the front desk?
+t • 체크인 시간 전에 도착하면 Can I leave my bags here?(짐 맡겨도 돼요?)라고 물어요.
+d 직원 | Good afternoon. How can I help you? | 안녕하세요. 무엇을 도와드릴까요?
+d 민지 | Hi, I have a reservation under Kim Minji. | 안녕하세요, 김민지로 예약했어요.
+d 직원 | Yes, two nights. Here is your key. | 네, 2박이네요. 열쇠 여기 있어요.
+d 민지 | Thank you. Is breakfast included? | 고마워요. 아침 포함이에요?
+
+@ 1-05-02 | 방에 문제가 있을 때 | 방에서 무엇이 안 되거나 필요할 때 프런트에 말하는 법이에요. ~ doesn't work 하나로 거의 다 말할 수 있어요.
+w doesn't work | 작동하지 않아요, 고장 났어요 | 안 돼요
+e N | The air conditioner doesn't work. | 에어컨이 안 돼요.
+e N | The light in the bathroom doesn't work. | 화장실 불이 안 켜져요.
+e N | The key card doesn't work. | 카드키가 안 돼요.
+w hot water | 뜨거운 물, 온수 | 온수
+e N | There's no hot water. | 뜨거운 물이 안 나와요.
+e N | When is hot water available? | 온수는 언제 나와요?
+w towel | 수건 | 수건
+e N | Could I have more towels? | 수건 좀 더 주실래요?
+e N | There are no towels in my room. | 방에 수건이 없어요.
+w noisy | 시끄러운 | 시끄러워요
+e N | My room is too noisy. | 방이 너무 시끄러워요.
+e N | Can I change to a quieter room? | 더 조용한 방으로 바꿀 수 있어요?
+w power outage | 정전 | 정전
+e N | Is there a power outage? | 정전이에요?
+e N | Power outages are common here. | 여기는 정전이 흔해요.
+w mosquito net | 모기장 | 모기장
+e N | Is there a mosquito net? | 모기장 있어요?
+e N | The mosquito net has a hole. | 모기장에 구멍이 났어요.
+t • 에어컨은 air conditioner, 줄여서 AC(에이씨) 또는 aircon(필리핀)이라고 해요. '에어컨'만 말하면 못 알아듣기도 해요.
+t • 정전(power outage, 필리핀에서는 brownout)이 잦은 곳은 손전등(flashlight)과 보조배터리(power bank)를 챙겨요.
+t • 모기가 많은 곳은 모기장을 꼭 쓰고, 구멍이 있으면 바로 말해요.
+d 인수 | Hi, this is room 305. The AC doesn't work. | 안녕하세요, 305호인데요. 에어컨이 안 돼요.
+d 직원 | I'm sorry. I'll send someone up. | 죄송합니다. 사람을 올려 보낼게요.
+d 인수 | Thanks. And could I have more towels? | 고마워요. 그리고 수건 좀 더 주실래요?
+d 직원 | Of course. | 물론이죠.
+
+@ 1-05-03 | 홈스테이 | 현지 가정에서 지낼 때 쓰는 말이에요. 집 규칙을 묻고 고마움을 자주 표현하면 금방 가족처럼 지내요.
+w make yourself at home | 편하게 지내세요 · 손님을 맞는 말 | 편하게 지내세요
+e N | Welcome! Make yourself at home. | 어서 와요! 편하게 지내요.
+e N | Please, make yourself at home. | 자, 편하게 계세요.
+w house rules | 집 규칙 | 집 규칙
+e N | Are there any house rules? | 지켜야 할 집 규칙이 있나요?
+e N | Please follow the house rules. | 집 규칙을 지켜 주세요.
+w bathroom | 화장실, 욕실 | 화장실
+e N | Where is the bathroom? | 화장실이 어디예요?
+e N | The bathroom is outside. | 화장실은 밖에 있어요.
+w use | 쓰다, 사용하다 | 써요
+e N | Can I use the kitchen? | 부엌 써도 돼요?
+e N | May I use your phone charger? | 충전기 좀 써도 될까요?
+w wash | 씻다, 빨다 | 씻어요
+e N | Where can I wash my clothes? | 빨래는 어디서 해요?
+e N | Let me wash the dishes. | 설거지는 제가 할게요.
+w delicious | 맛있는 | 맛있어요
+e N | This is delicious! | 이거 맛있어요!
+e N | Everything was delicious. Thank you. | 다 맛있었어요. 고마워요.
+t • 현지 가정에서는 Can I help?(도와드릴까요?)라고 먼저 물어보면 좋아해요. 설거지나 상 차리기를 함께해요.
+t • 물과 전기는 귀한 곳이 많아요. 샤워는 짧게, 쓰지 않는 불은 꺼요.
+t • 떠날 때 작은 한국 선물(김, 과자, 엽서)과 함께 Thank you for everything.이라고 인사해요.
+d 집주인 | Welcome! Make yourself at home. | 어서 와요! 편하게 지내요.
+d 민지 | Thank you so much. Are there any house rules? | 정말 고마워요. 지켜야 할 집 규칙이 있나요?
+d 집주인 | Please come home before nine. | 9시 전에만 들어와요.
+d 민지 | Okay. Can I help with dinner? | 알겠어요. 저녁 준비 도와드려도 돼요?
+
+@ 1-05-04 | 집 안·가구 | 집 안의 곳곳과 가구 이름이에요. 숙소에서 무엇이 어디 있는지 묻고 말할 때 써요.
+w kitchen | 부엌 | 부엌
+e N | The kitchen is downstairs. | 부엌은 아래층에 있어요.
+e N | We cook in the kitchen together. | 우리는 부엌에서 같이 요리해요.
+w bed | 침대 | 침대
+e N | The bed is very comfortable. | 침대가 아주 편해요.
+e N | I need an extra bed. | 침대가 하나 더 필요해요.
+w table | 탁자, 식탁 | 탁자
+e N | Please put it on the table. | 탁자 위에 놓아 주세요.
+e N | Dinner is on the table. | 저녁이 차려져 있어요.
+w fan | 선풍기 | 선풍기
+e N | Can I turn on the fan? | 선풍기 켜도 돼요?
+e N | The fan is too loud. | 선풍기가 너무 시끄러워요.
+w plug | 콘센트, 플러그 | 콘센트
+e N | Where can I charge my phone? | 휴대폰 어디서 충전해요?
+e N | Is there a plug near the bed? | 침대 가까이에 콘센트 있어요?
+w door | 문 | 문
+e N | Please lock the door at night. | 밤에는 문을 잠가 주세요.
+e N | The door doesn't close. | 문이 안 닫혀요.
+t • 콘센트는 plug 또는 outlet, socket이라고 해요. 나라마다 모양이 달라서 멀티 어댑터(universal adapter)가 필요해요.
+t • 켜다·끄다는 turn on·turn off예요: Turn off the light, please.(불 좀 꺼 주세요)
+t • 집 안 곳곳: living room 거실, bedroom 침실, bathroom 욕실·화장실, upstairs 위층, downstairs 아래층, yard 마당.
+d 인수 | Excuse me, where can I charge my phone? | 실례지만 휴대폰 어디서 충전할 수 있어요?
+d 집주인 | There's a plug next to the table. | 탁자 옆에 콘센트가 있어요.
+d 인수 | Thank you. Can I turn on the fan too? | 고마워요. 선풍기도 켜도 돼요?
+d 집주인 | Sure, it's very hot tonight. | 그럼요, 오늘 밤 아주 덥네요.
+
+@ 1-05-05 | 빨래·청소 | 숙소에서 빨래하고 치우는 일에 관한 말이에요. 단체로 지낼 때 당번을 정하는 말도 함께 익혀요.
+w laundry | 빨래, 세탁 | 빨래
+e N | Is there a laundry service? | 세탁 서비스 있어요?
+e N | I need to do my laundry. | 빨래를 해야 해요.
+w dry | 마르다, 말리다, 마른 | 말려요
+e N | Where can I dry my clothes? | 옷은 어디서 말려요?
+e N | My clothes are not dry yet. | 옷이 아직 안 말랐어요.
+w clean | 청소하다, 깨끗한 | 청소해요
+e N | Let's clean the room together. | 방을 같이 치워요.
+e N | The room is very clean. | 방이 아주 깨끗해요.
+w trash | 쓰레기 | 쓰레기
+e N | Where do I put the trash? | 쓰레기는 어디에 버려요?
+e N | Please take out the trash. | 쓰레기 좀 내다 버려 주세요.
+w turn | 차례, 순서 | 차례
+e N | It's my turn to clean. | 제가 청소할 차례예요.
+e N | Whose turn is it today? | 오늘은 누구 차례예요?
+w sweep | 쓸다, 비질하다 | 쓸어요
+e N | I'll sweep the floor. | 바닥은 제가 쓸게요.
+e N | Please sweep the classroom after school. | 수업 끝나고 교실을 쓸어 주세요.
+t • 쓰레기는 미국식 trash, 영국식 rubbish예요. 필리핀은 garbage도 많이 써요.
+t • 손빨래가 흔한 곳이 많아요. 빨래 비누(laundry soap)와 빨래집게(clothespins)를 챙기면 편해요.
+t • 단체 생활에서는 당번표(cleaning schedule)를 만들어 붙이면 좋아요: Who's on dishes today?(오늘 설거지 누구야?)
+d 민지 | Where can I dry my clothes? | 옷은 어디서 말려요?
+d 그레이스 | On the roof. There's a clothesline. | 옥상에요. 빨랫줄이 있어요.
+d 민지 | Thanks. Whose turn is it to clean today? | 고마워요. 오늘 청소는 누구 차례예요?
+d 그레이스 | It's Insu's turn! | 인수 차례예요!
+
+@ 1-06-01 | 주문하기 | 식당에서 자리를 잡고 음식을 시키는 말이에요. 메뉴를 가리키며 This one, please.만 해도 통해요.
+w menu | 메뉴, 차림표 | 메뉴
+e N | Can I see the menu, please? | 메뉴 좀 볼 수 있을까요?
+e N | Do you have an English menu? | 영어 메뉴 있어요?
+w order | 주문하다, 주문 | 주문해요
+e N | Are you ready to order? | 주문하시겠어요?
+e N | Can we order now? | 지금 주문해도 돼요?
+e N | I didn't order this. | 이건 안 시켰어요.
+w this one | 이것 · 손으로 가리키며 | 이거요
+e N | This one, please. | 이거 주세요.
+e N | I'll have this one and that one. | 이거랑 저거 주세요.
+w recommend | 추천하다 | 추천해요
+e N | What do you recommend? | 뭐가 맛있어요?
+e N | I recommend the fish. | 생선 요리를 추천해요.
+w for here | 여기서 먹을게요 | 먹고 가요
+e N | For here or to go? | 드시고 가세요, 가져가세요?
+e N | For here, please. | 여기서 먹을게요.
+e N | Can I get this to go? | 이거 포장돼요?
+w same | 같은 것 | 같은 거요
+e N | I'll have the same. | 저도 같은 걸로요.
+e N | Same for everyone, please. | 모두 같은 걸로 주세요.
+t • 포장은 미국식 to go, 영국식 takeaway, 필리핀은 take out이라고 해요.
+t • 음식 이름을 몰라도 옆 테이블을 가리키며 Can I have what they're having?(저 사람들 먹는 거 주세요)이라고 해도 돼요.
+t • 단체 식사는 미리 몇 명인지 말해요: A table for ten, please.
+d 직원 | Hi, are you ready to order? | 안녕하세요, 주문하시겠어요?
+d 인수 | What do you recommend? | 뭐가 맛있어요?
+d 직원 | Our chicken adobo is very popular. | 저희 치킨 아도보가 인기가 많아요.
+d 인수 | Great. I'll have that, for here. | 좋아요. 그걸로 주세요, 먹고 갈게요.
+
+@ 1-06-02 | 음식 고르기 | 맵기, 양, 재료를 말해 음식을 고르는 말이에요. 입에 맞는 음식을 찾을 때 써요.
+w spicy | 매운 | 매워요
+e N | Is it spicy? | 매워요?
+e N | Not too spicy, please. | 너무 맵지 않게 해 주세요.
+e N | I like spicy food. | 저는 매운 음식을 좋아해요.
+w rice | 밥, 쌀 | 밥
+e N | Can I have more rice? | 밥 좀 더 주실래요?
+e N | We eat rice three times a day. | 우리는 하루에 세 번 밥을 먹어요.
+w chicken | 닭고기, 닭 | 닭고기
+e N | I'll have the grilled chicken. | 구운 닭고기로 할게요.
+e N | Is this chicken or pork? | 이거 닭고기예요, 돼지고기예요?
+w vegetables | 채소 | 채소
+e N | Does it come with vegetables? | 채소도 같이 나와요?
+e N | I'd like more vegetables. | 채소를 더 먹고 싶어요.
+w with | ~와 함께, ~를 넣어서 | ~랑
+e N | Rice with egg, please. | 계란 얹은 밥 주세요.
+e N | Coffee with milk, please. | 우유 넣은 커피 주세요.
+w without | ~ 없이, ~를 빼고 | ~ 빼고
+e N | Without ice, please. | 얼음 빼고 주세요.
+e N | Can I have it without onions? | 양파 빼고 주실 수 있어요?
+t • with(넣어서)와 without(빼고)만 알아도 원하는 대로 주문할 수 있어요: noodles without meat, tea with sugar.
+t • 고기: chicken 닭, pork 돼지, beef 소, goat 염소, fish 생선. 무슬림이 많은 곳은 pork를 안 먹어요.
+t • 길거리 음식은 바로 익힌 것, 뜨거운 것을 골라요. 생채소와 깎아 둔 과일은 조심해요.
+d 민지 | Is this soup spicy? | 이 국 매워요?
+d 직원 | A little. | 조금이요.
+d 민지 | Okay. Rice and soup, without chili, please. | 그럼 밥이랑 국, 고추 빼고 주세요.
+d 직원 | Sure. Anything to drink? | 네. 마실 건요?
+
+@ 1-06-03 | 음료 | 물, 차, 커피, 주스를 시키는 말이에요. 물은 병에 든 물인지 꼭 확인해요.
+w bottled water | 병에 든 물, 생수 | 생수
+e N | A bottle of water, please. | 생수 한 병 주세요.
+e N | Is this bottled water? | 이거 생수예요?
+e N | Only drink bottled water. | 생수만 마셔요.
+w tea | 차 | 차
+e N | Would you like some tea? | 차 드실래요?
+e N | Tea with milk, please. | 밀크티 주세요.
+w coffee | 커피 | 커피
+e N | Two coffees, please. | 커피 두 잔 주세요.
+e N | Black coffee, no sugar. | 블랙커피, 설탕 없이요.
+w juice | 주스 | 주스
+e N | Fresh mango juice, please. | 생망고 주스 주세요.
+e N | Is the juice fresh? | 주스 생과일이에요?
+w ice | 얼음 | 얼음
+e N | No ice, please. | 얼음은 빼 주세요.
+e N | Is the ice safe? | 얼음 괜찮은 거예요?
+w cold | 차가운 | 차가워요
+e N | Do you have cold drinks? | 차가운 음료 있어요?
+e N | The water isn't cold. | 물이 안 차가워요.
+t • 수돗물(tap water)은 마시지 않는 게 안전해요. 얼음도 정수한 물로 만들었는지 모르면 빼요.
+t • 동아프리카와 인도에서는 우유와 설탕을 넣고 끓인 차(chai, 차이)를 자주 대접해요. 거절하기보다 조금이라도 받는 게 예의예요.
+t • 잔 수는 a cup of tea, a glass of water, a bottle of water처럼 담는 그릇으로 말해요.
+d 직원 | What would you like to drink? | 뭐 마실래요?
+d 인수 | A bottle of water, please. No ice. | 생수 한 병 주세요. 얼음 없이요.
+d 직원 | Cold or room temperature? | 찬 거요, 미지근한 거요?
+d 인수 | Cold, please. | 찬 걸로요.
+
+@ 1-06-04 | 맛 | 맛을 말하는 말이에요. 현지 음식을 먹고 느낌을 말하면 대접한 사람이 무척 기뻐해요.
+w sweet | 단, 달콤한 | 달아요
+e N | This cake is very sweet. | 이 케이크 아주 달아요.
+e N | Not too sweet, please. | 너무 달지 않게 해 주세요.
+w salty | 짠 | 짜요
+e N | The soup is a little salty. | 국이 좀 짜요.
+e N | I don't like salty food. | 짠 음식은 안 좋아해요.
+w sour | 신, 시큼한 | 셔요
+e N | This fruit is sour. | 이 과일 시어요.
+e N | It tastes a little sour. | 맛이 조금 시큼해요.
+w taste | 맛보다, 맛이 ~하다 | 맛
+e N | Can I taste it? | 맛봐도 돼요?
+e N | It tastes great! | 맛이 끝내줘요!
+w try | 먹어 보다, 해 보다 | 먹어 볼게요
+e N | Try this. It's our local food. | 이거 먹어 봐요. 여기 음식이에요.
+e N | I want to try something new. | 새로운 걸 먹어 보고 싶어요.
+w full | 배부른 | 배불러요
+e N | I'm full, thank you. | 배불러요, 고마워요.
+e N | I'm so full. It was delicious. | 정말 배불러요. 맛있었어요.
+t • 대접받은 음식이 입에 안 맞아도 It's interesting!(색다르네요)이나 Thank you, I'm full.처럼 부드럽게 말해요.
+t • 맛 말: sweet 달다, salty 짜다, sour 시다, bitter 쓰다, spicy 맵다, bland 싱겁다.
+t • 더 권하면 Just a little, please.(조금만 주세요), 그만 먹고 싶으면 I'm full, thank you.라고 해요.
+d 그레이스 | Try this. It's called halo-halo. | 이거 먹어 봐요. 할로할로라고 해요.
+d 민지 | Wow, it's sweet and cold! | 와, 달고 시원해요!
+d 그레이스 | Do you like it? | 맛있어요?
+d 민지 | Yes, it tastes great! | 네, 맛이 끝내줘요!
+
+@ 1-06-05 | 알레르기·못 먹는 것 | 못 먹는 음식과 알레르기를 알리는 말이에요. 건강과 바로 이어지니 분명하게 말해요.
+w allergic | 알레르기가 있는 | 알레르기가 있어요
+e N | I'm allergic to peanuts. | 땅콩 알레르기가 있어요.
+e N | Are you allergic to anything? | 알레르기 있는 거 있어요?
+e N | My friend is allergic to shrimp. | 제 친구는 새우 알레르기가 있어요.
+w can't eat | 못 먹어요 | 못 먹어요
+e N | I can't eat pork. | 돼지고기를 못 먹어요.
+e N | I can't eat very spicy food. | 아주 매운 건 못 먹어요.
+w vegetarian | 채식주의자, 채식의 | 채식
+e N | I'm a vegetarian. | 저는 채식해요.
+e N | Do you have vegetarian food? | 채식 음식 있어요?
+w contain | (재료가) 들어 있다 | 들어 있어요
+e N | Does this contain nuts? | 이거 견과류 들어 있어요?
+e N | This sauce contains fish. | 이 소스에는 생선이 들어 있어요.
+w raw | 날것의, 익히지 않은 | 날것
+e N | Is this raw? | 이거 날것이에요?
+e N | Please don't eat raw vegetables. | 생채소는 먹지 마세요.
+t • 알레르기가 심하면 영어로 적은 카드를 들고 다녀요: I am allergic to peanuts. It is very dangerous for me.
+t • 이유를 길게 말할 필요 없어요: I can't eat …, sorry.면 충분해요.
+t • 견과류 nuts, 땅콩 peanuts, 새우 shrimp, 해산물 seafood, 우유 milk, 달걀 egg, 밀 wheat.
+d 직원 | Anything else? | 다른 건요?
+d 민지 | Does this curry contain nuts? I'm allergic. | 이 카레에 견과류 들어 있어요? 알레르기가 있어서요.
+d 직원 | Yes, it has cashews. | 네, 캐슈너트가 들어 있어요.
+d 민지 | Then I'll have the vegetable curry, please. | 그럼 채소 카레로 주세요.
+
+@ 1-06-06 | 계산 | 밥값을 내고 영수증을 받을 때 쓰는 말이에요. 나눠 낼지 한 번에 낼지도 함께 말해요.
+w bill | 계산서 | 계산서
+e N | Can we have the bill, please? | 계산서 주실래요?
+e N | The bill, please. | 계산해 주세요.
+w pay | 내다, 지불하다 | 내요
+e N | Can I pay by card? | 카드로 내도 돼요?
+e N | I'll pay for everyone. | 제가 다 낼게요.
+w separately | 따로따로 | 따로
+e N | Can we pay separately? | 따로 계산해도 돼요?
+e N | We'll pay separately. | 따로 낼게요.
+w receipt | 영수증 | 영수증
+e N | Can I get a receipt? | 영수증 주실래요?
+e N | Please keep the receipt. | 영수증은 챙겨 두세요.
+w tip | 팁, 봉사료 | 팁
+e N | Is the tip included? | 팁이 포함돼 있어요?
+e N | This is a tip for you. | 이건 팁이에요.
+w treat | 한턱, 대접하다 | 제가 살게요
+e N | It's my treat. | 제가 살게요.
+e N | Let me treat you to lunch. | 점심은 제가 대접할게요.
+t • 계산서는 미국식 check, 영국식·필리핀 bill이에요. 손으로 공중에 사인하는 시늉을 해도 통해요.
+t • 단체 경비는 영수증(receipt)을 꼭 받아 두세요. 손으로 써 주는 곳도 많아요.
+t • 팁 문화는 나라마다 달라요. 계산서에 service charge가 있으면 이미 포함된 거예요.
+d 인수 | Excuse me, the bill, please. | 실례합니다, 계산해 주세요.
+d 직원 | Together or separately? | 같이 하세요, 따로 하세요?
+d 인수 | Together. Can I pay by card? | 같이요. 카드 돼요?
+d 직원 | Sorry, cash only. | 죄송해요, 현금만 돼요.

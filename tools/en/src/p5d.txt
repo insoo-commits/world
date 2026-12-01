@@ -1,0 +1,326 @@
+# 기초회화 (4) 시장·교통
+@ 1-07-01 | 가게에서 | 물건을 찾고 살 때 쓰는 기본 말이에요. 동네 작은 가게(필리핀은 sari-sari store)에서 대부분 살 수 있어요.
+w store | 가게 | 가게
+e N | Is there a store near here? | 이 근처에 가게 있어요?
+e N | The store closes at nine. | 가게는 9시에 닫아요.
+w looking for | ~를 찾고 있어요 | 찾고 있어요
+e N | I'm looking for sunscreen. | 선크림을 찾고 있어요.
+e N | What are you looking for? | 뭘 찾으세요?
+w Do you have | ~ 있어요? | 있어요?
+e N | Do you have batteries? | 건전지 있어요?
+e N | Do you have this in a bigger size? | 이거 더 큰 사이즈 있어요?
+w just looking | 그냥 구경하는 중이에요 | 구경 중이에요
+e N | I'm just looking, thanks. | 그냥 구경하는 중이에요, 고마워요.
+e N | Can I help you? No, just looking. | 도와드릴까요? 아뇨, 구경 중이에요.
+w buy | 사다 | 사요
+e N | I want to buy some snacks. | 과자를 좀 사고 싶어요.
+e N | Where did you buy that? | 그거 어디서 샀어요?
+w sold out | 다 팔린, 품절 | 다 팔렸어요
+e N | Sorry, it's sold out. | 죄송해요, 다 팔렸어요.
+e N | When will you have more? | 언제 다시 들어와요?
+t • 가게 이름: store·shop 가게, market 시장, supermarket 슈퍼마켓, pharmacy 약국, bakery 빵집, mall 쇼핑몰.
+t • 필리핀 동네 구멍가게는 sari-sari store, 동아프리카는 duka(두까), 인도는 kirana라고도 해요. 영어 문장 속에서도 이렇게 불러요.
+t • 점원이 Can I help you?라고 물으면 찾는 것을 말하거나 Just looking, thanks.라고 해요.
+d 직원 | Hi, can I help you? | 안녕하세요, 도와드릴까요?
+d 인수 | Yes. Do you have mosquito spray? | 네. 모기약 있어요?
+d 직원 | Yes, it's over there, next to the soap. | 네, 저기 비누 옆에 있어요.
+d 인수 | Great, thank you. | 좋아요, 고마워요.
+
+@ 1-07-02 | 가격과 흥정 | 값을 묻고 깎을 때 쓰는 말이에요. 시장과 기념품 가게에서는 웃으며 흥정해도 괜찮아요.
+w how much | 얼마 | 얼마예요?
+e N | How much is this? | 이거 얼마예요?
+e N | How much are these? | 이것들은 얼마예요?
+e N | How much for two? | 두 개에 얼마예요?
+w expensive | 비싼 | 비싸요
+e N | That's too expensive. | 너무 비싸요.
+e N | It's a little expensive for me. | 저한테는 좀 비싸요.
+w cheap | 싼 | 싸요
+e N | Do you have anything cheaper? | 더 싼 거 있어요?
+e N | It's cheap and good. | 싸고 좋아요.
+w discount | 할인 | 할인
+e N | Can you give me a discount? | 좀 깎아 주실 수 있어요?
+e N | Is there a discount for students? | 학생 할인 있어요?
+w last price | 마지막 가격, 최종가 | 최종가
+e N | What's your last price? | 최대한 얼마까지 돼요?
+e N | Okay, last price, three hundred. | 좋아요, 마지막으로 300이요.
+w deal | 거래, 좋아요(합의) | 좋아요
+e N | Okay, it's a deal. | 좋아요, 그렇게 해요.
+e N | That's a good deal. | 그거 싸게 잘 샀네요.
+t • 흥정은 웃으면서 해요: Can you make it cheaper? / What's your last price? / If I buy three, how much?
+t • 너무 많이 깎기보다 몇 개 함께 사서 깎는 게 서로 기분이 좋아요. 작은 가게와 노점은 그 돈이 하루 생계예요.
+t • 값을 못 알아들으면 휴대폰 계산기를 내밀어 Can you type it?(찍어 주실래요?)이라고 해요.
+d 민지 | How much is this bag? | 이 가방 얼마예요?
+d 상인 | Eight hundred pesos. | 800페소요.
+d 민지 | That's a little expensive. How about six hundred? | 좀 비싸요. 600은 어때요?
+d 상인 | Seven hundred, last price. | 700, 마지막 가격이에요.
+
+@ 1-07-03 | 과일·채소 | 시장에서 사는 과일과 채소 이름이에요. 열대 과일은 이름을 알면 고르기가 쉬워요.
+w fruit | 과일 | 과일
+e N | I want to buy some fruit. | 과일 좀 사고 싶어요.
+e N | What fruit is in season now? | 요즘 제철 과일이 뭐예요?
+w mango | 망고 | 망고
+e N | These mangoes are so sweet. | 이 망고 정말 달아요.
+e N | Is this mango ripe? | 이 망고 익었어요?
+w banana | 바나나 | 바나나
+e N | One bunch of bananas, please. | 바나나 한 송이 주세요.
+e N | We have bananas every morning. | 우리는 매일 아침 바나나를 먹어요.
+w kilo | 킬로그램 | 킬로
+e N | How much per kilo? | 1킬로에 얼마예요?
+e N | Half a kilo of tomatoes, please. | 토마토 500그램 주세요.
+w fresh | 신선한, 갓 딴 | 신선해요
+e N | Are these fresh? | 이거 신선해요?
+e N | Fresh fish here! | 싱싱한 생선 있어요!
+w onion | 양파 | 양파
+e N | Two onions, please. | 양파 두 개 주세요.
+e N | We need onions and garlic. | 양파랑 마늘이 필요해요.
+t • 과일: mango 망고, banana 바나나, pineapple 파인애플, papaya 파파야, coconut 코코넛, avocado 아보카도, watermelon 수박.
+t • 채소: tomato 토마토, onion 양파, garlic 마늘, cabbage 양배추, potato 감자, carrot 당근, chili 고추.
+t • 껍질을 벗겨 먹는 과일(바나나, 망고, 파파야)이 안전해요. 사서 깨끗한 물로 씻어 먹어요.
+d 인수 | How much are the mangoes? | 망고 얼마예요?
+d 상인 | One hundred twenty per kilo. | 1킬로에 120이요.
+d 인수 | Are they sweet? | 달아요?
+d 상인 | Very sweet! Try one. | 아주 달아요! 하나 먹어 봐요.
+
+@ 1-07-04 | 옷·사이즈 | 옷과 신발을 사고 입어 볼 때 쓰는 말이에요. 현지 날씨와 예절에 맞는 옷을 고를 때 써요.
+w try on | 입어 보다 | 입어 봐요
+e N | Can I try this on? | 이거 입어 봐도 돼요?
+e N | Where can I try it on? | 어디서 입어 봐요?
+w size | 크기, 치수 | 사이즈
+e N | What size are you? | 사이즈가 어떻게 되세요?
+e N | Do you have a smaller size? | 더 작은 사이즈 있어요?
+w fit | (크기가) 맞다 | 맞아요
+e N | It fits well. | 잘 맞아요.
+e N | It doesn't fit. It's too small. | 안 맞아요. 너무 작아요.
+w shirt | 셔츠 | 셔츠
+e N | I need a long-sleeved shirt. | 긴소매 셔츠가 필요해요.
+e N | I like this shirt. | 이 셔츠 마음에 들어요.
+w shoes | 신발 | 신발
+e N | Take off your shoes, please. | 신발 벗어 주세요.
+e N | I need shoes for work. | 일할 때 신을 신발이 필요해요.
+w hat | 모자 | 모자
+e N | Wear a hat. The sun is strong. | 모자 쓰세요. 햇볕이 강해요.
+e N | Where did you get your hat? | 모자 어디서 샀어요?
+t • 크기: small(S), medium(M), large(L), extra large(XL). 신발 치수는 나라마다 달라서 신어 보고 사요.
+t • 마을이나 예배·의식 장소에서는 어깨와 무릎을 가리는 옷이 무난해요. 햇볕 때문에도 긴소매(long sleeves)가 좋아요.
+t • 반바지는 shorts, 바지는 pants(미국)·trousers(영국), 치마는 skirt, 우비는 raincoat예요.
+d 민지 | Excuse me, can I try this on? | 실례지만 이거 입어 봐도 돼요?
+d 직원 | Sure. The fitting room is over there. | 그럼요. 탈의실은 저기예요.
+d 민지 | It's too big. Do you have a smaller size? | 너무 커요. 더 작은 사이즈 있어요?
+d 직원 | Let me check. | 찾아볼게요.
+
+@ 1-07-05 | 생활용품 | 숙소와 봉사 현장에서 자주 사는 물건 이름이에요. 가게에서 찾을 때 바로 써요.
+w soap | 비누 | 비누
+e N | Where is the soap? | 비누 어디 있어요?
+e N | Wash your hands with soap. | 비누로 손 씻어요.
+w toilet paper | 휴지, 화장지 | 휴지
+e N | We're out of toilet paper. | 휴지가 떨어졌어요.
+e N | Always carry toilet paper. | 휴지를 늘 들고 다녀요.
+w sunscreen | 선크림, 자외선 차단제 | 선크림
+e N | Don't forget your sunscreen. | 선크림 잊지 마세요.
+e N | Can I borrow your sunscreen? | 선크림 좀 빌려도 돼요?
+w batteries | 건전지 | 건전지
+e N | I need batteries for my flashlight. | 손전등에 넣을 건전지가 필요해요.
+e N | Do you sell batteries? | 건전지 팔아요?
+w umbrella | 우산 | 우산
+e N | Take an umbrella. It's going to rain. | 우산 가져가요. 비 올 거예요.
+e N | I left my umbrella on the bus. | 버스에 우산을 두고 내렸어요.
+w bag | 봉지, 가방 | 봉지
+e N | Do you need a bag? | 봉지 필요하세요?
+e N | No bag, thanks. I have one. | 봉지는 괜찮아요. 있어요.
+t • 시골 화장실은 휴지가 없는 곳이 많아요. 휴지와 손 소독제(hand sanitizer)를 늘 챙겨요.
+t • 봉지는 plastic bag이에요. 비닐봉지를 금지한 나라(케냐, 르완다 등)가 있어서 장바구니(reusable bag)를 들고 다녀요.
+t • ~가 떨어졌다는 We're out of …예요: We're out of water.(물이 떨어졌어요)
+d 인수 | Do you have toilet paper? | 휴지 있어요?
+d 상인 | Yes. How many rolls? | 네. 몇 개요?
+d 인수 | Four, and one soap, please. | 네 개요, 그리고 비누 하나 주세요.
+d 상인 | Do you need a bag? | 봉지 필요해요?
+
+@ 1-07-06 | 색깔 | 색깔 이름이에요. 물건을 고르거나 잃어버린 짐, 사람의 옷을 설명할 때 써요.
+w red | 빨간색 | 빨간색
+e N | I want the red one. | 빨간 거 주세요.
+e N | She is wearing a red dress. | 그 사람은 빨간 원피스를 입었어요.
+w blue | 파란색 | 파란색
+e N | My bag is dark blue. | 제 가방은 짙은 파란색이에요.
+e N | Do you have it in blue? | 이거 파란색 있어요?
+w black | 검은색 | 검은색
+e N | A black suitcase with a yellow tag. | 노란 이름표 달린 까만 캐리어예요.
+e N | I lost a black wallet. | 까만 지갑을 잃어버렸어요.
+w white | 흰색 | 흰색
+e N | Wear a white T-shirt tomorrow. | 내일은 흰 티셔츠 입어요.
+e N | The white building is the school. | 흰 건물이 학교예요.
+w green | 초록색 | 초록색
+e N | Take the green bus. | 초록 버스 타요.
+e N | Everything is so green here. | 여기는 온통 초록빛이에요.
+w color | 색깔 | 색깔
+e N | What color is it? | 무슨 색이에요?
+e N | Do you have other colors? | 다른 색 있어요?
+t • 색깔: red 빨강, blue 파랑, yellow 노랑, green 초록, black 검정, white 하양, brown 갈색, gray 회색, pink 분홍, orange 주황.
+t • 짙은 색은 dark, 옅은 색은 light를 붙여요: dark blue 남색, light blue 하늘색.
+t • 미국은 color, 영국·인도·아프리카는 colour로 써요. 같은 말이에요.
+d 직원 | What color is your bag? | 가방이 무슨 색이에요?
+d 민지 | It's black, with a white ribbon. | 까만색에 흰 리본이 달려 있어요.
+d 직원 | Is this it? | 이거예요?
+d 민지 | Yes! That's my bag. Thank you! | 네! 제 가방이에요. 고마워요!
+
+@ 1-08-01 | 택시·차량 호출 | 택시와 차량 호출 앱을 탈 때 쓰는 말이에요. 타기 전에 값이나 미터기를 확인해요.
+w take me to | ~로 데려다주세요 | ~로 가 주세요
+e N | Please take me to this address. | 이 주소로 가 주세요.
+e N | Take me to the airport, please. | 공항으로 가 주세요.
+w meter | 미터기 | 미터기
+e N | Please use the meter. | 미터기 켜 주세요.
+e N | Is the meter on? | 미터기 켰어요?
+w how much to | ~까지 얼마예요? | ~까지 얼마예요?
+e N | How much to the bus terminal? | 버스 터미널까지 얼마예요?
+e N | How much to downtown? | 시내까지 얼마예요?
+w stop | 멈추다, 세우다 | 세워 주세요
+e N | Stop here, please. | 여기서 세워 주세요.
+e N | Can you stop at the next corner? | 다음 모퉁이에서 세워 줄래요?
+w pick up | (차로) 태우다, 데리러 오다 | 데리러 와요
+e N | Can you pick us up at six? | 6시에 우리 태우러 올 수 있어요?
+e N | The driver will pick you up at the hotel. | 기사가 호텔로 데리러 갈 거예요.
+w wait | 기다리다 | 기다려요
+e N | Can you wait here for ten minutes? | 여기서 10분 기다려 줄 수 있어요?
+e N | Please wait for me. | 저 좀 기다려 주세요.
+t • 차량 호출 앱(Grab, Uber, Bolt 등)은 값이 미리 정해져서 흥정이 필요 없어요. 차 번호(plate number)를 꼭 확인하고 타요.
+t • 미터기가 없는 택시나 오토바이 택시는 타기 전에 값을 정해요: How much to …? → Okay, let's go.
+t • 주소는 휴대폰 지도에 띄워 보여 주는 게 가장 확실해요.
+d 인수 | Hi. How much to the city hospital? | 안녕하세요. 시립병원까지 얼마예요?
+d 기사 | Three hundred. | 300이요.
+d 인수 | Can you use the meter? | 미터기 켜 줄 수 있어요?
+d 기사 | Okay, okay. Get in. | 알았어요, 타세요.
+
+@ 1-08-02 | 버스·대중교통 | 버스, 기차, 지프니, 마타투 같은 대중교통을 탈 때 쓰는 말이에요. 어디서 내리는지 미리 말해 두면 안심이에요.
+w bus stop | 버스 정류장 | 정류장
+e N | Where is the bus stop? | 버스 정류장이 어디예요?
+e N | Wait at the bus stop. | 정류장에서 기다려요.
+w go to | ~로 가다 | ~로 가요
+e N | Does this bus go to the city center? | 이 버스 시내 가요?
+e N | Which bus goes to the beach? | 어느 버스가 해변에 가요?
+w get off | (차에서) 내리다 | 내려요
+e N | Where do I get off? | 어디서 내려요?
+e N | Please tell me when to get off. | 내릴 때 알려 주세요.
+e N | I'll get off here. | 여기서 내릴게요.
+w get on | (차에) 타다 | 타요
+e N | Get on the bus quickly. | 버스에 빨리 타요.
+e N | Can I get on with this big bag? | 이 큰 가방 들고 타도 돼요?
+w fare | 차비, 요금 | 차비
+e N | How much is the fare? | 차비가 얼마예요?
+e N | Pay the fare to the driver. | 차비는 기사에게 내요.
+w ticket | 표, 승차권 | 표
+e N | Where can I buy a ticket? | 표는 어디서 사요?
+e N | Two tickets to Mombasa, please. | 몸바사 가는 표 두 장 주세요.
+t • 필리핀 지프니(jeepney)는 내릴 때 Para po!(빠라 뽀) 또는 Stop, please!라고 외쳐요. 차비는 앞사람에게 건네 전달해요.
+t • 케냐 미니버스는 matatu(마따뚜)라고 해요. 내릴 곳을 차장(conductor)에게 미리 말해 둬요.
+t • 버스에서는 가방을 앞으로 메고, 휴대폰을 창가에서 꺼내 들지 않아요.
+d 민지 | Excuse me, does this bus go to the market? | 실례지만 이 버스 시장 가요?
+d 기사 | Yes. Get on. | 네. 타세요.
+d 민지 | How much is the fare? And please tell me when to get off. | 차비 얼마예요? 그리고 내릴 때 알려 주세요.
+d 기사 | Fifty. Okay, I'll tell you. | 50이요. 알았어요, 알려 줄게요.
+
+@ 1-08-03 | 길 묻기 | 길을 잃었을 때 묻고 듣는 말이에요. 지도를 보여 주며 물으면 훨씬 쉽게 통해요.
+w how do I get to | ~에 어떻게 가요? | 어떻게 가요?
+e N | How do I get to the train station? | 기차역에 어떻게 가요?
+e N | How do I get there? | 거기 어떻게 가요?
+w straight | 똑바로, 곧장 | 쭉
+e N | Go straight. | 쭉 가세요.
+e N | Go straight for two blocks. | 두 블록 곧장 가세요.
+w turn left | 왼쪽으로 돌다 | 왼쪽으로 돌아요
+e N | Turn left at the corner. | 모퉁이에서 왼쪽으로 도세요.
+e N | Turn right at the traffic light. | 신호등에서 오른쪽으로 도세요.
+w lost | 길을 잃은 | 길을 잃었어요
+e N | Excuse me, I'm lost. | 실례합니다, 길을 잃었어요.
+e N | We got lost in the city. | 시내에서 길을 잃었어요.
+w map | 지도 | 지도
+e N | Can you show me on the map? | 지도에서 보여 줄래요?
+e N | Where are we on this map? | 이 지도에서 우리가 어디예요?
+w far | 먼 | 멀어요
+e N | Is it far from here? | 여기서 멀어요?
+e N | It's not far. You can walk. | 안 멀어요. 걸어갈 수 있어요.
+t • 길 안내 말: go straight 쭉 가세요, turn left/right 왼쪽/오른쪽으로 도세요, on your left 왼쪽에 있어요, across from ~ 건너편, next to ~ 옆.
+t • 길을 물을 때는 가게 주인, 경찰, 호텔 직원처럼 일하는 사람에게 물어요.
+t • 아프리카·남아시아에서는 모르는데도 친절하게 대충 가르쳐 주는 일이 있어요. 두세 사람에게 확인해요.
+d 인수 | Excuse me, how do I get to the post office? | 실례지만 우체국에 어떻게 가요?
+d 행인 | Go straight and turn left at the church. | 쭉 가다가 교회에서 왼쪽으로 도세요.
+d 인수 | Is it far? | 멀어요?
+d 행인 | No, about five minutes on foot. | 아니요, 걸어서 5분쯤이에요.
+
+@ 1-08-04 | 어디 있어요? | 물건이나 장소가 어디 있는지 말하는 말이에요. 안, 위, 옆, 앞, 뒤를 함께 익혀요.
+w next to | ~ 옆에 | 옆에
+e N | The bank is next to the hotel. | 은행은 호텔 옆에 있어요.
+e N | Sit next to me. | 제 옆에 앉아요.
+w in front of | ~ 앞에 | 앞에
+e N | Let's meet in front of the school. | 학교 앞에서 만나요.
+e N | The bus stops in front of the church. | 버스는 교회 앞에 서요.
+w behind | ~ 뒤에 | 뒤에
+e N | The toilet is behind the building. | 화장실은 건물 뒤에 있어요.
+e N | Who is behind you? | 당신 뒤에 누구예요?
+w across from | ~ 건너편에 | 건너편에
+e N | The pharmacy is across from the market. | 약국은 시장 건너편에 있어요.
+e N | It's across from the bus station. | 버스 정류장 건너편이에요.
+w inside | ~ 안에, 안으로 | 안에
+e N | Please wait inside. | 안에서 기다리세요.
+e N | Is it inside the mall? | 쇼핑몰 안에 있어요?
+w near | 가까운, ~ 가까이 | 가까이
+e N | Is there an ATM near here? | 이 근처에 ATM 있어요?
+e N | We live near the river. | 우리는 강 가까이 살아요.
+t • 자리 말: in 안, on 위, under 아래, next to 옆, between A and B 둘 사이, in front of 앞, behind 뒤.
+t • Is there a … near here?(이 근처에 … 있어요?) 하나로 화장실, 약국, 은행을 다 찾을 수 있어요.
+t • 시골에는 주소보다 표지물로 길을 말해요: near the big tree, behind the church, across from the school.
+d 민지 | Is there a pharmacy near here? | 이 근처에 약국 있어요?
+d 상인 | Yes, across from the market. | 네, 시장 건너편에요.
+d 민지 | Next to the bank? | 은행 옆이요?
+d 상인 | Yes, in front of the bus stop. | 네, 버스 정류장 앞이에요.
+
+@ 1-08-05 | 장소 | 마을과 도시에서 자주 찾는 곳 이름이에요. 길을 묻거나 약속 장소를 정할 때 써요.
+w hospital | 병원 | 병원
+e N | Where is the nearest hospital? | 가장 가까운 병원이 어디예요?
+e N | Take him to the hospital. | 그분을 병원에 데려가요.
+w police station | 경찰서 | 경찰서
+e N | Where is the police station? | 경찰서가 어디예요?
+e N | We went to the police station. | 우리는 경찰서에 갔어요.
+w church | 교회 | 교회
+e N | The church is on the hill. | 교회는 언덕 위에 있어요.
+e N | Many people go to church on Sunday. | 일요일에는 많은 사람이 교회에 가요.
+w school | 학교 | 학교
+e N | How far is the school? | 학교는 얼마나 멀어요?
+e N | The children walk to school. | 아이들은 걸어서 학교에 가요.
+w airport | 공항 | 공항
+e N | How long to the airport? | 공항까지 얼마나 걸려요?
+e N | We'll leave for the airport at five. | 5시에 공항으로 떠나요.
+w town | 읍내, 시내, 마을 | 시내
+e N | Let's go to town this afternoon. | 오후에 시내 나가요.
+e N | It's a small town by the sea. | 바닷가의 작은 마을이에요.
+t • 장소: market 시장, bank 은행, pharmacy 약국, post office 우체국, mosque 모스크, temple 절·사원, village 마을, city hall 시청.
+t • 가장 가까운 곳은 the nearest …예요: the nearest hospital, the nearest bus stop.
+t • 현지 사람들은 '시내 나간다'를 go to town이라고 많이 말해요.
+d 인수 | Where is the nearest hospital? | 가장 가까운 병원이 어디예요?
+d 조셉 | In town, about twenty minutes by car. | 시내에 있어요, 차로 20분쯤이요.
+d 인수 | Is there a clinic in the village? | 마을에 보건소 있어요?
+d 조셉 | Yes, next to the school. | 네, 학교 옆에요.
+
+@ 1-08-06 | 거리·걸리는 시간 | 얼마나 먼지, 얼마나 걸리는지 묻는 말이에요. 이동 계획을 세울 때 써요.
+w how long | 얼마나 오래 | 얼마나 걸려요?
+e N | How long does it take? | 얼마나 걸려요?
+e N | How long is the drive? | 차로 얼마나 가요?
+w by car | 차로 | 차로
+e N | It's one hour by car. | 차로 한 시간이에요.
+e N | Can we go by car? | 차로 갈 수 있어요?
+w on foot | 걸어서 | 걸어서
+e N | It's ten minutes on foot. | 걸어서 10분이에요.
+e N | Can we get there on foot? | 걸어서 갈 수 있어요?
+w kilometer | 킬로미터 | 킬로미터
+e N | It's about five kilometers. | 5킬로미터쯤이에요.
+e N | The village is fifty kilometers away. | 마을은 50킬로미터 떨어져 있어요.
+w traffic | 교통 체증, 차량 | 차 막힘
+e N | There's a lot of traffic today. | 오늘 차가 많이 막혀요.
+e N | Sorry, I'm stuck in traffic. | 미안해요, 차가 막혀서 꼼짝 못 하고 있어요.
+w road | 길, 도로 | 길
+e N | The road is very bumpy. | 길이 아주 울퉁불퉁해요.
+e N | The road is closed because of the rain. | 비 때문에 길이 막혔어요.
+t • 도시는 거리보다 차 막힘이 시간을 정해요. 마닐라, 나이로비 같은 큰 도시는 넉넉히 시간을 잡아요.
+t • 비 오는 철에는 시골길이 진흙(mud)으로 막히기도 해요. Is the road okay?라고 미리 물어요.
+t • 미국은 마일(mile)을 쓰지만, 이 앱에서 다루는 나라들은 대부분 킬로미터를 써요.
+d 민지 | How long does it take to the village? | 마을까지 얼마나 걸려요?
+d 대니얼 | About two hours by car. | 차로 두 시간쯤이요.
+d 민지 | Is the road okay? | 길은 괜찮아요?
+d 대니얼 | It's bumpy, but it's okay. | 울퉁불퉁하지만 괜찮아요.

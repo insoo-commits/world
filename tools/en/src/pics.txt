@@ -1,0 +1,9 @@
+# 영어 나라 page photos: code | file | 캡션 | 사진 credit (tools/core/p8pics.js; photos via tools/core/getpic.py, Wikimedia Commons)
+8-01-02 | img/en/colombo.jpg | 스리랑카 콜롬보 포트역 표지판. 싱할라어·타밀어·영어로 적혀 있어요 [[station]] | 사진: Saqib Qayyum · CC BY-SA 3.0
+8-02-01 | img/en/jeepney.jpg | 마닐라 마카티의 합승차 [[jeepney]] | 사진: Jonashtand · CC BY-SA 4.0
+8-02-02 | img/en/sarisari.jpg | 마닐라 골목의 동네 가게 [[sari-sari store]] | 사진: Sayubis · CC BY-SA 4.0
+8-03-01 | img/en/matatu.jpg | 나이로비 거리를 달리는 알록달록한 미니버스 마타투 | 사진: Lebu Ayiga · CC BY-SA 4.0
+8-04-01 | img/en/rickshaw.jpg | 인도 하이데라바드 거리의 삼륜 택시 [[auto rickshaw]] | 사진: thotfulspot · CC BY 2.0
+8-05-01 | img/en/navala.jpg | 피지 나발라 마을의 전통 초가집 부레 | 사진: Anton Leddin · CC BY-SA 3.0
+8-05-02 | img/en/victoriafalls.jpg | 잠비아와 짐바브웨 사이의 빅토리아 폭포 [[Victoria Falls]] | 사진: Diego Delso · CC BY-SA 4.0
+8-07-01 | img/en/makola.jpg | 가나 아크라의 마콜라 시장 [[market]] | 사진: Benggriff · CC BY-SA 3.0

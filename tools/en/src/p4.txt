@@ -1,0 +1,201 @@
+# P4 짝말비교 · p 낱말 | 낱말 = 짝
+@ 4-01-01 | 크다·작다, 많다·적다 | 크기와 양을 말하는 반대말이에요. 시장에서 크기를 고르거나 양을 말할 때 바로 써요.
+w big | 큰 | 큰
+e N | This room is big. | 이 방은 커요.
+e N | I want a big one. | 큰 걸로 주세요.
+w small | 작은 | 작은
+e N | Can I have a small bag? | 작은 봉지 하나 주실래요?
+e N | The village is very small. | 마을이 아주 작아요.
+w many | (셀 수 있는 것이) 많은 | 많은
+e N | There are many people here. | 여기 사람이 많아요.
+e N | How many kids are in the class? | 반에 아이들이 몇 명이에요?
+w few | (셀 수 있는 것이) 적은, 몇 안 되는 | 적은
+e N | Only a few people came. | 몇 명밖에 안 왔어요.
+e N | Wait a few minutes. | 몇 분만 기다려요.
+w long | 긴 | 긴
+e N | It was a long day. | 긴 하루였어요.
+e N | She has long hair. | 그녀는 머리가 길어요.
+w short | 짧은, 키가 작은 | 짧은
+e N | The meeting was short. | 회의가 짧았어요.
+e N | My brother is short. | 우리 형은 키가 작아요.
+p big | small
+p many | few
+p long | short
+t • 키가 크다는 tall, 작다는 short예요. big·small은 크기와 몸집에 써요.
+t • 셀 수 없는 것(물, 돈, 시간)에는 much·little을 써요: much water, a little money. 많이는 a lot of가 어디에나 쉬워요.
+
+@ 4-01-02 | 덥다·춥다, 새것·헌것 | 뜨겁다·차갑다, 새것·헌것처럼 상태를 말하는 반대말이에요. 물건이나 날씨를 말할 때 써요.
+w hot | 더운, 뜨거운 | 뜨거운
+e N | Careful, the soup is hot. | 조심해요, 국이 뜨거워요.
+e N | It's hot outside. | 밖이 더워요.
+w cold | 추운, 차가운 | 차가운
+e N | It's cold at night. | 밤에는 추워요.
+e N | I want cold water. | 찬물 주세요.
+w new | 새로운 | 새
+e N | Are these shoes new? | 이 신발 새거예요?
+e N | We built a new classroom. | 우리는 새 교실을 지었어요.
+w old | 낡은, 오래된 | 헌
+e N | This bus is very old. | 이 버스는 아주 낡았어요.
+e N | Please give us your old clothes. | 헌 옷을 기부해 주세요.
+w clean | 깨끗한 | 깨끗한
+e N | Is the water clean? | 물이 깨끗해요?
+e N | Keep your hands clean. | 손을 깨끗하게 해요.
+w dirty | 더러운 | 더러운
+e N | My clothes are dirty. | 옷이 더러워요.
+e N | Don't drink dirty water. | 더러운 물은 마시지 마세요.
+p hot | cold
+p new | old
+p clean | dirty
+t • old는 '오래된·헌'과 '나이 든'의 두 뜻이에요: an old house(오래된 집), an old man(할아버지).
+t • 미지근한 것은 warm, 시원한 것은 cool이에요: warm water, a cool day.
+
+@ 4-01-03 | 오다·가다, 주다·받다 | 오다·가다, 주다·받다처럼 짝을 이루는 동작의 반대말이에요. 함께 묶어 외우면 쉬워요.
+w come | 오다 | 와요
+e N | Come here, please. | 이리 와요.
+e N | When did you come to Kenya? | 언제 케냐에 왔어요?
+w go | 가다 | 가요
+e N | Let's go home. | 집에 가요.
+e N | I go to work by bus. | 저는 버스로 출근해요.
+w give | 주다 | 줘요
+e N | Please give this to your mother. | 이거 어머니께 드려요.
+e N | Can you give me a hand? | 좀 거들어 줄래요?
+w get | 받다, 얻다 | 받아요
+e N | Did you get my message? | 제 메시지 받았어요?
+e N | Where can I get a taxi? | 택시는 어디서 타요?
+w open | 열다 | 열어요
+e N | Open the window, please. | 창문 좀 열어 주세요.
+e N | What time do you open? | 몇 시에 열어요?
+w close | 닫다 | 닫아요
+e N | Close the door, please. | 문 좀 닫아 주세요.
+e N | Please close your eyes. | 눈을 감아요.
+p come | go
+p give | get
+p open | close
+t • 상대에게 가는 것은 come이에요: I'm coming!(지금 가요!) 한국어 '가요'를 go로 하면 어색해요.
+t • get은 '받다, 사다, 타다, 되다'처럼 뜻이 넓어요: get a ticket, get a taxi, get better(나아지다).
+
+@ 4-01-04 | 위·아래, 안·밖, 가깝다·멀다 | 위·아래, 안·밖처럼 자리와 방향을 말하는 반대말이에요. 물건이나 길을 찾을 때 써요.
+w up | 위로 | 위
+e N | Stand up, please. | 일어서 주세요.
+e N | Go up the stairs. | 계단으로 올라가요.
+w down | 아래로 | 아래
+e N | Sit down, please. | 앉아요.
+e N | Put it down here. | 여기 내려놓아요.
+w inside | 안 | 안
+e N | Let's eat inside. | 안에서 먹어요.
+e N | Leave your shoes inside. | 신발은 안에 두세요.
+w outside | 밖 | 밖
+e N | The kids are playing outside. | 아이들이 밖에서 놀아요.
+e N | Wait outside, please. | 밖에서 기다려 주세요.
+w near | 가까운 | 가까운
+e N | The school is near the church. | 학교는 교회 가까이에 있어요.
+e N | Is the beach near? | 바닷가 가까워요?
+w far | 먼 | 먼
+e N | The hospital is far from here. | 병원은 여기서 멀어요.
+e N | How far is it? | 얼마나 멀어요?
+p up | down
+p inside | outside
+p near | far
+t • up·down은 동사와 붙어 많이 써요: stand up 일어서다, sit down 앉다, pick up 집다, calm down 진정하다.
+t • 위층·아래층은 upstairs·downstairs예요: The bathroom is upstairs.
+
+@ 4-01-05 | 비싸다·싸다, 빠르다·느리다 | 값과 속도, 쉽고 어려움을 말하는 반대말이에요. 흥정하고 길을 고를 때 자주 나와요.
+w expensive | 비싼 | 비싼
+e N | The hotel is expensive. | 호텔이 비싸요.
+e N | Is it expensive here? | 여기 물가가 비싸요?
+w cheap | 싼 | 싼
+e N | The market is cheap. | 시장은 싸요.
+e N | I'm looking for a cheap room. | 싼 방을 찾고 있어요.
+w fast | 빠른, 빨리 | 빠른
+e N | The bus is fast. | 버스가 빨라요.
+e N | Don't drive so fast. | 너무 빨리 몰지 마세요.
+w slow | 느린 | 느린
+e N | The internet is slow. | 인터넷이 느려요.
+e N | Slow and steady. | 천천히, 꾸준히요.
+w easy | 쉬운 | 쉬운
+e N | This game is easy. | 이 놀이는 쉬워요.
+e N | English is not easy for me. | 영어는 저한테 쉽지 않아요.
+w difficult | 어려운 | 어려운
+e N | This word is difficult. | 이 낱말은 어려워요.
+e N | It's difficult to say. | 말하기 어려워요.
+p expensive | cheap
+p fast | slow
+p easy | difficult
+t • cheap은 '싸구려'의 느낌도 있어요. 물건을 칭찬할 때는 It's a good price.(값이 좋네요)가 더 좋아요.
+t • 어려운 것은 hard라고도 해요: It's hard work.(힘든 일이에요)
+
+@ 4-02-01 | 미국 영어·영국 영어 | 같은 것을 미국과 영국이 다르게 부르는 말이에요. 필리핀은 미국식, 인도와 아프리카는 영국식을 많이 써요.
+w elevator | 엘리베이터 (미국) | 엘리베이터
+e N | Take the elevator to the fifth floor. | 엘리베이터로 5층에 가요.
+e N | The elevator is out of order. | 엘리베이터가 고장 났어요.
+w lift | 엘리베이터 (영국) | 엘리베이터
+e N | Is there a lift in this building? | 이 건물에 엘리베이터 있어요?
+e N | The lift is on the left. | 엘리베이터는 왼쪽에 있어요.
+w restroom | 화장실 (미국) | 화장실
+e N | Where is the restroom? | 화장실이 어디예요?
+e N | The restroom is upstairs. | 화장실은 위층이에요.
+w toilet | 화장실 (영국·아프리카·인도) | 화장실
+e N | Where is the toilet, please? | 화장실이 어디예요?
+e N | The toilet is outside. | 화장실은 밖에 있어요.
+w cell phone | 휴대폰 (미국) | 휴대폰
+e N | My cell phone is dead. | 휴대폰이 꺼졌어요.
+e N | Can I use your cell phone? | 휴대폰 좀 써도 돼요?
+w mobile | 휴대폰 (영국·아프리카·인도) | 휴대폰
+e N | What's your mobile number? | 휴대폰 번호가 뭐예요?
+e N | Call me on my mobile. | 휴대폰으로 전화 줘요.
+p elevator | lift
+p restroom | toilet
+p cell phone | mobile
+t • 미국·영국 짝: apartment·flat 아파트, truck·lorry 트럭, gas·petrol 휘발유, line·queue 줄, fries·chips 감자튀김, check·bill 계산서.
+t • 필리핀은 화장실을 CR(comfort room)이라고도 해요. Where is the CR?
+t • 어느 쪽을 써도 대부분 알아들어요. 현지 사람이 쓰는 말을 따라 쓰면 더 자연스러워요.
+
+@ 4-02-02 | 콩글리시 바로잡기 | 한국에서 영어처럼 쓰지만 외국에서는 잘 안 통하는 말이에요. 제대로 된 말로 바꿔 말해요.
+w laptop | 노트북 컴퓨터 · 콩글리시 '노트북' | 노트북
+e N | I brought my laptop. | 노트북 가져왔어요.
+e N | Can I charge my laptop here? | 여기서 노트북 충전해도 돼요?
+w notebook | 공책 · 컴퓨터가 아니에요 | 공책
+e N | Write it in your notebook. | 공책에 쓰세요.
+e N | We brought notebooks for the kids. | 아이들 줄 공책을 가져왔어요.
+w air conditioner | 에어컨 · '에어컨'은 잘 안 통해요 | 에어컨
+e N | Can you turn on the air conditioner? | 에어컨 좀 켜 줄래요?
+e N | The air conditioner is too cold. | 에어컨이 너무 추워요.
+w selfie | 셀카 | 셀카
+e N | Let's take a selfie! | 셀카 찍어요!
+e N | Can I take a selfie with you? | 같이 셀카 찍어도 돼요?
+w part-time job | 아르바이트 · 독일어에서 온 콩글리시 | 아르바이트
+e N | I have a part-time job at a cafe. | 카페에서 아르바이트해요.
+e N | Do you have a part-time job? | 아르바이트해요?
+w you can do it | 화이팅! · 응원할 때 | 화이팅!
+e N | You can do it! Good luck! | 할 수 있어요! 화이팅!
+e N | Come on, you can do it! | 자, 할 수 있어!
+p laptop | notebook
+t • 콩글리시 → 영어: 핸드폰 → cell phone·mobile, 노트북 → laptop, 에어컨 → AC·air conditioner, 셀카 → selfie, 원샷 → bottoms up, 서비스(공짜) → on the house·free.
+t • 화이팅(Fighting)은 외국에서는 '싸우자'로 들려요. You can do it!, Good luck!, Go for it!이라고 응원해요.
+t • 사인(유명인)은 autograph, 서류 서명은 signature예요. 아이쇼핑은 window shopping, 오토바이는 motorcycle이에요.
+
+@ 4-02-03 | 편한 말·공손한 말 | 같은 뜻도 편한 말과 공손한 말이 있어요. 친구에게는 편하게, 어른과 처음 만난 사람에게는 공손하게 말해요.
+w Hi | 안녕 · 편한 인사 | 안녕
+e N | Hi, how's it going? | 안녕, 잘 지내?
+e N | Hi, guys! | 얘들아, 안녕!
+w Good afternoon | 안녕하세요 · 공손한 인사 (오후) | 안녕하세요
+e N | Good afternoon, sir. | 안녕하세요, 선생님.
+e N | Good afternoon, everyone. | 여러분, 안녕하세요.
+w Yeah | 응 · 편한 대답 | 응
+e N | Yeah, sure! | 응, 그래!
+e N | Yeah, I know. | 응, 알아.
+w Yes, sir | 네, 알겠습니다 · 공손한 대답 | 네
+e N | Yes, sir. I understand. | 네, 알겠습니다.
+e N | Yes, ma'am. Right away. | 네, 바로 할게요.
+w Wanna | ~할래? · want to의 편한 말 | ~할래?
+e N | Wanna go? | 갈래?
+e N | Wanna play? | 놀래?
+w Would you like to | ~하시겠어요? · 공손한 말 | ~하시겠어요?
+e N | Would you like to join us? | 저희랑 함께하시겠어요?
+e N | Would you like to sit down? | 앉으시겠어요?
+p Hi | Good afternoon
+p Yeah | Yes, sir
+p Wanna | Would you like to
+t • 편한 말: Hi, Yeah, Sure, Wanna…?, Gotta go(가야 해). 공손한 말: Hello, Yes, Certainly, Would you like…?, I have to go.
+t • 교장 선생님, 공무원, 마을 어른, 목사님께는 공손한 말이 안전해요.
+t • 아이들과 또래 친구에게는 편한 말이 더 친근하게 들려요.

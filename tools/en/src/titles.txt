@@ -1,0 +1,122 @@
+# English bundle titles (code | English), shown beside the Korean title
+1-01-01 | Greetings
+1-01-02 | Thank You and Sorry
+1-01-03 | Yes, No, Say It Again
+1-01-04 | Asking Politely
+1-01-05 | Feelings
+1-01-06 | Question Words
+1-02-01 | Introducing Yourself
+1-02-02 | Family
+1-02-03 | Friends and Neighbors
+1-02-04 | Age and Jobs
+1-03-01 | Numbers 1 to 20
+1-03-02 | Big Numbers and Money
+1-03-03 | Dates and Days
+1-03-04 | Today, Tomorrow, Yesterday
+1-03-05 | Telling the Time
+1-03-06 | A Normal Day
+1-04-01 | Airport Check-in
+1-04-02 | Security and Boarding
+1-04-03 | Immigration
+1-04-04 | Baggage and Customs
+1-04-05 | On the Plane
+1-04-06 | Transfers and Delays
+1-05-01 | Hotel Check-in
+1-05-02 | Problems in the Room
+1-05-03 | Homestay
+1-05-04 | Around the House
+1-05-05 | Laundry and Cleaning
+1-06-01 | Ordering Food
+1-06-02 | Choosing Food
+1-06-03 | Drinks
+1-06-04 | Taste
+1-06-05 | Allergies
+1-06-06 | Paying the Bill
+1-07-01 | At the Store
+1-07-02 | Prices and Bargaining
+1-07-03 | Fruit and Vegetables
+1-07-04 | Clothes and Sizes
+1-07-05 | Everyday Things
+1-07-06 | Colors
+1-08-01 | Taxis and Ride Apps
+1-08-02 | Buses and Public Transport
+1-08-03 | Asking the Way
+1-08-04 | Where Is It?
+1-08-05 | Places
+1-08-06 | Distance and Time
+1-09-01 | The Body
+1-09-02 | Symptoms
+1-09-03 | At the Hospital
+1-09-04 | At the Pharmacy
+1-09-05 | Injuries
+1-10-01 | Banks and ATMs
+1-10-02 | Changing Money
+1-10-03 | Phone and Internet
+1-10-04 | Calls and Messages
+1-11-01 | Weather
+1-11-02 | Rainy and Dry Seasons
+1-11-03 | Hobbies and Sports
+1-11-04 | Sightseeing
+1-12-01 | Making Plans
+1-12-02 | Invitations and Visits
+1-12-03 | Saying No and Changing Plans
+1-12-04 | Congratulations and Sympathy
+1-13-01 | School and Children
+1-13-02 | Teaching a Class
+1-13-03 | Helping at a Clinic
+1-13-04 | Building and Repairs
+1-13-05 | Working Together
+1-13-06 | Saying Goodbye
+1-14-01 | Asking for Help
+1-14-02 | Lost and Stolen
+1-14-03 | Police and Embassy
+1-14-04 | Disasters and Accidents
+1-15-01 | Polite Words
+1-15-02 | Table Manners
+1-15-03 | Cultural Differences
+2-01-01 | Spelling Your Name
+2-01-02 | Reading Numbers
+2-01-03 | Abbreviations
+2-01-04 | Signs in Buildings
+2-01-05 | Road and Airport Signs
+2-01-06 | Text Message English
+2-01-07 | Filling Out Forms
+3-01-01 | Word Order
+3-01-02 | The Verb "Be"
+3-01-03 | Not and Don't
+3-01-04 | Yes-No Questions
+3-02-01 | The Past
+3-02-02 | The Future
+3-02-03 | Right Now: -ing
+3-02-04 | Can, Have to, Should
+3-03-01 | There Is, There Are
+3-03-02 | A, An, The
+3-03-03 | Do This, Don't Do That
+3-03-04 | And, But, Because, So
+3-03-05 | Comparing
+4-01-01 | Big and Small
+4-01-02 | Hot and Cold
+4-01-03 | Come and Go
+4-01-04 | Up and Down
+4-01-05 | Cheap and Expensive
+4-02-01 | American and British English
+4-02-02 | Konglish to English
+4-02-03 | Casual and Polite
+5-01-01 | Say, Tell, Speak, Talk
+5-01-02 | See, Look, Watch
+5-01-03 | Borrow and Lend
+5-01-04 | Bring and Take
+5-01-05 | Make and Do
+5-01-06 | Hear and Listen
+6-01-01 | The Help Family
+6-01-02 | The Teach Family
+6-01-03 | Sick and Healthy
+6-01-04 | Check In, Check Out
+6-01-05 | Turn On, Turn Off
+6-01-06 | Get On, Get Off
+7-01-01 | R and L
+7-01-02 | F and P
+7-01-03 | B and V
+7-01-04 | TH and S
+7-01-05 | Short and Long Vowels
+7-01-06 | Thirteen or Thirty

@@ -1,0 +1,460 @@
+# 기초회화 (6) 약속·봉사활동·안전·예절
+@ 1-12-01 | 약속 잡기 | 언제 어디서 만날지 정하는 말이에요. 현지 친구나 담당자와 일정을 맞출 때 써요.
+w free | 시간이 있는, 무료의 | 시간 있어요
+e N | Are you free tomorrow? | 내일 시간 있어요?
+e N | I'm free after five. | 5시 이후에 시간 있어요.
+e N | Is it free? | 무료예요?
+w meet | 만나다 | 만나요
+e N | Where should we meet? | 어디서 만날까요?
+e N | Let's meet at the gate. | 정문에서 만나요.
+w how about | ~는 어때요? | 어때요?
+e N | How about Friday? | 금요일은 어때요?
+e N | How about eating together? | 같이 먹는 거 어때요?
+w let's | ~하자, ~해요 | ~해요
+e N | Let's go together. | 같이 가요.
+e N | Let's start now. | 이제 시작해요.
+w plan | 계획, 일정 | 계획
+e N | What's the plan for today? | 오늘 일정이 뭐예요?
+e N | Do you have any plans this weekend? | 이번 주말에 계획 있어요?
+w sounds good | 좋아요 · 제안에 찬성할 때 | 좋아요
+e N | Sounds good to me. | 저는 좋아요.
+e N | Ten o'clock? Sounds good. | 10시요? 좋아요.
+t • 약속 잡는 순서: Are you free …? → How about …? → Sounds good! See you then.
+t • 시간 약속은 메시지로 한 번 더 확인해요: Just to confirm, ten a.m. at the gate?
+t • 필리핀에서는 '네'의 뜻으로 눈썹을 살짝 올리기도 해요. 말없이 끄덕이는 것도 대답이에요.
+d 프리야 | Are you free on Saturday? | 토요일에 시간 있어요?
+d 민지 | Yes, I'm free in the afternoon. | 네, 오후에 시간 있어요.
+d 프리야 | How about going to the market together? | 같이 시장 가는 거 어때요?
+d 민지 | Sounds good! Where should we meet? | 좋아요! 어디서 만날까요?
+
+@ 1-12-02 | 초대·방문 | 집에 초대하고 초대받을 때 쓰는 말이에요. 현지 가정에 초대받으면 작은 선물을 들고 가요.
+w invite | 초대하다 | 초대해요
+e N | Thank you for inviting us. | 초대해 줘서 고마워요.
+e N | I'd like to invite you to dinner. | 저녁 식사에 초대하고 싶어요.
+w come over | (집에) 놀러 오다 | 놀러 와요
+e N | Come over to my house. | 우리 집에 놀러 와요.
+e N | Can you come over on Sunday? | 일요일에 올 수 있어요?
+w welcome | 환영하다, 어서 오세요 | 환영해요
+e N | Welcome to our home. | 우리 집에 온 걸 환영해요.
+e N | Welcome to the Philippines! | 필리핀에 온 걸 환영해요!
+w come in | 들어오다 | 들어오세요
+e N | Please come in. | 들어오세요.
+e N | Come in and sit down. | 들어와서 앉아요.
+w gift | 선물 | 선물
+e N | This is a small gift from Korea. | 한국에서 가져온 작은 선물이에요.
+e N | Thank you for the gift. | 선물 고마워요.
+w have to go | 가 봐야 해요 · 자리를 뜰 때 | 가 봐야 해요
+e N | I'm sorry, I have to go now. | 미안해요, 이제 가 봐야 해요.
+e N | It's late. We have to go. | 늦었네요. 우리 가 봐야 해요.
+t • 집에 들어가기 전에 신발을 벗는지 살펴보고, 모르면 Should I take off my shoes?라고 물어요.
+t • 음식을 권하면 조금이라도 맛보는 게 예의예요. 다 먹으면 더 주는 곳이 많으니 조금 남겨도 괜찮아요.
+t • 떠날 때는 Thank you for having us.(초대해 주셔서 고마워요)라고 인사해요.
+d 그레이스 | Welcome! Please come in. | 어서 와요! 들어오세요.
+d 인수 | Thank you for inviting us. This is a small gift from Korea. | 초대해 줘서 고마워요. 한국에서 가져온 작은 선물이에요.
+d 그레이스 | Oh, thank you! Sit down. Dinner is ready. | 어머, 고마워요! 앉아요. 저녁 다 됐어요.
+d 인수 | Wow, it smells delicious. | 와, 맛있는 냄새가 나요.
+
+@ 1-12-03 | 거절·일정 바꾸기 | 부드럽게 거절하거나 약속을 미룰 때 쓰는 말이에요. 미안하다는 말과 다른 날을 함께 말하면 좋아요.
+w I'm afraid | 미안하지만, 아쉽게도 · 부드러운 거절 | 미안하지만
+e N | I'm afraid I can't come. | 미안하지만 못 가요.
+e N | I'm afraid we're busy tomorrow. | 아쉽게도 내일은 바빠요.
+w maybe next time | 다음에 해요 | 다음에요
+e N | Maybe next time. | 다음에 해요.
+e N | Sorry, maybe next time! | 미안해요, 다음에 해요!
+w change | 바꾸다 | 바꿔요
+e N | Can we change the time? | 시간을 바꿀 수 있을까요?
+e N | The plan has changed. | 계획이 바뀌었어요.
+w cancel | 취소하다 | 취소해요
+e N | I have to cancel our meeting. | 모임을 취소해야겠어요.
+e N | Don't cancel. Let's just meet later. | 취소하지 말고 그냥 나중에 만나요.
+w late | 늦은 | 늦어요
+e N | Sorry, I'll be a little late. | 미안해요, 조금 늦을 거예요.
+e N | It's too late to go out. | 나가기엔 너무 늦었어요.
+w another day | 다른 날 | 다른 날
+e N | Can we meet another day? | 다른 날 만나도 될까요?
+e N | Let's do it another day. | 다른 날 해요.
+t • 영어로 거절할 때는 이유와 아쉬움을 함께 말해요: I'd love to, but I'm busy. Maybe next time?
+t • 늦을 때는 미리 연락해요: Sorry, I'm running late. I'll be there in ten minutes.
+t • 술이나 담배를 권하면 No, thank you. I don't drink.처럼 짧고 웃으며 거절하면 돼요.
+d 조셉 | Can you come to my house tonight? | 오늘 밤 우리 집에 올 수 있어요?
+d 인수 | I'd love to, but I'm afraid I can't. We have a team meeting. | 가고 싶은데 미안하지만 못 가요. 팀 회의가 있어서요.
+d 조셉 | No problem. How about tomorrow? | 괜찮아요. 내일은 어때요?
+d 인수 | Tomorrow is great. Thank you! | 내일 좋아요. 고마워요!
+
+@ 1-12-04 | 축하·위로 | 기쁜 일을 축하하고 슬픈 일을 위로하는 말이에요. 결혼식, 생일, 장례식에서 짧게라도 꼭 인사해요.
+w congratulations | 축하해요 | 축하해요
+e N | Congratulations on your wedding! | 결혼 축하해요!
+e N | Congratulations! You did it! | 축하해요! 해냈네요!
+w wedding | 결혼식 | 결혼식
+e N | You're invited to my sister's wedding. | 우리 언니 결혼식에 초대할게요.
+e N | The wedding is on Saturday. | 결혼식은 토요일이에요.
+w funeral | 장례식 | 장례식
+e N | We will go to the funeral together. | 장례식에 같이 갈 거예요.
+e N | What should I wear to the funeral? | 장례식에는 뭘 입어야 해요?
+w sorry for your loss | 삼가 위로를 전해요 · 가족을 잃은 사람에게 | 위로를 전해요
+e N | I'm so sorry for your loss. | 정말 안타깝게 생각해요.
+e N | We are sorry for your loss. | 삼가 위로를 전합니다.
+w good luck | 행운을 빌어요 | 잘 되길 바라요
+e N | Good luck on your exam! | 시험 잘 봐요!
+e N | Good luck with everything. | 모든 일이 잘 되길 바라요.
+w proud | 자랑스러운 | 자랑스러워요
+e N | I'm so proud of you. | 정말 자랑스러워요.
+e N | Your parents must be proud. | 부모님이 자랑스러워하시겠어요.
+t • 축하: Congratulations! / Happy birthday! / Merry Christmas! / Happy New Year!
+t • 위로: I'm sorry for your loss. / I'm thinking of you. 짧게 말하고 조용히 곁에 있어 주는 것이 좋아요.
+t • 장례식이나 결혼식에서 옷 색깔과 예절은 나라마다 달라요. 현지 담당자에게 먼저 물어요.
+d 그레이스 | My brother got into university! | 우리 남동생이 대학에 붙었어요!
+d 민지 | Wow, congratulations! You must be so proud. | 와, 축하해요! 정말 자랑스럽겠어요.
+d 그레이스 | Yes, very proud. | 네, 정말 자랑스러워요.
+d 민지 | Tell him good luck from me. | 저도 잘 되길 바란다고 전해 줘요.
+
+@ 1-13-01 | 학교·아이들 | 학교 봉사에서 아이들과 선생님에게 쓰는 말이에요. 짧고 밝게, 천천히 말하면 아이들도 잘 알아들어요.
+w class | 반, 수업 | 수업
+e N | What time does class start? | 수업은 몇 시에 시작해요?
+e N | Which class do I teach today? | 오늘 저는 어느 반을 가르쳐요?
+w line up | 줄을 서다 | 줄 서요
+e N | Line up, please. | 줄 서세요.
+e N | Line up by the door. | 문 옆에 줄 서요.
+w sit down | 앉다 | 앉아요
+e N | Everyone, sit down, please. | 모두 앉아 주세요.
+e N | Sit down in a circle. | 동그랗게 앉아요.
+w listen | 듣다, 귀 기울이다 | 들어요
+e N | Listen carefully. | 잘 들어요.
+e N | Please listen to your teacher. | 선생님 말씀 잘 들어요.
+w good job | 잘했어요 · 칭찬 | 잘했어요
+e N | Good job, everyone! | 모두 잘했어요!
+e N | Good job! You did it! | 잘했어! 해냈네!
+w quiet | 조용한 | 조용히
+e N | Please be quiet. | 조용히 해 주세요.
+e N | Quiet, please. The baby is sleeping. | 조용히요. 아기가 자요.
+t • 아이들에게 쓰는 말은 짧게: Look! Listen! Stand up. Sit down. One more time! Your turn!
+t • 칭찬을 많이 해요: Good job! Great! Well done! Excellent! Give yourselves a big hand!(다 같이 박수!)
+t • 필리핀 아이들은 선생님을 Teacher!(티처) 또는 Ma'am/Sir라고 불러요. 이름 대신 그렇게 불러도 놀라지 마세요.
+d 인수 | Good morning, class! | 여러분, 좋은 아침이에요!
+d 아이들 | Good morning, teacher! | 좋은 아침이에요, 선생님!
+d 인수 | Everyone, sit down, please. Listen carefully. | 모두 앉아요. 잘 들어요.
+d 아이들 | Yes, teacher! | 네, 선생님!
+
+@ 1-13-02 | 수업하기 | 수업을 이끌 때 쓰는 말이에요. 그리기, 노래, 게임처럼 함께하는 활동에서 바로 써요.
+w repeat after me | 따라 하세요 | 따라 하세요
+e N | Repeat after me. Hello! | 따라 하세요. 헬로!
+e N | Everyone, repeat after me. | 모두 따라 하세요.
+w draw | 그리다 | 그려요
+e N | Draw your family. | 가족을 그려 봐요.
+e N | What did you draw? | 뭘 그렸어요?
+w color | 색칠하다 | 색칠해요
+e N | Color the picture. | 그림을 색칠해요.
+e N | Use many colors. | 여러 색을 써요.
+w team | 편, 팀 | 편
+e N | Make two teams. | 두 편으로 나눠요.
+e N | This team wins! | 이 팀이 이겼어요!
+w your turn | 네 차례 | 네 차례야
+e N | It's your turn. | 네 차례야.
+e N | Wait for your turn. | 차례를 기다려요.
+w finished | 다 한, 끝낸 | 다 했어요
+e N | Are you finished? | 다 했어요?
+e N | I'm finished, teacher! | 다 했어요, 선생님!
+t • 활동 순서 말: First, … Next, … Finally, …(먼저, 다음에, 마지막으로)
+t • 말보다 몸짓과 시범이 더 잘 통해요: Watch me. Like this. Now you try!
+t • 학용품: pencil 연필, crayons 크레파스, paper 종이, scissors 가위, glue 풀, eraser 지우개.
+d 민지 | Today, we will draw your dream. | 오늘은 여러분의 꿈을 그려 봐요.
+d 아이 | Teacher, can I use crayons? | 선생님, 크레파스 써도 돼요?
+d 민지 | Of course! Color it beautifully. | 그럼! 예쁘게 색칠해.
+d 아이 | I'm finished! | 다 했어요!
+
+@ 1-13-03 | 의료봉사 | 진료소에서 줄을 안내하고 환자를 돕는 말이에요. 의료진이 아니어도 접수와 안내를 맡을 때 써요.
+w patient | 환자 | 환자
+e N | How many patients are waiting? | 환자가 몇 명 기다려요?
+e N | The next patient, please. | 다음 환자분 오세요.
+w wait here | 여기서 기다리세요 | 여기서 기다려요
+e N | Please wait here. | 여기서 기다려 주세요.
+e N | Wait here until we call your name. | 이름을 부를 때까지 여기서 기다리세요.
+w number | 번호 | 번호
+e N | Here is your number. | 번호표 여기 있어요.
+e N | Number twelve, please. | 12번 오세요.
+w take | (약을) 먹다, 가져가다 | 먹어요
+e N | Take this medicine twice a day. | 이 약은 하루 두 번 드세요.
+e N | Take one, please. | 하나씩 가져가세요.
+w blood pressure | 혈압 | 혈압
+e N | Let me check your blood pressure. | 혈압 재 볼게요.
+e N | Your blood pressure is high. | 혈압이 높아요.
+w weigh | 몸무게를 재다 | 재요
+e N | Let's weigh the baby. | 아기 몸무게를 재요.
+e N | Please step on the scale. | 저울에 올라서세요.
+t • 진료소 안내: What's your name? How old are you? Where does it hurt? Please wait here.
+t • 의료 판단은 꼭 의료진에게 맡기고, 봉사자는 안내와 통역, 정리를 도와요.
+t • 아이에게 약 먹는 법을 설명할 때는 보호자에게 천천히, 손가락으로 횟수를 보여 주며 말해요.
+d 간호사 | Next patient, please. | 다음 환자분 오세요.
+d 인수 | Number fifteen. Please come with me. | 15번이요. 저와 같이 가세요.
+d 환자 | Thank you. My baby has a fever. | 고마워요. 아기가 열이 나요.
+d 인수 | Okay. The doctor will see you now. | 네. 의사 선생님이 지금 봐 주실 거예요.
+
+@ 1-13-04 | 집짓기·노력봉사 | 집을 고치고 짓거나 짐을 나르는 일을 할 때 쓰는 말이에요. 안전을 위한 짧은 말을 꼭 익혀요.
+w carry | 나르다, 들다 | 날라요
+e N | Can you help me carry this? | 이거 나르는 것 좀 도와줄래요?
+e N | Carry the bricks over there. | 벽돌을 저쪽으로 날라요.
+w hold | 잡다, 붙들다 | 잡아요
+e N | Hold this, please. | 이것 좀 잡아 주세요.
+e N | Hold the ladder for me. | 사다리 좀 잡아 줘요.
+w paint | 칠하다, 페인트 | 칠해요
+e N | Let's paint the wall today. | 오늘은 벽을 칠해요.
+e N | Be careful, the paint is wet. | 조심해요, 페인트가 안 말랐어요.
+w heavy | 무거운 | 무거워요
+e N | This is too heavy. | 이거 너무 무거워요.
+e N | It's heavy. Let's carry it together. | 무거워요. 같이 들어요.
+w careful | 조심하는 | 조심해요
+e N | Be careful! | 조심해요!
+e N | Be careful with the nails. | 못 조심해요.
+w break | 휴식, 쉬는 시간 | 쉬어요
+e N | Let's take a break. | 좀 쉬어요.
+e N | We have a water break every hour. | 한 시간마다 물 마시는 시간이 있어요.
+t • 안전 말: Watch out!(위험해요!) Be careful! Stop! Slowly! Wear your gloves.(장갑 껴요)
+t • 도구: hammer 망치, nail 못, saw 톱, shovel 삽, bucket 양동이, ladder 사다리, cement 시멘트, wheelbarrow 외바퀴 손수레.
+t • 더운 곳에서는 자주 쉬고 물을 많이 마셔요. 현지 일꾼(workers)이 하는 방식을 먼저 보고 배우는 게 좋아요.
+d 조셉 | Can you help me carry this bag of cement? | 이 시멘트 포대 나르는 것 좀 도와줄래요?
+d 인수 | Sure. Wow, it's heavy! | 그럼요. 와, 무겁네요!
+d 조셉 | Be careful with your back. | 허리 조심해요.
+d 인수 | Thanks. Let's take a break after this. | 고마워요. 이거 하고 좀 쉬어요.
+
+@ 1-13-05 | 함께 일하기·회의 | 현지 담당자와 일을 나누고 의견을 말하는 말이에요. 아침 회의와 하루 정리 때 써요.
+w need | 필요하다 | 필요해요
+e N | What do you need? | 뭐가 필요해요?
+e N | We need more volunteers. | 봉사자가 더 필요해요.
+w do | 하다 | 해요
+e N | What should I do? | 제가 뭘 하면 돼요?
+e N | I'll do it. | 제가 할게요.
+w idea | 생각, 아이디어 | 생각
+e N | That's a good idea. | 좋은 생각이에요.
+e N | I have an idea. | 생각이 하나 있어요.
+w agree | 동의하다 | 동의해요
+e N | I agree with you. | 당신 말에 동의해요.
+e N | Do you agree? | 동의해요?
+w ready | 준비된 | 준비됐어요
+e N | Are you ready? | 준비됐어요?
+e N | Everything is ready. | 다 준비됐어요.
+w schedule | 일정, 일정표 | 일정
+e N | Here is the schedule for tomorrow. | 내일 일정표예요.
+e N | We're behind schedule. | 일정보다 늦어지고 있어요.
+t • 현지 방식을 존중하는 말: How do you usually do this?(보통 어떻게 해요?) / What do you think?(어떻게 생각해요?)
+t • 자기 생각은 부드럽게: Maybe we could … / How about …? 명령처럼 들리지 않게 해요.
+t • 하루를 마치며 짧게 나눠요: What went well today? What can we do better tomorrow?
+d 그레이스 | Good morning, team. Are you ready? | 좋은 아침이에요, 여러분. 준비됐어요?
+d 인수 | Yes. What should we do today? | 네. 오늘은 뭘 하면 돼요?
+d 그레이스 | Your team will paint the classroom. | 여러분 팀은 교실을 칠할 거예요.
+d 인수 | Great. Do we need anything? | 좋아요. 필요한 거 있어요?
+
+@ 1-13-06 | 작별 인사 | 봉사와 여행을 마치고 헤어질 때 쓰는 말이에요. 받은 친절에 고마움을 전하고 다시 만나자고 해요.
+w miss | 그리워하다, 보고 싶다 | 보고 싶을 거예요
+e N | I will miss you. | 보고 싶을 거예요.
+e N | We will miss you all. | 여러분 모두 그리울 거예요.
+w thank you for everything | 모든 게 고마웠어요 | 모두 고마워요
+e N | Thank you for everything. | 모든 게 고마웠어요.
+e N | Thank you for everything you did for us. | 저희에게 해 주신 모든 것 고마워요.
+w keep in touch | 연락하고 지내다 | 연락해요
+e N | Let's keep in touch. | 연락하고 지내요.
+e N | Keep in touch on Facebook! | 페이스북으로 연락해요!
+w come back | 다시 오다 | 다시 올게요
+e N | I hope I can come back. | 다시 올 수 있으면 좋겠어요.
+e N | Please come back soon! | 꼭 다시 와요!
+w take care | 잘 지내요, 몸조심해요 | 잘 지내요
+e N | Take care! | 잘 지내요!
+e N | Take care of yourself. | 몸 잘 챙겨요.
+w goodbye | 안녕히 계세요, 잘 가요 | 안녕히
+e N | Goodbye, everyone! | 모두 안녕히 계세요!
+e N | It's hard to say goodbye. | 작별 인사하기가 힘드네요.
+t • 짧은 작별 인사: Thank you for everything. I will miss you. Let's keep in touch. Take care!
+t • 연락처를 주고받을 때는 아이들과 1:1 연락보다 단체나 담당자를 통한 연락을 권해요.
+t • 떠나기 전 마지막 날 손편지(thank-you card)를 쓰면 오래 기억돼요.
+d 인수 | Thank you for everything, Joseph. | 조셉, 모든 게 고마웠어요.
+d 조셉 | Thank you for coming. We will miss you. | 와 줘서 고마워요. 보고 싶을 거예요.
+d 인수 | I will miss you too. Let's keep in touch. | 저도 보고 싶을 거예요. 연락하고 지내요.
+d 조셉 | Take care, my friend. Come back soon! | 잘 가요, 친구. 꼭 다시 와요!
+
+@ 1-14-01 | 도움 요청 | 급할 때 도움을 청하는 짧은 말이에요. 크고 분명하게 외칠 수 있도록 미리 소리 내어 연습해요.
+w help | 도와주세요! · 급할 때 외치는 말 | 도와주세요!
+e N | Help! Somebody help me! | 도와주세요! 누가 좀 도와주세요!
+e N | Please help! It's an emergency. | 도와주세요! 급한 일이에요.
+w emergency | 응급 상황, 비상 | 응급 상황
+e N | This is an emergency. | 응급 상황이에요.
+e N | What is the emergency number here? | 여기 긴급 전화번호가 뭐예요?
+w call an ambulance | 구급차를 부르다 | 구급차 불러요
+e N | Call an ambulance! | 구급차 불러 주세요!
+e N | Did someone call an ambulance? | 누가 구급차 불렀어요?
+w hurry | 서두르다, 빨리 | 빨리요
+e N | Hurry, please! | 빨리요!
+e N | Hurry up! We need to go now. | 서둘러요! 지금 가야 해요.
+w fire | 불, 화재 | 불이야!
+e N | Fire! Get out! | 불이야! 나가요!
+e N | There's a fire in the kitchen. | 부엌에 불이 났어요.
+w safe | 안전한 | 안전해요
+e N | Is it safe here? | 여기 안전해요?
+e N | We are safe now. | 이제 안전해요.
+t • 긴급 전화번호는 나라마다 달라요(필리핀 911, 케냐 999·112, 인도 112). 도착하면 숙소와 함께 바로 저장해요.
+t • 급할 때 외칠 말: Help! / Call the police! / Call an ambulance! / Fire! / Stop! / Thief!(도둑이야!)
+t • 대사관과 단체 비상 연락망도 종이로 적어 지갑에 넣어 두세요.
+d 민지 | Help! My friend fainted! | 도와주세요! 제 친구가 쓰러졌어요!
+d 행인 | Is she breathing? | 숨은 쉬어요?
+d 민지 | Yes. Please call an ambulance! | 네. 구급차 좀 불러 주세요!
+d 행인 | Okay, I'm calling now. | 알았어요, 지금 전화할게요.
+
+@ 1-14-02 | 분실·도난 | 물건을 잃어버리거나 도둑맞았을 때 쓰는 말이에요. 무엇을, 어디서, 언제 잃었는지 말해요.
+w stolen | 도둑맞은 | 도둑맞았어요
+e N | My phone was stolen. | 휴대폰을 도둑맞았어요.
+e N | Someone stole my wallet. | 누가 제 지갑을 훔쳐 갔어요.
+w wallet | 지갑 | 지갑
+e N | I can't find my wallet. | 지갑을 못 찾겠어요.
+e N | Keep your wallet in your front pocket. | 지갑은 앞주머니에 넣어요.
+w left | (어디에) 두고 왔다 | 두고 왔어요
+e N | I left my bag in the taxi. | 택시에 가방을 두고 내렸어요.
+e N | I think I left it at the restaurant. | 식당에 두고 온 것 같아요.
+w find | 찾다, 발견하다 | 찾아요
+e N | Did you find it? | 찾았어요?
+e N | I found your phone! | 당신 휴대폰 찾았어요!
+w police report | 경찰 신고서, 사건 확인서 | 경찰 신고서
+e N | I need a police report for my insurance. | 보험 때문에 경찰 신고서가 필요해요.
+e N | Where can I make a police report? | 어디서 신고해요?
+w pickpocket | 소매치기 | 소매치기
+e N | Watch out for pickpockets. | 소매치기 조심해요.
+e N | A pickpocket took my phone on the bus. | 버스에서 소매치기가 휴대폰을 가져갔어요.
+t • 도난을 당하면 먼저 안전을 챙기고, 물건은 쫓아가지 마세요.
+t • 보험금을 받으려면 경찰 신고서(police report)가 필요해요. 여권을 잃으면 한국 대사관에 연락해요.
+t • 여권과 카드 사진, 비상 연락처를 메일이나 클라우드에 따로 저장해 두면 큰 도움이 돼요.
+d 인수 | Excuse me. My phone was stolen on the bus. | 실례합니다. 버스에서 휴대폰을 도둑맞았어요.
+d 경찰 | When did it happen? | 언제 그랬어요?
+d 인수 | About an hour ago. I need a police report. | 한 시간쯤 전에요. 경찰 신고서가 필요해요.
+d 경찰 | Okay. Please fill out this form. | 알겠어요. 이 서류를 써 주세요.
+
+@ 1-14-03 | 경찰·대사관 | 경찰이나 대사관에 도움을 청할 때 쓰는 말이에요. 침착하게 신분과 상황을 말해요.
+w police | 경찰 | 경찰
+e N | Call the police! | 경찰 불러요!
+e N | I need to talk to the police. | 경찰과 이야기해야 해요.
+w embassy | 대사관 | 대사관
+e N | Where is the Korean embassy? | 한국 대사관이 어디예요?
+e N | Please contact the Korean embassy. | 한국 대사관에 연락해 주세요.
+w Korean | 한국 사람, 한국의 | 한국 사람
+e N | I am Korean. | 저는 한국 사람이에요.
+e N | Is there anyone who speaks Korean? | 한국어 하는 사람 있어요?
+w happen | (일이) 일어나다 | 일어났어요
+e N | What happened? | 무슨 일이에요?
+e N | It happened near the market. | 시장 근처에서 일어났어요.
+w interpreter | 통역사 | 통역사
+e N | I need an interpreter. | 통역사가 필요해요.
+e N | Can you find an interpreter for me? | 통역사 좀 찾아 주실래요?
+w sign | 서명하다 | 서명해요
+e N | Please sign here. | 여기 서명해 주세요.
+e N | I don't understand. I can't sign this. | 이해가 안 돼서 서명할 수 없어요.
+t • 이해하지 못한 서류에는 서명하지 마세요: I don't understand this. I need an interpreter.
+t • 영사 콜센터(서울, 24시간)는 해외에서 +82-2-3210-0404예요. 대사관 번호와 함께 저장해 두세요.
+t • 경찰을 만나면 여권 사본과 숙소 주소를 보여 주고 차분히 말해요.
+d 경찰 | What happened? | 무슨 일이에요?
+d 민지 | My passport was stolen. I am Korean. | 여권을 도둑맞았어요. 저는 한국 사람이에요.
+d 경찰 | Okay. Do you have a copy of your passport? | 알겠어요. 여권 사본 있어요?
+d 민지 | Yes, here. Please contact the Korean embassy. | 네, 여기요. 한국 대사관에 연락해 주세요.
+
+@ 1-14-04 | 재난·사고 | 지진, 홍수, 교통사고처럼 큰일이 났을 때 쓰는 말이에요. 무엇보다 안전한 곳으로 먼저 가요.
+w earthquake | 지진 | 지진
+e N | Was that an earthquake? | 방금 지진이었어요?
+e N | Get under the table during an earthquake. | 지진이 나면 탁자 밑으로 들어가요.
+w accident | 사고 | 사고
+e N | There was a car accident. | 교통사고가 났어요.
+e N | Is anyone hurt in the accident? | 사고로 다친 사람 있어요?
+w evacuate | 대피하다 | 대피해요
+e N | We need to evacuate now. | 지금 대피해야 해요.
+e N | Where is the evacuation center? | 대피소가 어디예요?
+w exit | 출구, 나가다 | 출구
+e N | Where is the emergency exit? | 비상구가 어디예요?
+e N | Use the exit on the left. | 왼쪽 출구로 나가요.
+w injured | 다친 | 다쳤어요
+e N | Two people are injured. | 두 명이 다쳤어요.
+e N | Are you injured? | 다쳤어요?
+w stay calm | 침착하다 | 침착해요
+e N | Stay calm and follow me. | 침착하게 저를 따라와요.
+e N | Please stay calm. | 침착하세요.
+t • 숙소에 도착하면 비상구(emergency exit)와 대피 장소(evacuation center)를 먼저 확인해요.
+t • 지진: Drop, cover, hold on!(엎드리고, 머리를 가리고, 붙잡아요) 흔들림이 멈추면 밖으로 나가요.
+t • 팀원 수를 세는 말: Is everyone here? Let's count. 모이는 곳(meeting point)을 미리 정해요.
+d 인수 | Was that an earthquake? | 방금 지진이었어요?
+d 그레이스 | Yes! Stay calm. Get under the table. | 네! 침착해요. 탁자 밑으로 들어가요.
+d 인수 | Okay. Is everyone here? | 네. 다 있어요?
+d 그레이스 | Let's count, then go to the exit. | 인원을 세고 출구로 가요.
+
+@ 1-15-01 | 공손한 말 | 같은 말도 공손하게 들리게 하는 표현이에요. 처음 만난 어른과 직원, 담당자에게 써요.
+w sir | 선생님, ~님 · 남자 어른을 부를 때 | 선생님(남)
+e N | Excuse me, sir. | 실례합니다, 선생님.
+e N | Yes, sir. Thank you, sir. | 네, 선생님. 고맙습니다.
+w ma'am | 선생님, ~님 · 여자 어른을 부를 때 | 선생님(여)
+e N | Thank you, ma'am. | 고맙습니다, 선생님.
+e N | Ma'am, is this your bag? | 저기요, 이거 가방 주인이세요?
+w would you like | ~ 드릴까요?, ~하실래요? | ~하실래요?
+e N | Would you like some water? | 물 좀 드릴까요?
+e N | Would you like to sit here? | 여기 앉으실래요?
+w of course | 물론이죠 | 물론이죠
+e N | Of course, no problem. | 물론이죠, 문제없어요.
+e N | Can I come in? Of course! | 들어가도 돼요? 물론이죠!
+w after you | 먼저 하세요 · 양보할 때 | 먼저 가세요
+e N | After you, please. | 먼저 가세요.
+e N | Please, after you. | 먼저 하세요.
+w if you don't mind | 괜찮으시다면 | 괜찮으시면
+e N | If you don't mind, I'll sit here. | 괜찮으시면 여기 앉을게요.
+e N | Can I ask your age, if you don't mind? | 괜찮으시면 나이를 여쭤봐도 될까요?
+t • 공손함은 please, thank you, sir/ma'am, could/would에서 나와요. 목소리를 부드럽게 끝을 살짝 올려요.
+t • 필리핀에서는 존댓말 po(뽀)를 영어에 섞어 Thank you po.라고도 해요. 따라 하면 아주 좋아해요.
+t • 영어에는 존댓말이 없다고 생각하기 쉽지만, 명령형(Give me…, Do this.)은 무례하게 들려요.
+d 인수 | Excuse me, ma'am. Would you like to sit here? | 실례합니다. 여기 앉으실래요?
+d 할머니 | Oh, thank you, young man. | 어머, 고마워요, 젊은이.
+d 인수 | Of course. | 별말씀을요.
+d 할머니 | You're very kind. | 참 친절하네요.
+
+@ 1-15-02 | 식사와 손님 예절 | 현지 가정과 모임에서 함께 먹을 때 지키는 예절이에요. 먼저 시작하지 말고 주인을 따라 해요.
+w enjoy | 즐기다, 맛있게 먹다 | 맛있게 드세요
+e N | Enjoy your meal. | 맛있게 드세요.
+e N | Did you enjoy the food? | 음식 맛있게 먹었어요?
+w pass | 건네주다 | 건네줘요
+e N | Could you pass the salt, please? | 소금 좀 건네줄래요?
+e N | Pass me the rice, please. | 밥 좀 건네주세요.
+w help yourself | 마음껏 드세요 | 마음껏 드세요
+e N | Please help yourself. | 마음껏 드세요.
+e N | Help yourself to some fruit. | 과일 마음껏 드세요.
+w more | 더 | 더
+e N | Would you like some more? | 좀 더 드실래요?
+e N | Just a little more, please. | 조금만 더 주세요.
+w pray | 기도하다 | 기도해요
+e N | Let's pray before we eat. | 먹기 전에 기도해요.
+e N | Do you pray before meals? | 식사 전에 기도해요?
+w hands | 손 | 손
+e N | We eat with our hands here. | 여기서는 손으로 먹어요.
+e N | Wash your hands first. | 먼저 손 씻어요.
+t • 식사 전에 기도하는 집이 많아요. 모두 고개를 숙이면 같이 조용히 기다려요.
+t • 손으로 먹는 곳(인도, 동아프리카, 필리핀 시골의 kamayan)에서는 오른손만 써요.
+t • 음식을 거절할 때는 No, thank you. I'm full. It was very good.처럼 칭찬을 함께해요.
+d 그레이스 | Please, help yourself. | 자, 마음껏 드세요.
+d 민지 | Thank you. Everything looks delicious. | 고마워요. 다 맛있어 보여요.
+d 그레이스 | Would you like some more rice? | 밥 좀 더 줄까요?
+d 민지 | Just a little more, please. | 조금만 더 주세요.
+
+@ 1-15-03 | 문화 차이 | 사진, 옷차림, 몸짓처럼 나라마다 다른 예절이에요. 모르면 먼저 묻는 게 가장 좋은 예절이에요.
+w is it okay | ~해도 괜찮아요? | 괜찮아요?
+e N | Is it okay to take pictures here? | 여기서 사진 찍어도 괜찮아요?
+e N | Is it okay if I sit here? | 여기 앉아도 괜찮아요?
+w allowed | 허락된 | 돼요
+e N | Is smoking allowed here? | 여기서 담배 피워도 돼요?
+e N | Shorts are not allowed in the temple. | 사원에서는 반바지가 안 돼요.
+w custom | 풍습, 관습 | 풍습
+e N | What is the custom here? | 여기 풍습은 어때요?
+e N | It's our custom to share food. | 음식을 나눠 먹는 게 우리 풍습이에요.
+w rude | 무례한 | 무례해요
+e N | Is it rude to point? | 손가락으로 가리키는 게 무례해요?
+e N | I'm sorry. I didn't mean to be rude. | 미안해요. 무례하게 하려던 건 아니었어요.
+w respect | 존중하다, 존경 | 존중해요
+e N | We respect your culture. | 우리는 여러분의 문화를 존중해요.
+e N | Show respect to older people. | 어른을 공경해요.
+w different | 다른 | 달라요
+e N | It's different in Korea. | 한국은 달라요.
+e N | Every country is different. | 나라마다 달라요.
+t • 손가락으로 사람을 가리키거나 손짓으로 부르는 것을 무례하게 여기는 곳이 많아요. 손바닥을 아래로 해서 불러요.
+t • 아이 머리를 쓰다듬는 것을 싫어하는 문화도 있어요(남·동남아시아). 하이파이브나 악수가 무난해요.
+t • 정치, 종교, 돈 이야기는 먼저 꺼내지 않는 게 좋아요. 모를 때는 What is the custom here?라고 물어요.
+d 인수 | Joseph, is it okay to take pictures of the children? | 조셉, 아이들 사진 찍어도 괜찮아요?
+d 조셉 | Please ask the teacher first. | 선생님께 먼저 물어보세요.
+d 인수 | Of course. We respect your rules. | 물론이죠. 여기 규칙을 존중해요.
+d 조셉 | Thank you for asking. | 물어봐 줘서 고마워요.

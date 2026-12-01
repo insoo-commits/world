@@ -1,0 +1,190 @@
+# P6 읽기·쓰기: 알파벳과 스펠링, 숫자 읽기, 줄임말, 표지판, 문자 메시지, 서류 쓰기 (영어 글자는 한국 사람도 대부분 알아서 '읽고 쓰는 실전'에 맞춤)
+@ 2-01-01 | 알파벳과 스펠링 | 이름과 예약 번호는 한 글자씩 불러 주는 일이 많아요. 헷갈리는 글자는 낱말을 붙여 말해요.
+w spell | 철자를 말하다 | 철자를 불러요
+e N | How do you spell your name? | 이름 철자가 어떻게 돼요?
+e N | Can you spell that, please? | 철자 좀 불러 주실래요?
+e N | Let me spell it for you. | 철자를 불러 드릴게요.
+w capital letter | 대문자 | 대문자
+e N | Write your name in capital letters. | 이름을 대문자로 쓰세요.
+e N | Names start with a capital letter. | 이름은 대문자로 시작해요.
+w B as in boy | 보이의 B · 글자를 확인하는 법 | B(보이)
+e N | It's B as in boy, not P. | P가 아니라 보이의 B예요.
+e N | K-I-M. M as in Mary. | K-I-M. 메리의 M이요.
+w double | 같은 글자 둘, 두 배의 | 두 개
+e N | Double S. | S가 두 개요.
+e N | It's spelled with a double L. | L이 두 개예요.
+w first name | 이름 (성을 뺀) | 이름
+e N | My first name is Minji. | 제 이름은 민지예요.
+e N | What's your first name? | 이름이 뭐예요?
+w last name | 성 | 성
+e N | My last name is Kim. K-I-M. | 제 성은 김이에요. K-I-M.
+e N | Please write your last name first. | 성을 먼저 써 주세요.
+t • 영어 알파벳 이름: A 에이, E 이, I 아이, G 쥐, J 제이, R 아르, V 브이, W 더블유, Y 와이, Z 지(미국)·제드(영국·인도·아프리카).
+t • 전화로는 B와 P, M과 N, D와 T가 헷갈려요. 낱말을 붙여 말해요: B as in boy, P as in Peter, M as in Mary, N as in Nancy.
+t • 영어는 이름(first name)을 먼저, 성(last name, surname)을 나중에 말해요: Minji Kim. 서류에는 여권과 똑같이 써요.
+d 직원 | Can I have your name, please? | 성함이 어떻게 되세요?
+d 인수 | Insu Park. | 박인수예요.
+d 직원 | How do you spell your last name? | 성 철자가 어떻게 돼요?
+d 인수 | P-A-R-K. P as in Peter. | P-A-R-K요. 피터의 P예요.
+
+@ 2-01-02 | 전화번호·숫자 읽기 | 전화번호, 방 번호, 비행기 편명은 숫자를 하나씩 읽어요. 연도와 값은 읽는 법이 달라요.
+w zero | 영, 0 | 0
+e N | My number is zero nine one seven. | 제 번호는 0917이에요.
+e N | It's oh nine one seven. | 0917이에요.
+w room number | 방 번호 | 방 번호
+e N | My room number is three oh five. | 제 방 번호는 305호예요.
+e N | What's your room number? | 방 번호가 몇 번이에요?
+w flight number | 비행기 편명 | 편명
+e N | My flight number is KE six two one. | 제 비행기 편명은 KE 621이에요.
+e N | Check the flight number on the screen. | 화면에서 편명을 확인해요.
+w year | 해, 연도 | 년
+e N | What year were you born? | 몇 년도에 태어났어요?
+e N | This school was built in nineteen ninety-eight. | 이 학교는 1998년에 지어졌어요.
+w point | 소수점 | 점
+e N | It's thirty-seven point five degrees. | 37.5도예요.
+e N | One point five liters of water. | 물 1.5리터요.
+w percent | 퍼센트 | 퍼센트
+e N | Twenty percent off. | 20퍼센트 할인이에요.
+e N | My battery is at ten percent. | 배터리가 10퍼센트 남았어요.
+t • 전화번호와 방 번호는 하나씩 읽어요. 0은 zero 또는 oh, 같은 숫자 둘은 double을 써요: 0917 755 = oh nine one seven, double seven five.
+t • 연도는 둘씩 끊어 읽어요: 1998 nineteen ninety-eight. 2000년 이후는 two thousand three 또는 twenty twenty-five처럼 읽어요.
+t • 체온은 나라마다 단위가 달라요. 37.5°C는 섭씨(Celsius), 미국은 화씨(Fahrenheit)라서 99.5°F예요.
+d 그레이스 | What's your phone number? | 전화번호가 뭐예요?
+d 민지 | Oh nine one seven, five five five, two three four. | 0917, 555, 234예요.
+d 그레이스 | Five five five? | 555요?
+d 민지 | Yes, triple five. | 네, 5가 세 개요.
+
+@ 2-01-03 | 줄임말 | 시간표, 안내문, 메시지에서 자주 보는 줄임말이에요. 읽을 때는 글자를 하나씩 불러요.
+w a.m. | 오전 | 오전
+e N | The bus leaves at six a.m. | 버스는 오전 6시에 떠나요.
+e N | We start at eight a.m. sharp. | 오전 8시 정각에 시작해요.
+w p.m. | 오후 | 오후
+e N | Dinner is at six p.m. | 저녁은 오후 6시예요.
+e N | The shop closes at nine p.m. | 가게는 오후 9시에 닫아요.
+w ETA | 도착 예정 시간 | 도착 예정
+e N | What's your ETA? | 언제쯤 도착해요?
+e N | Our ETA is three o'clock. | 3시쯤 도착 예정이에요.
+w ASAP | 되도록 빨리 | 최대한 빨리
+e N | Please reply ASAP. | 되도록 빨리 답해 주세요.
+e N | I need it ASAP. | 그거 최대한 빨리 필요해요.
+w Mr. | ~ 씨, ~ 선생님 (남자) | ~ 씨(남)
+e N | This is Mr. Ochieng, our principal. | 이분은 교장 선생님 오치엥 씨예요.
+e N | Please give this to Mr. Santos. | 이걸 산토스 씨에게 드려 주세요.
+w Dr. | ~ 박사, ~ 의사 선생님 | ~ 선생님(의사)
+e N | Dr. Reyes will see you now. | 레예스 선생님이 지금 봐 주실 거예요.
+e N | Is Dr. Patel here today? | 오늘 파텔 선생님 계세요?
+t • 글자를 하나씩 읽는 줄임말: a.m.(에이엠), p.m.(피엠), ETA(이티에이), ATM, ID, NGO, CR(필리핀: comfort room = 화장실).
+t • 존칭: Mr.(남자), Mrs.(결혼한 여자), Ms.(여자, 결혼 여부와 상관없이), Dr.(의사·박사). 이름이 아니라 성 앞에 붙여요.
+t • 정오는 12 p.m.(noon), 자정은 12 a.m.(midnight)이에요. 헷갈리면 noon, midnight이라고 말해요.
+d 대니얼 | What's your ETA? | 언제쯤 도착해요?
+d 인수 | Around three p.m. | 오후 3시쯤이요.
+d 대니얼 | Okay. Call me ASAP when you land. | 알았어요. 내리면 바로 전화해요.
+d 인수 | Will do. Thanks! | 그럴게요. 고마워요!
+
+@ 2-01-04 | 표지판 (1) 건물 | 건물 안팎에서 보는 표지판이에요. 짧은 말이라 뜻만 알면 바로 읽을 수 있어요.
+w entrance | 입구 | 입구
+e N | The entrance is on the other side. | 입구는 반대편에 있어요.
+e N | Wait at the main entrance. | 정문 입구에서 기다려요.
+w push | 미세요 | 미세요
+e N | Push the door. | 문을 미세요.
+e N | It says push, not pull. | 당기세요가 아니라 미세요라고 쓰여 있어요.
+w out of order | 고장 | 고장
+e N | The elevator is out of order. | 엘리베이터가 고장이에요.
+e N | This toilet is out of order. | 이 화장실은 고장이에요.
+w no entry | 출입 금지 | 출입 금지
+e N | No entry. Staff only. | 출입 금지. 직원만.
+e N | The sign says no entry. | 표지판에 출입 금지라고 쓰여 있어요.
+w wet floor | 바닥이 젖었어요 | 미끄럼 주의
+e N | Careful, wet floor. | 조심해요, 바닥 젖었어요.
+e N | There's a wet floor sign. | 바닥 젖음 표지판이 있어요.
+w closed | 닫힌, 영업 끝 | 닫았어요
+e N | Sorry, we're closed. | 죄송해요, 영업 끝났어요.
+e N | The office is closed for lunch. | 사무실은 점심시간이라 닫았어요.
+t • 표지판: Entrance 입구, Exit 출구, Push 미세요, Pull 당기세요, Open 영업 중, Closed 영업 끝, Staff Only 직원 전용, Out of Order 고장.
+t • 화장실 표지: Restroom·Toilet·WC·CR(필리핀), Men·Gents 남자, Women·Ladies 여자.
+t • Wet Floor(미끄럼 주의), Caution(주의), Danger(위험), Keep Out(들어가지 마세요)은 안전과 바로 이어져요.
+d 민지 | Is this the restroom? | 여기 화장실이에요?
+d 직원 | Sorry, that one is out of order. | 죄송해요, 거긴 고장이에요.
+d 민지 | Where is another one? | 다른 데는 어디 있어요?
+d 직원 | Next to the entrance. | 입구 옆에 있어요.
+
+@ 2-01-05 | 표지판 (2) 길·공항 | 길과 공항, 정류장에서 보는 표지판이에요. 방향과 출발·도착을 빨리 읽을 수 있게 익혀요.
+w departures | 출발 | 출발
+e N | Departures is on the second floor. | 출발은 2층이에요.
+e N | Check the departures board. | 출발 안내판을 확인해요.
+w arrivals | 도착 | 도착
+e N | I'll wait for you at arrivals. | 도착층에서 기다릴게요.
+e N | Arrivals is downstairs. | 도착은 아래층이에요.
+w one way | 일방통행, 편도 | 일방통행
+e N | This street is one way. | 이 길은 일방통행이에요.
+e N | A one-way ticket, please. | 편도 표 주세요.
+w no parking | 주차 금지 | 주차 금지
+e N | You can't park here. It says no parking. | 여기 주차하면 안 돼요. 주차 금지예요.
+e N | There's a no parking sign. | 주차 금지 표지판이 있어요.
+w slow down | 속도를 줄이다, 서행 | 천천히
+e N | Slow down. There's a school. | 속도 줄여요. 학교가 있어요.
+e N | Please slow down, driver. | 기사님, 천천히 가 주세요.
+w platform | 승강장 | 승강장
+e N | The train leaves from platform three. | 기차는 3번 승강장에서 떠나요.
+e N | Which platform is it? | 몇 번 승강장이에요?
+t • 공항: Departures 출발, Arrivals 도착, Check-in 탑승 수속, Baggage Claim 짐 찾는 곳, Transfer 환승, Immigration 출입국 심사, Customs 세관.
+t • 길: Stop 정지, One Way 일방통행, No Parking 주차 금지, Slow 서행, School Zone 어린이 보호구역, Detour 우회로.
+t • 영국식 길을 따르는 나라(케냐, 우간다, 인도 등)는 차가 왼쪽으로 다녀요. 길 건널 때 오른쪽을 먼저 봐요.
+d 인수 | Where do I pick up my friend? | 친구는 어디서 마중해요?
+d 직원 | At arrivals, downstairs. | 아래층 도착층에서요.
+d 인수 | Can I park here? | 여기 주차해도 돼요?
+d 직원 | No, it says no parking. | 아니요, 주차 금지예요.
+
+@ 2-01-06 | 문자·메시지 영어 | 메신저에서 자주 쓰는 짧은 말이에요. 현지 담당자와 친구들이 보내는 메시지를 읽을 때 써요.
+w thx | 고마워 (thanks) | 고마워
+e N | Got it, thx! | 알았어, 고마워!
+e N | Thx for today. | 오늘 고마웠어.
+w pls | 부탁해 (please) | 부탁해
+e N | Pls call me. | 전화 줘.
+e N | Pls bring your passport. | 여권 가져와 줘.
+w btw | 그런데 (by the way) | 그런데
+e N | Btw, the meeting is at ten. | 그런데 회의 10시야.
+e N | Btw, did you eat? | 그런데 밥 먹었어?
+w on my way | 가는 중이에요 | 가는 중이에요
+e N | I'm on my way. | 가는 중이에요.
+e N | On my way, see you soon! | 가는 중, 곧 봐!
+w see you | 또 봐 (cu, c u) | 또 봐
+e N | Ok, see you at five! | 응, 5시에 봐!
+e N | See you tmrw. | 내일 봐.
+w noted | 알겠어요, 확인했어요 | 확인했어요
+e N | Noted, thank you. | 확인했어요, 고마워요.
+e N | Noted with thanks. | 잘 확인했습니다.
+t • 메시지 줄임말: thx 고마워, pls 부탁해, btw 그런데, tmrw 내일, asap 최대한 빨리, ok/k 알았어, lol 하하, omw 가는 중.
+t • 필리핀과 인도에서는 업무 메시지에 Noted(확인했어요), Kindly …(~해 주세요)를 많이 써요. 정중한 말투예요.
+t • 담당자에게는 줄임말보다 완전한 문장이 좋아요: Thank you for the update. See you tomorrow at 8 a.m.
+d 그레이스 | Hi Insu, pls be at the gate by 7 tmrw. | 인수, 내일 7시까지 정문으로 와 줘.
+d 인수 | Noted, thx! | 확인했어요, 고마워요!
+d 그레이스 | Btw, bring a hat. It will be hot. | 그런데 모자 챙겨. 더울 거야.
+d 인수 | Ok, see you! | 알았어요, 내일 봐요!
+
+@ 2-01-07 | 서류 쓰기 | 입국 카드, 숙소 등록표, 병원 접수표에 자주 나오는 칸이에요. 칸 이름만 알면 빠르게 채울 수 있어요.
+w nationality | 국적 | 국적
+e N | Nationality: Korean. | 국적: 한국.
+e N | What's your nationality? | 국적이 어디예요?
+w date of birth | 생년월일 | 생년월일
+e N | Write your date of birth here. | 여기 생년월일을 쓰세요.
+e N | My date of birth is March fifth, two thousand two. | 제 생년월일은 2002년 3월 5일이에요.
+w occupation | 직업 (서류) | 직업
+e N | Occupation: student. | 직업: 학생.
+e N | What should I write for occupation? | 직업 칸에는 뭐라고 써요?
+w signature | 서명 | 서명
+e N | Your signature, please. | 서명해 주세요.
+e N | Put your signature at the bottom. | 맨 아래에 서명하세요.
+w fill out | (서류를) 작성하다 | 작성해요
+e N | Please fill out this form. | 이 서류를 작성해 주세요.
+e N | Can you help me fill out this form? | 이 서류 쓰는 것 좀 도와줄래요?
+w emergency contact | 비상 연락처 | 비상 연락처
+e N | Who is your emergency contact? | 비상 연락처는 누구예요?
+e N | Write your emergency contact number. | 비상 연락처 번호를 쓰세요.
+t • 서류 칸: Surname/Last name 성, Given name/First name 이름, Sex/Gender 성별(M 남, F 여), Passport No. 여권 번호, Address 주소, Purpose of visit 방문 목적.
+t • 날짜 칸은 순서를 꼭 보세요: DD/MM/YYYY(일/월/연), MM/DD/YYYY(월/일/연).
+t • 직업 칸에는 짧게 Student, Office worker, Nurse, Teacher처럼 써요. 사인은 여권 사인과 같게 해요.
+d 직원 | Please fill out this form. | 이 서류를 작성해 주세요.
+d 민지 | What should I write for address? | 주소 칸에는 뭘 써요?
+d 직원 | The address of your hotel. | 묵는 호텔 주소요.
+d 민지 | Okay. And my signature here? | 알겠어요. 서명은 여기에 하면 돼요?
