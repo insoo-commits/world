@@ -19,7 +19,7 @@ function when(t){ if (!t) return ""; const d = new Date(t), now = new Date(), s 
   if (s < 60) return "방금"; if (s < 3600) return Math.floor(s / 60) + "분 전"; if (s < 86400 && d.getDate() === now.getDate()) return Math.floor(s / 3600) + "시간 전";
   return (d.getFullYear() !== now.getFullYear() ? d.getFullYear() + "년 " : "") + (d.getMonth() + 1) + "월 " + d.getDate() + "일"; }
 
-const CSS = `#swboard{position:fixed;inset:0;z-index:1200;background:rgba(5,15,28,.55);display:flex;align-items:center;justify-content:center;
+const CSS = `html.swbon #intro{pointer-events:none}#swboard{position:fixed;inset:0;z-index:1200;background:rgba(5,15,28,.55);display:flex;align-items:center;justify-content:center;
  --bg:#F5F7FA;--card:#fff;--ln:#E1E6EC;--tx:#1B2430;--mm:#6B7684;--ac:#1F5F8F;--acs:#E3EEF7;--ans:#F6EEDC;--ansb:#966511;--in:#fff;--inl:#CDD5DE;
  font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--tx);-webkit-text-size-adjust:100%}
 #swboard.dk{--bg:#111A24;--card:#18232F;--ln:#2A3746;--tx:#E6EBF1;--mm:#9AA7B5;--ac:#78B4E6;--acs:#1C2E3E;--ans:#352A15;--ansb:#E2B25A;--in:#0E161F;--inl:#34445A}
@@ -182,7 +182,7 @@ function open(dark){
   el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "제안·신청하기");
   el.innerHTML = '<div class="xbp"></div>';
   el.addEventListener("click", onClick); TOUCH.forEach(([n, f, o]) => window.addEventListener(n, f, o));
-  document.body.appendChild(el); window.addEventListener("keydown", onKey, true);
+  document.body.appendChild(el); document.documentElement.classList.add("swbon"); window.addEventListener("keydown", onKey, true);
   view = "list"; edit = null; draw(); load();
 }
 function headAct(a){ if (a === "close") close(); else if (a === "back"){ view = "list"; edit = null; draw(); } }
@@ -194,7 +194,20 @@ function onTM(ev){ const t = ev.touches[0]; if (t && (Math.abs(t.clientX - tx) >
 function onTE(ev){ if (tmv || !el || el.querySelector(".xbq")) return; const t = ev.changedTouches[0]; if (!t) return;
   for (const b of el.querySelectorAll(".xbh [data-b]")){ const r = b.getBoundingClientRect();
     if (r.width && t.clientX >= r.left - 8 && t.clientX <= r.right + 8 && t.clientY >= r.top - 8 && t.clientY <= r.bottom + 8){ if (ev.cancelable) ev.preventDefault(); tmv = true; headAct(b.dataset.b); return; } } }
-const TOUCH = [["touchstart", onTS, {passive: true, capture: true}], ["touchmove", onTM, {passive: true, capture: true}], ["touchend", onTE, {passive: false, capture: true}]];
-function close(){ if (!el) return; el.remove(); el = null; window.removeEventListener("keydown", onKey, true); TOUCH.forEach(([n, f, o]) => window.removeEventListener(n, f, o)); }
+/* v1.26.2 (RYU 2026-12-01, JeyCampus "PC에서 X를 눌러도 안 닫힘, 패드는 됨"): the same check for the mouse. The page is zoomed on PC
+   (html 1.12/1.3, the board zoomed back), and a browser can then send the click to the intro under the board instead of to the X.
+   Every mouse click while the board is open is checked here first, by its point (as given, and with the zooms taken out): on the X or ←
+   it acts; outside the board's panel it closes; a click that landed outside the board but inside the panel is dropped. */
+function zf(n){ const z = parseFloat(getComputedStyle(n).zoom); return z > 0 ? z : 1; }
+function inBox(r, x, y, s){ return r.width && x >= r.left - s && x <= r.right + s && y >= r.top - s && y <= r.bottom + s; }
+function onMC(ev){ if (!el || ev.button) return; const zh = zf(document.documentElement), pts = [[ev.clientX, ev.clientY]];
+  [zh, zh * zf(el)].forEach(z => { if (Math.abs(z - 1) > .01) pts.push([ev.clientX / z, ev.clientY / z]); });
+  const stop = () => { ev.preventDefault(); ev.stopImmediatePropagation(); };
+  if (!el.querySelector(".xbq")) for (const b of el.querySelectorAll(".xbh [data-b]")){ const r = b.getBoundingClientRect();
+    if (pts.some(([x, y]) => inBox(r, x, y, 4))){ stop(); headAct(b.dataset.b); return; } }
+  if (el.contains(ev.target)) return;   // a normal click inside the board: its own handler does the rest
+  stop(); const p = el.querySelector(".xbp"); if (p && !el.querySelector(".xbq") && !pts.some(([x, y]) => inBox(p.getBoundingClientRect(), x, y, 0))) close(); }
+const TOUCH = [["touchstart", onTS, {passive: true, capture: true}], ["touchmove", onTM, {passive: true, capture: true}], ["touchend", onTE, {passive: false, capture: true}], ["click", onMC, {capture: true}]];
+function close(){ if (!el) return; el.remove(); el = null; document.documentElement.classList.remove("swbon"); window.removeEventListener("keydown", onKey, true); TOUCH.forEach(([n, f, o]) => window.removeEventListener(n, f, o)); }
 window.SW_BOARD = {open, close, isOpen: () => !!el};
 })();
