@@ -1006,7 +1006,7 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
     {/* v4.4 RYU: 한국어배우기처럼 도움말에 "통계·의견" 소분류 */const sc={id:"PH-C",name:"통계·의견",b:[HP+"-03-01",HP+"-03-02"],part:"PH",code:HP+"-"+String(ph.subs.length+1).padStart(2,"0")};ph.subs.push(sc);SUBS[sc.id]=sc;/* v4.30 RYU: 새로고침해도 통계·의견 화면 그대로 (이 소분류는 S보다 늦게 생겨서 첫 메뉴로 돌아갔음) */if(saved.part==="PH"&&saved.sub===sc.id&&S.sub!==sc.id){S.part="PH";S.sub=sc.id;S.lastSub.PH=sc.id;try{render()}catch(_){}}}Object.assign(BLAB,{[HP+"-03-01"]:["사용 통계",""],[HP+"-03-02"]:["의견 보내기 (설문)",""]})}}
 
 /* ---------- 내 학습 카드 ---------- */
-{const sr=document.querySelector(".search");if(sr&&!document.getElementById("mine")){sr.insertAdjacentHTML("afterend",`<div class="mine" id="mine"></div><div id="svbox"></div>`)}
+{const sr=document.querySelector("#app>header")||document.querySelector(".search");if(sr&&!document.getElementById("mine")){sr.insertAdjacentHTML("afterend",`<div class="mine" id="mine"></div><div id="svbox"></div>`)}
  const hd=document.querySelector("#app header");if(hd&&!hd.querySelector(".elehd"))hd.insertAdjacentHTML("beforeend",`<img class="elehd" src="img/ele/main.webp" width="268" height="290" alt="">`)}
 function track(id){if(!id||!B[id])return;/* v4.13: 도움말·라오스 같은 읽을거리도 통계에는 보냄 (phasaKAO처럼), 내 진도에는 넣지 않음 */if(B[id].info){ST.lesson(id);return}ST.lesson(id,rec)}
 /* v4.51: 10초 넘게 본 묶음만 내 학습 기록에 (ST.lesson이 부름) */
@@ -1059,7 +1059,7 @@ const _renderAutoQuiz=renderAutoQuiz;renderAutoQuiz=function(){const Q=S.quiz;
   const wq=q=>{const i=(q.key||"").indexOf("::"),bid=i>0?q.key.slice(0,i):"",w=bid&&B[bid]?B[bid].w.find(w=>w[0]===q.key.slice(i+2)):null;return w?[w[0],w[2],w[3]]:[q.answer,"",""]};
   return `${Q.rev?`<p class="qrev">오답·별표 복습 · 남은 단어 ${revKeys().length}개</p>`:""}<div class="qend"><div class="qringw"><svg viewBox="0 0 120 120" class="qring"><circle cx="60" cy="60" r="52" class="qr0"/><circle cx="60" cy="60" r="52" class="qr1${pct>=80?" hi":pct<50?" lo":""}" stroke-dasharray="${C*pct/100} ${C}" transform="rotate(-90 60 60)"/></svg><div class="qrt"><b>${pct}%</b><span>${R} / ${N}</span></div></div><p class="qmsg">${msg}</p>${ele(pct>=80?"happy":pct>=50?"think":"try","qele")}</div>`+
    (wrong.length?`<div class="qwrong"><h3>다시 볼 단어</h3>${wrong.map(q=>{const w=wq(q);return `<div class="qw"><span class="lo">${esc(w[0])}</span><span class="r">${esc(w[1])}</span><b>${esc(w[2])}</b></div>`}).join("")}</div>`:"")+
-   `<div class="row qbtns"><button class="primary" id="retry" type="button">새 문제 풀기</button></div>`};/* v1.16.4 RYU 2026-12-01: 틀린 것만 다시 removed */
+   `<div class="row qbtns"><button class="primary" id="retry" type="button">새 문제 풀기</button></div>`};/* v1.17.1 RYU 2026-12-01: 틀린 것만 다시 removed */
 /* 오답 노트: 복습 탭 위에 단어 목록 (틀린 단어 + ☆), 하나씩 지울 수 있음 */
 const _renderQuiz=renderQuiz;renderQuiz=function(){const html=_renderQuiz();if(S.qkind!=="rev")return html;const ks=revKeys();if(!ks.length)return html;
   const rows=ks.map(k=>{const i=k.indexOf("::"),bid=k.slice(0,i),w=B[bid].w.find(w=>w[0]===k.slice(i+2));return `<li><span class="lo">${esc(w[0])}</span><span class="r">${esc(w[2])}</span><span class="m">${esc(w[3])}</span><span class="src">${WRONG[k]?"틀림":""}${WRONG[k]&&STAR[k]?" · ":""}${STAR[k]?"★":""}</span><button type="button" class="wbgo" data-goto="${bid}" title="${esc(bname(bid))}">${bid}</button><button type="button" class="wbdel" data-wbdel="${esc(k)}" aria-label="목록에서 빼기">✕</button></li>`}).join("");
