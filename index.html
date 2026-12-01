@@ -263,7 +263,9 @@ html.tab .bandpic{flex-basis:360px!important}
 @keyframes swwbob{50%{transform:translateY(-6px)}}@keyframes swwpop{from{opacity:0;transform:scale(.6) translateY(8px)}}@keyframes swwup{from{opacity:0;transform:translate(-50%,10px)}}
 @keyframes swwbar{0%{transform:translateX(-110%)}100%{transform:translateX(290%)}}
 @media (prefers-reduced-motion:reduce){.sww *{animation:none!important}}
-#boot.sww.out{opacity:0;transition:opacity .35s}</style><script>(function(){var n=navigator,t=n.maxTouchPoints>0||"ontouchstart" in window;if((/iPad/.test(n.userAgent)||(/Macintosh/.test(n.userAgent)&&t))||(t&&Math.min(screen.width,screen.height)>=700))document.documentElement.classList.add("tab")})()</script>
+#boot.sww.out{opacity:0;transition:opacity .35s}
+/* v1.27.2 (RYU 2026-12-02): the small bottom "단어 불러오는 중" pill waits 1.2 s; a normal start is done by then, so it no longer blinks past the intro */
+#boot:not(.sww){animation:bootin .25s ease-out 1.2s both}@keyframes bootin{from{opacity:0;visibility:hidden}}</style><script>(function(){var n=navigator,t=n.maxTouchPoints>0||"ontouchstart" in window;if((/iPad/.test(n.userAgent)||(/Macintosh/.test(n.userAgent)&&t))||(t&&Math.min(screen.width,screen.height)>=700))document.documentElement.classList.add("tab")})()</script>
 <title>SpeakWorld · 바로 쓰는 현지어</title>
 <!-- link preview (RYU 2026-11-28) --><meta property="og:type" content="website"><meta property="og:site_name" content="SpeakWorld"><meta property="og:url" content="https://speakworld.pages.dev/"><meta property="og:title" content="SpeakWorld · 바로 쓰는 현지어"><meta property="og:description" content="여행·해외봉사 가기 전에, 현지에서 바로 쓰는 말 · 원어민 음성"><meta property="og:image" content="https://speakworld.pages.dev/og.jpg?v=9"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://speakworld.pages.dev/og.jpg?v=9"><!-- /link preview -->
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1593,7 +1595,7 @@ document.body.appendChild(d);setTimeout(function(){d.style.transition="opacity .
     <div class="body" id="view"></div>
   </section>
   <div class="player" id="player" hidden><span class="t" id="pt"></span><button id="ppause" aria-label="일시정지"><span class="pm">❙❙</span><span class="bt"> 일시정지</span></button><button id="pstop" class="pcancel" aria-label="취소"><span class="pm">■</span><span class="bt"> 취소</span></button></div>
-  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-02 v1.27.1 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
+  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-02 v1.27.2 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
 </div>
 
 
