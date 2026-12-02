@@ -1297,3 +1297,11 @@ addEventListener("hashchange",()=>{const r=hashBun(),id=r?r[0]:location.hash.len
   ["repSel","rateSel"].forEach(id=>{const s=document.getElementById(id);if(s)s.addEventListener("change",upd)});
   try{PCF.addEventListener("change",upd)}catch(e){}addEventListener("resize",upd);addEventListener("hashchange",()=>setTimeout(()=>{seen();upd()},0));
   seen();upd()})();
+/* iPad (RYU 2026-12-02, photos): after turning the iPad, iOS kept the old zoom, so the page stayed wide or off centre and fixed parts
+   (the intro, the bottom bar) were drawn halfway up the screen. At start and whenever the width changes a lot, the zoom is locked
+   for a moment (that resets it to 1) and any sideways scroll goes back to 0. Pinch zoom works again right after */
+(function(){var m=document.querySelector('meta[name="viewport"]');if(!m)return;var c=m.content,w=innerWidth,tm=0;
+  function reset(){m.content=c.replace(/,?\s*maximum-scale=[^,]*/,"")+",maximum-scale=1";clearTimeout(tm);tm=setTimeout(function(){m.content=c;if(window.scrollX)window.scrollTo(0,window.scrollY)},400)}
+  function fix(){if(Math.abs(innerWidth-w)<60)return;w=innerWidth;reset()}
+  addEventListener("orientationchange",function(){setTimeout(function(){w=-999;fix()},250)});addEventListener("resize",fix);
+  addEventListener("pageshow",function(e){if(e.persisted)reset()});reset()})();

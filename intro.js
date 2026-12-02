@@ -297,6 +297,9 @@ function open(where){
   const R0 = document.documentElement, y0 = window.scrollY || 0;
   if (y0 > 0 && R0.classList.contains("tab") && !R0.classList.contains("introwait")){
     try { sessionStorage.setItem("pl-intro", "open"); sessionStorage.setItem("sw-pagey", String(Math.round(y0))); } catch (e) {}
+    /* v1.32.1 (RYU 2026-12-02: the blur stayed): to the top first, as JeyCampus v1.57 / PhasaKAO v3.48; iPadOS Safari brings a reloaded page back to
+       its scroll place, so the lesson was scrolled under the intro again. The lesson's place is still kept in sw-pagey */
+    try { window.scrollTo(0, 0); } catch (e) {}
     location.reload(); return;
   }
   box = document.createElement("div"); box.id = "intro"; box.lang = "ko"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "SpeakWorld");
