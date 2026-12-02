@@ -900,7 +900,7 @@ document.addEventListener("click",function(e){if(e.target.closest&&e.target.clos
   var x=e.clientX,y=e.clientY,ss=document.querySelectorAll("select.bsel");
   for(var i=0;i<ss.length;i++){var r=ss[i].getBoundingClientRect();if(r.width&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom){e.preventDefault();e.stopPropagation();open(ss[i]);return}}},true);
 addEventListener("resize",close);
-/* v1.32.0 lesson dock: the 반복·배속 dial opens just above the dock button */window.SW_DIAL=function(sel,a){close();var q=a.getBoundingClientRect();dial(sel,q,getComputedStyle(sel),1);var l=document.querySelector(".ddl.dial");if(l){l.style.top=Math.max(8,q.top-l.offsetHeight-10)+"px";l._follow=null}};
+/* v1.32.0 lesson dock: the 반복·배속 dial opens just above the dock button */window.SW_DIAL=function(sel,a){close();var q=a.getBoundingClientRect(),k=(a.offsetWidth&&q.width/a.offsetWidth)||1;/* v1.33.0 PC zoom */dial(sel,q,getComputedStyle(sel),k);var l=document.querySelector(".ddl.dial");if(l){l.style.top=Math.max(8,q.top/k-l.offsetHeight-10)+"px";l._follow=null}};
 })();
 
 ;/* after launch: block play buttons with a "음성 준비 중" spinner until audio is ready (max 10 s) */
@@ -1229,7 +1229,7 @@ addEventListener("hashchange",()=>{const r=hashBun(),id=r?r[0]:location.hash.len
 /* v1.2.4 RYU 2026-11-29 (A안, as JeyCampus): on PC and iPad the key list is one ⌨ button in the play row; it opens the key list (same as ?) */
 (function(){const kb=document.getElementById("kbinfo");if(!kb)return;kb.querySelectorAll(".kbbtn").forEach(x=>x.remove());const b=document.createElement("button");b.type="button";b.className="kbbtn";b.title="키보드 단축키 (?)";b.setAttribute("aria-label","키보드 단축키");b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M6 13.5h.01M18 13.5h.01M8.5 14.5h7"/></svg>';b.addEventListener("click",()=>document.dispatchEvent(new KeyboardEvent("keydown",{key:"?",bubbles:true})));kb.insertBefore(b,kb.querySelector("label"))})();
 
-/* v1.32.0 lesson dock, as JeyCampus v1.63 / PhasaKAO v3.52 (RYU 2026-12-02, 시안 A안 https://claude.ai/artifact/VVosjmZiV8Mg9QENxwjqZ9): phones and iPads (not PC: keys there)
+/* v1.32.0 lesson dock, as JeyCampus v1.63 / PhasaKAO v3.52 (RYU 2026-12-02, 시안 A안 https://claude.ai/artifact/VVosjmZiV8Mg9QENxwjqZ9): phones, iPads and (v1.33.0) PC
    keep one bar at the bottom of the lesson screens, never on the intro: 홈 · 뒤로 | 반복 · 배속 | 묶음 재생 (playing: 일시정지/재개 · 정지) · ⌄.
    It takes the player bar's place (the player stays in the page, invisible, with the dock's height, so centerEl still places the line above it).
    iPhone: the bar sits lower, into the home-bar strip (inset − 14px). ⌄ = a small pill at the bottom right, kept on this device (sw-dock = min). */
@@ -1280,7 +1280,7 @@ addEventListener("hashchange",()=>{const r=hashBun(),id=r?r[0]:location.hash.len
   q(".dkpa").onclick=toggle;q(".dkst").onclick=()=>{stopPlay();upd()};q(".dkmin").onclick=()=>setMin(true);q(".dkmx").onclick=()=>setMin(false);
   q(".dkmp").onclick=()=>{if(P.active)toggle();else{const b=playB();if(b)b.click()}};
   function upd(){
-    H.classList.toggle("dkon",!PCF.matches);
+    H.classList.toggle("dkon",true);/* v1.33.0: PC too (RYU 2026-12-02) */
     const play=!!P.active,pt=document.getElementById("pt"),ptx=pt?pt.textContent.trim():"";
     dock.classList.toggle("play",play);dock.classList.toggle("min",isMin);dock.classList.toggle("noplay",!playB());
     q(".dkrep span:last-child").textContent=lbl("repSel");q(".dkrate span").textContent=lbl("rateSel");
