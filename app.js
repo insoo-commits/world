@@ -900,7 +900,7 @@ document.addEventListener("click",function(e){if(e.target.closest&&e.target.clos
   var x=e.clientX,y=e.clientY,ss=document.querySelectorAll("select.bsel");
   for(var i=0;i<ss.length;i++){var r=ss[i].getBoundingClientRect();if(r.width&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom){e.preventDefault();e.stopPropagation();open(ss[i]);return}}},true);
 addEventListener("resize",close);
-/* v1.32.0 lesson dock: the 반복·배속 dial opens just above the dock button */window.SW_DIAL=function(sel,a){close();var q=a.getBoundingClientRect(),k=(a.offsetWidth&&q.width/a.offsetWidth)||1;/* v1.33.0 PC zoom */dial(sel,q,getComputedStyle(sel),k);var l=document.querySelector(".ddl.dial");if(l){l.style.top=Math.max(8,q.top/k-l.offsetHeight-10)+"px";l._follow=null}};
+/* v1.32.0 lesson dock: the 반복·배속 dial opens just above the dock button */window.SW_DIAL=function(sel,a){close();var q=a.getBoundingClientRect(),k=parseFloat(getComputedStyle(document.documentElement).zoom)||1;/* v1.33.0 PC zoom; v1.34.0: the page zoom, since the dock buttons have their own zoom on PC */dial(sel,q,getComputedStyle(sel),k);var l=document.querySelector(".ddl.dial");if(l){l.style.top=Math.max(8,q.top/k-l.offsetHeight-10)+"px";l._follow=null}};
 })();
 
 ;/* after launch: block play buttons with a "음성 준비 중" spinner until audio is ready (max 10 s) */
@@ -1260,7 +1260,10 @@ addEventListener("hashchange",()=>{const r=hashBun(),id=r?r[0]:location.hash.len
     '#dock.min .dkbar{display:none}#dock.min .dkmi{display:flex}' +
     /* PC: thinner bar and top menu, about 2/3 (RYU 2026-12-02) */
     '@media (hover:hover) and (pointer:fine){#dock .dkbar{padding-top:4px;padding-bottom:4px}#dock button{height:32px;min-width:32px;font-size:14px;border-radius:10px}#dock .dkgo{padding:0 14px}#dock .dksep{height:20px}' +
-      'html body #stick.stick .stin{padding-top:3px!important;padding-bottom:3px!important}html body #stick.stick #stickG.groups{padding-top:3px!important}html body #stick.stick #stickG.groups .group{padding-top:4px!important;padding-bottom:5px!important}}';
+      'html body #stick.stick .stin{padding-top:3px!important;padding-bottom:3px!important}html body #stick.stick #stickG.groups{padding-top:3px!important}html body #stick.stick #stickG.groups .group{padding-top:4px!important;padding-bottom:5px!important}}'+
+    /* v1.34.0 PC 900px+: the page is zoomed 1.3 here (1.1 in JeyCampus / PhasaKAO), so the bar's buttons and the small pill are zoomed back to
+       the same size as theirs; the bar itself keeps the card width */
+    '@media (hover:hover) and (pointer:fine) and (min-width:900px){#dock .dkbar>*,#dock .dkmi{zoom:calc(1.1/1.3)}#dock .dkbar{padding-top:3.4px;padding-bottom:3.4px}}';
   document.head.appendChild(st);
   const dock=document.createElement("div");dock.id="dock";dock.setAttribute("role","toolbar");dock.setAttribute("aria-label","학습 단추");
   dock.innerHTML='<div class="dkbar"><button type="button" class="dkhome" aria-label="처음 화면">'+ic("home")+'</button><button type="button" class="dkback" aria-label="뒤로">'+ic("back")+'</button><span class="dksep"></span>'+
