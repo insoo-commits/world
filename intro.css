@@ -82,7 +82,8 @@ html.introon,html.introon body{overflow:hidden}
 #intro .cta{display:flex;gap:10px;flex-wrap:wrap}
 #intro .btn{border:0;border-radius:14px;padding:14px 20px;font-weight:700;font-size:1em;display:inline-flex;align-items:center;justify-content:center;gap:10px;line-height:1.25}
 #intro .btn .ko{font-weight:600;opacity:.85;font-size:.85em}
-#intro .btn.pri{background:var(--red);color:#fff;box-shadow:0 6px 18px rgba(200,52,31,.35)}
+/* RYU 2026-12-02 (A안): the start buttons are one yellow in every language and app (= JeyCampus/PhasaKAO), not the language colour */
+#intro .btn.pri{background:#F2B200;color:#1A1400;box-shadow:0 6px 18px rgba(242,178,0,.35)}
 #intro .btn.sec{background:var(--tint);color:var(--blue)}
 #intro .btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
 #intro .btn svg{width:18px;height:18px}
@@ -131,7 +132,7 @@ html.introon,html.introon body{overflow:hidden}
 #intro .dl .tx b{display:block;font-size:.92em}
 #intro .dl .tx small{color:var(--mm);font-size:.78em;display:block}
 #intro .dl .go{border:0;border-radius:10px;padding:8px 12px;font-weight:700;font-size:.82em;background:var(--blue2);color:#fff;flex:none;white-space:nowrap}
-#intro .dl .go.y{background:var(--red);color:#fff}
+#intro .dl .go.y{background:#F2B200;color:#1A1400}
 #intro .qrbox{background:#fff;border-radius:16px;padding:12px;display:inline-grid;place-items:center}
 #intro .qrbox canvas,#intro .qrbox img{display:block;width:132px!important;height:132px!important}
 #intro .addr{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:6px 6px 6px 12px;font-family:var(--display);font-size:.9em}
@@ -326,12 +327,10 @@ html.lc #intro.m:not(.w){--blue:var(--lc);--blue2:color-mix(in srgb,var(--lc) 70
 html.lc #intro.m.dk:not(.w){--blue:color-mix(in srgb,var(--lc) 45%,#fff);--blue2:color-mix(in srgb,var(--lc) 60%,#fff);--tint:color-mix(in srgb,var(--lc) 22%,#1A1A1A);--ml:color-mix(in srgb,var(--lc) 25%,#333)}
 html.lc #intro.m:not(.w) .passhead{background:radial-gradient(120% 160% at 0% 0%,color-mix(in srgb,var(--lc) 65%,#fff) 0%,var(--lc) 50%,color-mix(in srgb,var(--lc) 45%,#000) 100%)}
 html.lc #intro.m:not(.w) .passhead::after{background:radial-gradient(circle,color-mix(in srgb,var(--lc) 25%,#fff) 0%,transparent 68%)}
-html.lc #intro.m:not(.w) .btn.pri{box-shadow:0 6px 18px color-mix(in srgb,var(--lc) 35%,transparent)}
 html.lc #intro.m:not(.w) .hero .badge,html.lc #intro.m:not(.w) .otabs button.on,html.lc #intro.m:not(.w) .addr button{color:var(--lc)}
 html.lc #intro.m:not(.w) .inst::before{background:linear-gradient(160deg,color-mix(in srgb,var(--lc) 35%,rgba(0,0,0,.6)),color-mix(in srgb,var(--lc) 93%,transparent))}   /* install box in the language colour too (RYU 2026-11-28) */
 /* RYU 2026-11-29: Lao too: the start buttons (and the other --red parts) in the Lao colour #8A4A16 (langs.js c), not red */
 html.L-lo #intro.m:not(.w){--red:#8A4A16}
-html.L-lo #intro.m:not(.w) .btn.pri{box-shadow:0 6px 18px rgba(138,74,22,.35)}
 /* RYU 2026-11-29: the shade over the intro's main photo in the language colour too (Lao keeps the brown;
    rgba(58,28,8) -> --deep, rgba(138,74,22) -> --lc) */
 html.lc #intro.m:not(.w){--hd0:color-mix(in srgb,var(--deep) 25%,transparent);--hd1:color-mix(in srgb,var(--lc) 62%,transparent)}
