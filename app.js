@@ -805,13 +805,15 @@ addEventListener("online",()=>swNote.hide("off"));
 let sndTold=false;const SNDBAD=new Set();
 /* "다시 시도" lets the lines that failed try their recording again (they had fallen back to the device voice) */
 function sndNote(){if(sndTold)return;sndTold=true;swNote("snd","음성을 받지 못했어요. 인터넷 연결을 확인해 주세요.","다시 시도",()=>{sndTold=false;swNote.hide("snd");SNDBAD.forEach(i=>delete i.noAud);SNDBAD.clear()},8000)}
+/* v1.29.1 (RYU 2026-12-02): the "새 버전 · 다시 열기" note is OFF while the app is still being changed every day; set true again when development is done */
+const UPDATE_NOTE=false;
 if("serviceWorker" in navigator){const SW=navigator.serviceWorker,had=!!SW.controller;let told=false;
   SW.register("sw.js").then(reg=>{
     /* an app kept open on the home screen is not reloaded for days: look for a new version when it comes back to the front (at most every 30 min) */
     let last=Date.now();
     document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-last>30*60e3){last=Date.now();reg.update().catch(()=>{})}})}).catch(()=>{});
   /* the new sw.js takes over by itself (skipWaiting); on the very first visit there was no old one, so nothing to say */
-  SW.addEventListener("controllerchange",()=>{if(!had||told)return;told=true;swNote("update","SpeakWorld 새 버전이 나왔어요.","다시 열기",()=>location.reload())})}
+  SW.addEventListener("controllerchange",()=>{if(!UPDATE_NOTE||!had||told)return;told=true;swNote("update","SpeakWorld 새 버전이 나왔어요.","다시 열기",()=>location.reload())})}
 (function(){const n=document.getElementById("voiceNote");if(!n||!window.AUDIO_INDEX)return;
 const ks=Object.keys(window.AUDIO_INDEX);const p=document.createElement("p");p.className="dlp";p.innerHTML='<a href="#" class="dla">↓ 음성 mp3 내려받기 (오프라인용)</a><span class="dls"></span>';const a=p.firstChild,b=p.lastChild;n.after(p);
 /* clips are kept in IndexedDB (see sw.js) */
