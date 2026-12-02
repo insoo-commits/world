@@ -345,7 +345,7 @@ html.lc #intro.m:not(.w) .hero h1,html.lc #intro.m:not(.w) .hero .losub,html.lc 
 /* RYU 2026-11-28: up to 10 languages fit without a scrollbar in the list (rows 42–50px + 6px gaps); a scrollbar only from the 11th */
 #intro .llist{max-height:560px}
 #intro.D .copy .langs .llist{max-height:290px}
-/* 소개 영상 (RYU 2026-11-29): intro.js INTRO_VIDEO에 YouTube ID가 있을 때만 */
+/* round hero buttons (제안·신청하기, world PC 설치 방법) */
 #intro .vbtn{justify-self:start;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 6px;margin-top:6px;border-radius:99px;border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:600 15px var(--ko);white-space:nowrap;cursor:pointer}
 #intro .vbtn .vp{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:#E0312B}
 #intro .vbtn .vp svg{width:15px;height:15px;margin-left:2px}
@@ -356,11 +356,6 @@ html.lc #intro.m:not(.w) .hero h1,html.lc #intro.m:not(.w) .hero .losub,html.lc 
 #intro .sbtn{padding-right:16px}
 #intro .sbtn .vp{color:#1F5F8F}
 #intro .sbtn .vp svg{width:17px;height:17px;margin:0}
-#intro .vmod{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.82);display:grid;place-items:center;padding:16px}
-#intro .vmod{container-type:size}
-#intro .vmod .vbox{position:relative;width:min(1100px,94vw,calc((100vh - 140px) * 16 / 9));width:min(1100px,100cqw,calc((100cqh - 110px) * 16 / 9));aspect-ratio:16/9;background:#000;border-radius:12px;overflow:visible}
-#intro .vmod iframe{width:100%;height:100%;border:0;border-radius:12px;display:block}
-#intro .vmod .vx{position:absolute;right:0;top:-46px;z-index:1;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:20px;cursor:pointer}
 /* RYU 2026-11-29 (option A): on the phone the ten languages take two columns, own name over the Korean name, so the card is
    about a third lower; the chosen one shows by its border and filled code (no check circle in the narrow cell) */
 #intro.P .langs .llist{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}
@@ -539,3 +534,29 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro.P .inst{margin:16px 10px 0;padding:18px 16px;gap:10px}
 #intro.P .dl{padding-top:9px;padding-bottom:9px}
 #intro.P .foot{padding:16px 20px 6px}
+
+/* v1.28.0 (RYU 2026-12-02, like JeyCampus): 소개 영상 is its own section near the page bottom (after the menus, before the install box);
+   the picture turns into the YouTube player in place (intro.js video / vidPlay) */
+#intro .ytv{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:16px;overflow:hidden;background:#0B1B33;cursor:pointer;box-shadow:0 6px 22px rgba(0,30,70,.22)}
+#intro .ytv img{display:block;width:100%;height:100%;object-fit:cover;margin:0;border:0;border-radius:0}
+#intro .ytv .ytplay{position:absolute;left:50%;top:50%;margin:-22px 0 0 -32px;width:64px;height:44px;border-radius:14px;background:#E62117;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .15s}
+#intro .ytv .ytplay::after{content:"";position:absolute;left:25px;top:12px;border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff}
+#intro .ytv:hover .ytplay{transform:scale(1.08)}
+#intro .ytv .ytlen{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;font-size:.78em;font-weight:600;padding:3px 8px;border-radius:6px}
+#intro .ytv.on{cursor:default;background:#000}
+#intro .ytv.on iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#intro.dk .ytv{box-shadow:0 6px 22px rgba(0,0,0,.45)}
+/* iPad and PC: title centred over the video, as in JeyCampus; PC as wide as the 공부 방법 + 이 앱에는 columns but at most 960px */
+#intro .tsec,#intro .bsec{display:grid;gap:12px;justify-items:center;text-align:center}
+#intro .tsec .sh,#intro .bsec .sh{justify-content:center}
+#intro .tsec h2,#intro .bsec h2{display:inline-flex;align-items:center;gap:10px;font-size:1.25em;margin:0}
+#intro .tsec h2::before,#intro .bsec h2::before{content:"";width:4px;height:1em;border-radius:2px;background:var(--blue);flex:none}
+#intro .tsec .ytv{max-width:none}
+#intro.T .tsec{margin-bottom:22px}
+#intro .bsec{grid-column:1/-1;margin-top:10px}
+#intro .bsec .ytv{max-width:960px}
+#intro.D .band .bsec h2{font-size:1.6em}
+#intro .vsec .kosub{font-weight:500}
+#intro.P .vsec .ytv{border-radius:14px}
+#intro.P .ytv .ytplay{width:54px;height:38px;margin:-19px 0 0 -27px;border-radius:12px}#intro.P .ytv .ytplay::after{left:21px;top:10px;border-width:9px 0 9px 15px}
+#intro.D.w .band>.bsec{grid-row:auto;grid-template-rows:none}

@@ -71,24 +71,26 @@ const W = {title:"바로 쓰는 현지어", sub:"여행·해외봉사 가기 전
   pics:{phone:"img/world/phone.jpg", pad:"img/world/wide.jpg", pc:"img/world/wide.jpg", inst:"img/world/wide.jpg"},
   use:[["여행","인사·길 묻기·식당·시장·숫자"],["해외봉사","만남·소개·도움 주고받기"],["현지 생활","가게·교통·병원·약속"]]};
 let WORLD = !!(window.SWL && window.SWL.picked === false);
-/* 소개 영상 (RYU 2026-11-29): YouTube 영상 ID 하나만 적으면 첫 화면에 "소개 영상 보기" 단추가 생겨요. 주소 전체를 붙여도 돼요.
-   예: "AbCdEfGhIjK" 또는 "https://youtu.be/AbCdEfGhIjK". 비워 두면 단추가 안 보여요. */
+/* 소개 영상 (RYU 2026-11-29): YouTube 영상 ID 하나만 적으면 첫 화면 아래쪽에 "소개 영상" 칸이 생겨요. 주소 전체를 붙여도 돼요.
+   예: "AbCdEfGhIjK" 또는 "https://youtu.be/AbCdEfGhIjK". 비워 두면 칸이 안 보여요. */
 const INTRO_VIDEO = "zI0Ei-gYxDg";
 const VID = (m => m ? m[1] : "")(/(?:^|v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})(?:[?&#]|$)/.exec(INTRO_VIDEO.trim()));
-function vidBtn(){ return VID ? `<button type="button" class="vbtn" data-act="video"><span class="vp">${ICON.play}</span>소개 영상 보기<small>약 3분</small></button>` : ""; }
+/* v1.28.0 (RYU 2026-12-02, like JeyCampus): the video is its own section near the page bottom, after the menus and before the
+   install box. A picture with a play button until it is tapped; then the YouTube player takes its place right there */
+function video(cls){ return VID ? `<div class="${cls || "sec"} vsec"><div class="sh"><div><h2>소개 영상 <span class="kosub">SpeakWorld 둘러보기 · 3:20</span></h2></div></div><button type="button" class="ytv" data-yt="${VID}" aria-label="소개 영상 재생"><img src="img/intro-video.webp" alt="SpeakWorld 소개 영상" width="960" height="540" loading="lazy"><span class="ytplay" aria-hidden="true"></span><span class="ytlen">3:20 · 한국어</span></button></div>` : ""; }
 /* 제안·신청하기 (v1.4.0, RYU 2026-11-30): a public board (board.js, loaded on the first tap; posts in the SpeakWorld sheet, tab 제안) */
 const BOARD_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>';
-function heroBtns(){ return `<div class="hbtns">${vidBtn()}<button type="button" class="vbtn sbtn" data-act="board"><span class="vp">${BOARD_ICON}</span>제안·신청하기</button></div>`; }
+function heroBtns(){ return `<div class="hbtns"><button type="button" class="vbtn sbtn" data-act="board"><span class="vp">${BOARD_ICON}</span>제안·신청하기</button></div>`; }
 let boardLoading = false;
 function boardOpen(){ stopSample(); const go = () => window.SW_BOARD && window.SW_BOARD.open(box && box.classList.contains("dk"));
   if (window.SW_BOARD){ go(); return; } if (boardLoading) return; boardLoading = true;
   const sc = document.createElement("script"); sc.src = "board.js?v=" + ver().slice(1); sc.onload = () => { boardLoading = false; go(); };
   sc.onerror = () => { boardLoading = false; sc.remove(); toast("인터넷에 연결되면 열 수 있어요"); }; document.body.appendChild(sc); }
-function vidOpen(){ if (!box || !VID) return; stopSample(); if (navigator.onLine === false){ toast("인터넷에 연결되면 볼 수 있어요"); return; }
-  const m = document.createElement("div"); m.className = "vmod"; m.setAttribute("role", "dialog"); m.setAttribute("aria-label", "소개 영상");
-  m.innerHTML = `<div class="vbox"><button type="button" class="vx" data-act="vclose" aria-label="닫기">✕</button><iframe src="https://www.youtube-nocookie.com/embed/${VID}?autoplay=1&rel=0&playsinline=1&cc_load_policy=0" title="SpeakWorld 소개 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
-  box.appendChild(m); }
-function vidClose(){ const m = box && box.querySelector(".vmod"); if (m){ m.remove(); return true; } return false; }
+function vidPlay(b){ stopSample(); if (navigator.onLine === false){ toast("인터넷에 연결되면 볼 수 있어요"); return; }
+  const f = document.createElement("iframe");
+  f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.yt + "?autoplay=1&rel=0&playsinline=1&cc_load_policy=0";
+  f.title = "SpeakWorld 소개 영상"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+  const w = document.createElement("div"); w.className = "ytv on"; w.appendChild(f); b.replaceWith(w); }
 const num = v => +String(v || 0).replace(/,/g, "");
 function worldCopy(){ const R = SWL.list.filter(l => l.ready), sum = k => lfmt(R.reduce((t, l) => t + num(l[k]), 0));
   return `
@@ -179,6 +181,7 @@ function phone(){ return `
  <div class="sec">${step(0, "s1")}${pass(false)}</div>
  <div class="sec">${step(0, "s2")}${how3()}</div>
  <div class="sec"><div class="sh"><div><h2>${esc(x.inside)} <span class="kosub lo">${LO.inside}</span></h2></div></div>${menus()}</div>
+ ${video()}
  <div class="inst"><img class="bg" loading="lazy" src="${PIC.inst}" alt="">
   ${detectChip("phone")}<h2>${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.88em">${esc(x.itn)}</p>
   ${osTabs("phone")}${steps("phone")}${downloads("phone")}${addr()}</div>
@@ -196,6 +199,7 @@ function pad(){ return `
   <div class="ctarow" style="margin-top:-8px">${howBtn("sec")}${cta()}</div>
   <div class="hblk" style="display:grid;gap:12px"><h2 style="font-size:1.25em">${esc(x.s2)} <span class="kosub lo">${LO.s2}</span></h2>${how3()}</div>
   <div style="display:grid;gap:12px"><h2 style="font-size:1.25em">${esc(x.inside)} <span class="kosub lo">${LO.inside}</span></h2>${menus()}</div>
+  ${video("tsec")}
  </div>
  <div class="inst"><img class="bg" loading="lazy" src="${PIC.inst}" alt="">
   <div style="display:grid;gap:14px;align-content:start">${detectChip("pad")}<h2 style="font-size:1.4em">${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.9em">${esc(x.itn)}</p>${osTabs("pad")}${steps("pad")}</div>
@@ -213,6 +217,7 @@ function pc(){ return `
   <div class="hblk" style="display:grid;gap:12px;align-content:start"><h2>${esc(x.s2)} <span class="kosub lo">${LO.s2}</span></h2>${how3()}</div>
   <div><h2 style="margin-bottom:12px">${esc(x.inside)} <span class="kosub lo">${LO.inside}</span></h2>${menus()}</div>
   <div class="gal">${PIC.gal.map(g => `<img src="${g[0]}" alt="${esc(g[1])}">`).join("")}</div>
+  ${video("bsec")}
  </div>
  <div class="inst"><img class="bg" loading="lazy" src="${PIC.inst}" alt="">
   <div style="display:grid;gap:14px;align-content:start">${detectChip("pc")}<h2 style="font-size:1.5em">${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.92em">${esc(x.itn)}</p>${osTabs("pc")}${steps("pc")}</div>
@@ -229,6 +234,7 @@ function wPhone(){ return `
  <div class="sec">${langCard(0)}</div>
  <div class="sec">${step(0, "s2", "s2n")}${how3()}</div>
  <div class="sec"><div class="sh"><div><h2>이럴 때 써요</h2></div></div>${uses()}</div>
+ ${video()}
  <div class="inst"><img class="bg" loading="lazy" src="${W.pics.inst}" alt="">
   ${detectChip("phone")}<h2>${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.88em">${esc(x.itn)}</p>
   ${osTabs("phone")}${steps("phone")}${downloads("phone")}${addr()}</div>
@@ -240,6 +246,7 @@ function wPad(){ return `
   <div class="copy">${heroCopy()}</div></div>
  <div class="wrap">
   <div class="wduo">${langCard(0)}<div class="lcard">${step(0, "s2", "s2n")}${how3()}<div class="sh" style="margin-top:6px"><div><h2>이럴 때 써요</h2></div></div>${uses()}</div></div>
+  ${video("tsec")}
  </div>
  <div class="inst"><img class="bg" loading="lazy" src="${W.pics.inst}" alt="">
   <div style="display:grid;gap:14px;align-content:start">${detectChip("pad")}<h2 style="font-size:1.4em">${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.9em">${esc(x.itn)}</p>${osTabs("pad")}${steps("pad")}</div>
@@ -256,6 +263,7 @@ function wPc(){ return `
  <div class="band">
   <div style="display:grid;gap:14px;align-content:start"><h2>${esc(x.s2)}</h2><p style="margin:0;color:var(--mm);font-size:.92em">${esc(x.s2n)} ${esc(x.s1n)}</p>${how3()}</div>
   <div style="display:grid;gap:14px;align-content:start"><h2>이럴 때 써요</h2><p style="margin:0;color:var(--mm);font-size:.92em">공부보다 현지에서 바로 쓰는 말이 먼저예요.</p>${uses()}</div>
+  ${video("bsec")}
  </div>
  <div class="inst"><img class="bg" loading="lazy" src="${W.pics.inst}" alt="">
   <div style="display:grid;gap:14px;align-content:start">${detectChip("pc")}<h2 style="font-size:1.5em">${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.92em">${esc(x.itn)}</p>${osTabs("pc")}${steps("pc")}</div>
@@ -362,8 +370,8 @@ function goArea(a){ const b = document.querySelector('#groups [data-g="' + a + '
 
 document.addEventListener("click", ev => {
   if (!box || !box.contains(ev.target)) return;
-  if (ev.target.classList.contains("vmod")){ vidClose(); return; }   // a tap beside the video closes it
   const b = ev.target.closest("button,a"); if (!b || b.disabled) return;
+  if (b.dataset.yt){ ev.preventDefault(); vidPlay(b); return; }
   if (b.dataset.lang && WORLD){ b.classList.add("wait"); if (SWL.pick && SWL.pick(b.dataset.lang)){ WORLD = false; render(); box.scrollTop = 0; toast(LANG.name + " 공부를 시작해요"); } return; }
   if (b.dataset.lang){ if (b.dataset.lang === SWL.cur) toast(LANG.name + " 공부 중이에요"); else { b.classList.add("wait"); SWL.switchTo(b.dataset.lang); } return; }
   if (b.dataset.rep){ setRep(b.dataset.rep); render(); return; }
@@ -376,9 +384,7 @@ document.addEventListener("click", ev => {
   ev.preventDefault();
   if (a === "start"){ close(); top0(); setTimeout(top0, 80); }   // RYU 2026-11-28: the main page always opens at its top (banner), not where the page was before the language change
   else if (a === "langs") toLangs();
-  else if (a === "video") vidOpen();
   else if (a === "board") boardOpen();
-  else if (a === "vclose") vidClose();
   else if (a === "sample") sample();
   else if (a === "copy"){ const done = () => toast(x.copied); try { navigator.clipboard.writeText("https://" + URL_APP + "/").then(done, done); } catch (e) { done(); } }
   else if (a === "install"){ if (bip){ bip.prompt(); bip.userChoice.then(() => { bip = null; }, () => {}); } else showHow(); }
@@ -390,7 +396,7 @@ document.addEventListener("input", ev => { if (box && ev.target.matches("#intro 
 document.addEventListener("input", ev => { if (box && ev.target.matches("#intro [data-rate]")){ const v = (+ev.target.value).toFixed(1).replace(/\.0$/, ""); setRate(v); const o = ev.target.closest(".rate").querySelector("output"); if (o) o.textContent = "×" + (+v).toFixed(1); } });
 document.addEventListener("change", ev => { if (box && ev.target.matches("#intro [data-rate]")) render(); });
 /* while the intro is open, the app's keys stay off; Esc closes it */
-document.addEventListener("keydown", ev => { if (!box) return; if (ev.key === "Escape"){ if (!vidClose()) close(); } else if (!/^(Tab|Enter| )$/.test(ev.key) && !ev.target.closest("#intro input")) ev.stopImmediatePropagation(); }, true);
+document.addEventListener("keydown", ev => { if (!box) return; if (ev.key === "Escape"){ close(); } else if (!/^(Tab|Enter| )$/.test(ev.key) && !ev.target.closest("#intro input")) ev.stopImmediatePropagation(); }, true);
 
 /* a way back: a button under the theme row (applyPrefs only refills #prefs, so the line after it stays) */
 { const pf = document.getElementById("prefs"); if (pf && !document.querySelector(".introline")){ const p = document.createElement("p"); p.className = "introline";
