@@ -295,11 +295,11 @@ function open(where){
      page sent to its top first. On iPad the intro now comes up like a fresh start: the page reloads with the intro open (pl-intro) and
      at its top; the lesson's place is kept in sw-pagey and given back when the intro closes */
   const R0 = document.documentElement, y0 = window.scrollY || 0;
-  if (y0 > 0 && R0.classList.contains("tab") && !R0.classList.contains("introwait")){
+  if (R0.classList.contains("tab") && !R0.classList.contains("introwait") && document.readyState === "complete" && !(Date.now() - (+sessionStorage.getItem("sw-introre") || 0) < 4000)){   // v1.32.2 (RYU): always on iPad, also right after a lesson opened at its top (the blur stayed then)
     try { sessionStorage.setItem("pl-intro", "open"); sessionStorage.setItem("sw-pagey", String(Math.round(y0))); } catch (e) {}
     /* v1.32.1 (RYU 2026-12-02: the blur stayed): to the top first, as JeyCampus v1.57 / PhasaKAO v3.48; iPadOS Safari brings a reloaded page back to
        its scroll place, so the lesson was scrolled under the intro again. The lesson's place is still kept in sw-pagey */
-    try { window.scrollTo(0, 0); } catch (e) {}
+    try { window.scrollTo(0, 0); sessionStorage.setItem("sw-introre", String(Date.now())); } catch (e) {}   // never two reloads in a row
     location.reload(); return;
   }
   box = document.createElement("div"); box.id = "intro"; box.lang = "ko"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "SpeakWorld");
