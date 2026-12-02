@@ -1257,7 +1257,10 @@ addEventListener("hashchange",()=>{const r=hashBun(),id=r?r[0]:location.hash.len
     '#dock .dkmi{display:none;position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,calc(env(safe-area-inset-bottom,0px) - 6px));z-index:30;align-items:center;gap:4px;height:46px;padding:0 5px 0 4px;border-radius:23px;background:var(--accent);color:var(--sheet);box-shadow:0 6px 18px rgba(10,30,60,.28)}'+
     '#dock .dkmi button{background:transparent;border:0;color:inherit;height:36px;font-size:13px;padding:0 10px;max-width:58vw}#dock .dkmi .dkmt{overflow:hidden;text-overflow:ellipsis;display:block}'+
     '#dock .dkmi .dkmp{width:36px;min-width:36px;padding:0;border-radius:50%;background:rgba(255,255,255,.2)}#dock .dkmi .ico,#dock .dkmi .ico svg{width:16px;height:16px}'+
-    '#dock.min .dkbar{display:none}#dock.min .dkmi{display:flex}';
+    '#dock.min .dkbar{display:none}#dock.min .dkmi{display:flex}' +
+    /* PC: thinner bar and top menu, about 2/3 (RYU 2026-12-02) */
+    '@media (hover:hover) and (pointer:fine){#dock .dkbar{padding-top:4px;padding-bottom:4px}#dock button{height:32px;min-width:32px;font-size:14px;border-radius:10px}#dock .dkgo{padding:0 14px}#dock .dksep{height:20px}' +
+      'html body #stick.stick .stin{padding-top:3px!important;padding-bottom:3px!important}html body #stick.stick #stickG.groups{padding-top:3px!important}html body #stick.stick #stickG.groups .group{padding-top:4px!important;padding-bottom:5px!important}}';
   document.head.appendChild(st);
   const dock=document.createElement("div");dock.id="dock";dock.setAttribute("role","toolbar");dock.setAttribute("aria-label","학습 단추");
   dock.innerHTML='<div class="dkbar"><button type="button" class="dkhome" aria-label="처음 화면">'+ic("home")+'</button><button type="button" class="dkback" aria-label="뒤로">'+ic("back")+'</button><span class="dksep"></span>'+
