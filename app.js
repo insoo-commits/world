@@ -896,10 +896,11 @@ function open(sel){close();if(sel.classList.contains("osel")&&!PCF.matches){var 
   /* v2.43 RYU: the open list moves with its box when the page scrolls (phone) */
   var t0=parseFloat(l.style.top),y0=r0.top;l._follow=function(){if(!l.parentNode)return;var el=(sel.id&&document.getElementById(sel.id))||sel,nr=el.getBoundingClientRect();if(!nr.height||nr.bottom<0||nr.top>innerHeight){close();return}l.style.top=(t0+(nr.top-y0)/k)+"px"}}
 addEventListener("scroll",function(){var l=document.querySelector(".ddl");if(l&&l._follow)l._follow()},{passive:true,capture:true});
-document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".ddl,.ddbg,#intro,#swboard"))return;/* v1.0.9: a click on the intro page (it covers the app) is not a click on a bundle box hidden underneath */
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".ddl,.ddbg,#intro,#swboard,#dock"))return;/* v1.0.9: a click on the intro page (it covers the app) is not a click on a bundle box hidden underneath */
   var x=e.clientX,y=e.clientY,ss=document.querySelectorAll("select.bsel");
   for(var i=0;i<ss.length;i++){var r=ss[i].getBoundingClientRect();if(r.width&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom){e.preventDefault();e.stopPropagation();open(ss[i]);return}}},true);
 addEventListener("resize",close);
+/* v1.32.0 lesson dock: the 반복·배속 dial opens just above the dock button */window.SW_DIAL=function(sel,a){close();var q=a.getBoundingClientRect();dial(sel,q,getComputedStyle(sel),1);var l=document.querySelector(".ddl.dial");if(l){l.style.top=Math.max(8,q.top-l.offsetHeight-10)+"px";l._follow=null}};
 })();
 
 ;/* after launch: block play buttons with a "음성 준비 중" spinner until audio is ready (max 10 s) */
@@ -914,7 +915,7 @@ addEventListener("resize",close);
 (function(){let sx=0,sy=0,st=0,ok=false;
  const hscroll=el=>{for(;el&&el!==document.body;el=el.parentElement){if(el.scrollWidth>el.clientWidth+4){const o=getComputedStyle(el).overflowX;if(o==="auto"||o==="scroll")return true}}return false};
  document.addEventListener("touchstart",e=>{ok=false;if(e.touches.length!==1)return;const t=e.touches[0],w=innerWidth;if(t.clientX<20||t.clientX>w-20)return;
-  const el=e.target;if(el.closest&&el.closest("input,select,textarea,#player,.bsel,#groups,#subs,.subs,.tabs"))return;if(hscroll(el))return;sx=t.clientX;sy=t.clientY;st=Date.now();ok=true},{passive:true});
+  const el=e.target;if(el.closest&&el.closest("input,select,textarea,#player,#dock,.bsel,#groups,#subs,.subs,.tabs"))return;if(hscroll(el))return;sx=t.clientX;sy=t.clientY;st=Date.now();ok=true},{passive:true});
  document.addEventListener("touchmove",e=>{if(!ok)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
   if(Math.abs(dy)>40||Date.now()-st>1000){ok=false;return}
   if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;ok=false;
@@ -1227,3 +1228,72 @@ addEventListener("hashchange",()=>{const r=hashBun(),id=r?r[0]:location.hash.len
 // 당겨서 새로고침 (RYU 2026-11-27): the shared part core/ptr.js
 /* v1.2.4 RYU 2026-11-29 (A안, as JeyCampus): on PC and iPad the key list is one ⌨ button in the play row; it opens the key list (same as ?) */
 (function(){const kb=document.getElementById("kbinfo");if(!kb)return;kb.querySelectorAll(".kbbtn").forEach(x=>x.remove());const b=document.createElement("button");b.type="button";b.className="kbbtn";b.title="키보드 단축키 (?)";b.setAttribute("aria-label","키보드 단축키");b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M6 13.5h.01M18 13.5h.01M8.5 14.5h7"/></svg>';b.addEventListener("click",()=>document.dispatchEvent(new KeyboardEvent("keydown",{key:"?",bubbles:true})));kb.insertBefore(b,kb.querySelector("label"))})();
+
+/* v1.32.0 lesson dock, as JeyCampus v1.63 / PhasaKAO v3.52 (RYU 2026-12-02, 시안 A안 https://claude.ai/artifact/VVosjmZiV8Mg9QENxwjqZ9): phones and iPads (not PC: keys there)
+   keep one bar at the bottom of the lesson screens, never on the intro: 홈 · 뒤로 | 반복 · 배속 | 묶음 재생 (playing: 일시정지/재개 · 정지) · ⌄.
+   It takes the player bar's place (the player stays in the page, invisible, with the dock's height, so centerEl still places the line above it).
+   iPhone: the bar sits lower, into the home-bar strip (inset − 14px). ⌄ = a small pill at the bottom right, kept on this device (sw-dock = min). */
+(function(){const PCF=matchMedia("(hover:hover) and (pointer:fine)"),H=document.documentElement,KEY="sw-dock";
+  const SV={home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/>',back:'<path d="m14.5 5.5-7 6.5 7 6.5"/>',min:'<path d="m6 9.5 6 6 6-6"/>',
+    rep:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>'};
+  const FI={play:'<path d="M7 4.5v15l13-7.5z"/>',pause:'<rect x="5.5" y="4.5" width="4.5" height="15" rx="1"/><rect x="14" y="4.5" width="4.5" height="15" rx="1"/>',stop:'<rect x="5.5" y="5.5" width="13" height="13" rx="1.5"/>'};
+  const ic=k=>'<span class="ico" aria-hidden="true">'+(FI[k]?'<svg viewBox="0 0 24 24" fill="currentColor">'+FI[k]+'</svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+SV[k]+'</svg>')+'</span>';
+  const st=document.createElement("style");
+  st.textContent='#dock{display:none}html.dkon:not(.introon):not(.introwait) #dock{display:block}'+
+    'html.dkon:not(.introon) body{padding-bottom:var(--dkh,0px)}'+
+    'html.dkon #player{visibility:hidden!important;pointer-events:none!important;height:var(--dkp,56px)!important;box-sizing:border-box!important}'+
+    '#dock .dkbar{position:fixed;left:0;right:0;bottom:0;z-index:30;box-sizing:border-box;display:flex;align-items:center;gap:6px;background:var(--sheet);color:var(--ink);border-top:1px solid var(--line);box-shadow:0 -6px 22px rgba(10,30,60,.10);'+
+      'padding:7px max(10px,env(safe-area-inset-right,0px)) max(7px,calc(env(safe-area-inset-bottom,0px) - 14px)) max(10px,env(safe-area-inset-left,0px));font-size:14px;font-weight:600;line-height:1}'+
+    '#dock button{flex:none;height:40px;min-width:40px;border-radius:12px;border:1px solid var(--line);background:var(--raise,var(--bg));color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 9px;font:inherit;font-weight:600;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}'+
+    '#dock button:disabled{opacity:.35}#dock .ico,#dock .ico svg{width:18px;height:18px;display:inline-flex}#dock .dkrep .ico,#dock .dkrep .ico svg{width:15px;height:15px}'+
+    '#dock .dksep{width:1px;height:24px;background:var(--line);flex:none}'+
+    '#dock .dkt{flex:1;min-width:0;font-weight:500;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:none}'+
+    '#dock .dkgo,#dock .dkpa{flex:1;min-width:0;background:var(--accent);border-color:var(--accent);color:#fff}'+
+    '#dock .dkmin{border-color:transparent;background:transparent;color:var(--muted);min-width:30px;padding:0 3px}'+
+    '#dock .dkst,#dock .dkpa{display:none}#dock.play .dkst,#dock.play .dkpa{display:inline-flex}#dock.play .dkgo,#dock.noplay .dkgo{display:none}#dock .dksp{display:none}#dock.noplay:not(.play) .dksp{display:block;flex:1}'+
+    '@media (max-width:560px){#dock .dkgo .bt,#dock .dkpa .bt{display:none}#dock .dkgo .ico,#dock .dkgo .ico svg,#dock .dkpa .ico,#dock .dkpa .ico svg{width:20px;height:20px}}'+
+    '@media (min-width:561px){#dock .dkbar{left:calc(max(16px,env(safe-area-inset-left,0px)) + max(0px,(100% - 1000px)/2));right:calc(max(16px,env(safe-area-inset-right,0px)) + max(0px,(100% - 1000px)/2));border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;padding:8px 14px max(8px,calc(env(safe-area-inset-bottom,0px) - 10px));gap:8px}'+
+      '#dock button{height:44px;min-width:44px;padding:0 12px;font-size:15px}#dock.play .dkt{display:block}#dock.play .dkpa{flex:none}#dock .dkgo{flex:none;padding:0 18px}#dock:not(.play) .dksp{display:block;flex:1}}'+
+    '#dock .dkmi{display:none;position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,calc(env(safe-area-inset-bottom,0px) - 6px));z-index:30;align-items:center;gap:4px;height:46px;padding:0 5px 0 4px;border-radius:23px;background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(10,30,60,.28)}'+
+    '#dock .dkmi button{background:transparent;border:0;color:#fff;height:36px;font-size:13px;padding:0 10px;max-width:58vw}#dock .dkmi .dkmt{overflow:hidden;text-overflow:ellipsis;display:block}'+
+    '#dock .dkmi .dkmp{width:36px;min-width:36px;padding:0;border-radius:50%;background:rgba(255,255,255,.2)}#dock .dkmi .ico,#dock .dkmi .ico svg{width:16px;height:16px}'+
+    '#dock.min .dkbar{display:none}#dock.min .dkmi{display:flex}';
+  document.head.appendChild(st);
+  const dock=document.createElement("div");dock.id="dock";dock.setAttribute("role","toolbar");dock.setAttribute("aria-label","학습 단추");
+  dock.innerHTML='<div class="dkbar"><button type="button" class="dkhome" aria-label="처음 화면">'+ic("home")+'</button><button type="button" class="dkback" aria-label="뒤로">'+ic("back")+'</button><span class="dksep"></span>'+
+    '<button type="button" class="dkrep" aria-label="반복 횟수">'+ic("rep")+'<span></span></button><button type="button" class="dkrate" aria-label="재생 속도"><span></span></button><span class="dkt"></span><span class="dksp"></span>'+
+    '<button type="button" class="dkgo" aria-label="묶음 재생">'+ic("play")+'<span class="bt">묶음 재생</span></button><button type="button" class="dkpa"></button><button type="button" class="dkst" aria-label="정지">'+ic("stop")+'</button>'+
+    '<button type="button" class="dkmin" aria-label="작게">'+ic("min")+'</button></div><div class="dkmi"><button type="button" class="dkmx" aria-label="단추 보기"><span class="dkmt"></span></button><button type="button" class="dkmp" aria-label="재생"></button></div>';
+  document.body.appendChild(dock);
+  const q=c=>dock.querySelector(c),lbl=id=>{const s=document.getElementById(id),o=s&&s.options[s.selectedIndex];return o?o.textContent.replace(/^x /,"×"):""};
+  const playB=()=>document.querySelector('#bact [data-playbundle]:not([data-chain])');
+  const pauseT=()=>P.hold!=null?"계속":P.paused?"재개":"일시정지";
+  const toggle=()=>{if(!P.active)return;if(P.hold!=null)releaseHold();else setPaused(!P.paused);upd()};
+  let isMin=false;try{isMin=localStorage.getItem(KEY)==="min"}catch(e){}
+  const setMin=v=>{isMin=v;try{v?localStorage.setItem(KEY,"min"):localStorage.removeItem(KEY)}catch(e){}upd()};
+  const stack=[];
+  q(".dkhome").onclick=()=>{try{if(P.active)stopPlay()}catch(e){}window.PL_INTRO&&window.PL_INTRO()};
+  q(".dkback").onclick=()=>{if(stack.length>1)history.back()};
+  q(".dkrep").onclick=e=>window.SW_DIAL&&window.SW_DIAL(document.getElementById("repSel"),e.currentTarget);
+  q(".dkrate").onclick=e=>window.SW_DIAL&&window.SW_DIAL(document.getElementById("rateSel"),e.currentTarget);
+  q(".dkgo").onclick=()=>{const b=playB();if(b)b.click()};
+  q(".dkpa").onclick=toggle;q(".dkst").onclick=()=>{stopPlay();upd()};q(".dkmin").onclick=()=>setMin(true);q(".dkmx").onclick=()=>setMin(false);
+  q(".dkmp").onclick=()=>{if(P.active)toggle();else{const b=playB();if(b)b.click()}};
+  function upd(){
+    H.classList.toggle("dkon",!PCF.matches);
+    const play=!!P.active,pt=document.getElementById("pt"),ptx=pt?pt.textContent.trim():"";
+    dock.classList.toggle("play",play);dock.classList.toggle("min",isMin);dock.classList.toggle("noplay",!playB());
+    q(".dkrep span:last-child").textContent=lbl("repSel");q(".dkrate span").textContent=lbl("rateSel");
+    const pa=q(".dkpa"),on=play&&!P.paused&&P.hold==null;pa.innerHTML=ic(on?"pause":"play")+'<span class="bt">'+pauseT()+'</span>';pa.setAttribute("aria-label",pauseT());
+    q(".dkmp").innerHTML=ic(on?"pause":"play");
+    q(".dkback").disabled=stack.length<2;
+    q(".dkt").textContent=play?ptx:"";q(".dkmt").textContent=play?ptx:lbl("repSel")+" · "+lbl("rateSel");
+    requestAnimationFrame(()=>{const bh=isMin?0:dock.firstChild.getBoundingClientRect().height;H.style.setProperty("--dkh",(isMin?70:bh+8)+"px");H.style.setProperty("--dkp",(isMin?70:bh)+"px")})}
+  const seen=()=>{const b=curBun();if(!b||stack[stack.length-1]===b)return;if(stack[stack.length-2]===b)stack.pop();else stack.push(b)};
+  {const _rd=render;render=function(){_rd();try{seen();upd()}catch(e){}}}
+  const mo=new MutationObserver(()=>upd());const pl=document.getElementById("player");
+  if(pl){mo.observe(pl,{attributes:true,attributeFilter:["hidden"],childList:true,subtree:true,characterData:true})}
+  mo.observe(document.getElementById("bact"),{childList:true});
+  ["repSel","rateSel"].forEach(id=>{const s=document.getElementById(id);if(s)s.addEventListener("change",upd)});
+  try{PCF.addEventListener("change",upd)}catch(e){}addEventListener("resize",upd);addEventListener("hashchange",()=>setTimeout(()=>{seen();upd()},0));
+  seen();upd()})();
