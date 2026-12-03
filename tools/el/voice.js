@@ -3,7 +3,7 @@
      female <akey>.mp3      : el-GR-AthinaNeural (words, examples, female speakers' dialog lines)
      male   m_<akey>.mp3    : el-GR-NestorasNeural (예문 2, male speakers' dialog lines)
      Korean k_<akey(ko)>.mp3: the same Korean clip from another pack (lang/<code>/audio/k_*.mp3, same key = same words) when there is one, else ko-KR-SunHiNeural
-   node tools/el/voice.js index   -> writes lang/el/audio/index.js from the clips on disk
+   node tools/el/voice.js index   -> writes lang/el/audio/index.js from the clips on disk (--bump <folder>: new version for the remade clips in that folder)
    Clips are mono 24 kHz 16 kbps (ffmpeg), like the other packs. Making the TTS clips: python3 tools/vi/tts.py /tmp/el-voice/plan.json lang/el/audio */
 const fs = require("fs"), path = require("path"), {execFileSync} = require("child_process");
 const root = path.join(__dirname, "../.."), AD = path.join(root, "lang/el/audio");
@@ -36,7 +36,10 @@ if (cmd === "plan"){
   console.log("Korean copied from other packs", plan.copy.length, "· TTS female", by("el-GR-AthinaNeural"), "male", by("el-GR-NestorasNeural"), "Korean", by("ko-KR-SunHiNeural"));
 } else if (cmd === "index"){
   const ks = fs.readdirSync(AD).filter(f => f.endsWith(".mp3") && !f.startsWith("_")).map(f => f.slice(0, -4)).sort();
-  fs.writeFileSync(path.join(AD, "index.js"), "window.AUDIO_INDEX={" + ks.map(k => JSON.stringify(k) + ":1").join(",") + "};\n");
+  /* keeps each clip's version; "index --bump <folder>" raises it for the clips whose file is in that folder (remade clips), so phones fetch the new copies */
+  let old = {}; try { old = JSON.parse(fs.readFileSync(path.join(AD, "index.js"), "utf8").replace(/^window\.AUDIO_INDEX=/, "").replace(/;\s*$/, "")); } catch (e) {}
+  const bumped = new Set(process.argv[3] === "--bump" && process.argv[4] ? fs.readdirSync(process.argv[4]).map(f => f.replace(/\.mp3$/, "")) : []);
+  fs.writeFileSync(path.join(AD, "index.js"), "window.AUDIO_INDEX={" + ks.map(k => JSON.stringify(k) + ":" + ((old[k] || 1) + (bumped.has(k) ? 1 : 0))).join(",") + "};\n");
   const mb = fs.readdirSync(AD).filter(f => f.endsWith(".mp3")).reduce((a, f) => a + fs.statSync(path.join(AD, f)).size, 0) / 1048576;
   console.log("lang/el/audio/index.js", ks.length, "clips,", mb.toFixed(1), "MB");
 } else console.log("node tools/el/voice.js plan | index");
