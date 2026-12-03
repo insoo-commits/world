@@ -38,7 +38,7 @@ var LANGS = [
     title:"English", ph:"영어, 독음, 뜻으로 검색 (예: water, 워터, 물)", hd:"lang/en/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'},
   {code:"es", store:"es-", ko:"스페인어", native:"Español", tile:"Es", greet:"Hola", b:"113", w:"642", mb:"21", c:"#4E7A1E", s:"#E9F1DE", f:"var(--display,'Space Grotesk')", ready:1,
     title:"Español", ph:"스페인어, 독음, 뜻으로 검색 (예: agua, 아구아, 물)", hd:"lang/es/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'},
-  {code:"el", store:"el-", ko:"그리스어", native:"Ελληνικά", tile:"Ελ", greet:"Γεια σας", b:"122", w:"686", mb:"0", c:"#1F57C3", s:"#E4ECFA", f:"'Greek Local','IBM Plex Sans',var(--display,'Space Grotesk')", ready:1,
+  {code:"el", store:"el-", ko:"그리스어", native:"Ελληνικά", tile:"Ελ", greet:"Γεια σας", b:"122", w:"686", mb:"31", c:"#1F57C3", s:"#E4ECFA", f:"'Greek Local','IBM Plex Sans',var(--display,'Space Grotesk')", ready:1,
     title:"Ελληνικά", ph:"그리스어, 독음, 뜻으로 검색 (예: νερό, 네로, 물)", hd:"lang/el/", fl:'"Greek Local","IBM Plex Sans KR",system-ui,sans-serif'}
 ];
 var KEY = "speakworld-lang";
