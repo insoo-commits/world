@@ -151,7 +151,7 @@ function pass(withCta){
    <div class="row full"><div class="rate"><div class="lab">${esc(x.spd)}<small>느리게 · 빠르게</small></div><div class="rtrack"><input type="range" min="0.7" max="2" step="0.1" value="${rate()}" data-rate aria-label="${esc(x.spd)}"><div class="ticks" aria-hidden="true">${[0.7, 1, 1.5, 2].map(v => `<span style="left:${((v - 0.7) / 1.3 * 100).toFixed(2)}%">${v.toFixed(1)}</span>`).join("")}</div></div><output>×${(+rate()).toFixed(1)}</output></div></div>
    <div class="row full">${window.AVOL && AVOL.row ? AVOL.row(x.vol) : ""}</div>
    <div class="row vc"><div class="lab">${esc(x.voice)}<small>${esc(x.voiceN)}</small></div><button type="button" class="sw${voice() ? " on" : ""}" data-voice role="switch" aria-checked="${voice()}" aria-label="${esc(x.voice)}"></button></div>
-   <div class="sample"><button type="button" class="play" data-act="sample" aria-label="${esc(x.listen)}">${playing ? ICON.stop : ICON.play}</button><div><div class="s1 lo">${esc(SAMPLE_LO)}</div><div class="s2">${esc(SAMPLE_RD)}</div><div class="s2">${esc(SAMPLE_KO)}</div></div></div>
+   <div class="sample"><button type="button" class="play" data-act="sample" aria-label="${esc(x.listen)}">${playing ? ICON.stop : ICON.play}</button><div><div class="s1 lo">${esc(SAMPLE_LO)}</div><div class="s2 sfit"><span>${esc(SAMPLE_RD)}</span> <span class="sm"><i class="sep">· </i>${esc(SAMPLE_KO)}</span></div></div></div>
    <div class="row"><div class="lab">${esc(x.theme)}<small>밝기</small></div>${seg("theme", [["auto", x.th[0]], ["light", x.th[1]], ["dark", x.th[2]]], theme(), "txt")}</div>
    <div class="row"><div class="lab">${esc(x.fz)}<small>읽기 편하게</small></div>${seg("fz", [[0.9, "A−"], [1, "A"], [1.15, "A+"], [1.3, "A++"]], fz())}</div>
   </div>
@@ -284,6 +284,8 @@ function wPc(){ return `
 
 /* ---- show, redraw, close ---- */
 let box = null, curDev = null;
+/* v1.50.3 RYU 2026-12-03: reading · meaning on one line when it fits, otherwise the meaning on its own line (no leading dot) */
+function sampleFit(){ const f = () => box && box.querySelectorAll(".sfit").forEach(d => { const a = d.firstElementChild, m = d.querySelector(".sm"); if (!a || !m) return; m.classList.remove("wr"); if (m.offsetTop > a.offsetTop + 2) m.classList.add("wr"); }); f(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(f); }
 function render(){
   if (!box) return;
   const d = devOf(), y = box.scrollTop;
@@ -292,7 +294,7 @@ function render(){
   { let c = ""; try { c = !WORLD && window.SWL && SWL.get(SWL.cur) && SWL.get(SWL.cur).c || ""; } catch (e) {} if (c) box.style.setProperty("--tbc", c); else box.style.removeProperty("--tbc"); }   // band line colour (v1.49.0)
   box.innerHTML = '<div class="wrapin">' + (WORLD ? (d === "phone" ? wPhone() : d === "pad" ? wPad() : wPc()) : (d === "phone" ? phone() : d === "pad" ? pad() : pc())) + "</div>";
   box.scrollTop = d === curDev ? y : 0; curDev = d;
-  mirrorDl();
+  mirrorDl(); sampleFit();
 }
 function toLangs(){ const c = box && box.querySelector("#ilangs"); if (c) c.scrollIntoView({block: "center"}); }
 /* RYU 2026-11-29: Safari 26 blurs the top edge once the page under the intro is scrolled (back from the main page the intro
@@ -340,7 +342,7 @@ function close(){
   try { dispatchEvent(new Event("scroll")); requestAnimationFrame(() => dispatchEvent(new Event("scroll"))); } catch (e) {}
 }
 let rT = 0;
-window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { if (box && devOf() !== curDev) render(); }, 150); });
+window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { if (box && devOf() !== curDev) render(); else sampleFit(); }, 150); });
 if (window.matchMedia) { const mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", () => { if (box && theme() === "auto") render(); }); }
 
 function setRep(v){ REP = +v; store.set(LK+"rep", REP); const e = document.getElementById("repSel"); if (e) e.value = String(REP); try { showPlayer(); } catch (x) {} }

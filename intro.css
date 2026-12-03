@@ -688,3 +688,6 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 /* RYU 2026-12-03 ("독음과 한글은 위의 작게·크게 등과 같은 글자 크기로"): reading and meaning = the settings' small labels */
 #intro .sample .s2{font-size:.773em;line-height:1.35}
 #intro.P .sample .s2{font-size:.7176em}
+#intro .sample .sfit .sm{display:inline-block;max-width:100%}
+#intro .sample .sfit .sep{font-style:normal}
+#intro .sample .sfit .sm.wr .sep{display:none}
