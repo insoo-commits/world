@@ -27,3 +27,5 @@ const LHL=(text,w)=>{let e=esc(text);if(!w)return e;const ps=w.split(/\s*…\s*/
   return e};
 /* v1.24.0 RYU 2026-12-01: note meanings that must follow the sentence */
 Object.assign(NSENSE,{ngon:[[/잘 자/,"푹(잘 자다)"]],"tối":[[/어두/,"어둡다"]],"cùng":[[/마지막/,"마지막(cuối cùng)"]],"đồng":[[/논|들판/,"논·들판"]],"vàng":[[/금/,"금"]],"cô":[[(k,b,a,lo)=>/cô bé/i.test(lo),"소녀(cô bé)"],[(k,b,a,lo)=>/cô ấy/i.test(lo),"그녀(cô ấy)"]],"bà":[[(k,b,a,lo)=>/Đức Bà/i.test(lo),"성모(Đức Bà)"]],"cần":[[(k,b,a,lo)=>/Cần Thơ/.test(lo),"껀터(지명)"]]});
+/* v1.40.0 RYU 2026-12-03: words for a sentence that would otherwise have no ※ note (pattern and letter lessons); only used then, so other notes stay as they were. word: [meaning, reading] */
+const NEXTRA={"việt nam": ["베트남", "비엣 남"], "hà nội": ["하노이", "하 노이"], "mồ": ["무덤", "모"], "số": ["수, 번호", "쏘"], "nông dân": ["농부", "농 전"], "cấy": ["모를 심다", "꺼이"], "cân": ["킬로(그램)", "껀"], "đừng": ["~하지 마세요", "등"], "lo": ["걱정하다", "로"]};
