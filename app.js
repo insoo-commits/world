@@ -1196,7 +1196,10 @@ document.addEventListener("click",e=>{const t=e.target.closest(".tiptog");if(!t)
   if(pic)bh.prepend(pic);
   if(bx)[...bx.children].forEach((p,i)=>{p.dataset.n=i+1;p.style.setProperty("--g",Math.max(20,p.textContent.replace(/\s+/g," ").trim().length))});
   if(ph&&row){const t=bd.querySelector(".tiptog");if(bx)row.append(bx);if(t){row.insertBefore(t,bx||null);t.innerHTML=`<span>알아두면 좋은 점 ${bx?bx.children.length:""}</span><i aria-hidden="true">▾</i>`}}
-  on()};}
+  on()}
+ /* v1.54.1 RYU 2026-12-04 ("폰 가로에서 묶음 목록이 엉뚱한 위치"): the head is built for phone (≤600px) or wider screens; turning the phone
+    crosses that line, so rebuild the head when it does (it kept the portrait layout and the 묶음 button sat on the title) */
+ {let ph0=innerWidth<=600,T0=0;addEventListener("resize",()=>{clearTimeout(T0);T0=setTimeout(()=>{const ph=innerWidth<=600;if(ph===ph0)return;ph0=ph;if(document.querySelector("#band .brow.bh")){document.querySelectorAll(".ddbg,.ddl,.ddtab").forEach(e=>e.remove());renderBand()}},150)})}}
 
 /* ---------- 퀴즈 결과 화면 + 오답 노트 ---------- */
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||t.dataset.opt===undefined||!S.quiz)return;const Q=S.quiz,q=Q.qs[Q.i];if(q&&Q.picked!==null&&q.got==null)q.got=q.opts[Q.picked]===q.answer});
