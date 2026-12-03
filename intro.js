@@ -101,7 +101,6 @@ function worldCopy(){ const R = SWL.list.filter(l => l.ready), sum = k => lfmt(R
   <div class="stats"><div><b>${R.length}</b><span>언어</span></div><div><b>${sum("b")}</b><span>${x.st[0]}</span></div><div><b>${sum("w")}</b><span>${x.st[1]}</span></div><div${lhide(true)}><b data-learners="a">${learners(true)}</b><span>${x.st[3]}</span></div></div>${heroBtns()}`; }
 function uses(){ return `<div class="uses">${W.use.map((u, i) => `<div class="use"><span class="ui">${[ICON.plane, ICON.hands, ICON.home][i]}</span><b>${esc(u[0])}</b><small>${esc(u[1])}</small></div>`).join("")}</div>`; }
 function heroCopy(){ if (WORLD) return worldCopy(); const c = counts(); return `
-  <span class="badge lg"><span lang="${LANG.code}">${esc((SWL.get && SWL.get(LANG.code) || {}).greet || LANG.native)}</span></span>
   <h1 lang="${LANG.code}">${esc(LANG.title)}</h1>
   <p class="losub">${esc(x.losub)}</p>
   <p class="lead">${esc(x.lead)}</p>

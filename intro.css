@@ -653,3 +653,15 @@ html.introfade #intro{animation:swfade .45s ease-out both}
    wider than the settings card, and the learners count (v1.48.0, PC only until now) shows there too. */
 #intro.T .duo{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
 #intro.T .lcnt{display:inline;font-size:.92em;font-variant-numeric:tabular-nums;opacity:.85}
+
+/* v1.50.0 band A (RYU 2026-12-03): band joins the photo — frosted glass in the language's deep colour, white text, no lines */
+#intro .tband{box-shadow:none!important}
+#intro .tband::before{display:none!important}
+#intro .tband .brand,#intro .tband .brand *{color:#fff!important}
+#intro .tband .brand span{opacity:.78}
+#intro .tband .lpill{color:#fff;border-color:rgba(255,255,255,.45)}
+#intro.D .tband .nav .nm a{color:#fff!important;border-left-color:rgba(255,255,255,.22)!important}
+/* A: frosted glass in the language's deep colour; the photo runs on behind it */
+#intro .tband{background:color-mix(in srgb,var(--deep) 55%,transparent)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid rgba(255,255,255,.14)}
+/* v1.50.0 G2 (RYU 2026-12-03): greeting pill removed; the title starts the hero copy */
+#intro .hero .copy>h1:first-child{margin-top:0}
