@@ -685,3 +685,6 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 @media (max-width:1359px){#intro.D .tband .nav .nm a{padding:3px 13px;font-size:.92em}}
 @media (max-width:1219px){#intro.D .tband .nav .nm a{padding:3px 10px;font-size:.88em}#intro.D .tband .nav .nr{gap:8px}}
 /* v1.50.3 RYU 2026-12-03: sample row without the right "2회 · ×1.0 들어 보기" text; reading and Korean meaning on their own lines */
+/* RYU 2026-12-03 ("독음과 한글은 위의 작게·크게 등과 같은 글자 크기로"): reading and meaning = the settings' small labels */
+#intro .sample .s2{font-size:.773em;line-height:1.35}
+#intro.P .sample .s2{font-size:.7176em}
