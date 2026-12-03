@@ -599,4 +599,48 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro.D .tband .nav .nm a:hover{color:var(--tbc,var(--blue))}
 #intro.D .tband .nav .nr{display:flex;gap:10px;align-items:center;justify-self:end}
 #intro.D .tband .nav .btn{white-space:nowrap;padding:9px 16px}
+/* v1.49.1 RYU 2026-12-03 ("폰에서는 로고와 글씨를 더 작게 … 띠 높이 컴팩트 … 두꺼운 가로선은 얇은 선으로 … 선 아래 공백은 좀 줄여"):
+   1px line instead of 3px everywhere, less room under the band; phone band lower with a smaller logo, name and language pill. */
+#intro .tband{box-shadow:inset 0 -1px 0 var(--tbc,#1F3B63),0 1px 6px rgba(0,0,0,.10);margin-bottom:16px}
+#intro.T .tband{margin-bottom:14px}
+#intro.P .tband{margin-bottom:10px;padding:calc(6px + env(safe-area-inset-top,0px)) 18px 6px;margin-left:-18px;margin-right:-18px}
+#intro.P .tband .brand{gap:8px}
+#intro.P .tband .brand img{width:28px;height:28px;border-radius:8px}
+#intro.P .tband .brand b{font-size:16px}
+#intro.P .tband .brand span{font-size:9.5px;margin-top:2px}
+#intro.P .tband .lpill{height:30px;padding:0 11px;gap:5px;font-size:12.5px}
+#intro.P .tband .lpill .gl{width:14px;height:14px}
 
+#intro.P .hero .tband+.copy{margin-top:4px}
+/* RYU 2026-12-03 ("폰에서 띠 윗쪽과 아랫쪽에 같은 선 … 위의 시간과 헷갈려"): phones also get the same 1px line on the band's top edge,
+   just under the status bar (safe area), so the band does not run into the clock row. */
+#intro.P .tband::before{content:"";position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);height:1px;background:var(--tbc,#1F3B63);pointer-events:none}
+#intro.P .tband{padding-top:calc(7px + env(safe-area-inset-top,0px))}
+/* RYU 2026-12-03 ("speak.. 와 바로쓰는... 줄간격 줄이고 글자크기 줄여서 로고 및 우측 버튼 높이에 맞게 … 띠 높이가 커 보임"):
+   phone name block = logo height (28px): two tight lines, band 5px top/bottom. */
+#intro.P .tband{padding-top:calc(5px + env(safe-area-inset-top,0px));padding-bottom:5px}
+#intro.P .tband .brand b{font-size:14.5px;line-height:15px;display:block}
+#intro.P .tband .brand span{font-size:9px;line-height:11px;margin-top:1px}
+#intro.P .tband .brand img{width:28px;height:28px}
+#intro.P .tband .lpill{height:28px}
+/* RYU 2026-12-03 ("pc 에서도 같은 수준으로"): PC and iPad band as compact as the phone — logo, two tight name lines, menus, language pill
+   and start button all one height (30px), band 6px top/bottom. */
+#intro.D .tband,#intro.T .tband{padding-top:6px;padding-bottom:6px}
+#intro.D .tband .brand,#intro.T .tband .brand{gap:8px}
+#intro.D .tband .brand img,#intro.T .tband .brand img{width:30px;height:30px;border-radius:8px}
+#intro.D .tband .brand b,#intro.T .tband .brand b{font-size:16px;line-height:17px;display:block}
+#intro.D .tband .brand span,#intro.T .tband .brand span{font-size:10px;line-height:12px;margin-top:1px}
+#intro.D .tband .lpill,#intro.T .tband .lpill{height:30px;padding:0 12px;gap:6px;font-size:13px}
+#intro.D .tband .lpill .gl,#intro.T .tband .lpill .gl{width:14px;height:14px}
+#intro.D .tband .nav .nm a{padding:3px 18px;font-size:.84em;line-height:24px}
+#intro.D .tband .nav .btn{height:30px;box-sizing:border-box;padding:0 14px;font-size:.84em;border-radius:9px;box-shadow:none}
+#intro.D .tband .nav .btn svg{width:15px;height:15px}
+/* RYU 2026-12-03 ("PC버전의 공부 시작하기 버튼을 폰의 알약 형태로"): PC/iPad start buttons = the phone's pill: round ends, dark play dot
+   on the left, yellow kept. Band one 30px high (dot 22px), the one under the language card 48px (dot 34px). */
+#intro:not(.P) .btn.pill{border-radius:999px!important;display:inline-flex;align-items:center;gap:10px;white-space:nowrap;padding:0 22px 0 6px;min-height:48px}
+#intro:not(.P) .btn.pill .bp{width:34px;height:34px;border-radius:50%;background:#1A1400;color:#F2B200;display:grid;place-items:center;padding-left:2px;box-sizing:border-box;flex:none}
+#intro:not(.P) .btn.pill .bp svg{width:13px;height:13px}
+#intro.D .tband .nav .btn.pill{height:30px;min-height:0;padding:0 14px 0 4px;gap:7px;border-radius:999px!important}
+#intro.D .tband .nav .btn.pill .bp{width:22px;height:22px}
+#intro.D .tband .nav .btn.pill .bp svg{width:9px;height:9px}
+#intro .hero .cta .btn,#intro .ctarow .btn{border-radius:999px!important}
