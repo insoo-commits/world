@@ -669,3 +669,5 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 /* v1.50.1 O (RYU 2026-12-03): on phones the first card rises onto the photo's bottom, like PC / portrait */
 #intro.P .hero{padding-bottom:52px!important}
 #intro.P .hero+.sec{margin-top:-40px!important;position:relative;z-index:2}
+/* v1.50.2 (RYU 2026-12-03): 설치 방법 (secondary) button shows its edge on the pale page */
+#intro .btn.sec{border:1.5px solid color-mix(in srgb,var(--blue) 42%,transparent)!important}
