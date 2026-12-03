@@ -36,7 +36,6 @@ e N | Bueno, hasta luego. | 그럼, 또 봐요.
 t • 어른에게는 '당신'의 높임말 usted(우스뗃)를 써요. 처음 만난 사람, 나이 많은 분, 손님에게는 늘 usted가 안전해요.
 t • 중미에서는 친한 사이에 tú 대신 vos(보스)를 많이 써요: ¿Vos de dónde sos?(너 어디서 왔어?). 알아듣기만 해도 충분해요.
 t • 남자 어른의 이름 앞에는 don(돈), 여자 어른에게는 doña(도냐)를 붙여 높여 불러요: don Carlos, doña María.
-t • 인사할 때 악수하고, 여자끼리나 친한 사이에는 오른쪽 뺨을 살짝 맞대기도 해요.
 d 마리아 | Hola, buenos días. Soy María. | 안녕하세요. 저는 마리아예요.
 d 인수 | Buenos días. Mi nombre es Insu. Mucho gusto. | 안녕하세요. 제 이름은 인수예요. 만나서 반가워요.
 d 마리아 | Igualmente. ¿De dónde es usted? | 저도 반가워요. 어디에서 오셨어요?
