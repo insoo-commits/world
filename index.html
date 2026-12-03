@@ -1179,6 +1179,10 @@ html.tab #band .box p.bl.ex .bk{font-size:15.5px!important}html.tab #band .bch .
 #app #subs .sub .sprog{left:36px;right:14px;bottom:2px;height:2px;background:color-mix(in srgb,var(--accent) 18%,transparent)}
 #app #subs .sub[aria-selected="true"] .sprog{background:color-mix(in srgb,var(--sheet) 30%,transparent)}
 #app #subs .sub[aria-selected="true"] .sprog::after{background:var(--sheet)}
+/* v1.36.11 RYU 2026-12-03: unchosen sub chips show the number as plain text (no small pill inside the pill); the chosen chip keeps its filled 01 circle */
+#app #subs .sub:not([aria-selected="true"]){padding-left:13px!important}
+#app #subs .sub:not([aria-selected="true"]) .code{background:none!important;border:0!important;min-width:0!important;padding:0!important;height:auto!important;color:color-mix(in srgb,var(--accent) 70%,var(--sheet))!important;font-weight:700!important}
+#app #subs .sub:not([aria-selected="true"]) .sprog{left:13px!important}
 @media (max-width:899px){#app .mine .mn{padding:7px 11px 8px!important}#app .mine .mn-pr{padding-bottom:13px!important}#app .mine .mn-pr .mbar{bottom:6px!important}#app .mine .mn b{font-size:17px!important}#app .mine .mn-nx{padding:6px 10px 6px 13px!important}#app .mine .mn-nx i{width:26px;height:26px;font-size:13px}#app .mine .mn-nx .nxele{height:32px!important}}
 /* v1.9.0 RYU 2026-11-30: lower 예문보기 sections match the word card — one section head style (bar + title + line),
    round section buttons, dialogue/pair lines as card lines (speaker first on PC, role pills, note chips), 정답 보기 and 관련 묶음 as tinted pills */
