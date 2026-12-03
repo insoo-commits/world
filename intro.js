@@ -176,6 +176,8 @@ function downloads(dev){ const ios = (dev === "phone" && os.phone === "ios") || 
 function addr(){ return `<div class="addr"><span class="au">${URL_APP}</span><button type="button" data-act="copy">${esc(x.copy)}</button></div>`; }
 function foot(pic){ return `<div class="foot">${pic ? `<img src="img/ele/try.webp" alt="">` : ""}<div><b>SpeakWorld</b> · ${WORLD ? esc(W.title) : `<span class="lo">${esc(LANG.title)}</span>`}<div>${esc(WORLD ? "여러 나라 말을 배우는 모든 분께 무료로." : x.foot)}</div><div>${URL_APP} · ${esc(ver())} · Copyleft</div></div></div>`; }
 function cta(){ if (WORLD) return `<button type="button" class="btn pri" data-act="langs">배울 언어 고르기 ${ICON.arrow}</button>`; return `<button type="button" class="btn pri" data-act="start">${esc(LANG.name)} 공부 ${esc(x.start)} ${ICON.arrow}</button>`; }
+/* v1.47.0 RYU 2026-12-03 (chose mockup C): the phone's bottom start button is a floating pill, play dot + short label, not a full-width slab */
+function ctaP(){ const dot = `<span class="bp">${ICON.play}</span>`; if (WORLD) return `<button type="button" class="btn pri" data-act="langs">${dot}배울 언어 고르기</button>`; return `<button type="button" class="btn pri" data-act="start">${dot}${esc(LANG.name)} 공부 시작</button>`; }
 function howBtn(cls){ return `<button type="button" class="btn ${cls}" data-act="how">${esc(x.how)}</button>`; }
 
 /* ---- the three layouts (RYU's own photos in img/intro/) ---- */
@@ -192,7 +194,7 @@ function phone(){ return `
   ${detectChip("phone")}<h2>${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.88em">${esc(x.itn)}</p>
   ${osTabs("phone")}${steps("phone")}${downloads("phone")}${addr()}</div>
  ${foot(true)}
- <div class="sticky">${cta()}</div>`; }
+ <div class="sticky">${ctaP()}</div>`; }
 function pad(){ return `
  <div class="hero"><img class="bg" loading="lazy" src="${PIC.pad}" alt="">
   <div class="top">${brand()}${langPill()}</div>
@@ -245,7 +247,7 @@ function wPhone(){ return `
   ${detectChip("phone")}<h2>${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.88em">${esc(x.itn)}</p>
   ${osTabs("phone")}${steps("phone")}${downloads("phone")}${addr()}</div>
  ${foot(true)}
- <div class="sticky">${cta()}</div>`; }
+ <div class="sticky">${ctaP()}</div>`; }
 function wPad(){ return `
  <div class="hero"><img class="bg" loading="lazy" src="${W.pics.pad}" alt="">
   <div class="top">${brand()}${langPill()}</div>
