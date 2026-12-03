@@ -201,7 +201,7 @@ function phone(){ return `
  <div class="sticky">${ctaP()}</div>`; }
 function pad(){ return `
  <div class="hero"><img class="bg" loading="lazy" src="${PIC.pad}" alt="">
-  <div class="tband"><div class="top">${brand()}${langPill()}</div></div>
+  <div class="tband"><div class="top">${brand()}<span class="nr">${langPill()}${cta()}</span></div></div>
   <div class="copy">${heroCopy()}</div></div>
  <div class="wrap">
   <div class="duo">
@@ -254,7 +254,7 @@ function wPhone(){ return `
  <div class="sticky">${ctaP()}</div>`; }
 function wPad(){ return `
  <div class="hero"><img class="bg" loading="lazy" src="${W.pics.pad}" alt="">
-  <div class="tband"><div class="top">${brand()}${langPill()}</div></div>
+  <div class="tband"><div class="top">${brand()}<span class="nr">${langPill()}${cta()}</span></div></div>
   <div class="copy">${heroCopy()}</div></div>
  <div class="wrap">
   <div class="wduo">${langCard(0)}<div class="lcard">${step(0, "s2", "s2n")}${how3()}<div class="sh" style="margin-top:6px"><div><h2>이럴 때 써요</h2></div></div>${uses()}</div></div>

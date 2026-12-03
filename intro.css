@@ -644,3 +644,12 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro.D .tband .nav .btn.pill .bp{width:22px;height:22px}
 #intro.D .tband .nav .btn.pill .bp svg{width:9px;height:9px}
 #intro .hero .cta .btn,#intro .ctarow .btn{border-radius:999px!important}
+/* RYU 2026-12-03 ("pc 세로화면에서 상단에 내용이 너무 없으니까 시작하기 버튼이라도"): iPad / portrait PC band = logo | language + start pill (30px). */
+#intro.T .tband .top .nr{display:flex;align-items:center;gap:10px}
+#intro.T .tband .btn.pill{height:30px;min-height:0;padding:0 14px 0 4px;gap:7px;font-size:.84em;box-shadow:none}
+#intro.T .tband .btn.pill .bp{width:22px;height:22px}
+#intro.T .tband .btn.pill .bp svg{width:9px;height:9px}
+/* RYU 2026-12-03 ("세로 화면에서 우측의 폭을 조금 줄여서 좌측에 국가별 인원수가 나올 수 있으면"): iPad / portrait PC — language card a bit
+   wider than the settings card, and the learners count (v1.48.0, PC only until now) shows there too. */
+#intro.T .duo{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+#intro.T .lcnt{display:inline;font-size:.92em;font-variant-numeric:tabular-nums;opacity:.85}
