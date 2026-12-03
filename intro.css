@@ -612,3 +612,7 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro.P .tband .lpill .gl{width:14px;height:14px}
 
 #intro.P .hero .tband+.copy{margin-top:4px}
+/* RYU 2026-12-03 ("폰에서 띠 윗쪽과 아랫쪽에 같은 선 … 위의 시간과 헷갈려"): phones also get the same 1px line on the band's top edge,
+   just under the status bar (safe area), so the band does not run into the clock row. */
+#intro.P .tband::before{content:"";position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);height:1px;background:var(--tbc,#1F3B63);pointer-events:none}
+#intro.P .tband{padding-top:calc(7px + env(safe-area-inset-top,0px))}
