@@ -396,7 +396,7 @@ function ttsWarn(){const n=$("#voiceNote");if(n)n.textContent="소리가 나지 
 function btnKey(b){const d=b.dataset;if(d.playbundle)return "pb"+(d.chain?"c":"");if(d.sayall){const h=b.closest(".entry");return "sa"+(h&&h.querySelector(".entry-head")?h.querySelector(".entry-head").id:"")}if(d.playsec)return "ps"+((b.closest(".pairs,.dlg")||{}).className||"");return ""}
 function syncBtn(){const on=P.active&&P._bk;document.querySelectorAll(".speak.all").forEach(b=>b.classList.toggle("act",!!on&&btnKey(b)===P._bk))}
 setInterval(syncBtn,300);
-function nextRow(id){if(!id)return "";const L=PARTS.flatMap(p=>p.subs.flatMap(x=>x.b)),k=L.indexOf(id);if(k<0)return "";const big=(typeof isBig==="function")&&isBig();const lab=x=>{const NL=BLAB[x]||[B[x].t,""];return `[${big?x:x.slice(-2)}] ${esc(NL[0])}`};const pv=L[(k-1+L.length)%L.length],nx=L[(k+1)%L.length];return `<div class="nextrow"><button class="nextbun prevbun" data-next="${pv}"><span class="nba" aria-hidden="true">←</span><span class="nbl"><kbd class="kc">&lt;</kbd>이전 묶음</span><span class="nbn">${lab(pv)}</span></button><button class="nextbun" data-next="${nx}"><span class="nba" aria-hidden="true">→</span><span class="nbl">다음 묶음<kbd class="kc">&gt;</kbd></span><span class="nbn">${lab(nx)}</span></button></div>`}
+function nextRow(id){if(!id)return "";const L=PARTS.flatMap(p=>p.subs.flatMap(x=>x.b)),k=L.indexOf(id);if(k<0)return "";const big=(typeof isBig==="function")&&isBig();const lab=x=>{const NL=BLAB[x]||[B[x].t,""];return `[${big?x:x.slice(-2)}] ${esc(NL[0])}`};const pv=L[(k-1+L.length)%L.length],nx=L[(k+1)%L.length];return `<div class="nextrow"><button class="nextbun prevbun" data-next="${pv}"><span class="nba" aria-hidden="true">←</span><span class="nbl">이전 묶음</span><span class="nbn">${lab(pv)}</span></button><button class="nextbun" data-next="${nx}"><span class="nba" aria-hidden="true">→</span><span class="nbl">다음 묶음</span><span class="nbn">${lab(nx)}</span></button></div>`}
 function stopPlay(){P.rel=0;P.token++;P.active=false;clearTimeout(LT);P.loading=false;P.paused=false;P.hold=null;try{holdMark(null)}catch(e){}if(P.cardKey){const k=P.cardKey;P.cardKey=null;P.lastGi=null;if(S.flipped[k]){delete S.flipped[k];try{render()}catch(e){}}}P._resume=null;try{navigator.mediaSession.playbackState="none"}catch(e){}try{if(AEL)AEL.pause()}catch(e){}try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}mark(null);showPlayer()}
 function bundleItems(id){const sec=document.getElementById("bd-"+id),items=[];if(!sec){/* 단어공부: word cards of this bundle */return [...document.querySelectorAll(".cards .card")].filter(c=>c.id.startsWith("cd-"+id+"-")).map(c=>{const b=c.querySelector(".card-foot [data-say]");return b&&{text:b.dataset.say,rd:b.dataset.rd,id:c.id}}).filter(Boolean)}
   sec.querySelectorAll(".entry-head,.line").forEach(el=>{if(el.classList.contains("entry-head")){const b=el.querySelector("[data-sayall]");items.push({text:b.dataset.say,rd:b.dataset.rd,id:el.id,head:1})}else items.push(sayItem(el))});
@@ -1111,6 +1111,21 @@ document.addEventListener("click",e=>{const t=e.target.closest(".tiptog");if(!t)
    while(L.length>1){let a=0,b=1,d=1e9;for(let x=0;x<L.length;x++)for(let y=x+1;y<L.length;y++){const k=Math.abs(L[x].n-L[y].n);if(k<d){d=k;a=x;b=y}}rows.push([L[a],L[b]]);L.splice(b,1);L.splice(a,1)}
    rows.forEach(r=>r.forEach(o=>bx.appendChild(o.el)));if(L.length){L[0].el.classList.add("sp2");bx.appendChild(L[0].el)}bx.classList.add("bal")}}
   const sv=bd.querySelector(".bandpic svg");if(sv)sv.setAttribute("preserveAspectRatio","xMidYMid slice")/* only stretched on PC (CSS ≥900px); elsewhere the picture keeps its own shape */};}
+
+/* ---------- v1.35.0 RYU 2026-12-03 (B안): lesson head + settings = one compact card. Picture shrinks to a thumbnail in the title row
+   with the bundle intro under the title; tips in one strip, each cell as wide as its text; settings bar = card footer, key hints off.
+   Phone: thumbnail + title, intro full width below, tips folded under "알아두면 좋은 점 N ▾". Only on study bundles (settings bar shown). ---------- */
+{const LH=document.getElementById("lhead"),CT=document.getElementById("controls");
+ const on=()=>{if(LH)LH.classList.toggle("lh",!!CT&&!CT.hidden&&!!document.querySelector("#band .brow.bh"))};
+ if(CT)new MutationObserver(on).observe(CT,{attributes:true,attributeFilter:["hidden"]});
+ const _rb=renderBand;renderBand=function(){_rb();on();if(!CT||CT.hidden)return;const bd=$("#band"),bh=bd.querySelector(".brow.bh");if(!bh)return;const ph=innerWidth<=600;
+  const pk=bh.querySelector(".bh-pick");if(pk)pk.innerHTML=`<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>${ph?"묶음":"다른 묶음"}</span><i>▾</i>`;
+  const tt=bh.querySelector(".bh-tt"),no=bh.querySelector(".bh-no"),pic=bd.querySelector(".bandpic"),it=bd.querySelector(".bintro"),bx=bd.querySelector(".bandtxt .box"),row=bd.querySelector(".bandrow");
+  if(tt){const col=document.createElement("div");col.className="bhcol";tt.before(col);const top=document.createElement("div");top.className="bhtop";col.append(top);if(no)top.append(no);top.append(tt);if(it)(ph?bh:col).append(it)}
+  if(pic)bh.prepend(pic);
+  if(bx)[...bx.children].forEach((p,i)=>{p.dataset.n=i+1;p.style.setProperty("--g",Math.max(20,p.textContent.replace(/\s+/g," ").trim().length))});
+  if(ph&&row){const t=bd.querySelector(".tiptog");if(bx)row.append(bx);if(t){row.insertBefore(t,bx||null);t.innerHTML=`<span>알아두면 좋은 점 ${bx?bx.children.length:""}</span><i aria-hidden="true">▾</i>`}}
+  on()};}
 
 /* ---------- 퀴즈 결과 화면 + 오답 노트 ---------- */
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||t.dataset.opt===undefined||!S.quiz)return;const Q=S.quiz,q=Q.qs[Q.i];if(q&&Q.picked!==null&&q.got==null)q.got=q.opts[Q.picked]===q.answer});
