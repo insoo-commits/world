@@ -118,6 +118,8 @@ window.APPCFG = {
     var p = O.get() || {}, th = p.theme || "auto", fz = p.fz || 1, r = document.documentElement;
     if (th === "light" || th === "dark") r.setAttribute("data-theme", th); else r.removeAttribute("data-theme");
     r.style.setProperty("--fz", String(fz));
+    /* v1.52.0 RYU 2026-12-04: bigger text = a little less line spacing (data-fz 2 = A+, 3 = A++), so more lines fit on a screen */
+    r.setAttribute("data-fz", fz > 1.2 ? "3" : fz > 1.05 ? "2" : "1");
     var box = O.box && O.box(); if (!box) return;
     var t = C.themes || ["Auto", "☀ Light", "☾ Dark"];
     box.innerHTML = seg("theme", C.theme || "Theme", [["auto", t[0]], ["light", t[1]], ["dark", t[2]]], th) + seg("fz", C.fz || "Text size", SIZES, fz);
