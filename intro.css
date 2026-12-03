@@ -669,3 +669,25 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 /* v1.50.1 O (RYU 2026-12-03): on phones the first card rises onto the photo's bottom, like PC / portrait */
 #intro.P .hero{padding-bottom:52px!important}
 #intro.P .hero+.sec{margin-top:-40px!important;position:relative;z-index:2}
+/* v1.50.2 (RYU 2026-12-03): 설치 방법 (secondary) button shows its edge on the pale page */
+#intro .btn.sec{border:1.5px solid color-mix(in srgb,var(--blue) 42%,transparent)!important}
+/* v1.50.2 RYU 2026-12-03 ("pc 화면은 크니까, 로고와 폰트를 20%만 키우자"): PC band 20% larger — logo 36px, name 19px, menus, language and start 36px */
+#intro.D .tband .brand{gap:10px}
+#intro.D .tband .brand img{width:36px;height:36px;border-radius:10px}
+#intro.D .tband .brand b{font-size:19px;line-height:20px}
+#intro.D .tband .brand span{font-size:12px;line-height:14px}
+#intro.D .tband .nav .nm a{font-size:1em;line-height:29px;padding:3px 22px}
+#intro.D .tband .lpill{height:36px;padding:0 14px;gap:7px;font-size:15.5px}
+#intro.D .tband .lpill .gl{width:17px;height:17px}
+#intro.D .tband .nav .btn.pill{height:36px;padding:0 17px 0 5px;gap:8px;font-size:1em}
+#intro.D .tband .nav .btn.pill .bp{width:26px;height:26px}
+#intro.D .tband .nav .btn.pill .bp svg{width:11px;height:11px}
+@media (max-width:1359px){#intro.D .tband .nav .nm a{padding:3px 13px;font-size:.92em}}
+@media (max-width:1219px){#intro.D .tband .nav .nm a{padding:3px 10px;font-size:.88em}#intro.D .tband .nav .nr{gap:8px}}
+/* v1.50.3 RYU 2026-12-03: sample row without the right "2회 · ×1.0 들어 보기" text; reading and Korean meaning on their own lines */
+/* RYU 2026-12-03 ("독음과 한글은 위의 작게·크게 등과 같은 글자 크기로"): reading and meaning = the settings' small labels */
+#intro .sample .s2{font-size:.773em;line-height:1.35}
+#intro.P .sample .s2{font-size:.7176em}
+#intro .sample .sfit .sm{display:inline-block;max-width:100%}
+#intro .sample .sfit .sep{font-style:normal}
+#intro .sample .sfit .sm.wr .sep{display:none}
