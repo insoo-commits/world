@@ -1,5 +1,5 @@
 # 기초회화 (6) 예절·봉사활동
-@ 1-13-01 | 공공장소 | 여러 사람이 함께 쓰는 곳에서 지키는 일이에요. 표지판에서 자주 보는 말도 함께 익혀요.
+@ 1-13-01 | 공공장소 | 여러 사람이 함께 쓰는 곳에서 지키는 일이에요. 금연, 출입 금지처럼 표지판에서 자주 보는 말도 함께 익혀 두세요.
 w dilarang | 금지 · 표지판에 써 있어요 | 금지
 e N | Dilarang merokok. | 금연이에요.
 e N | Dilarang masuk. | 들어가지 마세요.
@@ -28,7 +28,7 @@ d 관리인 | Boleh, tapi lepas sepatu dulu. | 돼요, 하지만 먼저 신발�
 d 인수 | Baik. Saya pakai sarung juga? | 알겠어요. 사롱도 둘러야 해요?
 d 관리인 | Ya, ini sarungnya. Silakan masuk. | 네, 여기 사롱이요. 들어가세요.
 
-@ 1-13-02 | 식사와 손님 예절 | 집에 초대받아 함께 먹을 때 지키는 예절이에요. 현지 가정에서 실수하지 않게 미리 알아 둬요.
+@ 1-13-02 | 식사와 손님 예절 | 집에 초대받아 함께 먹을 때 지키는 예절이에요. 현지 가정에서 실수하지 않게 미리 알아 두고, 음식은 오른손으로 받아요.
 w tangan kanan | 오른손 · 먹고 주고받을 때 써요 | 오른손
 e N | Makan pakai tangan kanan. | 오른손으로 먹어요.
 e N | Beri dengan tangan kanan. | 오른손으로 건네요.
@@ -58,7 +58,7 @@ d 인수 | Terima kasih, Bu. Enak sekali. | 고마워요. 정말 맛있어요.
 d 집주인 | Mau pakai sendok? | 숟가락 드릴까요?
 d 인수 | Tidak usah. Saya coba makan pakai tangan. | 괜찮아요. 손으로 먹어 볼게요.
 
-@ 1-13-03 | 르바란과 명절 | 인도네시아의 가장 큰 명절 르바란(이둘 피트리)과 여러 종교의 명절에 쓰는 말이에요.
+@ 1-13-03 | 르바란과 명절 | 인도네시아의 가장 큰 명절 르바란(이둘 피트리)과 여러 종교의 명절에 쓰는 말이에요. 명절 인사도 함께 익혀 두세요.
 w Lebaran | 르바란 · 금식 달이 끝나는 큰 명절 (Idul Fitri) | 르바란
 e N | Lebaran nanti saya mudik. | 이번 르바란에 고향에 가요.
 e N | Saat Lebaran semua orang pulang kampung. | 르바란에는 모두 고향에 가요.
@@ -87,7 +87,7 @@ d 인수 | Selamat Idul Fitri, mohon maaf lahir dan batin. | 르바란 축하해
 d 사리 | Sama-sama. Kita makan ketupat bersama. | 저도요. 같이 끄뚜빳 먹어요.
 d 인수 | Terima kasih. Saya pasti datang. | 고마워요. 꼭 갈게요.
 
-@ 1-14-01 | 학교와 아이들 | 학교에서 아이들을 가르치고 함께 놀 때 쓰는 말이에요.
+@ 1-14-01 | 학교와 아이들 | 학교에서 아이들을 가르치고 함께 놀 때 쓰는 말이에요. 앉아, 들어 봐, 잘했어처럼 짧은 말이 많아서 수업 첫날부터 써요.
 w anak-anak | 아이들 · 부를 때도 써요 | 얘들아
 e N | Anak-anak, ayo duduk. | 얘들아, 앉자.
 e N | Anak-anak, dengarkan, ya. | 얘들아, 잘 들어.
@@ -116,7 +116,7 @@ d 인수 | Halo, anak-anak! Hari ini kita belajar bahasa Korea. | 안녕, 얘들
 d 아이들 | Halo, Kak Insu! | 안녕하세요, 인수 형!
 d 인수 | Ikuti saya: annyeonghaseyo! | 따라 해: 안녕하세요!
 
-@ 1-14-02 | 진료소 돕기 | 의료 봉사에서 접수하고 안내할 때 쓰는 말이에요. 이름과 나이를 묻고 차례를 알려 줘요.
+@ 1-14-02 | 진료소 돕기 | 의료 봉사에서 접수하고 안내할 때 쓰는 말이에요. 이름과 나이를 묻고, 어디가 아픈지 듣고, 기다릴 차례를 알려 줄 때 써요.
 w silakan duduk | 앉으세요 | 앉으세요
 e N | Silakan duduk di sini, Bu. | 여기 앉으세요.
 e N | Silakan duduk, tunggu dipanggil. | 앉아서 부를 때까지 기다리세요.
@@ -145,7 +145,7 @@ d 아주머니 | Siti, enam puluh tahun. | 시띠예요, 예순 살이에요.
 d 인수 | Apa keluhannya, Bu? | 어디가 불편하세요?
 d 아주머니 | Kepala saya sering pusing. | 머리가 자주 어지러워요.
 
-@ 1-14-03 | 일 돕기 | 집을 짓고, 고치고, 나르고, 칠할 때 쓰는 말이에요. 봉사 현장에서 손을 맞출 때 꼭 필요해요.
+@ 1-14-03 | 일 돕기 | 집을 짓고, 고치고, 나르고, 칠할 때 쓰는 말이에요. 봉사 현장에서 손을 맞추고 서로 다치지 않게 조심할 때 꼭 필요해요.
 w angkat | 들다, 나르다 | 들어요
 e N | Ayo angkat bersama. | 같이 들어요.
 e N | Tolong angkat kayu ini. | 이 나무 좀 들어 주세요.
@@ -174,7 +174,7 @@ d 인수 | Baik, Pak. Ayo angkat bersama. | 네, 같이 들어요.
 d 아저씨 | Bawa ke belakang sekolah. | 학교 뒤로 옮겨요.
 d 인수 | Sesudah itu kita cat dindingnya? | 그다음에 벽을 칠해요?
 
-@ 1-14-04 | 함께 일하기 | 말이 잘 안 통할 때도 같이 일하게 해 주는 짧은 말이에요.
+@ 1-14-04 | 함께 일하기 | 말이 잘 안 통할 때도 같이 일하게 해 주는 짧은 말이에요. 여기, 이렇게, 잠깐만처럼 손짓과 함께 쓰면 금방 통해요.
 w ayo | 자, ~하자 | 자, 해요
 e N | Ayo mulai! | 자, 시작해요!
 e N | Ayo, sedikit lagi! | 자, 조금만 더!
@@ -203,7 +203,7 @@ d 인수 | Begini, ya? Benar? | 이렇게요? 맞아요?
 d 부디 | Ya, benar. Semangat! | 네, 맞아요. 힘내요!
 d 인수 | Hampir selesai. Terima kasih atas kerja samanya. | 거의 끝났어요. 함께해 줘서 고마워요.
 
-@ 1-14-05 | 감사와 작별 | 봉사를 마치고 떠날 때 마음을 전하는 말이에요. 고마움과 다시 만나자는 인사를 건네요.
+@ 1-14-05 | 감사와 작별 | 봉사를 마치고 떠날 때 마음을 전하는 말이에요. 함께해 준 사람들에게 고마움과 꼭 다시 만나자는 인사를 건네요.
 w terima kasih atas semuanya | 모든 것에 감사해요 | 모두 고마워요
 e N | Terima kasih atas semuanya. | 모든 것에 감사해요.
 e N | Terima kasih atas kebaikan Anda. | 베풀어 주신 친절에 감사해요.
