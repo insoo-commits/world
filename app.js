@@ -948,12 +948,13 @@ function open(sel){close();if(sel.classList.contains("osel")&&!PCF.matches){var 
   var vw=document.documentElement.clientWidth/k,vh=innerHeight/k,m=8;
   var big=sel.classList.contains("bigsel");/* v2.44 RYU: the bundle list hangs from its box as one piece (same left/right edges, no gap) */
   /* v1.11.5 RYU: on wider screens the bundle list opens from the 「다른 묶음」 button on the right, as wide as its rows need */
-  var pk=rb&&vw>=600&&rb.querySelector(".bh-pick"),pr=pk&&pk.getBoundingClientRect();if(pk){l.style.left="0px";l.style.width="max-content"}
+  var pk=rb&&rb.querySelector(".bh-pick"),pr=pk&&pk.getBoundingClientRect();/* v1.53.0 RYU: phones too, and the list hangs right under the button (not under the whole head) */var pb=pk?{top:pr.top/k,bottom:pr.bottom/k}:r;if(pk){l.style.left="0px";l.style.width="max-content"}
   var w=pk?Math.min(vw-2*m,r.width,Math.max(300,Math.min(560,l.scrollWidth+16))):big?r.width:Math.min(vw-2*m,Math.max(r.width,l.scrollWidth+2));l.style.width=w+"px";if(rb)l.classList.add("fit");if(big){l.classList.add("ddj");["--inv","--accent","--ink","--line"].forEach(function(v){var x=cs.getPropertyValue(v);if(x)l.style.setProperty(v,x)})}
   if(l.scrollWidth>w+1){l.querySelectorAll("button").forEach(function(b){b.style.whiteSpace="normal"})}
   var left=pk?Math.max(m,pr.right/k-w):big?r.left:Math.min(Math.max(m,r.left),vw-m-w);l.style.left=left+"px";
-  var below=vh-r.bottom-m,above=r.top-m,h=l.scrollHeight;
-  if(big){var bh=Math.max(below-6,160);l.style.top=(r.bottom+6)+"px";l.style.maxHeight=bh+"px"}
+  var below=vh-pb.bottom-m,above=pb.top-m,h=l.scrollHeight;
+  if(pk){l.style.top=(pb.bottom-1)+"px";l.style.maxHeight=Math.max(below+1,160)+"px";l.style.borderTopRightRadius="0"}
+  else if(big){var bh=Math.max(below-6,160);l.style.top=(r.bottom+6)+"px";l.style.maxHeight=bh+"px"}
   else if(h<=below||below>=above){l.style.top=(r.bottom+4)+"px";l.style.maxHeight=(below-4)+"px"}
   else{var hh=Math.min(h,above-4);l.style.top=(r.top-4-hh)+"px";l.style.maxHeight=hh+"px"}
   var cur=l.querySelector('[aria-selected=true]');if(cur&&cur.offsetTop>l.clientHeight-40)l.scrollTop=cur.offsetTop-l.clientHeight/2;
