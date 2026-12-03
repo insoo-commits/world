@@ -1967,6 +1967,13 @@ html #app .lh #band .brow.bh .bh-pick{position:relative;overflow:visible;margin-
 html #app .lh #band .brow.bh .bh-pick::before,html #app .lh #band .brow.bh .bh-pick::after{content:"";position:absolute;right:0;width:0;height:600px;border-left-style:solid;border-left-color:inherit;border-left-width:inherit;pointer-events:none}
 html #app .lh #band .brow.bh .bh-pick::before{bottom:100%}html #app .lh #band .brow.bh .bh-pick::after{top:100%}
 }
+/* v1.55.0 RYU 2026-12-04 ("단어반복의 윗선을 둥근 모서리까지 연결하고, 아랫선을 문장 묶음 끝까지"): PC/iPad the 단어 반복 edge line is the word box's whole right edge, curving into its top and bottom rounded corners */
+@media (min-width:600px){
+#app .entry:has(>.entry-head .speak.all){position:relative;border-right-color:transparent!important}
+#app .entry:has(>.entry-head .speak.all)::after{content:"";position:absolute;top:0;right:0;bottom:0;width:17px;box-sizing:border-box;border:1.5px solid color-mix(in srgb,var(--accent) 38%,transparent);border-left:0;border-radius:0 16.5px 16.5px 0;pointer-events:none;z-index:3}
+#app .entry>.entry-head .speak.all{z-index:4}
+#app .entry>.entry-head .speak.all::before,#app .entry>.entry-head .speak.all::after{display:none!important}
+}
 /* v1.50.5 RYU 2026-12-03 ("세분류의 아래쪽에 선 긋는 부분은 지저분하고 복잡해 보이니까 삭제"): no progress line under the sub chips */
 html #app #subs .sub .sprog{display:none!important}
 /* v1.50.5 RYU 2026-12-03 ("내진도에서도 밑줄을 지우고, 높이를 살짝 줄이자"): no progress bar in 내 진도, and the study cards a little lower */
