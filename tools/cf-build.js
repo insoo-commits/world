@@ -82,6 +82,13 @@ for (const code of fs.readdirSync(path.join(root, "lang")).sort()){
   }
   fs.appendFileSync(path.join(out, "langs.js"), "\nwindow.SWH=" + JSON.stringify(SWH) + ";\n"); }
 /* packs carry their hash in the link (?h=), so they can be kept long; app files are checked every time */
+/* v1.42.2 RYU 2026-12-03 ("v1.38.0 에서 안 올라간다"): the footer label stayed v1.38.0 for four releases. The version in sw.js SHELL
+   is the release; the build writes it into cf/index.html (footer .ver, app.js VQ, langs.js / intro.css ?v=) so they never drift. */
+{ const SV = (/speakworld-shell-v([\d.]+)/.exec(fs.readFileSync(path.join(out, "sw.js"), "utf8")) || [])[1];
+  if (SV) { const ip = path.join(out, "index.html"); let h = fs.readFileSync(ip, "utf8");
+    h = h.replace(/(<div class="ver">[^<]*?)v[\d.]+( ·)/, "$1v" + SV + "$2").replace(/var VQ="\?v=[\d.]+"/, 'var VQ="?v=' + SV + '"')
+         .replace(/(langs\.js|intro\.css)\?v=[\d.]+/g, "$1?v=" + SV);
+    fs.writeFileSync(ip, h); console.log("version labels = v" + SV); } }
 fs.writeFileSync(path.join(out, "_headers"), "/lang/*/audio/p/*\n  Cache-Control: public, max-age=31536000, immutable\n/sw.js\n  Cache-Control: no-cache\n"); n++;
 console.log("cf/: " + n + " files, packs " + (total / 1e6).toFixed(1) + " MB");
 if (n > 15000) throw new Error("over 15,000 files (RYU's limit; Cloudflare free plan allows 20,000)");
