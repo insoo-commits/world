@@ -559,3 +559,8 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro.P .vsec .ytv{border-radius:14px}
 #intro.P .ytv .ytplay{width:54px;height:38px;margin:-19px 0 0 -27px;border-radius:12px}#intro.P .ytv .ytplay::after{left:21px;top:10px;border-width:9px 0 9px 15px}
 #intro.D.w .band>.bsec{grid-row:auto;grid-template-rows:none}
+
+/* v1.45.3 (RYU 2026-12-03): iPad portrait — 13 languages made the language list taller than the learning-setup card beside it.
+   Rows a little lower so the two cards end together without empty space in the setup card (space-between still spreads the rows). */
+#intro.T .duo>.langs .llist{gap:4px}
+#intro.T .duo>.langs .lrow{min-height:36px;padding-block:2px}
