@@ -2,8 +2,9 @@
    node tools/mn/voice.js plan    -> writes /tmp/mn-voice/plan.json and prints counts
      female <akey>.mp3      : mn-MN-YesuiNeural (words, examples, female speakers' dialog lines)
      male   m_<akey>.mp3    : mn-MN-BataaNeural (예문 2, male speakers' dialog lines)
+     pitch raised (RYU 2026-12-03, default voices sounded too low): Yesui +45Hz, Bataa +30Hz
      Korean k_<akey(ko)>.mp3: the same Korean clip from another pack (lang/<code>/audio/k_*.mp3, same key = same words) when there is one, else ko-KR-SunHiNeural
-   node tools/mn/voice.js index   -> writes lang/mn/audio/index.js from the clips on disk
+   node tools/mn/voice.js index   -> writes lang/mn/audio/index.js from the clips on disk (--bump: new version for every Mongolian clip)
    Clips are mono 24 kHz 16 kbps (ffmpeg), like the other packs. Making the TTS clips: python3 tools/vi/tts.py /tmp/mn-voice/plan.json lang/mn/audio */
 const fs = require("fs"), path = require("path"), {execFileSync} = require("child_process");
 const root = path.join(__dirname, "../.."), AD = path.join(root, "lang/mn/audio");
@@ -19,13 +20,13 @@ if (cmd === "plan"){
   const other = {}; for (const L of fs.readdirSync(path.join(root, "lang"))){ const d = path.join(root, "lang", L, "audio"); if (L === "mn" || !fs.existsSync(d)) continue;
     for (const f of fs.readdirSync(d)) if (f.startsWith("k_") && !other[f]) other[f] = path.join(d, f); }
   const plan = {copy: [], tts: []}, seen = new Set();
-  const want = (file, voice, text) => {
+  const want = (file, voice, text, pitch) => {
     if (seen.has(file) || have.has(file)) return; seen.add(file);
-    if (other[file]) plan.copy.push({file, from: other[file]}); else plan.tts.push({file, voice, text});
+    if (other[file]) plan.copy.push({file, from: other[file]}); else plan.tts.push(pitch ? {file, voice, text, pitch} : {file, voice, text});
   };
   for (const x of T){
     const k = akey(x.t);
-    if (x.m) want("m_" + k + ".mp3", "mn-MN-BataaNeural", x.t); else want(k + ".mp3", "mn-MN-YesuiNeural", x.t);
+    if (x.m) want("m_" + k + ".mp3", "mn-MN-BataaNeural", x.t, "+30Hz"); else want(k + ".mp3", "mn-MN-YesuiNeural", x.t, "+45Hz");
     if (x.ko) want("k_" + akey(x.ko) + ".mp3", "ko-KR-SunHiNeural", koSay(x.ko));
   }
   for (const c of plan.copy) fs.copyFileSync(c.from, path.join(AD, c.file));
@@ -34,7 +35,10 @@ if (cmd === "plan"){
   console.log("Korean copied from other packs", plan.copy.length, "· TTS female", by("mn-MN-YesuiNeural"), "male", by("mn-MN-BataaNeural"), "Korean", by("ko-KR-SunHiNeural"));
 } else if (cmd === "index"){
   const ks = fs.readdirSync(AD).filter(f => f.endsWith(".mp3") && !f.startsWith("_")).map(f => f.slice(0, -4)).sort();
-  fs.writeFileSync(path.join(AD, "index.js"), "window.AUDIO_INDEX={" + ks.map(k => JSON.stringify(k) + ":1").join(",") + "};\n");
+  /* keeps each clip's version; "index --bump" raises it for every Mongolian clip (not k_) after a voice change, so phones fetch the new copies */
+  let old = {}; try { old = JSON.parse(fs.readFileSync(path.join(AD, "index.js"), "utf8").replace(/^window\.AUDIO_INDEX=/, "").replace(/;\s*$/, "")); } catch (e) {}
+  const bump = process.argv[3] === "--bump", ver = k => (old[k] || 1) + (bump && !k.startsWith("k_") ? 1 : 0);
+  fs.writeFileSync(path.join(AD, "index.js"), "window.AUDIO_INDEX={" + ks.map(k => JSON.stringify(k) + ":" + ver(k)).join(",") + "};\n");
   const mb = fs.readdirSync(AD).filter(f => f.endsWith(".mp3")).reduce((a, f) => a + fs.statSync(path.join(AD, f)).size, 0) / 1048576;
   console.log("lang/mn/audio/index.js", ks.length, "clips,", mb.toFixed(1), "MB");
 } else console.log("node tools/mn/voice.js plan | index");

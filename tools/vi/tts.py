@@ -15,7 +15,7 @@ async def one(j, sem):
         for attempt in range(4):
             try:
                 with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as t: tmp = t.name
-                await edge_tts.Communicate(j["text"], j["voice"], proxy=proxy).save(tmp)
+                await edge_tts.Communicate(j["text"], j["voice"], pitch=j.get("pitch", "+0Hz"), proxy=proxy).save(tmp)
                 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", tmp, "-ac", "1", "-ar", "24000", "-b:a", "16k", os.path.join(out, j["file"])], check=True)
                 os.unlink(tmp); done += 1
                 if done % 100 == 0: print("done", done, "of", len(jobs), flush=True)
@@ -25,7 +25,7 @@ async def one(j, sem):
         fail += 1; print("FAIL", j["file"], j["text"][:40], err, flush=True)
 
 async def main():
-    sem = asyncio.Semaphore(8)
+    sem = asyncio.Semaphore(int(os.environ.get("TTS_JOBS", "8")))
     await asyncio.gather(*(one(j, sem) for j in jobs))
     print("finished", done, "made,", fail, "failed", flush=True)
 asyncio.run(main())
