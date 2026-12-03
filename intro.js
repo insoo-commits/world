@@ -125,7 +125,13 @@ function brand(){ return `<div class="brand"><img src="icon-192.png" alt=""><div
    current one starts the app again with its pack (langs.js switchTo); the others show "준비 중". From 9 languages: a search box. */
 const SWL = window.SWL || {list: [], cur: LANG.code, switchTo(){}};
 function langPill(){ return `<button type="button" class="lpill" data-act="langs" aria-label="${WORLD ? "배울 언어 고르기" : `배울 언어: ${esc(LANG.name)}. 바꾸기`}">${ICON.globe}${WORLD ? "언어 고르기" : esc(LANG.name)}<svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 7 6-7z" fill="currentColor"/></svg></button>`; }
-function langCard(n){ const L = SWL.list.slice();   // RYU 2026-11-28: the order of langs.js (grouped by kinship), "준비 중" ones in their place
+/* v1.43.0 RYU 2026-12-03: online, the language list goes by learners (most first) from the anonymous stats (all languages, d.langs = [[code, learners, lessons]]);
+   offline or before any numbers: the fixed order of langs.js. Ties keep the langs.js order. The order comes from the saved copy at once (no waiting); the fresh numbers are only saved for the next time, so rows never move on screen. */
+function lrank(){ if (typeof navigator !== "undefined" && navigator.onLine === false) return null; let d = null; try { d = JSON.parse(localStorage.getItem(lkey(true)) || "null"); } catch (e) {}
+  if (!mine(d, true) || !Array.isArray(d.langs) || !d.langs.length) return null; const m = {}; d.langs.forEach(r => { if (r && r[0]) m[r[0]] = +r[1] || 0; }); return m; }
+function lorder(){ const L = SWL.list.slice(), m = lrank(); if (!m) return L; const ix = new Map(L.map((l, i) => [l.code, i]));
+  return L.sort((a, b) => (m[b.code] || 0) - (m[a.code] || 0) || ix.get(a.code) - ix.get(b.code)); }
+function langCard(n){ const L = lorder(); getLearners(true);   // fixed order = langs.js (RYU 2026-11-28); online = most learners first (RYU 2026-12-03)
   return `<div class="lcard langs" id="ilangs"><div class="sh">${n ? `<span class="n">${n}</span>` : ""}<div><h2>배울 언어 고르기</h2><p>언어마다 진도와 설정이 따로 저장돼요.</p></div></div>
   ${L.length >= 15 ? `<input class="lq" type="search" placeholder="언어 찾기 (예: 태국어)" aria-label="언어 찾기">` : ""}
   <div class="llist${L.length > 14 ? " dense" : ""}" role="radiogroup" aria-label="배울 언어">${L.map(l => { const on = !WORLD && l.code === SWL.cur;
