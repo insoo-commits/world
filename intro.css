@@ -564,3 +564,9 @@ html.introfade #intro{animation:swfade .45s ease-out both}
    Rows a little lower so the two cards end together without empty space in the setup card (space-between still spreads the rows). */
 #intro.T .duo>.langs .llist{gap:4px}
 #intro.T .duo>.langs .lrow{min-height:36px;padding-block:2px}
+
+/* v1.46.1 (RYU 2026-12-03): phone language list as dense as PC/iPad now that there are 13 languages — rows 52 → 44px, smaller gaps. */
+#intro.P .langs .llist{gap:5px}
+#intro.P .lrow{min-height:44px;padding-block:3px}
+#intro.P .lnm{line-height:1.2}
+#intro.P .lrow[data-lang="id"] .lnat{letter-spacing:-.03em;font-size:.86em;white-space:nowrap}
