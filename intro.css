@@ -665,3 +665,7 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro .tband{background:color-mix(in srgb,var(--deep) 55%,transparent)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid rgba(255,255,255,.14)}
 /* v1.50.0 G2 (RYU 2026-12-03): greeting pill removed; the title starts the hero copy */
 #intro .hero .copy>h1:first-child{margin-top:0}
+
+/* v1.50.1 O (RYU 2026-12-03): on phones the first card rises onto the photo's bottom, like PC / portrait */
+#intro.P .hero{padding-bottom:52px!important}
+#intro.P .hero+.sec{margin-top:-40px!important;position:relative;z-index:2}
