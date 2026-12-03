@@ -242,7 +242,7 @@ html.tab .bandpic{flex-basis:360px!important}
 #app #controls #kbinfo label,#app #controls .kbbtn,#app #controls #bact .speak.all:not(.act){background:var(--sheet)!important}
 #app #view{border-top:0!important}
 @media (max-width:600px){#app #controls{margin:2px 8px 4px!important;padding:10px 8px!important;border-radius:12px!important}}
-</style><link rel="stylesheet" href="intro.css?v=1.34.1"><script>document.documentElement.classList.add("pre")</script><script>/* RYU 2026-11-28: the intro opens after the pack and app.js load; until then show only its colour (no flash of the app page underneath). intro.js removes introwait. */(function(){try{var st=sessionStorage.getItem("pl-intro"),d=document.documentElement;if(st==="open"||(location.hash.length<=1&&st!=="closed")){d.classList.add("introwait");/* RYU 2026-12-01: after a language change the wait screen (langs.js waitHTML) in its own background, light or dark */var wb=sessionStorage.getItem("sw-fade")&&sessionStorage.getItem("sw-wbg");if(wb)d.classList.add("swwait");d.style.setProperty("--introwait",wb||(localStorage.getItem("speakworld-lang")?(localStorage.getItem("speakworld-lang-wait")||"#3A1C08"):"#0A1F33"));setTimeout(function(){d.classList.remove("introwait")},12000)}}catch(e){}})()</script><style>html.introwait,html.introwait body{background:var(--introwait,#0A1F33)!important}html.introwait body>*:not(#intro):not(#boot):not(#swlaunch){visibility:hidden!important}html.swwait #boot:not(.sww){visibility:hidden}
+</style><link rel="stylesheet" href="intro.css?v=1.35.0"><script>document.documentElement.classList.add("pre")</script><script>/* RYU 2026-11-28: the intro opens after the pack and app.js load; until then show only its colour (no flash of the app page underneath). intro.js removes introwait. */(function(){try{var st=sessionStorage.getItem("pl-intro"),d=document.documentElement;if(st==="open"||(location.hash.length<=1&&st!=="closed")){d.classList.add("introwait");/* RYU 2026-12-01: after a language change the wait screen (langs.js waitHTML) in its own background, light or dark */var wb=sessionStorage.getItem("sw-fade")&&sessionStorage.getItem("sw-wbg");if(wb)d.classList.add("swwait");d.style.setProperty("--introwait",wb||(localStorage.getItem("speakworld-lang")?(localStorage.getItem("speakworld-lang-wait")||"#3A1C08"):"#0A1F33"));setTimeout(function(){d.classList.remove("introwait")},12000)}}catch(e){}})()</script><style>html.introwait,html.introwait body{background:var(--introwait,#0A1F33)!important}html.introwait body>*:not(#intro):not(#boot):not(#swlaunch){visibility:hidden!important}html.swwait #boot:not(.sww){visibility:hidden}
 /* RYU 2026-12-01: the language-change wait screen (langs.js waitHTML; #boot after the restart, a cover on the old page before it) */
 .sww{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;color:#fff;font:500 15px "IBM Plex Sans KR",-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
   background:radial-gradient(60% 45% at 50% 40%,color-mix(in srgb,var(--wc) 75%,transparent),transparent 72%),radial-gradient(55% 35% at 90% 100%,color-mix(in srgb,var(--wc) 50%,transparent),transparent 70%),radial-gradient(45% 30% at 0% 0%,color-mix(in srgb,var(--wc) 40%,transparent),transparent 70%),var(--wd)}
@@ -1598,6 +1598,152 @@ html.tab #app .info.hdeco .hhd h2{font-size:26.4px}html.tab #app .info.hdeco .hh
    and "when to use" texts were 9–13px; the intro sections now take the intro's own size */
 #intro .sec{font-size:inherit;letter-spacing:normal}
 #intro.P .lnat{font-size:.88em;white-space:normal;overflow:visible;text-overflow:clip}   /* a long name ("Bahasa Indonesia") takes two lines instead of being cut */
+/* v1.35.0 RYU 2026-12-03 (B안, "전문성 있고 컴팩트하게"): lesson head (#band) + settings bar (#controls) = one card #lhead.lh (app.js v1.35.0).
+   Picture = thumbnail in the title row, intro under the title, tips in one bordered strip (cell width follows text length), settings = card footer.
+   Replaces the v1.7.0 accent strip, v1.18.0 / v1.22.0 separate pale boxes. Mockups /mnt/project-files/speakworld/lesson-first-mockup/ */
+/* ===== 시안 A: 한 장 카드 ===== */
+html #app .lh{margin:6px 20px 10px;background:var(--sheet);border:1px solid color-mix(in srgb,var(--accent) 14%,var(--line));border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 18px -10px color-mix(in srgb,var(--accent) 35%,transparent)}
+html #app .lh #band{margin:0!important;padding:0!important;background:none!important;border:0!important}
+html #app .lh #band .brow.bh{background:none!important;box-shadow:none!important;border-radius:0!important;padding:14px 18px 12px!important;border-bottom:1px solid var(--line)!important;gap:12px!important}
+html #app .lh #band .bh-no{font:600 11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace!important;color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 10%,var(--sheet))!important;border:0!important;border-radius:6px!important;padding:5px 7px!important;letter-spacing:.02em}
+html #app .lh #band .bh-tt b{font-size:18px!important;letter-spacing:-.01em}
+html #app .lh #band .bh-tt .lo{font-size:15px!important;font-weight:500!important;color:var(--accent)!important}
+html #app .lh #band .bh-pick{gap:6px!important;font-size:12.5px!important;font-weight:600;color:var(--muted)!important;background:none!important;border:1px solid var(--line)!important;border-radius:8px!important;padding:6px 10px!important}
+html #app .lh #band .bh-pick svg{color:var(--muted)}html #app .lh #band .bh-pick i{color:var(--muted)!important;font-size:11px}
+html #app .lh #band .bandrow{background:none!important;border:0!important;border-radius:0!important;padding:16px 18px!important;gap:18px!important;margin:0!important;align-items:flex-start!important}
+html #app .lh #band .bandpic{flex:0 0 184px!important;max-width:184px!important;display:block!important}
+html #app .lh #band .bandpic svg{width:100%!important;height:auto!important;aspect-ratio:4/3;max-height:none!important;border-radius:10px!important;object-fit:cover}
+html #app .lh #band .bandtxt{justify-content:flex-start!important;gap:0}
+html #app .lh #band .bintro{font-size:15px!important;line-height:1.6!important;color:var(--ink)!important;margin:0 0 12px!important;font-weight:500}
+html #app .lh #band .bandtxt .box{display:grid!important;grid-template-columns:1fr 1fr!important;gap:0 22px!important;margin:0!important;border-top:1px solid var(--line)!important}
+html #app .lh #band .box p.bl{position:relative;background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:8px 0 8px 22px!important;font-size:13.5px!important;line-height:1.55!important;color:var(--ink2,var(--ink))!important;margin:0!important}
+html #app .lh #band .box p.bl::before{content:attr(data-n)!important;display:block!important;position:absolute;left:0;top:10px;width:15px;height:15px;border-radius:4px;background:color-mix(in srgb,var(--accent) 12%,var(--sheet));color:var(--accent);font:700 10px/15px var(--display,system-ui);text-align:center}
+/* controls = card footer */
+html #app .lh #controls{margin:0!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:color-mix(in srgb,var(--accent) 4%,var(--sheet))!important;padding:10px 14px!important;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important;justify-content:flex-start!important}
+html #app .lh #controls>.seg{order:1!important;background:color-mix(in srgb,var(--accent) 9%,var(--sheet))!important;border-radius:9px!important;padding:3px!important;margin:0!important;flex:0 0 auto!important}
+html #app .lh #controls>.seg button{border-radius:7px!important;height:30px!important;font-size:13px!important;padding:0 10px!important;border:0!important}
+html #app .lh #controls>.seg button[aria-pressed=true]{background:var(--sheet)!important;color:var(--accent)!important;box-shadow:0 1px 2px rgba(0,0,0,.12)!important;border:0!important}
+html #app .lh #controls>.seg button[aria-pressed=true] .kc{background:transparent!important;color:var(--accent)!important;border-color:color-mix(in srgb,var(--accent) 40%,transparent)!important}
+html #app .lh #controls .kc{font-size:9.5px!important;min-width:15px!important;height:15px!important;line-height:13px!important;padding:0 3px!important;opacity:.75}
+html #app .lh #controls .opts{order:2!important;margin:0 0 0 auto!important;background:none!important;padding:0!important;gap:6px!important;display:flex!important}
+html #app .lh #controls .opts .olab{display:none!important}
+html #app .lh #controls .bsel.osel,html #app .lh #controls .repw{border-radius:8px!important;height:32px!important}
+html #app .lh #controls .bsel.osel{border:1px solid var(--line)!important;background-color:var(--sheet)!important;font-size:13px!important;color:var(--ink)!important}
+html #app .lh #controls #kbinfo{order:3!important;margin:0!important;flex:0 0 auto!important;gap:6px!important;display:flex!important;align-items:center}
+html #app .lh #controls #kbinfo>span{display:none!important}
+html #app .lh #controls #kbinfo label,html #app .lh #controls .kbbtn{border-radius:8px!important;height:32px!important;border:1px solid var(--line)!important;font-size:12.5px!important;padding:0 9px!important;display:inline-flex!important;align-items:center!important;gap:5px}
+html #app .lh #controls #bact{order:4!important;flex:0 0 auto!important;margin:0 0 0 4px!important;padding:0 0 0 12px!important;border:0!important;border-left:1px solid var(--line)!important;gap:6px!important;width:auto!important;justify-content:flex-end!important}
+html #app .lh #controls #bact .speak.all{height:32px!important;border-radius:8px!important;font-size:13px!important;padding:0 11px!important}
+html #app .lh #controls #bact .speak.all:not([data-chain]){order:1!important;background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important}
+html #app .lh #controls #bact .speak.all:not([data-chain]) span,html #app .lh #controls #bact .speak.all:not([data-chain]) svg{color:#fff!important}
+html #app .lh #controls #bact .speak.all:not([data-chain]) .kc{color:#fff!important;border-color:rgba(255,255,255,.6)!important;background:transparent!important}
+html #app .lh #controls #bact [data-chain]{order:2!important}
+/* iPad / narrower PC: footer may wrap into 2 rows, play buttons right */
+@media (max-width:1180px) and (min-width:601px){html #app .lh #controls{flex-wrap:wrap!important;row-gap:8px!important}html #app .lh #controls #bact{margin-left:auto!important}}
+/* phone */
+@media (max-width:600px){
+ html #app .lh{margin:4px 8px 8px;border-radius:14px}
+ html #app .lh #band .brow.bh{padding:11px 12px 10px!important;gap:9px!important;align-items:center!important}
+ html #app .lh #band .bh-tt{flex-direction:column!important;align-items:flex-start!important;gap:1px!important}
+ html #app .lh #band .bh-tt b{font-size:17px!important}html #app .lh #band .bh-tt .lo{font-size:13.5px!important}
+ html #app .lh #band .bh-pick{padding:7px 9px!important}
+ html #app .lh #band .bandrow{padding:12px!important;gap:12px!important;flex-direction:row!important;flex-wrap:wrap!important}
+ html #app .lh #band .bandpic{flex:0 0 108px!important;max-width:108px!important}
+ html #app .lh #band .bandtxt{flex:1 1 0!important;min-width:0}
+ html #app .lh #band .bintro{font-size:14px!important;line-height:1.55!important;margin:0!important}
+ html #app .lh #band .tiptog{margin-top:8px!important;background:none!important;border:0!important;padding:0!important;font-size:12.5px!important;color:var(--accent)!important;height:auto!important;width:auto!important;font-weight:700}
+ html #app .lh #controls{flex-wrap:wrap!important;padding:10px!important;gap:8px!important}
+ html #app .lh #controls>.seg{flex:1 1 auto!important;order:1!important}
+ html #app .lh #controls>.seg button{flex:1 1 0!important;justify-content:center}
+ html #app .lh #controls .opts{order:2!important;gap:4px!important}
+ html #app .lh #controls .bsel.osel{padding-left:9px!important}
+ html #app .lh #controls #kbinfo{display:none!important}
+ html #app .lh #controls #bact{order:3!important;flex:1 1 100%!important;border:0!important;padding:0!important;margin:0!important;display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}
+ html #app .lh #controls #bact .speak.all{justify-content:center!important;height:36px!important}
+}
+html #app .lh #controls>.seg button[aria-pressed=true] span{color:var(--accent)!important}
+html #app .lh #band{gap:0!important}html #app .lh #band>*{margin-top:0!important}
+html #app .lh #band .brow.bh{padding:11px 16px!important}
+html #app .lh #band .bandrow{padding:14px 16px 14px!important}
+@media (min-width:601px){html #app .lh #band .tiptog{display:none!important}}
+@media (max-width:600px){
+ html #app .lh #band .bandtxt .box{grid-template-columns:1fr!important;flex-basis:100%}
+ html #app .lh #band:not(.tipopen) .bandtxt .box{display:none!important}
+ html #app .lh #band .tiptog{position:static!important;display:inline-flex!important;gap:4px}
+}
+@media (max-width:600px){html #app .lh #band .bandrow>.box{flex:1 1 100%!important;border-top:1px solid var(--line)!important;margin:0!important}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #app .lh #controls #bact .speak.all:not([data-chain]) :is(span,svg){color:var(--sheet)!important}}
+:root[data-theme="dark"] #app .lh #controls #bact .speak.all:not([data-chain]) :is(span,svg){color:var(--sheet)!important}
+:root[data-theme="dark"] #app .lh #controls #bact .speak.all:not([data-chain]) .kc{color:var(--sheet)!important;border-color:color-mix(in srgb,var(--sheet) 50%,transparent)!important}
+@media (max-width:600px){
+ html #app .lh #band .bandrow>.tiptog{flex:1 1 100%!important;display:flex!important;justify-content:space-between!important;align-items:center;margin:0!important;padding:10px 0 0!important;border-top:1px solid var(--line)!important;border-radius:0!important;font-size:13px!important;color:var(--ink)!important;font-weight:600}
+ html #app .lh #band .bandrow>.tiptog i{color:var(--accent)}
+ html #app .lh #band .bandrow{row-gap:10px!important}
+ html #app .lh #band .bandrow>.box{border-top:0!important}
+}
+/* ===== 시안 B: 그림을 머리띠 안 작은 그림으로, 팁은 한 줄 3칸 ===== */
+html #app .lh #band .brow.bh{align-items:center!important;padding:14px 16px!important;gap:16px!important;border-bottom:0!important}
+html #app .lh #band .brow.bh .bandpic{flex:0 0 132px!important;max-width:132px!important}
+html #app .lh #band .bhcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+html #app .lh #band .bhtop{display:flex;align-items:center;gap:10px}
+html #app .lh #band .bhcol .bintro{margin:0!important;font-size:14.5px!important;font-weight:400!important;color:var(--muted)!important;line-height:1.55!important}
+html #app .lh #band .brow.bh{align-items:flex-start!important}html #app .lh #band .bh-pick{align-self:flex-start}
+html #app .lh #band .bandrow{padding:0 16px 14px!important}
+html #app .lh #band .bandrow .bandtxt{width:100%}
+html #app .lh #band .bandtxt .box{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;border:1px solid var(--line)!important;border-radius:10px;background:color-mix(in srgb,var(--accent) 3%,var(--sheet))!important}
+html #app .lh #band .box p.bl{grid-column:auto!important;border:0!important;border-left:1px solid var(--line)!important;padding:10px 12px 10px 34px!important;font-size:13px!important}
+html #app .lh #band .box p.bl:first-child{border-left:0!important}
+html #app .lh #band .box p.bl::before{left:12px;top:12px}
+@media (max-width:900px) and (min-width:601px){html #app .lh #band .bandtxt .box{grid-template-columns:1fr!important}html #app .lh #band .box p.bl{border-left:0!important;border-top:1px solid var(--line)!important}html #app .lh #band .box p.bl:first-child{border-top:0!important}}
+@media (max-width:600px){
+ html #app .lh #band .brow.bh{padding:12px!important;gap:12px!important;flex-wrap:wrap!important}
+ html #app .lh #band .brow.bh .bandpic{flex:0 0 76px!important;max-width:76px!important}
+ html #app .lh #band .brow.bh .bandpic svg{aspect-ratio:1/1!important}
+ html #app .lh #band .bhtop .bh-no{display:none}
+ html #app .lh #band .bhcol .bintro{font-size:13px!important}
+ html #app .lh #band .bandrow{padding:0 12px 12px!important}
+ html #app .lh #band .bandtxt .box{grid-template-columns:1fr!important}
+ html #app .lh #band .box p.bl{border-left:0!important;border-top:1px solid var(--line)!important}html #app .lh #band .box p.bl:first-child{border-top:0!important}
+}
+html #app .lh #band .brow.bh .bandpic{flex:0 0 120px!important;max-width:120px!important}
+html #app .lh #band .brow.bh .bandpic svg{aspect-ratio:3/2!important}
+html #app .lh #band .bhcol{align-self:center}
+@media (max-width:600px){html #app .lh #band .bandrow>.tiptog{width:100%}html #app .lh #band .bandrow{flex-direction:column!important}html #app .lh #band .brow.bh .bandpic{flex-basis:76px!important;max-width:76px!important}html #app .lh #band .brow.bh .bandpic svg{aspect-ratio:1/1!important}html #app .lh #band .bhcol{align-self:flex-start}}
+@media (max-width:600px){html #app .lh #band .bandrow{display:flex!important;flex-wrap:wrap!important;grid-template-columns:none!important}html #app .lh #band .bandrow>.tiptog,html #app .lh #band .bandrow>.box{flex:1 1 100%!important;width:100%!important;max-width:none!important;grid-column:1/-1!important}html #app .lh #band .bandrow>.box{background:none!important;padding:0!important;border-radius:0!important}}
+@media (max-width:1180px) and (min-width:601px){html #app .lh #controls{flex-wrap:nowrap!important}html #app .lh #controls .kc{display:none!important}html #app .lh #controls>.seg button{padding:0 9px!important}html #app .lh #controls #bact{margin-left:0!important;padding-left:8px!important}html #app .lh #controls .opts{gap:4px!important}}
+@media (max-width:960px) and (min-width:601px){html #app .lh #controls{flex-wrap:wrap!important}html #app .lh #controls #bact{margin-left:auto!important;border-left:0!important}}
+@media (max-width:600px){html #app .lh #band .brow.bh{align-items:center!important;row-gap:10px!important}html #app .lh #band .brow.bh>.bintro{flex:1 1 100%!important;margin:0!important;font-size:13.5px!important;color:var(--muted)!important;line-height:1.55!important}
+html #app .lh #band .brow.bh .bandpic{flex-basis:60px!important;max-width:60px!important}html #app .lh #band .bhcol{align-self:center}html #app .lh #band .bh-pick{align-self:center}}
+@media (max-width:600px){html #app .lh #band .bh-pick svg{display:none}html #app .lh #band .bh-pick{padding:6px 9px!important}}
+/* B: columns follow the tip count — 1 = full width, 2 = halves, 3 = thirds, 4 = 2×2 */
+@media (min-width:901px){
+ html #app .lh #band .bandtxt .box:has(>p.bl:only-child){grid-template-columns:1fr!important}
+ html #app .lh #band .bandtxt .box:has(>p.bl:nth-child(2):last-child),html #app .lh #band .bandtxt .box:has(>p.bl:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html #app .lh #band .bandtxt .box:has(>p.bl:nth-child(4):last-child)>p.bl:nth-child(n+3){border-top:1px solid var(--line)!important}
+ html #app .lh #band .bandtxt .box:has(>p.bl:nth-child(4):last-child)>p.bl:nth-child(3){border-left:0!important}
+}
+html #app .lh #band .bandtxt .box:not(:has(p.bl)){display:none!important}
+html #app .lh #band .box p.bl.ex .bk{margin-bottom:6px}
+/* tips: one strip, each tip as wide as its text needs (flex-grow = text length) so the cells end at about the same height; 4 tips = 2 rows */
+@media (min-width:901px){
+ html #app .lh #band .bandtxt .box{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;grid-template-columns:none!important}
+ html #app .lh #band .box p.bl{flex:var(--g,1) 1 0!important;min-width:22%!important;box-sizing:border-box}
+ html #app .lh #band .bandtxt .box:has(>p.bl:nth-child(4):last-child)>p.bl{min-width:34%!important}
+}
+html #app .lh #band .box p.bl{line-height:1.45!important}
+/* keyboard key hints off in the settings bar (the keyboard button lists the keys) */
+html #app .lh #controls .kc{display:none!important}
+
+/* iPad (html.tab): keep the iPad text sizes (intro 18.5px, tips 17px, title 22px) and the tips strip side by side from 601px */
+html.tab #app .lh #band .bh-tt b{font-size:22px!important}html.tab #app .lh #band .bh-tt .lo{font-size:20px!important}
+html.tab #app .lh #band .bintro{font-size:18.5px!important}html.tab #app .lh #band .box p.bl{font-size:17px!important}
+html.tab #app .lh #band .bh-no,html.tab #app .lh #band .bh-pick{font-size:15px!important}html.tab #app .lh #band .brow.bh .bandpic{flex-basis:150px!important;max-width:150px!important}
+@media (min-width:601px) and (max-width:900px){
+ html #app .lh #band .bandtxt .box{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important}
+ html #app .lh #band .box p.bl{flex:var(--g,1) 1 0!important;min-width:30%!important;box-sizing:border-box;border-top:0!important;border-left:1px solid var(--line)!important}
+ html #app .lh #band .box p.bl:first-child{border-left:0!important}
+ html #app .lh #band .bandtxt .box:has(>p.bl:nth-child(4):last-child)>p.bl{min-width:40%!important}
+}
 </style></head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
    this screen (img/splash, tools/splash.js, light or dark by the device). The page takes it over with the same screen and keeps it
@@ -1632,7 +1778,7 @@ var iv=setInterval(function(){var n=Date.now()-t0;if(n>=1200&&!R.classList.conta
   </div>
   <div class="stick" id="stick" hidden><div class="stin"><div class="strow"><b>SpeakWorld</b><span id="stickT"></span><button type="button" id="stickQ" aria-label="검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></div><nav class="groups" id="stickG" aria-label="대분류"></nav></div></div>
   <section class="sheet" id="sheet">
-    <div class="band" id="band"></div>
+    <div id="lhead"><div class="band" id="band"></div>
     <div class="controls" id="controls">
       <div class="seg" role="group" aria-label="학습 방식">
         <button id="m-dlg" data-mode="dlg"><span class="sl">문장</span><span class="ll">예문보기</span><kbd class="kc">S</kbd></button>
@@ -1643,17 +1789,17 @@ var iv=setInterval(function(){var n=Date.now()-t0;if(n>=1200&&!R.classList.conta
       <span class="ll olab">배속<kbd class="kc">±</kbd></span><select id="rateSel" class="bsel osel" aria-label="재생 속도"><option value="0.7">x 0.7</option><option value="0.8">x 0.8</option><option value="0.9">x 0.9</option><option value="1">x 1.0</option><option value="1.1">x 1.1</option><option value="1.2">x 1.2</option><option value="1.3">x 1.3</option><option value="1.4">x 1.4</option><option value="1.5">x 1.5</option><option value="1.6">x 1.6</option><option value="1.7">x 1.7</option><option value="1.8">x 1.8</option><option value="1.9">x 1.9</option><option value="2">x 2.0</option></select></span>
       <div class="bact" id="bact"></div>
       <div class="kbinfo" id="kbinfo"><span><kbd class="kc">Space</kbd>일시정지/재개</span><span><kbd class="kc">Esc</kbd>재생 정지</span><span><kbd class="kc">←</kbd>이전 문장</span><span><kbd class="kc">→</kbd>다음 문장</span><label class="kok"><input type="checkbox" id="koChk" checked><kbd class="kc">K</kbd>한국어 음성</label></div>
-    </div>
+    </div></div>
     <div class="body" id="view"></div>
   </section>
   <div class="player" id="player" hidden><span class="t" id="pt"></span><button id="ppause" aria-label="일시정지"><span class="pm">❙❙</span><span class="bt"> 일시정지</span></button><button id="pstop" class="pcancel" aria-label="취소"><span class="pm">■</span><span class="bt"> 취소</span></button></div>
-  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-02 v1.34.1 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
+  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-03 v1.35.0 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
 </div>
 
 
 
 <script>/* v4.32 RYU (= PhasaKAO v2.97): if the app has not started after 12 s (30 s on the first visit, app.js is 4.6 MB) or app.js failed, reload once by itself, then offer a button */(function(){var K="pl-reload",done=false;function fail(){if(done||!document.getElementById("boot"))return;done=true;var n=0;try{n=+sessionStorage.getItem(K)||0}catch(e){}if(n<1){try{sessionStorage.setItem(K,n+1)}catch(e){}location.reload();return}var b=document.getElementById("boot");if(b)b.innerHTML='<span>불러오지 못했어요. 인터넷 연결을 확인해 주세요.</span><button type="button" onclick="try{sessionStorage.removeItem(&quot;pl-reload&quot;)}catch(e){}location.reload()" style="font:inherit;padding:6px 14px;border-radius:999px;border:0;background:#fff;color:#222;cursor:pointer">다시 시도</button>'}window.PL_BOOTFAIL=fail;var first=!(navigator.serviceWorker&&navigator.serviceWorker.controller);setTimeout(fail,first?30000:12000);var iv=setInterval(function(){if(!document.getElementById("boot")){clearInterval(iv);try{sessionStorage.removeItem(K)}catch(e){}}},1000)})()</script>
-<script src="langs.js?v=1.34.1"></script>
-<script>/* load data only after the first screen is painted (iPhone waited for 2 MB of data before showing anything) */(function(){/* SpeakWorld: the language comes from langs.js (address #th/… > last used > first ready; changed on the intro page); then its pack lang/<code>/ loads */var VQ="?v=1.34.1",AV="app.js"+VQ,SWL=window.SWL,LC,LP,LD;function start(c){LC=c;LP=SWL.get(c).store;LD="lang/"+c+"/";window.LANGCODE=c;document.documentElement.classList.add("L-"+c);/* the language colour for the main page (RYU 2026-11-28; Lao keeps the original) */try{var CL=SWL.get(c).c;if(CL&&c!=="lo"){document.documentElement.style.setProperty("--lc",CL);document.documentElement.classList.add("lc")}}catch(e){}/* v1.0.10 RYU: the loading pill and the phone's top bar in the language's colour (Lao keeps its brown, the world screen navy) */try{var BC=c==="lo"?"#8a5a12":(SWL.picked?SWL.get(c).c:"#0A1F33"),bt=document.getElementById("boot"),tm=document.querySelector('meta[name="theme-color"]');if(bt)bt.style.background=BC;if(tm)tm.setAttribute("content",BC)}catch(e){}/* RYU 2026-12-01: after a language change #boot becomes the wait screen (langs.js waitHTML), the message in the middle; intro.js fades it out */try{if(SWL.picked&&SWL.waitHTML&&sessionStorage.getItem("sw-fade")){var bw=document.getElementById("boot"),dk=SWL.waitDark(c);if(bw){bw.className="sww"+(dk?" dk":"");bw.style.cssText="--wc:"+SWL.get(c).c+";--wd:"+SWL.deep(c);bw.innerHTML=SWL.waitHTML(c)}var tm2=document.querySelector('meta[name="theme-color"]');if(tm2)tm2.setAttribute("content",dk?SWL.deep(c):SWL.get(c).c)}}catch(e){}/* html.L-<code>: CSS for one language (Khmer line heights) *//* the language's own title, banner, font and search hint (langs.js), before the first paint */try{var LL=SWL.get(c),R=document.documentElement,qe=function(x){return document.querySelector(x)};if(LL.fl)R.style.setProperty("--flang",LL.fl);if(LL.hd){R.style.setProperty("--hd-dark","url("+LL.hd+"header.svg)");R.style.setProperty("--hd-light","url("+LL.hd+"header-day.svg)")}if(LL.title&&qe("h1.lotitle .lo"))qe("h1.lotitle .lo").textContent=LL.title;if(qe("#hdsub"))qe("#hdsub").textContent=LL.ko+", 주제별로 공부하기";if(LL.ph&&qe("#q"))qe("#q").placeholder=LL.ph}catch(e){}/* v14.13: show the last screen at once from the saved snapshot; app.js re-renders the same thing when it arrives */try{var sn=JSON.parse(localStorage.getItem(LP+"snap")||"null"),se=JSON.parse(localStorage.getItem(LP+"sel")||"null"),ap=document.getElementById("app");if(sn&&se&&sn.v===AV&&sn.h&&(location.hash.length<2||location.hash==="#"+((se.bun||{})[se.sub]||"")||location.hash==="#"+LC+"/"+((se.bun||{})[se.sub]||""))&&sn.sig===[se.part,se.sub,(se.bun||{})[se.sub]||"",se.mode||"dlg",innerWidth].join("|")){sn.h.forEach(function(x){document.getElementById(x[0]).innerHTML=x[1]});ap.className=sn.c;ap.setAttribute("data-g",sn.g);document.documentElement.classList.remove("pre");[["groups",'[aria-pressed="true"]'],["subs",'[aria-selected="true"]']].forEach(function(q){var c=document.getElementById(q[0]),e=c&&c.querySelector(q[1]);if(!e)return;var l=e.offsetLeft-(e.offsetParent===c?0:c.offsetLeft),r=l+e.offsetWidth;if(l-28<c.scrollLeft)c.scrollLeft=Math.max(0,l-28);else if(r+28>c.scrollLeft+c.clientWidth)c.scrollLeft=r+28-c.clientWidth})}}catch(e){}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",later);else later()}/* the pack, then the app: downloaded side by side, run in this order (async=false) */function go(){/* RYU 2026-11-29: the pack files carry their own content version (window.SWH, written into langs.js by tools/cf-build.js), so a new app version does not download the pack again and the service worker serves it from the phone at once; without it (local test) the app version */var hv=function(f,d){var h=window.SWH&&window.SWH[LC+"/"+f];return h?"?v="+h:d};[[LD+"config.js"+hv("config.js",VQ),1],[LD+"audio/index.js"+hv("audio/index.js",""),0],[LD+"data.js"+hv("data.js",VQ),1],[LD+"lang.js"+hv("lang.js",VQ),1],[AV,1],["intro.js"+VQ,0]].forEach(function(f){var s=document.createElement("script");s.src=f[0];s.async=false;if(f[1])s.onerror=function(){window.PL_BOOTFAIL&&window.PL_BOOTFAIL()};document.body.appendChild(s)})}function later(){requestAnimationFrame(function(){setTimeout(go,60)})}start(SWL.cur)})()</script>
+<script src="langs.js?v=1.35.0"></script>
+<script>/* load data only after the first screen is painted (iPhone waited for 2 MB of data before showing anything) */(function(){/* SpeakWorld: the language comes from langs.js (address #th/… > last used > first ready; changed on the intro page); then its pack lang/<code>/ loads */var VQ="?v=1.35.0",AV="app.js"+VQ,SWL=window.SWL,LC,LP,LD;function start(c){LC=c;LP=SWL.get(c).store;LD="lang/"+c+"/";window.LANGCODE=c;document.documentElement.classList.add("L-"+c);/* the language colour for the main page (RYU 2026-11-28; Lao keeps the original) */try{var CL=SWL.get(c).c;if(CL&&c!=="lo"){document.documentElement.style.setProperty("--lc",CL);document.documentElement.classList.add("lc")}}catch(e){}/* v1.0.10 RYU: the loading pill and the phone's top bar in the language's colour (Lao keeps its brown, the world screen navy) */try{var BC=c==="lo"?"#8a5a12":(SWL.picked?SWL.get(c).c:"#0A1F33"),bt=document.getElementById("boot"),tm=document.querySelector('meta[name="theme-color"]');if(bt)bt.style.background=BC;if(tm)tm.setAttribute("content",BC)}catch(e){}/* RYU 2026-12-01: after a language change #boot becomes the wait screen (langs.js waitHTML), the message in the middle; intro.js fades it out */try{if(SWL.picked&&SWL.waitHTML&&sessionStorage.getItem("sw-fade")){var bw=document.getElementById("boot"),dk=SWL.waitDark(c);if(bw){bw.className="sww"+(dk?" dk":"");bw.style.cssText="--wc:"+SWL.get(c).c+";--wd:"+SWL.deep(c);bw.innerHTML=SWL.waitHTML(c)}var tm2=document.querySelector('meta[name="theme-color"]');if(tm2)tm2.setAttribute("content",dk?SWL.deep(c):SWL.get(c).c)}}catch(e){}/* html.L-<code>: CSS for one language (Khmer line heights) *//* the language's own title, banner, font and search hint (langs.js), before the first paint */try{var LL=SWL.get(c),R=document.documentElement,qe=function(x){return document.querySelector(x)};if(LL.fl)R.style.setProperty("--flang",LL.fl);if(LL.hd){R.style.setProperty("--hd-dark","url("+LL.hd+"header.svg)");R.style.setProperty("--hd-light","url("+LL.hd+"header-day.svg)")}if(LL.title&&qe("h1.lotitle .lo"))qe("h1.lotitle .lo").textContent=LL.title;if(qe("#hdsub"))qe("#hdsub").textContent=LL.ko+", 주제별로 공부하기";if(LL.ph&&qe("#q"))qe("#q").placeholder=LL.ph}catch(e){}/* v14.13: show the last screen at once from the saved snapshot; app.js re-renders the same thing when it arrives */try{var sn=JSON.parse(localStorage.getItem(LP+"snap")||"null"),se=JSON.parse(localStorage.getItem(LP+"sel")||"null"),ap=document.getElementById("app");if(sn&&se&&sn.v===AV&&sn.h&&(location.hash.length<2||location.hash==="#"+((se.bun||{})[se.sub]||"")||location.hash==="#"+LC+"/"+((se.bun||{})[se.sub]||""))&&sn.sig===[se.part,se.sub,(se.bun||{})[se.sub]||"",se.mode||"dlg",innerWidth].join("|")){sn.h.forEach(function(x){document.getElementById(x[0]).innerHTML=x[1]});ap.className=sn.c;ap.setAttribute("data-g",sn.g);document.documentElement.classList.remove("pre");[["groups",'[aria-pressed="true"]'],["subs",'[aria-selected="true"]']].forEach(function(q){var c=document.getElementById(q[0]),e=c&&c.querySelector(q[1]);if(!e)return;var l=e.offsetLeft-(e.offsetParent===c?0:c.offsetLeft),r=l+e.offsetWidth;if(l-28<c.scrollLeft)c.scrollLeft=Math.max(0,l-28);else if(r+28>c.scrollLeft+c.clientWidth)c.scrollLeft=r+28-c.clientWidth})}}catch(e){}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",later);else later()}/* the pack, then the app: downloaded side by side, run in this order (async=false) */function go(){/* RYU 2026-11-29: the pack files carry their own content version (window.SWH, written into langs.js by tools/cf-build.js), so a new app version does not download the pack again and the service worker serves it from the phone at once; without it (local test) the app version */var hv=function(f,d){var h=window.SWH&&window.SWH[LC+"/"+f];return h?"?v="+h:d};[[LD+"config.js"+hv("config.js",VQ),1],[LD+"audio/index.js"+hv("audio/index.js",""),0],[LD+"data.js"+hv("data.js",VQ),1],[LD+"lang.js"+hv("lang.js",VQ),1],[AV,1],["intro.js"+VQ,0]].forEach(function(f){var s=document.createElement("script");s.src=f[0];s.async=false;if(f[1])s.onerror=function(){window.PL_BOOTFAIL&&window.PL_BOOTFAIL()};document.body.appendChild(s)})}function later(){requestAnimationFrame(function(){setTimeout(go,60)})}start(SWL.cur)})()</script>
 <script>/* v1.2.5 RYU 2026-11-30: play row fit, see the CSS above */(function(){var c=document.getElementById("controls"),b=document.getElementById("bact");if(!c||!b||!window.ResizeObserver)return;var busy=0;function fit(){if(busy)return;busy=1;c.classList.remove("two");if(innerWidth>=761){var t=[].slice.call(c.children).filter(function(e){return e.offsetParent&&e.offsetWidth}).map(function(e){return e.offsetTop});if(t.length&&Math.max.apply(null,t)-Math.min.apply(null,t)>8)c.classList.add("two")}busy=0}new ResizeObserver(function(){requestAnimationFrame(fit)}).observe(c.parentNode||c);new MutationObserver(function(){requestAnimationFrame(fit)}).observe(b,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});addEventListener("resize",fit);fit()})()</script>
 </body></html>
