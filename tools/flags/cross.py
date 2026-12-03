@@ -62,6 +62,8 @@ rays = "".join(f'<path d="M122 25 L{122+15*math.cos(math.radians(a-4)):.2f} {25+
 F["rw"] = f'<rect width="150" height="100" fill="#00A1DE"/><rect y="50" width="150" height="25" fill="#FAD201"/><rect y="75" width="150" height="25" fill="#20603D"/><g fill="#E5BE01">{rays}</g><circle cx="122" cy="25" r="8" fill="#00A1DE"/><circle cx="122" cy="25" r="6.4" fill="#E5BE01"/>'
 F["es"] = '<rect width="150" height="100" fill="#0067C6"/><rect y="33" width="150" height="34" fill="#fff"/><circle cx="95" cy="44" r="5" fill="#F5B301"/><path d="M45 67 L62 47 L68 53 L78 40 L90 53 L97 47 L110 67Z" fill="#4E7A1E"/><path d="M74.5 44.5 L78 40 L81.5 44.5 L79.5 46 L78 44 L76.5 46Z" fill="#fff"/>'
 WAVE = "M0 0 Q37.5 -9 75 0 T150 0 V100 Q112.5 109 75 100 T0 100Z"
+# el (v1.43.0): Greece, nine blue and white stripes with a white cross in the blue canton
+F["el"] = '<rect width="150" height="100" fill="#0D5EAF"/><rect y="11.11" width="150" height="11.11" fill="#fff"/><rect y="33.33" width="150" height="11.11" fill="#fff"/><rect y="55.56" width="150" height="11.11" fill="#fff"/><rect y="77.78" width="150" height="11.11" fill="#fff"/><rect width="55.56" height="55.56" fill="#0D5EAF"/><rect y="22.22" width="55.56" height="11.11" fill="#fff"/><rect x="22.22" width="11.11" height="55.56" fill="#fff"/>'
 def flag(code, x, y, ang, w, mirror, cid):
     s = w/150
     body = F[code]
@@ -81,7 +83,7 @@ def cross(code):
              '<circle cx="47" cy="18" r="3" fill="#E3B341"/><circle cx="53" cy="18" r="3" fill="#E3B341"/>')
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs>' + cl1 + cl2 + '</defs>'
             + poles + k + o + '</svg>')
-for c in ["lo", "th", "km", "vi", "id", "ne", "bn", "mn", "sw", "rw", "en", "es"]:
+for c in ["lo", "th", "km", "vi", "id", "ne", "bn", "mn", "sw", "rw", "en", "es", "el"]:
     open(os.path.join(OUT, f"x-{c}.svg"), "w").write(cross(c))
 for c, v in F.items():
     open(os.path.join("/tmp/claude-0/s", f"r-{c}.svg"), "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -10 160 120">{v}</svg>')

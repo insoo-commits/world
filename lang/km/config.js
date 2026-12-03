@@ -27,7 +27,7 @@ window.LANG = {
   frontRd: true,                    /* word cards show the reading on the front too (= KHMER Lang) */
   noteAlways: null,
   swatchB: null,
-  poster: "img/poster.webp?v=12",        /* SpeakWorld poster (all languages) */
+  poster: "img/poster.webp?v=13",        /* SpeakWorld poster (all languages) */
   helpimg: "img/help/km/",          /* help screenshots (tools/help_shots.js km) */
   mascot: '헤드폰을 쓴 말풍선 친구가 크메르어 공부를 함께해요. 안녕, Hello처럼 여러 나라 말로 인사하는 SpeakWorld의 친구예요.',
   intro: {

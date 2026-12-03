@@ -9,7 +9,7 @@ R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 src = open(os.path.join(R, "langs.js"), encoding="utf-8").read()
 text = "".join(re.findall(r'(?:native|tile|greet):"([^"]*)"', src))
 FONTS = [("lao", "lang/lo/lao.woff2"), ("thai", "lang/th/thai.woff2"), ("khmer", "lang/km/khmer.woff2"),
-         ("devanagari", "lang/ne/devanagari.woff2"), ("bengali", "lang/bn/bengali.woff2"), ("cyrillic", "lang/mn/font/cyr.woff2")]
+         ("devanagari", "lang/ne/devanagari.woff2"), ("bengali", "lang/bn/bengali.woff2"), ("cyrillic", "lang/mn/font/cyr.woff2"), ("greek", "lang/el/font/greek.woff2")]
 for name, f in FONTS:
     o = subset.Options(); o.flavor = "woff2"; o.layout_features = ["*"]; o.name_IDs = ["*"]; o.notdef_outline = True
     font = subset.load_font(os.path.join(R, f), o)

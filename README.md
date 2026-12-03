@@ -66,6 +66,13 @@ lang/es/                  스페인어(중미) (옛 앱 없이 SpeakWorld에서 
                           독음 tools/es/rd.js(중미 소리: c·z = ㅅ, ll·y = 이), lang.js는 어간·강세 무시로 낱말 찾기, header*.svg 배너(tools/es/header.js: 화산·호수·안티구아 아치),
                           사진은 img/es/(위키미디어 공용, tools/es/src/pics.txt), 도움말 캡처는 img/help/es/. 언어 목록 맨 끝(아메리카 첫 언어).
 tools/es/                 스페인어 꾸러미: src/(p5a~f 기초회화 … p1 발음구별, p8.html 중미, pics.txt 사진 출처, titles.txt 제목) → node tools/es/build.js → lang/es/data.js.
+lang/el/                  그리스어 (그리스·키프로스 여행·봉사, 2026-12-03, 13번째 언어): data.js는 tools/el/build.js가 tools/el/src/에서 만듦(손으로 고치지 않기),
+                          음성 Edge TTS el-GR Athina(여)·Nestoras(남) + 한국어 SunHi(tools/el/voice.js plan → tools/vi/tts.py → voice.js index),
+                          독음 tools/el/rd.js(κ τ π = ㄲ ㄸ ㅃ, θ ㅆ, δ ㄷ, αι 에, ει οι η υ 이, ου 우, μπ ντ γκ), lang.js는 어간·강세 무시로 낱말 찾기,
+                          글꼴 lang/el/font/greek.woff2("Greek Local", IBM Plex Sans Greek), header*.svg 배너(tools/el/header.js: 신전·에게해·키클라데스 마을),
+                          사진은 img/el/(위키미디어 공용, tools/el/src/pics.txt), 도움말 캡처는 img/help/el/. 언어 목록 맨 끝(유럽 첫 언어).
+tools/el/                 그리스어 꾸러미: src/(p5a~g 기초회화 … p1 발음구별, p8.html 그리스, pics.txt, titles-*.txt 제목, comp-*.txt 낱말 나누기, irr-*.json 불규칙 꼴)
+                          → node tools/el/build.js → lang/el/data.js. 파일 하나 점검: node tools/el/lint.js tools/el/src/p5a.txt (예문 3개, 소개 2줄 길이, 팁 3개 이하).
 tools/lo/                 라오스어 작업 자료(tools/lo/source), 떼어내기 스크립트(split_v452.py, engine_v452.py)
 tools/core/               공용 부품 사본 (kor-app src/core에서 가져옴, 이 앱에서는 따로 고침)
 ```
