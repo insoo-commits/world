@@ -623,3 +623,15 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro.P .tband .brand span{font-size:9px;line-height:11px;margin-top:1px}
 #intro.P .tband .brand img{width:28px;height:28px}
 #intro.P .tband .lpill{height:28px}
+/* RYU 2026-12-03 ("pc 에서도 같은 수준으로"): PC and iPad band as compact as the phone — logo, two tight name lines, menus, language pill
+   and start button all one height (30px), band 6px top/bottom. */
+#intro.D .tband,#intro.T .tband{padding-top:6px;padding-bottom:6px}
+#intro.D .tband .brand,#intro.T .tband .brand{gap:8px}
+#intro.D .tband .brand img,#intro.T .tband .brand img{width:30px;height:30px;border-radius:8px}
+#intro.D .tband .brand b,#intro.T .tband .brand b{font-size:16px;line-height:17px;display:block}
+#intro.D .tband .brand span,#intro.T .tband .brand span{font-size:10px;line-height:12px;margin-top:1px}
+#intro.D .tband .lpill,#intro.T .tband .lpill{height:30px;padding:0 12px;gap:6px;font-size:13px}
+#intro.D .tband .lpill .gl,#intro.T .tband .lpill .gl{width:14px;height:14px}
+#intro.D .tband .nav .nm a{padding:3px 18px;font-size:.84em;line-height:24px}
+#intro.D .tband .nav .btn{height:30px;box-sizing:border-box;padding:0 14px;font-size:.84em;border-radius:9px;box-shadow:none}
+#intro.D .tband .nav .btn svg{width:15px;height:15px}
