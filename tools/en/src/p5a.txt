@@ -32,7 +32,6 @@ e N | Okay, see you next week. | 좋아요, 다음 주에 봐요.
 t • Hello는 언제나 안전한 인사예요. 친한 사이에는 Hi, 아이들에게는 Hi there!처럼 편하게 말해요.
 t • 여자 어른에게는 ma'am(맴), 남자 어른에게는 sir(써)를 붙이면 공손해요. 필리핀과 아프리카에서는 아주 자주 써요.
 t • How are you?는 정말 안부를 묻는 게 아니라 인사예요. 짧게 Fine, thank you. And you?라고 받아요.
-t • 처음 만나면 악수를 많이 해요. 눈을 보고 웃으며 가볍게 잡아요.
 d 그레이스 | Hello, good morning! I'm Grace. | 안녕하세요, 좋은 아침이에요! 저는 그레이스예요.
 d 인수 | Good morning. My name is Insu. Nice to meet you. | 좋은 아침이에요. 제 이름은 인수예요. 만나서 반가워요.
 d 그레이스 | Nice to meet you, too. Where are you from? | 저도 반가워요. 어디에서 오셨어요?
