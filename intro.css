@@ -599,4 +599,16 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro.D .tband .nav .nm a:hover{color:var(--tbc,var(--blue))}
 #intro.D .tband .nav .nr{display:flex;gap:10px;align-items:center;justify-self:end}
 #intro.D .tband .nav .btn{white-space:nowrap;padding:9px 16px}
+/* v1.49.1 RYU 2026-12-03 ("폰에서는 로고와 글씨를 더 작게 … 띠 높이 컴팩트 … 두꺼운 가로선은 얇은 선으로 … 선 아래 공백은 좀 줄여"):
+   1px line instead of 3px everywhere, less room under the band; phone band lower with a smaller logo, name and language pill. */
+#intro .tband{box-shadow:inset 0 -1px 0 var(--tbc,#1F3B63),0 1px 6px rgba(0,0,0,.10);margin-bottom:16px}
+#intro.T .tband{margin-bottom:14px}
+#intro.P .tband{margin-bottom:10px;padding:calc(6px + env(safe-area-inset-top,0px)) 18px 6px;margin-left:-18px;margin-right:-18px}
+#intro.P .tband .brand{gap:8px}
+#intro.P .tband .brand img{width:28px;height:28px;border-radius:8px}
+#intro.P .tband .brand b{font-size:16px}
+#intro.P .tband .brand span{font-size:9.5px;margin-top:2px}
+#intro.P .tband .lpill{height:30px;padding:0 11px;gap:5px;font-size:12.5px}
+#intro.P .tband .lpill .gl{width:14px;height:14px}
 
+#intro.P .hero .tband+.copy{margin-top:4px}
