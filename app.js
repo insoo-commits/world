@@ -230,7 +230,7 @@ window.APPCFG = {
   if (hd) hd.addEventListener("scroll", function(){ if (hd.scrollTop || hd.scrollLeft){ hd.scrollTop = 0; hd.scrollLeft = 0; } }, {passive: true});
   var q = $("stickQ"); if (q) q.addEventListener("click", function(e){ if (C.stop) e.stopPropagation(); window.scrollTo(0, 0); $("q").focus(); });
 })();
-/* core vol v1.0 (from kor-app; copy, do not edit here). Shared by PhasaKAO, JeyCampus, PhasaLAO.
+/* core vol v1.2 (from kor-app; copy, do not edit here). Shared by PhasaKAO, JeyCampus, PhasaLAO.
    Edit only this master, raise the version, then run  node tools/core-copy.js  to copy it to the other apps.
    Per-app values come from window.APPCFG (src/app-config.js, loaded first): APPCFG.vol.sub = the small second label.
    No app names, labels, keys or colours are written here (the slider colour is the app's own CSS). */
@@ -256,7 +256,9 @@ window.APPCFG = {
   function ensureCtx(){
     if (ctx) return ctx;
     try { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
-      ctx = new C(); gain = ctx.createGain(); gain.gain.value = V; gain.connect(ctx.destination); } catch (e) { ctx = null; }
+      ctx = new C(); gain = ctx.createGain(); gain.gain.value = V; gain.connect(ctx.destination);
+      /* v1.2: the iPhone mic, a call or Siri stops Web Audio ("interrupted"); start it again as soon as that ends */
+      ctx.onstatechange = function(){ if (ctx.state !== "running" && !document.hidden) setTimeout(wake, 300); }; } catch (e) { ctx = null; }
     return ctx;
   }
   function wake(){ session(); try { if (ctx && ctx.state !== "running") ctx.resume(); } catch (e) {} }
@@ -279,9 +281,16 @@ window.APPCFG = {
     if (speak0) ss.speak = function(u){ try { if (u && !u._av){ u._av = 1; u.volume = (u.volume == null ? 1 : u.volume) * V; } } catch (e) {} return speak0.apply(ss, arguments); };
   } catch (e) {}
   ["touchend", "click", "keydown"].forEach(function(n){ document.addEventListener(n, wake, true); });
-  document.addEventListener("visibilitychange", function(){ if (!document.hidden) wake(); });
+  /* v1.2 (RYU 2026-12-04, iPhone: after using the mic elsewhere and coming back, the app played on without sound): the mic leaves
+     the phone in record mode, so on coming back the session is set again (auto, then playback) before waking the sound */
+  var away = false;
+  document.addEventListener("visibilitychange", function(){ if (document.hidden){ away = true; return; }
+    if (away){ away = false; try { var as = navigator.audioSession; if (as){ as.type = "auto"; as.type = "playback"; } } catch (e) {} } wake(); });
   window.AVOL = {
     get: function(){ return V; },
+    /* v1.2: ok() = false while the routed sound (level below 100%) is stopped by the system; wake() tries to start it again */
+    ok: function(){ return !ctx || !routed.length || ctx.state === "running"; },
+    wake: function(){ wake(); },
     pct: function(){ return Math.round(V * 100); },
     set: function(v){
       V = Math.max(0, Math.min(1, +v || 0));
@@ -448,6 +457,14 @@ function setPaused(v){if(!P.active)return;P.paused=!!v;
   try{if(hasSS){if(v)speechSynthesis.pause();else speechSynthesis.resume()}}catch(e){}
   try{navigator.mediaSession.playbackState=v?"paused":"playing"}catch(e){}
   const b=document.getElementById("ppause");if(b)pbtn(b,v?"▶ 재개":"❙❙ 일시정지")}
+/* v1.51.1 (RYU 2026-12-04, iPhone: the mic was used while a sentence played; back in the app the player still said playing, but no sound):
+   the system stopped our sound and nothing told the player. Every second while playing: the clip stopped half-way (not ended) or the
+   volume route (core vol) stopped → wake it and play on; if that does not start it within about 2 s, show ▶ 재개 so one tap starts it again. */
+{let bad=0;setInterval(()=>{if(!P.active||P.paused||P.loading||document.hidden||!AEL||!AUD){bad=0;return}
+  const it=P.queue[P.i],a=AEL,stuck=a.paused&&!a.ended&&!!a.src&&!!it&&!it.noAud&&!!keyOf(it),ok=!window.AVOL||!AVOL.ok||AVOL.ok();
+  if(!stuck&&ok){bad=0;return}
+  if(++bad===2){try{if(window.AVOL&&AVOL.wake)AVOL.wake()}catch(e){}if(stuck)try{const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
+  else if(bad>=4){bad=0;setPaused(true)}},1000)}
 /* v4.52 (RYU 2026-11-28): player button = mark + word; phones show only the mark (same bar as PhasaKAO / JeyCampus) */
 function pbtn(b,s){const i=s.indexOf(" ");b.innerHTML='<span class="pm">'+s.slice(0,i)+'</span><span class="bt">'+s.slice(i)+'</span>';b.setAttribute("aria-label",s.slice(i+1))}
 /* audio comes as blobs (fast start on iPhone, avoids slow service-worker range requests); next clips are fetched ahead */
