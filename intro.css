@@ -635,3 +635,12 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro.D .tband .nav .nm a{padding:3px 18px;font-size:.84em;line-height:24px}
 #intro.D .tband .nav .btn{height:30px;box-sizing:border-box;padding:0 14px;font-size:.84em;border-radius:9px;box-shadow:none}
 #intro.D .tband .nav .btn svg{width:15px;height:15px}
+/* RYU 2026-12-03 ("PC버전의 공부 시작하기 버튼을 폰의 알약 형태로"): PC/iPad start buttons = the phone's pill: round ends, dark play dot
+   on the left, yellow kept. Band one 30px high (dot 22px), the one under the language card 48px (dot 34px). */
+#intro:not(.P) .btn.pill{border-radius:999px!important;display:inline-flex;align-items:center;gap:10px;white-space:nowrap;padding:0 22px 0 6px;min-height:48px}
+#intro:not(.P) .btn.pill .bp{width:34px;height:34px;border-radius:50%;background:#1A1400;color:#F2B200;display:grid;place-items:center;padding-left:2px;box-sizing:border-box;flex:none}
+#intro:not(.P) .btn.pill .bp svg{width:13px;height:13px}
+#intro.D .tband .nav .btn.pill{height:30px;min-height:0;padding:0 14px 0 4px;gap:7px;border-radius:999px!important}
+#intro.D .tband .nav .btn.pill .bp{width:22px;height:22px}
+#intro.D .tband .nav .btn.pill .bp svg{width:9px;height:9px}
+#intro .hero .cta .btn,#intro .ctarow .btn{border-radius:999px!important}
