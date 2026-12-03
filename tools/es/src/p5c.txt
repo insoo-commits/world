@@ -52,7 +52,7 @@ d 상인 | Doscientos quetzales. | 200케찰이에요.
 d 인수 | Uy, es caro. ¿Me lo deja en ciento cincuenta? | 아, 비싸네요. 150에 주실래요?
 d 상인 | Ciento setenta, último precio. | 170, 마지막 가격이에요.
 
-@ 1-05-03 | 계산 | 가게나 식당에서 돈을 낼 때 쓰는 말이에요. 작은 가게는 현금(efectivo)만 받는 곳이 많아요. 잔돈을 챙겨 가요. 잔돈을 챙겨 가요.
+@ 1-05-03 | 계산 | 가게나 식당에서 돈을 낼 때 쓰는 말이에요. 작은 가게는 현금(efectivo)만 받는 곳이 많아요. 잔돈을 챙겨 가요. 큰 지폐는 거슬러 주기 어려워해요.
 w pagar | 돈을 내다, 계산하다 | 내다
 e N | ¿Dónde pago? | 어디서 계산해요?
 e N | Yo pago hoy. | 오늘은 제가 낼게요.
