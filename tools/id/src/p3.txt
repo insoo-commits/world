@@ -1,5 +1,5 @@
 # P3 비슷한말
-@ 5-01-01 | '있다' ada · punya · di | ada는 존재, punya는 가지고 있음, di는 '어디에 있다'를 말해요.
+@ 5-01-01 | '있다' ada · punya · di | ada는 존재, punya는 가지고 있음, di는 '어디에 있다'를 말해요. 가게에서 물건이 있는지 물을 때는 ada를 써요. 예문으로 셋을 비교해 보세요.
 w ada | 있다(존재) | 있어요
 e N | Ada air? | 물 있어요?
 e N | Di desa ada sekolah. | 마을에 학교가 있어요.
@@ -15,7 +15,7 @@ e N | Dia masih di kantor. | 그 사람은 아직 회사에 있어요.
 t • '나는 ~가 있다'는 punya, '~에 ~가 있다'는 ada예요: Saya punya HP(저는 휴대전화가 있어요), Ada HP di meja(탁자에 휴대전화가 있어요).
 t • 사람이 어디에 있다고 할 때는 ada 없이 di만 써도 돼요: Budi di rumah(부디는 집에 있어요).
 
-@ 5-01-02 | '원하다·필요하다' mau · perlu · suka | mau는 원하다, perlu는 필요하다, suka는 좋아하다예요.
+@ 5-01-02 | '원하다·필요하다' mau · perlu · suka | mau는 원하다, perlu는 필요하다, suka는 좋아하다예요. 가게와 식당에서 원하는 것을 정확히 말할 때 날마다 쓰는 말이에요.
 w mau | 원하다, ~하려고 하다 | 원해요
 e N | Saya mau air. | 물을 원해요.
 e N | Saya mau tidur. | 자려고 해요.
@@ -31,7 +31,7 @@ e N | Anak-anak suka main. | 아이들은 노는 걸 좋아해요.
 t • 거절할 때 Tidak usah(띠닥 우사, 괜찮아요/안 해도 돼요)도 많이 써요.
 t • suka는 '자주 ~하다'라는 뜻도 있어요: Dia suka terlambat(그 사람은 자주 늦어요).
 
-@ 5-01-03 | '알다' tahu · kenal · mengerti | tahu는 사실을 알다, kenal은 사람·곳을 알다, mengerti는 이해하다예요.
+@ 5-01-03 | '알다' tahu · kenal · mengerti | tahu는 사실을 알다, kenal은 사람·곳을 알다, mengerti는 이해하다예요. 상황에 맞게 골라 쓰고, 못 알아들었을 때는 tidak mengerti라고 해요.
 w tahu | 알다(사실) | 알아요
 e N | Saya tidak tahu. | 몰라요.
 e N | Anda tahu jalannya? | 길 알아요?
@@ -47,7 +47,7 @@ e N | Saya paham sedikit. | 조금 이해해요.
 t • Saya tidak tahu(몰라요)와 Saya tidak mengerti(못 알아들었어요)는 달라요. 말을 못 알아들었을 때는 mengerti를 써요.
 t • 음식 '두부'도 tahu예요. 소리는 같아도 문장을 보면 쉽게 구별돼요.
 
-@ 5-01-04 | '말하다' bilang · bicara · tanya · cerita | bilang은 ~라고 말하다, bicara는 이야기하다, tanya는 묻다, cerita는 이야기해 주다예요.
+@ 5-01-04 | '말하다' bilang · bicara · tanya · cerita | bilang은 ~라고 말하다, bicara는 이야기하다, tanya는 묻다, cerita는 이야기해 주다예요. 예문으로 차이를 익혀요.
 w bilang | ~라고 말하다 · 말로 많이 써요 | 말해요
 e N | Dia bilang besok libur. | 그 사람이 내일 쉰대요.
 e N | Bilang apa? | 뭐라고 했어요?
@@ -63,7 +63,7 @@ e N | Nenek suka bercerita. | 할머니는 이야기하는 걸 좋아하세요.
 t • 인도네시아어로 '어떻게 말해요?'는 Bahasa Indonesianya apa?(인도네시아어로 뭐예요?)라고 물어요.
 t • bicara는 언어를 '할 줄 안다'고 할 때도 써요: Saya bisa bicara sedikit(조금 할 줄 알아요).
 
-@ 5-01-05 | '보다' lihat · nonton · ketemu · cari | lihat은 보다, nonton은 구경하다·시청하다, ketemu는 만나다, cari는 찾아보다예요.
+@ 5-01-05 | '보다' lihat · nonton · ketemu · cari | lihat은 보다, nonton은 구경하다·시청하다, ketemu는 만나다, cari는 찾아보다예요. 예문으로 차이를 익혀요.
 w lihat | 보다 · 글로는 melihat | 봐요
 e N | Lihat ini. | 이것 좀 보세요.
 e N | Saya lihat dia di pasar. | 시장에서 그 사람을 봤어요.
