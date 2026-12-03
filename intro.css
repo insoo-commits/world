@@ -580,3 +580,23 @@ html.introfade #intro{animation:swfade .45s ease-out both}
   box-shadow:0 12px 30px -6px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.4)}
 #intro.P .sticky .btn .bp{width:38px;height:38px;border-radius:50%;background:#1A1400;color:#F2B200;display:grid;place-items:center;padding-left:2px;box-sizing:border-box;flex:none}
 #intro.P .sticky .btn .bp svg{width:14px;height:14px}
+
+/* v1.49.0 RYU 2026-12-03 (chose mockup C, /mnt/project-files/speakworld/intro-band-mockup/): the top of the intro is one full-width band, not
+   loose items over the photo. White sheet (dark sheet in dark mode) like the main page top bar, ink text, 3px line in the language colour
+   (--tbc from intro.js; world screen navy). PC: logo | menus centred with thin dividers | language + start. Phone/iPad: logo | language. */
+#intro .hero{padding-top:0!important}
+#intro .tband{position:relative;z-index:5;box-sizing:border-box;background:var(--ms);box-shadow:inset 0 -3px 0 var(--tbc,#1F3B63),0 2px 10px rgba(0,0,0,.12);margin:0 -64px 22px;padding:12px 64px}
+#intro.T .tband{margin:0 -36px 22px;padding:12px 36px}
+#intro.P .tband{margin:0 -18px 16px;padding:calc(10px + env(safe-area-inset-top,0px)) 18px 10px}
+#intro .tband .brand,#intro .tband .brand *{color:var(--mi);text-shadow:none!important}
+#intro .tband .brand span{opacity:.7}
+#intro .tband .lpill{color:var(--mi);background:none!important;border-color:var(--ml);-webkit-backdrop-filter:none;backdrop-filter:none}
+#intro.P .hero .tband .top,#intro.T .hero .tband .top{margin-bottom:0}
+#intro.D .tband .nav{display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:center}
+#intro.D .tband .nav .nm{display:flex;align-items:center}
+#intro.D .tband .nav .nm a{color:var(--mi);opacity:1;padding:6px 20px;font-weight:600;border-left:1px solid var(--ml)}
+#intro.D .tband .nav .nm a:first-child{border-left:0}
+#intro.D .tband .nav .nm a:hover{color:var(--tbc,var(--blue))}
+#intro.D .tband .nav .nr{display:flex;gap:10px;align-items:center;justify-self:end}
+#intro.D .tband .nav .btn{white-space:nowrap;padding:9px 16px}
+
