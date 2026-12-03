@@ -671,3 +671,16 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro.P .hero+.sec{margin-top:-40px!important;position:relative;z-index:2}
 /* v1.50.2 (RYU 2026-12-03): 설치 방법 (secondary) button shows its edge on the pale page */
 #intro .btn.sec{border:1.5px solid color-mix(in srgb,var(--blue) 42%,transparent)!important}
+/* v1.50.2 RYU 2026-12-03 ("pc 화면은 크니까, 로고와 폰트를 20%만 키우자"): PC band 20% larger — logo 36px, name 19px, menus, language and start 36px */
+#intro.D .tband .brand{gap:10px}
+#intro.D .tband .brand img{width:36px;height:36px;border-radius:10px}
+#intro.D .tband .brand b{font-size:19px;line-height:20px}
+#intro.D .tband .brand span{font-size:12px;line-height:14px}
+#intro.D .tband .nav .nm a{font-size:1em;line-height:29px;padding:3px 22px}
+#intro.D .tband .lpill{height:36px;padding:0 14px;gap:7px;font-size:15.5px}
+#intro.D .tband .lpill .gl{width:17px;height:17px}
+#intro.D .tband .nav .btn.pill{height:36px;padding:0 17px 0 5px;gap:8px;font-size:1em}
+#intro.D .tband .nav .btn.pill .bp{width:26px;height:26px}
+#intro.D .tband .nav .btn.pill .bp svg{width:11px;height:11px}
+@media (max-width:1359px){#intro.D .tband .nav .nm a{padding:3px 13px;font-size:.92em}}
+@media (max-width:1219px){#intro.D .tband .nav .nm a{padding:3px 10px;font-size:.88em}#intro.D .tband .nav .nr{gap:8px}}
