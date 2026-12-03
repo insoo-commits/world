@@ -437,7 +437,7 @@ function chainNext(){const sb=SUBS[S.sub];if(!sb)return stopPlay();const L=PARTS
 function play(items,follow,each,chain){if(!hasTTS||!items.length)return;let busy=false;try{busy=hasSS&&(speechSynthesis.speaking||speechSynthesis.pending)}catch(e){}
   const single=items.length===1&&!items[0].pair,eff=repN(single);
   /* RYU v12.55: Lao → Korean once, then Lao only for the remaining repeats (words and sentences) */
-  const groups=items.map(it=>{/* v2.56 RYU: 짝 문장 비교 = Lao only, left right left right … REP times per pair */if(it&&it.pair)return it.pair.map(x=>({...x}));const ko=it&&!it.ko&&koOf(it.id);if(!ko)return [{...it}];return eff>=2?[{...it},{text:ko,ko:1,id:it.id},{...it}]:[{...it},{text:ko,ko:1,id:it.id}]});
+  const groups=items.map(it=>{/* v2.56 RYU: 짝 문장 비교 = Lao only, left right left right … REP times per pair */if(it&&it.pair)return it.pair.map(x=>({...x}));const ko=it&&!it.ko&&koOf(it.id);if(!ko)return [{...it}];/* v1.51.0 RYU: always Lao, Korean, Lao; the last Lao (tail) is skipped while the count is 1, so a mid-play count change works */return [{...it},{text:ko,ko:1,id:it.id},{...it,tail:1}]});
   const q=[];groups.forEach((g,gi)=>{const gs=q.length,kg=g.length>1&&g[1].ko;g.forEach(x=>{x.rs=kg&&g.length===3?gs+2:gs;x.kg=kg;x.gi=gi;x.gs=gs;x.ge=gs+g.length-1;q.push(x)})});
   /* v2.78 RYU: the Lao-only review pass after 단어공부 묶음 재생 (v2.1) is removed; K turns Korean off instead */
   stopPlay();unlockAud();P.each=each||1;P.single=single;P.eff=eff;P.ng=groups.length;P.k=0;P.follow=!!follow;P.chain=!!chain&&!single;P.queue=q;P.i=0;P.rk=0;P.round=1;P.active=true;const tok=P.token;
@@ -517,7 +517,7 @@ function holdAt(idx){const tok=++P.token;try{aud().pause()}catch(e){}try{if(hasS
   P.paused=false;P._resume=null;P.hold=idx;P.holdInf=false;P.i=idx;P.k=0;holdMark(idx);nextPlay(tok)}
 function releaseHold(){const it=P.queue[P.hold];const tok=++P.token;try{aud().pause()}catch(e){}try{if(hasSS)speechSynthesis.cancel()}catch(e){}
   P.hold=null;holdMark(null);P.paused=false;P._resume=null;P.k=0;P.i=it?it.ge+1:P.i+1;nextPlay(tok)}
-function advQ(){if(P.hold!=null){P.k++;/* v1.3.0 RYU: a tapped line repeats the chosen count, then the list goes on from the next one (Enter = no end) */if(!P.holdInf&&P.k>=repN(true)){const h=P.queue[P.hold];P.hold=null;holdMark(null);P.k=0;P.i=h?h.ge+1:P.i+1;return}P.i=P.hold;return}const it=P.queue[P.i];if(!it){P.i++;return}/* v2.73 Enter released the loop: go on to the next item */if(P.rel){P.rel=0;P.k=0;P.i=it.ge+1;return}if(P.i<it.ge){P.i++;return}
+function advQ(){if(P.hold!=null){P.k++;/* v1.3.0 RYU: a tapped line repeats the chosen count, then the list goes on from the next one (Enter = no end) */if(!P.holdInf&&P.k>=repN(true)){const h=P.queue[P.hold];P.hold=null;holdMark(null);P.k=0;P.i=h?h.ge+1:P.i+1;return}P.i=P.hold;return}const it=P.queue[P.i];if(!it){P.i++;return}/* v2.73 Enter released the loop: go on to the next item */if(P.rel){P.rel=0;P.k=0;P.i=it.ge+1;return}if(P.i<it.ge){const nx=P.queue[P.i+1];if(nx&&nx.tail&&P.eff<2){P.k=0;P.i=it.ge+1;return}P.i++;return}
   if(it.rv){P.k=0;if(it.rvl&&(P.rk||0)<P.eff-1){P.rk=(P.rk||0)+1;P.i=it.rv0}else{if(it.rvl)P.rk=0;P.i++}return}
   if(P.k<(it.kg?P.eff-2:P.eff-1)){P.k++;P.i=it.rs;return}P.k=0;P.i=it.ge+1}
 function nextPlay(tok){
@@ -545,7 +545,7 @@ if(hasSS){try{speechSynthesis.getVoices();speechSynthesis.addEventListener("voic
 loadVoices();
 function setSayKo(v){SAYKO=!!v;store.set(LK+"sayko",SAYKO);const c=document.getElementById("koChk");if(c)c.checked=SAYKO}
 {const c=document.getElementById("koChk");if(c){c.checked=SAYKO;c.addEventListener("change",()=>{setSayKo(c.checked);try{c.blur()}catch(e){}})}}
-$("#repSel").addEventListener("change",e=>{REP=+e.target.value;store.set(LK+"rep",REP);showPlayer()});
+$("#repSel").addEventListener("change",e=>{REP=+e.target.value;store.set(LK+"rep",REP);/* v1.51.0 RYU: a new count works at once while playing, like the speed (the line now playing follows it too) */if(P.active)P.eff=repN(P.single);showPlayer()});
 $("#rateSel").addEventListener("change",e=>{RATE=+e.target.value;store.set(LK+"rate",RATE);try{if(AEL){AEL.playbackRate=RATE}}catch(x){}});
 const koSay=t=>String(t).replace(/[\u2460-\u2473]/g,"").replace(/\s*\([^)]*\)/g,"").replace(/[;·]/g,",").replace(/\s+/g," ").trim()||String(t);
 const koOf=id=>{const m=/^(?:cd|eh)-(.+)-(\d+)$/.exec(id||"");const w=m&&B[m[1]]&&B[m[1]].w[+m[2]];if(w)return w[3];const el=id&&document.getElementById(id),k=el&&el.querySelector(".ko");return k?k.textContent:""};
