@@ -131,12 +131,14 @@ function lrank(){ if (typeof navigator !== "undefined" && navigator.onLine === f
   if (!mine(d, true) || !Array.isArray(d.langs) || !d.langs.length) return null; const m = {}; d.langs.forEach(r => { if (r && r[0]) m[r[0]] = +r[1] || 0; }); return m; }
 function lorder(){ const L = SWL.list.slice(), m = lrank(); if (!m) return L; const ix = new Map(L.map((l, i) => [l.code, i]));
   return L.sort((a, b) => (m[b.code] || 0) - (m[a.code] || 0) || ix.get(a.code) - ix.get(b.code)); }
+/* v1.48.0 RYU 2026-12-03: on PC the Korean name is followed by " · 120명" (learners, small); only when the numbers are known (online), CSS hides it on phone/pad */
+function lcnt(c){ const m = lrank(); return m && m[c] ? `<span class="lcnt"> · ${lfmt(m[c])}명</span>` : ""; }
 function langCard(n){ const L = lorder(); getLearners(true);   // fixed order = langs.js (RYU 2026-11-28); online = most learners first (RYU 2026-12-03)
   return `<div class="lcard langs" id="ilangs"><div class="sh">${n ? `<span class="n">${n}</span>` : ""}<div><h2>배울 언어 고르기</h2><p>언어마다 진도와 설정이 따로 저장돼요.</p></div></div>
   ${L.length >= 15 ? `<input class="lq" type="search" placeholder="언어 찾기 (예: 태국어)" aria-label="언어 찾기">` : ""}
   <div class="llist${L.length > 14 ? " dense" : ""}" role="radiogroup" aria-label="배울 언어">${L.map(l => { const on = !WORLD && l.code === SWL.cur;
     return `<button type="button" class="lrow${on ? " on" : ""}" role="radio" aria-checked="${on}" data-lang="${l.code}" data-q="${esc((l.ko + " " + l.native + " " + l.code).toLowerCase())}" style="--c:${l.c};--s:${l.s}"${l.ready ? "" : " disabled"}>
-     <span class="lcc">${l.code.toUpperCase()}</span><span class="lnm"><span class="lnat" lang="${l.code}" style="font-family:'SW Names',${esc(l.f)},var(--ko)">${esc(l.native)}</span><small>${esc(l.ko)}</small></span>
+     <span class="lcc">${l.code.toUpperCase()}</span><span class="lnm"><span class="lnat" lang="${l.code}" style="font-family:'SW Names',${esc(l.f)},var(--ko)">${esc(l.native)}</span><small>${esc(l.ko)}${lcnt(l.code)}</small></span>
      ${l.ready ? `<span class="ldot" aria-hidden="true">${ICON.check}</span>` : `<span class="lsoon">준비 중</span>`}</button>`; }).join("")}</div></div>`; }
 function free(long){ return `<span class="freepill"><i></i>${x.free}${long ? ` · <span class="lo">${esc((SWL.get(LANG.code) || {}).greet || "")}</span>` : ""}</span>`; }
 function step(n, k, note){ return `<div class="sh">${n ? `<span class="n">${n}</span>` : ""}<div><h2>${esc(x[k])}${LO[k] && !WORLD ? ` <span class="kosub lo">${LO[k]}</span>` : ""}</h2>${note ? `<p>${esc(x[note])}</p>` : ""}</div></div>`; }
