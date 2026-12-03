@@ -684,3 +684,4 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro.D .tband .nav .btn.pill .bp svg{width:11px;height:11px}
 @media (max-width:1359px){#intro.D .tband .nav .nm a{padding:3px 13px;font-size:.92em}}
 @media (max-width:1219px){#intro.D .tband .nav .nm a{padding:3px 10px;font-size:.88em}#intro.D .tband .nav .nr{gap:8px}}
+/* v1.50.3 RYU 2026-12-03: sample row without the right "2회 · ×1.0 들어 보기" text; reading and Korean meaning on their own lines */
