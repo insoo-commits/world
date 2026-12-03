@@ -616,3 +616,10 @@ html.introfade #intro{animation:swfade .45s ease-out both}
    just under the status bar (safe area), so the band does not run into the clock row. */
 #intro.P .tband::before{content:"";position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);height:1px;background:var(--tbc,#1F3B63);pointer-events:none}
 #intro.P .tband{padding-top:calc(7px + env(safe-area-inset-top,0px))}
+/* RYU 2026-12-03 ("speak.. 와 바로쓰는... 줄간격 줄이고 글자크기 줄여서 로고 및 우측 버튼 높이에 맞게 … 띠 높이가 커 보임"):
+   phone name block = logo height (28px): two tight lines, band 5px top/bottom. */
+#intro.P .tband{padding-top:calc(5px + env(safe-area-inset-top,0px));padding-bottom:5px}
+#intro.P .tband .brand b{font-size:14.5px;line-height:15px;display:block}
+#intro.P .tband .brand span{font-size:9px;line-height:11px;margin-top:1px}
+#intro.P .tband .brand img{width:28px;height:28px}
+#intro.P .tband .lpill{height:28px}
