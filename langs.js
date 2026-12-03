@@ -12,7 +12,8 @@ var LANGS = [
   /* not ready yet = "준비 중" in the list; set ready:1 and add title/ph/hd/fl and the numbers once lang/<code>/ exists */
   /* order (RYU 2026-11-28): grouped by kinship, no headings: Lao, Thai, Khmer, Vietnamese, Indonesian, Nepali, Bengali, Mongolian, Swahili, Kinyarwanda. Ready or not, each keeps its place.
      Spanish (2026-11-30, RYU let Claude choose): last, after the African languages, as the first language of the Americas (Central America).
-     English (2026-12-01, RYU let Claude choose): just before Spanish, after the African languages: the shared language of the Philippines, East Africa and South Asia. */
+     English (2026-12-01, RYU let Claude choose): just before Spanish, after the African languages: the shared language of the Philippines, East Africa and South Asia.
+     Greek (2026-12-03, RYU asked for it, Claude chose the place): last, after Spanish, as the first language of Europe. */
   {code:"lo", store:"lao-", ko:"라오스어", native:"ພາສາລາວ", tile:"ລາວ", greet:"ສະບາຍດີ", b:"735", w:"4,506", mb:"209", c:"#8A4A16", s:"#F8EEDF", f:"'Lao Local','Noto Sans Lao Looped','Noto Sans Lao'", ready:1,
     title:"ຮຽນ ພາສາລາວ", ph:"라오스어, 독음, 뜻으로 검색 (예: ໝາກ, 막, 과일)", hd:"", fl:'"Lao Local","Noto Sans Lao Looped","Phetsarath OT","Saysettha OT","Lao UI",sans-serif'},
   {code:"th", store:"tha-", ko:"태국어", native:"ภาษาไทย", tile:"ไทย", greet:"สวัสดี", b:"434", w:"2,302", mb:"225", c:"#8E1F3B", s:"#F6E4E8", f:"'Thai Local','Noto Sans Thai'", ready:1,
@@ -36,7 +37,9 @@ var LANGS = [
   {code:"en", store:"en-", ko:"영어", native:"English", tile:"En", greet:"Hello", b:"121", w:"668", mb:"28", c:"#B02A30", s:"#F7E3E4", f:"var(--display,'Space Grotesk')", ready:1,
     title:"English", ph:"영어, 독음, 뜻으로 검색 (예: water, 워터, 물)", hd:"lang/en/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'},
   {code:"es", store:"es-", ko:"스페인어", native:"Español", tile:"Es", greet:"Hola", b:"113", w:"642", mb:"21", c:"#4E7A1E", s:"#E9F1DE", f:"var(--display,'Space Grotesk')", ready:1,
-    title:"Español", ph:"스페인어, 독음, 뜻으로 검색 (예: agua, 아구아, 물)", hd:"lang/es/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'}
+    title:"Español", ph:"스페인어, 독음, 뜻으로 검색 (예: agua, 아구아, 물)", hd:"lang/es/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'},
+  {code:"el", store:"el-", ko:"그리스어", native:"Ελληνικά", tile:"Ελ", greet:"Γεια σας", b:"122", w:"686", mb:"0", c:"#1F57C3", s:"#E4ECFA", f:"'Greek Local','IBM Plex Sans',var(--display,'Space Grotesk')", ready:1,
+    title:"Ελληνικά", ph:"그리스어, 독음, 뜻으로 검색 (예: νερό, 네로, 물)", hd:"lang/el/", fl:'"Greek Local","IBM Plex Sans KR",system-ui,sans-serif'}
 ];
 var KEY = "speakworld-lang";
 var by = {}; LANGS.forEach(function(l){ by[l.code] = l; });

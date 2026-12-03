@@ -1,0 +1,15 @@
+# 그리스 page photos: code | file | 캡션 | 사진 credit (tools/core/p8pics.js; photos via tools/core/getpic.py, Wikimedia Commons)
+8-02-01 | img/el/santorini.jpg | 산토리니 이아 마을, 칼데라 절벽 위의 하얀 집들 [[Οία]] | 사진: Norbert Nagel · CC BY-SA 3.0
+8-02-02 | img/el/meteora.jpg | 메테오라 바위 위의 루사누 수도원 [[Μετέωρα]] | 사진: Ioannis Ioannidis · CC BY-SA 4.0
+8-03-01 | img/el/acropolis.jpg | 아크로폴리스의 파르테논 신전 [[Παρθενώνας]] | 사진: Jebulon · CC0
+8-03-02 | img/el/thessaloniki.jpg | 테살로니키 바닷가의 하얀 탑 [[Λευκός Πύργος]] | 사진: Annatsach · CC BY-SA 4.0
+8-05-01 | img/el/plaka.jpg | 아테네 플라카 골목의 타베르나 [[ταβέρνα]] | 사진: Jakub Hałun · CC BY 4.0
+8-07-01 | img/el/ferry.jpg | 피레아스 항구의 섬 가는 배 [[πλοίο]] | 사진: Mustang Joe · CC0
+8-08-01 | img/el/delphi.jpg | 델피 유적의 고대 극장 [[Δελφοί]] | 사진: Annatsach · CC BY-SA 4.0
+# intro photos (lang/el/config.js intro.pics, not on pages):
+#   img/el/bg-pad.jpg 메테오라 바위 위의 수도원 · 사진: Stathis floros · CC BY-SA 4.0
+#   img/el/bg-pc.jpg 필로파푸 언덕에서 본 아테네 아크로폴리스 · 사진: A.Savin · CC BY-SA 3.0
+#   img/el/install.jpg 타소스섬의 작은 항구와 고깃배 · 사진: Oliwier Brzeziński · CC BY-SA 4.0
+#   img/el/samaria.jpg 크레타 사마리아 협곡 · 사진: Robert Linsdell · CC BY 2.0
+#   img/el/salad.jpg 그리스 시골 샐러드 호리아티키 · 사진: Geoff Peters · CC BY 2.0
+#   phone: img/el/santorini.jpg (page 8-02-01)
