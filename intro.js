@@ -182,10 +182,12 @@ function cta(){ if (WORLD) return `<button type="button" class="btn pri" data-ac
 function ctaP(){ const dot = `<span class="bp">${ICON.play}</span>`; if (WORLD) return `<button type="button" class="btn pri" data-act="langs">${dot}배울 언어 고르기</button>`; return `<button type="button" class="btn pri" data-act="start">${dot}${esc(LANG.name)} 공부 시작</button>`; }
 function howBtn(cls){ return `<button type="button" class="btn ${cls}" data-act="how">${esc(x.how)}</button>`; }
 
+/* v1.49.0 RYU 2026-12-03 (chose mockup C): the intro's top = one full-width band (.tband, white sheet like the main page top bar, 3px line in the
+   language colour). PC: three balanced columns — logo | menus in the middle with thin dividers | language + start. Phone/iPad: logo | language. CSS intro.css end. */
 /* ---- the three layouts (RYU's own photos in img/intro/) ---- */
 function phone(){ return `
  <div class="hero"><img class="bg" loading="lazy" src="${PIC.phone}" alt="">
-  <div class="top">${brand()}${langPill()}</div>
+  <div class="tband"><div class="top">${brand()}${langPill()}</div></div>
   <div class="copy">${heroCopy()}</div></div>
  <div class="sec">${langCard(0)}</div>
  <div class="sec">${step(0, "s1")}${pass(false)}</div>
@@ -199,7 +201,7 @@ function phone(){ return `
  <div class="sticky">${ctaP()}</div>`; }
 function pad(){ return `
  <div class="hero"><img class="bg" loading="lazy" src="${PIC.pad}" alt="">
-  <div class="top">${brand()}${langPill()}</div>
+  <div class="tband"><div class="top">${brand()}${langPill()}</div></div>
   <div class="copy">${heroCopy()}</div></div>
  <div class="wrap">
   <div class="duo">
@@ -218,7 +220,7 @@ function pad(){ return `
  <div class="frow">${foot(false)}<img src="img/ele/happy.webp" alt="" class="frpic"></div>`; }
 function pc(){ return `
  <div class="hero"><img class="bg" loading="lazy" src="${PIC.pc}" alt=""><span class="glow2"></span>
-  <div class="nav">${brand()}${[0, 1, LEARN, LEARN + 1].map(i => `<a href="#" data-area="${MENUS[i][0]}">${esc(MENUS[i][2])}</a>`).join("")}<span class="sp"></span>${langPill()}${cta()}</div>
+  <div class="tband"><div class="nav">${brand()}<span class="nm">${[0, 1, LEARN, LEARN + 1].map(i => `<a href="#" data-area="${MENUS[i][0]}">${esc(MENUS[i][2])}</a>`).join("")}</span><span class="nr">${langPill()}${cta()}</span></div></div>
   <div class="hgrid">
    <div class="copy">${heroCopy()}${langCard(0)}<div class="cta">${cta()}${howBtn("ghost")}</div></div>
    <div class="passwrap"><img class="elep" src="img/ele/main.webp" alt="">${pass(false)}</div>
@@ -239,7 +241,7 @@ function pc(){ return `
 /* the world screen (nothing chosen yet): language card first, how to study, what it is for, install */
 function wPhone(){ return `
  <div class="hero"><img class="bg" loading="lazy" src="${W.pics.phone}" alt="">
-  <div class="top">${brand()}${langPill()}</div>
+  <div class="tband"><div class="top">${brand()}${langPill()}</div></div>
   <div class="copy">${heroCopy()}</div></div>
  <div class="sec">${langCard(0)}</div>
  <div class="sec">${step(0, "s2", "s2n")}${how3()}</div>
@@ -252,7 +254,7 @@ function wPhone(){ return `
  <div class="sticky">${ctaP()}</div>`; }
 function wPad(){ return `
  <div class="hero"><img class="bg" loading="lazy" src="${W.pics.pad}" alt="">
-  <div class="top">${brand()}${langPill()}</div>
+  <div class="tband"><div class="top">${brand()}${langPill()}</div></div>
   <div class="copy">${heroCopy()}</div></div>
  <div class="wrap">
   <div class="wduo">${langCard(0)}<div class="lcard">${step(0, "s2", "s2n")}${how3()}<div class="sh" style="margin-top:6px"><div><h2>이럴 때 써요</h2></div></div>${uses()}</div></div>
@@ -265,7 +267,7 @@ function wPad(){ return `
  <div class="frow">${foot(false)}<img src="img/ele/happy.webp" alt="" class="frpic"></div>`; }
 function wPc(){ return `
  <div class="hero"><img class="bg" loading="lazy" src="${W.pics.pc}" alt=""><span class="glow2"></span>
-  <div class="nav">${brand()}<span class="sp"></span>${langPill()}</div>
+  <div class="tband"><div class="nav">${brand()}<span class="nm"></span><span class="nr">${langPill()}</span></div></div>
   <div class="hgrid">
    <div class="copy">${heroCopy().replace("제안·신청하기</button></div>", `제안·신청하기</button><button type="button" class="vbtn hbtn" data-act="how"><span class="vp">${ICON.pc}</span>${esc(x.how)}</button></div>`)}</div>
    <div class="passwrap"><img class="elep" src="img/ele/main.webp" alt="">${langCard(0)}</div>
@@ -288,6 +290,7 @@ function render(){
   const d = devOf(), y = box.scrollTop;
   box.className = "m " + (d === "phone" ? "P" : d === "pad" ? "T" : "D") + (isDark() ? " dk" : "") + (WORLD ? " w" : "");
   box.style.setProperty("--fz", fz());
+  { let c = ""; try { c = !WORLD && window.SWL && SWL.get(SWL.cur) && SWL.get(SWL.cur).c || ""; } catch (e) {} if (c) box.style.setProperty("--tbc", c); else box.style.removeProperty("--tbc"); }   // band line colour (v1.49.0)
   box.innerHTML = '<div class="wrapin">' + (WORLD ? (d === "phone" ? wPhone() : d === "pad" ? wPad() : wPc()) : (d === "phone" ? phone() : d === "pad" ? pad() : pc())) + "</div>";
   box.scrollTop = d === curDev ? y : 0; curDev = d;
   mirrorDl();
