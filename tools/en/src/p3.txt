@@ -1,5 +1,5 @@
 # P3 비슷한말
-@ 5-01-01 | '말하다' say · tell · speak · talk | say는 말 자체, tell은 누구에게 알려 주다, speak는 언어나 공식적인 말, talk는 서로 이야기하다예요.
+@ 5-01-01 | '말하다' say · tell · speak · talk | say는 말 자체, tell은 누구에게 알려 주다, speak는 언어나 공식적인 말, talk는 서로 이야기하다예요. 예문으로 익혀요.
 w say | (말을) 하다 · 무슨 말을 했는지 | 말해요
 e N | What did he say? | 그가 뭐라고 했어요?
 e N | How do you say this in English? | 이걸 영어로 어떻게 말해요?
@@ -15,7 +15,7 @@ e N | We talked for hours. | 우리는 몇 시간이나 이야기했어요.
 t • tell 뒤에는 '누구에게'가 바로 와요: tell me, tell him. say는 say to me처럼 to가 필요해요.
 t • 언어는 speak: speak English, speak Korean. 수다·대화는 talk: talk with friends.
 
-@ 5-01-02 | '보다' see · look · watch | see는 눈에 보이다, look은 눈을 돌려 보다, watch는 움직이는 것을 지켜보다예요.
+@ 5-01-02 | '보다' see · look · watch | see는 눈에 보이다, look은 눈을 돌려 보다, watch는 움직이는 것을 지켜보다예요. 예문으로 구별해요. 짝으로 외워 두세요.
 w see | 보이다, 보다 | 봐요
 e N | I can't see anything. | 아무것도 안 보여요.
 e N | Did you see my phone? | 제 휴대폰 봤어요?
@@ -31,7 +31,7 @@ e N | What are you looking for? | 뭐 찾아요?
 t • 무엇을 보라고 할 때는 look at: Look at me. 영화·경기·아이 돌보기는 watch.
 t • 만나다의 뜻도 see예요: See you tomorrow. I'll see the doctor.(진찰받을게요)
 
-@ 5-01-03 | '빌리다' borrow · lend | borrow는 남의 것을 빌려 오다, lend는 내 것을 빌려주다예요. 반대 방향이라 헷갈리기 쉬워요.
+@ 5-01-03 | '빌리다' borrow · lend | borrow는 남의 것을 빌려 오다, lend는 내 것을 빌려주다예요. 반대 방향이라 헷갈리기 쉬워요. 짝으로 외워요. 예문으로 익혀요.
 w borrow | 빌리다 (가져오다) | 빌려요
 e N | Can I borrow your pen? | 펜 좀 빌려도 돼요?
 e N | I borrowed a book from the library. | 도서관에서 책을 빌렸어요.
@@ -47,7 +47,7 @@ e N | You can use my charger. | 제 충전기 써도 돼요.
 t • 나 → 너: lend you. 너 → 나: borrow from you. 부탁할 때는 Can I borrow …? / Can you lend me …?
 t • 화장실, 전화처럼 그 자리에서 쓰는 것은 borrow가 아니라 use예요: Can I use the bathroom?
 
-@ 5-01-04 | '가져가다·가져오다' bring · take | bring은 말하는 사람 쪽으로 가져오다, take는 다른 곳으로 가져가다예요.
+@ 5-01-04 | '가져가다·가져오다' bring · take | bring은 말하는 사람 쪽으로 가져오다, take는 다른 곳으로 가져가다예요. 방향을 생각하면 쉬워요. 물건을 가져오거나 가져갈 때 예문으로 구별해 보세요.
 w bring | 가져오다, 데려오다 | 가져와요
 e N | Please bring your passport tomorrow. | 내일 여권 가져와요.
 e N | Can you bring me some water? | 물 좀 가져다줄래요?
@@ -63,7 +63,7 @@ e N | Pick up the trash, please. | 쓰레기 좀 주워요.
 t • 여기로 = bring, 저기로 = take: Bring it here. / Take it there.
 t • 먹을 것·마실 것을 가져가는 것도 take: Can I take this to go?(포장해 가도 돼요?)
 
-@ 5-01-05 | '하다' make · do | make는 무엇을 만들어 내다, do는 일이나 행동을 하다예요. 함께 쓰는 낱말을 짝으로 외워요.
+@ 5-01-05 | '하다' make · do | make는 무엇을 만들어 내다, do는 일이나 행동을 하다예요. 함께 쓰는 낱말을 짝으로 외워요. 예문으로 익혀요.
 w make | 만들다 | 만들어요
 e N | Let's make lunch together. | 같이 점심 만들어요.
 e N | Don't make noise. | 시끄럽게 하지 마세요.
@@ -79,7 +79,7 @@ e N | We did our best. | 우리는 최선을 다했어요.
 t • make 짝: make food, make a plan, make friends, make a mistake, make noise.
 t • do 짝: do homework, do the dishes, do laundry, do your best, do a favor(부탁을 들어주다).
 
-@ 5-01-06 | '듣다' hear · listen | hear는 소리가 들리다, listen은 귀 기울여 듣다예요.
+@ 5-01-06 | '듣다' hear · listen | hear는 소리가 들리다, listen은 귀 기울여 듣다예요. 음악을 듣는다는 listen to music이에요. 예문으로 둘의 차이를 익혀 두세요.
 w hear | 들리다, 듣다 | 들려요
 e N | Did you hear that? | 그 소리 들었어요?
 e N | I can't hear you. | 잘 안 들려요.

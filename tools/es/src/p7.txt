@@ -34,7 +34,7 @@ t • 같은 낱말도 뜻이 달라져요: Es aburrido(지루한 사람이에�
 d 아나 | ¿Usted es de Corea? | 한국 분이세요?
 d 인수 | Sí, soy coreano. Ahora estoy en El Salvador. | 네, 한국 사람이에요. 지금은 엘살바도르에 있어요.
 
-@ 3-01-03 | 부정: no · nunca · nada · nadie | 동사 앞에 no를 넣으면 부정이 돼요. '아무것도·아무도·결코'와 함께 써도 no는 그대로 둬요.
+@ 3-01-03 | 부정: no · nunca · nada · nadie | 동사 앞에 no를 넣으면 부정이 돼요. '아무것도·아무도·결코'와 함께 써도 no는 그대로 둬요. 거절할 때 자주 써요.
 w No hablo inglés. | no + 동사 | 영어를 못 해요.
 e N | No hablo inglés. | 영어를 못 해요.
 e N | No tengo dinero. | 돈이 없어요.
@@ -53,7 +53,7 @@ t • '아직 아니에요'는 Todavía no, '이제 안 해요'는 Ya no예요.
 d 카를로스 | ¿Tiene hambre? | 배고파요?
 d 인수 | No, no quiero nada. Ya comí. | 아니요, 아무것도 안 먹을래요. 벌써 먹었어요.
 
-@ 3-01-04 | 묻기: 끝 올리기와 묻는 말 | '예/아니요' 질문은 문장은 그대로 두고 끝을 올리면 돼요. 묻는 말(qué, dónde…)은 맨 앞에 와요.
+@ 3-01-04 | 묻기: 끝 올리기와 묻는 말 | '예/아니요' 질문은 문장은 그대로 두고 끝을 올리면 돼요. 묻는 말(qué, dónde…)은 맨 앞에 와요. 가게에서 날마다 들어요.
 w ¿Habla español? | 끝 올리기 · 문장은 그대로 | 스페인어 하세요?
 e N | ¿Habla español? | 스페인어 하세요?
 e N | ¿Tiene agua? | 물 있어요?
@@ -90,7 +90,7 @@ t • 꾸미는 말은 명사의 남녀·수를 따라요: el carro rojo(빨간 
 d 인수 | ¿Dónde están los platos? | 접시들이 어디 있어요?
 d 아주머니 | Los platos están en la mesa, y las tazas en la cocina. | 접시는 식탁에, 컵은 부엌에 있어요.
 
-@ 3-02-02 | 동사 바꾸기 (지금) | 동사는 '누가'에 따라 끝이 바뀌어요. 먼저 yo(나), usted(당신), nosotros(우리) 세 가지만 익혀도 충분해요.
+@ 3-02-02 | 동사 바꾸기 (지금) | 동사는 '누가'에 따라 끝이 바뀌어요. 먼저 yo(나), usted(당신), nosotros(우리) 세 가지만 익혀도 충분해요. 예문으로 익혀요.
 w hablo · habla · hablamos | hablar(말하다): 나·당신·우리 | 말해요
 e N | Hablo un poco de español. | 저는 스페인어를 조금 해요.
 e N | ¿Usted habla inglés? | 영어 하세요?
@@ -112,7 +112,7 @@ t • 자주 쓰는 불규칙 동사: ir(voy, va, vamos), tener(tengo, tiene, te
 d 카를로스 | ¿Adónde va? | 어디 가요?
 d 인수 | Voy a la escuela. Trabajo allí. ¿Y usted? | 학교에 가요. 거기서 일해요. 당신은요?
 
-@ 3-02-03 | 때: 했다 · 할 거다 · 하고 있다 | 지난 일, 앞으로 할 일, 지금 하는 중인 일을 말하는 법이에요. 세 가지 꼴만 알아도 대화가 돼요.
+@ 3-02-03 | 때: 했다 · 할 거다 · 하고 있다 | 지난 일, 앞으로 할 일, 지금 하는 중인 일을 말하는 법이에요. 세 가지 꼴만 알아도 대화가 돼요. 예문으로 익혀요.
 w hablé · comí | 했다 (나): -ar → -é, -er/-ir → -í | 했어요
 e N | Ayer hablé con Carlos. | 어제 카를로스와 얘기했어요.
 e N | Ya comí, gracias. | 벌써 먹었어요, 고마워요.
@@ -133,7 +133,7 @@ t • 지나간 일의 다른 꼴: fui(갔다, ir), tuve(가졌다, tener), hice
 d 마리아 | ¿Ya comió? | 식사했어요?
 d 인수 | Todavía no. Voy a comer después del trabajo. | 아직이요. 일 끝나고 먹을 거예요.
 
-@ 3-02-04 | 원하다·할 수 있다·해야 한다 | quiero(원해요), puedo(할 수 있어요), tengo que(해야 해요) 뒤에 동사 원형을 붙여요.
+@ 3-02-04 | 원하다·할 수 있다·해야 한다 | quiero(원해요), puedo(할 수 있어요), tengo que(해야 해요) 뒤에 동사 원형을 붙여요. 부탁할 때 날마다 써요.
 w quiero + 원형 | ~하고 싶어요 | 하고 싶어요
 e N | Quiero aprender español. | 스페인어를 배우고 싶어요.
 e N | Quiero ir al lago. | 호수에 가고 싶어요.
@@ -154,7 +154,7 @@ t • 부탁할 때는 ¿Puede …?(~해 줄 수 있어요?)가 가장 무난해
 d 인수 | ¿Puedo ayudar en la clínica mañana? | 내일 진료소에서 도와도 돼요?
 d 아나 | Sí, pero tiene que llegar a las siete. | 네, 그런데 일곱 시까지 와야 해요.
 
-@ 3-03-01 | 꾸미는 말은 뒤에 | 형용사와 '~의'는 대개 명사 뒤에 와요. 한국어와 순서가 반대예요.
+@ 3-03-01 | 꾸미는 말은 뒤에 | 형용사와 '~의'는 대개 명사 뒤에 와요. 한국어와 순서가 반대예요. 음식 이름도 이 순서로 만들어지니, 메뉴를 읽을 때 뒤에서부터 풀어 보세요.
 w casa grande | 명사 + 형용사 | 큰 집
 e N | Es una casa grande. | 큰 집이에요.
 e N | Quiero agua fría. | 찬물 주세요.
@@ -174,7 +174,7 @@ t • su는 '당신의'도 되고 '그의·그녀의·그들의'도 돼요. 헷�
 d 인수 | ¿Esta es su casa? | 여기가 당신 집이에요?
 d 마리아 | No, es la casa de mi abuela. Mi casa es la casa azul. | 아니요, 할머니 집이에요. 우리 집은 파란 집이에요.
 
-@ 3-03-02 | '있다' hay와 '가지다' tener | hay는 '~이 있다'(존재), tener는 '~을 가지고 있다'예요. 나이·배고픔·더위도 tener로 말해요.
+@ 3-03-02 | '있다' hay와 '가지다' tener | hay는 '~이 있다'(존재), tener는 '~을 가지고 있다'예요. 나이·배고픔·더위도 tener로 말해요. 배고파요는 Tengo hambre예요.
 w hay | ~이 있어요 · 하나든 여럿이든 hay | 있어요
 e N | Hay agua en la cocina. | 부엌에 물이 있어요.
 e N | ¿Hay un banco cerca? | 근처에 은행 있어요?
@@ -194,7 +194,7 @@ t • Tengo calor(나는 덥다)와 Hace calor(날씨가 덥다)는 달라요.
 d 카를로스 | ¿Tiene hambre? | 배고파요?
 d 인수 | Sí, tengo mucha hambre. ¿Hay algo de comer? | 네, 정말 배고파요. 먹을 거 있어요?
 
-@ 3-03-03 | 부탁하는 말 (명령형) | 동사 끝을 바꿔 '~하세요'를 만들어요. usted에게는 -ar 동사 → -e, -er·-ir 동사 → -a예요.
+@ 3-03-03 | 부탁하는 말 (명령형) | 동사 끝을 바꿔 '~하세요'를 만들어요. usted에게는 -ar 동사 → -e, -er·-ir 동사 → -a예요. 부탁할 때 자주 써요.
 w hable · coma · escriba | ~하세요 (usted) | 하세요
 e N | Hable más despacio, por favor. | 더 천천히 말해 주세요.
 e N | Coma, coma, está rico. | 드세요, 드세요, 맛있어요.
@@ -214,7 +214,7 @@ t • por favor를 붙이면 명령이 공손한 부탁이 돼요.
 d 아주머니 | Pase adelante, siéntese. | 들어와서 앉으세요.
 d 인수 | Gracias. ¡No se moleste, por favor! | 고마워요. 신경 쓰지 마세요!
 
-@ 3-03-04 | 이어 주는 말 | y(그리고), pero(그런데), porque(~라서), entonces(그래서), si(~하면), cuando(~할 때)로 문장을 이어요.
+@ 3-03-04 | 이어 주는 말 | y(그리고), pero(그런데), porque(~라서), entonces(그래서), si(~하면), cuando(~할 때)로 문장을 이어요. 예문으로 익혀요.
 w y | 그리고 | 그리고
 e N | Café y pan, por favor. | 커피랑 빵 주세요.
 e N | Trabajo y estudio. | 일하고 공부해요.

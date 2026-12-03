@@ -1,5 +1,5 @@
 # 기초회화 (3) 시장·교통
-@ 1-05-01 | 가게에서 | 물건을 사는 곳과 살 때 쓰는 기본 말이에요. 동네 구멍가게(tienda)에서 대부분 살 수 있어요.
+@ 1-05-01 | 가게에서 | 물건을 사는 곳과 살 때 쓰는 기본 말이에요. 동네 구멍가게(tienda)에서 대부분 살 수 있어요. 필요한 물건을 찾을 때 써요.
 w tienda | 가게, 구멍가게 | 가게
 e N | ¿Hay una tienda cerca? | 근처에 가게 있어요?
 e N | Voy a la tienda a comprar agua. | 물 사러 가게에 가요.
@@ -25,7 +25,7 @@ d 상인 | Sí. ¿Grande o pequeña? | 네. 큰 거요, 작은 거요?
 d 인수 | Grande, por favor. Y una bolsa de pan. | 큰 걸로 주세요. 그리고 빵 한 봉지요.
 d 상인 | Son quince quetzales. | 15케찰이에요.
 
-@ 1-05-02 | 가격과 흥정 | 값을 묻고 깎을 때 쓰는 말이에요. 재래시장과 기념품 가게에서는 웃으며 깎아도 괜찮아요.
+@ 1-05-02 | 가격과 흥정 | 값을 묻고 깎을 때 쓰는 말이에요. 재래시장과 기념품 가게에서는 웃으며 깎아도 괜찮아요. 값은 미리 물어요. 너무 깎지는 마세요.
 w ¿cuánto cuesta? | 얼마예요? | 얼마예요?
 e N | ¿Cuánto cuesta esto? | 이거 얼마예요?
 e N | ¿Cuánto cuestan los tomates? | 토마토는 얼마예요?
@@ -52,7 +52,7 @@ d 상인 | Doscientos quetzales. | 200케찰이에요.
 d 인수 | Uy, es caro. ¿Me lo deja en ciento cincuenta? | 아, 비싸네요. 150에 주실래요?
 d 상인 | Ciento setenta, último precio. | 170, 마지막 가격이에요.
 
-@ 1-05-03 | 계산 | 가게나 식당에서 돈을 낼 때 쓰는 말이에요. 작은 가게는 현금(efectivo)만 받는 곳이 많아요.
+@ 1-05-03 | 계산 | 가게나 식당에서 돈을 낼 때 쓰는 말이에요. 작은 가게는 현금(efectivo)만 받는 곳이 많아요. 잔돈을 챙겨 가요. 잔돈을 챙겨 가요.
 w pagar | 돈을 내다, 계산하다 | 내다
 e N | ¿Dónde pago? | 어디서 계산해요?
 e N | Yo pago hoy. | 오늘은 제가 낼게요.
@@ -78,7 +78,7 @@ d 직원 | Son ochenta y cinco. | 85예요.
 d 인수 | Aquí tiene cien. | 여기 100이요.
 d 직원 | Gracias. Su vuelto, quince. | 고마워요. 거스름돈 15예요.
 
-@ 1-05-04 | 과일과 채소 | 시장에서 자주 사는 과일과 채소 이름이에요. 열대 과일이 많고 아주 싸요.
+@ 1-05-04 | 과일과 채소 | 시장에서 자주 사는 과일과 채소 이름이에요. 열대 과일이 많고 아주 싸요. 과일은 무게로 사니 킬로그램도 함께 말하고, 맛보기를 부탁해 보세요.
 w mango | 망고 | 망고
 e N | Los mangos están baratos ahora. | 지금 망고가 싸요.
 e N | Mango verde con sal y limón. | 소금이랑 라임 뿌린 풋망고요.
@@ -107,7 +107,7 @@ d 상인 | Cuatro por diez quetzales. | 네 개에 10케찰이에요.
 d 인수 | Deme ocho. Y una piña. | 여덟 개 주세요. 그리고 파인애플 하나요.
 d 상인 | Aquí tiene. ¡Están bien dulces! | 여기요. 정말 달아요!
 
-@ 1-05-05 | 옷과 신발 | 옷과 신발 이름이에요. 과테말라 원주민 여자들은 손으로 짠 전통 옷(huipil, corte)을 입어요.
+@ 1-05-05 | 옷과 신발 | 옷과 신발 이름이에요. 과테말라 원주민 여자들은 손으로 짠 전통 옷(huipil, corte)을 입어요. 시장에서 옷을 고를 때 써요.
 w camisa | 셔츠 | 셔츠
 e N | Una camisa blanca. | 흰 셔츠요.
 e N | Me gusta esta camisa. | 이 셔츠가 마음에 들어요.
@@ -133,7 +133,7 @@ d 마리아 | Gracias. Mi mamá lo tejió. | 고마워요. 엄마가 짠 거예�
 d 인수 | ¿Cuánto tiempo tarda? | 얼마나 걸려요?
 d 마리아 | Como tres meses. | 석 달쯤이요.
 
-@ 1-05-06 | 색깔 | 색깔 이름이에요. 물건을 고르거나 설명할 때 써요. 색 이름은 명사 뒤에 와요.
+@ 1-05-06 | 색깔 | 색깔 이름이에요. 물건을 고르거나 설명할 때 써요. 색 이름은 명사 뒤에 와요. 빨간 옷은 ropa roja처럼 말하니, 시장에서 물건을 고를 때 바로 써 보세요.
 w rojo | 빨간 (여자 명사는 roja) | 빨간색
 e N | Quiero la bolsa roja. | 빨간 가방이요.
 e N | El carro rojo es de Carlos. | 빨간 차는 카를로스 거예요.
@@ -160,7 +160,7 @@ d 인수 | ¿Tiene azul? | 파란색 있어요?
 d 직원 | No, solo rojo y negro. | 아니요, 빨강이랑 검정만 있어요.
 d 인수 | Entonces el negro. | 그럼 검은색으로요.
 
-@ 1-05-07 | 크기와 입어 보기 | 옷이나 신발이 맞는지 말하고 입어 볼 때 쓰는 말이에요.
+@ 1-05-07 | 크기와 입어 보기 | 옷이나 신발이 맞는지 말하고 입어 볼 때 쓰는 말이에요. 크다, 작다, 딱 맞다를 말하고 다른 크기를 보여 달라고 해요.
 w talla | 치수, 사이즈 | 사이즈
 e N | ¿Qué talla es? | 몇 사이즈예요?
 e N | ¿Tiene una talla más grande? | 한 치수 큰 거 있어요?
@@ -186,7 +186,7 @@ d 직원 | Claro. ¿Qué talla? | 그럼요. 몇 사이즈요?
 d 인수 | Nueve. Uy, me quedan pequeños. | 9요. 어, 작네요.
 d 직원 | Pruebe el diez. | 10을 신어 보세요.
 
-@ 1-06-01 | 툭툭·택시 | 짧은 거리는 세 바퀴 툭툭(tuk-tuk, 니카라과는 caponera)이나 택시를 타요. 타기 전에 값을 정해요.
+@ 1-06-01 | 툭툭·택시 | 짧은 거리는 세 바퀴 툭툭(tuk-tuk, 니카라과는 caponera)이나 택시를 타요. 타기 전에 값을 정해요. 내릴 곳도 말해요.
 w taxi | 택시 | 택시
 e N | ¿Me llama un taxi? | 택시 좀 불러 주실래요?
 e N | Vamos en taxi. | 택시 타고 가요.
@@ -212,7 +212,7 @@ d 기사 | Veinte quetzales. | 20케찰이요.
 d 인수 | ¿Quince? | 15요?
 d 기사 | Bueno, súbase. | 좋아요, 타세요.
 
-@ 1-06-02 | 교통수단 | 버스·배·비행기처럼 멀리 갈 때 타는 것과 표 사는 말이에요.
+@ 1-06-02 | 교통수단 | 버스·배·비행기처럼 멀리 갈 때 타는 것과 표 사는 말이에요. 표를 사고 몇 시에 떠나는지 묻는 말도 함께 익혀 두면 시골에 갈 때 편해요.
 w bus | 버스 · 과테말라 시골 버스는 camioneta | 버스
 e N | ¿Este bus va a Antigua? | 이 버스 안티구아 가요?
 e N | El bus sale cada hora. | 버스는 한 시간마다 떠나요.
@@ -241,7 +241,7 @@ d 행인 | Sí, súbase. Sale ahorita. | 네, 타세요. 곧 떠나요.
 d 인수 | ¿Dónde pago el boleto? | 표는 어디서 내요?
 d 행인 | Al ayudante, adentro. | 안에서 차장한테 내요.
 
-@ 1-06-03 | 길 묻기 | 길을 묻고 방향 설명을 알아듣는 말이에요. 오른쪽·왼쪽·똑바로만 알아도 길을 찾을 수 있어요.
+@ 1-06-03 | 길 묻기 | 길을 묻고 방향 설명을 알아듣는 말이에요. 오른쪽·왼쪽·똑바로만 알아도 길을 찾을 수 있고, 기사에게 갈 길을 알려 줄 때도 써요.
 w ¿dónde está…? | ~이 어디에 있어요? | 어디예요?
 e N | ¿Dónde está el parque central? | 중앙 공원이 어디예요?
 e N | ¿Dónde está la parada del bus? | 버스 정류장이 어디예요?
@@ -270,7 +270,7 @@ d 행인 | Siga derecho tres cuadras y doble a la izquierda. | 세 블록 똑바
 d 인수 | ¿Está lejos? | 멀어요?
 d 행인 | No, como cinco minutos caminando. | 아니요, 걸어서 5분쯤이에요.
 
-@ 1-06-04 | 위치 | 물건이나 장소가 어디에 있는지 말하는 말이에요. 'estar + 위치'로 말해요.
+@ 1-06-04 | 위치 | 물건이나 장소가 어디에 있는지 말하는 말이에요. 'estar + 위치'로 말해요. 길을 찾고 물건이 어디 있는지 물을 때 날마다 쓰니, 앞, 뒤, 옆과 함께 익혀요.
 w cerca | 가까이 | 가까워요
 e N | La escuela está cerca. | 학교는 가까워요.
 e N | ¿Hay un banco cerca de aquí? | 이 근처에 은행 있어요?
@@ -299,7 +299,7 @@ d 아나 | Está enfrente del parque, al lado del banco. | 공원 맞은편, 은
 d 인수 | ¿Está lejos de aquí? | 여기서 멀어요?
 d 아나 | No, está cerca. | 아니요, 가까워요.
 
-@ 1-06-05 | 장소 이름 | 꼭 알아야 하는 곳의 이름이에요. 길을 묻거나 기사에게 갈 곳을 말할 때 써요.
+@ 1-06-05 | 장소 이름 | 병원, 약국, 은행, 버스 정류장처럼 꼭 알아야 하는 곳의 이름이에요. 길을 묻거나 기사에게 갈 곳을 말할 때 바로 써요.
 w parque central | 중앙 공원 · 마을 한가운데 광장 | 중앙 공원
 e N | Nos vemos en el parque central. | 중앙 공원에서 만나요.
 e N | El parque central está lleno de gente. | 중앙 공원에 사람이 많아요.
@@ -328,7 +328,7 @@ d 행인 | Frente al parque central. | 중앙 공원 앞이에요.
 d 인수 | ¿Y hay un baño por aquí? | 그리고 이 근처에 화장실 있어요?
 d 행인 | Sí, en el mercado. | 네, 시장에 있어요.
 
-@ 1-06-06 | 거리와 시간 | 얼마나 멀고 시간이 얼마나 걸리는지 말하는 말이에요. 산길이 많아 거리보다 시간이 더 오래 걸려요.
+@ 1-06-06 | 거리와 시간 | 얼마나 멀고 시간이 얼마나 걸리는지 말하는 말이에요. 산길이 많아 거리보다 시간이 더 오래 걸려요. 일찍 출발해요.
 w ¿cuánto tiempo? | 얼마나 오래? | 얼마나 걸려요?
 e N | ¿Cuánto tiempo se tarda? | 얼마나 걸려요?
 e N | ¿Cuánto tiempo va a estar aquí? | 여기 얼마나 있을 거예요?

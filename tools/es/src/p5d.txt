@@ -1,5 +1,5 @@
 # 기초회화 (4) 숙소·병원·돈·통신
-@ 1-07-01 | 집 안 | 집 안의 곳곳을 가리키는 말이에요. 숙소나 홈스테이에서 바로 써요.
+@ 1-07-01 | 집 안 | 집 안의 곳곳을 가리키는 말이에요. 숙소나 홈스테이에서 바로 써요. 부엌, 화장실처럼 필요한 곳을 찾고 물을 때 쓰니, 도착한 날부터 익혀 두세요.
 w casa | 집 | 집
 e N | Bienvenido a mi casa. | 우리 집에 잘 오셨어요.
 e N | Mi casa es su casa. | 편히 계세요(우리 집이 당신 집이에요).
@@ -29,7 +29,7 @@ d 인수 | Muchas gracias. ¿Dónde está el baño? | 정말 고마워요. 화�
 d 아주머니 | Afuera, en el patio. Aquí está la llave. | 밖에 마당에 있어요. 열쇠 여기요.
 d 인수 | Perfecto, gracias. | 좋아요, 고마워요.
 
-@ 1-07-02 | 가구와 가전 | 숙소 방에 있는 가구와 전기 제품 이름이에요. 고장 났거나 필요한 것을 말할 때 써요.
+@ 1-07-02 | 가구와 가전 | 숙소 방에 있는 가구와 전기 제품 이름이에요. 에어컨이나 전등이 고장 났거나 필요한 것이 있을 때 주인에게 바로 알려요.
 w cama | 침대 | 침대
 e N | La cama es cómoda. | 침대가 편해요.
 e N | Necesito otra cama. | 침대가 하나 더 필요해요.
@@ -59,7 +59,7 @@ d 집주인 | Sí, pasa a veces. Aquí tiene una candela. | 네, 가끔 그래�
 d 인수 | Gracias. ¿Y el ventilador? | 고마워요. 선풍기는요?
 d 집주인 | Sin luz no funciona. Abra la ventana. | 전기 없으면 안 돼요. 창문을 여세요.
 
-@ 1-07-03 | 집안일 | 숙소에서 하는 청소·빨래·설거지 같은 일을 말하는 말이에요.
+@ 1-07-03 | 집안일 | 숙소에서 하는 청소, 빨래, 설거지 같은 일을 말하는 말이에요. 홈스테이에서 집안일을 돕겠다고 하면 아주 반가워해요.
 w limpiar | 청소하다, 닦다 | 청소하다
 e N | Vamos a limpiar el cuarto. | 방을 청소해요.
 e N | Limpie la mesa, por favor. | 식탁 좀 닦아 주세요.
@@ -85,7 +85,7 @@ d 아주머니 | No, usted es la visita. | 아니에요, 손님이잖아요.
 d 인수 | Por favor, quiero ayudar. | 제발요, 돕고 싶어요.
 d 아주머니 | Bueno, entonces seque los platos. | 그럼 접시를 말려 주세요.
 
-@ 1-07-04 | 생활용품 | 날마다 쓰는 물건 이름이에요. 동네 가게(tienda)에서 대부분 살 수 있어요.
+@ 1-07-04 | 생활용품 | 날마다 쓰는 물건 이름이에요. 동네 가게(tienda)에서 대부분 살 수 있어요. 비누, 수건처럼 필요한 물건의 이름만 알면 언제든 바로 살 수 있어요.
 w jabón | 비누 | 비누
 e N | ¿Tiene jabón? | 비누 있어요?
 e N | Lávese las manos con jabón. | 비누로 손을 씻으세요.
@@ -111,7 +111,7 @@ d 상인 | Sí, en crema o en spray. | 네, 크림이랑 스프레이요.
 d 인수 | En spray. Y papel higiénico, por favor. | 스프레이로요. 그리고 화장지도요.
 d 상인 | Son treinta quetzales. | 30케찰이에요.
 
-@ 1-08-01 | 몸 | 몸의 여러 곳 이름이에요. 아프거나 다쳤을 때 꼭 필요해요. '~가 아파요'는 Me duele …예요.
+@ 1-08-01 | 몸 | 몸의 여러 곳 이름이에요. 아프거나 다쳤을 때 꼭 필요해요. '~가 아파요'는 Me duele …예요. 손으로 가리켜도 돼요.
 w cabeza | 머리 | 머리
 e N | Me duele la cabeza. | 머리가 아파요.
 e N | Cuidado con la cabeza. | 머리 조심하세요.
@@ -140,7 +140,7 @@ d 의사 | ¿Desde cuándo? | 언제부터요?
 d 인수 | Desde ayer. También me duele la garganta. | 어제부터요. 목도 아파요.
 d 의사 | Vamos a ver. | 한번 볼게요.
 
-@ 1-08-02 | 아픈 증상 | 몸이 어떻게 아픈지 말하는 말이에요. 더위와 물, 모기 때문에 생기는 병을 조심해요.
+@ 1-08-02 | 아픈 증상 | 몸이 어떻게 아픈지 말하는 말이에요. 더위와 물, 모기 때문에 생기는 병을 조심해요. 증상을 정확히 말해요. 물은 꼭 사 마셔요.
 w fiebre | 열 | 열
 e N | Tengo fiebre. | 열이 나요.
 e N | El niño tiene fiebre alta. | 아이가 열이 높아요.
@@ -170,7 +170,7 @@ d 마리아 | ¿Le duele el cuerpo? | 몸살 나요?
 d 인수 | Sí, mucho. Y estoy mareado. | 네, 많이요. 그리고 어지러워요.
 d 마리아 | Vamos al centro de salud. | 보건소에 가요.
 
-@ 1-08-03 | 병원에서 | 병원이나 보건소(centro de salud)에서 접수하고 진료받을 때 듣는 말이에요.
+@ 1-08-03 | 병원에서 | 병원이나 보건소(centro de salud)에서 접수하고 진료받을 때 듣는 말이에요. 의료 봉사에서도 써요. 증상을 말할 때도 써요.
 w doctor | 의사 · 여자 의사는 doctora | 의사
 e N | Necesito ver a un doctor. | 의사를 만나야 해요.
 e N | La doctora llega a las ocho. | 의사 선생님은 여덟 시에 와요.
@@ -222,7 +222,7 @@ d 약사 | Sí. Tome una pastilla cada ocho horas. | 네. 여덟 시간마다 �
 d 인수 | ¿Antes o después de comer? | 식전이요, 식후요?
 d 약사 | Después de comer. Y tome mucho suero. | 식후에요. 그리고 수액을 많이 드세요.
 
-@ 1-08-05 | 다쳤을 때 | 다쳤을 때 어떻게 다쳤는지 말하는 말이에요. 공사 봉사나 산길에서 다치기 쉬워요.
+@ 1-08-05 | 다쳤을 때 | 다쳤을 때 어떻게 다쳤는지 말하는 말이에요. 공사 봉사나 산길에서 다치기 쉬워요. 상처는 바로 씻어요. 필요하면 병원에 가요.
 w herida | 상처 | 상처
 e N | Tengo una herida en la pierna. | 다리에 상처가 있어요.
 e N | Limpie la herida con agua. | 물로 상처를 씻으세요.
@@ -248,7 +248,7 @@ d 아저씨 | ¿Mucha sangre? | 피가 많이 나요?
 d 인수 | Sí, en la mano. | 네, 손에서요.
 d 아저씨 | Rápido, al centro de salud. | 빨리 보건소로 가요.
 
-@ 1-09-01 | 은행·ATM | 은행과 현금인출기(cajero)에서 돈을 찾을 때 쓰는 말이에요.
+@ 1-09-01 | 은행·ATM | 은행과 현금인출기(cajero)에서 돈을 찾을 때 쓰는 말이에요. 카드, 비밀번호 같은 말이 나와서 기계 화면을 읽을 때도 도움이 되니 미리 익혀 두세요.
 w banco | 은행 | 은행
 e N | ¿A qué hora abre el banco? | 은행은 몇 시에 열어요?
 e N | El banco está cerrado hoy. | 오늘 은행은 닫았어요.
@@ -274,7 +274,7 @@ d 행인 | Sí, adentro del supermercado. | 네, 슈퍼마켓 안에 있어요.
 d 인수 | ¿Es seguro? | 안전해요?
 d 행인 | Sí, hay guardia. | 네, 경비원이 있어요.
 
-@ 1-09-02 | 환전 | 돈을 바꿀 때 쓰는 말이에요. 중미에서는 원화를 거의 바꿔 주지 않으니 미국 달러를 가져가요.
+@ 1-09-02 | 환전 | 돈을 바꿀 때 쓰는 말이에요. 중미에서는 원화를 거의 바꿔 주지 않으니 미국 달러를 가져가요. 작은 돈도 챙겨요.
 w cambiar | 바꾸다, 환전하다 | 바꾸다
 e N | Quiero cambiar dólares. | 달러를 바꾸고 싶어요.
 e N | ¿Dónde puedo cambiar dinero? | 어디서 돈을 바꿀 수 있어요?
@@ -300,7 +300,7 @@ d 은행원 | Su pasaporte, por favor. | 여권 주세요.
 d 인수 | Aquí está. ¿A cómo está el cambio? | 여기요. 환율이 얼마예요?
 d 은행원 | A siete punto setenta y cinco. | 7.75예요.
 
-@ 1-09-03 | 휴대전화·인터넷 | 휴대전화와 유심, 인터넷을 쓸 때 필요한 말이에요. Claro와 Tigo가 큰 통신사예요.
+@ 1-09-03 | 휴대전화·인터넷 | 휴대전화와 유심, 인터넷을 쓸 때 필요한 말이에요. Claro와 Tigo가 큰 통신사예요. 도착한 날부터 필요해요. 와이파이도 물어요.
 w celular | 휴대전화 | 휴대전화
 e N | Se me apagó el celular. | 휴대전화가 꺼졌어요.
 e N | ¿Me presta su celular? | 휴대전화 좀 빌려줄래요?
@@ -326,7 +326,7 @@ d 직원 | Sí. ¿Con paquete de datos? | 네. 데이터 묶음이랑요?
 d 인수 | Sí, para un mes. | 네, 한 달짜리요.
 d 직원 | Son cien quetzales. Su pasaporte, por favor. | 100케찰이에요. 여권 주세요.
 
-@ 1-09-04 | 전화하기 | 전화를 걸고 받을 때 쓰는 말이에요. 숙소나 기사에게 연락하고 다시 걸 때 써요.
+@ 1-09-04 | 전화하기 | 전화를 걸고 받을 때 쓰는 말이에요. 숙소나 기사에게 연락하고 다시 걸 때 쓰고, 천천히 말해 달라고도 부탁해요.
 w ¿aló? | 여보세요? · 전화 받을 때 | 여보세요
 e N | ¿Aló? ¿Quién habla? | 여보세요? 누구세요?
 e N | Aló, buenas tardes. | 여보세요, 안녕하세요.

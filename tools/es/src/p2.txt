@@ -1,5 +1,5 @@
 # P2 단어가족
-@ 6-01-01 | comer 먹다 → 음식, 식당 | comer(먹다)에서 '음식', '밥집', '식당'이 나와요.
+@ 6-01-01 | comer 먹다 → 음식, 식당 | comer(먹다)에서 '음식', '밥집', '식당'이 나와요. comida, comedor, restaurante처럼 식당 간판에서 자주 보니 뿌리 낱말로 묶어 익혀요.
 w comer | 먹다 | 먹다
 e N | Vamos a comer. | 밥 먹으러 가요.
 e N | ¿Ya comió? | 식사했어요?
@@ -20,7 +20,7 @@ t • -dor는 '~하는 곳·~하는 것'을 만들어요: comer → comedor(먹�
 d 인수 | ¿Dónde comemos? | 어디서 먹어요?
 d 카를로스 | En el comedor de doña Rosa. La comida es muy rica. | 로사 아주머니 밥집에서요. 음식이 정말 맛있어요.
 
-@ 6-01-02 | trabajar 일하다 → 일, 일꾼 | trabajar(일하다)에서 trabajo(일), trabajador(일꾼, 부지런한)가 나와요.
+@ 6-01-02 | trabajar 일하다 → 일, 일꾼 | trabajar(일하다)에서 trabajo(일), trabajador(일꾼, 부지런한)가 나와요. 뿌리를 알면 새 낱말의 뜻도 짐작할 수 있어서, 간판과 글을 읽을 때 도움이 돼요.
 w trabajar | 일하다 | 일하다
 e N | Trabajo en una clínica. | 진료소에서 일해요.
 e N | ¿Dónde trabaja? | 어디서 일해요?
@@ -41,7 +41,7 @@ t • voluntario(봉사자)는 voluntad(뜻, 의지)에서 왔어요: '스스로
 d 아저씨 | ¿Usted trabaja aquí? | 여기서 일해요?
 d 인수 | Soy voluntario. Hago trabajo en la escuela. | 자원봉사자예요. 학교에서 일해요.
 
-@ 6-01-03 | enseñar 가르치다 → 교육, 학생, 선생님 | enseñar(가르치다)에서 나온 가르치고 배우는 일에 관한 말이에요. 학교 봉사에서 자주 써요.
+@ 6-01-03 | enseñar 가르치다 → 교육, 학생, 선생님 | enseñar(가르치다)에서 나온 가르치고 배우는 일에 관한 말이에요. 학교 봉사에서 자주 써요. 선생님, 학생처럼요.
 w enseñar | 가르치다, 보여 주다 | 가르치다
 e N | Enseño matemáticas. | 수학을 가르쳐요.
 e N | ¿Me enseña su casa? | 집 좀 보여 줄래요?
@@ -62,7 +62,7 @@ t • estudiar(공부하다) → estudiante(학생) → estudio(공부, 작업�
 d 아이 | Maestro, ¿qué nos va a enseñar hoy? | 선생님, 오늘 뭐 가르쳐 주실 거예요?
 d 인수 | Hoy vamos a estudiar los números en coreano. | 오늘은 한국어 숫자를 공부할 거예요.
 
-@ 6-01-04 | enfermo 아픈 → 병, 간호사, 병원 | enfermo(아픈)에서 병과 병원에 관한 말이 나와요.
+@ 6-01-04 | enfermo 아픈 → 병, 간호사, 병원 | enfermo(아픈)에서 병과 병원에 관한 말이 나와요. 아플 때 꼭 필요한 말이니, 병원(hospital)과 함께 먼저 외워 두면 좋아요.
 w enfermo | 아픈 · 환자 (여자는 enferma) | 아파요
 e N | Estoy enfermo. | 아파요.
 e N | Hay muchos enfermos en el pueblo. | 마을에 아픈 사람이 많아요.
@@ -83,7 +83,7 @@ t • 누가 재채기하면 ¡Salud!(건강하세요!)라고 하고, 건배할 
 d 인수 | ¿Qué enfermedad tiene el niño? | 아이가 무슨 병이에요?
 d 간호사 | Tiene gripe. Necesita medicina y descanso. | 감기예요. 약이랑 휴식이 필요해요.
 
-@ 6-01-05 | -ito · -ita 작고 귀여운 말 | 낱말 끝에 -ito·-ita를 붙이면 '작은·귀여운·조금'이 돼요. 중미 사람들은 이 말을 정말 자주 써요.
+@ 6-01-05 | -ito · -ita 작고 귀여운 말 | 낱말 끝에 -ito·-ita를 붙이면 '작은·귀여운·조금'이 돼요. 중미 사람들은 이 말을 정말 자주 써요. ahorita(지금 곧)처럼요.
 w momentito | 잠깐만 (momento + -ito) | 잠깐만요
 e N | Un momentito, por favor. | 잠깐만요.
 e N | Espere un momentito. | 잠깐만 기다려 주세요.

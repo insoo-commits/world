@@ -1,5 +1,5 @@
 # P6 읽기·쓰기: 알파벳과 스펠링, 숫자 읽기, 줄임말, 표지판, 문자 메시지, 서류 쓰기 (영어 글자는 한국 사람도 대부분 알아서 '읽고 쓰는 실전'에 맞춤)
-@ 2-01-01 | 알파벳과 스펠링 | 이름과 예약 번호는 한 글자씩 불러 주는 일이 많아요. 헷갈리는 글자는 낱말을 붙여 말해요.
+@ 2-01-01 | 알파벳과 스펠링 | 이름과 예약 번호는 한 글자씩 불러 주는 일이 많아요. 헷갈리는 글자는 낱말을 붙여 말해요. A for apple처럼요.
 w spell | 철자를 말하다 | 철자를 불러요
 e N | How do you spell your name? | 이름 철자가 어떻게 돼요?
 e N | Can you spell that, please? | 철자 좀 불러 주실래요?
@@ -27,7 +27,7 @@ d 인수 | Insu Park. | 박인수예요.
 d 직원 | How do you spell your last name? | 성 철자가 어떻게 돼요?
 d 인수 | P-A-R-K. P as in Peter. | P-A-R-K요. 피터의 P예요.
 
-@ 2-01-02 | 전화번호·숫자 읽기 | 전화번호, 방 번호, 비행기 편명은 숫자를 하나씩 읽어요. 연도와 값은 읽는 법이 달라요.
+@ 2-01-02 | 전화번호·숫자 읽기 | 전화번호, 방 번호, 비행기 편명은 숫자를 하나씩 읽어요. 연도와 값은 읽는 법이 달라요. 숫자를 끊어 읽어요. 예문으로 익혀요.
 w zero | 영, 0 | 0
 e N | My number is zero nine one seven. | 제 번호는 0917이에요.
 e N | It's oh nine one seven. | 0917이에요.
@@ -54,7 +54,7 @@ d 민지 | Oh nine one seven, five five five, two three four. | 0917, 555, 234�
 d 그레이스 | Five five five? | 555요?
 d 민지 | Yes, triple five. | 네, 5가 세 개요.
 
-@ 2-01-03 | 줄임말 | 시간표, 안내문, 메시지에서 자주 보는 줄임말이에요. 읽을 때는 글자를 하나씩 불러요.
+@ 2-01-03 | 줄임말 | 시간표, 안내문, 메시지에서 자주 보는 줄임말이에요. 읽을 때는 글자를 하나씩 불러요. 뜻도 함께 익혀요. 자주 보는 것부터요.
 w a.m. | 오전 | 오전
 e N | The bus leaves at six a.m. | 버스는 오전 6시에 떠나요.
 e N | We start at eight a.m. sharp. | 오전 8시 정각에 시작해요.
@@ -81,7 +81,7 @@ d 인수 | Around three p.m. | 오후 3시쯤이요.
 d 대니얼 | Okay. Call me ASAP when you land. | 알았어요. 내리면 바로 전화해요.
 d 인수 | Will do. Thanks! | 그럴게요. 고마워요!
 
-@ 2-01-04 | 표지판 (1) 건물 | 건물 안팎에서 보는 표지판이에요. 짧은 말이라 뜻만 알면 바로 읽을 수 있어요.
+@ 2-01-04 | 표지판 (1) 건물 | 건물 안팎에서 보는 표지판이에요. 짧은 말이라 뜻만 알면 바로 읽을 수 있어요. 입구, 출구, 화장실, 금지 표시처럼 자주 보는 말부터 눈에 익혀 두세요.
 w entrance | 입구 | 입구
 e N | The entrance is on the other side. | 입구는 반대편에 있어요.
 e N | Wait at the main entrance. | 정문 입구에서 기다려요.
@@ -108,7 +108,7 @@ d 직원 | Sorry, that one is out of order. | 죄송해요, 거긴 고장이에�
 d 민지 | Where is another one? | 다른 데는 어디 있어요?
 d 직원 | Next to the entrance. | 입구 옆에 있어요.
 
-@ 2-01-05 | 표지판 (2) 길·공항 | 길과 공항, 정류장에서 보는 표지판이에요. 방향과 출발·도착을 빨리 읽을 수 있게 익혀요.
+@ 2-01-05 | 표지판 (2) 길·공항 | 길과 공항, 정류장에서 보는 표지판이에요. 방향과 출발·도착을 빨리 읽을 수 있게 익혀요. 안내판을 빨리 읽어요.
 w departures | 출발 | 출발
 e N | Departures is on the second floor. | 출발은 2층이에요.
 e N | Check the departures board. | 출발 안내판을 확인해요.
@@ -135,7 +135,7 @@ d 직원 | At arrivals, downstairs. | 아래층 도착층에서요.
 d 인수 | Can I park here? | 여기 주차해도 돼요?
 d 직원 | No, it says no parking. | 아니요, 주차 금지예요.
 
-@ 2-01-06 | 문자·메시지 영어 | 메신저에서 자주 쓰는 짧은 말이에요. 현지 담당자와 친구들이 보내는 메시지를 읽을 때 써요.
+@ 2-01-06 | 문자·메시지 영어 | 메신저에서 자주 쓰는 짧은 말이에요. 현지 담당자와 친구들이 보내는 메시지를 읽을 때 써요. 짧게 답장도 해 봐요.
 w thx | 고마워 (thanks) | 고마워
 e N | Got it, thx! | 알았어, 고마워!
 e N | Thx for today. | 오늘 고마웠어.
@@ -162,7 +162,7 @@ d 인수 | Noted, thx! | 확인했어요, 고마워요!
 d 그레이스 | Btw, bring a hat. It will be hot. | 그런데 모자 챙겨. 더울 거야.
 d 인수 | Ok, see you! | 알았어요, 내일 봐요!
 
-@ 2-01-07 | 서류 쓰기 | 입국 카드, 숙소 등록표, 병원 접수표에 자주 나오는 칸이에요. 칸 이름만 알면 빠르게 채울 수 있어요.
+@ 2-01-07 | 서류 쓰기 | 입국 카드, 숙소 등록표, 병원 접수표에 자주 나오는 칸이에요. 칸 이름만 알면 빠르게 채울 수 있어요. 여권을 옆에 두고 써요.
 w nationality | 국적 | 국적
 e N | Nationality: Korean. | 국적: 한국.
 e N | What's your nationality? | 국적이 어디예요?

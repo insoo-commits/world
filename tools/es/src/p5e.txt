@@ -1,5 +1,5 @@
 # 기초회화 (5) 날씨·여가·약속
-@ 1-10-01 | 날씨 | 날씨를 말하는 말이에요. 덥다, 비가 온다를 말하고 날씨가 어떤지 물을 때 써요.
+@ 1-10-01 | 날씨 | 날씨를 말하는 말이에요. 덥다, 비가 온다를 말하고 날씨가 어떤지 물을 때 써요. 비 오는 철에는 오후마다 소나기가 오니, 밖에 나가기 전에 날씨를 물어보세요.
 w hace calor | 더워요 | 더워요
 e N | Hoy hace mucho calor. | 오늘 정말 더워요.
 e N | En la costa siempre hace calor. | 바닷가는 늘 더워요.
@@ -55,7 +55,7 @@ d 카를로스 | De noviembre a abril. No llueve nada. | 11월부터 4월까지�
 d 인수 | ¿Y el invierno? | 우기는요?
 d 카를로스 | De mayo a octubre. Llueve casi todas las tardes. | 5월부터 10월까지요. 거의 오후마다 비가 와요.
 
-@ 1-11-01 | 취미 | 좋아하는 일과 시간이 있을 때 하는 일을 말하는 말이에요. '~을 좋아해요'는 Me gusta …예요.
+@ 1-11-01 | 취미 | 좋아하는 일과 시간이 있을 때 하는 일을 말하는 말이에요. '~을 좋아해요'는 Me gusta …예요. 대화가 이어져요.
 w me gusta | 좋아해요 · 여럿이면 me gustan | 좋아해요
 e N | Me gusta la música. | 음악을 좋아해요.
 e N | Me gustan los perros. | 개를 좋아해요.
@@ -112,7 +112,7 @@ d 인수 | Un poco. En Corea también es popular. | 조금요. 한국에서도 �
 d 카를로스 | ¡Vamos a jugar el sábado! | 토요일에 같이 해요!
 d 인수 | ¡Claro! ¿Dónde? | 좋아요! 어디서요?
 
-@ 1-11-03 | 여행 | 여행 가고 구경할 때 쓰는 말이에요. 아티틀란 호수, 안티구아, 티칼 같은 곳에 가 볼 때 써요.
+@ 1-11-03 | 여행 | 여행 가고 구경할 때 쓰는 말이에요. 아티틀란 호수, 안티구아, 티칼 같은 곳에 가 볼 때 써요. 길도 물어봐요. 사진도 함께 찍어요.
 w viajar | 여행하다 | 여행하다
 e N | Me gusta viajar. | 여행을 좋아해요.
 e N | Vamos a viajar a Tikal. | 티칼로 여행 가요.
@@ -141,7 +141,7 @@ d 마리아 | El lago de Atitlán. Hay tres volcanes. | 아티틀란 호수요. 
 d 인수 | ¿Cómo llego? | 어떻게 가요?
 d 마리아 | En bus a Panajachel y luego en lancha. | 파나하첼까지 버스로, 그다음 보트로요.
 
-@ 1-12-01 | 약속 정하기 | 만날 시간과 장소를 정하는 말이에요. 현지 친구나 동료와 약속을 잡고 미룰 때 써요.
+@ 1-12-01 | 약속 정하기 | 만날 시간과 장소를 정하는 말이에요. 현지 친구나 동료와 약속을 잡고, 사정이 생겨 시간을 미루거나 바꿀 때도 써요.
 w ¿nos vemos…? | ~에서 만날까요? | 만날까요?
 e N | ¿Nos vemos mañana? | 내일 볼까요?
 e N | Nos vemos en el parque a las cinco. | 다섯 시에 공원에서 봐요.
@@ -167,7 +167,7 @@ d 아나 | Sí. ¿A qué hora? | 네. 몇 시에요?
 d 인수 | A las ocho en el parque central. | 여덟 시에 중앙 공원에서요.
 d 아나 | Está bien. Ahí lo espero. | 좋아요. 거기서 기다릴게요.
 
-@ 1-12-02 | 초대와 방문 | 집에 초대받아 찾아갈 때 쓰는 말이에요. 중미 사람들은 손님을 아주 따뜻하게 맞아요.
+@ 1-12-02 | 초대와 방문 | 집에 초대받아 찾아갈 때 쓰는 말이에요. 중미 사람들은 손님을 아주 따뜻하게 맞아요. 작은 선물을 들고 가요. 고맙다고 꼭 말해요.
 w invitar | 초대하다 | 초대하다
 e N | Lo invito a comer a mi casa. | 우리 집에 식사하러 오세요.
 e N | Gracias por invitarme. | 초대해 줘서 고마워요.
@@ -193,7 +193,7 @@ d 인수 | Gracias por invitarme. Le traje un regalo. | 초대해 주셔서 고�
 d 아주머니 | ¡Ay, qué amable! Siéntese. ¿Se le ofrece un cafecito? | 어머, 고마워라! 앉으세요. 커피 한 잔 드릴까요?
 d 인수 | Sí, con gusto. | 네, 좋아요.
 
-@ 1-12-03 | 거절과 변경 | 약속을 거절하거나 바꿀 때 쓰는 말이에요. 딱 잘라 '안 돼요'라고 하기보다 부드럽게 말해요.
+@ 1-12-03 | 거절과 변경 | 약속을 거절하거나 바꿀 때 쓰는 말이에요. 딱 잘라 '안 돼요'라고 하기보다 부드럽게 말해요. 이유도 함께 말해요.
 w no puedo | 못 해요, 안 돼요 | 못 해요
 e N | Lo siento, hoy no puedo. | 미안해요, 오늘은 안 돼요.
 e N | No puedo ir mañana. | 내일은 못 가요.
@@ -219,7 +219,7 @@ d 인수 | Lo siento, el sábado no puedo. ¿Puede ser otro día? | 미안해요
 d 카를로스 | ¿El domingo? | 일요일은요?
 d 인수 | Tal vez. Le aviso mañana. | 아마요. 내일 알려 줄게요.
 
-@ 1-12-04 | 결혼식과 장례 | 기쁜 일과 슬픈 일에 쓰는 말이에요. 결혼식과 장례에는 이웃이 함께 음식을 준비하고 모여요.
+@ 1-12-04 | 결혼식과 장례 | 기쁜 일과 슬픈 일에 쓰는 말이에요. 결혼식과 장례에는 이웃이 함께 음식을 준비하고 모여요. 인사를 익혀 두세요.
 w boda | 결혼식 | 결혼식
 e N | Mañana es la boda de mi prima. | 내일 사촌 결혼식이에요.
 e N | Me invitaron a una boda. | 결혼식에 초대받았어요.

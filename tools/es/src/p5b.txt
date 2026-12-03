@@ -1,5 +1,5 @@
 # 기초회화 (2) 숫자·때·음식
-@ 1-03-01 | 숫자 1–10 | 물건을 세고 값을 말할 때 쓰는 숫자예요. '하나'는 남자 명사 앞에서 un, 여자 명사 앞에서 una가 돼요.
+@ 1-03-01 | 숫자 1–10 | 물건을 세고 값을 말할 때 쓰는 숫자예요. '하나'는 남자 명사 앞에서 un, 여자 명사 앞에서 una가 돼요. 값을 말할 때 바로 써요.
 w uno | 하나, 1 (명사 앞에서 un·una) | 1
 e N | Uno, por favor. | 하나 주세요.
 e N | Un café y una tortilla. | 커피 하나랑 또르띠야 하나요.
@@ -28,7 +28,7 @@ d 상인 | Sí, son diez quetzales. | 네, 10케찰이에요.
 d 인수 | ¿Diez? Aquí tiene. | 10이요? 여기요.
 d 상인 | Gracias, que le vaya bien. | 고마워요, 잘 가요.
 
-@ 1-03-02 | 큰 숫자와 돈 | 값을 말하는 법이에요. 나라마다 돈이 달라서 케찰, 코르도바, 달러 같은 이름도 함께 익혀요.
+@ 1-03-02 | 큰 숫자와 돈 | 값을 말하는 법이에요. 나라마다 돈이 달라서 케찰, 코르도바, 달러 같은 이름도 함께 익혀요. 값을 들을 때 써요. 잔돈도 챙겨요.
 w veinte | 스물, 20 | 20
 e N | Son veinte quetzales. | 20케찰이에요.
 e N | Tengo veinte años. | 스무 살이에요.
@@ -58,7 +58,7 @@ d 상인 | Ciento cincuenta quetzales. | 150케찰이에요.
 d 인수 | Tengo cien. ¿Está bien? | 100 있어요. 괜찮아요?
 d 상인 | Bueno, ciento veinte. | 그럼, 120이요.
 
-@ 1-03-03 | 날짜와 요일 | 날짜와 요일을 말하는 법이에요. 요일과 달 이름은 소문자로 써요.
+@ 1-03-03 | 날짜와 요일 | 날짜와 요일을 말하는 법이에요. 요일과 달 이름은 소문자로 써요. 봉사 일정과 약속을 잡을 때 쓰니, 숫자와 함께 묶어서 익혀 두세요.
 w lunes | 월요일 | 월요일
 e N | El lunes empezamos a trabajar. | 월요일에 일을 시작해요.
 e N | Hoy es lunes. | 오늘은 월요일이에요.
@@ -85,7 +85,7 @@ d 마리아 | Hoy es viernes, catorce de septiembre. | 오늘은 9월 14일 금�
 d 인수 | ¡Mañana es el día de la independencia! | 내일이 독립기념일이네요!
 d 마리아 | Sí, el sábado hay desfile. | 네, 토요일에 행진이 있어요.
 
-@ 1-03-04 | 오늘·내일·어제 | 오늘을 기준으로 어제, 내일, 다음 주처럼 때를 말해요. 일정과 약속을 잡을 때 매일 써요.
+@ 1-03-04 | 오늘·내일·어제 | 오늘을 기준으로 어제, 내일, 다음 주처럼 때를 말해요. 일정과 약속을 잡을 때 매일 쓰니, 숫자와 함께 묶어서 익혀 두세요.
 w hoy | 오늘 | 오늘
 e N | Hoy hace mucho calor. | 오늘은 정말 더워요.
 e N | ¿Qué hacemos hoy? | 오늘 뭐 해요?
@@ -112,7 +112,7 @@ d 인수 | Llegué ayer. Hoy descanso. | 어제 왔어요. 오늘은 쉬어요.
 d 카를로스 | Mañana vamos al pueblo. | 내일 마을에 가요.
 d 인수 | Perfecto. ¿A qué hora? | 좋아요. 몇 시에요?
 
-@ 1-03-05 | 시각 | 몇 시인지 말하는 법이에요. 'Son las + 숫자'로 말하고, 1시만 Es la una예요.
+@ 1-03-05 | 시각 | 몇 시인지 말하는 법이에요. 'Son las + 숫자'로 말하고, 1시만 Es la una예요. 버스 시간과 약속 시간을 말할 때 날마다 쓰니, 숫자와 함께 익혀 두세요.
 w ¿qué hora es? | 몇 시예요? | 몇 시예요?
 e N | Perdón, ¿qué hora es? | 실례지만 몇 시예요?
 e N | ¿Qué hora es en Corea? | 한국은 몇 시예요?
@@ -139,7 +139,7 @@ d 기사 | A las seis y media de la mañana. | 아침 여섯 시 반에요.
 d 인수 | ¿Y a qué hora llega? | 그리고 몇 시에 도착해요?
 d 기사 | Como a las once. | 열한 시쯤이요.
 
-@ 1-03-06 | 하루 일과 | 아침부터 밤까지 하는 일을 말하는 말이에요. 중미의 하루는 일찍 시작해요.
+@ 1-03-06 | 하루 일과 | 아침부터 밤까지 하는 일을 말하는 말이에요. 중미의 하루는 일찍 시작해요. 홈스테이 가족과 하루 일정을 나눌 때 쓰니, 짧은 문장으로 말해 보세요.
 w levantarse | 일어나다 · me levanto | 일어나다
 e N | Me levanto a las cinco. | 다섯 시에 일어나요.
 e N | ¿A qué hora se levanta? | 몇 시에 일어나세요?
@@ -168,7 +168,7 @@ d 인수 | A las seis. Desayuno y voy a trabajar. | 여섯 시요. 아침 먹고
 d 마리아 | Aquí nos levantamos a las cinco. | 여기는 다섯 시에 일어나요.
 d 인수 | ¡Qué temprano! | 정말 일찍이네요!
 
-@ 1-04-01 | 식당·주문 | 식당이나 작은 밥집(comedor)에서 직원을 부르고 주문하는 말이에요. 계산과 포장도 여기서 익혀요.
+@ 1-04-01 | 식당·주문 | 식당이나 작은 밥집(comedor)에서 직원을 부르고 주문하는 말이에요. 계산과 포장도 여기서 익혀요. 메뉴를 보고 시켜 보세요.
 w el menú | 메뉴, 차림표 | 메뉴
 e N | ¿Me trae el menú, por favor? | 메뉴 좀 주시겠어요?
 e N | ¿Qué hay en el menú hoy? | 오늘 메뉴에 뭐가 있어요?
@@ -198,7 +198,7 @@ d 인수 | ¿Me regala un almuerzo con pollo, por favor? | 닭고기 점심 정�
 d 직원 | Claro. ¿Y para tomar? | 네. 마실 건요?
 d 인수 | Un fresco de piña, sin hielo. | 얼음 없이 파인애플 음료 하나요.
 
-@ 1-04-02 | 중미 음식 | 중미 사람들이 매일 먹는 음식이에요. 옥수수 또르띠야와 검은 콩(frijoles)이 거의 모든 끼니에 나와요.
+@ 1-04-02 | 중미 음식 | 중미 사람들이 매일 먹는 음식이에요. 옥수수 또르띠야와 검은 콩(frijoles)이 거의 모든 끼니에 나와요. 식당 메뉴에서 자주 봐요.
 w tortilla | 또르띠야 · 옥수수 반죽을 얇게 구운 빵, 밥 대신 먹어요 | 또르띠야
 e N | Comemos tortillas todos los días. | 우리는 매일 또르띠야를 먹어요.
 e N | ¿Me regala dos tortillas más? | 또르띠야 두 장 더 주시겠어요?
@@ -228,7 +228,7 @@ d 인수 | Todavía no. ¿Cuáles me recomienda? | 아직이요. 뭘 추천해�
 d 아나 | Las revueltas y las de queso. Con curtido. | 섞은 거랑 치즈요. 꾸르띠도 얹어서요.
 d 인수 | ¡Qué rico! Quiero probar. | 맛있겠다! 먹어 보고 싶어요.
 
-@ 1-04-03 | 마실 것과 간식 | 마실 것과 간단히 먹는 것의 이름이에요. 과일을 갈아 만든 음료(fresco)를 어디서나 팔아요.
+@ 1-04-03 | 마실 것과 간식 | 마실 것과 간단히 먹는 것의 이름이에요. 과일을 갈아 만든 음료(fresco)를 어디서나 팔지만, 얼음이 든 음료는 조심해요.
 w agua | 물 · 끓인 물이나 정수한 물을 마셔요 | 물
 e N | ¿Me regala agua pura? | 마실 물(정수한 물) 주시겠어요?
 e N | No tome agua del grifo. | 수돗물은 마시지 마세요.
@@ -258,7 +258,7 @@ d 상인 | De piña, de melón y de horchata. | 파인애플, 멜론, 오르차�
 d 인수 | Uno de horchata, sin hielo. | 오르차따 하나요, 얼음 빼고요.
 d 상인 | Aquí tiene. Cinco quetzales. | 여기요. 5케찰이에요.
 
-@ 1-04-04 | 맛 | 음식의 맛과 온도를 말하는 말이에요. 맛이 어떤지 묻고, 덜 맵게 해 달라고 할 때도 써요.
+@ 1-04-04 | 맛 | 음식의 맛과 온도를 말하는 말이에요. 맛이 어떤지 묻고, 덜 맵게 해 달라고 할 때도 써요. 주문할 때 함께 써 보세요.
 w rico | 맛있는 (여자 명사는 rica) | 맛있어요
 e N | ¡Está muy rico! | 정말 맛있어요!
 e N | La sopa está rica. | 수프가 맛있어요.
@@ -287,7 +287,7 @@ d 인수 | Sí, ¡está muy rica! | 네, 정말 맛있어요!
 d 마리아 | ¿No está muy salada? | 너무 짜지 않아요?
 d 인수 | No, está perfecta. ¿Tiene chile? | 아니요, 딱 좋아요. 고추 소스 있어요?
 
-@ 1-04-05 | 고기와 생선 | 고기와 생선, 달걀처럼 자주 먹는 재료 이름이에요. 주문하거나 못 먹는 것을 말할 때 써요.
+@ 1-04-05 | 고기와 생선 | 고기와 생선, 달걀처럼 자주 먹는 재료 이름이에요. 주문하거나 못 먹는 것을 말할 때 쓰고, 시장에서 장을 볼 때도 써요.
 w pollo | 닭고기 | 닭고기
 e N | Pollo frito con papas. | 감자튀김과 프라이드치킨이요.
 e N | ¿El caldo es de pollo? | 국물은 닭고기예요?
@@ -313,7 +313,7 @@ d 인수 | ¿El plato del día es de carne? | 오늘의 요리는 고기예요?
 d 직원 | No, es pescado frito. | 아니요, 생선튀김이에요.
 d 인수 | Bueno, pescado, por favor. | 좋아요, 생선으로 주세요.
 
-@ 1-04-06 | 양념 | 중미 요리에 들어가는 양념 이름이에요. 고수(cilantro)와 라임(limón)을 많이 써요.
+@ 1-04-06 | 양념 | 중미 요리에 들어가는 양념 이름이에요. 고수(cilantro)와 라임(limón)을 많이 써요. 함께 요리할 때도 써요. 장 볼 때 써요.
 w sal | 소금 | 소금
 e N | ¿Me pasa la sal? | 소금 좀 건네주시겠어요?
 e N | Poca sal, por favor. | 소금은 조금만요.
@@ -342,7 +342,7 @@ d 아주머니 | Tomate, cebolla, chile y cilantro. | 토마토, 양파, 고추,
 d 인수 | ¿Está picante? | 매워요?
 d 아주머니 | Solo un poquito. | 아주 조금이요.
 
-@ 1-04-07 | 요리하기 | 음식을 만드는 방법을 말하는 말이에요. 부엌에서 함께 요리하면 금방 친해져요.
+@ 1-04-07 | 요리하기 | 음식을 만드는 방법을 말하는 말이에요. 홈스테이 부엌에서 함께 또르띠야를 구우며 요리하면 금방 친해져요. 양념 이름도 물어봐요.
 w cocinar | 요리하다 | 요리하다
 e N | ¿Sabe cocinar? | 요리할 줄 알아요?
 e N | Hoy cocinamos juntos. | 오늘 같이 요리해요.
