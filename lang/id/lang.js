@@ -18,3 +18,5 @@ const LHL=(text,w)=>{const e=esc(text);if(!w)return e;const ps=w.split(/\s*(?:·
   return o};
 /* v1.24.0 RYU 2026-12-01: note meanings that must follow the sentence */
 Object.assign(NSENSE,{merah:[[/샬롯/,"샬롯(bawang merah)"]],kepala:[[/이장/,"이장(kepala desa)"]],coba:[[/해 보|먹어 보/,"해 보다"]],goreng:[[/볶/,"볶다·튀기다"]],dingin:[[/추워/,"춥다"]],kecil:[[/잘게/,"잘게"],[/어린/,"어린"]],tutup:[[/쉬어/,"쉬다(문 닫음)"]],buka:[[/장이 서/,"열다(장이 서다)"]]});
+/* v1.40.0 RYU 2026-12-03: words for a sentence that would otherwise have no ※ note (pattern and letter lessons); only used then, so other notes stay as they were. word: [meaning, reading] */
+const NEXTRA={"ini": ["이것", "이니"], "air": ["물", "아이르"], "minum": ["마시다", "미눔"], "saya": ["저, 나", "사야"], "siap": ["준비됐다, 알겠다", "시압"], "pak": ["~님 (남자 어른)", "빡"], "jangan": ["~하지 마세요", "장안"], "khawatir": ["걱정하다", "카와띠르"], "umurnya": ["그(녀)의 나이", "우무르냐"], "tahun": ["해, 살", "따훈"], "meter": ["미터", "메뜨르"], "lagi": ["더", "라기"], "tas": ["가방", "따스"], "pernah": ["~한 적 있다", "쁘르나"], "ke": ["~에, ~로", "끄"], "kami": ["우리 (듣는 사람 빼고)", "까미"], "bola": ["공", "볼라"]};
