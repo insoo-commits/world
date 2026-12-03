@@ -65,3 +65,4 @@ w gặp | 만나다 | 만나다
 e N | Rất vui được gặp anh. | 만나서 반가워요.
 e N | Mai gặp lại nhé. | 내일 또 만나요.
 t • thấy는 '느끼다'로도 많이 써요: Tôi thấy ngon(맛있다고 느껴요), Anh thấy thế nào?(어때요?).
+t • 헤어질 때는 Hẹn gặp lại(다음에 또 봐요)라고 인사해요.

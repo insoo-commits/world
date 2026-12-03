@@ -22,6 +22,7 @@ p beli | bebek
 p teman | teh
 p pedas | pendek
 t • 글자로는 같아서 사전에는 '에' 소리를 é로 적어 구별해요(bébék, téh). 독음의 '으'와 '에'를 보고 음성을 들어 보세요.
+t • '으'로 읽는 e가 들어간 말: terima kasih(고마워요), enak(맛있다).
 
 @ 7-01-02 | 끝의 k: 있고 없고 | 낱말 끝의 k는 목에서 짧게 끊는 소리예요. 이 끊는 소리 하나로 뜻이 달라져요.
 w masa | 때, 시기 | 시기
@@ -46,6 +47,7 @@ p masa | masak
 p rusa | rusak
 p tua | tuak
 t • 끝 k 다음에 모음이 오면(masakan, 마사깐) k를 또렷하게 내요. 낱말이 k로 끝날 때만 목에서 끊어요.
+t • 끝 k를 '크'로 세게 내지 마세요. tidak(아니다)도 '띠다'에서 목을 막는 느낌으로 끝나요.
 
 @ 7-01-03 | r와 l | r는 혀를 떨고, l은 혀를 윗잇몸에 붙여요. 한글로는 둘 다 ㄹ이지만 뜻이 갈려요.
 w rupa | 모양 | 모양
@@ -70,6 +72,7 @@ p rupa | lupa
 p rusa | lusa
 p raut | laut
 t • r를 굴리기 어려우면 혀끝을 윗니 뒤에 가볍게 여러 번 튕기듯 소리 내 보세요. 받침 r도 '르'처럼 살짝 내요.
+t • terima kasih(고마워요)의 r도 혀를 한 번 튕기는 소리예요. 날마다 쓰는 말로 연습해 보세요.
 
 @ 7-01-04 | 받침 n · m · ng | 받침 n, m, ng는 한글로도 ㄴ·ㅁ·ㅇ으로 다르지만, 빨리 말하면 헷갈리기 쉬워요.
 w makan | 먹다 · 받침 n | 먹다
@@ -94,6 +97,7 @@ p makan | makam
 p malam | malang
 p dengan | tinggal
 t • ng 다음 모음은 '응' 받침에 이어 읽고(dengan 등안), ngg는 ㅇ 받침 다음에 ㄱ을 한 번 더 내요(tinggal 띵갈).
+t • makan(먹다)과 makam(무덤)은 받침 하나 차이예요. m은 입술을 꼭 닫고 끝내세요.
 
 @ 7-01-05 | 소리가 비슷한 낱말 | 소리 하나만 달라도 뜻이 전혀 다른 낱말이에요. 시장과 식당에서 자주 헷갈려요.
 w kelapa | 코코넛 · 끌라빠 | 코코넛
@@ -118,3 +122,4 @@ p kelapa | kepala
 p kantor | kotor
 p kakak | kakek
 t • 시장에서 kelapa(코코넛)를 달라고 하려다 kepala(머리)라고 하면 다들 웃어요. 천천히 또박또박 말하세요.
+t • kakak은 가게나 식당 직원을 부를 때도 써요: Kak!(저기요).

@@ -22,6 +22,7 @@ p besar | kecil
 p banyak | sedikit
 p panjang | pendek
 t • 키가 크다는 tinggi(띵기), 작다는 pendek(뻰덱)이에요. besar·kecil은 크기와 몸집에 써요.
+t • 양을 말할 때: sedikit saja(조금만요), tambah lagi(더 주세요).
 
 @ 4-01-02 | 덥다·춥다, 새것·헌것 | 덥다·차갑다, 새것·헌것처럼 상태를 말하는 반대말이에요. 물건이나 날씨를 말할 때 써요.
 w panas | 덥다, 뜨겁다 | 더운
@@ -46,6 +47,7 @@ p panas | dingin
 p baru | lama
 p bersih | kotor
 t • baru는 '새롭다'와 '방금, 막'을 함께 맡아요: Saya baru sampai(막 도착했어요). 낡은 물건은 tua(늙다)라고도 해요.
+t • 인도네시아는 일 년 내내 더워요. '아주 덥다'는 panas sekali(아주 더워요)예요.
 
 @ 4-01-03 | 오다·가다, 주다·받다 | 오다·가다, 주다·받다처럼 짝을 이루는 동작의 반대말이에요. 함께 묶어 외우면 쉬워요.
 w datang | 오다 | 와요
@@ -70,6 +72,7 @@ p datang | pergi
 p kasih | terima
 p buka | tutup
 t • Terima kasih(고마워요)는 '사랑(kasih)을 받는다(terima)'는 뜻이에요.
+t • 가게 문 팻말에서 자주 봐요: buka(영업 중), tutup(닫힘).
 
 @ 4-01-04 | 위·아래, 안·밖, 가깝다·멀다 | 위·아래, 안·밖처럼 자리와 방향을 말하는 반대말이에요. 물건이나 길을 찾을 때 써요.
 w atas | 위 | 위
@@ -94,6 +97,7 @@ p atas | bawah
 p dalam | luar
 p dekat | jauh
 t • 앞·뒤는 depan(드빤)·belakang(블라깡), 왼쪽·오른쪽은 kiri(끼리)·kanan(까난)이에요.
+t • 길을 물을 때: Jauh tidak?(멀어요?) 대답이 dekat(가까워요)이면 걸어가도 돼요.
 
 @ 4-01-05 | 비싸다·싸다, 빠르다·느리다 | 비싸다·싸다, 빠르다·느리다처럼 값과 속도를 말하는 반대말이에요. 흥정할 때 자주 나와요.
 w mahal | 비싸다 | 비싼
@@ -118,6 +122,7 @@ p mahal | murah
 p cepat | lambat
 p mudah | sulit
 t • 비교는 lebih(더)를 앞에 붙여요: lebih murah(더 싸다). '가장'은 paling이에요: paling enak(제일 맛있다).
+t • 흥정할 때: Bisa kurang?(깎아 줄 수 있어요?)
 
 @ 4-02-01 | 부르는 말 짝 | 상대를 부르는 말이에요. 나이와 성별에 따라 골라 써요.
 w Bapak | 아저씨, ~씨(어른 남자) · 줄여서 Pak | 어른 남자
@@ -142,6 +147,7 @@ p Bapak | Ibu
 p Mas | Mbak
 p Kakak | Adik
 t • 가게 점원이나 기사에게는 나이를 몰라도 Mas·Mbak(자와), Bang(아저씨·형, 자카르타·수마트라), Pak·Bu를 쓰면 무난해요.
+t • 부를 때는 줄여서 Pak, Bu, Kak이라고 해요: Permisi, Pak(실례합니다, 아저씨).
 
 @ 4-02-02 | 글말·입말 | 같은 뜻을 글(표준어)과 말(입말)에서 다르게 써요. 들을 때는 입말이 훨씬 많아요.
 w tidak | 아니다(글) | 아니요
@@ -166,6 +172,7 @@ p tidak | nggak
 p sudah | udah
 p bagaimana | gimana
 t • 입말은 글자를 줄이는 경우가 많아요: saja → aja, begitu → gitu, mau → mo, kasih → kasi. 처음에는 글말로 말하고, 입말은 알아듣는 데 쓰세요.
+t • nggak은 자카르타 말투예요. 지역에 따라 ndak, enggak처럼 조금씩 달라요.
 
 @ 4-02-03 | 공손한 말 | 같은 뜻도 공손하게 말하는 방법이 있어요. 어른과 처음 만난 사람에게는 공손한 말을 써요.
 w mau | 원하다(보통) | 원해요
@@ -189,3 +196,4 @@ e N | Beliau sudah pulang. | 그분은 댁에 가셨어요.
 p mau | ingin
 p dia | beliau
 t • 공손하게 부탁할 때는 mohon(모혼)을 써요: Mohon tunggu sebentar(잠시만 기다려 주십시오). 안내 방송과 표지판에서 많이 들어요.
+t • 권할 때는 silakan(어서 ~하세요)을 붙여요: Silakan duduk(앉으세요), Silakan masuk(들어오세요).
