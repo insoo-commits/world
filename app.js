@@ -607,9 +607,18 @@ function fitNotes(){document.querySelectorAll(".line .nt").forEach(e=>{const ch=
 function toneHtml(lo){if(typeof TN==="undefined")return esc(lo);/* no tone table (Rwandan) */const ys=TN.seg(lo);if(!ys.length)return esc(lo);let h='',p=0;
   for(const y of ys){if(y.i>p)h+=esc(lo.slice(p,y.i));const s=lo.slice(y.i,y.i+y.n),tn=TN.tone(y);h+=`<span class="sy" data-tn="${tn}" data-ci="${y.ci}" data-cl="${y.ini.length}">${esc(s)}</span>`;p=y.i+y.n}
   return h+esc(lo.slice(p))}
+/* v1.52.1 RYU 2026-12-04: the 단어 반복 button's top = the top of the word's letters (combining vowels and tone marks left out).
+   Baseline from a 0-size probe, letter height from canvas measureText; zoom (A+/A++, PC .8) handled by rect/offset ratios. Called from placeTones. */
+function alignRep(){document.querySelectorAll("#view .entry>.entry-head").forEach(eh=>{const w=eh.querySelector(".w"),b=eh.querySelector(".speak.all");if(!w||!b)return;
+  b.style.removeProperty("margin-top");b.style.removeProperty("align-self");const t=(w.textContent||"").replace(/\p{M}/gu,"").trim();if(!t||!w.offsetWidth||!b.offsetWidth)return;
+  /* a long word that would run under the button (narrow phone, A++): keep the old centred place */{const pe=document.createElement("span");pe.style.cssText="display:inline-block;width:0;height:0";w.appendChild(pe);const xe=pe.getBoundingClientRect().left;pe.remove();if(xe>b.getBoundingClientRect().left-8){b.style.setProperty("align-self","center","important");return}}
+  const cs=getComputedStyle(w),cx=alignRep.c||(alignRep.c=document.createElement("canvas").getContext("2d"));cx.font=cs.fontStyle+" "+cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;
+  const asc=cx.measureText(t).actualBoundingBoxAscent,pb=document.createElement("span");pb.style.cssText="display:inline-block;width:0;height:0;vertical-align:baseline";w.insertBefore(pb,w.firstChild);/* first line's baseline when the word wraps */
+  const py=pb.getBoundingClientRect().top;pb.remove();const wr=w.getBoundingClientRect(),br=b.getBoundingClientRect(),rw=wr.width/w.offsetWidth,rb=br.width/b.offsetWidth;
+  const d=(py-asc*rw-br.top)/rb;if(d>0)b.style.setProperty("margin-top",Math.round(d)+"px","important")})}
 function placeTones(root){(root||document).querySelectorAll(".cards .face .big,.entry-head .w.tn").forEach(big=>{big.querySelectorAll(".tm").forEach(e=>e.remove());const br=big.getBoundingClientRect(),zk=br.width?big.offsetWidth/br.width:1;
   big.querySelectorAll(".sy").forEach(sy=>{const tn=sy.firstChild;if(!tn)return;const ci=+sy.dataset.ci,cl=+sy.dataset.cl,r=document.createRange();r.setStart(tn,ci);r.setEnd(tn,ci+cl);const rc=r.getBoundingClientRect();
-    const m=document.createElement("span");m.className="tm";m.dataset.tn=sy.dataset.tn;m.innerHTML=`<svg viewBox="0 0 18 12" aria-hidden="true"><path class="st" d="M16 1V11"/><path d="${TN.MK[sy.dataset.tn]}"/></svg>`;m.style.left=(rc.left-br.left+rc.width/2)*zk+"px";m.style.top=(rc.top-br.top)*zk+"px";big.appendChild(m)})})}
+    const m=document.createElement("span");m.className="tm";m.dataset.tn=sy.dataset.tn;m.innerHTML=`<svg viewBox="0 0 18 12" aria-hidden="true"><path class="st" d="M16 1V11"/><path d="${TN.MK[sy.dataset.tn]}"/></svg>`;m.style.left=(rc.left-br.left+rc.width/2)*zk+"px";m.style.top=(rc.top-br.top)*zk+"px";big.appendChild(m)})});try{alignRep()}catch(e){}}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(typeof S!=="undefined"){if(S.mode==="cards")fitBig();else placeTones()}});
 const TONE_IDS={has:()=>typeof TN!=="undefined"}; /* RYU 2026-11-17: tone marks on every bundle (languages with a tone table TN in lang.js) */
 const toneLegend=()=>`<div class="tleg" aria-label="성조 표시 안내">${TLEG.map(([k,t])=>`<span data-tn="${k}"><svg viewBox="0 0 18 12" aria-hidden="true"><path class="st" d="M16 1V11"/><path d="${TN.MK[k]}"/></svg>${t}</span>`).join("")}</div>`;
