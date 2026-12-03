@@ -564,3 +564,6 @@ html.introfade #intro{animation:swfade .45s ease-out both}
    Rows a little lower so the two cards end together without empty space in the setup card (space-between still spreads the rows). */
 #intro.T .duo>.langs .llist{gap:4px}
 #intro.T .duo>.langs .lrow{min-height:36px;padding-block:2px}
+
+/* v1.47.0 RYU 2026-12-03: learners beside the Korean name, PC only */
+#intro .lcnt{display:none}#intro.D .lcnt{display:inline;font-size:.92em;font-variant-numeric:tabular-nums;opacity:.85}
