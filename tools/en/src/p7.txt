@@ -1,5 +1,5 @@
 # P7 문장규칙
-@ 3-01-01 | 말 순서: '누가 + 한다 + 무엇을' | 영어는 '누가 + 동사 + 무엇을' 순서예요. 한국어와 달리 동사가 가운데 오고, '누가'를 거의 빼지 않아요.
+@ 3-01-01 | 말 순서: '누가 + 한다 + 무엇을' | 영어는 '누가 + 동사 + 무엇을' 순서예요. 한국어와 달리 동사가 가운데 오고, '누가'를 거의 빼지 않아요. 짧은 문장부터 따라 해요.
 w I eat rice. | 나는 + 먹다 + 밥 · 동사가 가운데 | 저는 밥을 먹어요.
 e N | I eat rice every day. | 저는 매일 밥을 먹어요.
 e N | We eat lunch at noon. | 우리는 정오에 점심을 먹어요.
@@ -41,7 +41,7 @@ d 대니얼 | No, it's very close. | 아니요, 아주 가까워요.
 d 인수 | Are the kids at school now? | 아이들은 지금 학교에 있어요?
 d 대니얼 | Yes, they are in class. | 네, 수업 중이에요.
 
-@ 3-01-03 | 부정: not · don't | be동사 뒤에는 not, 다른 동사 앞에는 don't(doesn't)를 넣어 '아니에요, 안 해요'를 말해요.
+@ 3-01-03 | 부정: not · don't | be동사 뒤에는 not, 다른 동사 앞에는 don't(doesn't)를 넣어 '아니에요, 안 해요'를 말해요. 거절할 때 써요. 예문으로 익혀요.
 w I'm not hungry. | be동사 + not | 배 안 고파요.
 e N | I'm not tired. | 안 피곤해요.
 e N | It's not far. | 안 멀어요.
@@ -62,7 +62,7 @@ d 민지 | No, thank you. I don't drink coffee. | 아니요, 괜찮아요. 커�
 d 프리야 | Tea, then? | 그럼 차는요?
 d 민지 | Yes, please. I'm not a coffee person. | 네, 주세요. 저는 커피 체질이 아니라서요.
 
-@ 3-01-04 | 묻기: Do you…? Is it…? | '네·아니요'로 답하는 물음이에요. be동사 문장은 be동사를, 다른 동사 문장은 Do를 앞에 둬요.
+@ 3-01-04 | 묻기: Do you…? Is it…? | '네·아니요'로 답하는 물음이에요. be동사 문장은 be동사를, 다른 동사 문장은 Do를 앞에 둬요. 끝을 올려 물어요.
 w Do you like it? | Do + 너 + 동사? | 마음에 들어요?
 e N | Do you have water? | 물 있어요?
 e N | Do you speak Korean? | 한국어 할 줄 알아요?
@@ -83,7 +83,7 @@ d 인수 | Yes, I do. Do you have a brother? | 응, 있어. 너도 형 있어?
 d 아이 | No, I don't. I have two sisters. | 아니요, 없어요. 누나가 둘 있어요.
 d 인수 | Are they here today? | 오늘 여기 왔어?
 
-@ 3-02-01 | 지난 일: -ed와 불규칙 | 지난 일은 동사에 -ed를 붙이거나 모양이 바뀐 말을 써요. 자주 쓰는 불규칙 동사는 통째로 익혀요.
+@ 3-02-01 | 지난 일: -ed와 불규칙 | 지난 일은 동사에 -ed를 붙이거나 모양이 바뀐 말을 써요. 자주 쓰는 불규칙 동사는 통째로 익혀요. 예문으로 익혀요.
 w I worked yesterday. | 동사 + -ed · 지난 일 | 어제 일했어요.
 e N | We worked all day. | 우리는 하루 종일 일했어요.
 e N | I called my mom last night. | 어젯밤에 엄마한테 전화했어요.
@@ -125,7 +125,7 @@ d 민지 | We're going to visit the national park. | 국립공원에 갈 거예�
 d 조셉 | Nice! It will be hot, so bring water. | 좋네요! 더울 테니 물 챙겨요.
 d 민지 | Okay, I will. | 네, 그럴게요.
 
-@ 3-02-03 | 지금 하는 일: -ing | 지금 하고 있는 일은 be동사 + 동사-ing로 말해요. '~하는 중이에요'예요.
+@ 3-02-03 | 지금 하는 일: -ing | 지금 하고 있는 일은 be동사 + 동사-ing로 말해요. '~하는 중이에요'예요. 지금 무엇을 하는지 묻고 답할 때 쓰고, 전화나 메시지에서 아주 자주 써요.
 w I'm eating. | be + 동사-ing · 지금 하는 중 | 먹는 중이에요.
 e N | I'm eating lunch now. | 지금 점심 먹고 있어요.
 e N | Sorry, I'm driving. | 미안해요, 운전 중이에요.
@@ -167,7 +167,7 @@ d 조셉 | You should rest today. | 오늘은 쉬는 게 좋겠어요.
 d 인수 | But I have to finish the painting. | 그래도 칠하는 걸 끝내야 해요.
 d 조셉 | We can finish it tomorrow. | 내일 끝내면 돼요.
 
-@ 3-03-01 | 있다: There is · There are | '~가 있어요'는 There is(하나), There are(여럿)로 말해요. 물을 때는 Is there…?예요.
+@ 3-03-01 | 있다: There is · There are | '~가 있어요'는 There is(하나), There are(여럿)로 말해요. 물을 때는 Is there…?예요. 물건을 찾을 때 써요. 식당과 가게에서 자주 써요.
 w There is a bank. | There is + 하나 | 은행이 있어요.
 e N | There is a bank near the hotel. | 호텔 근처에 은행이 있어요.
 e N | There's a problem. | 문제가 있어요.
@@ -188,7 +188,7 @@ d 조셉 | There is a small one on Fridays. | 금요일마다 작은 시장이 �
 d 민지 | Are there any shops? | 가게는 있어요?
 d 조셉 | Yes, there are two small shops. | 네, 작은 가게가 두 개 있어요.
 
-@ 3-03-02 | 꾸미는 말은 앞에 | 영어도 '큰 집'처럼 꾸미는 말이 앞에 와요. 하나일 때는 a, 정해진 것은 the를 붙여요.
+@ 3-03-02 | 꾸미는 말은 앞에 | 영어도 '큰 집'처럼 꾸미는 말이 앞에 와요. 하나일 때는 a, 정해진 것은 the를 붙여요. 예문으로 익혀요. 짧은 말로 연습해요.
 w a big house | a + 꾸밈말 + 낱말 · 하나 | 큰 집 한 채
 e N | They live in a big house. | 그들은 큰 집에 살아요.
 e N | I want a small room. | 작은 방을 원해요.
@@ -209,7 +209,7 @@ d 민지 | The red bag, please. | 그 빨간 가방이요.
 d 상인 | A big one or a small one? | 큰 거요, 작은 거요?
 d 민지 | A small one. And two cups, please. | 작은 거요. 그리고 컵 두 개 주세요.
 
-@ 3-03-03 | 하세요·하지 마세요 | 시키는 말은 동사로 시작하고, 말리는 말은 Don't로 시작해요. please를 붙이면 부드러워져요.
+@ 3-03-03 | 하세요·하지 마세요 | 시키는 말은 동사로 시작하고, 말리는 말은 Don't로 시작해요. please를 붙이면 부드러워져요. 부탁할 때 써요. 교실에서 자주 써요.
 w Sit down, please. | 동사로 시작 · ~하세요 | 앉으세요.
 e N | Come here, please. | 이리 오세요.
 e N | Open your books. | 책을 펴세요.
@@ -230,7 +230,7 @@ d 인수 | Don't run in the classroom. | 교실에서 뛰지 마세요.
 d 아이 | Sorry, teacher. | 죄송해요, 선생님.
 d 인수 | It's okay. Be careful, please. | 괜찮아. 조심하자.
 
-@ 3-03-04 | 문장 잇기: and · but · because · so | 두 문장을 이어 '그리고, 그런데, 왜냐하면, 그래서'를 말해요. 이유와 결과를 말할 때 꼭 필요해요.
+@ 3-03-04 | 문장 잇기: and · but · because · so | 두 문장을 이어 '그리고, 그런데, 왜냐하면, 그래서'를 말해요. 이유와 결과를 말할 때 꼭 필요해요. 길게 말할 수 있어요.
 w and | 그리고 | 그리고
 e N | I'm tired and hungry. | 피곤하고 배고파요.
 e N | We cleaned and painted the room. | 방을 치우고 칠했어요.
@@ -251,7 +251,7 @@ d 인수 | Sorry, because of the traffic. | 미안해요, 차가 막혀서요.
 d 그레이스 | It's okay, but please call next time. | 괜찮아요, 그런데 다음엔 전화 줘요.
 d 인수 | I will. I had no signal, so I couldn't call. | 그럴게요. 신호가 안 잡혀서 전화를 못 했어요.
 
-@ 3-03-05 | 비교: -er · more · the most | 더 크다, 가장 좋다처럼 비교할 때는 짧은 말에 -er, -est, 긴 말에 more, most를 붙여요.
+@ 3-03-05 | 비교: -er · more · the most | 더 크다, 가장 좋다처럼 비교할 때는 짧은 말에 -er, -est, 긴 말에 more, most를 붙여요. 물건을 고를 때 써요. 값을 비교할 때도요.
 w bigger | 더 큰 · 짧은 말 + -er | 더 커요
 e N | Do you have a bigger one? | 더 큰 거 있어요?
 e N | This room is bigger than mine. | 이 방이 제 방보다 커요.

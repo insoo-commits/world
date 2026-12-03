@@ -42,7 +42,7 @@ d 인수 | Buenos días. Mi nombre es Insu. Mucho gusto. | 안녕하세요. 제 
 d 마리아 | Igualmente. ¿De dónde es usted? | 저도 반가워요. 어디에서 오셨어요?
 d 인수 | Soy de Corea. Hasta luego. | 한국에서 왔어요. 또 만나요.
 
-@ 1-01-02 | 감사·사과 | 고마울 때, 미안할 때 하는 말과 그 대답이에요. 하루에도 몇 번씩 쓰는 가장 기본 표현이에요.
+@ 1-01-02 | 감사·사과 | 고마울 때, 미안할 때 하는 말과 그 대답이에요. 하루에도 몇 번씩 쓰는 가장 기본 표현이라, 숙소와 가게에서 먼저 써 보며 익혀요.
 w gracias | 고마워요 · 가장 많이 쓰는 감사 인사 | 고마워요
 e N | Muchas gracias. | 정말 고마워요.
 e N | Gracias por su ayuda. | 도와주셔서 고마워요.
@@ -73,7 +73,7 @@ d 아나 | No se preocupe. Pase adelante. | 괜찮아요. 들어오세요.
 d 인수 | Gracias por esperar. | 기다려 줘서 고마워요.
 d 아나 | Con gusto. | 천만에요.
 
-@ 1-01-03 | 네·아니요·다시 말해 주세요 | 대답하는 말과, 못 알아들었을 때 쓰는 말이에요. 현장에서 가장 자주 쓰는 말이에요.
+@ 1-01-03 | 네·아니요·다시 말해 주세요 | 대답하는 말과, 못 알아들었을 때 쓰는 말이에요. 현장에서 가장 자주 쓰는 말이에요. 모르면 그냥 넘어가지 말고 다시 말해 달라고 부탁해요.
 w sí | 네 · 가장 흔한 대답 | 네
 e N | Sí, claro. | 네, 물론이죠.
 e N | Sí, quiero. | 네, 원해요.
@@ -105,7 +105,7 @@ d 카를로스 | Le digo otra vez: ¿quiere café? | 다시 말할게요. 커피
 d 인수 | Ah, sí, por favor. Más despacio, por favor. | 아, 네, 주세요. 좀 더 천천히요.
 d 카를로스 | Claro, con gusto. | 물론이죠.
 
-@ 1-01-04 | 느낌 한마디 | 기분이나 몸 상태를 한마디로 말하는 말이에요. 좋다, 피곤하다, 배고프다를 바로 전해요.
+@ 1-01-04 | 느낌 한마디 | 기분이나 몸 상태를 한마디로 말하는 말이에요. 좋다, 피곤하다, 배고프다를 바로 전해서, 아플 때나 쉬고 싶을 때도 쓸 수 있어요.
 w ¡qué bonito! | 정말 예뻐요! · 경치나 물건을 보고 | 예뻐요!
 e N | ¡Qué bonito el lago! | 호수가 정말 예뻐요!
 e N | ¡Qué bonito está el día! | 날씨가 정말 좋네요!
@@ -135,7 +135,7 @@ d 인수 | Sí, ¡qué bonito! Pero ¡qué calor! | 네, 정말 예뻐요! 그�
 d 아나 | Jaja, aquí siempre hace calor. ¿Está cansado? | 하하, 여기는 늘 더워요. 피곤해요?
 d 인수 | Un poco, pero estoy contento. | 조금요, 그래도 기뻐요.
 
-@ 1-01-05 | 묻고 답하기 | '뭐, 어디, 누구, 언제, 얼마, 왜'로 묻고 짧게 답하는 말이에요. 묻는 말에는 늘 강세 표시(´)가 붙어요.
+@ 1-01-05 | 묻고 답하기 | '뭐, 어디, 누구, 언제, 얼마, 왜'로 묻고 짧게 답하는 말이에요. 묻는 말에는 늘 강세 표시(´)가 붙어요. 끝을 올려 물어요.
 w ¿qué? | 무엇, 뭐 | 뭐예요?
 e N | ¿Qué es esto? | 이건 뭐예요?
 e N | ¿Qué quiere comer? | 뭐 드시고 싶어요?
@@ -164,7 +164,7 @@ d 카를로스 | Está cerca. ¿Qué quiere comprar? | 가까워요. 뭘 사고 
 d 인수 | Frutas. ¿Cuánto cuestan los mangos? | 과일이요. 망고는 얼마예요?
 d 카를로스 | Como diez córdobas. | 10코르도바쯤이에요.
 
-@ 1-02-01 | 가족 | 가족을 부르는 말이에요. 중미 사람들은 가족을 아주 소중히 여기고, 처음 만나도 가족 이야기를 자주 물어요.
+@ 1-02-01 | 가족 | 가족을 부르는 말이에요. 중미 사람들은 가족을 아주 소중히 여기고, 처음 만나도 가족 이야기를 자주 물어요. 사진을 보여 줘도 좋아요.
 w familia | 가족 | 가족
 e N | ¿Cómo está su familia? | 가족은 잘 지내요?
 e N | Mi familia vive en Corea. | 제 가족은 한국에 살아요.
@@ -222,7 +222,7 @@ d 인수 | No, soy soltero. Tengo veintiocho años. | 아니요, 미혼이에요
 d 아나 | Yo estoy casada. Tengo dos niños. | 저는 결혼했어요. 아이가 둘이에요.
 d 인수 | ¡Qué bueno! ¿Cuántos años tienen? | 좋네요! 몇 살이에요?
 
-@ 1-02-03 | 성격 | 사람의 성격을 말하는 말이에요. 함께 일하는 사람을 칭찬할 때 좋아요.
+@ 1-02-03 | 성격 | 착하다, 부지런하다처럼 사람의 성격을 말하는 말이에요. 함께 일하는 사람이나 홈스테이 가족을 칭찬할 때 쓰면 아주 좋아해요.
 w amable | 친절한 | 친절해요
 e N | Usted es muy amable. | 정말 친절하시네요.
 e N | La gente aquí es muy amable. | 여기 사람들은 정말 친절해요.
@@ -248,7 +248,7 @@ d 카를로스 | Sí, y muy trabajadora también. | 네, 그리고 아주 부지
 d 인수 | Sus hijos son alegres. | 아이들도 밝아요.
 d 카를로스 | El mayor es tímido, pero muy inteligente. | 큰애는 수줍지만 아주 똑똑해요.
 
-@ 1-02-04 | 친구·이웃 | 친구와 이웃, 사람을 사귀는 말이에요. 머무는 동네에서 사람을 소개하고 사귈 때 써요.
+@ 1-02-04 | 친구·이웃 | 친구와 이웃, 사람을 사귀는 말이에요. 머무는 동네에서 나를 소개하고 이웃과 인사를 나누며 친구를 사귈 때 자주 써요.
 w amigo | 친구 (여자는 amiga) | 친구
 e N | Él es mi amigo Carlos. | 이 사람은 제 친구 카를로스예요.
 e N | Tengo muchos amigos aquí. | 여기 친구가 많아요.

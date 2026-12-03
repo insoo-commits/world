@@ -1,5 +1,5 @@
 # P3 비슷한말
-@ 5-01-01 | '이다' ser · estar | ser는 무엇인지·어떤지(바뀌지 않는 것), estar는 어떤 상태인지·어디 있는지(바뀌는 것)예요.
+@ 5-01-01 | '이다' ser · estar | ser는 무엇인지·어떤지(바뀌지 않는 것), estar는 어떤 상태인지·어디 있는지(바뀌는 것)예요. 예문으로 비교해요.
 w ser | ~이다 · 이름, 나라, 직업, 성격, 모양 | ~이에요
 e N | Soy maestro. | 저는 선생님이에요.
 e N | María es muy alegre. | 마리아는 아주 밝은 사람이에요.
@@ -19,7 +19,7 @@ t • 자리를 말할 때는 늘 estar예요: ¿Dónde está?(어디 있어요?
 d 인수 | ¿Usted es enfermera? | 간호사세요?
 d 아나 | Sí, soy enfermera, pero hoy estoy cansada. | 네, 간호사예요. 그런데 오늘은 피곤해요.
 
-@ 5-01-02 | '알다' saber · conocer | saber는 사실·방법을 알다, conocer는 사람·곳을 직접 알다(가 봤다)예요.
+@ 5-01-02 | '알다' saber · conocer | saber는 사실·방법을 알다, conocer는 사람·곳을 직접 알다(가 봤다)예요. 상황에 맞게 골라 써요. 예문으로 비교해요.
 w saber | (사실을) 알다, ~할 줄 알다 · sé, sabe | 알아요
 e N | No sé. | 몰라요.
 e N | ¿Sabe dónde está el banco? | 은행이 어디 있는지 알아요?
@@ -38,7 +38,7 @@ t • conocer 뒤에 사람이 오면 a를 붙여요: Conozco a su hermano(당�
 d 인수 | ¿Conoce a la doctora García? | 가르시아 선생님 아세요?
 d 마리아 | Sí, la conozco, pero no sé dónde vive. | 네, 알아요. 그런데 어디 사는지는 몰라요.
 
-@ 5-01-03 | '묻다·부탁하다' preguntar · pedir | preguntar는 정보를 묻다, pedir는 무엇을 달라고 부탁하다예요.
+@ 5-01-03 | '묻다·부탁하다' preguntar · pedir | preguntar는 정보를 묻다, pedir는 무엇을 달라고 부탁하다예요. 가게와 식당에서 부탁할 때 날마다 쓰는 말이라, 예문으로 둘의 차이를 익혀 두세요.
 w preguntar | 묻다 | 물어요
 e N | Voy a preguntar el precio. | 값을 물어볼게요.
 e N | ¿Puedo preguntar algo? | 뭐 좀 물어봐도 돼요?
@@ -59,7 +59,7 @@ t • 식당에서 주문하는 것도 pedir예요: ¿Qué va a pedir?(뭘 주�
 d 인수 | ¿Qué dice el señor? | 저 아저씨가 뭐라고 해요?
 d 카를로스 | Pregunta si queremos pedir algo más. | 더 주문할 거 있는지 물어봐요.
 
-@ 5-01-04 | '가져가다·가져오다' llevar · traer | llevar는 여기서 저기로 가져가다, traer는 저기서 여기로 가져오다예요.
+@ 5-01-04 | '가져가다·가져오다' llevar · traer | llevar는 여기서 저기로 가져가다, traer는 저기서 여기로 가져오다예요. 물건을 가져오거나 가져갈 때 방향을 생각하면 쉬워요. 예문으로 둘의 차이를 익혀요.
 w llevar | 가져가다, 데려가다 · 입고 있다 | 가져가요
 e N | Lleve agua al trabajo. | 일터에 물을 가져가세요.
 e N | ¿Me lleva al centro? | 시내까지 태워 줄래요?
@@ -78,7 +78,7 @@ t • buscar는 찾는 행동, encontrar는 찾아낸 결과예요. 영어 look 
 d 인수 | ¿Qué llevo a la fiesta? | 잔치에 뭘 가져갈까요?
 d 아나 | Traiga refrescos, por favor. | 음료수 좀 가져와 주세요.
 
-@ 5-01-05 | '보다' ver · mirar · buscar | ver는 보이다·보다, mirar는 눈을 두고 보다, buscar는 찾다예요.
+@ 5-01-05 | '보다' ver · mirar · buscar | ver는 보이다·보다, mirar는 눈을 두고 보다, buscar는 찾다예요. 구경하고 물건을 찾을 때 골라 쓰니, 예문으로 셋의 차이를 익혀 두면 좋아요.
 w ver | 보다, 보이다 · veo, ve | 봐요
 e N | No veo bien. | 잘 안 보여요.
 e N | Nos vemos mañana. | 내일 봐요.

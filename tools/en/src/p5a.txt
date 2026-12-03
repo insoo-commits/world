@@ -1,6 +1,6 @@
 # 기초회화 (1) 인사·사람. 모두 새로 쓴 문장 (영어가 서로 통하는 말로 쓰이는 봉사·여행지: 필리핀, 동아프리카, 남아시아, 태평양 등. 미국식 발음)
 # 사람: 인수(한국 봉사자, 남), 민지(한국 봉사자, 여), 그레이스(필리핀 담당자, 여), 조셉(케냐 선생님, 남), 프리야(인도 친구, 여), 대니얼(현지 운전기사, 남)
-@ 1-01-01 | 인사·첫 만남 | 처음 만난 사람과 나누는 인사예요. 공항, 숙소, 봉사 현장 어디서나 가장 먼저 쓰는 말이에요.
+@ 1-01-01 | 인사·첫 만남 | 처음 만난 사람과 나누는 인사예요. 공항, 숙소, 봉사 현장 어디서나 가장 먼저 쓰는 말이에요. 웃으며 눈을 맞추고 인사해요.
 w hello | 안녕하세요 · 누구에게나 쓰는 인사 | 안녕하세요
 e N | Hello! How are you? | 안녕하세요! 잘 지내세요?
 e N | Hello, I'm Insu. | 안녕하세요, 저는 인수예요.
@@ -38,7 +38,7 @@ d 인수 | Good morning. My name is Insu. Nice to meet you. | 좋은 아침이�
 d 그레이스 | Nice to meet you, too. Where are you from? | 저도 반가워요. 어디에서 오셨어요?
 d 인수 | I'm from South Korea. | 한국에서 왔어요.
 
-@ 1-01-02 | 감사·사과 | 고마울 때, 미안할 때 하는 말과 그 대답이에요. 하루에도 몇 번씩 쓰는 가장 기본 표현이에요.
+@ 1-01-02 | 감사·사과 | 고마울 때, 미안할 때 하는 말과 그 대답이에요. 하루에도 몇 번씩 쓰는 가장 기본 표현이라, 숙소와 가게에서 먼저 써 보며 익혀요.
 w thank you | 고마워요 · 가장 많이 쓰는 감사 인사 | 고마워요
 e N | Thank you so much. | 정말 고마워요.
 e N | Thank you for your help. | 도와줘서 고마워요.
@@ -68,7 +68,7 @@ d 프리야 | Oh, yes! Thank you so much. | 아, 네! 정말 고마워요.
 d 민지 | You're welcome. | 천만에요.
 d 프리야 | Sorry, I was in a hurry. | 미안해요, 제가 급했어요.
 
-@ 1-01-03 | 네·아니요·다시 말해 주세요 | 대답하는 말과, 못 알아들었을 때 쓰는 말이에요. 현장에서 가장 자주 쓰는 말이에요.
+@ 1-01-03 | 네·아니요·다시 말해 주세요 | 대답하는 말과, 못 알아들었을 때 쓰는 말이에요. 현장에서 가장 자주 쓰는 말이에요. 모르면 다시 말해 달라고 해요.
 w yes | 네 | 네
 e N | Yes, please. | 네, 주세요.
 e N | Yes, that's right. | 네, 맞아요.
@@ -100,7 +100,7 @@ d 인수 | Sorry? Could you say that again, please? | 네? 다시 한 번 말해
 d 조셉 | Eight thirty. Half past eight. | 8시 30분이요. 8시 반.
 d 인수 | Oh, I see. Thank you. | 아, 알겠어요. 고마워요.
 
-@ 1-01-04 | 부탁하기 | 무엇을 달라고 하거나 도와 달라고 할 때 쓰는 말이에요. please 하나로 말이 훨씬 부드러워져요.
+@ 1-01-04 | 부탁하기 | 무엇을 달라고 하거나 도와 달라고 할 때 쓰는 말이에요. please 하나로 말이 훨씬 부드러워져요. 부탁 끝에는 꼭 붙여요.
 w please | 부디, ~해 주세요 · 부탁할 때 꼭 붙이는 말 | 주세요
 e N | Water, please. | 물 주세요.
 e N | Please come in. | 들어오세요.
@@ -131,7 +131,7 @@ d 직원 | Sure. What do you need? | 그럼요. 뭐가 필요하세요?
 d 민지 | I'd like a map of the city, please. | 시내 지도 하나 주세요.
 d 직원 | Here you are. | 여기 있어요.
 
-@ 1-01-05 | 기분·느낌 | 기분과 몸 상태를 말하는 말이에요. 봉사 현장에서 서로 안부를 묻고 챙길 때 써요.
+@ 1-01-05 | 기분·느낌 | 기분과 몸 상태를 말하는 말이에요. 봉사 현장에서 서로 안부를 묻고 챙길 때 써요. 아침마다 How are you?로 안부를 묻고, 피곤하거나 아플 때도 솔직하게 말해요.
 w happy | 기쁜, 행복한 | 기뻐요
 e N | I'm so happy to be here. | 여기 와서 정말 기뻐요.
 e N | The children look happy. | 아이들이 행복해 보여요.
@@ -162,7 +162,7 @@ d 민지 | I'm okay. Just a little tired. | 괜찮아요. 그냥 좀 피곤해�
 d 그레이스 | Take a rest. Drink some water. | 좀 쉬어요. 물 좀 마셔요.
 d 민지 | Thank you. I'm happy to be here. | 고마워요. 여기 와서 기뻐요.
 
-@ 1-01-06 | 묻고 답하기 | 무엇, 어디, 언제, 누구, 왜, 어떻게를 묻는 말이에요. 궁금한 것은 이 여섯 말로 거의 다 물을 수 있어요.
+@ 1-01-06 | 묻고 답하기 | 무엇, 어디, 언제, 누구, 왜, 어떻게를 묻는 말이에요. 궁금한 것은 이 여섯 말로 거의 다 물을 수 있어요. 끝을 올리지 않고 물어요.
 w what | 무엇 | 뭐예요?
 e N | What is this? | 이건 뭐예요?
 e N | What time is it? | 몇 시예요?
@@ -192,7 +192,7 @@ d 조셉 | It's ugali. We eat it every day. | 우갈리예요. 우리는 매일 
 d 인수 | How do you eat it? | 어떻게 먹어요?
 d 조셉 | With your right hand, like this. | 오른손으로요, 이렇게요.
 
-@ 1-02-01 | 자기소개 | 이름, 나라, 하는 일을 말하는 짧은 자기소개예요. 봉사 첫날과 모임에서 꼭 하게 돼요.
+@ 1-02-01 | 자기소개 | 이름, 나라, 하는 일을 말하는 짧은 자기소개예요. 봉사 첫날과 모임에서 꼭 하게 돼요. 짧게 연습해 두세요. 첫인사가 쉬워져요.
 w I'm from | ~에서 왔어요 | ~에서 왔어요
 e N | I'm from South Korea. | 저는 한국에서 왔어요.
 e N | I'm from Seoul, the capital of Korea. | 한국의 수도 서울에서 왔어요.
@@ -223,7 +223,7 @@ d 인수 | Hi, everyone. I'm Insu. I'm from South Korea. | 여러분 안녕하�
 d 인수 | I'm a college student. I'm here for two weeks. | 대학생이고, 2주 동안 여기 있어요.
 d 그레이스 | Welcome, Insu! | 환영해요, 인수!
 
-@ 1-02-02 | 가족 | 가족을 묻고 소개하는 말이에요. 현지 사람들은 가족 이야기를 아주 좋아해서 처음 만나면 자주 물어요.
+@ 1-02-02 | 가족 | 가족을 묻고 소개하는 말이에요. 현지 사람들은 가족 이야기를 아주 좋아해서 처음 만나면 자주 물어요. 사진을 보여 주면 좋아요.
 w family | 가족 | 가족
 e N | How big is your family? | 가족이 몇 명이에요?
 e N | I have a small family. | 우리 가족은 적어요.
@@ -252,7 +252,7 @@ d 민지 | Yes, I have one younger brother. | 네, 남동생이 하나 있어요
 d 프리야 | I have three sisters! | 저는 자매가 셋이에요!
 d 민지 | Wow, a big family! | 와, 대가족이네요!
 
-@ 1-02-03 | 친구·이웃 | 친구와 이웃, 함께 일하는 사람을 부르는 말이에요. 현지에서 사귄 사람들을 소개할 때 써요.
+@ 1-02-03 | 친구·이웃 | 친구와 이웃, 함께 일하는 사람을 부르는 말이에요. 현지에서 사귄 사람들을 소개할 때 써요. 이름을 꼭 기억해요.
 w friend | 친구 | 친구
 e N | This is my friend, Grace. | 이쪽은 제 친구 그레이스예요.
 e N | We became good friends. | 우리는 좋은 친구가 됐어요.
@@ -279,7 +279,7 @@ d 조셉 | Hello, Minji. Welcome to Kenya. | 안녕하세요, 민지. 케냐에 
 d 민지 | Thank you. Everyone here is so kind. | 고마워요. 여기 사람들은 모두 정말 친절해요.
 d 조셉 | You are our guests. | 여러분은 우리 손님이잖아요.
 
-@ 1-02-04 | 나이·하는 일 | 나이와 직업을 묻고 답하는 말이에요. 아이들과 이야기할 때는 몇 살인지, 커서 뭐가 되고 싶은지 자주 물어요.
+@ 1-02-04 | 나이·하는 일 | 나이와 직업을 묻고 답하는 말이에요. 아이들과 이야기할 때는 몇 살인지, 커서 뭐가 되고 싶은지 자주 물어요. 짧게 답하면 돼요.
 w old | 나이가 ~인, 늙은 | ~살
 e N | How old are you? | 몇 살이에요?
 e N | I'm twenty-three years old. | 저는 스물세 살이에요.

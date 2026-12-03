@@ -1,5 +1,5 @@
 # 기초회화 (4) 시장·교통
-@ 1-07-01 | 가게에서 | 물건을 찾고 살 때 쓰는 기본 말이에요. 동네 작은 가게(필리핀은 sari-sari store)에서 대부분 살 수 있어요.
+@ 1-07-01 | 가게에서 | 물건을 찾고 살 때 쓰는 기본 말이에요. 동네 작은 가게(필리핀은 sari-sari store)에서 대부분 살 수 있어요. 필요한 물건을 찾을 때 써요.
 w store | 가게 | 가게
 e N | Is there a store near here? | 이 근처에 가게 있어요?
 e N | The store closes at nine. | 가게는 9시에 닫아요.
@@ -26,7 +26,7 @@ d 인수 | Yes. Do you have mosquito spray? | 네. 모기약 있어요?
 d 직원 | Yes, it's over there, next to the soap. | 네, 저기 비누 옆에 있어요.
 d 인수 | Great, thank you. | 좋아요, 고마워요.
 
-@ 1-07-02 | 가격과 흥정 | 값을 묻고 깎을 때 쓰는 말이에요. 시장과 기념품 가게에서는 웃으며 흥정해도 괜찮아요.
+@ 1-07-02 | 가격과 흥정 | 값을 묻고 깎을 때 쓰는 말이에요. 시장과 기념품 가게에서는 웃으며 흥정해도 괜찮아요. 값은 먼저 물어요. 너무 깎지는 마세요.
 w how much | 얼마 | 얼마예요?
 e N | How much is this? | 이거 얼마예요?
 e N | How much are these? | 이것들은 얼마예요?
@@ -54,7 +54,7 @@ d 상인 | Eight hundred pesos. | 800페소요.
 d 민지 | That's a little expensive. How about six hundred? | 좀 비싸요. 600은 어때요?
 d 상인 | Seven hundred, last price. | 700, 마지막 가격이에요.
 
-@ 1-07-03 | 과일·채소 | 시장에서 사는 과일과 채소 이름이에요. 열대 과일은 이름을 알면 고르기가 쉬워요.
+@ 1-07-03 | 과일·채소 | 시장에서 사는 과일과 채소 이름이에요. 열대 과일은 이름을 알면 고르기가 쉬워요. 무게로 사요. 맛보기도 부탁해요.
 w fruit | 과일 | 과일
 e N | I want to buy some fruit. | 과일 좀 사고 싶어요.
 e N | What fruit is in season now? | 요즘 제철 과일이 뭐예요?
@@ -81,7 +81,7 @@ d 상인 | One hundred twenty per kilo. | 1킬로에 120이요.
 d 인수 | Are they sweet? | 달아요?
 d 상인 | Very sweet! Try one. | 아주 달아요! 하나 먹어 봐요.
 
-@ 1-07-04 | 옷·사이즈 | 옷과 신발을 사고 입어 볼 때 쓰는 말이에요. 현지 날씨와 예절에 맞는 옷을 고를 때 써요.
+@ 1-07-04 | 옷·사이즈 | 옷과 신발을 사고 입어 볼 때 쓰는 말이에요. 현지 날씨와 예절에 맞는 옷을 고를 때 써요. 크기를 물어요. 다른 색도 물어봐요.
 w try on | 입어 보다 | 입어 봐요
 e N | Can I try this on? | 이거 입어 봐도 돼요?
 e N | Where can I try it on? | 어디서 입어 봐요?
@@ -108,7 +108,7 @@ d 직원 | Sure. The fitting room is over there. | 그럼요. 탈의실은 저�
 d 민지 | It's too big. Do you have a smaller size? | 너무 커요. 더 작은 사이즈 있어요?
 d 직원 | Let me check. | 찾아볼게요.
 
-@ 1-07-05 | 생활용품 | 숙소와 봉사 현장에서 자주 사는 물건 이름이에요. 가게에서 찾을 때 바로 써요.
+@ 1-07-05 | 생활용품 | 숙소와 봉사 현장에서 자주 사는 물건 이름이에요. 가게에서 찾을 때 바로 써요. 비누, 수건, 휴지, 모기약처럼 꼭 필요한 물건 이름을 먼저 익혀 두세요.
 w soap | 비누 | 비누
 e N | Where is the soap? | 비누 어디 있어요?
 e N | Wash your hands with soap. | 비누로 손 씻어요.
@@ -135,7 +135,7 @@ d 상인 | Yes. How many rolls? | 네. 몇 개요?
 d 인수 | Four, and one soap, please. | 네 개요, 그리고 비누 하나 주세요.
 d 상인 | Do you need a bag? | 봉지 필요해요?
 
-@ 1-07-06 | 색깔 | 색깔 이름이에요. 물건을 고르거나 잃어버린 짐, 사람의 옷을 설명할 때 써요.
+@ 1-07-06 | 색깔 | 색깔 이름이에요. 물건을 고르거나 잃어버린 짐, 사람의 옷을 설명할 때 써요. 짐을 잃어버렸을 때 가방 색과 모양을 말하려면 꼭 필요한 말이에요.
 w red | 빨간색 | 빨간색
 e N | I want the red one. | 빨간 거 주세요.
 e N | She is wearing a red dress. | 그 사람은 빨간 원피스를 입었어요.
@@ -162,7 +162,7 @@ d 민지 | It's black, with a white ribbon. | 까만색에 흰 리본이 달려 
 d 직원 | Is this it? | 이거예요?
 d 민지 | Yes! That's my bag. Thank you! | 네! 제 가방이에요. 고마워요!
 
-@ 1-08-01 | 택시·차량 호출 | 택시와 차량 호출 앱을 탈 때 쓰는 말이에요. 타기 전에 값이나 미터기를 확인해요.
+@ 1-08-01 | 택시·차량 호출 | 택시와 차량 호출 앱을 탈 때 쓰는 말이에요. 타기 전에 값이나 미터기를 확인해요. 갈 곳 주소를 미리 보여 주고, 내릴 때는 Stop here, please.라고 해요.
 w take me to | ~로 데려다주세요 | ~로 가 주세요
 e N | Please take me to this address. | 이 주소로 가 주세요.
 e N | Take me to the airport, please. | 공항으로 가 주세요.
@@ -189,7 +189,7 @@ d 기사 | Three hundred. | 300이요.
 d 인수 | Can you use the meter? | 미터기 켜 줄 수 있어요?
 d 기사 | Okay, okay. Get in. | 알았어요, 타세요.
 
-@ 1-08-02 | 버스·대중교통 | 버스, 기차, 지프니, 마타투 같은 대중교통을 탈 때 쓰는 말이에요. 어디서 내리는지 미리 말해 두면 안심이에요.
+@ 1-08-02 | 버스·대중교통 | 버스, 기차, 지프니, 마타투 같은 대중교통을 탈 때 쓰는 말이에요. 어디서 내리는지 미리 말해 두면 안심이에요. 요금도 미리 물어요.
 w bus stop | 버스 정류장 | 정류장
 e N | Where is the bus stop? | 버스 정류장이 어디예요?
 e N | Wait at the bus stop. | 정류장에서 기다려요.
@@ -217,7 +217,7 @@ d 기사 | Yes. Get on. | 네. 타세요.
 d 민지 | How much is the fare? And please tell me when to get off. | 차비 얼마예요? 그리고 내릴 때 알려 주세요.
 d 기사 | Fifty. Okay, I'll tell you. | 50이요. 알았어요, 알려 줄게요.
 
-@ 1-08-03 | 길 묻기 | 길을 잃었을 때 묻고 듣는 말이에요. 지도를 보여 주며 물으면 훨씬 쉽게 통해요.
+@ 1-08-03 | 길 묻기 | 길을 잃었을 때 묻고 듣는 말이에요. 지도를 보여 주며 물으면 훨씬 쉽게 통해요. 천천히 다시 말해 달라고 부탁하면 대부분 친절하게 다시 알려 줘요.
 w how do I get to | ~에 어떻게 가요? | 어떻게 가요?
 e N | How do I get to the train station? | 기차역에 어떻게 가요?
 e N | How do I get there? | 거기 어떻게 가요?
@@ -244,7 +244,7 @@ d 행인 | Go straight and turn left at the church. | 쭉 가다가 교회에서
 d 인수 | Is it far? | 멀어요?
 d 행인 | No, about five minutes on foot. | 아니요, 걸어서 5분쯤이에요.
 
-@ 1-08-04 | 어디 있어요? | 물건이나 장소가 어디 있는지 말하는 말이에요. 안, 위, 옆, 앞, 뒤를 함께 익혀요.
+@ 1-08-04 | 어디 있어요? | 물건이나 장소가 어디 있는지 말하는 말이에요. 안, 위, 옆, 앞, 뒤를 함께 익혀요. 길을 찾고 물건이 어디 있는지 물을 때 날마다 쓰는 말이에요.
 w next to | ~ 옆에 | 옆에
 e N | The bank is next to the hotel. | 은행은 호텔 옆에 있어요.
 e N | Sit next to me. | 제 옆에 앉아요.
@@ -271,7 +271,7 @@ d 상인 | Yes, across from the market. | 네, 시장 건너편에요.
 d 민지 | Next to the bank? | 은행 옆이요?
 d 상인 | Yes, in front of the bus stop. | 네, 버스 정류장 앞이에요.
 
-@ 1-08-05 | 장소 | 마을과 도시에서 자주 찾는 곳 이름이에요. 길을 묻거나 약속 장소를 정할 때 써요.
+@ 1-08-05 | 장소 | 마을과 도시에서 자주 찾는 곳 이름이에요. 길을 묻거나 약속 장소를 정할 때 써요. 병원, 약국, 은행, 시장처럼 가까운 곳부터 먼저 외워 두면 좋아요.
 w hospital | 병원 | 병원
 e N | Where is the nearest hospital? | 가장 가까운 병원이 어디예요?
 e N | Take him to the hospital. | 그분을 병원에 데려가요.
@@ -298,7 +298,7 @@ d 조셉 | In town, about twenty minutes by car. | 시내에 있어요, 차로 2
 d 인수 | Is there a clinic in the village? | 마을에 보건소 있어요?
 d 조셉 | Yes, next to the school. | 네, 학교 옆에요.
 
-@ 1-08-06 | 거리·걸리는 시간 | 얼마나 먼지, 얼마나 걸리는지 묻는 말이에요. 이동 계획을 세울 때 써요.
+@ 1-08-06 | 거리·걸리는 시간 | 얼마나 먼지, 얼마나 걸리는지 묻는 말이에요. 이동 계획을 세울 때 써요. 걸어서 갈 수 있는지, 차로 얼마나 걸리는지 묻고 출발 시간을 정해요.
 w how long | 얼마나 오래 | 얼마나 걸려요?
 e N | How long does it take? | 얼마나 걸려요?
 e N | How long is the drive? | 차로 얼마나 가요?

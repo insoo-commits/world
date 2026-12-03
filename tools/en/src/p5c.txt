@@ -1,5 +1,5 @@
 # 기초회화 (3) 숙소·식당
-@ 1-05-01 | 호텔 체크인 | 숙소에 도착해 방을 받을 때 쓰는 말이에요. 예약 이름을 말하고 아침 식사와 와이파이를 확인해요.
+@ 1-05-01 | 호텔 체크인 | 숙소에 도착해 방을 받을 때 쓰는 말이에요. 예약 이름을 말하고 아침 식사와 와이파이를 확인해요. 체크아웃 시간도 물어요.
 w reservation | 예약 | 예약
 e N | I have a reservation. | 예약했어요.
 e N | The reservation is under Kim. | 김으로 예약했어요.
@@ -56,7 +56,7 @@ d 직원 | I'm sorry. I'll send someone up. | 죄송합니다. 사람을 올려 
 d 인수 | Thanks. And could I have more towels? | 고마워요. 그리고 수건 좀 더 주실래요?
 d 직원 | Of course. | 물론이죠.
 
-@ 1-05-03 | 홈스테이 | 현지 가정에서 지낼 때 쓰는 말이에요. 집 규칙을 묻고 고마움을 자주 표현하면 금방 가족처럼 지내요.
+@ 1-05-03 | 홈스테이 | 현지 가정에서 지낼 때 쓰는 말이에요. 집 규칙을 묻고 고마움을 자주 표현하면 금방 가족처럼 지내요. 집안일도 함께 도와요.
 w make yourself at home | 편하게 지내세요 · 손님을 맞는 말 | 편하게 지내세요
 e N | Welcome! Make yourself at home. | 어서 와요! 편하게 지내요.
 e N | Please, make yourself at home. | 자, 편하게 계세요.
@@ -83,7 +83,7 @@ d 민지 | Thank you so much. Are there any house rules? | 정말 고마워요. 
 d 집주인 | Please come home before nine. | 9시 전에만 들어와요.
 d 민지 | Okay. Can I help with dinner? | 알겠어요. 저녁 준비 도와드려도 돼요?
 
-@ 1-05-04 | 집 안·가구 | 집 안의 곳곳과 가구 이름이에요. 숙소에서 무엇이 어디 있는지 묻고 말할 때 써요.
+@ 1-05-04 | 집 안·가구 | 집 안의 곳곳과 가구 이름이에요. 숙소에서 무엇이 어디 있는지 묻고 말할 때 써요. 도착한 날부터 쓰니, 방, 부엌, 화장실 이름을 먼저 익혀 두면 편해요.
 w kitchen | 부엌 | 부엌
 e N | The kitchen is downstairs. | 부엌은 아래층에 있어요.
 e N | We cook in the kitchen together. | 우리는 부엌에서 같이 요리해요.
@@ -110,7 +110,7 @@ d 집주인 | There's a plug next to the table. | 탁자 옆에 콘센트가 있
 d 인수 | Thank you. Can I turn on the fan too? | 고마워요. 선풍기도 켜도 돼요?
 d 집주인 | Sure, it's very hot tonight. | 그럼요, 오늘 밤 아주 덥네요.
 
-@ 1-05-05 | 빨래·청소 | 숙소에서 빨래하고 치우는 일에 관한 말이에요. 단체로 지낼 때 당번을 정하는 말도 함께 익혀요.
+@ 1-05-05 | 빨래·청소 | 숙소에서 빨래하고 치우는 일에 관한 말이에요. 단체로 지낼 때 당번을 정하는 말도 함께 익혀요. 서로 도우며 지내요.
 w laundry | 빨래, 세탁 | 빨래
 e N | Is there a laundry service? | 세탁 서비스 있어요?
 e N | I need to do my laundry. | 빨래를 해야 해요.
@@ -137,7 +137,7 @@ d 그레이스 | On the roof. There's a clothesline. | 옥상에요. 빨랫줄�
 d 민지 | Thanks. Whose turn is it to clean today? | 고마워요. 오늘 청소는 누구 차례예요?
 d 그레이스 | It's Insu's turn! | 인수 차례예요!
 
-@ 1-06-01 | 주문하기 | 식당에서 자리를 잡고 음식을 시키는 말이에요. 메뉴를 가리키며 This one, please.만 해도 통해요.
+@ 1-06-01 | 주문하기 | 식당에서 자리를 잡고 음식을 시키는 말이에요. 메뉴를 가리키며 This one, please.만 해도 통해요. 자리를 고를 때도 써요.
 w menu | 메뉴, 차림표 | 메뉴
 e N | Can I see the menu, please? | 메뉴 좀 볼 수 있을까요?
 e N | Do you have an English menu? | 영어 메뉴 있어요?
@@ -166,7 +166,7 @@ d 인수 | What do you recommend? | 뭐가 맛있어요?
 d 직원 | Our chicken adobo is very popular. | 저희 치킨 아도보가 인기가 많아요.
 d 인수 | Great. I'll have that, for here. | 좋아요. 그걸로 주세요, 먹고 갈게요.
 
-@ 1-06-02 | 음식 고르기 | 맵기, 양, 재료를 말해 음식을 고르는 말이에요. 입에 맞는 음식을 찾을 때 써요.
+@ 1-06-02 | 음식 고르기 | 맵기, 양, 재료를 말해 음식을 고르는 말이에요. 입에 맞는 음식을 찾을 때 써요. 맵지 않게, 양을 조금만 달라고 할 때 바로 쓰니 식당에 가기 전에 익혀 두세요.
 w spicy | 매운 | 매워요
 e N | Is it spicy? | 매워요?
 e N | Not too spicy, please. | 너무 맵지 않게 해 주세요.
@@ -194,7 +194,7 @@ d 직원 | A little. | 조금이요.
 d 민지 | Okay. Rice and soup, without chili, please. | 그럼 밥이랑 국, 고추 빼고 주세요.
 d 직원 | Sure. Anything to drink? | 네. 마실 건요?
 
-@ 1-06-03 | 음료 | 물, 차, 커피, 주스를 시키는 말이에요. 물은 병에 든 물인지 꼭 확인해요.
+@ 1-06-03 | 음료 | 물, 차, 커피, 주스를 시키는 말이에요. 물은 병에 든 물인지 꼭 확인해요. 얼음을 빼 달라고 할 때도 쓰니, 물과 얼음이 깨끗한지 걱정될 때 꼭 말해요.
 w bottled water | 병에 든 물, 생수 | 생수
 e N | A bottle of water, please. | 생수 한 병 주세요.
 e N | Is this bottled water? | 이거 생수예요?
@@ -222,7 +222,7 @@ d 인수 | A bottle of water, please. No ice. | 생수 한 병 주세요. 얼음
 d 직원 | Cold or room temperature? | 찬 거요, 미지근한 거요?
 d 인수 | Cold, please. | 찬 걸로요.
 
-@ 1-06-04 | 맛 | 맛을 말하는 말이에요. 현지 음식을 먹고 느낌을 말하면 대접한 사람이 무척 기뻐해요.
+@ 1-06-04 | 맛 | 맛을 말하는 말이에요. 현지 음식을 먹고 느낌을 말하면 대접한 사람이 무척 기뻐해요. 맛있다는 말부터 익혀요. 요리법도 물어봐요.
 w sweet | 단, 달콤한 | 달아요
 e N | This cake is very sweet. | 이 케이크 아주 달아요.
 e N | Not too sweet, please. | 너무 달지 않게 해 주세요.
@@ -249,7 +249,7 @@ d 민지 | Wow, it's sweet and cold! | 와, 달고 시원해요!
 d 그레이스 | Do you like it? | 맛있어요?
 d 민지 | Yes, it tastes great! | 네, 맛이 끝내줘요!
 
-@ 1-06-05 | 알레르기·못 먹는 것 | 못 먹는 음식과 알레르기를 알리는 말이에요. 건강과 바로 이어지니 분명하게 말해요.
+@ 1-06-05 | 알레르기·못 먹는 것 | 못 먹는 음식과 알레르기를 알리는 말이에요. 건강과 바로 이어지니 분명하게 말해요. 미리 적어 두면 좋아요. 카드로 보여 줘도 돼요.
 w allergic | 알레르기가 있는 | 알레르기가 있어요
 e N | I'm allergic to peanuts. | 땅콩 알레르기가 있어요.
 e N | Are you allergic to anything? | 알레르기 있는 거 있어요?
@@ -274,7 +274,7 @@ d 민지 | Does this curry contain nuts? I'm allergic. | 이 카레에 견과류
 d 직원 | Yes, it has cashews. | 네, 캐슈너트가 들어 있어요.
 d 민지 | Then I'll have the vegetable curry, please. | 그럼 채소 카레로 주세요.
 
-@ 1-06-06 | 계산 | 밥값을 내고 영수증을 받을 때 쓰는 말이에요. 나눠 낼지 한 번에 낼지도 함께 말해요.
+@ 1-06-06 | 계산 | 밥값을 내고 영수증을 받을 때 쓰는 말이에요. 나눠 낼지 한 번에 낼지도 함께 말해요. 팁 문화도 확인해요. 거스름돈도 확인해요.
 w bill | 계산서 | 계산서
 e N | Can we have the bill, please? | 계산서 주실래요?
 e N | The bill, please. | 계산해 주세요.

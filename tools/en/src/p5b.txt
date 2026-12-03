@@ -1,5 +1,5 @@
 # 기초회화 (2) 숫자·때·공항
-@ 1-03-01 | 숫자 1–20 | 물건을 세고 값을 말할 때 쓰는 숫자예요. 13과 30처럼 헷갈리는 숫자는 끝소리를 세게 들어요.
+@ 1-03-01 | 숫자 1–20 | 물건을 세고 값을 말할 때 쓰는 숫자예요. 13과 30처럼 헷갈리는 숫자는 끝소리를 세게 들어요. 값을 말할 때 써요.
 w one | 하나, 1 | 1
 e N | Just one, please. | 하나만 주세요.
 e N | One ticket to Cebu, please. | 세부 가는 표 한 장 주세요.
@@ -29,7 +29,7 @@ d 인수 | Two, please. | 두 명이요.
 d 직원 | Two? Okay, table five. | 두 분이요? 네, 5번 테이블이에요.
 d 인수 | Thank you. | 고마워요.
 
-@ 1-03-02 | 큰 숫자와 돈 | 값을 말하고 들을 때 쓰는 큰 숫자예요. 나라마다 돈 단위가 달라서 페소, 실링, 루피 같은 이름도 함께 익혀요.
+@ 1-03-02 | 큰 숫자와 돈 | 값을 말하고 들을 때 쓰는 큰 숫자예요. 나라마다 돈 단위가 달라서 페소, 실링, 루피 같은 이름도 함께 익혀요. 값을 들을 때 써요.
 w hundred | 백, 100 | 100
 e N | It's one hundred pesos. | 100페소예요.
 e N | Two hundred shillings, please. | 200실링 주세요.
@@ -57,7 +57,7 @@ d 상인 | Three hundred fifty pesos. | 350페소요.
 d 인수 | Here's five hundred. | 500 여기 있어요.
 d 상인 | Thank you. Here's your change, one fifty. | 고마워요. 거스름돈 150이요.
 
-@ 1-03-03 | 날짜와 요일 | 날짜와 요일을 말하는 법이에요. 비행기 표, 약속, 봉사 일정을 맞출 때 꼭 확인해요.
+@ 1-03-03 | 날짜와 요일 | 날짜와 요일을 말하는 법이에요. 비행기 표, 약속, 봉사 일정을 맞출 때 꼭 확인해요. 날짜를 쓰는 순서도 함께 봐요.
 w Monday | 월요일 | 월요일
 e N | We start on Monday. | 우리는 월요일에 시작해요.
 e N | See you on Monday. | 월요일에 봐요.
@@ -84,7 +84,7 @@ d 그레이스 | It's Tuesday, December second. | 12월 2일 화요일이에요.
 d 민지 | Our flight is on Saturday. | 우리 비행기는 토요일이에요.
 d 그레이스 | Oh no, only four days left! | 아이고, 나흘밖에 안 남았네요!
 
-@ 1-03-04 | 오늘·내일·어제 | 때를 말하는 가장 기본 말이에요. 일정을 묻고 약속을 잡을 때 써요.
+@ 1-03-04 | 오늘·내일·어제 | 때를 말하는 가장 기본 말이에요. 일정을 묻고 약속을 잡을 때 써요. 오늘, 내일, 어제, 다음 주 같은 말을 숫자와 함께 묶어서 익혀 두면 좋아요.
 w today | 오늘 | 오늘
 e N | What are we doing today? | 오늘 뭐 해요?
 e N | It's very hot today. | 오늘 아주 더워요.
@@ -111,7 +111,7 @@ d 조셉 | Soon. Maybe in ten minutes. | 곧요. 아마 10분 뒤에요.
 d 인수 | Okay. I'll wait here. | 알겠어요. 여기서 기다릴게요.
 d 조셉 | Thank you. Sorry for the wait. | 고마워요. 기다리게 해서 미안해요.
 
-@ 1-03-05 | 시간 | 몇 시인지 묻고 말하는 법이에요. 차 시간, 식사 시간, 모이는 시간을 맞출 때 써요.
+@ 1-03-05 | 시간 | 몇 시인지 묻고 말하는 법이에요. 차 시간, 식사 시간, 모이는 시간을 맞출 때 써요. 오전과 오후를 나누는 am, pm도 함께 익혀 두면 시간표를 읽기 쉬워요.
 w what time | 몇 시 | 몇 시예요?
 e N | What time is it now? | 지금 몇 시예요?
 e N | What time do we meet? | 몇 시에 만나요?
@@ -139,7 +139,7 @@ d 대니얼 | At six thirty in the morning. | 아침 6시 30분이요.
 d 민지 | So early! | 정말 이르네요!
 d 대니얼 | Yes, it takes three hours to the village. | 네, 마을까지 세 시간 걸려요.
 
-@ 1-03-06 | 하루 일과 | 일어나서 잘 때까지 하루를 말하는 말이에요. 숙소와 봉사 현장에서 하루 일정을 맞출 때 써요.
+@ 1-03-06 | 하루 일과 | 일어나서 잘 때까지 하루를 말하는 말이에요. 숙소와 봉사 현장에서 하루 일정을 맞출 때 써요. 짧은 문장으로 말해요.
 w get up | 일어나다 | 일어나요
 e N | I get up at six every day. | 저는 매일 6시에 일어나요.
 e N | What time do you get up? | 몇 시에 일어나요?
@@ -166,7 +166,7 @@ d 인수 | What time do we start work? | 일은 몇 시에 시작해요?
 d 그레이스 | At eight. Lunch is at twelve. | 8시요. 점심은 12시예요.
 d 인수 | Great. I'll get up at six. | 좋아요. 6시에 일어날게요.
 
-@ 1-04-01 | 공항 체크인 | 공항 카운터에서 짐을 부치고 표를 받을 때 쓰는 말이에요. 여권과 표를 손에 들고 차례를 기다려요.
+@ 1-04-01 | 공항 체크인 | 공항 카운터에서 짐을 부치고 표를 받을 때 쓰는 말이에요. 여권과 표를 손에 들고 차례를 기다려요. 창구에서 바로 써요.
 w passport | 여권 | 여권
 e N | Your passport, please. | 여권 주세요.
 e N | Here is my passport. | 여기 제 여권이에요.
@@ -195,7 +195,7 @@ d 인수 | Here you are. | 여기요.
 d 직원 | How many bags are you checking? | 짐 몇 개 부치세요?
 d 인수 | Two bags. Can I have a window seat? | 두 개요. 창가 자리 주실 수 있어요?
 
-@ 1-04-02 | 보안검색·탑승 | 보안 검색대와 탑승구에서 듣는 말이에요. 안내 방송에서 gate와 boarding을 잘 들어요.
+@ 1-04-02 | 보안검색·탑승 | 보안 검색대와 탑승구에서 듣는 말이에요. 안내 방송에서 gate와 boarding을 잘 들어요. 탑승 시간을 꼭 확인해요.
 w gate | 탑승구, 게이트 | 탑승구
 e N | Which gate is it? | 몇 번 게이트예요?
 e N | Please go to gate twelve. | 12번 게이트로 가세요.
@@ -223,7 +223,7 @@ d 민지 | Yes, a laptop. | 네, 노트북이요.
 d 직원 | Please take it out and put it in the tray. | 꺼내서 바구니에 넣어 주세요.
 d 민지 | Okay. Is this okay? | 네. 이러면 돼요?
 
-@ 1-04-03 | 입국심사 | 도착한 나라에서 입국 심사관이 묻는 말과 대답이에요. 짧고 분명하게, 사실대로 대답해요.
+@ 1-04-03 | 입국심사 | 도착한 나라에서 입국 심사관이 묻는 말과 대답이에요. 짧고 분명하게, 사실대로 대답해요. 서류도 미리 준비해요.
 w purpose | 목적 | 목적
 e N | What is the purpose of your visit? | 방문 목적이 뭐예요?
 e N | The purpose of my trip is volunteering. | 여행 목적은 봉사예요.
@@ -251,7 +251,7 @@ d 인수 | Sightseeing and visiting friends. | 관광하고 친구를 만나러 
 d 심사관 | How long will you stay? | 얼마나 머물 거예요?
 d 인수 | Two weeks. Here is my return ticket. | 2주요. 돌아가는 표 여기 있어요.
 
-@ 1-04-04 | 짐 찾기·세관 | 짐을 찾고 세관을 지날 때 쓰는 말이에요. 짐이 안 나오면 공항 안의 분실 창구에 말해요.
+@ 1-04-04 | 짐 찾기·세관 | 짐을 찾고 세관을 지날 때 쓰는 말이에요. 짐이 안 나오면 공항 안의 분실 창구에 말해요. 짐표는 꼭 챙겨 두세요.
 w baggage claim | 짐 찾는 곳 | 짐 찾는 곳
 e N | Where is the baggage claim? | 짐 찾는 곳이 어디예요?
 e N | Let's meet at baggage claim. | 짐 찾는 곳에서 만나요.
@@ -278,7 +278,7 @@ d 직원 | Can I see your baggage tag? | 짐표 좀 볼 수 있을까요?
 d 인수 | Here. It's a big blue suitcase. | 여기요. 커다란 파란 캐리어예요.
 d 직원 | Please fill out this form. We will call you. | 이 서류를 써 주세요. 연락드릴게요.
 
-@ 1-04-05 | 비행기 안 | 기내에서 승무원에게 부탁할 때 쓰는 말이에요. 음료, 담요, 자리 바꾸기처럼 짧은 부탁이 대부분이에요.
+@ 1-04-05 | 비행기 안 | 기내에서 승무원에게 부탁할 때 쓰는 말이에요. 음료, 담요, 자리 바꾸기처럼 짧은 부탁이 대부분이에요. please를 꼭 붙여요.
 w seat | 자리, 좌석 | 자리
 e N | Excuse me, I think this is my seat. | 실례지만 여기 제 자리인 것 같아요.
 e N | Can I change seats? | 자리를 바꿔도 돼요?
@@ -305,7 +305,7 @@ d 민지 | Orange juice, please. | 오렌지 주스 주세요.
 d 승무원 | Here you are. Chicken or beef for dinner? | 여기 있어요. 저녁은 닭고기, 소고기 중에 뭘로 드릴까요?
 d 민지 | Chicken, please. And could I have a blanket? | 닭고기요. 그리고 담요 하나 주시겠어요?
 
-@ 1-04-06 | 환승·연착 | 비행기를 갈아타거나 늦어졌을 때 쓰는 말이에요. 안내판의 Delayed와 Cancelled를 꼭 알아 둬요.
+@ 1-04-06 | 환승·연착 | 비행기를 갈아타거나 늦어졌을 때 쓰는 말이에요. 안내판의 Delayed와 Cancelled를 꼭 알아 둬요. 창구에서 다음 편을 물어요.
 w connecting flight | 연결 항공편, 환승편 | 환승편
 e N | I have a connecting flight to Nairobi. | 나이로비 가는 환승편이 있어요.
 e N | Where do I go for connecting flights? | 환승은 어디로 가요?

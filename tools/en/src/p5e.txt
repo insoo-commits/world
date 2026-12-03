@@ -1,5 +1,5 @@
 # 기초회화 (5) 건강·돈·통신·날씨·여가
-@ 1-09-01 | 몸 | 몸의 곳곳을 가리키는 말이에요. 어디가 아픈지 말하거나 아이들과 노래하며 배울 때 써요.
+@ 1-09-01 | 몸 | 몸의 곳곳을 가리키는 말이에요. 어디가 아픈지 말하거나 아이들과 노래하며 배울 때 써요. 손으로 가리키며 말해요.
 w head | 머리 | 머리
 e N | My head hurts. | 머리가 아파요.
 e N | Cover your head in the sun. | 햇볕에서는 머리를 가려요.
@@ -26,7 +26,7 @@ d 인수 | My stomach and my head. | 배랑 머리가요.
 d 간호사 | Since when? | 언제부터요?
 d 인수 | Since last night. | 어젯밤부터요.
 
-@ 1-09-02 | 증상 | 몸이 어떻게 아픈지 말하는 말이에요. 열, 설사, 기침처럼 여행지에서 흔한 증상을 익혀요.
+@ 1-09-02 | 증상 | 몸이 어떻게 아픈지 말하는 말이에요. 열, 설사, 기침처럼 여행지에서 흔한 증상을 익혀요. 정확히 말해요. 언제부터인지도 말해요.
 w hurt | 아프다, 다치게 하다 | 아파요
 e N | It hurts here. | 여기가 아파요.
 e N | Does it hurt? | 아파요?
@@ -56,7 +56,7 @@ d 그레이스 | What's wrong? | 어디가 안 좋아요?
 d 민지 | I have a fever and a headache. | 열이 나고 머리가 아파요.
 d 그레이스 | Let's go to the clinic now. | 지금 보건소에 가요.
 
-@ 1-09-03 | 병원에서 | 병원에서 접수하고 진료받을 때 쓰는 말이에요. 의사가 묻는 말을 미리 익혀 두면 덜 당황해요.
+@ 1-09-03 | 병원에서 | 병원에서 접수하고 진료받을 때 쓰는 말이에요. 의사가 묻는 말을 미리 익혀 두면 덜 당황해요. 보험 서류도 챙겨요.
 w see a doctor | 의사에게 진찰받다 | 진찰받아요
 e N | I need to see a doctor. | 의사한테 진찰받아야 해요.
 e N | Can I see a doctor today? | 오늘 진찰받을 수 있어요?
@@ -83,7 +83,7 @@ d 인수 | I've had diarrhea since yesterday. | 어제부터 설사를 해요.
 d 의사 | Do you have a fever? | 열도 있어요?
 d 인수 | A little. Is it serious? | 조금요. 심각한 거예요?
 
-@ 1-09-04 | 약국 | 약국에서 약을 사고 먹는 법을 묻는 말이에요. 하루 몇 번, 밥 먹기 전인지 후인지 꼭 확인해요.
+@ 1-09-04 | 약국 | 약국에서 약을 사고 먹는 법을 묻는 말이에요. 하루 몇 번, 밥 먹기 전인지 후인지 꼭 확인해요. 약 이름도 적어 둬요.
 w pharmacy | 약국 | 약국
 e N | Is there a pharmacy nearby? | 근처에 약국 있어요?
 e N | The pharmacy is open twenty-four hours. | 약국은 24시간 열어요.
@@ -110,7 +110,7 @@ d 민지 | Do you have medicine for a cough? | 기침약 있어요?
 d 약사 | Yes. Take this three times a day, after meals. | 네. 하루 세 번, 식후에 드세요.
 d 민지 | Thank you. How much is it? | 고마워요. 얼마예요?
 
-@ 1-09-05 | 다쳤을 때 | 베이거나 넘어지거나 물렸을 때 쓰는 말이에요. 봉사 현장과 물놀이에서 쓸 일이 생겨요.
+@ 1-09-05 | 다쳤을 때 | 베이거나 넘어지거나 물렸을 때 쓰는 말이에요. 봉사 현장과 물놀이에서 쓸 일이 생겨요. 상처는 바로 씻어요. 필요하면 병원에 가요.
 w cut | 베다, 베인 상처 | 베였어요
 e N | I cut my finger. | 손가락을 베였어요.
 e N | Clean the cut with water. | 상처를 물로 씻어요.
@@ -137,7 +137,7 @@ d 조셉 | Let me see. It's bleeding a lot. | 보여 줘요. 피가 많이 나�
 d 인수 | Where is the first aid kit? | 구급상자 어디 있어요?
 d 조셉 | In the office. I'll get it. | 사무실에요. 제가 가져올게요.
 
-@ 1-10-01 | 은행·ATM | 은행과 현금인출기에서 쓰는 말이에요. 카드가 안 될 때를 대비해 꼭 필요한 말을 익혀요.
+@ 1-10-01 | 은행·ATM | 은행과 현금인출기에서 쓰는 말이에요. 카드가 안 될 때를 대비해 꼭 필요한 말을 익혀요. 비밀번호는 혼자 눌러요.
 w ATM | 현금인출기 | 현금인출기
 e N | Where is the nearest ATM? | 가장 가까운 ATM이 어디예요?
 e N | The ATM ate my card! | ATM이 카드를 먹었어요!
@@ -191,7 +191,7 @@ d 직원 | Sure. Passport, please. | 네. 여권 주세요.
 d 인수 | What's the rate today? | 오늘 환율이 얼마예요?
 d 직원 | Fifty-eight pesos to the dollar. Please count it. | 1달러에 58페소예요. 세어 보세요.
 
-@ 1-10-03 | 휴대폰·인터넷 | 유심을 사고 인터넷을 쓰는 말이에요. 도착하자마자 현지 유심이나 이심을 마련하면 연락이 편해요.
+@ 1-10-03 | 휴대폰·인터넷 | 유심을 사고 인터넷을 쓰는 말이에요. 도착하자마자 현지 유심이나 이심을 마련하면 연락이 편해요. 와이파이도 물어요.
 w SIM card | 유심 카드 | 유심
 e N | Where can I buy a SIM card? | 유심은 어디서 사요?
 e N | I need a local SIM card. | 현지 유심이 필요해요.
@@ -218,7 +218,7 @@ d 직원 | Sure. How long are you staying? | 네. 얼마나 머무세요?
 d 민지 | Two weeks. Can you set it up for me? | 2주요. 설정해 주실래요?
 d 직원 | Of course. Passport, please. | 물론이죠. 여권 주세요.
 
-@ 1-10-04 | 전화·메시지 | 전화 걸고 받을 때, 메시지를 주고받을 때 쓰는 말이에요. 현지 담당자와 연락할 때 바로 써요.
+@ 1-10-04 | 전화·메시지 | 전화 걸고 받을 때, 메시지를 주고받을 때 쓰는 말이에요. 현지 담당자와 연락할 때 바로 써요. 천천히 말해 달라고 해요.
 w call | 전화하다, 통화 | 전화해요
 e N | I'll call you tonight. | 오늘 밤에 전화할게요.
 e N | Can I call you back? | 다시 전화해도 될까요?
@@ -246,7 +246,7 @@ d 인수 | Hi, Grace. This is Insu. Can you hear me? | 그레이스, 저 인수�
 d 그레이스 | Sorry, I can't hear you well. | 미안해요, 잘 안 들려요.
 d 인수 | I'll send you a message. | 메시지 보낼게요.
 
-@ 1-11-01 | 날씨 | 날씨를 말하고 묻는 말이에요. 덥다, 비가 온다는 말은 매일 인사처럼 나눠요.
+@ 1-11-01 | 날씨 | 날씨를 말하고 묻는 말이에요. 덥다, 비가 온다는 말은 매일 인사처럼 나눠요. 밖에 나가기 전에 날씨를 묻고 물과 모자를 챙기며 서로 건강을 살펴요.
 w hot | 더운, 뜨거운 | 더워요
 e N | It's so hot today. | 오늘 정말 더워요.
 e N | Is it always this hot? | 늘 이렇게 더워요?
@@ -273,7 +273,7 @@ d 민지 | Good, but it's so hot and humid. | 잘 잤는데 정말 덥고 습해
 d 조셉 | It will rain this afternoon. Then it will be cool. | 오후에 비가 올 거예요. 그러면 시원해져요.
 d 민지 | Great. I'll take an umbrella. | 좋아요. 우산 챙길게요.
 
-@ 1-11-02 | 우기·건기 | 열대 지방은 사계절 대신 비 오는 철과 마른 철이 있어요. 철에 따라 일정과 준비물이 달라져요.
+@ 1-11-02 | 우기·건기 | 열대 지방은 사계절 대신 비 오는 철과 마른 철이 있어요. 철에 따라 일정과 준비물이 달라져요. 비 오는 철에는 우산을 챙겨요.
 w rainy season | 우기, 비 오는 철 | 우기
 e N | When does the rainy season start? | 우기는 언제 시작해요?
 e N | Roads are bad in the rainy season. | 우기에는 길이 나빠요.
@@ -300,7 +300,7 @@ d 그레이스 | The forecast says a typhoon is coming. | 예보에 태풍이 �
 d 인수 | Oh no. What should we do? | 아이고. 어떻게 해요?
 d 그레이스 | Let's stay inside and wait. Safety first. | 안에 있으면서 기다려요. 안전이 먼저예요.
 
-@ 1-11-03 | 취미·운동 | 좋아하는 것과 쉬는 시간에 하는 일을 말하는 말이에요. 현지 아이들, 청년들과 어울릴 때 써요.
+@ 1-11-03 | 취미·운동 | 좋아하는 것과 쉬는 시간에 하는 일을 말하는 말이에요. 현지 아이들, 청년들과 어울릴 때 써요. 대화가 이어져요.
 w like | 좋아하다 | 좋아해요
 e N | I like music. | 저는 음악을 좋아해요.
 e N | What do you like to do? | 뭐 하는 걸 좋아해요?
@@ -328,7 +328,7 @@ d 인수 | Yes, but I'm not good at it. | 응, 근데 잘하지는 못해.
 d 아이 | Let's play! | 같이 해요!
 d 인수 | Okay! Teach me. | 좋아! 가르쳐 줘.
 
-@ 1-11-04 | 관광 | 쉬는 날 구경 다닐 때 쓰는 말이에요. 입장료, 사진, 투어 예약처럼 관광지에서 자주 쓰는 말을 익혀요.
+@ 1-11-04 | 관광 | 쉬는 날 구경 다닐 때 쓰는 말이에요. 입장료, 사진, 투어 예약처럼 관광지에서 자주 쓰는 말을 익혀요. 가는 길도 물어요.
 w entrance fee | 입장료 | 입장료
 e N | How much is the entrance fee? | 입장료가 얼마예요?
 e N | Is there an entrance fee for children? | 아이들도 입장료 내요?
