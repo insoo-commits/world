@@ -915,7 +915,7 @@ var st=document.createElement("style");st.textContent='html.cdd select.bsel{poin
 '.dial .dwin{position:absolute;left:8px;right:8px;top:50%;height:'+DIH+'px;transform:translateY(-50%);border-radius:12px;background:var(--accent-soft,rgba(0,0,0,.06));border:1.5px solid var(--accent);box-sizing:border-box;pointer-events:none}'+
 '.ddl button .ck{width:1em;flex:0 0 1em;color:var(--accent)}.ddl button[aria-selected=true]{background:var(--accent-soft,rgba(0,0,0,.06));font-weight:600}.ddl button.ctr{padding:.3em 1em;font-size:.86em;line-height:1.35}';
 document.head.appendChild(st);
-function close(){document.querySelectorAll(".ddopen").forEach(function(x){x.classList.remove("ddopen")});var a=document.querySelectorAll(".ddbg,.ddl");for(var i=0;i<a.length;i++)a[i].parentNode.removeChild(a[i])}
+function close(){document.querySelectorAll(".ddopen").forEach(function(x){x.classList.remove("ddopen")});var a=document.querySelectorAll(".ddbg,.ddl,.ddtab");for(var i=0;i<a.length;i++)a[i].parentNode.removeChild(a[i])}
 /* v0.10.2 RYU: 반복·배속 on phone/pad = a dial you roll up and down (PC keeps the list) */
 function dial(sel,r0,cs,k){var r={left:r0.left/k,top:r0.top/k,bottom:r0.bottom/k,width:r0.width/k},os=sel.options,n=os.length,ix=Math.max(0,sel.selectedIndex);
   sel.classList.add("ddopen");var bg=document.createElement("div");bg.className="ddbg";bg.onclick=close;
@@ -957,9 +957,15 @@ function open(sel){close();if(sel.classList.contains("osel")&&!PCF.matches){var 
   else if(big){var bh=Math.max(below-6,160);l.style.top=(r.bottom+6)+"px";l.style.maxHeight=bh+"px"}
   else if(h<=below||below>=above){l.style.top=(r.bottom+4)+"px";l.style.maxHeight=(below-4)+"px"}
   else{var hh=Math.min(h,above-4);l.style.top=(r.top-4-hh)+"px";l.style.maxHeight=hh+"px"}
+  /* v1.53.1 RYU: the 묶음 button shows above the dimmed page as an open tab joined to its list (one piece) */
+  if(pk){var tb=pk.cloneNode(true),ls=getComputedStyle(l),P=["display","flexDirection","alignItems","justifyContent","gap","paddingTop","paddingRight","paddingBottom","paddingLeft","fontSize","fontWeight","fontFamily","lineHeight","color","textAlign","whiteSpace","width","height","letterSpacing","boxSizing","borderTopLeftRadius","borderTopRightRadius"],src=[pk].concat([].slice.call(pk.querySelectorAll("*"))),dst=[tb].concat([].slice.call(tb.querySelectorAll("*")));
+    src.forEach(function(e,i){var c=getComputedStyle(e),d=dst[i];if(!d)return;P.forEach(function(q){d.style[q]=c[q]})});
+    tb.className="ddtab";tb.setAttribute("aria-hidden","true");tb.style.cssText+=";position:fixed;margin:0;z-index:62;cursor:pointer;left:"+(pr.left/k)+"px;top:"+(pr.top/k)+"px;width:"+(pr.width/k)+"px;height:"+(pr.height/k+2)+"px;background:"+ls.backgroundColor+";border:1px solid "+ls.borderTopColor+";border-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0;box-shadow:0 -4px 12px rgba(0,0,0,.12)";
+    tb.onclick=close;document.body.appendChild(tb);l._tab=tb;l._tt=pr.top/k;
+    if(parseFloat(tb.style.borderTopLeftRadius)>0)l.style.borderTopRightRadius="0"}
   var cur=l.querySelector('[aria-selected=true]');if(cur&&cur.offsetTop>l.clientHeight-40)l.scrollTop=cur.offsetTop-l.clientHeight/2;
   /* v2.43 RYU: the open list moves with its box when the page scrolls (phone) */
-  var t0=parseFloat(l.style.top),y0=r0.top;l._follow=function(){if(!l.parentNode)return;var el=(sel.id&&document.getElementById(sel.id))||sel,nr=el.getBoundingClientRect();if(!nr.height||nr.bottom<0||nr.top>innerHeight){close();return}l.style.top=(t0+(nr.top-y0)/k)+"px"}}
+  var t0=parseFloat(l.style.top),y0=r0.top;l._follow=function(){if(!l.parentNode)return;var el=(sel.id&&document.getElementById(sel.id))||sel,nr=el.getBoundingClientRect();if(!nr.height||nr.bottom<0||nr.top>innerHeight){close();return}l.style.top=(t0+(nr.top-y0)/k)+"px";if(l._tab)l._tab.style.top=(l._tt+(nr.top-y0)/k)+"px"}}
 addEventListener("scroll",function(){var l=document.querySelector(".ddl");if(l&&l._follow)l._follow()},{passive:true,capture:true});
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".ddl,.ddbg,#intro,#swboard,#dock"))return;/* v1.0.9: a click on the intro page (it covers the app) is not a click on a bundle box hidden underneath */
   var x=e.clientX,y=e.clientY,ss=document.querySelectorAll("select.bsel");
