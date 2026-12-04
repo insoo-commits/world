@@ -1,0 +1,185 @@
+2-01-01|0|Maji ya kunywa yako wapi?|마지 야 쿠느와 야코 와피?|마실 물은 어디 있어요?
+2-01-01|1|Embe hili ni bei gani?|엠베 힐리 니 베이 가니?|이 망고 얼마예요?
+2-01-01|2|Chai ina moto sana.|차이 이나 모토 사나.|차가 아주 뜨거워요.
+2-01-01|3|Napenda uji wa mtama.|나펜다 우지 와 음타마.|수수죽을 좋아해요.
+2-01-01|4|Tufagie ua kabla ya darasa.|투파기에 우아 카블라 야 다라사.|수업 전에 마당을 쓸어요.
+2-01-02|0|Baba yako anafanya kazi gani?|바바 야코 아나파냐 카지 가니?|아버지는 무슨 일 하세요?
+2-01-02|1|Dada yangu anaishi Seoul.|다다 양구 아나이쉬 서울.|우리 언니는 서울에 살아요.
+2-01-02|2|Kaka yako yuko nyumbani?|카카 야코 유코 늄바니?|형은 집에 있어요?
+2-01-02|3|Simu yangu haina chaji.|시무 양구 하이나 차지.|휴대폰 배터리가 없어요.
+2-01-02|4|Zima taa, tafadhali.|지마 타아, 타파달리.|불 좀 꺼 주세요.
+2-01-02|5|Watoto wanalala saa tatu.|와토토 와날랄라 사아 타투.|아이들은 9시에 자요.
+2-01-03|0|Nimebadilisha fedha benki.|니메바딜리샤 페다 벵키.|은행에서 돈을 바꿨어요.
+2-01-03|1|Nataka kilo moja ya viazi.|나타카 킬로 모자 야 비아지.|감자 1킬로 주세요.
+2-01-03|2|Rafiki yangu atakuja kesho.|라피키 양구 아타쿠자 케쇼.|제 친구가 내일 와요.
+2-01-03|3|Tumeleta zawadi kwa watoto.|투멜레타 자와디 콰 와토토.|아이들 줄 선물을 가져왔어요.
+2-01-03|4|Andika jina lako hapa.|안디카 지나 라코 하파.|여기에 이름을 써요.
+2-01-03|5|Nataka yai na chai.|나타카 야이 나 차이.|달걀이랑 차 주세요.
+2-01-04|0|Chai iko tayari, karibu!|차이 이코 타야리, 카리부!|차 다 됐어요, 드세요!
+2-01-04|1|Mama yuko shambani leo.|마마 유코 샴바니 레오.|엄마는 오늘 밭에 계세요.
+2-01-04|2|Nyumba yako iko mbali?|늄바 야코 이코 음발리?|집이 멀어요?
+2-01-04|3|Nyama hii ni ya ng'ombe?|냐마 히이 니 야 응옴베?|이 고기 소고기예요?
+2-01-04|4|Ng'ombe wako barabarani!|응옴베 와코 바라바라니!|소가 길에 있어요!
+2-01-05|0|Basi linafika baada ya dakika thelathini.|바시 리나피카 바아다 야 다키카 셀라시니.|버스는 30분 뒤에 와요.
+2-01-05|1|Pete hii ni ya dhahabu?|페테 히이 니 야 다하부?|이 반지 금이에요?
+2-01-05|2|Ofisi iko ghorofa ya pili.|오피시 이코 고로파 야 필리.|사무실은 2층에 있어요.
+2-01-05|3|Safari njema, kwa kheri!|사파리 은제마, 콰 헤리!|여행 잘 다녀와요, 안녕히 가세요!
+2-01-05|4|Thamani ya dola imepanda.|사마니 야 돌라 이메판다.|달러 가치가 올랐어요.
+2-01-06|0|Mtoto huyu ni wa nani?|음토토 후유 니 와 나니?|이 아이는 누구 아이예요?
+2-01-06|1|Mke wake ni muuguzi.|음케 와케 니 무우구지.|그의 아내는 간호사예요.
+2-01-06|2|Nataka ndizi tatu.|나타카 은디지 타투.|바나나 세 개 주세요.
+2-01-06|3|Nguo zangu bado ni mbichi.|응구오 장구 바도 니 음비치.|옷이 아직 안 말랐어요.
+2-01-06|4|Nataka chupa mbili za maji.|나타카 추파 음빌리 자 마지.|물 두 병 주세요.
+2-01-07|0|Tunafundisha kompyuta shuleni.|투나푼디샤 콤퓨타 슐레니.|학교에서 컴퓨터를 가르쳐요.
+2-01-07|1|Televisheni ina sauti kubwa.|텔레비셰니 이나 사우티 쿠브와.|텔레비전 소리가 커요.
+2-01-07|2|Hospitali iko karibu na soko.|호스피탈리 이코 카리부 나 소코.|병원은 시장 가까이에 있어요.
+2-01-07|3|Tiketi ya basi ni shilingi elfu kumi.|티케티 야 바시 니 쉴링기 에르푸 쿠미.|버스표는 1만 실링이에요.
+2-01-07|4|Benki inafunguliwa saa tatu.|벵키 이나풍굴리와 사아 타투.|은행은 9시에 열어요.
+2-02-01|0|Watoto, ninakupenda nyote!|와토토, 니나쿠펜다 뇨테!|얘들아, 너희 모두 사랑해!
+2-02-01|1|Hatujaonana tangu Jumatatu.|하투자오나나 탕구 주마타투.|월요일부터 못 만났어요.
+2-02-01|2|Lete begi, nitakusaidia.|레테 베기, 니타쿠사이디아.|가방 줘요, 도와줄게요.
+2-02-01|3|Mwanafunzi mpya amefika leo.|뫄나푼지 음퍄 아메피카 레오.|오늘 새 학생이 왔어요.
+2-02-01|4|Asante kwa leo, tutaonana!|아산테 콰 레오, 투타오나나!|오늘 고마워요, 또 만나요!
+2-02-02|0|Mungu akipenda, tutaonana kesho.|뭉구 아키펜다, 투타오나나 케쇼.|별일 없으면 내일 봐요.
+2-02-02|1|Tutarudi Korea mwezi Januari.|투타루디 코리아 뭬지 자누아리.|1월에 한국으로 돌아가요.
+2-02-02|2|Shule inaanza Jumatatu.|슐레 이나안자 주마타투.|학교는 월요일에 시작해요.
+2-02-02|3|Kiswahili ni rahisi kidogo.|키스와힐리 니 라히시 키도고.|스와힐리어는 조금 쉬워요.
+2-02-02|4|Kiswahili kinazungumzwa Afrika Mashariki.|키스와힐리 키나중굼즈와 아프리카 마샤리키.|스와힐리어는 동아프리카에서 써요.
+2-03-01|0|Juma atatupeleka sokoni.|주마 아타투펠레카 소코니.|주마가 우리를 시장에 데려다줄 거예요.
+2-03-01|1|Neema anapika chakula cha mchana.|네에마 아나피카 차쿨라 차 음차나.|네에마가 점심을 해요.
+2-03-01|2|Baraka, njoo hapa!|바라카, 은조오 하파!|바라카, 이리 와!
+2-03-01|3|Rehema anafundisha darasa la kwanza.|레헤마 아나푼디샤 다라사 라 콴자.|레헤마는 1학년을 가르쳐요.
+2-03-01|4|Halima ana watoto watatu.|할리마 아나 와토토 와타투.|할리마는 아이가 셋이에요.
+2-03-02|0|Basi la Dodoma linaondoka saa moja.|바시 라 도도마 리나온도카 사아 모자.|도도마행 버스는 7시에 떠나요.
+2-03-02|1|Tutakaa Mwanza siku tatu.|투타카아 뫈자 시쿠 타투.|므완자에 사흘 머물러요.
+2-03-02|2|Lete koti, Mbeya ni baridi.|레테 코티, 음베야 니 바리디.|외투 챙겨요, 음베야는 추워요.
+2-03-02|3|Tunaenda Unguja kwa boti.|투나엔다 웅구자 콰 보티.|배를 타고 웅구자에 가요.
+2-03-02|4|Ndege yetu inapita Nairobi.|은데게 예투 이나피타 나이로비.|우리 비행기는 나이로비를 거쳐요.
+3-01-01|0|Ninasoma Kiswahili kwa simu.|니나소마 키스와힐리 콰 시무.|휴대폰으로 스와힐리어를 공부해요.
+3-01-01|1|Juma anakula wali na maharage.|주마 아나쿨라 왈리 나 마하라게.|주마가 밥이랑 콩을 먹어요.
+3-01-01|2|Asante, wewe ni mtoto mzuri.|아산테, 웨웨 니 음토토 음주리.|고마워, 넌 착한 아이구나.
+3-01-01|3|Karibu nyumba yangu!|카리부 늄바 양구!|우리 집에 잘 왔어요!
+3-01-01|4|Kitabu hiki ni cha nani?|키타부 히키 니 차 나니?|이 책 누구 거예요?
+3-01-02|0|Ninasoma Kiswahili kila jioni.|니나소마 키스와힐리 킬라 지오니.|저녁마다 스와힐리어를 공부해요.
+3-01-02|1|Unasoma darasa la ngapi?|우나소마 다라사 라 응가피?|몇 학년이에요?
+3-01-02|2|Dada yangu anasoma Dar es Salaam.|다다 양구 아나소마 다르 에스 살람.|언니는 다르에스살람에서 공부해요.
+3-01-02|3|Tunasoma hesabu leo.|투나소마 헤사부 레오.|오늘 산수 공부해요.
+3-01-02|4|Mnasoma Kiingereza leo?|음나소마 키잉게레자 레오?|너희 오늘 영어 공부하니?
+3-01-02|5|Watoto wanasoma chini ya mti.|와토토 와나소마 치니 야 음티.|아이들이 나무 아래서 공부해요.
+3-01-03|0|Mimi ni mwalimu wa kujitolea.|미미 니 뫌리무 와 쿠지톨레아.|저는 자원봉사 선생님이에요.
+3-01-03|1|Wewe unatoka wapi?|웨웨 우나토카 와피?|어디서 왔어요?
+3-01-03|2|Yeye ni mama mwenye nyumba.|예예 니 마마 뭬녜 늄바.|그분은 집주인 아주머니예요.
+3-01-03|3|Sisi tunatoka Korea.|시시 투나토카 코리아.|우리는 한국에서 왔어요.
+3-01-03|4|Asanteni ninyi nyote.|아산테니 니니 뇨테.|여러분 모두 고마워요.
+3-01-03|5|Wao ni wageni wetu.|와오 니 와게니 웨투.|그분들은 우리 손님이에요.
+3-01-04|0|Rafiki yangu ni mpishi hodari.|라피키 양구 니 음피쉬 호다리.|제 친구는 요리를 잘해요.
+3-01-04|1|Chukua kitabu chako, tafadhali.|추쿠아 키타부 차코, 타파달리.|네 책 가져가렴.
+3-01-04|2|Gari lake liko nje.|가리 라케 리코 은제.|그의 차는 밖에 있어요.
+3-01-04|3|Chakula cha nchi yetu ni kitamu.|차쿨라 차 은치 예투 니 키타무.|우리나라 음식은 맛있어요.
+3-01-04|4|Watoto wenu wanasoma wapi?|와토토 웨누 와나소마 와피?|아이들은 어디서 공부해요?
+3-01-04|5|Nyumba yao iko karibu na shule.|늄바 야오 이코 카리부 나 슐레.|그들 집은 학교 가까이에 있어요.
+3-01-05|0|Mimi ni mwalimu, sio daktari.|미미 니 뫌리무, 시오 닥타리.|저는 의사가 아니라 선생님이에요.
+3-01-05|1|Hapana, mimi si mwalimu.|하파나, 미미 시 뫌리무.|아니요, 저는 선생님이 아니에요.
+3-01-05|2|Ndiyo, nimeelewa.|은디요, 니메엘레와.|네, 알겠어요.
+3-01-05|3|Siyo basi hili, ni lile.|시요 바시 힐리, 니 릴레.|이 버스가 아니라 저 버스예요.
+3-01-05|4|Mwalimu wenu ni nani?|뫌리무 웨누 니 나니?|너희 선생님은 누구니?
+3-01-06|0|Niko sokoni, nakuja sasa hivi.|니코 소코니, 나쿠자 사사 히비.|시장에 있어요, 금방 가요.
+3-01-06|1|Juma, uko wapi?|주마, 우코 와피?|주마, 어디 있어?
+3-01-06|2|Daktari yuko hospitali leo?|닥타리 유코 호스피탈리 레오?|의사 선생님 오늘 병원에 계세요?
+3-01-06|3|Kisu kipo jikoni?|키수 키포 지코니?|칼이 부엌에 있어요?
+3-01-06|4|Watoto, mmo darasani?|와토토, 음모 다라사니?|얘들아, 교실 안에 있니?
+3-01-07|0|Nina homa kidogo.|니나 호마; 키도고.|열이 조금 있어요.
+3-01-07|1|Samahani, sina chenji.|사마하니, 시나 첸지.|미안해요, 잔돈이 없어요.
+3-01-07|2|Una kalamu ya ziada?|우나 칼라무 야 지아다?|펜 하나 더 있어요?
+3-01-07|3|Kuna basi la kwenda mjini?|쿠나 바시 라 퀜다 음지니?|시내 가는 버스 있어요?
+3-01-07|4|Leo hakuna umeme.|레오 하쿠나 우메메.|오늘 전기가 안 들어와요.
+3-02-01|0|Kuna mtu mlangoni.|쿠나 음투 음랑고니.|문 앞에 누가 있어요.
+3-02-01|1|Mtoto ana homa.|음토토 아나 호마;.|아이가 열이 나요.
+3-02-01|2|Mwalimu, nina swali.|뫌리무, 니나 스왈리.|선생님, 질문 있어요.
+3-02-01|3|Karibu, mgeni wetu!|카리부, 음게니 웨투!|어서 와요, 우리 손님!
+3-02-01|4|Mwanamke yule anauza matunda.|뫄남케 율레 아나우자 마툰다.|저 여자분은 과일을 팔아요.
+3-02-02|0|Tukae chini ya mti.|투카에 치니 야 음티.|나무 아래 앉아요.
+3-02-02|1|Usiogelee mtoni.|우시오겔레에 음토니.|강에서 수영하지 마요.
+3-02-02|2|Nimeumia mkono.|니메우미아 음코노.|손을 다쳤어요.
+3-02-02|3|Mji huu una soko kubwa.|음지 후우 우나 소코 쿠브와.|이 도시에는 큰 시장이 있어요.
+3-02-02|4|Nimekaa hapa mwaka mmoja.|니메카아 하파 뫄카 음모자.|여기 산 지 1년 됐어요.
+3-02-03|0|Jina la kijiji hiki ni nini?|지나 라 키지지 히키 니 니니?|이 마을 이름이 뭐예요?
+3-02-03|1|Gari letu limefika.|가리 레투 리메피카.|우리 차가 왔어요.
+3-02-03|2|Embe hili limeiva.|엠베 힐리 리메이바.|이 망고 익었어요.
+3-02-03|3|Jicho langu linauma.|지초 랑구 리나우마.|눈이 아파요.
+3-02-03|4|Nataka yai la kukaanga.|나타카 야이 라 쿠카앙가.|달걀 프라이 주세요.
+3-02-04|0|Fungua kitabu ukurasa wa tano.|풍구아 키타부 우쿠라사 와 타노.|책 5쪽을 펴요.
+3-02-04|1|Kaa kwenye kiti hiki.|카아 퀘녜 키티 히키.|이 의자에 앉아요.
+3-02-04|2|Chumba changu ni kidogo.|춤바 창구 니 키도고.|제 방은 작아요.
+3-02-04|3|Nipe kikombe cha maji.|니페 키콤베 차 마지.|물 한 컵 주세요.
+3-02-04|4|Chakula kiko tayari!|차쿨라 키코 타야리!|밥 다 됐어요!
+3-02-05|0|Nyumba hii ina vyumba vitatu.|늄바 히이 이나 븀바 비타투.|이 집은 방이 세 개예요.
+3-02-05|1|Ndizi hizi ni bei gani?|은디지 히지 니 베이 가니?|이 바나나 얼마예요?
+3-02-05|2|Nimepoteza ufunguo wa chumba.|니메포테자 우풍구오 와 춤바.|방 열쇠를 잃어버렸어요.
+3-02-05|3|Tunapaka ukuta wa shule rangi.|투나파카 우쿠타 와 슐레 랑기.|학교 벽에 페인트를 칠해요.
+3-02-05|4|Nawa uso kabla ya kulala.|나와 우소 카블라 야 쿨랄라.|자기 전에 세수해요.
+3-02-06|0|Amina ni mtoto mzuri sana.|아미나 니 음토토 음주리 사나.|아미나는 아주 착한 아이예요.
+3-02-06|1|Nimepata kitabu kizuri cha hadithi.|니메파타 키타부 키주리 차 하디시.|좋은 이야기책을 찾았어요.
+3-02-06|2|Mnaishi nyumba nzuri!|음나이쉬 늄바 은주리!|좋은 집에 사시네요!
+3-02-06|3|Una gari zuri sana.|우나 가리 주리 사나.|차가 아주 좋네요.
+3-02-06|4|Huu ni mti mzuri wa embe.|후우 니 음티 음주리 와 엠베.|이건 좋은 망고나무예요.
+3-03-01|0|Ninakula chakula cha mchana sasa.|니나쿨라 차쿨라 차 음차나 사사.|지금 점심 먹고 있어요.
+3-03-01|1|Neema anaenda shule kwa miguu.|네에마 아나엔다 슐레 콰 미구우.|네에마는 걸어서 학교에 가요.
+3-03-01|2|Tunapenda kucheza na watoto.|투나펜다 쿠체자 나 와토토.|우리는 아이들과 노는 걸 좋아해요.
+3-03-01|3|Mvua inanyesha, tusubiri kidogo.|음부아 이나녜샤, 투수비리 키도고.|비가 와요, 조금 기다려요.
+3-03-01|4|Mama hunywa kahawa jioni.|마마 후느와 카하와 지오니.|엄마는 보통 저녁에 커피를 마셔요.
+3-03-02|0|Nilikula chipsi mayai jana.|닐리쿨라 칩시 마야이 자나.|어제 칩시 마야이를 먹었어요.
+3-03-02|1|Juma alienda sokoni asubuhi.|주마 알리엔다 소코니 아수부히.|주마는 아침에 시장에 갔어요.
+3-03-02|2|Tulifika Arusha saa nne.|툴리피카 아루샤 사아 은네.|10시에 아루샤에 도착했어요.
+3-03-02|3|Ilinyesha sana wiki iliyopita.|일리녜샤 사나 위키 일리요피타.|지난주에 비가 많이 왔어요.
+3-03-02|4|Nilikuwa mgonjwa jana.|닐리쿠와 음곤즈와 자나.|어제 아팠어요.
+3-03-03|0|Nitakula chakula cha jioni hapa.|니타쿨라 차쿨라 차 지오니 하파.|저녁은 여기서 먹을게요.
+3-03-03|1|Mwalimu atakuja saa mbili.|뫌리무 아타쿠자 사아 음빌리.|선생님은 8시에 오실 거예요.
+3-03-03|2|Kwa heri, tutaonana mwakani!|콰 헤리, 투타오나나 뫄카니!|잘 있어요, 내년에 만나요!
+3-03-03|3|Chukua mwavuli, itanyesha.|추쿠아 뫄불리, 이타녜샤.|우산 챙겨요, 비 올 거예요.
+3-03-03|4|Nitakupigia simu kesho asubuhi.|니타쿠피기아 시무 케쇼 아수부히.|내일 아침에 전화할게요.
+3-03-04|0|Mama, nimefika shuleni.|마마, 니메피카 슐레니.|엄마, 학교에 도착했어요.
+3-03-04|1|Bibi amelala, ongea polepole.|비비 아멜랄라, 옹게아 폴레폴레.|할머니 주무셔요, 조용히 말해요.
+3-03-04|2|Nimechoka, nataka kupumzika.|니메초카, 나타카 쿠품지카.|피곤해요, 좀 쉬고 싶어요.
+3-03-04|3|Chakula kitamu, nimeshiba!|차쿨라 키타무, 니메쉬바!|맛있어요, 배불러요!
+3-03-04|4|Choo kimeharibika.|초오 키메하리비카.|화장실이 고장 났어요.
+3-03-05|0|Sili samaki, samahani.|실리 사마키, 사마하니.|미안해요, 생선은 안 먹어요.
+3-03-05|1|Sijui njia ya kwenda huko.|시주이 은지아 야 퀜다 후코.|거기 가는 길을 몰라요.
+3-03-05|2|Mtoto hapendi dawa.|음토토 하펜디 다와.|아이가 약을 싫어해요.
+3-03-05|3|Sikwenda sokoni leo.|시퀜다 소코니 레오.|오늘 시장에 안 갔어요.
+3-03-05|4|Ninaumwa, sitakuja leo.|니나우뫄, 시타쿠자 레오.|아파서 오늘 안 갈 거예요.
+3-03-06|0|Sijala bado, nina njaa.|시잘라 바도, 니나 은자아.|아직 안 먹었어요, 배고파요.
+3-03-06|1|Daktari hajafika bado.|닥타리 하자피카 바도.|의사 선생님이 아직 안 오셨어요.
+3-03-06|2|Sijaelewa, rudia tafadhali.|시자엘레와, 루디아 타파달리.|이해 못 했어요, 다시 말해 주세요.
+3-03-06|3|Hatujaonana na Juma wiki hii.|하투자오나나 나 주마 위키 히이.|이번 주에 주마를 못 만났어요.
+3-03-06|4|Sijawahi kupanda Kilimanjaro.|시자와히 쿠판다 킬리만자로.|킬리만자로에 올라 본 적 없어요.
+3-04-01|0|Je, unasema Kiswahili? Ndiyo, kidogo.|제, 우나세마 키스와힐리? 은디요, 키도고.|스와힐리어 해요? 네, 조금요.
+3-04-01|1|Mwalimu wa darasa hili ni nani?|뫌리무 와 다라사 힐리 니 나니?|이 반 선생님은 누구예요?
+3-04-01|2|Kituo cha basi kiko wapi?|키투오 차 바시 키코 와피?|버스 정류장 어디예요?
+3-04-01|3|Shule inafunguliwa lini?|슐레 이나풍굴리와 리니?|학교는 언제 개학해요?
+3-04-01|4|Ndizi hizi ni shilingi ngapi?|은디지 히지 니 쉴링기 응가피?|이 바나나 몇 실링이에요?
+3-04-02|0|Nina njaa, nataka kula.|니나 은자아, 나타카 쿨라.|배고파요, 먹고 싶어요.
+3-04-02|1|Mimi naweza kusaidia jikoni.|미미 나웨자 쿠사이디아 지코니.|부엌일은 제가 도울 수 있어요.
+3-04-02|2|Basi linaondoka, lazima niende.|바시 리나온도카, 라지마 니엔데.|버스 떠나요, 가야 해요.
+3-04-02|3|Inabidi tununue maji zaidi.|이나비디 투누누에 마지 자이디.|물을 더 사야 해요.
+3-04-02|4|Mimi napenda kusoma hadithi.|미미 나펜다 쿠소마 하디시.|저는 이야기책 읽는 걸 좋아해요.
+3-04-03|0|Soma sentensi hii kwa sauti.|소마 센텐시 히이 콰 사우티.|이 문장을 소리 내서 읽어.
+3-04-03|1|Njoo tule pamoja.|은조오 툴레 파모자.|와서 같이 먹자.
+3-04-03|2|Nenda ukanawe mikono.|넨다 우카나웨 미코노.|가서 손 씻고 와.
+3-04-03|3|Tafadhali, punguza bei kidogo.|타파달리, 풍구자 베이 키도고.|값 좀 깎아 주세요.
+3-04-03|4|Usiende mtoni peke yako.|우시엔데 음토니 페케 야코.|혼자 강에 가지 마.
+3-04-04|0|Basi ni nafuu kuliko teksi.|바시 니 나푸우 쿨리코 텍시.|버스가 택시보다 싸요.
+3-04-04|1|Nipe maji zaidi, tafadhali.|니페 마지 자이디, 타파달리.|물 더 주세요.
+3-04-04|2|Kama una homa, nenda hospitali.|카마 우나 호마;, 넨다 호스피탈리.|열이 나면 병원에 가요.
+3-04-04|3|Bei ya sokoni ni sawa na dukani.|베이 야 소코니 니 사와 나 두카니.|시장 값이 가게 값이랑 같아요.
+3-04-04|4|Neema anakimbia haraka kuliko wote.|네에마 아나킴비아 하라카 쿨리코 워테.|네에마가 제일 빨리 달려요.
+3-04-05|0|Mbwa wetu ananipenda.|음브와 웨투 아나니펜다.|우리 개가 나를 좋아해요.
+3-04-05|1|Nakupenda, rafiki yangu.|나쿠펜다, 라피키 양구.|사랑해, 친구야.
+3-04-05|2|Nilimwona daktari jana.|닐리뭐나 닥타리 자나.|어제 의사 선생님을 만났어요.
+3-04-05|3|Wazazi wangu? Nitawapigia leo.|와자지 왕구? 니타와피기아 레오.|부모님이요? 오늘 전화할 거예요.
+3-04-05|4|Nisaidie kubeba sanduku hili.|니사이디에 쿠베바 산두쿠 힐리.|이 상자 드는 것 좀 도와줘.
+3-04-06|0|Ukifika sokoni, nunua nyanya.|우키피카 소코니, 누누아 냐냐.|시장에 가면 토마토 사.
+3-04-06|1|Ikinyesha, darasa litakuwa ndani.|이키녜샤, 다라사 리타쿠와 은다니.|비가 오면 수업은 안에서 해요.
+3-04-06|2|Nikipata nafasi, nitakutembelea.|니키파타 나파시, 니타쿠템벨레아.|시간 나면 놀러 갈게요.
+3-04-06|3|Wakati wa mapumziko, watoto wanacheza.|와카티 와 마품지코, 와토토 와나체자.|쉬는 시간에 아이들은 놀아요.
+3-04-06|4|Ikiwa umechoka, pumzika.|이키와 우메초카, 품지카.|피곤하면 쉬어요.

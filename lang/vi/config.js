@@ -37,7 +37,7 @@ window.LANG = {
     x: { hello: "Xin chào! 씬 짜오!", losub: "베트남어, 주제별로 공부하기",
       lead: "해외봉사·여행 현장에서 바로 쓰는 베트남어를 인사부터 식당·시장·교통·병원·봉사활동까지 주제별 묶음으로 배워요. 여자·남자 목소리와 한글 독음, 한국어 뜻, 여섯 성조 표시가 함께 나오고, 베트남 문화 이야기도 담았어요.",
       voiceN: "베트남어 → 한국어 뜻 → 베트남어", learn: "베트남어 공부", live: "베트남과 도움말",
-      dlvd: "베트남어 + 한국어 뜻 음성, 약 22MB. 와이파이에서 받으세요.", foot: "베트남어를 배우는 모든 분께 무료로." },
+      dlvd: "베트남어 + 한국어 뜻 음성, 약 28MB. 와이파이에서 받으세요.", foot: "베트남어를 배우는 모든 분께 무료로." },
     nat: { s1: "Cài đặt", s2: "Cách học", inside: "Mục lục", it: "Cài đặt app", pass: "Bài của tôi" },   /* small labels in Vietnamese */
     sample: ["Xin chào. Tôi là Lan.", "씬 짜오. 또이 라 란", "안녕하세요. 저는 란이에요."],   /* 들어 보기: the first line of 1-01-01 with its clip */
     pics: { phone: "img/vn/halong.jpg", pad: "img/vn/hoian.jpg", pc: "img/vn/terraces.jpg", inst: "img/vn/lanterns.jpg",

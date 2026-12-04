@@ -36,7 +36,7 @@ window.LANG = {
     x: { hello: "আসসালামু আলাইকুম! 앗샬라무 알라이꿈!", losub: "벵골어, 주제별로 공부하기",
       lead: "해외봉사·여행 현장에서 바로 쓰는 벵골어(방글라데시 말)를 인사부터 식당·시장·교통·병원·봉사활동까지 주제별 묶음으로 배워요. 여자·남자 목소리와 한글 독음, 한국어 뜻이 함께 나오고, 방글라데시 문화 이야기도 담았어요.",
       voiceN: "벵골어 → 한국어 뜻 → 벵골어", learn: "벵골어 공부", live: "방글라데시와 도움말",
-      dlvd: "벵골어 + 한국어 뜻 음성, 약 23MB. 와이파이에서 받으세요.", foot: "벵골어를 배우는 모든 분께 무료로." },
+      dlvd: "벵골어 + 한국어 뜻 음성, 약 28MB. 와이파이에서 받으세요.", foot: "벵골어를 배우는 모든 분께 무료로." },
     nat: { s1: "সেটিংস", s2: "কীভাবে শিখব", inside: "সূচিপত্র", it: "ইনস্টল", pass: "আমার পড়া" },   /* small labels in Bengali */
     sample: ["আসসালামু আলাইকুম, কেমন আছেন?", "앗샬라무 알라이꿈, 께몬 아첸?", "안녕하세요, 잘 지내세요?"],   /* 들어 보기: the first line of 1-01-01 with its clip */
     pics: { phone: "img/bd/boats.jpg", pad: "img/bd/starmosque.jpg", pc: "img/bd/shobhajatra.jpg", inst: "img/bd/teagarden.jpg",

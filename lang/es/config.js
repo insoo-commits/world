@@ -37,7 +37,7 @@ window.LANG = {
     x: { hello: "¡Hola! 올라!", losub: "스페인어, 주제별로 공부하기",
       lead: "과테말라·엘살바도르·니카라과 같은 중미에서 해외봉사·여행할 때 바로 쓰는 스페인어를 인사부터 식당·시장·교통·병원·봉사활동까지 주제별 묶음으로 배워요. 중미 말투의 여자·남자 목소리와 한글 독음, 한국어 뜻이 함께 나오고, 중미 문화 이야기도 담았어요.",
       voiceN: "스페인어 → 한국어 뜻 → 스페인어", learn: "스페인어 공부", live: "중미와 도움말",
-      dlvd: "스페인어 + 한국어 뜻 음성, 약 21MB. 와이파이에서 받으세요.", foot: "스페인어를 배우는 모든 분께 무료로." },
+      dlvd: "스페인어 + 한국어 뜻 음성, 약 27MB. 와이파이에서 받으세요.", foot: "스페인어를 배우는 모든 분께 무료로." },
     nat: { s1: "Ajustes", s2: "Cómo estudiar", inside: "Contenido", it: "Instalar la app", pass: "Mi estudio" },   /* small labels in Spanish */
     sample: ["Hola, buenos días. Soy María.", "올라, 부에노스 디아스. 소이 마리아.", "안녕하세요. 저는 마리아예요."],   /* 들어 보기: the first dialog line of 1-01-01 with its clip */
     pics: { phone: "img/es/antigua.jpg", pad: "img/es/atitlan.jpg", pc: "img/es/ometepe.jpg", inst: "img/es/tikal.jpg",
