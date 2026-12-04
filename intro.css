@@ -727,3 +727,130 @@ html #intro.m.D:not(.w) .hero.cut{background:var(--mb)}
 /* v1.67.0 RYU 2026-12-04 (4): dark intro on a neutral black too (was brown); the language colour stays in the photo, buttons and accents */
 #intro.m.dk:not(.w){--mb:#131314;--ms:#1B1C1E;--ml:#2E2F32;--tint:#222326;--on:#131314}
 html.lc #intro.m.dk:not(.w){--ml:color-mix(in srgb,var(--lc) 10%,#2E2F32);--tint:color-mix(in srgb,var(--lc) 8%,#1E1F21)}
+
+/* v1.69.0 intro polish (design review #7 #8 #9 #10 #13, RYU 2026-12-04) ----------------------------------------------------------
+   #9  one type scale: every intro text size is one of the 8 steps (--ts-cap … --ts-qw on html; phone / html.tab / PC values).
+       The intro's own zoom on PC is html 1.3 × #intro 1.1/1.3 = 1.1 (1 elsewhere: phone, iPad, narrow mouse window 1.12 × 1/1.12),
+       so a step is written as step × --fz (the learner's text size) / --izn. The hero title, the top band and the yellow start
+       buttons keep their own sizes.
+   #8  three radii: small 8px, card 14px, pill 999px (circles stay 50%).
+   #10 two shadow levels: in-flow cards and boxes flat; only floating things (phone start pill, toast) lifted. Focus/hover rings stay.
+   #7  learning-setup card and install box: a plain 1px border all round (no thick left bar); only the install button stays yellow,
+       the other buttons (저장 · 받기 · 복사 · 들어 보기) are outline buttons. Filled colour = chosen only (no filled badges).
+   #13 lower intro: card text 14px-class (sm step), one gap between sections: phone 40px, wider phone/iPad 48px, PC 56px. */
+#intro{--izn:1;--r-s:8px;--r-c:14px;--r-p:999px;
+  --lift:0 6px 20px rgba(0,0,0,.08),0 1px 3px rgba(0,0,0,.06)}
+#intro.dk{--lift:0 6px 20px rgba(0,0,0,.45)}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){#intro{--izn:1.1}}
+#intro{--f-cap:calc(var(--ts-cap) * var(--fz,1) / var(--izn));--f-sm:calc(var(--ts-sm) * var(--fz,1) / var(--izn));
+  --f-ui:calc(var(--ts-ui) * var(--fz,1) / var(--izn));--f-body:calc(var(--ts-body) * var(--fz,1) / var(--izn));
+  --f-ttl:calc(var(--ts-ttl) * var(--fz,1) / var(--izn));--f-sen:calc(var(--ts-sen) * var(--fz,1) / var(--izn))}
+
+/* #9 type scale ---- */
+/* hero (title h1 keeps its size) */
+#intro.P .hero .losub{font-size:var(--f-body)}
+#intro.T .hero .losub{font-size:var(--f-ttl)}
+#intro.D .hero .losub{font-size:var(--f-sen)}
+#intro.P .hero .lead,#intro.T .hero .lead{font-size:var(--f-ui)}
+#intro.D .hero .lead{font-size:var(--f-body)}
+#intro.P .hero .stats b,#intro.T .hero .stats b{font-size:var(--f-ttl)}
+#intro.D .hero .stats b{font-size:var(--f-sen)}
+#intro .hero .stats span{font-size:var(--f-cap)}
+#intro .vbtn{font-size:var(--f-ui)}
+/* section and card titles */
+#intro .sh h2,#intro.D .band h2,#intro.D .band .bsec h2,#intro .tsec h2,#intro .bsec h2,#intro.P .inst h2,#intro .inst h2{font-size:var(--f-ttl)}
+#intro .sh h2 .kosub,#intro.T .kosub,#intro.D .kosub,#intro .kosub{font-size:var(--f-ui)}
+#intro .sh p,#intro .langs .sh p{font-size:var(--f-sm)}
+#intro .sh .n{font-size:var(--f-cap)}
+#intro .inst h3{font-size:var(--f-body)!important}   /* !important: intro.js writes em sizes inline on these few */
+#intro .inst h2,#intro .wrap>div>h2,#intro.D .band>div>h2{font-size:var(--f-ttl)!important}
+#intro.D.w .band>div>p{font-size:var(--f-sm)!important}
+/* language list */
+#intro .lnat,#intro.m.P .lnat{font-size:var(--f-ui)}   /* .m.P: index.html has its own #intro.P .lnat after this file */
+#intro .lrow small,#intro.P .lrow small{font-size:var(--f-sm)}
+#intro.m.P .lrow[data-lang="id"] .lnat{font-size:var(--f-sm)}
+#intro .lrow .lcc,#intro .lcc{font-size:var(--f-cap)}
+#intro .lcnt,#intro.D .lcnt,#intro.T .lcnt,#intro .lsoon,#intro.P .lsoon{font-size:var(--f-cap)}
+/* learning-setup card */
+#intro .passhead .pt,#intro .passhead .pid{font-size:var(--f-cap)}
+#intro .passhead .pn{font-size:var(--f-body)}
+#intro .passhead .pn small{font-size:var(--f-sm)}
+#intro .row .lab{font-size:var(--f-ui)}
+#intro .row .lab small,#intro.T .row .lab small,#intro.D .row .lab small{font-size:var(--f-sm)}
+#intro .seg button{font-size:var(--f-ui)}
+#intro .ticks span{font-size:var(--f-cap)}
+#intro .rate output{font-size:var(--f-body)}
+#intro .sample .s1{font-size:var(--f-body)}
+#intro .sample .s2,#intro.P .sample .s2{font-size:var(--f-sm)}   /* = the small labels above (owner rule) */
+#intro .passfoot{font-size:var(--f-sm)}
+/* 공부 방법 / 메뉴 / 이럴 때 써요 cards (#13: the small lines 12 → 14px class) */
+#intro .hstep b,#intro .mt .t b,#intro .use b{font-size:var(--f-ui)}
+#intro .hstep small,#intro .mt .t small,#intro.T .mt .t small,#intro.D .mt .t small,#intro .use small{font-size:var(--f-sm);line-height:1.45}
+#intro .hstep .k,#intro .mt .g,#intro .mgl,#intro .ytv .ytlen{font-size:var(--f-cap)}
+/* install box */
+#intro .detect,#intro .otabs button,#intro .dl .tx small,#intro .dlmsg,#intro .inst .qrbox+p{font-size:var(--f-sm)}
+#intro .inst p{font-size:var(--f-ui)!important}
+#intro .inst .qrbox+p{font-size:var(--f-sm)!important}
+#intro .steps li,#intro .dl .tx b,#intro .addr,#intro .addr .au{font-size:var(--f-ui)}
+#intro .steps li::before{font-size:var(--f-cap)}
+#intro .dl .go,#intro .addr button{font-size:var(--f-ui)}
+#intro .dl .tx small{line-height:1.45}
+#intro .mt .t small,#intro .dl .tx small,#intro .steps li>span{word-break:keep-all;overflow-wrap:anywhere}
+/* iPad (T): the setup card is the narrow one of the pair, so its controls sit one step lower (the iPad steps are 20% larger) */
+#intro.T .pass .row .lab,#intro.T .pass .seg button{font-size:var(--f-sm)}
+#intro.T .pass .row .lab small,#intro.T .pass .sample .s2{font-size:var(--f-cap)}
+#intro.T .pass .rate output,#intro.T .pass .sample .s1{font-size:var(--f-ui)}
+#intro.T .pass .rate output{min-width:3.4em}
+#intro.T .passhead .pt{letter-spacing:0}
+/* footer, toast */
+#intro .foot{font-size:var(--f-sm)}
+#intro .foot b{font-size:var(--f-body)}
+#intro .toast{font-size:var(--f-sm)}
+
+/* #13 lower intro: card text breathes, one gap between sections ---- */
+#intro .steps li{line-height:1.55}
+#intro{--gsec:40px}   /* rendered gap between the lower sections: phone 40, wide phone / iPad 48, PC 56 (÷ the PC intro zoom) */
+@media (min-width:600px){#intro{--gsec:48px}}
+#intro.D{--gsec:calc(56px / var(--izn))}
+#intro.P .sec+.sec:not(:nth-child(3)){padding-top:var(--gsec)}   /* from 공부 방법 down (the language card and the setup card stay a pair) */
+#intro.P .inst{margin-top:var(--gsec)}
+#intro.T .wrap{row-gap:var(--gsec)}
+#intro.T .wrap>.ctarow{margin-top:calc(18px - var(--gsec))!important}   /* the buttons under the two cards stay 18px below them (as before) */
+#intro.T .tsec{margin-bottom:0}
+#intro.T .inst{margin-top:var(--gsec)}
+#intro.D:not(.w) .hero{padding-bottom:0}   /* the start buttons to 공부 방법 = the same gap (the hero grid ends with one empty 16px row gap) */
+#intro.D:not(.w) .band{padding-top:calc(var(--gsec) - 16px);padding-bottom:0;row-gap:var(--gsec)}
+#intro.D .bsec{margin-top:0}
+#intro.D .inst{margin-top:var(--gsec)}
+
+/* #8 radii: small 8 · card 14 · pill 999 ---- */
+#intro :is(.pass,.langs,.lcard,.inst,.hstep,.mt,.dl,.qrbox,.use,.ytv,.sample,.lrow,.addr,.steps.flash),
+#intro.P .vsec .ytv,#intro.T .hcard .hstep,#intro.T .hblk .hstep,#intro.D:not(.w) .hblk .hstep{border-radius:var(--r-c)}
+#intro .gal img,#intro.D .gal img,#intro.D .strip img,#intro .sample{border-radius:var(--r-c)}
+#intro :is(.seg,.seg button,.lcc,.mt .g,.dl .ic,.dl .ic img,.dl .go,.addr button,.kbd,.hstep .k,.ytlen,.toast,.lq,.passhead .ph,.brand img,.ytv .ytplay),
+#intro .lrow .lcc,#intro.P .tband .brand img,#intro.D .tband .brand img,#intro.T .tband .brand img,#intro.D .tband .nav .btn:not(.pill),#intro.D .nav .btn:not(.pill){border-radius:var(--r-s)}
+#intro.P .ytv .ytplay{border-radius:var(--r-s)}
+#intro :is(.freepill,.lpill,.detect,.otabs button,.lsoon,.vbtn,.sw,.hero .badge){border-radius:var(--r-p)}
+#intro .btn:not(.pill){border-radius:var(--r-c)}
+#intro.D .copy .cta .btn,#intro.T .ctarow .btn{border-radius:var(--r-p)}
+
+/* #10 shadows: flat in the flow, lifted only when floating ---- */
+#intro :is(.pass,.langs,.lcard,.ytv,.ytv .ytplay,.brand img,.btn.pri),#intro.T .lcard,#intro.D:not(.w) .hero.cut .copy>.langs,#intro.D:not(.w) .hero.cut .pass,#intro.P .sec>.langs{box-shadow:none}
+#intro.dk .ytv{box-shadow:none}
+#intro .sw::after{box-shadow:0 0 0 1px rgba(0,0,0,.12)}   /* knob edge as a hairline instead of a drop shadow */
+#intro.P .sticky .btn{box-shadow:var(--lift)}
+#intro .toast{box-shadow:var(--lift)}
+
+/* #7 learning-setup card and install box: plain 1px border, outline buttons ---- */
+#intro .passhead,html.lc #intro.m:not(.w) .passhead{box-shadow:inset 0 -1px 0 var(--ml)}
+#intro .inst,#intro.w .inst{box-shadow:none;border:1px solid var(--ml)}
+#intro .dl .go:not(.y):not(.ok),#intro .addr button,html.lc #intro.m:not(.w) .addr button,#intro.m.dk .addr button{background:var(--ms);color:var(--blue);border:1px solid var(--ml);box-shadow:none}
+#intro .dl .go.ok{background:none;color:var(--mm);border:1px solid transparent}
+#intro .dl .go.y{border:1px solid #F2B200}
+#intro .play{background:var(--ms);color:var(--blue);border:1px solid var(--ml)}
+/* filled = chosen only: the numbered section heads and the "지금 쓰는 기기" icon become outline/tint */
+#intro .sh .n{background:none;color:var(--blue);border:1.5px solid var(--blue2);box-sizing:border-box}
+#intro .detect i{background:var(--tint);color:var(--blue)}
+@media (hover:hover) and (pointer:fine){
+#intro .dl .go:not(.y):not(.ok):hover,#intro .addr button:hover,#intro .play:hover{background:color-mix(in srgb,var(--blue) 10%,var(--ms));border-color:color-mix(in srgb,var(--blue) 50%,transparent);filter:none}
+}
