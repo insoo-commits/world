@@ -36,7 +36,7 @@ window.LANG = {
     x: { hello: "नमस्ते! 너머스떼!", losub: "네팔어, 주제별로 공부하기",
       lead: "해외봉사·여행 현장에서 바로 쓰는 네팔어를 인사부터 식당·시장·교통·병원·봉사활동까지 주제별 묶음으로 배워요. 여자·남자 목소리와 한글 독음, 한국어 뜻이 함께 나오고, 네팔 문화 이야기도 담았어요.",
       voiceN: "네팔어 → 한국어 뜻 → 네팔어", learn: "네팔어 공부", live: "네팔과 도움말",
-      dlvd: "네팔어 + 한국어 뜻 음성, 약 25MB. 와이파이에서 받으세요.", foot: "네팔어를 배우는 모든 분께 무료로." },
+      dlvd: "네팔어 + 한국어 뜻 음성, 약 29MB. 와이파이에서 받으세요.", foot: "네팔어를 배우는 모든 분께 무료로." },
     nat: { s1: "सेटिङ", s2: "कसरी सिक्ने", inside: "विषयसूची", it: "इन्स्टल", pass: "मेरो पढाइ" },   /* small labels in Nepali */
     sample: ["नमस्ते, सन्चै हुनुहुन्छ?", "너머스떼, 선짜이 후누훈처?", "안녕하세요, 잘 지내세요?"],   /* 들어 보기: the first line of 1-01-01 with its clip */
     pics: { phone: "img/np/everest.jpg", pad: "img/np/durbar.jpg", pc: "img/np/durbar.jpg", inst: "img/np/dalbhat.jpg",   /* Wikimedia Commons photos (img/np/credits.json) */

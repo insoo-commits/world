@@ -1,0 +1,615 @@
+7-01-01 | beli | Di mana saya bisa beli tiket bus? | 버스표는 어디서 살 수 있어요?
+7-01-01 | bebek | Bebek itu menyeberang jalan pelan-pelan. | 오리가 천천히 길을 건너요.
+7-01-01 | teman | Teman saya menunggu di halte. | 친구가 정류장에서 기다려요.
+7-01-01 | teh | Ibu angkat saya membuat teh panas. | 호스트 어머니가 뜨거운 차를 만들어 주세요.
+7-01-01 | pedas | Maaf, saya tidak kuat pedas. | 죄송해요, 매운 걸 잘 못 먹어요.
+7-01-01 | pendek | Antrean di klinik pendek hari ini. | 오늘은 진료소 줄이 짧아요.
+7-01-02 | masa | Masa berlaku visa saya hampir habis. | 제 비자 유효 기간이 거의 끝나 가요.
+7-01-02 | masak | Malam ini saya masak untuk keluarga angkat. | 오늘 저녁엔 제가 호스트 가족을 위해 요리해요.
+7-01-02 | rusa | Anak-anak memberi makan rusa di kebun binatang. | 아이들이 동물원에서 사슴에게 먹이를 줘요.
+7-01-02 | rusak | AC di bus ini rusak. | 이 버스 에어컨이 고장 났어요.
+7-01-02 | tua | Bus ini sudah tua, tapi masih jalan. | 이 버스는 오래됐지만 아직 잘 달려요.
+7-01-02 | tuak | Di pesta ada tuak, tapi saya minum teh. | 잔치에 야자술이 있지만 저는 차를 마셔요.
+7-01-03 | rupa | Rupa rumahnya seperti perahu. | 그 집 모양이 배 같아요.
+7-01-03 | lupa | Maaf, saya lupa bawa dompet. | 죄송해요, 지갑을 깜빡했어요.
+7-01-03 | rusa | Hati-hati, ada rusa di jalan. | 조심해요, 길에 사슴이 있어요.
+7-01-03 | lusa | Lusa kita ke rumah sakit lagi. | 모레 다시 병원에 가요.
+7-01-03 | raut | Raut wajah Ibu terlihat capek. | 어머니 표정이 피곤해 보여요.
+7-01-03 | laut | Hari ini laut tenang, kapal berangkat. | 오늘은 바다가 잔잔해서 배가 떠나요.
+7-01-04 | makan | Kita makan di warung dekat sekolah. | 학교 근처 식당에서 먹어요.
+7-01-04 | makam | Makam pahlawan ada di dekat alun-alun. | 영웅 묘지는 광장 근처에 있어요.
+7-01-04 | malam | Apotek ini buka sampai malam? | 이 약국은 밤까지 열어요?
+7-01-04 | malang | Malang sekali, dompetnya dicuri di bus. | 정말 안됐어요, 버스에서 지갑을 도둑맞았어요.
+7-01-04 | dengan | Saya pergi ke pasar dengan Dewi. | 데위랑 시장에 가요.
+7-01-04 | tinggal | Sari tinggal dengan keluarga angkat. | 사리는 호스트 가족과 살아요.
+7-01-05 | kelapa | Kami minum es kelapa di pantai. | 바닷가에서 코코넛 음료를 마셔요.
+7-01-05 | kepala | Awas kepala, pintunya rendah. | 머리 조심해요, 문이 낮아요.
+7-01-05 | kantor | Kantor imigrasi buka jam delapan. | 출입국 사무소는 여덟 시에 열어요.
+7-01-05 | kotor | Air sungai ini kotor, jangan diminum. | 이 강물은 더러우니까 마시지 마요.
+7-01-05 | kakak | Kakak Dewi bekerja di bandara. | 데위의 언니는 공항에서 일해요.
+7-01-05 | kakek | Kakek itu menjual kelapa di pasar. | 그 할아버지는 시장에서 코코넛을 팔아요.
+6-01-01 | makan | Jangan makan buah yang belum dicuci. | 씻지 않은 과일은 먹지 마요.
+6-01-01 | makanan | Makanan di kantin sekolah murah. | 학교 매점 음식은 싸요.
+6-01-01 | rumah makan | Rumah makan Padang itu buka pagi. | 그 빠당 식당은 아침에 열어요.
+6-01-01 | makan siang | Sesudah makan siang, kita kerja lagi. | 점심 먹고 나서 다시 일해요.
+6-01-02 | kerja | Hari Sabtu saya tidak kerja. | 토요일에는 일 안 해요.
+6-01-02 | bekerja | Sari bekerja sebagai perawat di klinik. | 사리는 진료소에서 간호사로 일해요.
+6-01-02 | pekerja | Para pekerja istirahat jam dua belas. | 일꾼들은 열두 시에 쉬어요.
+6-01-02 | pekerjaan | Pekerjaan hari ini cukup berat. | 오늘 일은 꽤 힘들어요.
+6-01-03 | belajar | Dewi belajar bahasa Korea dari saya. | 데위는 저한테 한국어를 배워요.
+6-01-03 | mengajar | Besok saya mengajar anak-anak menggambar. | 내일 아이들에게 그림 그리기를 가르쳐요.
+6-01-03 | pelajar | Pelajar itu membantu saya mencari jalan. | 그 학생이 길 찾는 걸 도와줬어요.
+6-01-03 | pelajaran | Pelajaran bahasa Inggris mulai jam sembilan. | 영어 수업은 아홉 시에 시작해요.
+6-01-04 | sakit | Kaki saya sakit setelah jalan jauh. | 오래 걸어서 다리가 아파요.
+6-01-04 | penyakit | Nyamuk bisa membawa penyakit. | 모기는 병을 옮길 수 있어요.
+6-01-04 | rumah sakit | Rumah sakit itu punya dokter gigi? | 그 병원에 치과 의사가 있어요?
+6-01-04 | orang sakit | Orang sakit harus banyak istirahat. | 아픈 사람은 많이 쉬어야 해요.
+6-01-05 | tidak enak | Maaf, saya merasa tidak enak menolak. | 거절하기가 좀 불편해요, 미안해요.
+6-01-05 | tidak sopan | Menunjuk dengan kaki tidak sopan. | 발로 가리키는 건 무례해요.
+6-01-05 | berkeluarga | Guru itu belum berkeluarga. | 그 선생님은 아직 결혼 안 했어요.
+6-01-05 | berbahaya | Naik motor tanpa helm berbahaya. | 헬멧 없이 오토바이를 타면 위험해요.
+5-01-01 | ada | Di klinik ada dokter perempuan? | 진료소에 여자 의사 있어요?
+5-01-01 | punya | Saya punya obat sakit kepala. | 저 두통약 있어요.
+5-01-01 | di | Sari di kamar sebelah. | 사리는 옆방에 있어요.
+5-01-01 | masih | Tokonya masih buka? | 가게 아직 열었어요?
+5-01-02 | mau | Saya mau pulang naik ojek. | 오젝 타고 집에 가려고 해요.
+5-01-02 | perlu | Anda perlu paspor untuk ini. | 이건 여권이 필요해요.
+5-01-02 | butuh | Kami butuh dua orang lagi. | 우리는 두 명이 더 필요해요.
+5-01-02 | suka | Anak-anak suka lagu Korea. | 아이들이 한국 노래를 좋아해요.
+5-01-03 | tahu | Bapak tahu jam buka kantor pos? | 우체국 여는 시간 아세요?
+5-01-03 | kenal | Saya kenal sopir angkot ini. | 이 앙꼿 운전기사를 알아요.
+5-01-03 | mengerti | Maaf, saya kurang mengerti. | 죄송해요, 잘 이해 못 했어요.
+5-01-03 | paham | Saya belum paham caranya. | 방법을 아직 잘 모르겠어요.
+5-01-04 | bilang | Dokter bilang saya harus istirahat. | 의사 선생님이 쉬어야 한대요.
+5-01-04 | bicara | Tadi saya bicara dengan sopir bus. | 아까 버스 기사와 이야기했어요.
+5-01-04 | tanya | Saya tanya harga ke penjualnya. | 판매자한테 값을 물어봤어요.
+5-01-04 | cerita | Dewi cerita tentang keluarganya. | 데위가 가족 이야기를 해 줬어요.
+5-01-05 | lihat | Saya mau lihat kamarnya dulu. | 먼저 방을 보고 싶어요.
+5-01-05 | nonton | Malam ini kita nonton wayang. | 오늘 밤에 와양 공연을 구경해요.
+5-01-05 | ketemu | Dompet saya sudah ketemu! | 지갑 찾았어요!
+5-01-05 | cari | Saya cari apotek yang buka. | 문 연 약국을 찾고 있어요.
+4-01-01 | besar | Kopernya besar, tidak muat di ojek. | 여행 가방이 커서 오젝에 안 들어가요.
+4-01-01 | kecil | Desa ini kecil tapi ramah. | 이 마을은 작지만 사람들이 친절해요.
+4-01-01 | banyak | Saya minum banyak air hari ini. | 오늘 물을 많이 마셨어요.
+4-01-01 | sedikit | Saya bisa bahasa Indonesia sedikit. | 인도네시아어를 조금 할 줄 알아요.
+4-01-01 | panjang | Antrean di bank panjang sekali. | 은행 줄이 정말 길어요.
+4-01-01 | pendek | Waktu istirahatnya pendek, cuma sepuluh menit. | 쉬는 시간이 짧아요, 10분뿐이에요.
+4-01-02 | panas | Hati-hati, piringnya panas. | 조심해요, 접시가 뜨거워요.
+4-01-02 | dingin | Bus malam biasanya dingin sekali. | 야간 버스는 보통 아주 추워요.
+4-01-02 | baru | HP saya masih baru. | 제 휴대전화는 아직 새것이에요.
+4-01-02 | lama | Perjalanan ke desa cukup lama. | 마을까지 가는 길이 꽤 오래 걸려요.
+4-01-02 | bersih | Toilet di stasiun ini bersih. | 이 역 화장실은 깨끗해요.
+4-01-02 | kotor | Lantainya kotor, saya sapu dulu. | 바닥이 더러워서 먼저 쓸게요.
+4-01-03 | datang | Dokternya datang jam sepuluh. | 의사 선생님은 열 시에 와요.
+4-01-03 | pergi | Besok kami pergi ke desa. | 내일 우리는 마을에 가요.
+4-01-03 | kasih | Saya kasih buku ini ke Sari. | 이 책을 사리한테 줘요.
+4-01-03 | terima | Toko ini terima kartu? | 이 가게는 카드 받아요?
+4-01-03 | buka | Saya buka jendela supaya sejuk. | 시원하게 창문을 열어요.
+4-01-03 | tutup | Tutup botolnya supaya tidak tumpah. | 쏟아지지 않게 병뚜껑을 닫아요.
+4-01-04 | atas | Kamar mandi ada di lantai atas. | 욕실은 위층에 있어요.
+4-01-04 | bawah | Tas besar taruh di bawah bus. | 큰 가방은 버스 아래 칸에 넣어요.
+4-01-04 | dalam | Air minumnya ada di dalam kulkas. | 마실 물은 냉장고 안에 있어요.
+4-01-04 | luar | Sepatu ditaruh di luar rumah. | 신발은 집 밖에 둬요.
+4-01-04 | dekat | Halte bus dekat dari hotel. | 버스 정류장은 호텔에서 가까워요.
+4-01-04 | jauh | Rumah sakit itu jauh, naik taksi saja. | 그 병원은 머니까 택시 타요.
+4-01-05 | mahal | Taksi di bandara mahal. | 공항 택시는 비싸요.
+4-01-05 | murah | Ongkos angkot murah sekali. | 앙꼿 요금은 아주 싸요.
+4-01-05 | cepat | Kereta ini cepat dan nyaman. | 이 기차는 빠르고 편해요.
+4-01-05 | lambat | Antrean di imigrasi lambat sekali. | 입국 심사 줄이 정말 느려요.
+4-01-05 | mudah | Naik kereta di sini mudah. | 여기서 기차 타는 건 쉬워요.
+4-01-05 | sulit | Mencari taksi malam hari sulit. | 밤에 택시 잡기가 어려워요.
+4-02-01 | Bapak | Bapak sudah lama menunggu? | 오래 기다리셨어요?
+4-02-01 | Ibu | Ibu mau duduk di sini? | 여기 앉으실래요?
+4-02-01 | Mas | Mas, bus ke Malang dari sini? | 저기요, 말랑 가는 버스 여기서 타요?
+4-02-01 | Mbak | Mbak, kamar mandinya di mana? | 저기요, 화장실이 어디예요?
+4-02-01 | Kakak | Kakak mau pesan apa? | 뭐 주문하실래요?
+4-02-01 | Adik | Adik sekolah di mana? | 꼬마는 어느 학교 다니니?
+4-02-02 | tidak | Saya tidak minum kopi. | 저는 커피를 안 마셔요.
+4-02-02 | nggak | Nggak usah, saya bawa sendiri. | 괜찮아, 내가 가져왔어.
+4-02-02 | sudah | Busnya sudah berangkat. | 버스가 벌써 떠났어요.
+4-02-02 | udah | Udah sampai di mana? | 어디까지 왔어?
+4-02-02 | bagaimana | Bagaimana cara ke stasiun? | 역에 어떻게 가요?
+4-02-02 | gimana | Gimana, sudah siap? | 어때, 준비됐어?
+4-02-03 | mau | Mau ikut ke pasar? | 시장에 같이 갈래?
+4-02-03 | ingin | Saya ingin mendaftar sebagai relawan. | 자원봉사자로 등록하고 싶어요.
+4-02-03 | makan | Saya makan sambil menunggu bus. | 버스를 기다리면서 먹어요.
+4-02-03 | silakan dicoba | Ini sambal buatan saya, silakan dicoba. | 제가 만든 삼발이에요, 드셔 보세요.
+4-02-03 | dia | Dia sopir bus kami. | 그 사람은 우리 버스 기사예요.
+4-02-03 | beliau | Beliau dokter di klinik desa. | 그분은 마을 진료소 의사세요.
+1-01-02 | sama-sama | Sama-sama, senang bisa membantu. | 천만에요, 도와드릴 수 있어서 기뻐요.
+1-01-04 | senang | Saya senang bertemu Anda. | 만나서 반가워요.
+1-01-04 | capek | Kalau capek, kita istirahat dulu. | 피곤하면 먼저 쉬어요.
+1-01-04 | lapar | Anak-anak sudah lapar, ayo pulang. | 아이들이 배고파해요, 집에 가요.
+1-01-04 | haus | Kalau haus, ambil air di kulkas. | 목마르면 냉장고에서 물 꺼내요.
+1-01-04 | takut | Saya takut naik kapal kecil. | 작은 배 타는 게 무서워요.
+1-01-04 | bagus | Foto Anda bagus sekali. | 사진 정말 잘 찍었어요.
+1-01-04 | wah | Wah, busnya penuh sekali. | 와, 버스가 꽉 찼네요.
+1-01-05 | di mana | Kunci kamar saya di mana, ya? | 제 방 열쇠가 어디 있죠?
+1-01-05 | siapa | Siapa nama dokternya? | 의사 선생님 성함이 뭐예요?
+1-01-05 | kapan | Kapan bus berikutnya datang? | 다음 버스는 언제 와요?
+1-01-05 | berapa | Berapa orang di tim Anda? | 팀에 몇 명 있어요?
+1-01-05 | kenapa | Kenapa jalannya ditutup? | 왜 길을 막아 놨어요?
+1-01-05 | bagaimana | Bagaimana kalau kita naik kereta? | 기차 타는 게 어때요?
+1-02-01 | keluarga | Keluarga angkat saya tinggal di Bogor. | 제 호스트 가족은 보고르에 살아요.
+1-02-01 | bapak | Bapak saya suka memancing. | 우리 아버지는 낚시를 좋아하세요.
+1-02-01 | ibu | Ibu saya menelepon dari Korea. | 어머니가 한국에서 전화하셨어요.
+1-02-01 | kakak | Kakak saya datang minggu depan. | 언니가 다음 주에 와요.
+1-02-01 | adik | Adik saya suka makanan pedas. | 제 동생은 매운 음식을 좋아해요.
+1-02-01 | anak | Anak itu tersesat di pasar. | 그 아이가 시장에서 길을 잃었어요.
+1-02-01 | kakek · nenek | Kakek dan nenek Sari tinggal di desa. | 사리의 할아버지와 할머니는 시골에 사세요.
+1-02-02 | sudah menikah | Kakak saya sudah menikah tahun lalu. | 언니는 작년에 결혼했어요.
+1-02-02 | belum | Belum, busnya belum datang. | 아직이요, 버스가 아직 안 왔어요.
+1-02-02 | suami | Suami Bu Dewi bekerja di kantor desa. | 데위 씨 남편은 마을 사무소에서 일해요.
+1-02-02 | istri | Istri Pak Budi pintar masak. | 부디 씨 아내는 요리를 잘해요.
+1-02-02 | umur | Di formulir, tulis umur Anda. | 서류에 나이를 쓰세요.
+1-02-02 | punya | Saya punya kakak perempuan. | 저는 언니가 있어요.
+1-02-02 | lahir | Bayi tetangga lahir tadi malam. | 이웃집 아기가 어젯밤에 태어났어요.
+1-02-03 | ramah | Sopir taksinya ramah sekali. | 택시 기사님이 정말 친절해요.
+1-02-03 | baik hati | Ibu angkat saya sangat baik hati. | 호스트 어머니는 마음씨가 정말 좋으세요.
+1-02-03 | rajin | Sari rajin datang ke kelas. | 사리는 수업에 빠지지 않고 와요.
+1-02-03 | malas | Hari ini saya malas masak. | 오늘은 요리하기 싫어요.
+1-02-03 | lucu | Kucing di rumah ini lucu sekali. | 이 집 고양이가 정말 귀여워요.
+1-02-03 | pintar | Budi pintar memperbaiki motor. | 부디는 오토바이를 잘 고쳐요.
+1-02-03 | sabar | Sabar, sebentar lagi busnya datang. | 조금만 참아요, 버스가 곧 와요.
+1-02-04 | teman | Saya ke pantai dengan teman satu tim. | 팀 친구랑 바닷가에 가요.
+1-02-04 | tetangga | Tetangga memberi kami pisang. | 이웃이 우리에게 바나나를 줬어요.
+1-02-04 | orang | Berapa orang yang ikut besok? | 내일 몇 명이 가요?
+1-02-04 | kenal | Senang kenal dengan Anda. | 알게 돼서 반가워요.
+1-02-04 | main | Sore ini saya main ke rumah Dewi. | 오늘 오후에 데위네 집에 놀러 가요.
+1-02-04 | ngobrol | Kami ngobrol lama di teras. | 우리는 테라스에서 오래 이야기했어요.
+1-02-04 | nomor | Nomor kamar saya dua belas. | 제 방 번호는 12번이에요.
+1-03-01 | satu | Tunggu satu jam lagi, ya. | 한 시간만 더 기다려요.
+1-03-01 | dua | Saya pesan dua tiket ke Bandung. | 반둥 가는 표 두 장 주문할게요.
+1-03-01 | tiga | Ada tiga orang di dalam taksi. | 택시 안에 세 명이 있어요.
+1-03-01 | empat | Antrean saya nomor empat. | 제 대기 번호는 4번이에요.
+1-03-01 | lima | Kami tim relawan lima orang. | 우리는 다섯 명인 봉사팀이에요.
+1-03-01 | enam · tujuh | Busnya datang jam enam atau tujuh. | 버스는 여섯 시나 일곱 시에 와요.
+1-03-01 | delapan · sembilan | Kelas mulai jam delapan, selesai jam sembilan. | 수업은 여덟 시에 시작해서 아홉 시에 끝나요.
+1-03-01 | sepuluh | Saya butuh sepuluh kursi lagi. | 의자가 열 개 더 필요해요.
+1-03-02 | puluh | Busnya membawa tiga puluh orang. | 버스에 서른 명이 타요.
+1-03-02 | ratus | Sekolah ini punya dua ratus murid. | 이 학교에는 학생이 200명 있어요.
+1-03-02 | ribu | Air mineral tiga ribu sebotol. | 생수는 한 병에 3천 루피아예요.
+1-03-02 | juta | Sewa kamar satu setengah juta sebulan. | 방세가 한 달에 150만 루피아예요.
+1-03-02 | rupiah | Harga di sini pakai rupiah saja. | 여기 가격은 루피아로만 받아요.
+1-03-02 | uang | Simpan uang di tempat yang aman. | 돈은 안전한 곳에 두세요.
+1-03-02 | kembalian | Maaf, kembaliannya kurang dua ribu. | 죄송한데 거스름돈이 2천 루피아 모자라요.
+1-03-03 | hari | Klinik buka setiap hari kecuali Minggu. | 진료소는 일요일 빼고 매일 열어요.
+1-03-03 | Senin · Selasa | Hari Senin dan Selasa saya mengajar. | 월요일과 화요일에 가르쳐요.
+1-03-03 | Rabu · Kamis | Pasar malam ada hari Rabu dan Kamis. | 야시장은 수요일과 목요일에 열려요.
+1-03-03 | Jumat | Hari Jumat sekolah pulang lebih awal. | 금요일에는 학교가 일찍 끝나요.
+1-03-03 | Sabtu · Minggu | Sabtu dan Minggu pantai sangat ramai. | 토요일과 일요일에는 해변이 아주 붐벼요.
+1-03-03 | tanggal | Tanggal berapa Anda pulang ke Korea? | 며칠에 한국에 돌아가요?
+1-03-03 | bulan | Bulan ini saya mengajar di sekolah desa. | 이번 달에는 마을 학교에서 가르쳐요.
+1-03-04 | hari ini | Hari ini bank tutup jam dua. | 오늘은 은행이 두 시에 닫아요.
+1-03-04 | besok | Besok pagi kita berangkat jam tujuh. | 내일 아침 일곱 시에 출발해요.
+1-03-04 | kemarin | Kemarin saya ketemu Dewi di pasar. | 어제 시장에서 데위를 만났어요.
+1-03-04 | sekarang | Sekarang listriknya sudah menyala. | 이제 전기가 들어왔어요.
+1-03-04 | nanti | Nanti sore kita main bola. | 이따 오후에 축구해요.
+1-03-04 | minggu depan | Minggu depan ada ujian di sekolah. | 다음 주에 학교에서 시험이 있어요.
+1-03-04 | tadi | Tadi ada yang telepon Anda. | 아까 누가 전화했어요.
+1-03-05 | jam berapa? | Kliniknya tutup jam berapa? | 진료소는 몇 시에 닫아요?
+1-03-05 | jam | Kapal berangkat jam sebelas siang. | 배는 낮 열한 시에 떠나요.
+1-03-05 | setengah | Saya minum setengah gelas saja. | 반 잔만 마실게요.
+1-03-05 | menit | Busnya terlambat dua puluh menit. | 버스가 20분 늦어요.
+1-03-05 | pagi · siang | Minum obat ini pagi dan siang. | 이 약은 아침과 낮에 드세요.
+1-03-05 | sore · malam | Nyamuk banyak waktu sore dan malam. | 오후와 밤에는 모기가 많아요.
+1-03-05 | terlambat | Jangan terlambat, besok ada ujian. | 늦지 마요, 내일 시험이 있어요.
+1-03-06 | bangun | Besok saya bangun pagi sekali. | 내일은 아주 일찍 일어나요.
+1-03-06 | mandi | Air untuk mandi sudah siap. | 씻을 물이 준비됐어요.
+1-03-06 | sarapan | Hotel ini termasuk sarapan? | 이 호텔은 아침 식사 포함이에요?
+1-03-06 | berangkat | Kami berangkat ke sekolah naik angkot. | 우리는 앙꼿을 타고 학교에 가요.
+1-03-06 | kerja | Kerja di kebun ini menyenangkan. | 이 밭에서 일하는 건 즐거워요.
+1-03-06 | pulang | Hati-hati kalau pulang malam. | 밤에 집에 갈 때 조심해요.
+1-03-06 | istirahat | Kita istirahat di warung sebentar. | 구멍가게에서 잠깐 쉬어요.
+1-03-06 | tidur | Anak-anak sudah tidur, bicara pelan, ya. | 아이들이 자니까 조용히 말해요.
+1-04-02 | nasi goreng | Minta nasi goreng tidak pedas. | 안 매운 볶음밥 주세요.
+1-04-02 | mi goreng | Mi goreng di warung itu enak. | 그 가게 볶음면이 맛있어요.
+1-04-02 | sate | Saya pesan sate tanpa kacang. | 땅콩 소스 없는 사테로 주문할게요.
+1-04-02 | soto | Kalau sakit, makan soto yang hangat. | 아플 때는 따뜻한 소또를 드세요.
+1-04-02 | bakso | Satu mangkuk bakso, tidak pakai mi. | 박소 한 그릇이요, 면은 빼고요.
+1-04-02 | tempe · tahu | Ibu masak tempe dan tahu goreng. | 어머니가 템페와 두부를 튀겨요.
+1-04-02 | gado-gado | Gado-gado ini pakai bumbu kacang. | 이 가도가도는 땅콩 소스를 써요.
+1-04-03 | teh | Di sini teh biasanya manis. | 여기서는 차가 보통 달아요.
+1-04-03 | kopi | Kopi di warung ini enak sekali. | 이 가게 커피 정말 맛있어요.
+1-04-03 | es | Pakai es sedikit saja, ya. | 얼음은 조금만 넣어 주세요.
+1-04-03 | jus | Jus mangga satu, tidak pakai es. | 망고 주스 하나요, 얼음 빼고요.
+1-04-03 | susu | Saya beli susu untuk anak-anak. | 아이들 줄 우유를 사요.
+1-04-03 | kue | Tetangga membawa kue untuk kami. | 이웃이 우리에게 떡을 가져왔어요.
+1-04-03 | gorengan | Gorengan masih panas, hati-hati. | 튀김이 아직 뜨거우니 조심해요.
+1-04-04 | manis | Kopinya jangan terlalu manis. | 커피는 너무 달지 않게 해 주세요.
+1-04-04 | asin | Supnya terlalu asin untuk saya. | 국이 저한테는 너무 짜요.
+1-04-04 | asam | Rasanya agak asam, tapi segar. | 맛이 조금 시지만 상큼해요.
+1-04-04 | pahit | Jamu ini pahit sekali. | 이 자무는 정말 써요.
+1-04-04 | panas | Minum teh panas waktu hujan enak. | 비 올 때 뜨거운 차가 좋아요.
+1-04-04 | dingin | Saya minta air yang dingin. | 차가운 물 주세요.
+1-04-04 | kenyang | Terima kasih, saya kenyang sekali. | 고마워요, 정말 배불러요.
+1-04-05 | ayam | Ayam bakar di sini terkenal. | 여기 닭구이는 유명해요.
+1-04-05 | daging sapi | Supnya pakai daging sapi atau ayam? | 국에 소고기 넣어요, 닭고기 넣어요?
+1-04-05 | kambing | Saya belum pernah makan sate kambing. | 염소 꼬치는 아직 먹어 본 적 없어요.
+1-04-05 | ikan | Kami beli ikan di pelabuhan. | 항구에서 생선을 샀어요.
+1-04-05 | udang | Apakah sambal ini pakai udang? | 이 삼발에 새우 들어가요?
+1-04-05 | telur | Minta telur dadar satu. | 달걀부침 하나 주세요.
+1-04-05 | babi | Di Bali ada babi guling. | 발리에는 돼지 통구이가 있어요.
+1-04-06 | sambal | Sambalnya sedikit saja, ya. | 삼발은 조금만 주세요.
+1-04-06 | kecap | Tambah kecap sedikit lagi. | 간장 조금 더 넣어요.
+1-04-06 | garam | Masukkan garam sesudah airnya mendidih. | 물이 끓은 뒤에 소금을 넣어요.
+1-04-06 | gula | Gula di dapur sudah habis. | 부엌에 설탕이 다 떨어졌어요.
+1-04-06 | bawang | Saya tidak suka bawang mentah. | 저는 생양파를 안 좋아해요.
+1-04-06 | cabai | Harga cabai naik minggu ini. | 이번 주에 고춧값이 올랐어요.
+1-04-06 | santan | Masakan Padang banyak pakai santan. | 빠당 요리에는 코코넛 밀크를 많이 써요.
+1-04-07 | masak | Malam ini siapa yang masak? | 오늘 저녁엔 누가 요리해요?
+1-04-07 | goreng | Saya goreng telur untuk sarapan. | 아침으로 달걀을 부쳐요.
+1-04-07 | rebus | Rebus air minum sampai mendidih. | 마실 물은 팔팔 끓여요.
+1-04-07 | bakar | Malam tahun baru kami bakar jagung. | 새해 전날 밤에 옥수수를 구워요.
+1-04-07 | potong | Potong buahnya jadi empat. | 과일을 네 조각으로 잘라요.
+1-04-07 | cuci | Cuci gelasnya dengan sabun. | 컵을 세제로 씻어요.
+1-04-07 | aduk | Aduk kopinya sampai gulanya larut. | 설탕이 녹을 때까지 커피를 저어요.
+1-05-01 | toko | Toko roti di depan sudah tutup. | 앞에 있는 빵집은 벌써 닫았어요.
+1-05-01 | pasar | Pasar ini buka sampai jam dua siang. | 이 시장은 낮 두 시까지 열어요.
+1-05-01 | warung | Kita makan di warung Bu Sari. | 사리 아주머니 가게에서 먹어요.
+1-05-01 | beli | Saya beli dua kilo jeruk. | 귤 2킬로 샀어요.
+1-05-01 | jual | Toko ini jual kartu SIM? | 이 가게에서 유심 팔아요?
+1-05-01 | ada | Ada air mineral dingin? | 시원한 생수 있어요?
+1-05-01 | cari | Saya cari oleh-oleh untuk teman. | 친구 줄 선물을 찾고 있어요.
+1-05-01 | ini · itu | Ini murah, tapi itu lebih bagus. | 이건 싸지만 저게 더 좋아요.
+1-05-02 | berapa harganya? | Kalau beli dua, berapa harganya? | 두 개 사면 얼마예요?
+1-05-02 | mahal | Kalau mahal, saya cari di toko lain. | 비싸면 다른 가게에서 찾아볼게요.
+1-05-02 | murah | Sayur di pasar pagi lebih murah. | 아침 시장 채소가 더 싸요.
+1-05-02 | kurang | Bisa kurang kalau beli tiga? | 세 개 사면 깎아 줄 수 있어요?
+1-05-02 | diskon | Hari ini semua baju diskon. | 오늘은 옷이 전부 할인이에요.
+1-05-02 | pas | Ini uangnya, pas sepuluh ribu. | 여기 돈이요, 딱 1만 루피아예요.
+1-05-02 | jadi | Jadi saya ambil dua, ya. | 그럼 두 개 살게요.
+1-05-03 | tunai | Di pasar biasanya bayar tunai. | 시장에서는 보통 현금으로 내요.
+1-05-03 | kartu | Maaf, kartu saya ditolak. | 죄송해요, 제 카드가 거절됐어요.
+1-05-03 | struk | Simpan struknya kalau mau tukar. | 교환하려면 영수증을 보관하세요.
+1-05-03 | kasir | Kasir sebelah sana kosong. | 저쪽 계산대가 비었어요.
+1-05-03 | kantong plastik | Saya tidak perlu kantong plastik, terima kasih. | 비닐봉지는 필요 없어요, 고마워요.
+1-05-03 | uang kecil | Sopir angkot minta uang kecil. | 앙꼿 기사가 잔돈을 달래요.
+1-05-03 | total | Total belanjanya lima puluh ribu. | 장 본 게 모두 5만 루피아예요.
+1-05-04 | buah | Buah apa yang paling enak di sini? | 여기서 제일 맛있는 과일이 뭐예요?
+1-05-04 | pisang | Saya bawa pisang untuk bekal. | 간식으로 바나나를 가져가요.
+1-05-04 | mangga | Mangga ini sekilo berapa? | 이 망고 1킬로에 얼마예요?
+1-05-04 | durian | Bau durian sangat kuat. | 두리안 냄새가 아주 강해요.
+1-05-04 | sayur | Ibu angkat menanam sayur di belakang rumah. | 호스트 어머니가 집 뒤에 채소를 키워요.
+1-05-04 | kangkung | Kangkung di sini murah dan segar. | 여기 공심채는 싸고 싱싱해요.
+1-05-04 | kelapa | Penjual memotong kelapa dengan parang. | 상인이 칼로 코코넛을 잘라요.
+1-05-05 | baju | Baju ini ada ukuran M? | 이 옷 M 사이즈 있어요?
+1-05-05 | celana | Saya beli celana untuk kerja di kebun. | 밭일할 때 입을 바지를 샀어요.
+1-05-05 | batik | Batik ini dibuat dengan tangan. | 이 바틱은 손으로 만들었어요.
+1-05-05 | sarung | Malam di desa dingin, pakai sarung. | 시골 밤은 추우니까 사롱을 둘러요.
+1-05-05 | sepatu | Sepatu ini nyaman untuk jalan jauh. | 이 신발은 오래 걷기에 편해요.
+1-05-05 | sandal | Sandal saya putus di jalan. | 길에서 샌들 끈이 끊어졌어요.
+1-05-05 | topi | Topi ini harganya berapa? | 이 모자 얼마예요?
+1-05-06 | warna | Saya suka warna tas ini. | 이 가방 색이 마음에 들어요.
+1-05-06 | merah | Lampu merah, motornya berhenti. | 빨간불이라 오토바이가 멈춰요.
+1-05-06 | putih | Dokter itu pakai baju putih. | 그 의사는 흰옷을 입었어요.
+1-05-06 | hitam | Koper saya warna hitam. | 제 여행 가방은 검은색이에요.
+1-05-06 | biru | Bus yang biru ke bandara. | 파란 버스가 공항에 가요.
+1-05-06 | hijau | Lampu hijau, ayo jalan. | 초록불이에요, 가요.
+1-05-06 | kuning | Ambil kantong yang kuning. | 노란 봉지를 가져가요.
+1-05-07 | ukuran | Ukuran sepatu saya tiga puluh tujuh. | 제 신발 사이즈는 37이에요.
+1-05-07 | besar | Kamarnya besar dan terang. | 방이 크고 밝아요.
+1-05-07 | kecil | Celana ini terlalu kecil untuk saya. | 이 바지는 저한테 너무 작아요.
+1-05-07 | coba | Saya coba ukuran yang lebih besar. | 더 큰 사이즈를 입어 볼게요.
+1-05-07 | kamar pas | Maaf, kamar pas sedang dipakai. | 죄송해요, 탈의실을 쓰고 있어요.
+1-05-07 | cocok | Warna ini cocok untuk Anda. | 이 색이 잘 어울려요.
+1-05-07 | ganti | Boleh ganti dengan warna biru? | 파란색으로 바꿀 수 있어요?
+1-06-01 | ojek | Ojek ke terminal berapa? | 터미널까지 오젝 얼마예요?
+1-06-01 | pesan ojek online | Sudah malam, saya pesan ojek online. | 밤이 늦어서 앱으로 오젝을 불러요.
+1-06-01 | naik | Kami naik perahu ke pulau kecil. | 우리는 배를 타고 작은 섬에 가요.
+1-06-01 | helm | Helm saya ketinggalan di kantor. | 헬멧을 사무실에 두고 왔어요.
+1-06-01 | turun | Saya mau turun di halte berikutnya. | 다음 정류장에서 내릴게요.
+1-06-01 | berhenti | Bus ini berhenti di pasar? | 이 버스 시장에 서요?
+1-06-01 | hati-hati | Hati-hati, banyak motor di sini. | 조심해요, 여기 오토바이가 많아요.
+1-06-02 | bus | Bus terakhir jam sembilan malam. | 마지막 버스는 밤 아홉 시예요.
+1-06-02 | kereta | Kereta ke Surabaya berangkat pagi. | 수라바야 가는 기차는 아침에 떠나요.
+1-06-02 | kapal | Kapal hari ini batal karena ombak. | 오늘 배는 파도 때문에 취소됐어요.
+1-06-02 | pesawat | Pesawat saya berangkat jam tujuh pagi. | 제 비행기는 아침 일곱 시에 떠나요.
+1-06-02 | tiket | Tolong tunjukkan tiket Anda. | 표를 보여 주세요.
+1-06-02 | angkot | Angkot ini lewat rumah sakit? | 이 앙꼿 병원 지나가요?
+1-06-02 | berangkat | Kapalnya berangkat dari pelabuhan mana? | 배는 어느 항구에서 떠나요?
+1-06-03 | di mana? | Maaf, halte bus di mana? | 실례지만 버스 정류장이 어디예요?
+1-06-03 | jalan | Jalan ke desa itu rusak. | 그 마을로 가는 길이 망가졌어요.
+1-06-03 | lurus | Dari sini lurus, lalu belok kanan. | 여기서 곧장 가서 오른쪽으로 도세요.
+1-06-03 | belok kiri | Sesudah jembatan, belok kiri. | 다리를 지나서 왼쪽으로 도세요.
+1-06-03 | belok kanan | Pak, nanti belok kanan di pom bensin. | 기사님, 주유소에서 오른쪽으로 돌아 주세요.
+1-06-03 | jauh | Pantainya jauh dari hotel? | 해변이 호텔에서 멀어요?
+1-06-03 | peta | Saya punya peta kota ini. | 이 도시 지도가 있어요.
+1-06-04 | di depan | Taksinya menunggu di depan hotel. | 택시가 호텔 앞에서 기다려요.
+1-06-04 | di belakang | Tas saya ada di belakang mobil. | 제 가방은 차 뒤에 있어요.
+1-06-04 | di sebelah | Rumah Dewi di sebelah masjid. | 데위네 집은 모스크 옆에 있어요.
+1-06-04 | di seberang | Apotek ada di seberang rumah sakit. | 약국은 병원 건너편에 있어요.
+1-06-04 | di atas | Handuknya ada di atas lemari. | 수건은 옷장 위에 있어요.
+1-06-04 | di bawah | Ada kucing di bawah mobil. | 차 밑에 고양이가 있어요.
+1-06-04 | di dalam · di luar | Di dalam panas, kita duduk di luar saja. | 안은 더우니까 밖에 앉아요.
+1-06-05 | rumah sakit | Teman saya dirawat di rumah sakit. | 제 친구가 병원에 입원했어요.
+1-06-05 | bandara | Dari bandara, saya naik bus ke kota. | 공항에서 버스를 타고 시내로 가요.
+1-06-05 | stasiun | Stasiun ini ramai pada pagi hari. | 이 역은 아침에 붐벼요.
+1-06-05 | masjid | Kita bertemu di depan masjid besar. | 큰 모스크 앞에서 만나요.
+1-06-05 | kantor polisi | Kami lapor ke kantor polisi terdekat. | 가장 가까운 경찰서에 신고했어요.
+1-06-05 | sekolah | Sekolah libur selama dua minggu. | 학교가 2주 동안 방학이에요.
+1-06-05 | toilet | Toilet di stasiun bayar dua ribu. | 역 화장실은 2천 루피아를 내요.
+1-06-06 | berapa lama? | Dari sini ke pantai berapa lama? | 여기서 해변까지 얼마나 걸려요?
+1-06-06 | kilometer | Jalan kaki tiga kilometer itu capek. | 3킬로미터를 걸으면 피곤해요.
+1-06-06 | dekat | Ada ATM dekat pasar? | 시장 근처에 ATM 있어요?
+1-06-06 | macet | Kalau macet, naik ojek lebih cepat. | 막히면 오젝이 더 빨라요.
+1-06-06 | kira-kira | Kira-kira berapa ongkosnya ke bandara? | 공항까지 요금이 대략 얼마예요?
+1-06-06 | sampai | Jam berapa kita sampai di desa? | 마을에 몇 시에 도착해요?
+1-06-06 | cepat | Maaf, saya harus cepat ke bandara. | 죄송해요, 공항에 빨리 가야 해요.
+1-07-01 | rumah | Rumah keluarga angkat saya dekat sawah. | 제 호스트 가족 집은 논 근처에 있어요.
+1-07-01 | kamar | Kamar saya di lantai dua. | 제 방은 2층에 있어요.
+1-07-01 | kamar mandi | Air di kamar mandi tidak keluar. | 욕실에 물이 안 나와요.
+1-07-01 | dapur | Piring kotor taruh di dapur. | 더러운 접시는 부엌에 두세요.
+1-07-01 | ruang tamu | Kami makan bersama di ruang tamu. | 우리는 거실에서 같이 밥을 먹어요.
+1-07-01 | pintu | Pintu depan dikunci jam sepuluh malam. | 앞문은 밤 열 시에 잠가요.
+1-07-01 | kunci | Kunci motornya saya taruh di meja. | 오토바이 열쇠는 탁자에 뒀어요.
+1-07-02 | tempat tidur | Ada nyamuk di tempat tidur saya. | 제 침대에 모기가 있어요.
+1-07-02 | meja | Tolong bantu angkat meja ini. | 이 탁자 드는 것 좀 도와주세요.
+1-07-02 | kursi | Kursi di bus ini sudah penuh. | 이 버스 좌석이 꽉 찼어요.
+1-07-02 | kipas angin | Malam ini panas, pakai kipas angin. | 오늘 밤은 더우니 선풍기를 켜요.
+1-07-02 | AC | Tolong matikan AC, saya kedinginan. | 에어컨 좀 꺼 주세요, 추워요.
+1-07-02 | lampu | Lampu kamar mandi tidak menyala. | 욕실 불이 안 켜져요.
+1-07-02 | colokan | Ada colokan di dekat tempat tidur? | 침대 근처에 콘센트 있어요?
+1-07-03 | bersihkan | Sesudah makan, kita bersihkan meja. | 먹고 나서 탁자를 치워요.
+1-07-03 | sapu | Tolong sapu halaman depan. | 앞마당 좀 쓸어 주세요.
+1-07-03 | cuci baju | Hari ini cerah, saya cuci baju. | 오늘 날이 맑아서 빨래해요.
+1-07-03 | jemur | Saya jemur handuk di teras. | 수건을 테라스에 널어요.
+1-07-03 | cuci piring | Hari ini giliran saya cuci piring. | 오늘은 제가 설거지할 차례예요.
+1-07-03 | sampah | Jangan buang sampah ke sungai. | 강에 쓰레기 버리지 마세요.
+1-07-03 | rapi | Kelas ini rapi sekali sekarang. | 이 교실이 이제 정말 깔끔해요.
+1-07-04 | sabun | Sabun cuci tangan ada di dekat wastafel. | 손 세정제는 세면대 옆에 있어요.
+1-07-04 | handuk | Boleh pinjam handuk satu? | 수건 하나 빌려도 돼요?
+1-07-04 | sikat gigi | Di minimarket ada sikat gigi? | 편의점에 칫솔 있어요?
+1-07-04 | tisu | Tisunya habis, beli di warung. | 휴지가 떨어졌으니 가게에서 사요.
+1-07-04 | obat nyamuk | Saya beli obat nyamuk di apotek. | 약국에서 모기약을 샀어요.
+1-07-04 | ember | Tolong bawa ember ke kebun. | 양동이 좀 밭으로 가져와 주세요.
+1-07-04 | senter | Pakai senter HP saja. | 휴대전화 손전등을 쓰세요.
+1-08-01 | kepala | Pakai topi supaya kepala tidak panas. | 머리가 뜨겁지 않게 모자를 쓰세요.
+1-08-01 | perut | Perut saya mulas sejak tadi pagi. | 아침부터 배가 살살 아파요.
+1-08-01 | tangan | Tangan saya kotor kena cat. | 페인트가 묻어서 손이 더러워요.
+1-08-01 | kaki | Kaki saya capek, kita duduk dulu. | 다리가 아프니까 좀 앉아요.
+1-08-01 | mata | Mata saya kena debu. | 눈에 먼지가 들어갔어요.
+1-08-01 | gigi | Saya perlu ke dokter gigi. | 치과에 가야 해요.
+1-08-01 | punggung | Punggung saya sakit karena angkat batu. | 돌을 들어서 등이 아파요.
+1-08-02 | sakit | Kalau masih sakit, ke klinik saja. | 아직 아프면 진료소에 가요.
+1-08-02 | demam | Anak itu demam sejak semalam. | 그 아이는 어젯밤부터 열이 나요.
+1-08-02 | batuk | Saya batuk kalau ada debu. | 먼지가 있으면 기침이 나요.
+1-08-02 | pusing | Saya pusing naik kapal. | 배를 타니까 어지러워요.
+1-08-02 | diare | Saya diare sesudah minum air sumur. | 우물물을 마시고 설사를 해요.
+1-08-02 | mual | Saya mual di dalam bus. | 버스 안에서 속이 메스꺼워요.
+1-08-02 | alergi | Saya alergi kacang tanah. | 저는 땅콩 알레르기가 있어요.
+1-08-03 | dokter | Dokter di klinik ini bisa bahasa Inggris. | 이 진료소 의사는 영어를 할 줄 알아요.
+1-08-03 | daftar | Saya mau daftar untuk periksa. | 진찰받으려고 접수하고 싶어요.
+1-08-03 | antre | Kami antre setengah jam di apotek. | 약국에서 30분 동안 줄 섰어요.
+1-08-03 | periksa | Tolong periksa mata saya. | 제 눈 좀 봐 주세요.
+1-08-03 | suntik | Anak-anak takut suntik. | 아이들은 주사를 무서워해요.
+1-08-03 | asuransi | Asuransi saya bisa dipakai di sini? | 제 보험을 여기서 쓸 수 있어요?
+1-08-03 | darurat | Nomor darurat di Indonesia berapa? | 인도네시아 응급 번호가 뭐예요?
+1-08-04 | obat | Obat ini diminum sebelum tidur. | 이 약은 자기 전에 드세요.
+1-08-04 | apotek | Apotek di sebelah sudah tutup. | 옆 약국은 벌써 닫았어요.
+1-08-04 | minum obat | Jangan lupa minum obat, ya. | 약 먹는 거 잊지 마요.
+1-08-04 | sesudah makan | Saya minum vitamin sesudah makan. | 밥 먹은 뒤에 비타민을 먹어요.
+1-08-04 | tablet | Setengah tablet untuk anak kecil. | 어린아이는 반 알이에요.
+1-08-04 | plester | Saya beli plester dan obat merah. | 반창고와 빨간약을 샀어요.
+1-08-04 | resep | Obat ini harus pakai resep. | 이 약은 처방전이 있어야 해요.
+1-08-05 | luka | Lukanya harus dibersihkan dulu. | 상처를 먼저 깨끗이 해야 해요.
+1-08-05 | jatuh | HP saya jatuh ke air. | 휴대전화가 물에 떨어졌어요.
+1-08-05 | berdarah | Hidungnya berdarah, ambil tisu! | 코피가 나요, 휴지 가져와요!
+1-08-05 | patah | Kaki kursinya patah. | 의자 다리가 부러졌어요.
+1-08-05 | terbakar | Jari saya terbakar waktu masak. | 요리하다가 손가락을 데었어요.
+1-08-05 | digigit | Anak itu digigit kucing. | 그 아이가 고양이한테 물렸어요.
+1-08-05 | ambulans | Ambulans datang dalam sepuluh menit. | 구급차가 10분 안에 와요.
+1-09-01 | bank | Saya mau buka rekening di bank. | 은행에서 계좌를 만들고 싶어요.
+1-09-01 | ATM | ATM terdekat ada di minimarket. | 가장 가까운 ATM은 편의점에 있어요.
+1-09-01 | ambil uang | Saya ambil uang dulu sebelum ke pasar. | 시장 가기 전에 먼저 돈을 찾을게요.
+1-09-01 | kartu saya tertelan | Tolong, kartu saya tertelan di ATM ini. | 도와주세요, 이 ATM에 카드가 먹혔어요.
+1-09-01 | saldo | Saldo saya tinggal sedikit. | 잔액이 조금밖에 안 남았어요.
+1-09-01 | biaya | Biaya kirim ke Korea mahal. | 한국으로 보내는 비용이 비싸요.
+1-09-01 | rekening | Tolong transfer ke rekening ini. | 이 계좌로 송금해 주세요.
+1-09-02 | tukar uang | Saya tukar uang di bandara. | 공항에서 환전했어요.
+1-09-02 | dolar | Saya bawa dolar dari Korea. | 한국에서 달러를 가져왔어요.
+1-09-02 | won | Saya bawa won, bisa ditukar di sini? | 원화를 가져왔는데 여기서 바꿀 수 있어요?
+1-09-02 | kurs | Kurs hari ini lebih bagus. | 오늘 환율이 더 좋아요.
+1-09-02 | money changer | Money changer di mal buka sampai malam. | 쇼핑몰 환전소는 밤까지 열어요.
+1-09-02 | kirim uang | Ibu angkat mau kirim uang ke anaknya. | 호스트 어머니가 자녀에게 돈을 보내려고 해요.
+1-09-02 | hitung | Hitung kembaliannya di depan kasir. | 계산대 앞에서 거스름돈을 세어 보세요.
+1-09-03 | HP | HP saya ketinggalan di angkot. | 휴대전화를 앙꼿에 두고 내렸어요.
+1-09-03 | kartu SIM | Kartu SIM ini bisa dipakai di desa? | 이 유심 시골에서도 쓸 수 있어요?
+1-09-03 | pulsa | Saya isi pulsa di minimarket. | 편의점에서 충전 금액을 채워요.
+1-09-03 | paket data | Paket data satu bulan berapa? | 한 달 데이터 요금제는 얼마예요?
+1-09-03 | sinyal | Sinyalnya bagus di atas bukit. | 언덕 위에서는 신호가 잘 잡혀요.
+1-09-03 | WiFi | WiFi di kafe ini gratis. | 이 카페 와이파이는 무료예요.
+1-09-03 | cas | Saya mau cas HP sebentar. | 휴대전화를 잠깐 충전하고 싶어요.
+1-09-04 | telepon | Saya telepon taksi dari hotel. | 호텔에서 택시를 전화로 불러요.
+1-09-04 | halo | Halo, Bu Dewi, saya sudah di depan. | 여보세요, 데위 씨, 저 앞에 와 있어요.
+1-09-04 | bicara | Saya mau bicara dengan manajer hotel. | 호텔 매니저와 이야기하고 싶어요.
+1-09-04 | tidak dengar | Sinyalnya jelek, saya tidak dengar. | 신호가 안 좋아서 안 들려요.
+1-09-04 | pesan | Ada pesan untuk saya? | 저한테 온 메시지 있어요?
+1-09-04 | tunggu sebentar | Tunggu sebentar, saya cari kuncinya. | 잠깐만요, 열쇠 좀 찾을게요.
+1-09-04 | nanti telepon lagi | Saya di bus, nanti telepon lagi, ya. | 버스 안이라서 이따 다시 전화할게요.
+1-10-01 | cuaca | Cuaca di gunung cepat berubah. | 산 날씨는 빨리 변해요.
+1-10-01 | panas | Kalau panas, minum banyak air. | 더우면 물을 많이 마셔요.
+1-10-01 | hujan | Kalau hujan, kegiatannya di dalam kelas. | 비가 오면 교실 안에서 활동해요.
+1-10-01 | payung | Boleh pinjam payung sebentar? | 우산 좀 잠깐 빌려도 돼요?
+1-10-01 | sejuk | Malam di Bandung sejuk. | 반둥의 밤은 선선해요.
+1-10-01 | lembap | Kamarnya agak lembap, buka jendelanya. | 방이 좀 습하니까 창문을 열어요.
+1-10-01 | banjir | Sekolah libur karena banjir. | 홍수 때문에 학교가 쉬어요.
+1-10-02 | musim | Sekarang musim rambutan. | 지금은 람부탄 철이에요.
+1-10-02 | musim hujan | Saat musim hujan, bawa jas hujan. | 우기에는 우비를 챙겨요.
+1-10-02 | musim kemarau | Saat musim kemarau, sungai jadi kecil. | 건기에는 강물이 줄어요.
+1-10-02 | kering | Tanah di kebun kering sekali. | 밭의 흙이 아주 말랐어요.
+1-10-02 | basah | Sepatu saya basah kena genangan. | 물웅덩이에 신발이 젖었어요.
+1-10-02 | matahari | Matahari terbenam di pantai indah sekali. | 해변의 해 질 녘이 정말 아름다워요.
+1-10-02 | angin | Angin malam ini dingin. | 오늘 밤바람이 차가워요.
+1-11-01 | hobi | Hobi Dewi memasak kue. | 데위의 취미는 과자 굽기예요.
+1-11-01 | suka | Saya suka naik kereta. | 저는 기차 타는 걸 좋아해요.
+1-11-01 | nonton | Ayo nonton konser di alun-alun. | 광장에서 콘서트 봐요.
+1-11-01 | nyanyi | Anak-anak nyanyi lagu Indonesia untuk kami. | 아이들이 우리에게 인도네시아 노래를 불러 줘요.
+1-11-01 | main gitar | Budi main gitar di acara perpisahan. | 부디가 송별회에서 기타를 쳐요.
+1-11-01 | foto | Tolong foto kami di sini. | 여기서 저희 사진 좀 찍어 주세요.
+1-11-01 | waktu luang | Di waktu luang, saya belajar memasak. | 시간이 날 때 요리를 배워요.
+1-11-02 | olahraga | Sore ini kita olahraga di lapangan. | 오늘 오후에 운동장에서 운동해요.
+1-11-02 | sepak bola | Pertandingan sepak bola mulai jam empat. | 축구 경기는 네 시에 시작해요.
+1-11-02 | bulu tangkis | Saya belajar bulu tangkis dari Budi. | 부디한테 배드민턴을 배워요.
+1-11-02 | lari | Anjingnya lari ke jalan. | 개가 길로 뛰어가요.
+1-11-02 | berenang | Di sini tidak boleh berenang. | 여기서는 수영하면 안 돼요.
+1-11-02 | menang | Siapa yang menang dapat hadiah. | 이긴 사람은 상을 받아요.
+1-11-02 | kalah | Tim saya kalah, tapi senang. | 우리 팀이 졌지만 즐거웠어요.
+1-11-03 | jalan-jalan | Akhir pekan kami jalan-jalan ke kebun teh. | 주말에 우리는 차 밭에 놀러 가요.
+1-11-03 | liburan | Liburan sekolah mulai minggu depan. | 학교 방학은 다음 주에 시작해요.
+1-11-03 | pantai | Pantai ini aman untuk anak-anak? | 이 해변은 아이들에게 안전해요?
+1-11-03 | gunung | Dari desa terlihat gunung. | 마을에서 산이 보여요.
+1-11-03 | pulau | Kapal ke pulau itu cuma pagi. | 그 섬 가는 배는 아침에만 있어요.
+1-11-03 | oleh-oleh | Di mana toko oleh-oleh yang murah? | 싼 기념품 가게가 어디예요?
+1-11-03 | pemandangan | Pemandangan dari bus indah sekali. | 버스에서 보는 경치가 정말 아름다워요.
+1-12-01 | janji | Maaf, saya lupa janji kita. | 미안해요, 우리 약속을 잊었어요.
+1-12-01 | ketemu | Senang ketemu lagi, Sari! | 다시 만나서 반가워요, 사리!
+1-12-01 | bisa | Hari Rabu saya bisa. | 수요일에는 돼요.
+1-12-01 | kosong | Kursi ini kosong? | 이 자리 비었어요?
+1-12-01 | jemput | Sopir hotel jemput kami di bandara. | 호텔 기사님이 공항으로 우리를 데리러 와요.
+1-12-01 | tunggu | Tunggu di sini, saya ambil mobil. | 여기서 기다려요, 차 가져올게요.
+1-12-01 | tepat waktu | Keretanya berangkat tepat waktu. | 기차가 제시간에 떠나요.
+1-12-02 | undang | Keluarga Budi undang kami ke pesta. | 부디네 가족이 우리를 잔치에 초대했어요.
+1-12-02 | mampir | Sesudah kerja, kami mampir ke warung. | 일 끝나고 구멍가게에 들러요.
+1-12-02 | silakan masuk | Pintunya tidak dikunci, silakan masuk. | 문 안 잠겼어요, 들어오세요.
+1-12-02 | tamu | Tamu kita datang jam tujuh. | 손님이 일곱 시에 와요.
+1-12-02 | silakan dimakan | Kuenya masih hangat, silakan dimakan. | 과자가 아직 따뜻해요, 드세요.
+1-12-02 | repot | Wah, Ibu repot sekali masak untuk kami. | 어머니가 우리를 위해 요리하느라 고생 많으셨어요.
+1-12-02 | pamit | Bu, saya pamit pulang ke Korea. | 어머니, 이제 한국으로 돌아갈게요.
+1-12-03 | tidak bisa | Maaf, besok saya tidak bisa ikut. | 미안해요, 내일은 같이 못 가요.
+1-12-03 | lain kali | Lain kali kita makan bersama, ya. | 다음에 같이 밥 먹어요.
+1-12-03 | sibuk | Hari ini klinik sibuk sekali. | 오늘 진료소가 정말 바빠요.
+1-12-03 | ganti | Boleh saya ganti tempat duduk? | 자리를 바꿔도 돼요?
+1-12-03 | batal | Penerbangan saya batal karena cuaca. | 날씨 때문에 제 비행편이 취소됐어요.
+1-12-03 | mungkin | Mungkin busnya sudah lewat. | 아마 버스가 벌써 지나갔을 거예요.
+1-12-03 | kabari | Kabari saya kalau ada perubahan. | 바뀐 게 있으면 알려 줘요.
+1-12-04 | pernikahan | Pernikahan Sari hari Sabtu depan. | 사리의 결혼식은 다음 주 토요일이에요.
+1-12-04 | selamat | Selamat, Anda lulus ujian! | 축하해요, 시험에 합격했어요!
+1-12-04 | pengantin | Kita salaman dengan pengantin dulu. | 먼저 신랑신부와 악수해요.
+1-12-04 | amplop | Saya beli amplop di warung. | 가게에서 봉투를 샀어요.
+1-12-04 | meninggal | Nenek tetangga meninggal tadi pagi. | 이웃집 할머니가 오늘 아침에 돌아가셨어요.
+1-12-04 | turut berduka cita | Kami sekeluarga turut berduka cita. | 저희 가족 모두 삼가 조의를 표해요.
+1-12-04 | doa | Doakan perjalanan saya lancar, ya. | 제 여행이 순조롭길 빌어 주세요.
+1-13-01 | dilarang | Dilarang parkir di depan pintu. | 문 앞에는 주차하면 안 돼요.
+1-13-01 | boleh | Boleh saya pakai kamar mandinya? | 화장실 좀 써도 돼요?
+1-13-01 | antre | Semua orang antre di loket tiket. | 모두 매표소에서 줄을 서요.
+1-13-01 | sopan | Bicara dengan orang tua harus sopan. | 어른과 이야기할 때는 예의 발라야 해요.
+1-13-01 | buka · tutup | Apotek buka jam delapan, tutup jam sembilan malam. | 약국은 여덟 시에 열고 밤 아홉 시에 닫아요.
+1-13-01 | masuk · keluar | Masuk lewat sini, keluar lewat sana. | 여기로 들어가고 저기로 나가요.
+1-13-01 | pelan | Tolong bicara pelan di perpustakaan. | 도서관에서는 조용히 말해 주세요.
+1-13-02 | tangan kanan | Terima uang dengan tangan kanan, ya. | 돈은 오른손으로 받아요.
+1-13-02 | makan pakai tangan | Saya belajar makan pakai tangan di sini. | 여기서 손으로 먹는 법을 배워요.
+1-13-02 | sendok · garpu | Tolong ambilkan sendok dan garpu untuk tamu. | 손님용 숟가락과 포크 좀 가져다주세요.
+1-13-02 | mari makan | Nasinya sudah siap, mari makan. | 밥이 다 됐어요, 같이 먹어요.
+1-13-02 | tambah | Mau tambah nasi lagi? | 밥 더 드실래요?
+1-13-02 | habiskan | Saya tidak bisa habiskan semua, maaf. | 다 못 먹겠어요, 미안해요.
+1-13-02 | permisi | Permisi, kursi ini ada orangnya? | 실례합니다, 이 자리 주인 있어요?
+1-13-03 | Lebaran | Saat Lebaran, banyak toko tutup. | 르바란 때는 가게가 많이 닫아요.
+1-13-03 | mudik | Tiket bus habis karena musim mudik. | 귀성철이라 버스표가 다 팔렸어요.
+1-13-03 | mohon maaf lahir dan batin | Bu Dewi, mohon maaf lahir dan batin, ya. | 데위 씨, 그동안 잘못한 것 용서해 주세요.
+1-13-03 | puasa | Selama puasa, warung buka sore hari. | 금식 기간에는 식당이 오후에 열어요.
+1-13-03 | buka puasa | Keluarga angkat mengajak saya buka puasa. | 호스트 가족이 금식 후 식사에 저를 초대했어요.
+1-13-03 | hari raya | Saat hari raya, bus penuh sekali. | 명절에는 버스가 꽉 차요.
+1-13-03 | libur nasional | Bank tutup karena libur nasional. | 공휴일이라 은행이 닫았어요.
+1-14-01 | anak-anak | Anak-anak, ambil buku kalian. | 얘들아, 책 꺼내요.
+1-14-01 | guru | Guru di desa ini sangat ramah. | 이 마을 선생님들은 아주 친절해요.
+1-14-01 | belajar | Hari ini kita belajar warna dalam bahasa Korea. | 오늘은 한국어로 색깔을 배워요.
+1-14-01 | ikuti saya | Sekarang ikuti saya, satu, dua, tiga! | 이제 따라 해요, 하나, 둘, 셋!
+1-14-01 | angkat tangan | Yang mau main, angkat tangan. | 놀고 싶은 사람은 손 들어요.
+1-14-01 | pintar | Pintar, jawabannya benar! | 잘했어요, 정답이에요!
+1-14-01 | berbaris | Sebelum masuk kelas, kita berbaris dulu. | 교실에 들어가기 전에 먼저 줄을 서요.
+1-14-02 | silakan duduk | Antreannya panjang, silakan duduk dulu. | 줄이 기니까 먼저 앉으세요.
+1-14-02 | nama dan umur | Anak-anak, sebutkan nama dan umur kalian. | 얘들아, 이름과 나이를 말해 봐요.
+1-14-02 | keluhan | Keluhan saya batuk dan demam. | 기침이 나고 열이 나요.
+1-14-02 | tensi | Tensi Ibu normal hari ini. | 오늘 혈압은 정상이에요.
+1-14-02 | buka mulut | Buka mulut lebar-lebar, ya. | 입을 크게 벌려요.
+1-14-02 | tarik napas | Tarik napas pelan-pelan, Pak. | 천천히 숨을 들이쉬세요.
+1-14-02 | dipanggil | Nama saya sudah dipanggil? | 제 이름 불렀어요?
+1-14-03 | angkat | Hati-hati angkat karung beras ini. | 이 쌀자루 조심해서 들어요.
+1-14-03 | bawa | Saya bawa air minum untuk semua. | 제가 모두가 마실 물을 가져갈게요.
+1-14-03 | cat | Hari ini kita cat pagar sekolah. | 오늘은 학교 울타리를 칠해요.
+1-14-03 | gali | Kita gali tanah untuk menanam pohon. | 나무를 심으려고 땅을 파요.
+1-14-03 | perbaiki | Budi bisa perbaiki keran yang bocor. | 부디는 새는 수도꼭지를 고칠 수 있어요.
+1-14-03 | alat | Kembalikan alat ke gudang, ya. | 도구는 창고에 돌려놓아요.
+1-14-03 | gotong royong | Warga gotong royong memperbaiki jalan. | 주민들이 함께 길을 고쳐요.
+1-14-04 | ayo | Ayo makan dulu, nanti dingin. | 먼저 먹어요, 식겠어요.
+1-14-04 | selesai | Kalau sudah selesai, cuci tangan. | 다 끝났으면 손 씻어요.
+1-14-04 | begini | Pegang palunya begini. | 망치는 이렇게 잡아요.
+1-14-04 | salah | Maaf, saya salah naik bus. | 죄송해요, 버스를 잘못 탔어요.
+1-14-04 | benar | Benar, ini jalan ke desa. | 맞아요, 이 길이 마을로 가요.
+1-14-04 | semangat | Ayo semangat, tinggal sedikit lagi! | 힘내요, 조금만 더 하면 돼요!
+1-14-04 | terima kasih atas kerja samanya | Tim, terima kasih atas kerja samanya hari ini. | 팀 여러분, 오늘 함께해 줘서 고마워요.
+1-14-05 | terima kasih atas semuanya | Bu, terima kasih atas semuanya selama ini. | 어머니, 그동안 모든 것에 감사해요.
+1-14-05 | kenangan | Foto ini kenangan dari desa. | 이 사진은 마을에서 만든 추억이에요.
+1-14-05 | rindu | Saya rindu masakan Ibu. | 어머니 요리가 그리워요.
+1-14-05 | kembali | Saya kembali ke hotel jam lima. | 다섯 시에 호텔로 돌아가요.
+1-14-05 | jaga kesehatan | Di sana dingin, jaga kesehatan, ya. | 거기는 추우니까 건강 잘 챙겨요.
+1-14-05 | selamat jalan | Kami bilang selamat jalan di bandara. | 우리는 공항에서 잘 가라고 인사했어요.
+1-14-05 | selamat tinggal | Saya bilang selamat tinggal kepada anak-anak. | 아이들에게 잘 있으라고 인사했어요.
+2-01-03 | oi | Amboi, indah sekali pantainya! | 와, 해변이 정말 아름다워요!
+2-02-06 | z | Saya minta izin pulang cepat hari ini. | 오늘 일찍 가도 될지 허락을 구해요.
+2-03-01 | sebelas | Ada sebelas orang di tim kami. | 우리 팀에는 열한 명이 있어요.
+2-03-01 | dua belas | Bus berangkat jam dua belas malam. | 버스는 밤 열두 시에 떠나요.
+2-03-01 | dua puluh | Saya mau dua puluh butir telur. | 달걀 스무 개 주세요.
+2-03-01 | dua puluh lima | Umur saya dua puluh lima tahun. | 저는 스물다섯 살이에요.
+2-03-01 | sembilan puluh sembilan | Nomor rumahnya sembilan puluh sembilan. | 그 집 번지는 99번이에요.
+2-03-02 | seratus | Tiket masuknya seratus ribu rupiah. | 입장권은 10만 루피아예요.
+2-03-02 | seribu | Satu permen harganya seribu. | 사탕 하나에 천 루피아예요.
+2-03-02 | Rp50.000 | Harga kaosnya Rp50.000. | 티셔츠 값은 5만 루피아예요.
+2-03-02 | satu juta | Biaya kursus satu juta rupiah. | 강좌비는 100만 루피아예요.
+2-03-02 | koma | Suhu badannya tiga puluh delapan koma lima. | 체온이 38.5도예요.
+2-03-03 | Jl. | Kantornya di Jl. Merdeka nomor lima. | 사무실은 메르데카 길 5번지에 있어요.
+2-03-03 | Rp | Ongkos parkir Rp5.000. | 주차비는 5천 루피아예요.
+2-03-03 | WC · toilet | WC di sini rusak, ada toilet lain? | 여기 화장실이 고장 났는데 다른 화장실 있어요?
+2-03-03 | buka · tutup | Bank buka pagi dan tutup jam tiga sore. | 은행은 아침에 열고 오후 세 시에 닫아요.
+2-03-04 | anak-anak | Anak-anak senang dapat buku baru. | 아이들이 새 책을 받아서 기뻐해요.
+2-03-04 | jalan-jalan | Sore ini kita jalan-jalan di taman. | 오늘 오후에 공원에서 산책해요.
+2-03-04 | pelan-pelan | Pak, tolong jalan pelan-pelan. | 기사님, 천천히 가 주세요.
+2-03-04 | hati-hati | Hati-hati, airnya dalam. | 조심해요, 물이 깊어요.
+2-03-04 | sayur-mayur | Petani menjual sayur-mayur di pinggir jalan. | 농부들이 길가에서 여러 채소를 팔아요.
+3-01-01 | Saya belajar bahasa Indonesia. | Saya belajar bahasa Indonesia di desa. | 저는 마을에서 인도네시아어를 배워요.
+3-01-01 | Saya tinggal di Bandung. | Saya tinggal di Bandung tiga bulan. | 저는 반둥에서 석 달 살아요.
+3-01-02 | Ini air. | Ini air minum untuk tim. | 이건 팀이 마실 물이에요.
+3-01-02 | Ibu kota Indonesia adalah Jakarta. | Ibu kota Indonesia adalah Jakarta, bukan Bali. | 인도네시아의 수도는 발리가 아니라 자카르타예요.
+3-01-02 | Ada air. | Ada air panas di kamar mandi? | 욕실에 뜨거운 물 있어요?
+3-01-03 | Saya bukan dokter. | Saya bukan dokter, tapi saya bisa bantu. | 저는 의사가 아니지만 도울 수 있어요.
+3-01-03 | Saya belum makan. | Saya belum makan sejak pagi. | 아침부터 아직 안 먹었어요.
+3-01-03 | Jangan lupa. | Jangan lupa bawa paspor, ya. | 여권 챙기는 거 잊지 마세요.
+3-01-04 | Apakah Anda orang Korea? | Apakah Anda orang Korea juga? | 당신도 한국 분이세요?
+3-01-04 | …, ya? · …, kan? | Anda ikut besok, kan? Jangan terlambat, ya? | 내일 같이 가죠? 늦지 마요, 알았죠?
+3-01-04 | Ke mana? | Ke mana kita pergi besok? | 내일 우리 어디 가요?
+3-02-01 | Bapak mau ke mana? | Bapak mau ke mana pagi ini? | 오늘 아침 어디 가세요?
+3-02-01 | saya · aku | Aku lapar, kata Dewi kepada saya. | '나 배고파'라고 데위가 저한테 말했어요.
+3-02-01 | Anda · kamu | Anda mau teh? Kamu juga, Dik? | 차 드실래요? 너도 마실래?
+3-02-01 | dia · beliau | Beliau kepala sekolah, dia sopirnya. | 그분은 교장 선생님이고, 그 사람은 운전기사예요.
+3-02-01 | kita · kami | Kami tamu, tapi kita bisa masak bersama. | 저희는 손님이지만 우리 같이 요리할 수 있어요.
+3-02-02 | Saya sudah makan. | Saya sudah makan di warung tadi. | 아까 식당에서 밥 먹었어요.
+3-02-02 | Saya sedang makan. | Saya sedang makan, nanti saya telepon. | 밥 먹는 중이라 이따 전화할게요.
+3-02-02 | Saya akan pergi besok. | Saya akan pergi besok pagi ke Bandung. | 내일 아침에 반둥에 갈 거예요.
+3-02-02 | Saya pernah ke Bali. | Saya pernah ke Bali dengan teman. | 친구랑 발리에 가 본 적 있어요.
+3-02-03 | Tolong buka pintu. | Tolong buka pintu, tangan saya penuh. | 문 좀 열어 주세요, 손이 꽉 찼어요.
+3-02-03 | Silakan duduk. | Silakan duduk, dokternya sebentar lagi datang. | 앉으세요, 의사 선생님이 곧 오세요.
+3-02-03 | Ayo pergi. | Ayo pergi, busnya sudah datang. | 가요, 버스가 왔어요.
+3-02-03 | Coba lihat. | Coba lihat, hujannya sudah berhenti. | 보세요, 비가 그쳤어요.
+3-02-03 | Minta air. | Minta air putih dua gelas. | 맹물 두 잔 주세요.
+3-02-04 | Saya mau minum. | Saya mau minum es teh. | 아이스티 마시고 싶어요.
+3-02-04 | Saya bisa berenang. | Saya bisa berenang, tapi tidak jauh. | 수영할 수 있지만 멀리는 못 가요.
+3-02-04 | Saya harus pulang. | Saya harus pulang sebelum gelap. | 어두워지기 전에 집에 가야 해요.
+3-02-04 | Boleh saya masuk? | Boleh saya masuk sekarang, Dok? | 선생님, 지금 들어가도 돼요?
+3-03-01 | rumah besar | Keluarga Dewi tinggal di rumah besar. | 데위네 가족은 큰 집에 살아요.
+3-03-01 | rumah saya | Rumah saya dekat pasar. | 우리 집은 시장 근처예요.
+3-03-01 | orang yang baik | Pak Budi orang yang baik sekali. | 부디 씨는 정말 좋은 사람이에요.
+3-03-01 | bukunya | Bukunya ketinggalan di bus. | 그 책을 버스에 두고 내렸어요.
+3-03-02 | dua orang anak | Ibu Sari punya dua orang anak. | 사리 씨는 아이가 두 명 있어요.
+3-03-02 | tiga buah rumah | Banjir merusak tiga buah rumah. | 홍수로 집 세 채가 망가졌어요.
+3-03-02 | seekor kucing | Saya lihat seekor kucing kecil di pasar. | 시장에서 작은 고양이 한 마리를 봤어요.
+3-03-02 | dua gelas teh | Kami pesan dua gelas teh manis. | 우리는 단 차 두 잔을 주문해요.
+3-03-03 | membaca | Saya membaca jadwal bus di papan. | 게시판에서 버스 시간표를 읽어요.
+3-03-03 | bermain | Anak-anak bermain layang-layang di sawah. | 아이들이 논에서 연을 날리며 놀아요.
+3-03-03 | dimakan | Buahnya boleh dimakan sekarang? | 과일 지금 먹어도 돼요?
+3-03-03 | mengajar | Dewi mengajar tari di sanggar. | 데위는 무용 학원에서 춤을 가르쳐요.
+3-03-04 | dan | Saya beli roti dan susu. | 빵과 우유를 샀어요.
+3-03-04 | tapi | Busnya murah, tapi lambat. | 버스는 싸지만 느려요.
+3-03-04 | karena | Jalannya ditutup karena banjir. | 홍수 때문에 길이 막혔어요.
+3-03-04 | jadi | Listrik mati, jadi kita pakai senter. | 정전이라서 손전등을 써요.
+3-03-04 | kalau | Kalau sakit, bilang ke saya, ya. | 아프면 저한테 말해요.

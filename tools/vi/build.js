@@ -39,6 +39,16 @@ function parse(file){
 /* p5: the sample bundles get their final numbers (식당 1-05-01 -> 1-04-01, 길 묻기 1-07-02 -> 1-06-03) */
 const p5 = ["p5a", "p5b", "p5c", "p5d", "p5e", "p5f"].flatMap(f => parse(S(f + ".txt")));
 const study = {P5: p5, P6: parse(S("p6.txt")), P7: parse(S("p7.txt")), P4: parse(S("p4.txt")), P3: parse(S("p3.txt")), P2: parse(S("p2.txt")), P1: parse(S("p1.txt"))};
+/* RYU 2026-12-04: a third, everyday example (실생활) for each word that has only two: src/ex3.txt, one line per word
+   "bundle | headword | sentence | 한국어"; added only where the word still has two, kept apart from p*.txt (same as tools/en) */
+{ const byCode = {}; for (const k in study) for (const b of study[k]) byCode[b.code] = b;
+  const ex3 = S("ex3.txt"); if (fs.existsSync(ex3)) for (const raw of fs.readFileSync(ex3, "utf8").split("\n")){
+    const l = raw.trim(); if (!l || l[0] === "#") continue;
+    const [code, hw, tx, ko] = l.split(" | ").map(x => x.trim()), b = byCode[code], w = b && b.w.find(x => x.bn === hw);
+    if (!w){ warn.push("ex3: no word " + code + " " + hw); continue; }
+    if (!tx || !ko){ warn.push("ex3: empty line " + l); continue; }
+    if (w.e.length === 2) w.e.push({src: "N", bn: tx, ko, x3: 1});
+  } }
 
 /* ---------- menus ---------- */
 const PARTS = [
@@ -77,6 +87,7 @@ for (const [pid, list] of Object.entries(study)){
     const W = b.w.map(w => {
       if (w.e.length < 2) warn.push(b.code + " " + w.bn + ": " + w.e.length + " example(s)");
       if (pid !== "P6" && pid !== "P7" && !w.e.some(e => hasForm(e.bn, w.bn.replace(/^… | …$/g, "")))) warn.push(b.code + " " + w.bn + ": headword not in its examples");
+      if (pid !== "P6" && pid !== "P7" && w.e[2] && w.e[2].x3 && !hasForm(w.e[2].bn, w.bn.replace(/^… | …$/g, ""))) warn.push(b.code + " " + w.bn + ": headword not in 실생활 example");
       const r = w.rd || rd(w.bn);
       return [w.bn, w.note, r, w.ko, w.e.map(e => [e.bn, rd(e.bn), e.ko])];
     });

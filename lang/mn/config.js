@@ -37,7 +37,7 @@ window.LANG = {
     x: { hello: "Сайн байна уу! 샌 배노!", losub: "몽골어, 주제별로 공부하기",
       lead: "해외봉사·여행 현장에서 바로 쓰는 몽골어를 인사부터 식당·시장·교통·병원·봉사활동까지 주제별 묶음으로 배워요. 여자·남자 목소리와 한글 독음, 한국어 뜻이 함께 나오고, 유목과 게르, 몽골 문화 이야기도 담았어요.",
       voiceN: "몽골어 → 한국어 뜻 → 몽골어", learn: "몽골어 공부", live: "몽골과 도움말",
-      dlvd: "몽골어 + 한국어 뜻 음성, 약 19MB. 와이파이에서 받으세요.", foot: "몽골어를 배우는 모든 분께 무료로." },
+      dlvd: "몽골어 + 한국어 뜻 음성, 약 24MB. 와이파이에서 받으세요.", foot: "몽골어를 배우는 모든 분께 무료로." },
     nat: { s1: "Тохиргоо", s2: "Хэрхэн сурах", inside: "Агуулга", it: "Суулгах", pass: "Миний хичээл" },   /* small labels in Mongolian */
     sample: ["Сайн байна уу? Намайг Сараа гэдэг.", "샌 배노? 나맥 사라 게덱.", "안녕하세요? 저는 사라예요."],   /* 들어 보기: the first dialog line of 1-01-01 with its clip */
     pics: { phone: "img/mn/steppe.jpg", pad: "img/mn/terelj.jpg", pc: "img/mn/ger.jpg", inst: "img/mn/naadam.jpg",

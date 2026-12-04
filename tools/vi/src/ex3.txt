@@ -1,0 +1,555 @@
+7-01-01 | tôi | Tôi ngồi ghế cạnh cửa sổ. | 저는 창가 자리에 앉아요.
+7-01-01 | thôi | Cho tôi nửa bát thôi. | 반 그릇만 주세요.
+7-01-01 | tai | Em bé bị đau tai từ hôm qua. | 아기가 어제부터 귀가 아파요.
+7-01-01 | thai | Chị ấy có thai ba tháng rồi. | 그분은 임신 3개월이에요.
+7-01-02 | cá | Cá này bao nhiêu một cân? | 이 생선 1킬로에 얼마예요?
+7-01-02 | khá | Phòng này khá rộng. | 이 방은 꽤 넓어요.
+7-01-02 | cô | Cô ơi, rau này bao nhiêu ạ? | 아주머니, 이 채소 얼마예요?
+7-01-02 | khô | Trời nắng nên đường khô rồi. | 햇볕이 나서 길이 말랐어요.
+7-01-03 | ba | Tôi ở đây ba tuần. | 저는 여기 3주 있어요.
+7-01-03 | va | Tôi bị va vào cửa. | 문에 부딪쳤어요.
+7-01-03 | bàn | Tôi để sách trên bàn được không? | 책상에 책을 놓아도 돼요?
+7-01-03 | phàn nàn | Hàng xóm phàn nàn vì ồn quá. | 너무 시끄러워서 이웃이 불평해요.
+7-01-04 | dì | Dì ơi, cho cháu một cốc trà đá. | 이모, 아이스티 한 잔 주세요.
+7-01-04 | gì | Chị cần gì ạ? | 뭐가 필요하세요?
+7-01-04 | sinh | Em bé mới sinh tuần trước. | 아기가 지난주에 태어났어요.
+7-01-04 | xinh | Cái váy này xinh quá. | 이 치마 정말 예뻐요.
+7-01-04 | chè | Ở đây có bán chè không? | 여기 체 팔아요?
+7-01-04 | tre | Cái ghế này làm bằng tre. | 이 의자는 대나무로 만들었어요.
+7-01-05 | bàn | Chị lau bàn giúp tôi nhé. | 책상 좀 닦아 주세요.
+7-01-05 | bàng | Chúng ta ngồi dưới cây bàng nhé. | 바잉 나무 아래에 앉아요.
+7-01-05 | mát | Trong phòng mát hơn ngoài trời. | 방 안이 밖보다 시원해요.
+7-01-05 | mác | Áo này vẫn còn nguyên mác. | 이 옷은 상표가 그대로 붙어 있어요.
+6-01-01 | nhà hàng | Nhà hàng này mở đến mấy giờ? | 이 식당은 몇 시까지 열어요?
+6-01-01 | nhà ga | Tôi chờ anh ở nhà ga nhé. | 역에서 기다릴게요.
+6-01-01 | nhà thờ | Xe buýt dừng trước nhà thờ. | 버스는 성당 앞에서 서요.
+6-01-01 | nhà vệ sinh | Nhà vệ sinh hết giấy rồi. | 화장실에 휴지가 떨어졌어요.
+6-01-01 | nhà sách | Nhà sách này có sách tiếng Hàn không? | 이 서점에 한국어 책 있어요?
+6-01-02 | người Việt | Bạn cùng phòng của tôi là người Việt. | 제 룸메이트는 베트남 사람이에요.
+6-01-02 | người Hàn Quốc | Anh ấy cũng là người Hàn Quốc. | 그분도 한국 사람이에요.
+6-01-02 | người bán | Người bán cho tôi thêm một quả. | 상인이 하나 더 줬어요.
+6-01-02 | người lớn | Hai người lớn và một trẻ em ạ. | 어른 둘, 아이 하나요.
+6-01-02 | người nước ngoài | Người nước ngoài cần mang hộ chiếu. | 외국인은 여권을 가져와야 해요.
+6-01-03 | tiếng Việt | Cái này tiếng Việt gọi là gì? | 이거 베트남어로 뭐라고 해요?
+6-01-03 | tiếng Hàn | Tôi dạy tiếng Hàn ở trường. | 학교에서 한국어를 가르쳐요.
+6-01-03 | tiếng Anh | Bác sĩ có nói được tiếng Anh không? | 의사 선생님이 영어 할 줄 아세요?
+6-01-03 | tiếng | Tôi đã chờ nửa tiếng rồi. | 벌써 30분 기다렸어요.
+6-01-04 | máy bay | Máy bay bị chậm hai tiếng. | 비행기가 두 시간 늦어요.
+6-01-04 | máy giặt | Máy giặt bị hỏng rồi. | 세탁기가 고장 났어요.
+6-01-04 | máy ảnh | Anh chụp giúp tôi bằng máy ảnh này nhé. | 이 카메라로 사진 좀 찍어 주세요.
+6-01-04 | máy tính | Máy tính của tôi hết pin rồi. | 제 컴퓨터 배터리가 다 됐어요.
+6-01-05 | không sao | Tôi bị ngã nhưng không sao. | 넘어졌지만 괜찮아요.
+6-01-05 | không có gì | Không có gì, chị cứ hỏi nhé. | 별말씀을요, 편하게 물어보세요.
+6-01-05 | không cần | Tôi không cần ống hút. | 빨대는 필요 없어요.
+6-01-05 | không được | Trẻ em không được bơi một mình. | 아이들은 혼자 수영하면 안 돼요.
+5-01-01 | có | Chị có ô không? | 우산 있어요?
+5-01-01 | ở | Hiệu thuốc ở gần chợ. | 약국은 시장 근처에 있어요.
+5-01-01 | còn | Vé tối nay còn không ạ? | 오늘 밤 표 남았어요?
+5-01-02 | muốn | Tôi muốn đổi phòng. | 방을 바꾸고 싶어요.
+5-01-02 | cần | Tôi cần gặp bác sĩ. | 의사를 만나야 해요.
+5-01-02 | thích | Các em rất thích vẽ tranh. | 아이들이 그림 그리기를 아주 좋아해요.
+5-01-03 | biết | Chị biết nấu phở không? | 쌀국수 만들 줄 알아요?
+5-01-03 | hiểu | Bây giờ tôi hiểu rồi. | 이제 알겠어요.
+5-01-03 | quen | Chị có quen người này không? | 이 사람 알아요?
+5-01-04 | nói | Chị nói to hơn một chút nhé. | 조금 더 크게 말해 주세요.
+5-01-04 | nói chuyện | Tối qua tôi nói chuyện với mẹ qua điện thoại. | 어젯밤에 엄마랑 전화로 이야기했어요.
+5-01-04 | hỏi | Để tôi hỏi tài xế. | 기사님께 물어볼게요.
+5-01-05 | xem | Tôi xem thực đơn được không? | 메뉴 좀 봐도 돼요?
+5-01-05 | nhìn | Các em nhìn lên bảng nhé. | 얘들아, 칠판을 보세요.
+5-01-05 | thấy | Tôi thấy biển ở đằng kia. | 저기 바다가 보여요.
+5-01-05 | gặp | Tôi gặp Minh ở bến xe. | 버스터미널에서 민을 만났어요.
+4-01-01 | to | Vali của tôi to quá. | 제 캐리어가 너무 커요.
+4-01-01 | nhỏ | Áo này hơi nhỏ với tôi. | 이 옷은 저한테 조금 작아요.
+4-01-01 | nhiều | Hôm nay mưa nhiều quá. | 오늘 비가 많이 와요.
+4-01-01 | ít | Tôi ăn ít thôi. | 저는 조금만 먹어요.
+4-01-01 | dài | Hàng người dài quá. | 줄이 정말 길어요.
+4-01-01 | ngắn | Đường này ngắn hơn. | 이 길이 더 짧아요.
+4-01-02 | nóng | Cẩn thận, canh còn nóng. | 조심하세요, 국이 아직 뜨거워요.
+4-01-02 | lạnh | Điều hòa lạnh quá. | 에어컨 바람이 너무 차요.
+4-01-02 | mới | Điện thoại này vẫn còn mới. | 이 휴대폰은 아직 새것이에요.
+4-01-02 | cũ | Tôi mua một chiếc xe đạp cũ. | 중고 자전거를 샀어요.
+4-01-02 | tốt | Khách sạn này phục vụ rất tốt. | 이 호텔은 서비스가 아주 좋아요.
+4-01-02 | xấu | Cái ô này xấu quá. | 이 우산 정말 못생겼어요.
+4-01-02 | sạch | Nước này có sạch không? | 이 물 깨끗해요?
+4-01-02 | bẩn | Tay em bẩn rồi, đi rửa đi. | 손이 더러워졌어요, 가서 씻어요.
+4-01-03 | đến | Tôi đến sân bay lúc năm giờ. | 다섯 시에 공항에 도착해요.
+4-01-03 | đi | Chúng ta đi bộ nhé. | 우리 걸어서 가요.
+4-01-03 | cho | Chị cho em mượn cái bút nhé. | 펜 좀 빌려 주세요.
+4-01-03 | nhận | Tôi nhận được bưu kiện rồi. | 소포를 받았어요.
+4-01-03 | mở | Chị mở điều hòa giúp tôi. | 에어컨 좀 켜 주세요.
+4-01-03 | đóng | Nhớ đóng cửa khi ra ngoài nhé. | 나갈 때 문 닫는 거 잊지 마세요.
+4-01-04 | trên | Có con mèo ở trên mái nhà. | 지붕 위에 고양이가 있어요.
+4-01-04 | dưới | Túi của chị ở dưới ghế. | 가방은 의자 아래에 있어요.
+4-01-04 | trong | Trong tủ lạnh còn sữa. | 냉장고 안에 우유가 남았어요.
+4-01-04 | ngoài | Ngoài cửa có người chờ anh. | 문밖에서 누가 기다려요.
+4-01-04 | gần | Khách sạn gần biển. | 호텔은 바다에서 가까워요.
+4-01-04 | xa | Đi bộ thì hơi xa đấy. | 걸어가기엔 좀 멀어요.
+4-01-05 | đắt | Taxi đắt hơn xe buýt. | 택시가 버스보다 비싸요.
+4-01-05 | rẻ | Vé xe buýt rất rẻ. | 버스표는 아주 싸요.
+4-01-05 | nhanh | Chị ấy đi bộ nhanh quá. | 그분은 정말 빨리 걸어요.
+4-01-05 | chậm | Đồng hồ của tôi chạy chậm. | 제 시계가 느려요.
+4-02-01 | anh | Anh ơi, xe này đi chợ Đồng Xuân không? | 오빠, 이 버스 동쑤언 시장 가요?
+4-02-01 | chị | Chị ơi, cho em hai cốc cà phê. | 언니, 커피 두 잔 주세요.
+4-02-01 | em | Em ơi, cho chị xin thực đơn. | 저기요, 메뉴 좀 주세요.
+4-02-01 | bác | Bác ơi, bến xe buýt ở đâu ạ? | 어르신, 버스 정류장이 어디예요?
+4-02-01 | cháu | Cháu đến từ Seoul ạ. | 저는 서울에서 왔어요. (어르신께)
+4-02-02 | bát | Bát này nóng, cẩn thận nhé. | 이 그릇 뜨거우니 조심하세요.
+4-02-02 | chén | Chị lấy giúp em cái chén nhé. | 그릇 하나 좀 갖다 주세요.
+4-02-02 | bố | Bố của Minh là bác sĩ. | 민의 아버지는 의사예요.
+4-02-02 | ba | Ba em đi làm rồi. | 아빠는 일하러 가셨어요.
+4-02-02 | vâng | Vâng, để tôi làm ngay. | 네, 바로 할게요.
+4-02-02 | dạ | Dạ, em đến ngay ạ. | 네, 곧 갈게요.
+4-02-03 | tôi | Tôi bị lạc đường. | 길을 잃었어요.
+4-02-03 | mình | Mình chụp ảnh chung nhé. | 우리 같이 사진 찍자.
+4-02-03 | cảm ơn | Cảm ơn bạn đã chờ mình. | 기다려 줘서 고마워.
+4-02-03 | cảm ơn … ạ | Cháu cảm ơn bác nhiều ạ. | 어르신, 정말 고맙습니다.
+1-02-02 | chồng | Chồng chị ấy làm ở bệnh viện. | 그분 남편은 병원에서 일해요.
+1-02-02 | vợ | Anh Minh đi chợ với vợ. | 민 씨는 아내와 시장에 가요.
+1-02-02 | con gái | Con gái chị mấy tuổi rồi? | 따님이 몇 살이에요?
+1-02-02 | anh chị em | Nhà tôi có ba anh chị em. | 우리 집은 삼 남매예요.
+1-02-02 | con | Con chị học lớp mấy? | 아이가 몇 학년이에요?
+1-02-03 | hoạt bát | Các em ở lớp này rất hoạt bát. | 이 반 아이들은 아주 활발해요.
+1-02-03 | nóng tính | Bác tài xế hơi nóng tính. | 기사님이 성격이 좀 급해요.
+1-02-04 | giới thiệu | Chị giới thiệu quán ăn ngon cho tôi nhé. | 맛있는 식당 좀 소개해 주세요.
+1-02-04 | quen | Tôi chưa quen với thời tiết ở đây. | 여기 날씨에 아직 익숙하지 않아요.
+1-03-01 | bốn | Phòng tôi ở tầng bốn. | 제 방은 4층이에요.
+1-03-01 | năm | Cho tôi năm quả trứng. | 달걀 다섯 개 주세요.
+1-03-01 | sáu | Lớp học có sáu em. | 반에 아이가 여섯 명 있어요.
+1-03-01 | bảy | Tôi ở đây bảy ngày. | 여기 7일 있어요.
+1-03-01 | tám | Xe buýt số tám đi sân bay. | 8번 버스가 공항에 가요.
+1-03-01 | chín | Chuyến bay của tôi lúc chín giờ tối. | 제 비행기는 밤 아홉 시예요.
+1-03-02 | hai mươi | Nước dừa hai mươi nghìn một quả. | 코코넛 하나에 2만 동이에요.
+1-03-02 | năm mươi | Đi taxi mất năm mươi phút. | 택시로 50분 걸려요.
+1-03-02 | trăm | Ba trăm nghìn một đêm ạ. | 하룻밤에 30만 동이에요.
+1-03-02 | nghìn | Gửi xe máy năm nghìn đồng. | 오토바이 주차비는 5천 동이에요.
+1-03-02 | triệu | Tiền phòng hai triệu một tháng. | 방세는 한 달에 2백만 동이에요.
+1-03-02 | tiền | Tiền thừa của chị đây. | 거스름돈 여기 있어요.
+1-03-03 | thứ Hai | Thứ Hai này lớp học nghỉ. | 이번 월요일에는 수업이 없어요.
+1-03-03 | thứ Ba | Chuyến bay của tôi vào thứ Ba. | 제 비행기는 화요일이에요.
+1-03-03 | thứ Tư | Tối thứ Tư có họp nhóm. | 수요일 저녁에 팀 회의가 있어요.
+1-03-03 | thứ Năm | Thứ Năm chúng ta đi khám sức khỏe. | 목요일에 건강 검진 받으러 가요.
+1-03-03 | thứ Sáu | Thứ Sáu tôi trả phòng. | 금요일에 체크아웃해요.
+1-03-03 | thứ Bảy | Thứ Bảy chúng ta đi biển nhé. | 토요일에 바다에 가요.
+1-03-03 | Chủ nhật | Chủ nhật phòng khám có mở cửa không? | 일요일에 의원 열어요?
+1-03-03 | ngày mấy | Chị về Hàn Quốc ngày mấy? | 한국에 며칠에 돌아가요?
+1-03-03 | thứ mấy | Thứ mấy có xe đi Sa Pa? | 사파 가는 차는 무슨 요일에 있어요?
+1-03-04 | hôm nay | Hôm nay chợ đông quá. | 오늘 시장에 사람이 정말 많아요.
+1-03-04 | tuần này | Tuần này trời mưa nhiều. | 이번 주는 비가 많이 와요.
+1-03-04 | tuần trước | Tuần trước tôi bị cảm. | 지난주에 감기에 걸렸어요.
+1-03-04 | tuần sau | Tuần sau lớp học bắt đầu. | 다음 주에 수업이 시작돼요.
+1-03-04 | mỗi ngày | Mỗi ngày tôi đi xe buýt đến trường. | 매일 버스로 학교에 가요.
+1-03-05 | giờ | Mấy giờ xe chạy ạ? | 차가 몇 시에 출발해요?
+1-03-05 | sáng | Sáng mai tôi đi chợ sớm. | 내일 아침 일찍 시장에 가요.
+1-03-05 | rưỡi | Xe đến lúc bảy giờ rưỡi. | 차가 일곱 시 반에 와요.
+1-03-05 | trưa | Buổi trưa trời nắng lắm. | 낮에는 햇볕이 아주 강해요.
+1-03-05 | tối | Tối nay tôi ở nhà. | 오늘 저녁에는 집에 있어요.
+1-03-06 | làm việc | Tôi làm việc ở phòng khám. | 저는 의원에서 일해요.
+1-04-02 | bánh mì | Sáng nay tôi ăn bánh mì trứng. | 오늘 아침에 달걀 반미를 먹었어요.
+1-04-02 | bún | Cho tôi hai suất bún chả. | 분짜 2인분 주세요.
+1-04-02 | rau | Chị mua rau ở đâu? | 채소 어디서 사요?
+1-04-02 | nước mắm | Cho tôi thêm nước mắm. | 생선 소스 좀 더 주세요.
+1-04-02 | chả giò | Mẹ Lan làm chả giò rất ngon. | 란 씨 어머니는 짜조를 아주 맛있게 만들어요.
+1-04-02 | gỏi cuốn | Gỏi cuốn chấm với tương. | 월남쌈은 소스에 찍어 먹어요.
+1-04-03 | đồ uống | Đồ uống ở đây bao nhiêu? | 여기 음료수는 얼마예요?
+1-04-03 | bánh | Bánh này làm bằng gạo nếp. | 이 떡은 찹쌀로 만들었어요.
+1-04-03 | đá | Nước có đá không ạ? | 물에 얼음 넣어요?
+1-04-04 | chua | Xoài xanh hơi chua. | 풋망고는 조금 셔요.
+1-04-04 | ngon | Cơm nhà chị ngon quá. | 집밥이 정말 맛있어요.
+1-04-04 | không ngon | Cà phê hôm nay không ngon lắm. | 오늘 커피는 별로 맛없어요.
+1-04-05 | thịt bò | Chị có bán thịt bò không? | 소고기 팔아요?
+1-04-05 | thịt gà | Cho tôi nửa cân thịt gà. | 닭고기 반 킬로 주세요.
+1-04-05 | thịt heo | Tôi không ăn thịt heo. | 저는 돼지고기를 안 먹어요.
+1-04-05 | tôm | Tôm nướng thơm quá. | 새우구이 냄새가 정말 좋아요.
+1-04-06 | dầu ăn | Chị mua giúp tôi chai dầu ăn nhé. | 식용유 한 병 좀 사다 주세요.
+1-04-06 | tỏi | Món này có tỏi không? | 이 음식에 마늘 들어가요?
+1-04-06 | rau thơm | Đừng cho rau thơm vào nhé. | 향채는 넣지 마세요.
+1-04-06 | ớt | Ớt này cay lắm. | 이 고추 아주 매워요.
+1-04-06 | chanh | Cho tôi một cốc nước chanh. | 라임 주스 한 잔 주세요.
+1-04-06 | hành | Tôi không ăn hành. | 저는 파를 안 먹어요.
+1-04-07 | xào | Cho tôi một đĩa rau muống xào. | 공심채 볶음 한 접시 주세요.
+1-04-07 | rán | Mẹ Minh đang rán cá. | 민의 어머니가 생선을 튀기고 있어요.
+1-04-07 | trộn | Trộn rau với nước chấm nhé. | 채소를 소스에 버무리세요.
+1-05-01 | hàng | Hàng này mua ở đâu ạ? | 이 물건 어디서 샀어요?
+1-05-01 | siêu thị | Siêu thị mở cửa đến mười giờ tối. | 마트는 밤 10시까지 열어요.
+1-05-02 | giảm giá | Chị giảm giá cho em một chút nhé. | 조금 깎아 주세요.
+1-05-02 | được không | Bốn mươi nghìn được không chị? | 언니, 4만 동에 돼요?
+1-05-03 | thẻ | Tôi quên thẻ ở nhà. | 카드를 집에 두고 왔어요.
+1-05-03 | tiền mặt | Tôi không mang tiền mặt. | 현금을 안 가져왔어요.
+1-05-03 | hóa đơn | Hóa đơn này sai rồi. | 이 계산서가 틀렸어요.
+1-05-03 | trả tiền | Chúng ta trả tiền riêng nhé. | 따로 계산해요.
+1-05-03 | chuyển khoản | Tôi chuyển khoản cho chị rồi. | 이체해 드렸어요.
+1-05-04 | dưa chuột | Tôi mua hai quả dưa chuột. | 오이 두 개를 사요.
+1-05-04 | khoai tây | Tôi muốn ăn khoai tây rán. | 감자튀김 먹고 싶어요.
+1-05-04 | dưa hấu | Chị bổ dưa hấu giúp em nhé. | 수박 좀 잘라 주세요.
+1-05-04 | xoài | Hai cân xoài bao nhiêu tiền? | 망고 2킬로에 얼마예요?
+1-05-04 | chuối | Em bé ăn chuối rồi. | 아기가 바나나를 먹었어요.
+1-05-04 | trái cây | Sau bữa ăn có trái cây. | 식사 후에 과일이 나와요.
+1-05-04 | thanh long | Thanh long này bao nhiêu một quả? | 이 용과 하나에 얼마예요?
+1-05-04 | rau | Hôm nay tôi chỉ ăn rau. | 오늘은 채소만 먹어요.
+1-05-05 | giày | Giày của tôi bị ướt rồi. | 신발이 젖었어요.
+1-05-05 | tất | Đi tất vào cho ấm nhé. | 따뜻하게 양말을 신으세요.
+1-05-05 | ba lô | Ba lô này có chống nước không? | 이 배낭 방수돼요?
+1-05-05 | quần áo | Quần áo của tôi ướt hết rồi. | 옷이 다 젖었어요.
+1-05-05 | mũ | Tôi để quên mũ trên xe buýt. | 버스에 모자를 두고 내렸어요.
+1-05-05 | quần | Tôi muốn mua một cái quần dài. | 긴 바지를 하나 사고 싶어요.
+1-05-05 | áo | Áo của tôi bị rách rồi. | 제 윗옷이 찢어졌어요.
+1-05-05 | áo dài | Tôi muốn may một bộ áo dài. | 아오자이를 한 벌 맞추고 싶어요.
+1-05-05 | nón lá | Nón lá này bao nhiêu tiền? | 이 논라 얼마예요?
+1-05-06 | màu | Màu này đẹp quá. | 이 색 정말 예뻐요.
+1-05-06 | đỏ | Đèn đỏ, dừng lại đi. | 빨간불이에요, 멈추세요.
+1-05-06 | xanh | Đèn xanh rồi, đi thôi. | 초록불이에요, 가요.
+1-05-06 | vàng | Tôi lấy cái ô màu vàng. | 노란색 우산으로 할게요.
+1-05-06 | trắng | Chị có áo sơ mi trắng không? | 흰 셔츠 있어요?
+1-05-06 | đen | Túi màu đen của tôi đâu rồi? | 제 검은색 가방 어디 갔어요?
+1-05-06 | xám | Tôi thích cái áo màu xám. | 저는 회색 옷이 좋아요.
+1-05-07 | vừa | Đôi dép này vừa với tôi. | 이 샌들은 저한테 맞아요.
+1-05-07 | to | Cái túi này hơi to. | 이 가방은 조금 커요.
+1-05-07 | nhỏ | Đôi giày này nhỏ quá. | 이 신발은 너무 작아요.
+1-05-07 | hợp | Kiểu tóc này hợp với em. | 이 머리 스타일이 잘 어울려요.
+1-05-07 | cỡ | Tôi mặc cỡ M. | 저는 M 사이즈 입어요.
+1-05-07 | thử | Tôi ăn thử một miếng được không? | 한 입 먹어 봐도 돼요?
+1-06-01 | Grab | Grab đến rồi, đi thôi. | 그랩 왔어요, 가요.
+1-06-01 | xe máy | Tôi muốn thuê xe máy. | 오토바이를 빌리고 싶어요.
+1-06-01 | đi … không | Anh ơi, đi sân bay không? | 기사님, 공항 가요?
+1-06-01 | dừng | Xe dừng ở đây mười phút. | 차가 여기서 10분 멈춰요.
+1-06-01 | chậm thôi | Chị ơi, đi chậm thôi, em sợ. | 언니, 천천히 가 주세요, 무서워요.
+1-06-01 | tắc đường | Xin lỗi, tôi đến muộn vì tắc đường. | 길이 막혀서 늦었어요, 죄송해요.
+1-06-02 | taxi | Tôi gọi taxi cho chị nhé. | 택시 불러 드릴게요.
+1-06-02 | xe buýt | Xe buýt này có đi qua bệnh viện không? | 이 버스 병원 지나가요?
+1-06-02 | tàu hỏa | Vé tàu hỏa mua ở đâu? | 기차표는 어디서 사요?
+1-06-02 | lên | Chị lên xe trước đi. | 먼저 차에 타세요.
+1-06-02 | xuống | Đến chợ thì chị xuống nhé. | 시장에 도착하면 내리세요.
+1-06-02 | đi bộ | Tôi thích đi bộ quanh hồ. | 호수 주변을 걷는 걸 좋아해요.
+1-06-02 | máy bay | Tôi sợ đi máy bay. | 비행기 타는 게 무서워요.
+1-06-02 | tàu | Tàu ra đảo hôm nay có chạy không? | 오늘 섬 가는 배 다녀요?
+1-06-04 | trong | Chìa khóa ở trong ngăn kéo. | 열쇠는 서랍 안에 있어요.
+1-06-04 | ngoài | Ra ngoài nhớ khóa cửa nhé. | 밖에 나갈 때 문 잠그세요.
+1-06-04 | trước | Xe đỗ trước cổng trường. | 차가 학교 정문 앞에 서 있어요.
+1-06-04 | sau | Nhà vệ sinh ở sau quán. | 화장실은 가게 뒤에 있어요.
+1-06-04 | bên cạnh | Chị ngồi bên cạnh tôi nhé. | 제 옆에 앉으세요.
+1-06-04 | trên | Vali để ở trên giá. | 캐리어는 선반 위에 있어요.
+1-06-04 | dưới | Con mèo nằm dưới bàn. | 고양이가 탁자 아래에 누워 있어요.
+1-06-04 | giữa | Em bé ngủ ở giữa bố và mẹ. | 아기가 엄마 아빠 사이에서 자요.
+1-06-04 | gần | Ở gần đây có trạm xe buýt không? | 이 근처에 버스 정류장 있어요?
+1-06-05 | nhà vệ sinh | Nhà vệ sinh này có mất tiền không? | 이 화장실 유료예요?
+1-06-05 | nhà | Tôi về nhà lúc sáu giờ. | 여섯 시에 집에 가요.
+1-06-05 | quán ăn | Quán ăn này mở cửa từ sáng sớm. | 이 식당은 이른 아침부터 열어요.
+1-06-05 | trường | Trường ở cuối con đường này. | 학교는 이 길 끝에 있어요.
+1-06-05 | bệnh viện | Tôi đưa em bé đến bệnh viện. | 아기를 병원에 데려가요.
+1-06-05 | ngân hàng | Tôi phải ra ngân hàng đổi tiền. | 은행에 가서 환전해야 해요.
+1-06-05 | sân bay | Từ đây ra sân bay mất bao lâu? | 여기서 공항까지 얼마나 걸려요?
+1-06-05 | đồn công an | Tôi bị mất ví, phải đến đồn công an. | 지갑을 잃어버려서 경찰서에 가야 해요.
+1-06-05 | đại sứ quán | Số điện thoại của đại sứ quán là gì? | 대사관 전화번호가 뭐예요?
+1-06-05 | chùa | Chiều nay chúng ta đi thăm chùa. | 오늘 오후에 절 구경하러 가요.
+1-06-06 | bao lâu | Chị chờ bao lâu rồi? | 얼마나 기다렸어요?
+1-06-06 | muộn | Xe buýt đến muộn mười phút. | 버스가 10분 늦게 왔어요.
+1-06-06 | nhanh | Chị ấy học tiếng Việt rất nhanh. | 그분은 베트남어를 아주 빨리 배워요.
+1-06-06 | mất | Làm visa mất một tuần. | 비자 만드는 데 일주일 걸려요.
+1-06-06 | cây số | Chợ cách đây ba cây số. | 시장은 여기서 3킬로미터 떨어져 있어요.
+1-07-01 | bếp | Chị cần giúp gì trong bếp không? | 부엌에서 도와드릴 거 있어요?
+1-07-01 | cầu thang | Thang máy hỏng, đi cầu thang nhé. | 엘리베이터가 고장 나서 계단으로 가요.
+1-07-01 | phòng khách | Tối nay tôi ngủ ở phòng khách. | 오늘 밤엔 거실에서 자요.
+1-07-01 | cửa | Có người gõ cửa. | 누가 문을 두드려요.
+1-07-01 | cửa sổ | Phòng này có cửa sổ không? | 이 방에 창문 있어요?
+1-07-01 | phòng | Phòng tôi không có nước nóng. | 제 방에 뜨거운 물이 안 나와요.
+1-07-01 | phòng tắm | Phòng tắm bị tắc nước. | 욕실 물이 막혔어요.
+1-07-02 | giường | Tôi muốn phòng có giường đôi. | 더블 침대 방을 원해요.
+1-07-02 | ghế | Ghế này có ai ngồi chưa? | 이 의자에 누구 앉았어요?
+1-07-02 | bàn | Cho tôi một bàn bốn người. | 네 명 앉을 테이블 주세요.
+1-07-02 | tủ | Tủ quần áo trong phòng hơi nhỏ. | 방 옷장이 조금 작아요.
+1-07-02 | tủ lạnh | Tủ lạnh không lạnh nữa. | 냉장고가 이제 안 차가워요.
+1-07-02 | điều hòa | Phòng có điều hòa không? | 방에 에어컨 있어요?
+1-07-02 | quạt | Tắt quạt đi, lạnh quá. | 선풍기 꺼 주세요, 너무 추워요.
+1-07-02 | mất điện | Mất điện rồi, chị có đèn pin không? | 정전이에요, 손전등 있어요?
+1-07-02 | màn | Tối nay nhớ mắc màn nhé. | 오늘 밤 모기장 치는 거 잊지 마세요.
+1-07-03 | dọn dẹp | Chúng ta dọn dẹp lớp học nhé. | 우리 교실을 정리해요.
+1-07-03 | giặt | Áo này giặt tay nhé. | 이 옷은 손으로 빠세요.
+1-07-03 | lau | Chị lau nước trên sàn giúp tôi. | 바닥의 물 좀 닦아 주세요.
+1-07-03 | rửa bát | Tối nay đến lượt tôi rửa bát. | 오늘 저녁은 제가 설거지할 차례예요.
+1-07-03 | rác | Đừng vứt rác ở đây. | 여기에 쓰레기 버리지 마세요.
+1-07-03 | phơi | Tôi phơi khăn ở ban công. | 발코니에 수건을 널어요.
+1-07-04 | khăn tắm | Khăn tắm này ướt rồi. | 이 수건 젖었어요.
+1-07-04 | xà phòng | Xà phòng này thơm quá. | 이 비누 향이 정말 좋아요.
+1-07-04 | dầu gội | Tôi mượn dầu gội của chị được không? | 샴푸 좀 빌려도 돼요?
+1-07-04 | kem đánh răng | Kem đánh răng hết rồi. | 치약이 다 떨어졌어요.
+1-07-04 | bàn chải | Tôi cần một cái bàn chải mới. | 새 칫솔이 하나 필요해요.
+1-07-04 | giấy vệ sinh | Giấy vệ sinh để ở đâu ạ? | 휴지는 어디에 있어요?
+1-07-04 | chăn | Chị gấp chăn giúp em nhé. | 이불 좀 개 주세요.
+1-07-04 | gối | Tôi mang gối riêng. | 저는 베개를 따로 가져왔어요.
+1-08-01 | đầu | Cẩn thận, cúi đầu xuống. | 조심하세요, 머리 숙이세요.
+1-08-01 | mắt | Mắt tôi bị ngứa. | 눈이 가려워요.
+1-08-01 | mũi | Tôi bị nghẹt mũi. | 코가 막혔어요.
+1-08-01 | miệng | Lau miệng đi em. | 입 닦아요.
+1-08-01 | tai | Nước vào tai tôi rồi. | 귀에 물이 들어갔어요.
+1-08-01 | họng | Chị có kẹo ngậm đau họng không? | 목 아플 때 먹는 사탕 있어요?
+1-08-01 | vai | Tôi bị ngã nên đau vai. | 넘어져서 어깨가 아파요.
+1-08-01 | tay | Ai biết thì giơ tay lên nhé. | 아는 사람은 손을 드세요.
+1-08-01 | bụng | Bụng tôi no rồi. | 배불러요.
+1-08-01 | lưng | Ngồi thẳng lưng lên nhé. | 허리를 펴고 앉으세요.
+1-08-01 | chân | Chân tôi bị muỗi đốt. | 다리를 모기한테 물렸어요.
+1-08-02 | ốm | Minh bị ốm nên hôm nay nghỉ học. | 민이 아파서 오늘 학교를 쉬어요.
+1-08-02 | cảm | Uống nước gừng cho đỡ cảm. | 감기 낫게 생강차를 드세요.
+1-08-02 | sốt | Chị có thuốc hạ sốt không? | 해열제 있어요?
+1-08-02 | tiêu chảy | Em bé bị tiêu chảy, phải đi khám. | 아기가 설사를 해서 진찰받아야 해요.
+1-08-02 | ho | Ban đêm tôi ho nhiều. | 밤에 기침을 많이 해요.
+1-08-02 | chóng mặt | Đứng dậy nhanh nên tôi chóng mặt. | 빨리 일어나서 어지러워요.
+1-08-02 | nôn | Đi xe khách tôi hay bị nôn. | 버스를 타면 자주 토해요.
+1-08-03 | tiêm | Tôi tiêm phòng rồi. | 예방 주사 맞았어요.
+1-08-03 | phòng khám | Phòng khám này có bác sĩ nữ không? | 이 진료소에 여의사 있어요?
+1-08-03 | bác sĩ | Bác sĩ ơi, tôi có sao không? | 선생님, 저 괜찮아요?
+1-08-03 | y tá | Chị y tá ơi, cho tôi hỏi. | 간호사님, 좀 물어볼게요.
+1-08-03 | đăng ký | Tôi muốn đăng ký lớp tiếng Việt. | 베트남어 수업에 등록하고 싶어요.
+1-08-03 | xét nghiệm | Kết quả xét nghiệm bình thường. | 검사 결과는 정상이에요.
+1-08-03 | nhập viện | Bố của Lan nhập viện hôm qua. | 란 씨 아버지가 어제 입원하셨어요.
+1-08-03 | khám | Hôm nay bác sĩ khám đến mấy giờ? | 오늘 의사 선생님이 몇 시까지 진찰해요?
+1-08-04 | thuốc | Tôi quên uống thuốc rồi. | 약 먹는 걸 잊었어요.
+1-08-04 | hiệu thuốc | Tôi mua khẩu trang ở hiệu thuốc. | 약국에서 마스크를 사요.
+1-08-04 | thuốc đau đầu | Chị có thuốc đau đầu không? | 두통약 있어요?
+1-08-04 | thuốc mỡ | Thuốc mỡ này bôi ngày mấy lần? | 이 연고는 하루에 몇 번 발라요?
+1-08-04 | sau khi ăn | Uống thuốc sau khi ăn nửa tiếng. | 식후 30분에 약을 드세요.
+1-08-04 | ngày ba lần | Tôi uống thuốc ngày ba lần. | 하루 세 번 약을 먹어요.
+1-08-04 | đơn thuốc | Tôi để quên đơn thuốc ở nhà. | 처방전을 집에 두고 왔어요.
+1-08-04 | viên | Trẻ em uống nửa viên thôi. | 아이는 반 알만 먹어요.
+1-08-05 | sưng | Mắt cá chân tôi sưng to. | 발목이 많이 부었어요.
+1-08-05 | bị thương | Anh ấy bị thương khi đá bóng. | 그분은 축구하다가 다쳤어요.
+1-08-05 | máu | Tay chị đang chảy máu kìa. | 손에서 피가 나요.
+1-08-05 | cấp cứu | Số cấp cứu ở Việt Nam là 115. | 베트남 응급 번호는 115예요.
+1-08-05 | gãy | Ghế này gãy chân rồi. | 이 의자 다리가 부러졌어요.
+1-08-05 | đứt tay | Tôi thái rau bị đứt tay. | 채소를 썰다가 손을 베였어요.
+1-08-05 | bỏng | Nước sôi đấy, cẩn thận bị bỏng. | 끓는 물이에요, 데지 않게 조심하세요.
+1-09-01 | thẻ ngân hàng | Tôi làm mất thẻ ngân hàng rồi. | 은행 카드를 잃어버렸어요.
+1-09-01 | mật khẩu | Mật khẩu có sáu số. | 비밀번호는 여섯 자리예요.
+1-09-01 | tài khoản | Tài khoản của tôi bị khóa. | 제 계좌가 정지됐어요.
+1-09-01 | ký tên | Tôi ký tên bằng tiếng Hàn được không? | 한글로 서명해도 돼요?
+1-09-01 | rút tiền | Cây ATM này rút tiền được không? | 이 ATM에서 돈 찾을 수 있어요?
+1-09-01 | hộ chiếu | Hộ chiếu của tôi sắp hết hạn. | 제 여권이 곧 만료돼요.
+1-09-01 | ngân hàng | Hôm nay ngân hàng có làm việc không? | 오늘 은행 문 열어요?
+1-09-02 | tỷ giá | Ở sân bay tỷ giá không tốt. | 공항은 환율이 안 좋아요.
+1-09-02 | phí | Gửi hành lý có mất phí không? | 짐 맡기는 데 요금이 있어요?
+1-09-02 | đô la | Tôi chỉ có đô la thôi. | 저는 달러만 있어요.
+1-09-02 | gửi tiền | Tôi gửi tiền cho mẹ mỗi tháng. | 매달 엄마에게 돈을 보내요.
+1-09-02 | tiền Hàn Quốc | Tôi chỉ mang tiền Hàn Quốc. | 한국 돈만 가져왔어요.
+1-09-03 | điện thoại | Tôi mượn điện thoại của chị được không? | 휴대폰 좀 빌려도 돼요?
+1-09-03 | sạc | Điện thoại đang sạc, chờ chút nhé. | 휴대폰 충전 중이에요, 잠깐만요.
+1-09-03 | tin nhắn | Tôi gửi địa chỉ qua tin nhắn nhé. | 주소를 문자로 보낼게요.
+1-09-03 | số điện thoại | Tôi đổi số điện thoại rồi. | 전화번호를 바꿨어요.
+1-09-03 | wifi | Wifi ở đây chậm quá. | 여기 와이파이가 너무 느려요.
+1-09-03 | mạng | Trên núi không có mạng. | 산 위에서는 인터넷이 안 돼요.
+1-09-03 | thẻ SIM | Tôi muốn mua thẻ SIM du lịch. | 여행용 유심을 사고 싶어요.
+1-09-03 | nạp tiền | Tôi nạp tiền ở cửa hàng tiện lợi. | 편의점에서 요금을 충전해요.
+1-09-04 | gọi điện | Đến nơi thì gọi điện cho tôi nhé. | 도착하면 전화 주세요.
+1-09-04 | máy bận | Tôi gọi Lan nhưng máy bận. | 란 씨한테 전화했는데 통화 중이에요.
+1-09-04 | gọi lại | Năm phút nữa tôi gọi lại. | 5분 뒤에 다시 전화할게요.
+1-09-04 | nghe máy | Xin lỗi, lúc nãy tôi không nghe máy được. | 미안해요, 아까 전화를 못 받았어요.
+1-09-04 | alô | Alô, chị nghe rõ không? | 여보세요, 잘 들려요?
+1-09-04 | ai đấy | Ai đấy, có việc gì không ạ? | 누구세요, 무슨 일이세요?
+1-09-04 | chờ một chút | Chờ một chút, tôi tìm ví. | 잠깐만요, 지갑 좀 찾을게요.
+1-10-01 | thời tiết | Thời tiết Sa Pa thay đổi nhanh. | 사파 날씨는 빨리 변해요.
+1-10-01 | nắng | Trời nắng to, nhớ bôi kem chống nắng. | 햇볕이 세니까 선크림 바르세요.
+1-10-01 | nhiều mây | Sáng nay trời nhiều mây. | 오늘 아침엔 하늘이 흐려요.
+1-10-01 | nóng | Trong xe nóng quá. | 차 안이 너무 더워요.
+1-10-01 | lạnh | Sáng sớm ở đây hơi lạnh. | 여기는 이른 아침에 조금 추워요.
+1-10-01 | gió | Gió to quá, đóng cửa sổ lại nhé. | 바람이 너무 세요, 창문 닫아요.
+1-10-01 | ô | Tôi để quên ô ở quán cà phê. | 카페에 우산을 두고 왔어요.
+1-10-02 | mùa xuân | Mùa xuân ở Hà Nội hay có mưa phùn. | 하노이 봄에는 이슬비가 자주 와요.
+1-10-02 | mùa hè | Mùa hè chúng tôi mở lớp học cho các em. | 여름에 아이들을 위한 수업을 열어요.
+1-10-02 | mùa thu | Tôi muốn quay lại vào mùa thu. | 가을에 다시 오고 싶어요.
+1-10-02 | mùa đông | Mùa đông ở Sa Pa có thể có tuyết. | 사파는 겨울에 눈이 올 수도 있어요.
+1-10-02 | mùa mưa | Mùa mưa nhớ mang áo mưa nhé. | 우기에는 우비를 챙기세요.
+1-10-02 | mùa khô | Mùa khô nước sông rất cạn. | 건기에는 강물이 아주 얕아요.
+1-10-02 | mùa | Bây giờ đang là mùa vải. | 지금은 리치 철이에요.
+1-11-01 | hát | Các em hát cho chúng tôi nghe. | 아이들이 우리에게 노래를 불러 줘요.
+1-11-01 | sở thích | Sở thích của Minh là chơi cầu lông. | 민의 취미는 배드민턴이에요.
+1-11-01 | xem phim | Tối nay chúng ta đi xem phim nhé. | 오늘 저녁에 영화 보러 가요.
+1-11-01 | nhảy | Cuối buổi chúng ta cùng nhảy nhé. | 마지막에 다 같이 춤춰요.
+1-11-01 | vẽ | Chị vẽ bản đồ cho tôi được không? | 지도 좀 그려 줄 수 있어요?
+1-11-01 | chụp ảnh | Ở đây không được chụp ảnh. | 여기서는 사진을 찍으면 안 돼요.
+1-11-01 | nghe nhạc | Tôi nghe nhạc trên xe buýt. | 버스에서 음악을 들어요.
+1-11-02 | bơi | Hôm nay sóng to, đừng bơi nhé. | 오늘 파도가 높아요, 수영하지 마세요.
+1-11-02 | thể thao | Buổi chiều các em chơi thể thao. | 오후에 아이들이 운동을 해요.
+1-11-02 | bóng đá | Tối nay có trận bóng đá. | 오늘 밤에 축구 경기가 있어요.
+1-11-02 | giỏi | Lan nói tiếng Hàn giỏi lắm. | 란 씨는 한국어를 아주 잘해요.
+1-11-02 | không biết | Tôi không biết lái xe. | 저는 운전을 못 해요.
+1-11-02 | cầu lông | Chiều nay chơi cầu lông với tôi nhé. | 오늘 오후에 저랑 배드민턴 쳐요.
+1-11-02 | chơi | Các em ra ngoài chơi đi. | 얘들아, 밖에 나가서 놀아.
+1-11-03 | hộ chiếu | Tôi photo hộ chiếu ở đâu được? | 여권 복사는 어디서 할 수 있어요?
+1-11-03 | đặt | Tôi muốn đặt bàn cho sáu người. | 여섯 명 자리를 예약하고 싶어요.
+1-11-03 | du lịch | Tuần sau tôi đi du lịch Hạ Long. | 다음 주에 하롱베이로 여행 가요.
+1-11-03 | tham quan | Chúng ta tham quan bảo tàng nhé. | 우리 박물관을 구경해요.
+1-11-03 | biển | Nhà nghỉ này nhìn ra biển. | 이 숙소는 바다가 보여요.
+1-11-03 | núi | Đường lên núi hơi trơn. | 산으로 올라가는 길이 조금 미끄러워요.
+1-11-03 | khách sạn | Khách sạn có xe đưa đón sân bay không? | 호텔에 공항 픽업 차량 있어요?
+1-11-03 | nổi tiếng | Quán phở này rất nổi tiếng. | 이 쌀국수집은 아주 유명해요.
+1-11-03 | cảnh | Chúng ta dừng lại ngắm cảnh nhé. | 잠깐 멈춰서 경치를 봐요.
+1-12-01 | khi nào | Khi nào xe buýt đến? | 버스는 언제 와요?
+1-12-01 | ở đâu | Chị học tiếng Hàn ở đâu? | 한국어를 어디에서 배웠어요?
+1-12-01 | hẹn | Tôi hẹn bác sĩ lúc mười giờ. | 10시에 의사 선생님과 약속이 있어요.
+1-12-01 | gặp | Chiều nay tôi gặp trưởng thôn. | 오늘 오후에 이장님을 만나요.
+1-12-01 | rảnh | Khi nào rảnh, chị dạy tôi nấu ăn nhé. | 시간 있을 때 요리 가르쳐 주세요.
+1-12-01 | cùng | Chị đi cùng tôi được không? | 저랑 같이 갈 수 있어요?
+1-12-01 | chờ | Tôi chờ xe buýt hai mươi phút rồi. | 버스를 20분째 기다리고 있어요.
+1-12-02 | quà | Tôi mua quà cho gia đình chủ nhà. | 홈스테이 가족에게 줄 선물을 샀어요.
+1-12-02 | chúc mừng | Chúc mừng em đã thi đỗ! | 시험 합격 축하해!
+1-12-02 | chuẩn bị | Chúng ta chuẩn bị đồ cho lớp học nhé. | 우리 수업 물건을 준비해요.
+1-12-02 | sinh nhật | Tối nay chúng ta tổ chức sinh nhật cho Minh. | 오늘 저녁에 민의 생일 파티를 해요.
+1-12-02 | mời | Gia đình Lan mời tôi ăn tối. | 란 씨 가족이 저를 저녁 식사에 초대했어요.
+1-12-02 | tiệc | Tiệc bắt đầu lúc bảy giờ. | 파티는 일곱 시에 시작해요.
+1-12-02 | khách | Quán này lúc nào cũng đông khách. | 이 가게는 언제나 손님이 많아요.
+1-12-03 | lần sau | Lần sau tôi sẽ đến sớm hơn. | 다음에는 더 일찍 올게요.
+1-12-03 | hủy | Tôi muốn hủy đặt phòng. | 방 예약을 취소하고 싶어요.
+1-12-03 | hoãn | Trời mưa nên trận bóng bị hoãn. | 비가 와서 축구 경기가 미뤄졌어요.
+1-12-03 | bận | Chị ấy đang bận nấu cơm. | 그분은 밥 하느라 바빠요.
+1-12-03 | muộn | Muộn quá rồi, không còn xe buýt nữa. | 너무 늦어서 버스가 더 없어요.
+1-12-03 | tiếc | Tiếc là tôi phải về sớm. | 아쉽게도 일찍 가야 해요.
+1-12-03 | việc | Việc này để tôi làm. | 이 일은 제가 할게요.
+1-12-04 | thiệp cưới | Tôi nhận được thiệp cưới của Lan. | 란 씨 청첩장을 받았어요.
+1-12-04 | đám cưới | Đám cưới bắt đầu lúc mấy giờ? | 결혼식은 몇 시에 시작해요?
+1-12-04 | đám tang | Tôi đi đám tang ông của Minh. | 민의 할아버지 장례식에 가요.
+1-12-04 | chúc mừng | Chúc mừng anh chị nhé! | 두 분 축하해요!
+1-12-04 | chia buồn | Tôi rất tiếc, xin chia buồn với chị. | 정말 안타까워요, 조의를 표해요.
+1-12-04 | phong bì | Tôi để tiền mừng vào phong bì. | 축의금을 봉투에 넣어요.
+1-13-01 | yên lặng | Các em ơi, yên lặng nào. | 얘들아, 조용히 해요.
+1-13-01 | hút thuốc | Trong xe không được hút thuốc. | 차 안에서는 담배를 피우면 안 돼요.
+1-13-01 | rác | Chị có túi đựng rác không? | 쓰레기봉투 있어요?
+1-13-01 | xếp hàng | Các em xếp hàng để lấy cơm nhé. | 얘들아, 밥 받으려면 줄을 서요.
+1-13-01 | cấm | Đường này cấm xe máy. | 이 길은 오토바이 통행 금지예요.
+1-13-01 | lối vào | Lối vào bảo tàng ở đâu ạ? | 박물관 입구가 어디예요?
+1-13-02 | mời | Mời bác uống trà ạ. | 어르신, 차 드세요.
+1-13-02 | đũa | Cho em thêm một đôi đũa nữa. | 젓가락 하나 더 주세요.
+1-13-02 | người lớn | Trẻ em phải đi cùng người lớn. | 아이들은 어른과 함께 가야 해요.
+1-13-02 | thêm | Chị ăn thêm cơm nhé. | 밥 더 드세요.
+1-13-02 | no | Ăn no rồi, mình đi dạo nhé. | 배부르게 먹었으니 산책해요.
+1-13-02 | gắp | Để em gắp cho bác. | 어르신, 제가 집어 드릴게요.
+1-13-02 | cạn ly | Cạn ly vì sức khỏe của mọi người! | 모두의 건강을 위해 건배!
+1-13-03 | Tết | Tết năm nay tôi ở Việt Nam. | 올해 설은 베트남에서 보내요.
+1-13-03 | lì xì | Các em nhận lì xì rất vui. | 아이들이 세뱃돈을 받고 아주 기뻐해요.
+1-13-03 | chúc mừng năm mới | Chúc mừng năm mới cả nhà ạ! | 모두 새해 복 많이 받으세요!
+1-13-03 | bánh chưng | Chúng ta cùng gói bánh chưng nhé. | 같이 바잉쯩을 싸요.
+1-13-03 | Trung thu | Trung thu này chúng tôi làm đèn lồng với các em. | 이번 중추절에 아이들과 등불을 만들어요.
+1-13-03 | ngày lễ | Ngày lễ xe khách rất đông. | 명절에는 버스에 사람이 아주 많아요.
+1-13-03 | về quê | Cuối tuần Lan về quê thăm bố mẹ. | 주말에 란 씨는 부모님을 뵈러 고향에 가요.
+1-14-01 | trường | Chúng tôi sơn lại tường của trường. | 우리는 학교 벽을 다시 칠해요.
+1-14-01 | thầy | Thầy hiệu trưởng đang chờ chúng ta. | 교장 선생님이 우리를 기다리세요.
+1-14-01 | các em | Các em rửa tay rồi ăn cơm nhé. | 얘들아, 손 씻고 밥 먹자.
+1-14-01 | sách | Tôi mang sách tranh cho các em. | 아이들에게 그림책을 가져왔어요.
+1-14-01 | vở | Mỗi em một quyển vở. | 한 명당 공책 한 권씩이에요.
+1-14-01 | nghe | Các em nghe cô đọc nhé. | 얘들아, 선생님이 읽는 거 들어요.
+1-14-01 | giỏi lắm | Em viết giỏi lắm! | 글씨 정말 잘 썼어!
+1-14-02 | phòng khám | Phòng khám hôm nay rất đông. | 오늘 진료소에 사람이 아주 많아요.
+1-14-02 | tuổi | Năm nay bà bao nhiêu tuổi ạ? | 할머니, 올해 연세가 어떻게 되세요?
+1-14-02 | cân nặng | Cân nặng của em bé tăng rồi. | 아기 몸무게가 늘었어요.
+1-14-02 | há miệng | Bé ơi, há miệng ra cho cô xem nào. | 아가, 입 벌려 봐, 선생님이 볼게.
+1-14-02 | mấy ngày | Chị ở Hội An mấy ngày? | 호이안에 며칠 있어요?
+1-14-02 | ngồi đây | Chị ngồi đây, tôi đi lấy nước. | 여기 앉으세요, 물 가져올게요.
+1-14-02 | lần lượt | Các em lần lượt lên bảng nhé. | 얘들아, 차례대로 칠판 앞에 나와요.
+1-14-03 | giúp | Chị giúp tôi mang hành lý với. | 짐 드는 것 좀 도와주세요.
+1-14-03 | cầm | Chị cầm hộ tôi cái túi này nhé. | 이 가방 좀 들어 주세요.
+1-14-03 | để | Để giày dép ở cửa nhé. | 신발은 문 앞에 두세요.
+1-14-03 | sạch | Bát đã rửa sạch chưa? | 그릇 깨끗이 씻었어요?
+1-14-03 | sơn | Sơn còn ướt, đừng chạm vào. | 페인트가 아직 안 말랐어요, 만지지 마세요.
+1-14-03 | nặng | Vali của chị nặng quá. | 캐리어가 너무 무거워요.
+1-14-03 | xong | Ăn xong rồi chúng ta đi. | 다 먹고 나서 가요.
+1-14-04 | chỉ | Chị chỉ cho tôi chỗ mua vé nhé. | 표 사는 곳 좀 알려 주세요.
+1-14-04 | cùng nhau | Chúng ta cùng nhau dọn sân nhé. | 우리 같이 마당을 치워요.
+1-14-04 | như thế này | Gấp giấy như thế này nhé. | 종이를 이렇게 접어요.
+1-14-04 | nhóm | Nhóm chị có mấy người? | 팀이 몇 명이에요?
+1-14-04 | giờ nghỉ | Giờ nghỉ chúng ta uống nước nhé. | 쉬는 시간에 물 마셔요.
+1-14-04 | sau | Tôi sẽ trả lời chị sau. | 나중에 대답해 드릴게요.
+1-14-05 | chia tay | Chúng ta chụp ảnh trước khi chia tay nhé. | 헤어지기 전에 사진 찍어요.
+1-14-05 | nhớ | Tôi nhớ nhà quá. | 집이 너무 그리워요.
+1-14-05 | quay lại | Tôi quay lại lấy ví. | 지갑 가지러 다시 돌아가요.
+1-14-05 | liên lạc | Có chuyện gì thì liên lạc với tôi nhé. | 무슨 일 있으면 저한테 연락해요.
+1-14-05 | biết ơn | Tôi rất biết ơn gia đình chị. | 언니 가족에게 정말 감사해요.
+1-14-05 | giữ gìn sức khỏe | Chị ở lại giữ gìn sức khỏe nhé. | 남아 계시는 동안 건강하세요.
+2-01-05 | ai | Ai muốn ăn xoài? | 망고 먹고 싶은 사람?
+2-01-05 | ao | Bao giờ chị về? | 언제 돌아가요?
+2-01-05 | au | Rau này nấu canh rất ngon. | 이 채소는 국 끓이면 아주 맛있어요.
+2-01-05 | ia | Quán bên kia có bia lạnh. | 저쪽 가게에 시원한 맥주가 있어요.
+2-01-05 | iê | Chị ấy rất kiên nhẫn. | 그분은 참을성이 아주 많아요.
+2-01-05 | ua · uô | Chị mua luôn hai quả nhé. | 두 개 같이 사세요.
+2-01-05 | ưa · ươ | Lương tháng này chưa có. | 이번 달 월급이 아직 안 나왔어요.
+2-01-05 | oa · oe | Chị khoe ảnh hoa sen với mẹ. | 언니가 엄마에게 연꽃 사진을 자랑해요.
+2-01-05 | uy | Tuy mệt nhưng vui. | 피곤하지만 즐거워요.
+2-01-05 | oi · ôi · ơi | Em ơi, tôi muốn gọi thêm món. | 저기요, 음식 더 주문하고 싶어요.
+2-02-01 | b | Bạn ơi, bến xe ở đâu? | 친구야, 버스터미널이 어디야?
+2-02-01 | đ | Đường này đi đâu? | 이 길은 어디로 가요?
+2-02-01 | d | Da tôi bị dị ứng nắng. | 햇볕 때문에 피부 알레르기가 났어요.
+2-02-02 | g · gh | Ghé quán gà này ăn trưa nhé. | 이 닭고기집에 들러서 점심 먹어요.
+2-02-02 | gi | Giá vé bao nhiêu? | 표 값이 얼마예요?
+2-02-02 | h | Hồ Hoàn Kiếm có gần đây không? | 호안끼엠 호수가 이 근처예요?
+2-02-02 | kh | Khách sạn không xa đâu. | 호텔은 멀지 않아요.
+2-02-02 | l | Lạnh lắm, lấy thêm áo đi. | 아주 추워요, 옷 더 챙기세요.
+2-02-03 | m | Mẹ tôi mua mít ở chợ. | 엄마가 시장에서 잭프루트를 샀어요.
+2-02-03 | n | Nước này nóng lắm. | 이 물은 아주 뜨거워요.
+2-02-03 | nh | Nhà chị có nhiều người không? | 집에 식구가 많아요?
+2-02-04 | p | Tôi cần mua pin cho máy ảnh. | 카메라 배터리를 사야 해요.
+2-02-04 | ph | Phố cổ có nhiều quán phở. | 구시가지에 쌀국수집이 많아요.
+2-02-04 | r | Rau ở đây rất rẻ. | 여기 채소는 아주 싸요.
+2-02-04 | s | Sáng nay tôi uống sữa. | 오늘 아침에 우유를 마셨어요.
+2-02-04 | t | Tôi để túi ở tầng ba. | 가방을 3층에 뒀어요.
+2-02-04 | th | Tôi thích ăn thịt nướng. | 고기구이를 좋아해요.
+2-02-05 | v | Vé vào cửa bao nhiêu? | 입장권은 얼마예요?
+2-02-05 | x | Xin lỗi, xe này đi đâu? | 실례지만, 이 차 어디 가요?
+2-02-05 | ch | Chợ này buổi chiều có mở không? | 이 시장 오후에도 열어요?
+2-02-05 | tr | Trưa nay uống trà nhé. | 오늘 점심에 차 마셔요.
+2-02-06 | -c · -ch | Tôi đọc sách mỗi tối. | 매일 저녁 책을 읽어요.
+2-02-06 | -m | Tôi làm cơm cho cả nhóm. | 팀 전체를 위해 밥을 해요.
+2-02-06 | -n | Bạn tôi muốn ăn bún. | 친구가 분을 먹고 싶어 해요.
+2-02-06 | -ng · -nh | Bánh này không ngọt lắm. | 이 과자는 별로 안 달아요.
+2-02-06 | -p | Hẹn gặp lại ở lớp nhé. | 교실에서 다시 만나요.
+2-02-06 | -t | Tôi biết một chút tiếng Việt. | 베트남어를 조금 알아요.
+2-03-01 | ma | Em bé sợ ma lắm. | 아이가 귀신을 아주 무서워해요.
+2-03-01 | mà | Tôi gọi mãi mà chị không nghe máy. | 계속 전화했는데 안 받았어요.
+2-03-01 | má | Má em bé đỏ quá. | 아기 볼이 정말 빨개요.
+2-03-01 | mả | Đằng kia là khu mồ mả của làng. | 저기는 마을 묘지예요.
+2-03-01 | mã | Chị nhập mã giảm giá ở đây. | 할인 코드를 여기에 입력하세요.
+2-03-01 | mạ | Ruộng mạ xanh quá. | 모판이 정말 파래요.
+2-03-02 | cơm · còn | Cơm còn nóng, ăn đi. | 밥이 아직 따뜻해요, 드세요.
+2-03-02 | Hà Nội | Hà Nội về đêm rất đẹp. | 하노이의 밤은 아주 아름다워요.
+2-03-03 | một · mốt | Tôi ở lại thêm một đêm. | 하룻밤 더 묵어요.
+2-03-04 | cửa · cữ | Cửa hàng mở cửa lúc bảy giờ. | 가게는 일곱 시에 문을 열어요.
+2-03-05 | 10.000 | Vé xe buýt 10.000 đồng một lượt. | 버스표는 한 번에 만 동이에요.
+2-03-05 | 1,5 | Từ đây đến chợ khoảng 1,5 cây số. | 여기서 시장까지 1.5킬로미터쯤이에요.
+2-03-05 | 50K | Áo phông này 50K thôi. | 이 티셔츠는 5만 동밖에 안 해요.
+2-03-05 | 0909 | Số của Minh bắt đầu bằng 0909. | 민의 번호는 0909로 시작해요.
+3-01-01 | Tôi học tiếng Việt. | Tôi học tiếng Việt ở trung tâm. | 저는 센터에서 베트남어를 배워요.
+3-01-01 | Tôi sống ở Hà Nội. | Tôi sống ở Hà Nội hai năm rồi. | 저는 하노이에 산 지 2년 됐어요.
+3-01-02 | Đây là nước. | Đây là nước đun sôi để nguội. | 이건 끓여서 식힌 물이에요.
+3-01-02 | Tôi mệt. | Tôi mệt quá, nghỉ một lát nhé. | 저 너무 피곤해요, 잠깐 쉬어요.
+3-01-03 | Tôi không ăn thịt. | Tôi không ăn thịt, chỉ ăn rau. | 저는 고기를 안 먹고 채소만 먹어요.
+3-01-03 | Không cay. | Không cay đâu, chị ăn thử đi. | 안 매워요, 드셔 보세요.
+3-01-03 | Tôi không phải là bác sĩ. | Tôi không phải là bác sĩ, tôi là y tá. | 저는 의사가 아니라 간호사예요.
+3-01-03 | Không có. | Không có chỗ đỗ xe ở đây. | 여기는 주차할 곳이 없어요.
+3-01-04 | … phải không? | Xe này đi Hội An, phải không? | 이 버스 호이안 가는 거 맞죠?
+3-01-04 | … chưa? | Em làm bài tập chưa? | 숙제했니?
+3-02-01 | Anh đi đâu? | Anh đi đâu mà vội thế? | 어디 가길래 그렇게 서둘러요?
+3-02-01 | Chị ăn gì? | Chị ăn gì, em gọi luôn nhé? | 뭐 드실래요? 바로 주문할게요.
+3-02-01 | Em mấy tuổi? | Em mấy tuổi, học lớp mấy rồi? | 몇 살이니, 몇 학년이야?
+3-02-01 | Bác khỏe không ạ? | Lâu rồi không gặp, bác khỏe không ạ? | 오랜만이에요, 어르신 건강하세요?
+3-02-01 | … ạ | Cháu xin phép về trước ạ. | 먼저 가 보겠습니다.
+3-02-02 | Tôi đã ăn. | Tôi đã ăn trưa với các em. | 아이들과 점심을 먹었어요.
+3-02-02 | Tôi đang ăn. | Tôi đang ăn, lát nữa gọi lại nhé. | 지금 먹고 있어요, 이따 다시 전화해요.
+3-02-02 | Tôi sẽ ăn. | Tôi sẽ ăn thử món này. | 이 음식 먹어 볼게요.
+3-02-03 | Tôi ăn rồi. | Tôi ăn rồi, chị cứ ăn đi. | 저는 먹었어요, 어서 드세요.
+3-02-03 | Tôi chưa ăn. | Tôi chưa ăn gì từ sáng. | 아침부터 아무것도 안 먹었어요.
+3-02-03 | Sắp mưa. | Sắp mưa rồi, mang quần áo vào đi. | 곧 비가 와요, 옷 걷어요.
+3-02-04 | Hãy chờ một chút. | Hãy chờ một chút, bác sĩ đến ngay. | 조금 기다리세요, 의사 선생님이 곧 오세요.
+3-02-04 | Ăn đi. | Ăn đi kẻo nguội. | 식기 전에 드세요.
+3-02-04 | Đi chợ nhé. | Sáng mai đi chợ nhé. | 내일 아침에 시장에 가요.
+3-02-04 | Đừng lo. | Đừng lo, tôi biết đường. | 걱정 마세요, 제가 길을 알아요.
+3-03-01 | nhà to | Họ sống trong một căn nhà to. | 그 사람들은 큰 집에 살아요.
+3-03-01 | áo đỏ | Người mặc áo đỏ là hướng dẫn viên. | 빨간 옷 입은 사람이 가이드예요.
+3-03-01 | nhà của tôi | Nhà của tôi gần bến xe buýt. | 우리 집은 버스 정류장 근처예요.
+3-03-01 | cái này | Cái này dùng thế nào? | 이거 어떻게 써요?
+3-03-02 | hai cái bàn | Chúng ta cần thêm hai cái bàn. | 책상 두 개가 더 필요해요.
+3-03-02 | ba con gà | Sáng nay ba con gà chạy ra đường. | 오늘 아침 닭 세 마리가 길로 나왔어요.
+3-03-02 | năm quả xoài | Năm quả xoài này bao nhiêu tiền? | 이 망고 다섯 개 얼마예요?
+3-03-02 | bốn người | Xe này chở được bốn người. | 이 차는 네 명 탈 수 있어요.
+3-03-03 | Tôi nói được tiếng Việt. | Tôi nói được tiếng Việt nhưng còn chậm. | 베트남어를 할 수 있지만 아직 느려요.
+3-03-03 | Tôi muốn đi Huế. | Tôi muốn đi Huế bằng tàu đêm. | 밤기차로 후에에 가고 싶어요.
+3-03-03 | Tôi cần thuốc. | Tôi cần thuốc chống say xe. | 멀미약이 필요해요.
+3-03-03 | Tôi phải đi. | Tôi phải đi làm sớm. | 일찍 일하러 가야 해요.
+3-03-04 | và | Cho tôi cơm và canh. | 밥이랑 국 주세요.
+3-03-04 | nhưng | Phòng nhỏ nhưng sạch. | 방은 작지만 깨끗해요.
+3-03-04 | vì … nên | Vì hết vé tàu nên tôi đi xe khách. | 기차표가 매진돼서 버스로 가요.
+3-03-04 | nếu … thì | Nếu lạc đường thì gọi cho tôi nhé. | 길을 잃으면 저한테 전화하세요.

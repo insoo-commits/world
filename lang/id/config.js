@@ -37,7 +37,7 @@ window.LANG = {
     x: { hello: "Halo! 할로!", losub: "인도네시아어, 주제별로 공부하기",
       lead: "해외봉사·여행 현장에서 바로 쓰는 인도네시아어를 인사부터 식당·시장·교통·병원·봉사활동까지 주제별 묶음으로 배워요. 여자·남자 목소리와 한글 독음, 한국어 뜻이 함께 나오고, 인도네시아 문화 이야기도 담았어요.",
       voiceN: "인도네시아어 → 한국어 뜻 → 인도네시아어", learn: "인도네시아어 공부", live: "인도네시아와 도움말",
-      dlvd: "인도네시아어 + 한국어 뜻 음성, 약 23MB. 와이파이에서 받으세요.", foot: "인도네시아어를 배우는 모든 분께 무료로." },
+      dlvd: "인도네시아어 + 한국어 뜻 음성, 약 31MB. 와이파이에서 받으세요.", foot: "인도네시아어를 배우는 모든 분께 무료로." },
     nat: { s1: "Pengaturan", s2: "Cara belajar", inside: "Daftar isi", it: "Pasang aplikasi", pass: "Pelajaran saya" },   /* small labels in Indonesian */
     sample: ["Halo, selamat pagi. Saya Sari.", "할로, 슬라맛 빠기. 사야 사리", "안녕하세요. 저는 사리예요."],   /* 들어 보기: the first dialog line of 1-01-01 with its clip */
     pics: { phone: "img/id/tanahlot.jpg", pad: "img/id/prambanan.jpg", pc: "img/id/bromo.jpg", inst: "img/id/tegallalang.jpg",

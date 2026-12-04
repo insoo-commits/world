@@ -1,0 +1,540 @@
+7-01-01 | pero | Me gusta, pero no tengo efectivo. | 마음에 드는데 현금이 없어요.
+7-01-01 | perro | El perro del vecino ladra mucho. | 이웃집 개가 많이 짖어요.
+7-01-01 | caro | El taxi al aeropuerto es caro. | 공항 가는 택시는 비싸요.
+7-01-01 | carro | El carro de Carlos no arranca. | 카를로스의 차가 시동이 안 걸려요.
+7-01-02 | papa | ¿A cómo está la libra de papa? | 감자 1파운드에 얼마예요?
+7-01-02 | papá | Mi papá me llamó por teléfono. | 아빠가 저한테 전화했어요.
+7-01-02 | esta | ¿Esta camioneta va a Antigua? | 이 버스 안티구아 가요?
+7-01-02 | está | La clínica está cerrada hoy. | 진료소가 오늘 문을 닫았어요.
+7-01-03 | vaca | Una vaca está en el camino. | 소 한 마리가 길에 있어요.
+7-01-03 | baca | Amarre bien las cajas en la baca. | 지붕 짐칸에 상자를 잘 묶으세요.
+7-01-03 | casa | Mi familia anfitriona tiene una casa azul. | 제 홈스테이 가족은 파란 집에 살아요.
+7-01-03 | caza | En este parque no se permite la caza. | 이 공원에서는 사냥이 허용되지 않아요.
+7-01-04 | pollo | Quiero una pierna de pollo. | 닭다리 하나 주세요.
+7-01-04 | polo | Necesito un polo blanco para el uniforme. | 유니폼용 흰 폴로셔츠가 필요해요.
+7-01-04 | olla | Lave la olla después de cocinar. | 요리하고 나서 냄비를 씻으세요.
+7-01-04 | ola | Hoy no hay olas, podemos nadar. | 오늘은 파도가 없어서 수영해도 돼요.
+7-01-05 | pescado | ¿El pescado es del lago? | 생선은 호수에서 잡은 거예요?
+7-01-05 | pecado | ¡Ay, qué pecado, el niño está llorando! | 아이고, 불쌍해라, 아이가 울고 있어요!
+7-01-05 | cansado | Después del viaje estoy cansada. | 여행하고 나서 피곤해요.
+7-01-05 | casado | Mi hermana está casada con un salvadoreño. | 제 언니는 엘살바도르 사람과 결혼했어요.
+7-01-05 | caña | Compramos jugo de caña en el mercado. | 시장에서 사탕수수 주스를 샀어요.
+7-01-05 | cana | Mi mamá se pinta las canas. | 엄마는 흰머리를 염색해요.
+6-01-01 | comer | ¿Dónde podemos comer barato? | 어디서 싸게 먹을 수 있어요?
+6-01-01 | comida | Llevo comida para el viaje en bus. | 버스 여행에 먹을 음식을 챙겨요.
+6-01-01 | comedor | El comedor abre a las siete. | 밥집은 일곱 시에 열어요.
+6-01-01 | almuerzo | Hoy el almuerzo es frijoles con arroz. | 오늘 점심은 콩이랑 밥이에요.
+6-01-01 | cena | La cena es a las siete. | 저녁 식사는 일곱 시예요.
+6-01-02 | trabajar | Mañana trabajamos en la escuela. | 내일은 학교에서 일해요.
+6-01-02 | trabajo | Busco trabajo de maestra. | 선생님 일을 찾고 있어요.
+6-01-02 | trabajador | Don Pedro es muy trabajador. | 페드로 아저씨는 정말 부지런해요.
+6-01-02 | voluntario | Soy voluntaria en la clínica. | 저는 진료소 자원봉사자예요.
+6-01-02 | voluntariado | El voluntariado empieza el lunes. | 봉사 활동은 월요일에 시작해요.
+6-01-03 | enseñar | ¿Me enseña a hacer pupusas? | 뿌뿌사 만드는 법 가르쳐 줄래요?
+6-01-03 | estudiar | Ana estudia inglés en la tarde. | 아나는 오후에 영어를 공부해요.
+6-01-03 | estudiante | Los estudiantes llegan a las siete. | 학생들은 일곱 시에 와요.
+6-01-03 | escuela | ¿Dónde está la escuela del pueblo? | 마을 학교가 어디 있어요?
+6-01-03 | educación | La educación aquí es gratis. | 여기 교육은 무료예요.
+6-01-04 | enfermo | María está enferma y no vino. | 마리아가 아파서 안 왔어요.
+6-01-04 | enfermedad | Esa enfermedad viene del agua sucia. | 그 병은 더러운 물 때문에 생겨요.
+6-01-04 | enfermero | Soy enfermera en un hospital de Corea. | 저는 한국 병원 간호사예요.
+6-01-04 | salud | ¿Hay un centro de salud cerca? | 근처에 보건소 있어요?
+6-01-04 | medicina | ¿Dónde compro esta medicina? | 이 약은 어디서 사요?
+6-01-05 | momentito | Un momentito, ya le atiendo. | 잠깐만요, 곧 도와드릴게요.
+6-01-05 | poquito | Hable un poquito más despacio, por favor. | 조금만 더 천천히 말해 주세요.
+6-01-05 | cafecito | Vamos por un cafecito al parque. | 공원에 커피 한 잔 하러 가요.
+6-01-05 | casita | La casita de la abuela tiene un patio. | 할머니의 작은 집에는 마당이 있어요.
+6-01-05 | ahorita | El bus sale ahorita. | 버스가 곧 떠나요.
+5-01-01 | es listo · está listo | El niño es listo y el almuerzo está listo. | 아이는 똑똑하고 점심은 준비됐어요.
+5-01-01 | es rico · está rico | El dueño es rico y su café está rico. | 주인은 부자고 그 집 커피는 맛있어요.
+5-01-02 | conocer | ¿Ya conoce Antigua Guatemala? | 안티구아 과테말라에 가 봤어요?
+5-01-02 | entender | Perdón, no entiendo bien. | 미안해요, 잘 못 알아듣겠어요.
+5-01-02 | aprender | Los niños aprenden rápido. | 아이들은 빨리 배워요.
+5-01-03 | preguntar | Le voy a preguntar al chofer. | 기사님한테 물어볼게요.
+5-01-03 | pedir | Voy a pedir una pupusa de queso. | 치즈 뿌뿌사 하나 시킬게요.
+5-01-03 | decir | ¿Me puede decir dónde está la parada? | 정류장이 어디인지 말해 줄 수 있어요?
+5-01-03 | hablar | Hablamos mañana por teléfono. | 내일 전화로 이야기해요.
+5-01-03 | contar | Voy a contar el cambio. | 거스름돈을 세어 볼게요.
+5-01-04 | traer | ¿Puede traer agua para el equipo? | 팀에 물 좀 가져다줄 수 있어요?
+5-01-04 | buscar | Busco la parada del bus. | 버스 정류장을 찾고 있어요.
+5-01-04 | encontrar | No encuentro el hotel en el mapa. | 지도에서 호텔을 못 찾겠어요.
+5-01-05 | mirar | Mire, ahí viene el bus. | 보세요, 저기 버스가 와요.
+5-01-05 | visitar | Mañana visitamos la clínica. | 내일 진료소를 방문해요.
+5-01-05 | revisar | Hay que revisar las mochilas. | 배낭을 검사해야 해요.
+4-01-01 | grande | Un agua grande, por favor. | 큰 물 하나 주세요.
+4-01-01 | pequeño | Quiero la mochila pequeña. | 작은 배낭으로 할게요.
+4-01-01 | mucho | Hace mucho sol hoy. | 오늘 해가 정말 강해요.
+4-01-01 | poco | Tengo poco dinero en efectivo. | 현금이 조금밖에 없어요.
+4-01-01 | largo | La fila es muy larga. | 줄이 아주 길어요.
+4-01-01 | corto | El viaje en lancha es corto. | 배 타는 시간은 짧아요.
+4-01-02 | caliente | Cuidado, la sopa está caliente. | 조심하세요, 수프가 뜨거워요.
+4-01-02 | frío | En la noche hace frío en la montaña. | 산에서는 밤에 추워요.
+4-01-02 | nuevo | Necesito un celular nuevo. | 새 휴대전화가 필요해요.
+4-01-02 | viejo | Mi mochila ya está vieja. | 제 배낭은 이제 낡았어요.
+4-01-02 | limpio | ¿Tiene una toalla limpia? | 깨끗한 수건 있어요?
+4-01-02 | sucio | Los platos sucios van aquí. | 더러운 접시는 여기에 두세요.
+4-01-03 | venir | El doctor viene el jueves. | 의사 선생님은 목요일에 와요.
+4-01-03 | ir | Hoy vamos a ir al lago. | 오늘 호수에 갈 거예요.
+4-01-03 | dar | ¿Me da la cuenta, por favor? | 계산서 좀 주실래요?
+4-01-03 | recibir | ¿Recibió mi correo? | 제 이메일 받으셨어요?
+4-01-03 | abrir | ¿Puedo abrir la ventana? | 창문 열어도 돼요?
+4-01-03 | cerrar | El banco cierra a las cuatro. | 은행은 네 시에 닫아요.
+4-01-04 | arriba | Las mochilas van arriba del bus. | 배낭은 버스 위에 실어요.
+4-01-04 | abajo | Lo espero abajo, en la entrada. | 아래 입구에서 기다릴게요.
+4-01-04 | adentro | Hace calor adentro del bus. | 버스 안이 더워요.
+4-01-04 | afuera | Los niños juegan afuera. | 아이들이 밖에서 놀아요.
+4-01-04 | cerca | ¿Hay una farmacia cerca? | 근처에 약국 있어요?
+4-01-04 | lejos | La playa queda lejos del pueblo. | 해변은 마을에서 멀어요.
+4-01-05 | caro | Este sombrero es muy caro. | 이 모자는 아주 비싸요.
+4-01-05 | barato | ¿Tiene una camisa más barata? | 더 싼 셔츠 있어요?
+4-01-05 | rápido | El chofer maneja muy rápido. | 기사님이 너무 빨리 운전해요.
+4-01-05 | lento | La fila del banco va lenta. | 은행 줄이 느리게 줄어요.
+4-01-05 | temprano | Mañana me levanto temprano. | 내일은 일찍 일어나요.
+4-01-05 | tarde | El bus llegó tarde otra vez. | 버스가 또 늦게 왔어요.
+4-02-01 | usted | ¿Usted es de aquí? | 여기 분이세요?
+4-02-01 | tú | ¿Tú quieres jugar fútbol? | 너 축구 하고 싶어?
+4-02-01 | vos | Vos hablás muy bien español. | 너 스페인어 정말 잘한다.
+4-02-01 | ustedes | ¿Ustedes quieren café? | 여러분 커피 드실래요?
+4-02-02 | señor | Señor, ¿este bus va al centro? | 아저씨, 이 버스 시내 가요?
+4-02-02 | señora | Señora, ¿cuánto cuesta el aguacate? | 아주머니, 아보카도 얼마예요?
+4-02-02 | muchacho | El muchacho de la tienda es muy amable. | 가게 청년이 아주 친절해요.
+4-02-02 | muchacha | Una muchacha nos dio la dirección. | 한 아가씨가 우리에게 길을 알려 줬어요.
+4-02-02 | hombre | Un hombre está esperando afuera. | 한 남자가 밖에서 기다리고 있어요.
+4-02-02 | mujer | La mujer del puesto vende fruta. | 노점 여자가 과일을 팔아요.
+4-02-03 | quiero | Quiero un boleto para mañana. | 내일 표 한 장 원해요.
+4-02-03 | quisiera | Quisiera cambiar dólares. | 달러를 환전하고 싶은데요.
+4-02-03 | dame | Dame el lápiz, por favor. | 연필 좀 줘.
+4-02-03 | ¿me podría dar…? | ¿Me podría dar una bolsa, por favor? | 봉지 하나 주실 수 있을까요?
+4-02-03 | disculpe | Disculpe, ¿a qué hora sale el bus? | 실례지만 버스 몇 시에 떠나요?
+4-02-03 | perdón | Perdón, ¿puedo pasar? | 미안해요, 지나가도 될까요?
+1-01-02 | con gusto | Con gusto le ayudo. | 기꺼이 도와드릴게요.
+1-01-02 | no se preocupe | No se preocupe, yo pago. | 걱정 마세요, 제가 낼게요.
+1-01-03 | otra vez | Explíqueme otra vez, por favor. | 한 번 더 설명해 주세요.
+1-01-03 | despacio | Maneje despacio, hay niños. | 천천히 운전하세요, 아이들이 있어요.
+1-01-03 | ¿cómo se dice? | ¿Cómo se dice gracias en su idioma? | 당신 언어로 '고마워요'는 어떻게 말해요?
+1-01-03 | ¿qué significa? | Este letrero, ¿qué significa? | 이 표지판은 무슨 뜻이에요?
+1-01-04 | ¡qué bonito! | ¡Qué bonito el mercado! | 시장이 정말 예뻐요!
+1-01-04 | ¡qué rico! | ¡Qué rico este tamal! | 이 따말 정말 맛있어요!
+1-01-04 | cansado | Ya terminamos, pero estoy cansada. | 다 끝났는데 피곤해요.
+1-01-04 | contento | Estoy contenta con mi familia anfitriona. | 홈스테이 가족이 있어서 기뻐요.
+1-01-04 | ¡qué calor! | ¡Qué calor en el bus! | 버스 안이 정말 덥네요!
+1-01-04 | ¡qué lástima! | Mañana me voy. ¡Qué lástima! | 내일 떠나요. 아쉬워요!
+1-01-04 | ¡qué chivo! | ¡Qué chivo el volcán! | 화산 멋지다!
+1-01-05 | ¿qué? | ¿Qué lleva la sopa? | 수프에 뭐가 들어가요?
+1-01-05 | ¿dónde? | ¿Dónde compro una tarjeta SIM? | 유심 카드는 어디서 사요?
+1-01-05 | ¿quién? | ¿Quién tiene la llave del cuarto? | 방 열쇠 누가 갖고 있어요?
+1-01-05 | ¿cuándo? | ¿Cuándo abre el mercado? | 시장은 언제 열어요?
+1-01-05 | ¿cuánto? | ¿Cuánto es el pasaje? | 차비가 얼마예요?
+1-01-05 | ¿por qué? | ¿Por qué está cerrada la calle? | 왜 길이 막혀 있어요?
+1-01-05 | ¿cómo? | ¿Cómo se usa la ducha? | 샤워기는 어떻게 써요?
+1-02-01 | papá | Mi papá viene a visitarme. | 아빠가 저를 보러 와요.
+1-02-01 | mamá | Mamá, te llamo mañana. | 엄마, 내일 전화할게요.
+1-02-01 | abuelo | El abuelo duerme en la hamaca. | 할아버지가 해먹에서 주무세요.
+1-02-01 | hijo | Mi hijo juega en el parque. | 제 아들은 공원에서 놀아요.
+1-02-01 | tío | Mi tío nos espera en la terminal. | 삼촌이 터미널에서 우리를 기다려요.
+1-02-02 | casado | No, no estoy casada. | 아니요, 결혼 안 했어요.
+1-02-02 | soltero | Sí, soy soltera. | 네, 미혼이에요.
+1-02-02 | esposo | El esposo de Ana es maestro. | 아나의 남편은 선생님이에요.
+1-02-02 | niño | Ese niño perdió su zapato. | 저 아이가 신발을 잃어버렸어요.
+1-02-02 | años | Vivo aquí desde hace dos años. | 여기 산 지 2년 됐어요.
+1-02-02 | bebé | El bebé tiene fiebre. | 아기가 열이 나요.
+1-02-03 | amable | El chofer fue muy amable. | 기사님이 정말 친절했어요.
+1-02-03 | trabajador | Mi compañero es muy trabajador. | 제 동료는 정말 부지런해요.
+1-02-03 | alegre | Mi familia anfitriona es muy alegre. | 제 홈스테이 가족은 아주 밝아요.
+1-02-03 | tímido | Al principio fui muy tímida. | 처음에는 많이 수줍었어요.
+1-02-03 | paciente | Sea paciente, el bus ya viene. | 조금만 참으세요, 버스 곧 와요.
+1-02-03 | inteligente | Su perro es muy inteligente. | 그 집 개는 아주 똑똑해요.
+1-02-04 | vecino | La vecina me regaló mangos. | 이웃 아주머니가 망고를 줬어요.
+1-02-04 | conocer | Mucho gusto en conocerla. | 만나서 반가워요.
+1-02-04 | presentar | Les presento a Insu, mi compañero. | 제 동료 인수를 소개할게요.
+1-02-04 | visitar | El sábado visitamos a la familia de Ana. | 토요일에 아나 가족을 방문해요.
+1-02-04 | juntos | Tomemos un taxi juntos. | 택시 같이 타요.
+1-03-01 | uno | Solo uno, gracias. | 하나만요, 고마워요.
+1-03-01 | dos | Dos boletos para Granada, por favor. | 그라나다행 표 두 장 주세요.
+1-03-01 | tres | Llegamos en tres horas. | 세 시간 후에 도착해요.
+1-03-01 | cuatro | Cuatro tortillas, por favor. | 또르띠야 네 개 주세요.
+1-03-01 | cinco | El bus sale en cinco minutos. | 버스가 5분 후에 떠나요.
+1-03-01 | seis · siete · ocho | Vienen seis, siete u ocho niños. | 아이들이 여섯에서 여덟 명 와요.
+1-03-01 | nueve · diez | Nueve o diez personas vienen. | 아홉이나 열 명이 와요.
+1-03-02 | veinte | Veinte minutos a pie. | 걸어서 20분이에요.
+1-03-02 | cincuenta | Le doy cincuenta quetzales. | 50케찰 드릴게요.
+1-03-02 | cien | Hay cien estudiantes en la escuela. | 학교에 학생이 100명 있어요.
+1-03-02 | mil | El cuarto cuesta mil córdobas. | 방값은 1,000코르도바예요.
+1-03-02 | quetzal | Un quetzal de pan, por favor. | 빵 1케찰어치 주세요.
+1-03-02 | dólar | ¿Me cambia este dólar? | 이 달러 바꿔 주실래요?
+1-03-02 | centavo | Me faltan diez centavos. | 10센트가 모자라요.
+1-03-03 | lunes | El lunes vamos a la clínica. | 월요일에 진료소에 가요.
+1-03-03 | martes · miércoles · jueves | Martes, miércoles y jueves hay clases. | 화요일, 수요일, 목요일에 수업이 있어요.
+1-03-03 | viernes | El viernes regreso a la ciudad. | 금요일에 시내로 돌아가요.
+1-03-03 | sábado · domingo | El sábado y el domingo no hay clases. | 토요일과 일요일에는 수업이 없어요.
+1-03-03 | fecha | Escriba la fecha en el formulario. | 서류에 날짜를 쓰세요.
+1-03-03 | mes | Pago el cuarto cada mes. | 방값은 매달 내요.
+1-03-04 | hoy | Hoy llega el nuevo voluntario. | 오늘 새 봉사자가 와요.
+1-03-04 | mañana | Mañana salimos a las seis. | 내일 여섯 시에 출발해요.
+1-03-04 | ayer | Ayer fuimos al mercado. | 어제 시장에 갔어요.
+1-03-04 | ahora | Ahora estoy en la terminal. | 지금 터미널에 있어요.
+1-03-04 | ahorita | Ahorita le traigo el menú. | 금방 메뉴 갖다드릴게요.
+1-03-04 | la semana que viene | La semana que viene empiezan las clases. | 다음 주에 수업이 시작돼요.
+1-03-05 | ¿qué hora es? | María, ¿qué hora es? Mi celular se apagó. | 마리아, 몇 시예요? 휴대전화가 꺼졌어요.
+1-03-05 | son las … | Ya son las cinco, vámonos. | 벌써 다섯 시예요, 가요.
+1-03-05 | y media | Salimos a las siete y media. | 일곱 시 반에 출발해요.
+1-03-05 | a las … | Nos vemos a las cuatro en el parque. | 네 시에 공원에서 만나요.
+1-03-05 | de la tarde | El bus regresa a las seis de la tarde. | 버스는 오후 여섯 시에 돌아와요.
+1-03-05 | de la noche | El bus llega a las diez de la noche. | 버스는 밤 열 시에 도착해요.
+1-03-06 | levantarse | Mañana tenemos que levantarnos temprano. | 내일은 일찍 일어나야 해요.
+1-03-06 | desayunar | Vamos a desayunar en el mercado. | 시장에서 아침 먹어요.
+1-03-06 | trabajar | ¿Le gusta trabajar con niños? | 아이들과 일하는 거 좋아하세요?
+1-03-06 | almorzar | Hoy vamos a almorzar en la escuela. | 오늘은 학교에서 점심 먹을 거예요.
+1-03-06 | bañarse | ¿Puedo bañarme ahora? | 지금 씻어도 돼요?
+1-03-06 | dormir | No pude dormir por el calor. | 더워서 잠을 못 잤어요.
+1-03-06 | cenar | Hoy vamos a cenar pupusas. | 오늘 저녁은 뿌뿌사 먹어요.
+1-04-01 | el menú | ¿El menú tiene algo sin carne? | 메뉴에 고기 없는 거 있어요?
+1-04-01 | quiero | Quiero una pupusa de frijol con queso. | 콩치즈 뿌뿌사 하나 주세요.
+1-04-01 | ¿me regala…? | ¿Me regala un café con leche? | 밀크커피 하나 주시겠어요?
+1-04-01 | la cuenta | ¿Puede dividir la cuenta? | 계산서 나눠 주실 수 있어요?
+1-04-01 | para llevar | Dos tamales para llevar, por favor. | 따말 두 개 포장해 주세요.
+1-04-01 | sin | Un jugo sin hielo, por favor. | 얼음 없이 주스 하나 주세요.
+1-04-01 | buen provecho | Siéntense, buen provecho. | 앉으세요, 맛있게 드세요.
+1-04-02 | tortilla | Las tortillas están calientitas. | 또르띠야가 따끈따끈해요.
+1-04-02 | frijoles | ¿Los frijoles llevan carne? | 콩 요리에 고기 들어가요?
+1-04-02 | pupusa | La pupusa se come con curtido. | 뿌뿌사는 절인 양배추랑 같이 먹어요.
+1-04-02 | gallo pinto | Me encanta el gallo pinto con huevo. | 달걀 곁들인 가요 핀토를 정말 좋아해요.
+1-04-02 | tamal | ¿A cómo están los tamales? | 따말 얼마예요?
+1-04-02 | plátano | Los plátanos maduros son dulces. | 잘 익은 플랜틴은 달아요.
+1-04-02 | arroz | El arroz ya está listo. | 밥이 다 됐어요.
+1-04-03 | agua | Lleve agua en la mochila. | 배낭에 물을 챙기세요.
+1-04-03 | café | ¿Quiere más café? | 커피 더 드실래요?
+1-04-03 | fresco | Un fresco de tamarindo, por favor. | 타마린드 음료 하나 주세요.
+1-04-03 | jugo | ¿Me da un jugo de piña? | 파인애플 주스 하나 주실래요?
+1-04-03 | leche | ¿Le pongo leche al café? | 커피에 우유 넣어 드릴까요?
+1-04-03 | pan dulce | Traje pan dulce para la merienda. | 간식으로 단빵을 가져왔어요.
+1-04-03 | hielo | ¿Me pone más hielo, por favor? | 얼음 좀 더 넣어 주실래요?
+1-04-04 | rico | Su comida es muy rica, señora. | 아주머니 음식은 정말 맛있어요.
+1-04-04 | picante | La salsa es muy picante para mí. | 이 소스는 저한테 너무 매워요.
+1-04-04 | dulce | El café de aquí es muy dulce. | 여기 커피는 아주 달아요.
+1-04-04 | salado | Las papas fritas están muy saladas. | 감자튀김이 너무 짜요.
+1-04-04 | caliente | ¿Tiene agua caliente para el té? | 차 마실 뜨거운 물 있어요?
+1-04-04 | frío | ¿Tiene agua fría? | 찬물 있어요?
+1-04-04 | ácido | Esta naranja está muy ácida. | 이 오렌지는 아주 셔요.
+1-04-05 | pollo | Una sopa de pollo, por favor. | 닭고기 수프 하나 주세요.
+1-04-05 | carne | La carne está muy dura. | 고기가 아주 질겨요.
+1-04-05 | cerdo | No como cerdo, gracias. | 돼지고기는 안 먹어요, 고마워요.
+1-04-05 | pescado | El pescado tiene muchas espinas. | 생선에 가시가 많아요.
+1-04-05 | huevo | ¿Los huevos son del día? | 달걀은 오늘 거예요?
+1-04-05 | camarón | ¿Este plato lleva camarón? | 이 요리에 새우 들어가요?
+1-04-06 | sal | Le falta sal a la sopa. | 수프에 소금이 부족해요.
+1-04-06 | azúcar | Al fresco le falta azúcar. | 음료에 설탕이 부족해요.
+1-04-06 | chile | El chile va aparte, por favor. | 고추는 따로 주세요.
+1-04-06 | limón | Exprima un limón en la sopa. | 수프에 라임을 짜 넣으세요.
+1-04-06 | cebolla | ¿Le pongo cebolla a la ensalada? | 샐러드에 양파 넣을까요?
+1-04-06 | cilantro | Un manojo de cilantro, por favor. | 고수 한 단 주세요.
+1-04-06 | ajo | Necesito una cabeza de ajo. | 마늘 한 통이 필요해요.
+1-04-07 | cocinar | Mañana voy a cocinar comida coreana. | 내일 한국 음식을 요리할 거예요.
+1-04-07 | cortar | Hay que cortar el pollo en pedazos. | 닭고기를 조각조각 잘라야 해요.
+1-04-07 | freír | ¿Sabe freír pescado? | 생선 튀길 줄 알아요?
+1-04-07 | hervir | El agua tiene que hervir diez minutos. | 물은 10분 동안 끓여야 해요.
+1-04-07 | lavar | Hay que lavar la fruta. | 과일을 씻어야 해요.
+1-04-07 | la olla | Tape la olla, por favor. | 냄비 뚜껑 좀 덮어 주세요.
+1-05-01 | tienda | La tienda de la esquina vende hielo. | 모퉁이 가게에서 얼음을 팔아요.
+1-05-01 | mercado | El mercado está lleno los domingos. | 일요일마다 시장이 붐벼요.
+1-05-01 | comprar | Voy a comprar pan para el desayuno. | 아침에 먹을 빵을 사러 가요.
+1-05-01 | ¿tiene…? | ¿Tiene repelente para mosquitos? | 모기 기피제 있어요?
+1-05-01 | buscar | Estoy buscando un cajero. | 현금인출기를 찾고 있어요.
+1-05-01 | bolsa | Traje mi bolsa de tela. | 제 천 가방을 가져왔어요.
+1-05-02 | ¿cuánto cuesta? | ¿Cuánto cuesta el boleto a Granada? | 그라나다행 표는 얼마예요?
+1-05-02 | caro | Ese restaurante es caro. | 저 식당은 비싸요.
+1-05-02 | barato | El mercado es más barato que la tienda. | 시장이 가게보다 싸요.
+1-05-02 | descuento | Los voluntarios tienen descuento. | 봉사자는 할인을 받아요.
+1-05-02 | precio | El precio está en el letrero. | 가격은 표지판에 있어요.
+1-05-02 | ¿me lo deja en…? | ¿Me lo deja en ochenta quetzales? | 80케찰에 주실래요?
+1-05-03 | pagar | ¿Puedo pagar mañana? | 내일 내도 돼요?
+1-05-03 | efectivo | No tengo efectivo, ¿hay cajero? | 현금이 없어요, 현금인출기 있어요?
+1-05-03 | tarjeta | Se me perdió la tarjeta. | 카드를 잃어버렸어요.
+1-05-03 | vuelto | Disculpe, me falta el vuelto. | 실례지만 거스름돈을 덜 받았어요.
+1-05-03 | sencillo | ¿Me cambia en sencillo, por favor? | 잔돈으로 바꿔 주실래요?
+1-05-03 | recibo | Guarde el recibo, por favor. | 영수증 잘 챙기세요.
+1-05-04 | mango | Este mango está bien maduro. | 이 망고는 잘 익었어요.
+1-05-04 | piña | Hoy hay piña en el almuerzo. | 오늘 점심에 파인애플이 나와요.
+1-05-04 | banano | Los niños comen un banano en el recreo. | 아이들은 쉬는 시간에 바나나를 먹어요.
+1-05-04 | aguacate | El aguacate está muy suave. | 아보카도가 아주 물러요.
+1-05-04 | tomate | Ponga el tomate en la ensalada. | 샐러드에 토마토를 넣으세요.
+1-05-04 | papa | La sopa lleva papa y zanahoria. | 수프에 감자랑 당근이 들어가요.
+1-05-04 | maíz | Aquí siembran maíz y frijol. | 여기서는 옥수수랑 콩을 심어요.
+1-05-05 | camisa | Llevo una camisa de manga larga. | 긴팔 셔츠를 입어요.
+1-05-05 | pantalón | Este pantalón me queda largo. | 이 바지는 저한테 길어요.
+1-05-05 | zapatos | Necesito zapatos para caminar. | 걸을 때 신을 신발이 필요해요.
+1-05-05 | sombrero | ¿Dónde compro un sombrero? | 모자는 어디서 사요?
+1-05-05 | chumpa | Lleve una chumpa al volcán. | 화산 갈 때 점퍼를 챙기세요.
+1-05-05 | huipil | Compré un huipil para mi mamá. | 엄마 드리려고 우이필을 샀어요.
+1-05-06 | rojo | Busque la puerta roja. | 빨간 문을 찾으세요.
+1-05-06 | azul | Mi maleta es azul. | 제 여행 가방은 파란색이에요.
+1-05-06 | blanco | Necesito una camiseta blanca. | 흰 티셔츠가 필요해요.
+1-05-06 | negro | ¿Tiene este en negro? | 이거 검은색 있어요?
+1-05-06 | verde | La casa verde es de Ana. | 초록 집이 아나네 집이에요.
+1-05-06 | amarillo | Me gustan los mangos amarillos. | 노란 망고가 좋아요.
+1-05-07 | talla | Busco una talla mediana. | 중간 사이즈를 찾고 있어요.
+1-05-07 | grande | Esta camisa es muy grande para mí. | 이 셔츠는 저한테 너무 커요.
+1-05-07 | pequeño | Los zapatos me quedan pequeños. | 신발이 작아요.
+1-05-07 | probar | ¿Puedo probar la sopa? | 수프 맛봐도 돼요?
+1-05-07 | me queda bien | Este pantalón me queda bien. | 이 바지는 잘 맞아요.
+1-05-07 | me lo llevo | Está bonito, me lo llevo. | 예쁘네요, 이걸로 살게요.
+1-06-01 | taxi | El taxi ya está afuera. | 택시가 벌써 밖에 와 있어요.
+1-06-01 | tuk-tuk | El tuk-tuk es más barato que el taxi. | 툭툭이 택시보다 싸요.
+1-06-01 | ¿cuánto me cobra? | ¿Cuánto me cobra al aeropuerto? | 공항까지 얼마 받으세요?
+1-06-01 | lléveme a… | Lléveme a la farmacia, por favor. | 약국으로 가 주세요.
+1-06-01 | aquí está bien | Aquí está bien, en la esquina. | 여기 모퉁이면 돼요.
+1-06-01 | Uber | El Uber ya viene en camino. | 우버가 오고 있어요.
+1-06-02 | bus | El último bus sale a las cinco. | 마지막 버스는 다섯 시에 떠나요.
+1-06-02 | lancha | La lancha va muy llena. | 보트가 아주 꽉 찼어요.
+1-06-02 | avión | Mi avión llega a las tres. | 제 비행기는 세 시에 도착해요.
+1-06-02 | boleto | Perdí mi boleto. | 표를 잃어버렸어요.
+1-06-02 | terminal | La terminal está muy llena hoy. | 오늘 터미널이 아주 붐벼요.
+1-06-02 | bajarse | Avíseme dónde bajarme, por favor. | 어디서 내려야 하는지 알려 주세요.
+1-06-02 | subirse | Ayúdeme a subirme, por favor. | 올라타게 좀 도와주세요.
+1-06-03 | ¿dónde está…? | ¿Dónde está la farmacia más cercana? | 가장 가까운 약국이 어디예요?
+1-06-03 | derecho | Vaya derecho hasta el semáforo. | 신호등까지 똑바로 가세요.
+1-06-03 | a la derecha | El hotel queda a la derecha. | 호텔은 오른쪽에 있어요.
+1-06-03 | a la izquierda | La parada está a la izquierda. | 정류장은 왼쪽에 있어요.
+1-06-03 | cuadra | La escuela está a dos cuadras de aquí. | 학교는 여기서 두 블록 떨어져 있어요.
+1-06-03 | esquina | Me bajo en la próxima esquina. | 다음 모퉁이에서 내려요.
+1-06-03 | perdido | Creo que estoy perdida, ¿me ayuda? | 길을 잃은 것 같아요, 도와주실래요?
+1-06-04 | cerca | Mi hotel está cerca del lago. | 제 호텔은 호수 근처에 있어요.
+1-06-04 | lejos | ¿La terminal queda lejos? | 터미널이 멀어요?
+1-06-04 | al lado de | La farmacia está al lado del banco. | 약국은 은행 옆에 있어요.
+1-06-04 | enfrente de | La parada está enfrente de la clínica. | 정류장은 진료소 맞은편에 있어요.
+1-06-04 | detrás de | La lancha sale detrás del hotel. | 보트는 호텔 뒤에서 떠나요.
+1-06-04 | adentro · afuera | Adentro hace calor, mejor afuera. | 안은 더우니까 밖이 좋겠어요.
+1-06-04 | aquí · allá | Aquí no hay señal, allá sí. | 여기는 신호가 안 잡히고 저기는 잡혀요.
+1-06-05 | parque central | El mercado está junto al parque central. | 시장은 중앙 공원 옆에 있어요.
+1-06-05 | iglesia | La iglesia es el lugar más alto del pueblo. | 성당이 마을에서 제일 높은 곳이에요.
+1-06-05 | farmacia | La farmacia cierra a las ocho. | 약국은 여덟 시에 닫아요.
+1-06-05 | hospital | Mi compañera está en el hospital. | 제 동료가 병원에 있어요.
+1-06-05 | escuela | Hoy pintamos la escuela. | 오늘 학교를 칠해요.
+1-06-05 | baño | El baño no tiene agua. | 화장실에 물이 안 나와요.
+1-06-05 | municipalidad | Necesito un papel de la municipalidad. | 시청 서류가 하나 필요해요.
+1-06-06 | ¿cuánto tiempo? | ¿Cuánto tiempo dura el viaje? | 여행은 얼마나 걸려요?
+1-06-06 | hora | Tenemos una hora para almorzar. | 점심시간은 한 시간이에요.
+1-06-06 | minuto | El bus llega en quince minutos. | 버스는 15분 후에 와요.
+1-06-06 | kilómetro | El pueblo está a cinco kilómetros. | 마을은 5킬로미터 떨어져 있어요.
+1-06-06 | caminando | Vamos caminando a la escuela. | 학교까지 걸어서 가요.
+1-06-06 | tardar | ¿Cuánto tarda la lancha? | 보트는 얼마나 걸려요?
+1-07-01 | casa | La casa de mi familia anfitriona es de adobe. | 홈스테이 가족의 집은 흙벽돌집이에요.
+1-07-01 | cuarto | Comparto el cuarto con Ana. | 아나와 방을 같이 써요.
+1-07-01 | cocina | La cocina tiene un fogón de leña. | 부엌에는 장작 화덕이 있어요.
+1-07-01 | patio | El perro duerme en el patio. | 개가 마당에서 자요.
+1-07-01 | puerta | Deje la puerta abierta, por favor. | 문을 열어 두세요.
+1-07-01 | llave | ¿Me da una copia de la llave? | 열쇠 복사본 하나 주실래요?
+1-07-01 | ducha | La ducha tiene agua fría. | 샤워기에서 찬물이 나와요.
+1-07-02 | cama | Mi cama tiene mosquitero. | 제 침대에는 모기장이 있어요.
+1-07-02 | mesa | Ayúdeme a mover la mesa. | 탁자 옮기는 것 좀 도와주세요.
+1-07-02 | silla | Falta una silla para Insu. | 인수 의자가 하나 모자라요.
+1-07-02 | ventilador | Prenda el ventilador, por favor. | 선풍기 좀 켜 주세요.
+1-07-02 | luz | La luz del baño no prende. | 화장실 불이 안 켜져요.
+1-07-02 | mosquitero | Revise el mosquitero antes de dormir. | 자기 전에 모기장을 확인하세요.
+1-07-02 | enchufe | ¿Puedo cargar el celular en este enchufe? | 이 콘센트에서 휴대전화 충전해도 돼요?
+1-07-03 | limpiar | Hoy me toca limpiar el baño. | 오늘은 제가 화장실 청소 차례예요.
+1-07-03 | barrer | Hay que barrer el salón. | 교실을 쓸어야 해요.
+1-07-03 | lavar la ropa | Mañana voy a lavar la ropa. | 내일 빨래할 거예요.
+1-07-03 | lavar los platos | Hoy me toca lavar los platos. | 오늘은 제가 설거지 차례예요.
+1-07-03 | basura | No tire basura en el río. | 강에 쓰레기를 버리지 마세요.
+1-07-03 | secar | Voy a secar la ropa en el patio. | 마당에서 옷을 말릴게요.
+1-07-04 | jabón | Se acabó el jabón del baño. | 화장실 비누가 떨어졌어요.
+1-07-04 | papel higiénico | Lleve papel higiénico en la mochila. | 배낭에 화장지를 챙기세요.
+1-07-04 | toalla | Olvidé mi toalla en el hotel. | 호텔에 수건을 두고 왔어요.
+1-07-04 | repelente | El repelente está en mi mochila. | 모기 기피제는 제 배낭에 있어요.
+1-07-04 | pasta de dientes | ¿Dónde compro pasta de dientes? | 치약은 어디서 사요?
+1-07-04 | linterna | ¿Me presta su linterna? | 손전등 좀 빌려주실래요?
+1-08-01 | cabeza | Me pegué en la cabeza. | 머리를 부딪쳤어요.
+1-08-01 | estómago | Tengo dolor de estómago. | 배가 아파요.
+1-08-01 | mano | Levante la mano, por favor. | 손을 들어 주세요.
+1-08-01 | pie | Me lastimé el pie. | 발을 다쳤어요.
+1-08-01 | espalda | Tengo la espalda quemada por el sol. | 햇볕에 등이 탔어요.
+1-08-01 | garganta | Tome té para la garganta. | 목에 좋게 차를 드세요.
+1-08-01 | ojo | Tengo el ojo rojo. | 눈이 빨개요.
+1-08-02 | fiebre | ¿Tiene algo para la fiebre? | 열 내리는 약 있어요?
+1-08-02 | diarrea | La diarrea ya pasó. | 설사가 이제 멈췄어요.
+1-08-02 | tos | Tome este jarabe para la tos. | 기침에 이 시럽을 드세요.
+1-08-02 | mareado | Me siento mareada en el bus. | 버스에서 멀미가 나요.
+1-08-02 | vomitar | El niño acaba de vomitar. | 아이가 방금 토했어요.
+1-08-02 | gripe | Tengo gripe y no puedo ir. | 감기에 걸려서 못 가요.
+1-08-02 | enfermo | Hoy no voy, estoy enferma. | 오늘은 못 가요, 아파요.
+1-08-03 | doctor | El doctor atiende hasta las tres. | 의사 선생님은 세 시까지 진료해요.
+1-08-03 | cita | Tengo cita con el dentista mañana. | 내일 치과 예약이 있어요.
+1-08-03 | alergia | Tengo alergia al maní. | 땅콩 알레르기가 있어요.
+1-08-03 | examen | Mañana le dan el resultado del examen. | 내일 검사 결과가 나와요.
+1-08-03 | seguro | Mi seguro cubre el hospital. | 제 보험이 병원비를 내 줘요.
+1-08-03 | emergencia | En caso de emergencia, llame a este número. | 응급 상황이면 이 번호로 전화하세요.
+1-08-04 | medicina | Esta medicina me da sueño. | 이 약을 먹으면 졸려요.
+1-08-04 | pastilla | Me tomo la pastilla en la noche. | 알약은 밤에 먹어요.
+1-08-04 | receta | La farmacia me pidió la receta. | 약국에서 처방전을 달라고 했어요.
+1-08-04 | tomar | Hay que tomar mucha agua. | 물을 많이 마셔야 해요.
+1-08-04 | antes de comer | Lávese las manos antes de comer. | 먹기 전에 손을 씻으세요.
+1-08-04 | acetaminofén | Tome acetaminofén cada seis horas. | 여섯 시간마다 아세트아미노펜을 드세요.
+1-08-05 | herida | Ponga una venda en la herida. | 상처에 붕대를 감으세요.
+1-08-05 | cortarse | Me corté el dedo con el cuchillo. | 칼에 손가락을 베었어요.
+1-08-05 | caerse | Cuidado, se puede caer. | 조심하세요, 넘어질 수 있어요.
+1-08-05 | sangre | Tengo sangre en la rodilla. | 무릎에서 피가 나요.
+1-08-05 | quemadura | Esta crema es para la quemadura. | 이 크림은 화상에 바르는 거예요.
+1-08-05 | ¡ayuda! | ¡Ayuda! ¡Se cayó un niño! | 도와주세요! 아이가 넘어졌어요!
+1-09-01 | banco | El banco está al lado del parque. | 은행은 공원 옆에 있어요.
+1-09-01 | cajero | El cajero se tragó mi tarjeta. | 현금인출기가 제 카드를 먹었어요.
+1-09-01 | sacar dinero | Voy a sacar dinero al cajero. | 현금인출기에서 돈을 찾을게요.
+1-09-01 | dinero | Guarde el dinero en un lugar seguro. | 돈은 안전한 곳에 보관하세요.
+1-09-01 | comisión | Este cajero cobra comisión. | 이 현금인출기는 수수료를 받아요.
+1-09-01 | cuenta bancaria | No tengo cuenta bancaria aquí. | 여기에는 은행 계좌가 없어요.
+1-09-02 | cambiar | ¿Me puede cambiar este billete? | 이 지폐 좀 바꿔 주실래요?
+1-09-02 | tipo de cambio | El banco tiene mejor tipo de cambio. | 은행 환율이 더 좋아요.
+1-09-02 | billete | No aceptan billetes rotos. | 찢어진 지폐는 안 받아요.
+1-09-02 | moneda | Necesito monedas para el bus. | 버스 탈 동전이 필요해요.
+1-09-02 | enviar | Le voy a enviar la foto. | 사진 보내 드릴게요.
+1-09-02 | pasaporte | Lleve una copia del pasaporte. | 여권 사본을 가지고 다니세요.
+1-09-03 | celular | Mi celular no tiene batería. | 제 휴대전화 배터리가 없어요.
+1-09-03 | chip | Este chip no tiene saldo. | 이 유심에는 잔액이 없어요.
+1-09-03 | recarga | Necesito una recarga para el celular. | 휴대전화 요금을 충전해야 해요.
+1-09-03 | wifi | El wifi no funciona en mi cuarto. | 제 방에서는 와이파이가 안 돼요.
+1-09-03 | señal | En la montaña no hay señal. | 산에서는 신호가 안 잡혀요.
+1-09-03 | cargador | ¿Me presta su cargador? | 충전기 좀 빌려주실래요?
+1-09-04 | ¿aló? | ¿Aló? Habla Ana, la voluntaria. | 여보세요? 봉사자 아나예요.
+1-09-04 | llamar | Voy a llamar a mi mamá. | 엄마한테 전화할게요.
+1-09-04 | número | Le paso mi número. | 제 번호 드릴게요.
+1-09-04 | mensaje | Le dejé un mensaje de voz. | 음성 메시지를 남겼어요.
+1-09-04 | no se escucha | Llámeme otra vez, no se escucha nada. | 다시 전화해 주세요, 아무것도 안 들려요.
+1-09-04 | con permiso, ¿está…? | Con permiso, ¿está la doctora? | 실례합니다, 의사 선생님 계세요?
+1-10-01 | hace calor | Abra la ventana, hace calor. | 창문 열어 주세요, 더워요.
+1-10-01 | hace frío | Lleve suéter, en el volcán hace frío. | 스웨터 챙기세요, 화산은 추워요.
+1-10-01 | llover | Parece que va a llover. | 비가 올 것 같아요.
+1-10-01 | sol | Póngase sombrero por el sol. | 햇볕 때문에 모자를 쓰세요.
+1-10-01 | nublado | Está nublado, no se ve el lago. | 흐려서 호수가 안 보여요.
+1-10-01 | viento | El viento tumbó un árbol. | 바람에 나무가 쓰러졌어요.
+1-10-01 | ¿qué tiempo hace? | Insu, ¿qué tiempo hace en la ciudad? | 인수, 시내 날씨는 어때요?
+1-10-02 | verano | En verano hay mucho polvo. | 건기에는 먼지가 많아요.
+1-10-02 | invierno | En invierno los caminos tienen lodo. | 우기에는 길이 진흙투성이예요.
+1-10-02 | lluvia | Con esta lluvia no sale la lancha. | 이렇게 비가 오면 보트가 안 떠요.
+1-10-02 | tormenta | No salga durante la tormenta. | 폭풍이 칠 때는 나가지 마세요.
+1-10-02 | huracán | Por el huracán, cerraron el aeropuerto. | 허리케인 때문에 공항이 닫았어요.
+1-10-02 | seco | Tengo la piel muy seca. | 피부가 아주 건조해요.
+1-11-01 | leer | Voy a leer un cuento a los niños. | 아이들에게 동화를 읽어 줄게요.
+1-11-01 | bailar | Las niñas me enseñaron a bailar. | 여자아이들이 저한테 춤을 가르쳐 줬어요.
+1-11-01 | cantar | Los niños cantan en la clase. | 아이들이 수업 시간에 노래해요.
+1-11-01 | música | La música está muy fuerte. | 음악 소리가 너무 커요.
+1-11-01 | tiempo libre | Hoy tenemos tiempo libre en la tarde. | 오늘 오후에는 자유 시간이 있어요.
+1-11-02 | fútbol | Hoy hay partido de fútbol en la escuela. | 오늘 학교에서 축구 경기가 있어요.
+1-11-02 | béisbol | Carlos juega béisbol los domingos. | 카를로스는 일요일마다 야구를 해요.
+1-11-02 | jugar | Los niños quieren jugar con nosotros. | 아이들이 우리랑 놀고 싶어 해요.
+1-11-02 | equipo | Nuestro equipo trabaja en la escuela. | 우리 팀은 학교에서 일해요.
+1-11-02 | ganar | Los niños ganaron el partido. | 아이들이 경기에서 이겼어요.
+1-11-02 | perder | No quiero perder mi pasaporte. | 여권을 잃어버리고 싶지 않아요.
+1-11-02 | cancha | La cancha está detrás de la escuela. | 운동장은 학교 뒤에 있어요.
+1-11-03 | viajar | Quiero viajar por Centroamérica. | 중미를 여행하고 싶어요.
+1-11-03 | conocer | Todavía no conozco El Salvador. | 아직 엘살바도르에 가 본 적이 없어요.
+1-11-03 | lago | Hay lanchas en el lago cada media hora. | 호수에는 30분마다 보트가 있어요.
+1-11-03 | volcán | El volcán está activo. | 화산이 활동 중이에요.
+1-11-03 | playa | No nade solo en la playa. | 해변에서 혼자 수영하지 마세요.
+1-11-03 | foto | Le mando las fotos por WhatsApp. | 사진은 왓츠앱으로 보내 드릴게요.
+1-11-03 | guía | La guía nos espera en el hotel. | 가이드가 호텔에서 기다려요.
+1-12-01 | ¿nos vemos…? | ¿Nos vemos en la terminal? | 터미널에서 만날까요?
+1-12-01 | ¿a qué hora? | ¿A qué hora pasa el bus? | 버스는 몇 시에 와요?
+1-12-01 | ¿dónde? | ¿Dónde dejo mi mochila? | 배낭은 어디에 둬요?
+1-12-01 | está bien | Está bien, yo traigo el agua. | 좋아요, 물은 제가 가져올게요.
+1-12-01 | puntual | Mañana sea puntual, salimos a las seis. | 내일은 시간 지켜 주세요, 여섯 시에 떠나요.
+1-12-01 | esperar | Espéreme en la parada. | 정류장에서 기다려 주세요.
+1-12-02 | invitar | Me invitaron a almorzar el domingo. | 일요일 점심에 초대받았어요.
+1-12-02 | pase adelante | Pase adelante, la doctora la espera. | 들어오세요, 의사 선생님이 기다리세요.
+1-12-02 | siéntese | Siéntese aquí, ya viene el doctor. | 여기 앉으세요, 의사 선생님 곧 오세요.
+1-12-02 | está en su casa | Pase, María, está en su casa. | 들어와요, 마리아, 편히 있어요.
+1-12-02 | regalo | Este regalo es para los niños. | 이 선물은 아이들 거예요.
+1-12-02 | ¿se le ofrece algo? | ¿Se le ofrece algo más, señora? | 더 필요하신 거 있으세요, 아주머니?
+1-12-03 | no puedo | No puedo comer chile. | 고추는 못 먹어요.
+1-12-03 | lo siento | Lo siento, me equivoqué de número. | 미안해요, 전화를 잘못 걸었어요.
+1-12-03 | otro día | Hoy llueve, vamos otro día. | 오늘은 비가 오니까 다른 날 가요.
+1-12-03 | cambiar | ¿Puedo cambiar de cuarto? | 방을 바꿔도 돼요?
+1-12-03 | tal vez | Tal vez llueva en la tarde. | 오후에 비가 올지도 몰라요.
+1-12-03 | avisar | Hay que avisar al director. | 교장 선생님께 알려야 해요.
+1-12-04 | boda | La boda es en el salón comunal. | 결혼식은 마을 회관에서 해요.
+1-12-04 | felicidades | ¡Felicidades por su nuevo trabajo! | 새 직장 축하해요!
+1-12-04 | cumpleaños | ¿Cuándo es su cumpleaños? | 생일이 언제예요?
+1-12-04 | funeral | No pude ir al funeral. | 장례식에 못 갔어요.
+1-12-04 | mi sentido pésame | Doña Rosa, mi sentido pésame. | 로사 아주머니, 삼가 조의를 표해요.
+1-12-04 | quince años | Me invitaron a unos quince años. | 열다섯 살 생일잔치에 초대받았어요.
+1-13-01 | prohibido | Está prohibido nadar aquí. | 여기서는 수영이 금지예요.
+1-13-01 | fila | La fila para el baño es larga. | 화장실 줄이 길어요.
+1-13-01 | cuidado | Cuidado con los carros al cruzar. | 길 건널 때 차 조심하세요.
+1-13-01 | silencio | Silencio, el bebé está dormido. | 조용히 해요, 아기가 자고 있어요.
+1-13-01 | abierto | ¿La farmacia está abierta? | 약국 열었어요?
+1-13-01 | cerrado | El camino está cerrado por la lluvia. | 비 때문에 길이 막혔어요.
+1-13-02 | buen provecho | Buen provecho, Insu, ya me voy. | 맛있게 먹어요, 인수, 저는 이만 가요.
+1-13-02 | servirse | Sírvase más frijoles, por favor. | 콩 더 드세요.
+1-13-02 | muy rico | El caldo de res está muy rico. | 소고기 국물이 정말 맛있어요.
+1-13-02 | satisfecho | No, gracias, ya estoy satisfecha. | 아니요, 고마워요, 벌써 배불러요.
+1-13-02 | gracias por la comida | Gracias por la comida, todo estuvo delicioso. | 잘 먹었어요, 다 맛있었어요.
+1-13-02 | ¿le ayudo? | ¿Le ayudo con la maleta? | 여행 가방 들어 드릴까요?
+1-13-03 | Semana Santa | Durante Semana Santa los buses van llenos. | 성주간에는 버스가 꽉 차요.
+1-13-03 | alfombra | No pise la alfombra, por favor. | 꽃 카펫을 밟지 마세요.
+1-13-03 | Navidad | Paso la Navidad con mi familia anfitriona. | 성탄절은 홈스테이 가족과 보내요.
+1-13-03 | Año Nuevo | En Año Nuevo regreso a Corea. | 새해에 한국에 돌아가요.
+1-13-03 | feriado | El lunes es feriado, no hay clases. | 월요일은 공휴일이라 수업이 없어요.
+1-13-03 | independencia | Los niños desfilan el día de la independencia. | 아이들이 독립기념일에 행진해요.
+1-14-01 | maestro | La maestra me pidió ayuda con inglés. | 선생님이 영어를 도와 달라고 하셨어요.
+1-14-01 | alumno | Este alumno no tiene cuaderno. | 이 학생은 공책이 없어요.
+1-14-01 | clase | Hoy doy clase de dibujo. | 오늘은 제가 미술 수업을 해요.
+1-14-01 | escuchar | Escuchen bien la pregunta. | 질문을 잘 들어요.
+1-14-01 | repetir | ¿Puede repetir el número, por favor? | 번호를 다시 말해 주실래요?
+1-14-01 | levantar la mano | Hay que levantar la mano para hablar. | 말하려면 손을 들어야 해요.
+1-14-01 | muy bien | Muy bien, ahora escriban su nombre. | 잘했어요, 이제 이름을 쓰세요.
+1-14-02 | paciente | El paciente necesita descansar. | 환자는 쉬어야 해요.
+1-14-02 | ¿cómo se llama? | ¿Cómo se llama este pueblo? | 이 마을 이름이 뭐예요?
+1-14-02 | espere aquí | Espere aquí, ahorita vuelvo. | 여기서 기다리세요, 금방 올게요.
+1-14-02 | turno | ¿Ya es mi turno? | 이제 제 차례예요?
+1-14-02 | presión | Tengo la presión baja. | 혈압이 낮아요.
+1-14-02 | peso | El bebé tiene buen peso. | 아기 몸무게가 좋아요.
+1-14-02 | ¿qué le duele? | Señora, ¿qué le duele hoy? | 아주머니, 오늘은 어디가 아프세요?
+1-14-03 | ayudar | Quiero ayudar en la clínica. | 진료소에서 돕고 싶어요.
+1-14-03 | cargar | Voy a cargar las cajas al carro. | 상자를 차에 실을게요.
+1-14-03 | pintar | Los niños pintan un mural. | 아이들이 벽화를 그려요.
+1-14-03 | construir | Vamos a construir un baño para la escuela. | 학교에 화장실을 지을 거예요.
+1-14-03 | cemento | El cemento ya está seco. | 시멘트가 벌써 말랐어요.
+1-14-03 | herramienta | Lave las herramientas al terminar. | 일이 끝나면 연장을 씻으세요.
+1-14-03 | pala | La pala está junto a la puerta. | 삽은 문 옆에 있어요.
+1-14-04 | así | Ponga los ladrillos así. | 벽돌을 이렇게 놓으세요.
+1-14-04 | listo | ¿Ya están listos para salir? | 나갈 준비 됐어요?
+1-14-04 | despacio | Baje despacio, la escalera está mojada. | 천천히 내려가세요, 계단이 젖었어요.
+1-14-04 | descansar | Después del almuerzo descansamos. | 점심 먹고 쉬어요.
+1-14-04 | ¡vamos! | ¡Vamos, ya casi llegamos! | 힘내요, 거의 다 왔어요!
+1-14-04 | ¿qué sigue? | Ya pintamos la pared. ¿Qué sigue? | 벽 다 칠했어요. 다음은 뭐예요?
+1-14-05 | gracias por todo | Doña Rosa, gracias por todo. | 로사 아주머니, 다 고마워요.
+1-14-05 | extrañar | Extraño la comida coreana. | 한국 음식이 그리워요.
+1-14-05 | volver | ¿A qué hora vuelve el doctor? | 의사 선생님은 몇 시에 돌아오세요?
+1-14-05 | recuerdo | Esta foto es un recuerdo del viaje. | 이 사진은 여행 추억이에요.
+1-14-05 | cuídese | Cuídese en el viaje. | 여행 조심히 하세요.
+1-14-05 | adiós | Adiós, doña Rosa, hasta pronto. | 안녕히 계세요, 로사 아주머니, 곧 봬요.
+2-01-02 | sí · si | Sí, si usted quiere. | 네, 원하시면요.
+2-02-02 | güe · güi | La maestra bilingüe dibujó un pingüino. | 이중 언어 선생님이 펭귄을 그렸어요.
+3-01-01 | Estudio español. | Estudio español en una escuela de Xela. | 셸라에 있는 학원에서 스페인어를 공부해요.
+3-01-01 | Vivo en Guatemala. | Vivo en Guatemala con una familia. | 과테말라에서 한 가족과 살아요.
+3-01-02 | Es grande. | Mi cuarto es grande. | 제 방은 커요.
+3-01-02 | Estoy cansado. | Estoy cansada de tanto caminar. | 너무 많이 걸어서 피곤해요.
+3-01-02 | Está en la escuela. | Ana está en la escuela hasta las doce. | 아나는 열두 시까지 학교에 있어요.
+3-01-03 | No hay nada. | Ya no hay nada de pan. | 빵이 하나도 없어요.
+3-01-03 | No hay nadie. | Toqué la puerta, pero no hay nadie. | 문을 두드렸는데 아무도 없어요.
+3-01-03 | Nunca como carne. | Soy vegetariana, nunca como carne. | 저는 채식주의자라 고기를 절대 안 먹어요.
+3-01-04 | ¿Qué quiere? | ¿Qué quiere hacer el sábado? | 토요일에 뭐 하고 싶어요?
+3-01-04 | ¿verdad? | El bus para aquí, ¿verdad? | 버스가 여기 서죠?
+3-01-04 | ¿Puede…? | ¿Puede abrir la puerta, por favor? | 문 좀 열어 줄 수 있어요?
+3-02-01 | el niño | El niño necesita ver al doctor. | 그 남자아이는 의사를 만나야 해요.
+3-02-01 | la niña | La niña perdió su mochila. | 그 여자아이가 배낭을 잃어버렸어요.
+3-02-01 | los · las | Los platos y las tazas van aquí. | 접시와 컵은 여기에 둬요.
+3-02-01 | un · una | Un tamal y una soda, por favor. | 따말 하나랑 음료수 하나 주세요.
+3-02-03 | ya · todavía | Ya comí, pero todavía tengo hambre. | 벌써 먹었는데 아직 배고파요.
+3-02-04 | hay que + 원형 | Hay que usar casco en la obra. | 공사장에서는 안전모를 써야 해요.
+3-03-01 | la casa de María | La fiesta es en la casa de María. | 잔치는 마리아의 집에서 해요.
+3-03-01 | muy + 형용사 | El volcán es muy alto. | 화산이 아주 높아요.
+3-03-02 | tengo | Tengo una pregunta. | 질문이 하나 있어요.
+3-03-02 | tengo … años | Tengo veinticinco años. | 스물다섯 살이에요.
+3-03-03 | no + 명령 | No corra en el pasillo. | 복도에서 뛰지 마세요.
+3-03-03 | vamos a + 원형 | Vamos a tomar el bus de las ocho. | 여덟 시 버스를 타요.
+3-03-04 | y | Insu y Ana llegan mañana. | 인수와 아나는 내일 와요.
+3-03-04 | pero | El cuarto es pequeño, pero limpio. | 방은 작은데 깨끗해요.
+3-03-04 | porque | Llego tarde porque no pasó el bus. | 버스가 안 와서 늦어요.
+3-03-04 | entonces | No hay bus, entonces tomamos un tuk-tuk. | 버스가 없어서 툭툭을 타요.
+3-03-04 | si | Si tiene fiebre, vaya a la clínica. | 열이 나면 진료소에 가세요.
+3-03-04 | cuando | Cuando llegue el bus, me avisa. | 버스 오면 알려 주세요.
