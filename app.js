@@ -1150,7 +1150,7 @@ function drawMine(){const box=document.getElementById("mine");if(!box)return;
   box.innerHTML=/* v1.8.0 RYU: label on top, number below, unit small */`<div class="mn mn-st${st?" on":""}"><span class="ml">연속 학습</span><b><span class="fire" aria-hidden="true">🔥</span>${st}<em>일</em></b></div>`+
    `<div class="mn mn-pr"><span class="ml">내 진도</span><b>${pct}%<em>${n.toLocaleString()} / ${L.length.toLocaleString()} 묶음</em></b><div class="mbar"><i style="width:${bar}%"></i></div></div>`+
    `<div class="mn mn-td"><span class="ml">오늘 공부</span><b>${tl}<em>묶음${t.q?" · 퀴즈 "+t.q+"번":""}</em></b></div>`+
-   (nx?`<button class="mn mn-nx" type="button" data-mine="next" data-id="${nx}"><small>다음 새 묶음</small><span>${esc(bname(nx))}</span><i aria-hidden="true">→</i>${ele("think","nxele")}</button>`:"")+
+   (nx?`<button class="mn mn-nx" type="button" data-mine="next" data-id="${nx}"><small>NEXT</small><span>${esc(bname(nx))}</span><i aria-hidden="true">→</i>${ele("think","nxele")}</button>`:"")+
    ""}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-mine]");if(!t)return;e.stopPropagation();if(P.active)stopPlay();
   if(t.dataset.mine==="next"){goto(t.dataset.id);window.scrollTo({top:0})}
