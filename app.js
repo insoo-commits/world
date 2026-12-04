@@ -1432,5 +1432,8 @@ document.addEventListener("mouseleave",()=>set(null))})();
   function cardLine(){document.querySelectorAll(".cards").forEach(function(g){var hs=[].slice.call(g.querySelectorAll(".face .fr>.hcs"));if(!hs.length)return;
     hs.forEach(function(h){h.style.marginTop=""});var cs=g.querySelectorAll(".card");if(cs.length<2||cs[0].getBoundingClientRect().top!==cs[1].getBoundingClientRect().top)return;/* one column (phone): no alignment */var top=hs.map(function(h){var f=h.parentElement,r=f.getBoundingClientRect(),k=f.offsetHeight?r.height/f.offsetHeight:1;return (h.getBoundingClientRect().top-r.top)/(k||1)}),m=Math.max.apply(null,top);
     hs.forEach(function(h,i){h.style.marginTop=Math.max(0,m-top[i]).toFixed(1)+"px"})})}
-  fitBig=function(){fb.apply(this,arguments);cardLine()};
+  /* v1.70.2: card back starts below the ☆/speaker buttons */
+  function backPad(){document.querySelectorAll(".cards .card").forEach(function(c){var f=c.querySelector(".card-foot"),b=c.querySelector(".face>.bk");if(!f||!b)return;b.style.paddingTop="";
+    var r=b.getBoundingClientRect(),k=b.offsetHeight?r.height/b.offsetHeight:1,d=(f.getBoundingClientRect().bottom-r.top)/(k||1);if(d>0)b.style.paddingTop=(d+4).toFixed(1)+"px"})}
+  fitBig=function(){fb.apply(this,arguments);cardLine();backPad()};
 })();
