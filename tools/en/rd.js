@@ -30,44 +30,46 @@ const EXC = {shopping: "쇼핑", laptop: "랩톱", stopped: "스톱트", stop: "
   check: "첵", "check-in": "체킨", "check-out": "체카웃", "t-shirt": "티셔츠", "t-shirts": "티셔츠", "e-mail": "이메일", "re-": "리", tv: "티비", ac: "에이씨", "a/c": "에이씨",
   kpop: "케이팝", "k-pop": "케이팝", bts: "비티에스", "kimchi": "김치", bibimbap: "비빔밥", "uber": "우버", grab: "그랩", gcash: "지캐시", "m-pesa": "엠페사", mpesa: "엠페사",
   whatsapp: "왓츠앱", facebook: "페이스북", youtube: "유튜브", google: "구글", instagram: "인스타그램", "covid": "코비드", ors: "오아르에스", ngo: "엔지오", ngos: "엔지오스",
-  unicef: "유니세프", sms: "에스엠에스", wi: "와이", "x-ray": "엑쓰레이", eta: "이티에이", asap: "에이샙", diy: "디아이와이", fyi: "에프와이아이", mr: "미스터", mrs: "미시즈", ms: "미즈", dr: "닥터"};
+  unicef: "유니세프", sms: "에스엠에스", wi: "와이", "x-ray": "엑쓰레이", eta: "이티에이", asap: "에이샙", diy: "디아이와이", fyi: "에프와이아이", mr: "미스터", mrs: "미시즈", ms: "미즈", dr: "닥터", eat: "잍", big: "빅", bag: "백", bags: "백스", soup: "수프", bought: "봍", "aren't": "안트", accent: "액쎈트", africa: "아프리카", african: "아프리칸", ambulance: "앰뷸런스", american: "아메리칸", auto: "오토", autograph: "오토그래프", baggage: "배기지", bargaining: "바게닝", basketball: "배스킷볼", beautiful: "뷰리풀", beautifully: "뷰리풀리", blanket: "블랭킽", blankets: "블랭킷츠", bottled: "바를드", bottles: "바를즈", british: "브리티쉬", brownout: "브라운아웃", bucket: "버킽", cabbage: "캐비지", cancel: "캔쓸", canceled: "캔쓸드", cancelled: "캔쓸드", capital: "캐피를", careful: "케어풀", carefully: "케어풀리", casual: "캐주얼", caution: "코션", cement: "씨멘트", certainly: "써튼리", certificate: "써티피킽", china: "차이나", christmas: "크리스마스", clothes: "클로즈", clothesline: "클로즈라인", coconut: "코코넡", colombo: "콜롬보", comparing: "컴페어링", costs: "코스츠", cough: "코프", crayons: "크레이언즈", credit: "크레딭", cyclone: "싸이클론", damaged: "대미지드", dengue: "뎅기", dentist: "덴티스트", deposit: "디파짙", difficult: "디피컬트", drop: "드롭", chop: "촙", during: "듀링", educate: "에듀케이트", education: "에듀케이션", elevator: "엘리베이터", evacuate: "이배큐에이트", evacuated: "이배큐에이티드", evacuation: "이배큐에이션", exam: "이그잼", exit: "엑싵", extra: "엑스트라", family: "패밀리", fastened: "패쓴드", festival: "페스티벌", fighting: "파이팅", foreigner: "포리너", friday: "프라이데이", fridays: "프라이데이즈", gigabytes: "기가바이츠", gonna: "거나", happened: "해픈드", helmet: "헬멭", helpful: "헬프풀", helpless: "헬플리스", houses: "하우지즈", humid: "휴미드", ibuprofen: "아이뷰프로펜", immigration: "이미그레이션", interesting: "인터레스팅", interpreter: "인터프리터", introduce: "인트러듀스", introducing: "인트러듀씽", kindness: "카인드니스", karibu: "카리부", language: "랭귀지", lanka: "랑카", laptops: "랩톱스", listened: "리쓴드", listening: "리쓰닝", lodge: "롯지", luggage: "러기지", lusaka: "루사카", luzon: "루손", mama: "마마", manager: "매니저", mango: "망고", mangoes: "망고즈", medical: "메디컬", messenger: "메씬저", milliliters: "밀리리터즈", mindanao: "민다나오", mobile: "모바일", mombasa: "몸바사", monday: "먼데이", mosque: "모스크", mosquito: "머스키토", nationality: "내셔낼러티", nearest: "니어리스트", needful: "니드풀", notebook: "노트북", notebooks: "노트북스", occupation: "아큐페이션", occupied: "아큐파이드", onion: "어니언", onions: "어니언즈", orange: "오렌지", outlet: "아웃렡", papaya: "파파야", parents: "페어런츠", passengers: "패씬저즈", patel: "파텔", pencil: "펜쓸", philippine: "필리핀", pickpocket: "픽파킽", pickpockets: "픽파킷츠", pizza: "피자", plug: "플러그", pocket: "포켙", police: "폴리스", polite: "폴라이트", politely: "폴라이틀리", popular: "파퓰러", potato: "포테이토", prefer: "프리퍼", prescription: "프리스크립션", principal: "프린씨플", province: "프라빈스", quiet: "콰이어트", quieter: "콰이어터", quietly: "콰이엇리", raw: "로", really: "리얼리", receipt: "리씨트", reusable: "리유저블", reyes: "레예스", ribbon: "리본", robot: "로봍", safari: "싸파리", salamat: "살라맡", saturday: "쌔러데이", security: "씨큐리티", service: "써비스", signature: "씨그니처", sri: "스리", student: "스튜던트", students: "스튜던츠", suitcase: "쑤트케이스", supermarket: "슈퍼마켙", suva: "수바", tablet: "태블맅", tagalog: "타갈로그", takeaway: "테이크어웨이", tanzania: "탄자니아", temperature: "템퍼러처", terminal: "터미널", tomatoes: "터메이토즈", tonight: "투나이트", tmrw: "투마로", tuesday: "튜즈데이", tylenol: "타이레놀", umbrella: "엄브렐라", universal: "유니버설", university: "유니버써티", useful: "유스풀", useless: "유슬리스", usually: "유주얼리", vegetarian: "베지테리언", vegetarians: "베지테리언즈", victoria: "빅토리아", village: "빌리지", volunteering: "발런티어링", wallet: "월맅", wanna: "워너", wash: "워쉬", washing: "워싱", washroom: "워쉬룸", watch: "워치", watermelon: "워터멜론", wearing: "웨어링", wednesday: "웬즈데이", wheelbarrow: "윌배로", women: "위민", xerox: "제록스", yeah: "예", yourself: "유어쎌프", sunday: "썬데이", sundays: "썬데이즈", thursday: "써즈데이", outage: "아우티지", outages: "아우티지즈", festival: "페스티벌", travel: "트래블", traveling: "트래블링", local: "로컬", headache: "헤드에이크", withdraw: "위드로", withdrawal: "위드로얼"};
 const bad = new Set();
 const VO = {AA: ["ㅏ"], AE: ["ㅐ"], AH: ["ㅓ"], AO: ["ㅗ"], EH: ["ㅔ"], ER: ["ㅓ"], IH: ["ㅣ"], IY: ["ㅣ"], UH: ["ㅜ"], UW: ["ㅜ"],
   AY: ["ㅏ", "ㅣ"], AW: ["ㅏ", "ㅜ"], EY: ["ㅔ", "ㅣ"], OW: ["ㅗ"], OY: ["ㅗ", "ㅣ"], UX: ["ㅡ"], UX2: ["ㅓ"]};
 const YV = {"ㅏ": "ㅑ", "ㅓ": "ㅕ", "ㅗ": "ㅛ", "ㅜ": "ㅠ", "ㅔ": "ㅖ", "ㅐ": "ㅒ", "ㅣ": "ㅣ"};
 const WV = {"ㅏ": "ㅘ", "ㅓ": "ㅝ", "ㅗ": "ㅝ", "ㅜ": "ㅜ", "ㅔ": "ㅞ", "ㅐ": "ㅙ", "ㅣ": "ㅟ"};
 const ON = {B: "ㅂ", CH: "ㅊ", D: "ㄷ", DH: "ㄷ", F: "ㅍ", G: "ㄱ", HH: "ㅎ", JH: "ㅈ", K: "ㅋ", L: "ㄹ", M: "ㅁ", N: "ㄴ", NG: "ㅇ", P: "ㅍ", R: "ㄹ", S: "ㅆ", SH: "ㅅ", T: "ㅌ", TH: "ㅆ", V: "ㅂ", Z: "ㅈ", ZH: "ㅈ", Y: "ㅇ", W: "ㅇ", FL: "ㄹ"};
-const ALONE = {SH: "시", CH: "치", JH: "지", ZH: "지", Y: "이", W: "우", TH: "스"};
+const ALONE = {SH: "쉬", CH: "치", JH: "지", ZH: "지", Y: "이", W: "우", TH: "스"};
 const BARE = {S: "ㅅ", FL: "ㅌ"};   /* s or flap t with no vowel after it */
-/* RYU 2026-12-05: the reading Koreans commonly use for the real (American) sound.
-   After a plain vowel t k g p b close the syllable (eat 잍, sick 씩, big 빅, sleep 슬립; t before another consonant ㅅ: football 풋볼);
-   after a two-part vowel (ai au ei oi ou) they get 으 (night 나이트, make 메이크, hope 호프); d always 드 (need 니드, food 푸드; good 굳 in EXC);
-   s before a vowel ㅆ (sick 씩, see 씨), but s + p t k stays plain (start 스타트, stop 스탑);
-   weak 어 before a final n or l = 으 (taken 테이큰, open 오픈, travel 트래블); er before a vowel = 어 + ㄹ (hurry 허리);
-   or at the end = 오어 (more 모어, door 도어); t between a vowel (or r) and an unstressed vowel = American flap ㄹ (water 워러, better 베러);
-   t d not after r (word 워드, heart 하트; sharp 샵 park 팍 keep p k). */
+/* RYU 2026-12-05: the reading Koreans commonly use for the real (American) sound (v1.75.2 review of every word).
+   p b k close the syllable after a plain vowel (sick 씩, sleep 슬립, cup 컵); t only after a short vowel (hot 핱; eat 잍 in EXC; meet 미트);
+   never after r or ai/ei/oi/ou/aw (dark 다크, work 워크, night 나이트, make 메이크, walk 워크); g never (dog 도그, egg 에그; big bag in EXC); d always 드 (need 니드);
+   s before a vowel ㅆ (sick 씩), s + p t k plain (start 스타트); sh + i = 쉬 (she 쉬, fish 피쉬); th + r = 쓰 (three 쓰리);
+   weak 어 before a final n/l = 으 (taken 테이큰, apple 애플); -es -ed = 이 (classes 클래씨즈, included 인클루디드); er + vowel = 어 + ㄹ (hurry 허리);
+   or at the end = 오어 (more 모어); ow + 어 = 워 (power 파워, towel 타월); flap t only after a stressed short vowel (water 워러, better 베러; meeting 미팅, party 파티). */
 const DIPH = new Set(["AY", "AW", "EY", "OY", "OW"]);
 const isV = p => !!(p && VO[p]);
 function syl(ph0){
-  /* ph0 with stress digits; mark flap t */
-  const ph = ph0.map((x, i) => {
-    const b = x.replace(/\d/g, "");
-    if (b === "T" && i > 0 && i < ph0.length - 1){
-      const pv = ph0[i - 1].replace(/\d/g, ""), nx = ph0[i + 1];
-      if ((isV(pv) || pv === "R") && /0$/.test(nx) && isV(nx.replace(/\d/g, ""))) return "FL";
-    }
-    return b;
-  });
-  /* er + vowel → 어 + r (hurry 허리); weak 어 before a final n or l → 으 (taken 테이큰, travel 트래블); or at the end → 오어 (more 모어) */
-  for (let i = ph.length - 2; i >= 0; i--) if (ph[i] === "ER" && isV(ph[i + 1])) ph.splice(i, 1, "AH", "R");
-  /* only at the end of a word (+ plural s): taken 테이큰, apple 애플, opens 오픈즈 — not accident, conductor, national */
-  for (let i = 1; i < ph.length - 1; i++){
-    const end = i + 2 === ph.length || (i + 3 === ph.length && ph[i + 2] === "Z");
-    if (ph0[i] !== "AH0" || !end) continue;
-    if (ph[i + 1] === "N" && ["K", "G", "T", "D", "P", "B", "V", "F", "S", "Z", "TH", "DH"].includes(ph[i - 1])) ph[i] = "UX";
-    if (ph[i + 1] === "L" && ["P", "B", "T", "D", "K", "G", "V"].includes(ph[i - 1])) ph[i] = "UX";
+  /* phonemes with stress (0 1 2 on vowels) */
+  let P = ph0.map(x => ({p: x.replace(/\d/g, ""), s: (x.match(/\d/) || [""])[0]}));
+  /* er + vowel → 어 + r (hurry 허리) */
+  for (let i = P.length - 2; i >= 0; i--) if (P[i].p === "ER" && isV(P[i + 1].p)) P.splice(i, 1, {p: "AH", s: P[i].s}, {p: "R", s: ""});
+  const n = P.length, at = i => (P[i] || {}).p;
+  /* American flap: t after a stressed short vowel, before an unstressed vowel (water 워러, better 베러, city 씨리) — not after r, ai/ei/ou, ee/oo (party 파티, title 타이틀, meeting 미팅) */
+  for (let i = 1; i < n - 1; i++)
+    if (P[i].p === "T" && ["AE", "EH", "IH", "AH", "UH", "AA", "AO"].includes(at(i - 1)) && /[12]/.test(P[i - 1].s) && isV(at(i + 1)) && P[i + 1].s === "0") P[i].p = "FL";
+  for (let i = 1; i < n - 1; i++){
+    const end = i + 2 === n || (i + 3 === n && ["Z", "D"].includes(at(i + 2)));
+    if (!end || !(P[i].s === "0" && (P[i].p === "AH" || P[i].p === "IH"))) continue;
+    /* weak 어 before a final n or l → 으 (taken 테이큰, open 오픈, apple 애플) */
+    const nl = i + 2 === n || at(i + 2) === "Z";
+    if (nl && P[i].p === "AH" && at(i + 1) === "N" && ["K", "G", "T", "D", "P", "B", "V", "F", "S", "Z", "TH", "DH"].includes(at(i - 1))) P[i].p = "UX";
+    if (nl && P[i].p === "AH" && at(i + 1) === "L" && ["P", "B", "T", "D", "K", "G"].includes(at(i - 1))) P[i].p = "UX";
+    /* -es, -ed: 이 (classes 클래씨즈, included 인클루디드) */
+    if (i + 2 === n && at(i + 1) === "Z" && ["S", "Z", "SH", "ZH", "CH", "JH"].includes(at(i - 1))) P[i].p = "IY";
+    if (i + 2 === n && at(i + 1) === "D" && ["T", "D"].includes(at(i - 1))) P[i].p = "IY";
   }
-  for (let i = 1; i < ph.length; i++) if (ph[i] === "R" && ph[i - 1] === "AO" && (i + 1 === ph.length || (i + 2 === ph.length && ["Z", "S", "D"].includes(ph[i + 1])))) ph[i] = "UX2";
+  /* or at the end → 오어 (more 모어, doors 도어즈) */
+  for (let i = 1; i < n; i++) if (at(i) === "R" && at(i - 1) === "AO" && (i + 1 === n || (i + 2 === n && ["Z", "S", "D"].includes(at(i + 1))))) P[i].p = "UX2";
+  const ph = P.map(x => x.p);
   const out = [];   /* {l, m, t, v: phoneme of the vowel} */
   const last = () => out[out.length - 1];
   let afterR = false;
@@ -81,6 +83,8 @@ function syl(ph0){
     if (c === "R" && out.length && !isV(n1) && !(n1 === "Y" || n1 === "W")){
       const p = last(); if (!p.t && !["AA", "AO", "ER", "AH", "OW"].includes((p.v || "").replace("2", ""))) out.push({l: "ㅇ", m: "ㅓ", t: ""}); afterR = true; i++; continue;
     }
+    if (c === "NG" && isV(n1)){ const p = last(); if (p && p.v && !p.t) p.t = "ㅇ"; out.push({l: "ㅇ", m: VO[n1][0], t: "", v: n1}); for (const x of VO[n1].slice(1)) out.push({l: "ㅇ", m: x, t: "", v: n1 + "2"}); afterR = false; i += 2; continue; }   /* singing 씽잉 */
+    if (c === "TH" && n1 === "R"){ out.push({raw: "쓰"}); i++; continue; }   /* three 쓰리 */
     /* consonant (+ glide) + vowel */
     let g = null, j = i + 1;
     if ((n1 === "Y" || (n1 === "W" && (c === "K" || c === "G" || c === "HH"))) && isV(n2) && c !== "Y" && c !== "W"){ g = n1; j = i + 2; }
@@ -88,6 +92,7 @@ function syl(ph0){
       const vs = VO[ph[j]]; let m = vs[0];
       const glide = g || (c === "Y" ? "Y" : c === "W" ? "W" : (c === "SH" ? "Y" : null));
       if (glide === "Y") m = YV[m] || m; else if (glide === "W") m = WV[m] || m;
+      if ((c === "SH" || c === "ZH") && m === "ㅣ") m = "ㅟ";   /* she 쉬, shrimp 쉬림프 */
       if (c === "L"){ const p = last(); if (p && !p.t && p.l !== undefined) p.t = "ㄹ"; }
       const l = ON[c];
       out.push({l, m, t: "", v: ph[j]}); for (const x of vs.slice(1)) out.push({l: "ㅇ", m: x, t: "", v: ph[j] + "2"});
@@ -102,21 +107,24 @@ function syl(ph0){
       if (c === "N"){ p.t = "ㄴ"; i++; continue; }
       if (c === "NG"){ p.t = "ㅇ"; i++; continue; }
       if (c === "L"){ p.t = "ㄹ"; i++; continue; }
-      const two = DIPH.has((p.v || "").replace("2", ""));
-      if (!two && n1 !== "L" && n1 !== "R"){
-        if (c === "P" || c === "B"){ p.t = "ㅂ"; i++; continue; }
-        if (c === "K" || c === "G"){ p.t = "ㄱ"; i++; continue; }
-      }
+      /* stops close the syllable only after a plain vowel, never after r (dark 다크, work 워크) or ai/ei/oi/ou/aw (make 메이크, walk 워크);
+         g never (dog 도그, egg 에그, signal 씨그널); a final t only after a short vowel (eat 잍 in EXC; meet 미트, street 스트리트) */
+      const pv = (p.v || "").replace("2", ""), two = DIPH.has(pv) || pv === "AO";
       if (!afterR && n1 !== "L" && n1 !== "R"){
-        if (c === "T" && n1){ p.t = "ㅅ"; i++; continue; }   /* t before another consonant: football 풋볼, outside 아웃싸이드 */
-        if (c === "T" && !two){ p.t = "ㅌ"; i++; continue; }
+        if (c === "T" && n1 && !isV(n1)){ p.t = "ㅅ"; i++; continue; }   /* t before another consonant: football 풋볼, outside 아웃싸이드 */
+        if (!two){
+          if (c === "P" || c === "B"){ p.t = "ㅂ"; i++; continue; }
+          if (c === "K"){ p.t = "ㄱ"; i++; continue; }
+          if (c === "T" && pv !== "IY" && pv !== "UW"){ p.t = "ㅌ"; i++; continue; }
+        }
       }
     }
     afterR = false;
     if (ALONE[c]){ out.push({raw: ALONE[c]}); i++; continue; }
     out.push({l: BARE[c] || ON[c] || "ㅇ", m: "ㅡ", t: ""}); i++;
   }
-  return out.map(x => x.raw !== undefined ? x.raw : blk(x.l, x.m, x.t)).join("");
+  /* power 파워, towel 타월, shower 샤워: the ow sound runs into a weak 어 */
+  return out.map(x => x.raw !== undefined ? x.raw : blk(x.l, x.m, x.t)).join("").replace(/우어/g, "워").replace(/우얼/g, "월");
 }
 const cmu = w => syl(CMU[w].split(" "));
 function word(w0){
