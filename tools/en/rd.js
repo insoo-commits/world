@@ -12,7 +12,7 @@ const fs = require("fs"), path = require("path");
 const CMU = JSON.parse(fs.readFileSync(path.join(__dirname, "cmu.json"), "utf8"));
 const L = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ", M = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ", T = " ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ";
 const blk = (l, m, t) => String.fromCharCode(0xAC00 + (L.indexOf(l) * 21 + M.indexOf(m)) * 28 + (t ? T.indexOf(t) : 0));
-const EXC = {live: "리브", read: "리드", close: "클로즈", use: "유즈", minute: "미닡", minutes: "미닛츠", because: "비코즈", goodbye: "굳바이", "good-bye": "굳바이", was: "워즈", does: "다즈", half: "하프", excuse: "익스큐즈", out: "아웃", about: "어바웃", good: "굳", "doesn't": "다즌트", people: "피플", kilometer: "킬로미터", kilometers: "킬로미터즈", visa: "비자", on: "안",
+const EXC = {shopping: "쇼핑", laptop: "랩톱", stopped: "스톱트", stop: "스톱", stops: "스톱스", "bus stop": "버스 스톱", shop: "숍", shops: "숍스", top: "톱", live: "리브", read: "리드", close: "클로즈", use: "유즈", minute: "미닡", minutes: "미닛츠", because: "비코즈", goodbye: "굳바이", "good-bye": "굳바이", was: "워즈", does: "다즈", half: "하프", excuse: "익스큐즈", out: "아웃", about: "어바웃", good: "굳", "doesn't": "다즌트", people: "피플", kilometer: "킬로미터", kilometers: "킬로미터즈", visa: "비자", on: "안",
   today: "투데이", tomorrow: "투마로", together: "투게더", tonight: "투나잇", kitchen: "키친", message: "메시지", messages: "메시지즈", dishes: "디시즈",
   coffees: "커피즈", bags: "백스", but: "벝", what: "왙", "didn't": "디든트", "isn't": "이즌트", "wasn't": "워즌트", "won't": "원트", about_: "", ugali: "우갈리", busan: "부산", clothesline: "클로우즈라인", adobo: "아도보", ochieng: "오치엥", thx: "땡스", pls: "플리즈", btw: "바이 더 웨이", tmrw: "투모로", moresby: "모어즈비",
   taglish: "태글리시", hinglish: "힝글리시", pidgin: "피진", taka: "타카", kina: "키나", cedi: "세디", kwacha: "콰차", lakh: "락", crore: "크로어", visayas: "비사야스",
@@ -24,7 +24,7 @@ const EXC = {live: "리브", read: "리드", close: "클로즈", use: "유즈", 
   sim: "씸", app: "앱", apps: "앱스", email: "이메일", online: "온라인", wifi_: "", id: "아이디", pm: "피엠", am: "에이엠", "a.m": "에이엠", "p.m": "피엠",
   passport: "패스포트", "o'clock": "어클락", "it's": "잇츠", "that's": "댓츠", "what's": "왓츠", "let's": "렛츠", "there's": "데어즈", "here's": "히어즈",
   cr: "씨아르", comfort: "컴퍼트", ma: "맘", "ma'am": "맴", toilet: "토일렡", hi: "하이", bye: "바이", thanks: "땡스", thank: "땡크", everyone: "에브리원", to: "투", the: "더",
-  a: "어", an: "언", of: "어브", and: "앤드", or: "오어", for: "퍼", your: "유어", you: "유", "you're": "유어", are: "아", our: "아워", hour: "아워", hours: "아워즈",
+  a: "어", an: "언", of: "오브", and: "앤드", or: "오어", for: "퍼", your: "유어", you: "유", "you're": "유어", are: "아", our: "아워", hour: "아워", hours: "아워즈",
   water: "워러", bottle: "바를", little: "리를", better: "베러", later: "레이러", ticket: "티켙", tickets: "티켓츠", pocket: "파켙", market: "마켙", basket: "배스켙",
   medicine: "메디슨", hospital: "하스피를", doctor: "닥터", clinic: "클리닉", taxi: "택씨", bus: "버스", hotel: "호텔", menu: "메뉴", restaurant: "레스토랑", cafe: "카페",
   check: "첵", "check-in": "체킨", "check-out": "체카웃", "t-shirt": "티셔츠", "t-shirts": "티셔츠", "e-mail": "이메일", "re-": "리", tv: "티비", ac: "에이씨", "a/c": "에이씨",
