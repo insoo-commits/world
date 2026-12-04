@@ -656,7 +656,7 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 
 /* v1.50.0 band A (RYU 2026-12-03): band joins the photo — frosted glass in the language's deep colour, white text, no lines */
 #intro .tband{box-shadow:none!important}
-#intro .tband::before{display:none!important}
+#intro .tband::before{display:none}
 #intro .tband .brand,#intro .tband .brand *{color:#fff!important}
 #intro .tband .brand span{opacity:.78}
 #intro .tband .lpill{color:#fff;border-color:rgba(255,255,255,.45)}
