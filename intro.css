@@ -697,7 +697,7 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro :is(.lrow,.mt,.seg button,.opts button,.fz button,.rate button,.cnt button):not(.on):not([aria-checked="true"]):not([aria-pressed="true"]):not(:disabled):hover{background-color:color-mix(in srgb,var(--blue) 10%,var(--ms,#fff))!important;border-color:color-mix(in srgb,var(--blue) 50%,transparent)!important;transition:background-color .12s,border-color .12s}
 #intro .mt:not(.on):hover{box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 40%,transparent)!important}
 #intro :is(.btn.ghost,.lpill,.langpill,.vbtn):hover{background-color:rgba(255,255,255,.3)!important;border-color:#fff!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 40%,rgba(255,255,255,.7))!important}
-/* v1.62.1 RYU 2026-12-04: the device tabs (Chrome · Edge / Mac Safari, iPad / Android) and 복사 too; tabs sit on a light or a dark box, so the ring follows the text colour */
+/* v1.63.1 RYU 2026-12-04: the device tabs (Chrome · Edge / Mac Safari, iPad / Android) and 복사 too; tabs sit on a light or a dark box, so the ring follows the text colour */
 #intro .otabs button:not(.on):hover{background-color:color-mix(in srgb,currentColor 14%,transparent)!important;border-color:currentColor!important}
 #intro :is(.seg,.opts,.fz,.rate,.cnt,.sw) button.on:hover,#intro .lrow.on:hover,#intro button.sw.on:hover{outline:2px solid color-mix(in srgb,var(--blue) 45%,transparent);outline-offset:2px}
 #intro .otabs button.on:hover{box-shadow:0 0 0 2px color-mix(in srgb,currentColor 35%,transparent)}
