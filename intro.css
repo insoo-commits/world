@@ -701,3 +701,16 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro a[href]:not(.go):not(.btn):hover,#intro .nav .nm a:hover{text-decoration:underline;text-underline-offset:3px}
 #intro input[type=range]:hover{filter:brightness(1.1)}
 }
+/* v1.62.0 (RYU 2026-12-04, = JeyCampus v1.87.0, chose B): PC language intro only (not the world screen).
+   The photo stops part-way down the language card (intro.js heroCut sets --cut), the page colour runs on below, so both cards sit on the edge.
+   The list stays in 2 columns (13 languages in 1 column would make both cards very tall). */
+html #intro.m.D:not(.w) .hero.cut{background:var(--mb)}
+#intro.D:not(.w) .hero.cut>img.bg,#intro.D:not(.w) .hero.cut::after{bottom:auto;height:var(--cut)}
+#intro.D:not(.w) .hero.cut .cta .btn.ghost{background:var(--tint);color:var(--blue);border:1px solid var(--ml);text-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+#intro.D:not(.w) .hero.cut .copy>.langs,#intro.D:not(.w) .hero.cut .pass{box-shadow:0 14px 34px rgba(40,20,5,.16)}
+#intro.D:not(.w) .hero.cut .glow1,#intro.D:not(.w) .hero.cut .glow2{display:none}
+/* narrow PC window: the start and install buttons go to two rows when they do not fit side by side (= JeyCampus v1.87.2) */
+#intro.D:not(.w) .hgrid>.copy>.cta{display:flex;flex-wrap:wrap;gap:12px}
+#intro.D:not(.w) .hgrid>.copy>.cta>.btn{white-space:normal;text-align:center}
+#intro.D:not(.w) .hgrid>.copy>.cta>.ghost{flex:1 0 auto}
+#intro.D:not(.w) .hgrid>.copy>.cta>.btn:not(.ghost){flex:999 1 auto}
