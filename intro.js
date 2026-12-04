@@ -294,8 +294,15 @@ function render(){
   { let c = ""; try { c = !WORLD && window.SWL && SWL.get(SWL.cur) && SWL.get(SWL.cur).c || ""; } catch (e) {} if (c) box.style.setProperty("--tbc", c); else box.style.removeProperty("--tbc"); }   // band line colour (v1.49.0)
   box.innerHTML = '<div class="wrapin">' + (WORLD ? (d === "phone" ? wPhone() : d === "pad" ? wPad() : wPc()) : (d === "phone" ? phone() : d === "pad" ? pad() : pc())) + "</div>";
   box.scrollTop = d === curDev ? y : 0; curDev = d;
-  mirrorDl(); sampleFit();
+  mirrorDl(); sampleFit(); heroCut(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(heroCut);
 }
+/* v1.62.0 (RYU 2026-12-04, = JeyCampus v1.87.0): on PC the top photo stops a little below the top of the language list; the page colour
+   runs on below, so the language card and the pass sit on the photo's edge. Offsets are layout px (the html zoom does not change them). */
+function heroCut(){ if (!box) return; const h = box.querySelector(".hero"), L = box.querySelector(".copy>.langs .llist");
+  if (!h || !L || WORLD || !box.classList.contains("D")){ if (h) h.classList.remove("cut"); return; }
+  let y = 0, e = L; while (e && e !== h){ y += e.offsetTop; e = e.offsetParent; }
+  if (e !== h){ h.classList.remove("cut"); return; }
+  h.style.setProperty("--cut", Math.round(y + 50) + "px"); h.classList.add("cut"); }
 function toLangs(){ const c = box && box.querySelector("#ilangs"); if (c) c.scrollIntoView({block: "center"}); }
 /* RYU 2026-11-29: Safari 26 blurs the top edge once the page under the intro is scrolled (back from the main page the intro
    had a blurred top, the first one not): the page goes to its top while the intro is open and back to where it was on close */
@@ -342,7 +349,7 @@ function close(){
   try { dispatchEvent(new Event("scroll")); requestAnimationFrame(() => dispatchEvent(new Event("scroll"))); } catch (e) {}
 }
 let rT = 0;
-window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { if (box && devOf() !== curDev) render(); else sampleFit(); }, 150); });
+window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { if (box && devOf() !== curDev) render(); else { sampleFit(); heroCut(); } }, 150); });
 if (window.matchMedia) { const mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", () => { if (box && theme() === "auto") render(); }); }
 
 function setRep(v){ REP = +v; store.set(LK+"rep", REP); const e = document.getElementById("repSel"); if (e) e.value = String(REP); try { showPlayer(); } catch (x) {} }
