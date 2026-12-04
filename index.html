@@ -2192,6 +2192,87 @@ html body #app#app#app .nextrow .nextbun,html body #app#app#app .nextrow .nextbu
 html body #app#app#app .nextrow .nextbun.prevbun{grid-template-columns:var(--nb-c) minmax(0,1fr)}
 html body #app#app#app .nextrow .nextbun>.nba{width:var(--nb-c)!important;height:var(--nb-c)!important;font-size:calc(var(--nb-c) * .56)!important}
 html body #app#app#app .nextrow .nextbun>.nbn{font-size:calc(var(--ts-ui) / var(--tzn))!important}
+</style><style>/* v1.69.0 lesson polish (RYU 2026-12-04, owner-approved #6 #8 #9 #10, app pages only — the intro has its own sheet)
+   #6  a filled circle means "selected": the NEXT tile arrow and the 이전/다음 묶음 arrows are outlines (accent line + accent glyph), hover = light fill
+   #8  three corner sizes in CSS px: --r-s 8 (photos, table cells, list items, small chips), --r-c 14 (cards, boxes, sheets, popovers), --r-p 999 (pills, bars).
+       50% circles, 0 and the one-side shapes (sticky/word-card tabs, the dialogue card's first/last rows) stay, on the card size
+   #10 two shadow levels: flat for everything in the page flow; --sh-lift for what floats (bottom bar, sticky band, lists, dial, toasts, scroll arrows).
+       rings (playing, focus) and inset lines stay; pictures get a hairline instead of a shadow so a white flag keeps its edge
+   #9  help, country, main tiles, search, word cards, header: sizes on the v1.68.1 scale (--ts-*), the lesson body rules above are untouched */
+html{--tzh:1}
+:root{--r-s:8px;--r-c:14px;--r-p:999px;--sh-lift:0 6px 20px rgba(0,0,0,.08),0 1px 3px rgba(0,0,0,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sh-lift:0 6px 20px rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{--sh-lift:0 6px 20px rgba(0,0,0,.45)}
+/* the header, search, my-study tiles and the menu box have their own zoom on a mouse screen (1/1.12, PC 1.1/1.3): --tzh is the zoom they end up at */
+@media (hover:hover) and (pointer:fine){html{--tzh:calc(1/1.12)}}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){html{--tzh:1.1}}
+
+/* #6 outline arrows */
+html body #app#app#app .nextrow .nextbun>.nba,html body #app#app#app .mine .mn-nx>i{background:transparent!important;border:1.5px solid var(--accent)!important;color:var(--accent)!important;box-sizing:border-box!important;transition:background-color .15s}
+html body #app#app#app .nextrow .nextbun:hover>.nba,html body #app#app#app .mine .mn-nx:hover>i{background:var(--accent-soft)!important}
+
+/* #8 corners — cards */
+html body #app#app#app header,html body #app#app#app .menubox,html body #app#app#app .sheet,html body #app#app#app #mine .mn,html body #app#app#app header .search input,
+html body #app#app#app .entry,html body #app#app#app .qz-card,html body #app#app#app .box,html body #app#app#app .box.rel,html body #app#app#app .lh,
+html body #app#app#app .dlg.smb>.line.cl,html body #app#app#app .pair .line.cl,html body #app#app#app .qzb .qa,html body #app#app#app .opt,html body #app#app#app .qw,
+html body #app#app#app .cards .card,html body #app#app#app .info .card,html body #app#app#app .info .two>div,html body #app#app#app .info .phr,html body #app#app#app .info .terms,html body #app#app#app .info .warn,
+html body #app#app#app .info.hdeco .hhd,html body #app#app#app .info.hdeco .hc,html body #app#app#app .info.hdeco .hbox,html body #app#app#app .info.hdeco .hlead,html body #app#app#app .info figure.poster img,html body #app#app#app .info .elerow figure,html body #app#app#app .info figure.shot,
+html body #app#app#app .nextrow .nextbun,html body #app#app#app .nextrow .nextbun.prevbun,html body #app#app#app .lh #band .bandpic,html body #app#app#app .lh #band .bandpic svg,html body #app#app#app .band .bandpic,html body #app#app#app .bandpic svg,
+html body .ddl,html body .ddl.ddj,html body .ddl.dial{border-radius:var(--r-c)!important}
+/* one-side and top-only shapes keep their open side, on the card size */
+html body #app#app#app :is(#groups,#stickG) .group{border-radius:var(--r-c) var(--r-c) 0 0!important}
+html body #app#app#app .dlg:not(.smb)>.sechd+.line.cl,html body #app#app#app .dlg:not(.smb)>.line.cl:first-child{border-radius:var(--r-c) var(--r-c) 0 0!important}
+html body #app#app#app .dlg:not(.smb)>.line.cl:last-child{border-radius:0 0 var(--r-c) var(--r-c)!important}
+html body #app#app#app .dlg:not(.smb)>.sechd+.line.cl:last-child{border-radius:var(--r-c)!important}
+html body #app#app#app .lh #band .brow.bh .bh-pick{border-radius:var(--r-c) 0 0 var(--r-c)!important}
+html body #app#app#app .info table.facts th{border-radius:var(--r-s) 0 0 var(--r-s)!important}
+html body #app#app#app .info table.facts td:last-child{border-radius:0 var(--r-s) var(--r-s) 0!important}
+/* small */
+html body #app#app#app .info figure svg.flag,html body #app#app#app .info figure img:not(.hl-l),html body #app#app#app .info .gal figure img,html body #app#app#app .info figure.shot img,html body #app#app#app .info .note,html body #app#app#app .info .clr i,
+html body #app#app#app header .stats,html body #app#app#app header .eyebrow .logo,html body #app#app#app .box.rel .rjump,html body #app#app#app .lh #band .bandtxt .box,html body #app#app#app .sinfo .si-c,html body #app#app#app .qz-s .blank,
+html body #app#app#app .nt.chips .ni,html body #app#app#app #band .bch .ni,html body #app#app#app .lh #band .bh-no,html body #app#app#app .card .swatch,html body #app#app#app .svtext,
+html body .ddl.ddj button,html body .ddl button,html body .dial .dwin{border-radius:var(--r-s)!important}
+html body #app#app#app .info figure.poster img{border-radius:var(--r-c)!important}
+/* pills: segmented control, bars, small chips */
+html body #app#app#app .qz-bar i,html body #app#app#app .qz-bar.cont,html body #app#app#app .mine .mn-pr .mbar,html body #app#app#app .mine .mn-pr .mbar i,html body #app#app#app .mbar,html body #app#app#app .mbar i,
+html body #app#app#app .sprog,html body #app#app#app .sprog::after,html body #app#app#app .bar,html body #app#app#app .groups .glide::after,html body #app#app#app .cards .face .hc,html body #app#app#app .info h3::before{border-radius:var(--r-p)!important}
+
+/* #10 shadows — flat in the flow */
+html body #app#app#app header,html body #app#app#app .menubox,html body #app#app#app .sheet,html body #app#app#app #mine .mn,html body #app#app#app header .search input,html body #app#app#app header .stats,
+html body #app#app#app .lh,html body #app#app#app .lh #band .bandpic,html body #app#app#app .band .bandpic,html body #app#app#app .band .bigsel,html body #app#app#app #bsel,
+html body #app#app#app .entry,html body #app#app#app .pairs,html body #app#app#app .dlg,html body #app#app#app .sub,html body #app#app#app .sub:hover,
+html body #app#app#app .controls .seg button,html body #app#app#app .lh #controls>.seg button[aria-pressed],html body #app#app#app .lh #controls>.seg button[aria-pressed]:hover,
+html body #app#app#app .info.hdeco .hc,html body #app#app#app .info.hdeco .hbox{box-shadow:none!important}
+html body #app#app#app .mine .mn-nx{box-shadow:none!important}
+/* pictures: a hairline, not a shadow */
+html body #app#app#app .info figure svg.flag,html body #app#app#app .info figure img,html body #app#app#app .info figure.poster img,html body #app#app#app .info figure.shot img{box-shadow:0 0 0 1px var(--line)!important}
+/* dark: the sheet and menu box drew their edge with the shadow — keep that edge as a border */
+html body #app#app#app .menubox,html body #app#app#app .sheet{outline:1px solid transparent}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body #app#app#app .menubox,:root:not([data-theme="light"]) body #app#app#app .sheet{box-shadow:0 0 0 1px var(--line)!important}}
+:root[data-theme="dark"] body #app#app#app .menubox,:root[data-theme="dark"] body #app#app#app .sheet{box-shadow:0 0 0 1px var(--line)!important}
+/* floating */
+html body #dock#dock .dkbar,html #app#app #stick#stick,html body #app#app .hsb,html body .ddl,html body .ddl.ddj,html body .ddl.dial,html body #audwait,html body .player{box-shadow:var(--sh-lift)!important}
+html.tab body #app#app #stick#stick{box-shadow:var(--sh-lift)!important}
+
+/* #9 type scale on the other app pages */
+html body #app#app#app .info,html body #app#app#app .info h3,html body #app#app#app .info h3.more,html body #app#app#app .info:not(.hdeco) .card h4,html body #app#app#app .info .card h4,html body #app#app#app .info .phr .ph-t,html body #app#app#app .info .terms .lo,
+html body #app#app#app .info.hdeco .hlead,html body #app#app#app .info.hdeco .hct,html body #app#app#app .info.hdeco .hbox>h3,html body #app#app#app .info.hdeco .hhd .sub2,
+html body #app#app#app .pair .vs{font-size:calc(var(--ts-ui) / var(--tzn))!important}
+html body #app#app#app .info .phr>div:not(.ph-t)>.lo,html body #app#app#app .cards .face .hint.hm,html body #app#app#app .hit .w{font-size:calc(var(--ts-body) / var(--tzn))!important}
+html body #app#app#app .info h2,html body #app#app#app .info.hdeco .hhd h2,html body #app#app#app .band h2{font-size:calc(var(--ts-ttl) / var(--tzn))!important}
+html body #app#app#app .info .facts,html body #app#app#app .info table.facts th,html body #app#app#app .info table.facts td,html body #app#app#app .info .phr>div:not(.ph-t)>.r,html body #app#app#app .info .phr>div:not(.ph-t)>.m,
+html body #app#app#app .info .note,html body #app#app#app .info .warn,html body #app#app#app .info .sub2,html body #app#app#app .info.hdeco .hcd,html body #app#app#app .info.hdeco .hgrid.many.short .hcd,html body #app#app#app .info .rel button,html body #app#app#app .info .terms .r,html body #app#app#app .info .terms .m,
+html body #app#app#app .cards .face .hc .lo,html body #app#app#app .controls .seg .sl,html body #app#app#app .controls .seg .ll,
+html body #app#app#app #controls label.kok .kshort,html body #app#app#app #controls label.kok .kfull,html body #app#app#app .qz-head>.qz-n b,html body #app#app#app .hit .m{font-size:calc(var(--ts-sm) / var(--tzn))!important}
+html body #app#app#app .info figcaption,html body #app#app#app .info figcaption small,html body #app#app#app .info .asof,html body #app#app#app .info .gal-t,html body #app#app#app .info .gal figcaption,html body #app#app#app .info .elerow figcaption,
+html body #app#app#app .info figure.poster figcaption,html body #app#app#app .info figure.shot figcaption,html body #app#app#app .info.hdeco .hbox>h3 .hnum,html body #app#app#app .info ol.steps li::before,html body #app#app#app .info.hdeco .kc,
+html body #app#app#app .cards .face .hc,html body #app#app#app .cards .face .hn2,html body #app#app#app .tleg,html body #app#app#app .s-h,html body #app#app#app .band h2 small,html body #app#app#app .band .gname,
+html body #app#app#app .hit .where,html body #app#app#app .fbox .pb,html body #app#app#app .fbox>.note.foot{font-size:calc(var(--ts-cap) / var(--tzn))!important}
+/* header, my-study tiles, menu box: on their own zoom (--tzh); this also puts the v1.68.1 cap rule for chip numbers, tile labels and stats on the step there */
+html body #app#app#app #mine .mn-nx>span,html body #app#app#app #groups .group{font-size:calc(var(--ts-ui) / var(--tzh))!important}
+html body #app#app#app #mine .mn b{font-size:calc(var(--ts-body) / var(--tzh))!important}
+html body #app#app#app #subs .sub .name,html body #app#app#app header .stats b{font-size:calc(var(--ts-sm) / var(--tzh))!important}
+html body #app#app#app header .eyebrow .logo,html body #app#app#app #hdsub,html body #app#app#app #mine .mn-nx small,html body #app#app#app #mine .mn b em,html body #app#app#app #mine .mn>.ml,html body #app#app#app #mine .mn>small,html body #app#app#app #subs .sub>.code,html body #app#app#app header .stats>span{font-size:calc(var(--ts-cap) / var(--tzh))!important}
 </style></head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
    this screen (img/splash, tools/splash.js, light or dark by the device). The page takes it over with the same screen and keeps it
