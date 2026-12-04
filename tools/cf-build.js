@@ -11,7 +11,7 @@
    Run locally the same way (node tools/cf-build.js) to test; cf/ is in .gitignore. */
 const fs = require("fs"), path = require("path"), crypto = require("crypto"), vm = require("vm");
 const root = path.join(__dirname, ".."), out = path.join(root, "cf");
-const skip = new Set([".git", ".github", "cf", "tools", "test", "node_modules"]);
+const skip = new Set([".git", ".github", "cf", "tools", "test", "node_modules", "functions"]);
 fs.rmSync(out, {recursive: true, force: true});
 let n = 0;
 (function copy(rel){
