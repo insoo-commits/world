@@ -1427,3 +1427,10 @@ document.addEventListener("mouseleave",()=>set(null))})();
   function go(){split();var e=document.getElementById("hdsub");if(e&&window.MutationObserver)new MutationObserver(split).observe(e,{childList:true,characterData:true,subtree:true});}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
 })();
+/* v1.70.0 (RYU 2026-12-04): word-card front — the word parts sit under one hairline drawn at the same height in every card of a set, listed with dots (not chips), tight lines */
+(function(){if(typeof fitBig!=="function")return;var fb=fitBig;
+  function cardLine(){document.querySelectorAll(".cards").forEach(function(g){var hs=[].slice.call(g.querySelectorAll(".face .fr>.hcs"));if(!hs.length)return;
+    hs.forEach(function(h){h.style.marginTop=""});var cs=g.querySelectorAll(".card");if(cs.length<2||cs[0].getBoundingClientRect().top!==cs[1].getBoundingClientRect().top)return;/* one column (phone): no alignment */var top=hs.map(function(h){var f=h.parentElement,r=f.getBoundingClientRect(),k=f.offsetHeight?r.height/f.offsetHeight:1;return (h.getBoundingClientRect().top-r.top)/(k||1)}),m=Math.max.apply(null,top);
+    hs.forEach(function(h,i){h.style.marginTop=Math.max(0,m-top[i]).toFixed(1)+"px"})})}
+  fitBig=function(){fb.apply(this,arguments);cardLine()};
+})();
