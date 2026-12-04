@@ -1437,3 +1437,9 @@ document.addEventListener("mouseleave",()=>set(null))})();
     var r=b.getBoundingClientRect(),k=b.offsetHeight?r.height/b.offsetHeight:1,d=(f.getBoundingClientRect().bottom-r.top)/(k||1);if(d>0)b.style.paddingTop=(d+4).toFixed(1)+"px"})}
   fitBig=function(){fb.apply(this,arguments);cardLine();backPad()};
 })();
+/* v1.70.3 (RYU 2026-12-04): header subtitle bottom lines up with the app name's bottom (text baselines measured) */
+(function(){function fix(){var b=document.querySelector("header .eyebrow .lt b"),h=document.getElementById("hdsub");if(!b||!h)return;h.style.removeProperty("--hd-dy");
+  if(getComputedStyle(h).display==="none")return;var bl=function(e){var r=document.createRange();r.selectNodeContents(e);var x=r.getClientRects();return x.length?x[x.length-1].bottom:0};
+  var k=h.getBoundingClientRect().height/(h.offsetHeight||1)||1,d=(bl(b)-bl(h))/k;if(Math.abs(d)<.5)return;h.style.setProperty("--hd-dy",d.toFixed(1)+"px")}
+  function go(){fix();document.fonts&&document.fonts.ready.then(fix);addEventListener("resize",function(){clearTimeout(fix.t);fix.t=setTimeout(fix,150)})}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();
