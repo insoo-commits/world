@@ -721,3 +721,9 @@ html #intro.m.D:not(.w) .hero.cut{background:var(--mb)}
 #intro.D:not(.w) .hgrid>.copy>.cta>.btn{white-space:normal;text-align:center}
 #intro.D:not(.w) .hgrid>.copy>.cta>.ghost{flex:1 0 auto}
 #intro.D:not(.w) .hgrid>.copy>.cta>.btn:not(.ghost){flex:999 1 auto}
+
+/* v1.67.0 RYU 2026-12-04 (5): numbers and small labels in Plex with tabular figures; Space Grotesk only for the brand and big titles */
+#intro .stats b,#intro .lcc,#intro .pid,#intro .seg button,#intro .ticks span,#intro .rate output,#intro .hstep .k,#intro .otabs button,#intro .addr .au{font-family:var(--ko)!important;font-variant-numeric:tabular-nums}
+/* v1.67.0 RYU 2026-12-04 (4): dark intro on a neutral black too (was brown); the language colour stays in the photo, buttons and accents */
+#intro.m.dk:not(.w){--mb:#131314;--ms:#1B1C1E;--ml:#2E2F32;--tint:#222326;--on:#131314}
+html.lc #intro.m.dk:not(.w){--ml:color-mix(in srgb,var(--lc) 10%,#2E2F32);--tint:color-mix(in srgb,var(--lc) 8%,#1E1F21)}
