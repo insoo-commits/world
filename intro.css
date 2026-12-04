@@ -861,3 +861,6 @@ html.tab #intro{--ts-cap:17.0px;--ts-sm:19.5px;--ts-ui:20.5px;--ts-body:23.5px;-
 @media (hover:hover) and (pointer:fine) and (min-width:900px){#intro{--ts-cap:15.0px;--ts-sm:17.0px;--ts-ui:18.5px;--ts-body:20.5px;--ts-ttl:24.0px;--ts-sen:27.5px;--ts-hw:39.0px}}
 /* iPad: the setup card is the narrow one of the pair, so it keeps the unscaled steps (bigger text crowded its controls) */
 html.tab #intro .pass{--f-cap:calc(15px * var(--fz,1));--f-sm:calc(17px * var(--fz,1));--f-ui:calc(18px * var(--fz,1));--f-body:calc(20.5px * var(--fz,1));--f-ttl:calc(24px * var(--fz,1));--f-sen:calc(28px * var(--fz,1));--f-hw:calc(40px * var(--fz,1))}
+
+/* v1.71.5 (RYU 2026-12-04): iPad tip under the install steps (intro.js IPTIP) */
+#intro .iptip{margin:8px 0 0;font-size:.86em;line-height:1.5;opacity:.8}

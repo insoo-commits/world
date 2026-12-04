@@ -164,7 +164,10 @@ function menus(){ const tile = (m, i) => `<button type="button" class="mt${i >= 
   return `<div class="menus" data-r="${MENUS.length % 3}"><div class="mgl">${esc(x.learn)}</div>${odd(MENUS.slice(0, LEARN).map(tile).join(""), LEARN)}<div class="mgl ml2">${esc(x.live)}</div>${odd(MENUS.slice(LEARN).map((m, i) => tile(m, i + LEARN)).join(""), MENUS.length - LEARN)}</div>`; }
 function osTabs(dev){ const o = dev === "phone" ? [["ios","iPhone"],["android","Android"]] : dev === "pad" ? [["ipad","iPad"],["atab","Android"]] : [["chrome","Chrome · Edge"],["safari","Mac Safari"]];
   return `<div class="otabs" role="group">${o.map(([k, l]) => `<button type="button" data-os="${dev}:${k}" class="${os[dev] === k ? "on" : ""}">${l}</button>`).join("")}</div>`; }
-function steps(dev){ const k = os[dev] === "atab" ? "android" : os[dev]; return `<ol class="steps">${x.steps[k].map(s => `<li><span>${kb(s)}</span></li>`).join("")}</ol>`; }
+function steps(dev){ const k = os[dev] === "atab" ? "android" : os[dev]; return `<ol class="steps">${x.steps[k].map(s => `<li><span>${kb(s)}</span></li>`).join("")}</ol>` + (k === "ipad" || isIPad ? IPTIP : ""); }
+/* v1.71.5 (RYU 2026-12-04): on iPad the top edge of the lesson page looks blurred (iPadOS 26 draws it; a web app cannot turn it off).
+   The iPad setting 투명도 줄이기 removes it completely (RYU checked), so the iPad steps end with this tip (also on a real iPad wide enough for the PC layout). */
+const IPTIP = `<p class="iptip">iPad에서 화면 위쪽이 흐리게 보이면: 설정 → 손쉬운 사용 → 디스플레이 및 텍스트 크기 → ‘투명도 줄이기’를 켜요.</p>`;
 function detectChip(dev){ const name = {phone:{ios:"iPhone · Safari",android:"Android · Chrome"},pad:{ipad:"iPad · Safari",atab:"Android 태블릿"},pc:{chrome:"PC · Chrome/Edge",safari:"Mac · Safari"}}[dev][os[dev]];
   return `<span class="detect"><i>${dev === "pc" ? ICON.pc : ICON.phone}</i>${esc(x.det)}: <b>${name}</b></span>`; }
 function downloads(dev){ const ios = (dev === "phone" && os.phone === "ios") || (dev === "pad" && os.pad === "ipad") || (dev === "pc" && os.pc === "safari");
