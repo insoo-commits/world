@@ -639,7 +639,7 @@ html.tab .hit .m{font-size:20.25px}
 html.tab .hit .where{font-size:18px}
 html.tab .note{font-size:18px}
 html.tab .voice{font-size:18px}
-/* v3.27 RYU: 메뉴 구분선 | (기초회화 앞, 라오스 앞, 도움말 앞·뒤) */.group[data-g="P8"]::before,.group[data-g="PH"]::before{content:"|"!important;font-weight:400!important;opacity:.7!important;transform:translate(-50%,-52%)!important}.groups::before,.groups::after{content:"|";flex:0 0 auto;align-self:center;color:var(--muted);opacity:.7;font-size:20px;line-height:1;transform:translateY(-2px)}.groups::before{margin-right:-14px;transform:translate(-2px,-2px)}.groups::after{margin-left:-12px}
+/* v3.27 RYU: 메뉴 구분선 | (기초회화 앞, 라오스 앞, 도움말 앞·뒤) */.group[data-g="P8"]::before,.group[data-g="PH"]::before{content:"|";font-weight:400!important;opacity:.7!important;transform:translate(-50%,-52%)!important}.groups::before,.groups::after{content:"|";flex:0 0 auto;align-self:center;color:var(--muted);opacity:.7;font-size:20px;line-height:1;transform:translateY(-2px)}.groups::before{margin-right:-14px;transform:translate(-2px,-2px)}.groups::after{margin-left:-12px}
 /* v3.22 RYU: 라오스 탭 더 알아보기 */.info h3.more{margin-top:18px;padding-top:12px;border-top:1px dashed var(--line,#ccc)}
 /* v3.21 RYU: 라오 노래 YouTube 버튼 */.ytrow{margin:10px 0 2px;text-align:center}.ytbtn{display:inline-block;padding:9px 18px;border-radius:999px;background:#c4302b;color:#fff!important;font-weight:700;text-decoration:none}.ytbtn:hover{filter:brightness(1.08)}
 /* v3.18 RYU: 라오스 탭 - 줄간격 줄이고 내용별 상자 */.info{line-height:1.5;font-size:15px}.info .sub2{margin-bottom:8px}.info h3{margin:10px 0 4px;font-size:15.5px}.info p{margin:0 0 4px}.info figure{margin:0 0 8px}.info figcaption{margin-top:3px;line-height:1.35}.info .facts{margin:0 0 8px;font-size:14px}.info .facts th,.info .facts td{padding:4px 6px}.info .terms{padding:4px 12px;margin:6px 0 8px}.info .terms div{padding:3px 0}.info .terms .lo{font-size:16px}.info .two{display:grid;gap:8px;margin-top:8px}.info .two>div{border:1px solid var(--line);border-radius:12px;padding:2px 12px 8px;background:var(--sheet)}.info .two>div>h3:first-child{margin-top:8px}.info .top2,.info .top1{margin-bottom:4px}.info .cards{display:grid;grid-template-columns:1fr;gap:8px;margin:8px 0}.info .card{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--sheet)}.info .card h4{margin:0 0 4px;font-size:15px;color:var(--accent);padding-bottom:3px;border-bottom:1px dashed var(--line)}.info .card ul,.info .card ol{margin:0;padding-left:1.15em}.info .card li{margin:1px 0}.info .card .facts{margin:0}.info .note{background:var(--accent-soft);border-radius:10px;padding:6px 12px;font-size:14px;margin:8px 0}.info .warn{border-left:4px solid #c0392b;background:rgba(192,57,43,.08);border-radius:6px;padding:6px 12px;font-size:14px;margin:8px 0}.info ol.steps{counter-reset:st;list-style:none;padding:0;margin:6px 0 8px}.info ol.steps li{counter-increment:st;position:relative;padding:3px 0 3px 30px}.info ol.steps li::before{content:counter(st);position:absolute;left:0;top:3px;width:21px;height:21px;border-radius:50%;background:var(--accent);color:var(--sheet);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}.info .phr{border:1.5px solid var(--accent);border-radius:12px;padding:4px 12px;margin:8px 0}.info .phr .ph-t{font-size:13px;font-weight:700;color:var(--accent);padding:2px 0}.info .phr>div:not(.ph-t){padding:3px 0;border-top:1px dashed var(--line)}.info .phr .lo{font-size:16px;font-weight:700}.info .phr .r{margin:0 8px 0 6px}.info .phr .m{color:var(--muted)}.info .asof{font-size:12.5px;color:var(--muted);margin-top:8px}.info .rph figure img{max-width:360px}.info .rph+.rph{margin-top:4px}.info .gal{margin:10px 0 4px}.info .gal-t{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:4px}.info .gal-g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.info .gal figure{margin:0}.info .gal figure img{width:100%;height:84px;object-fit:cover;border-radius:6px;box-shadow:none;max-width:none}.info .gal figcaption{font-size:11.5px;margin-top:2px}.info figure img{cursor:zoom-in}@media (min-width:860px){.info .two{grid-template-columns:1fr 1fr;gap:12px}.info .cards{grid-template-columns:1fr 1fr;gap:10px}.info .gal-g{grid-template-columns:repeat(5,1fr)}.info .gal figure img{height:110px}.info .top2{gap:20px}}
@@ -684,14 +684,14 @@ html:not(.L-lo) #app header .hart{display:none}/* v1.0.10 RYU: the Lao temple sk
 /* menu card */
 #app .menubox{background:var(--sheet);border:0;border-radius:20px;padding:10px 14px 9px;gap:7px;box-shadow:var(--shadow)}
 #app .groups{position:relative;background:var(--bg);border-radius:999px;padding:4px!important;gap:0!important;border-bottom:0;margin-bottom:0;box-shadow:none}
-#app .groups::before,#app .groups::after{display:none!important;content:none!important}
+#app .groups::before,#app .groups::after{display:none;content:none}
 #app .group{padding:7px 14px!important;border-radius:999px!important;color:var(--muted)!important;font-size:15px!important;z-index:1}
-#app .group+.group::before,#app .group[data-g]::before,#app .group[aria-pressed="true"]::after{display:none!important;content:none!important}
+#app .group+.group::before,#app .group[data-g]::before,#app .group[aria-pressed="true"]::after{display:none;content:none!important}
 #app .group[aria-pressed="true"]{background:var(--L-a1)!important;color:#fff!important}
 #app .group[data-g="P8"],#app .group[data-g="PH"]{margin-left:9px}
-#app .group[data-g="P8"]::after,#app .group[data-g="PH"]::after{content:""!important;display:block!important;position:absolute;left:-5px;top:50%;width:1px;height:16px;transform:translateY(-50%);background:var(--line2)}
-#app .group[data-g="P8"][aria-pressed="true"]::after,#app .group[data-g="PH"][aria-pressed="true"]::after{display:block!important}
-/* v1.2.2 RYU 2026-11-29: · between menus of one kind (like JeyCampus); | stays before the country and help tabs; no dot beside the chosen tab */#app #groups .group+.group:not([data-g="P8"]):not([data-g="PH"])::before,#app #stickG .group+.group:not([data-g="P8"]):not([data-g="PH"])::before{content:"·"!important;display:block!important;position:absolute;left:-3px;top:50%;transform:translate(-50%,-52%);color:var(--muted);opacity:.6;font-weight:700;background:none;width:auto;height:auto;pointer-events:none}#app #groups .group[aria-pressed="true"]+.group:not([data-g="P8"]):not([data-g="PH"])::before,#app #groups .group+.group[aria-pressed="true"]:not([data-g="P8"]):not([data-g="PH"])::before,#app #stickG .group[aria-pressed="true"]+.group:not([data-g="P8"]):not([data-g="PH"])::before,#app #stickG .group+.group[aria-pressed="true"]:not([data-g="P8"]):not([data-g="PH"])::before{opacity:0!important}
+#app .group[data-g="P8"]::after,#app .group[data-g="PH"]::after{content:""!important;display:block;position:absolute;left:-5px;top:50%;width:1px;height:16px;transform:translateY(-50%);background:var(--line2)}
+#app .group[data-g="P8"][aria-pressed="true"]::after,#app .group[data-g="PH"][aria-pressed="true"]::after{display:block}
+/* v1.2.2 RYU 2026-11-29: · between menus of one kind (like JeyCampus); | stays before the country and help tabs; no dot beside the chosen tab */#app #groups .group+.group:not([data-g="P8"]):not([data-g="PH"])::before,#app #stickG .group+.group:not([data-g="P8"]):not([data-g="PH"])::before{content:"·"!important;display:block;position:absolute;left:-3px;top:50%;transform:translate(-50%,-52%);color:var(--muted);opacity:.6;font-weight:700;background:none;width:auto;height:auto;pointer-events:none}#app #groups .group[aria-pressed="true"]+.group:not([data-g="P8"]):not([data-g="PH"])::before,#app #groups .group+.group[aria-pressed="true"]:not([data-g="P8"]):not([data-g="PH"])::before,#app #stickG .group[aria-pressed="true"]+.group:not([data-g="P8"]):not([data-g="PH"])::before,#app #stickG .group+.group[aria-pressed="true"]:not([data-g="P8"]):not([data-g="PH"])::before{opacity:0!important}
 #app .subs{gap:6px!important;padding:2px 4px 3px!important;scrollbar-width:none}
 #app .sub,#app .sub[aria-selected="true"]{border:1px solid var(--line2)!important;border-radius:12px!important;background:var(--sheet)!important;padding:5px 12px!important;color:var(--ink)!important}
 #app .sub .code{color:var(--L-a2)!important}
@@ -743,7 +743,7 @@ html:not(.L-lo) #app header .hart{display:none}/* v1.0.10 RYU: the Lao temple sk
 #app .stick .group{padding:5px 12px!important;font-size:13.5px!important}
 #app .stick .groups .glide{top:3px}
 @media (min-width:601px){#app .stick .groups{align-self:flex-start;max-width:100%}}
-/* v3.32 RYU: 메뉴 줄 아래 스크롤 막대 없앰 (PC는 좌우 화살표로 이동) */#app .groups,#app .subs,.stick .groups{scrollbar-width:none!important}#app .groups::-webkit-scrollbar,#app .subs::-webkit-scrollbar,.stick .groups::-webkit-scrollbar{display:none!important;height:0!important}
+/* v3.32 RYU: 메뉴 줄 아래 스크롤 막대 없앰 (PC는 좌우 화살표로 이동) */#app .groups,#app .subs,.stick .groups{scrollbar-width:none}#app .groups::-webkit-scrollbar,#app .subs::-webkit-scrollbar,.stick .groups::-webkit-scrollbar{display:none;height:0}
 /* v3.33 RYU: 제목·검색·메뉴 사이 간격을 영어앱처럼 좁게 */#app.wrap{row-gap:6px!important;gap:6px!important;padding-top:20px!important}#app header{margin-top:0!important;margin-bottom:0!important;gap:3px!important;padding-top:10px!important;padding-bottom:11px!important}#app header h1.lotitle{font-size:clamp(28px,4.4vw,42px)!important;line-height:1.18!important}#app .search{margin-top:0!important;margin-bottom:0!important}#app .search input{padding-top:4px!important;padding-bottom:5px!important;height:auto!important;min-height:0!important}#app .menubox{margin:0!important;padding:8px 14px 7px!important;gap:6px!important}#app .menubox .sinfo{margin-top:0!important}@media (max-width:600px){#app.wrap{padding-top:16px!important}#app header{padding-top:8px!important;padding-bottom:9px!important;gap:0!important}#app header h1.lotitle{font-size:25px!important}#app .menubox{padding:6px 8px!important;gap:5px!important}}
 /* v3.34 RYU: 소분류 그림 (설명 왼쪽) */.bandrow{display:flex;gap:16px;align-items:flex-start}.bandpic{flex:0 0 150px;border-radius:16px;overflow:hidden;line-height:0;background:var(--sheet);box-shadow:0 6px 18px rgba(80,40,10,.12)}.bandpic svg{display:block;width:100%;height:auto}.bandtxt{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:8px}.bandtxt>*{margin:0!important}@media (max-width:600px){.bandrow{display:block}.bandrow::after{content:"";display:block;clear:both}.bandpic{float:left;width:120px;margin:2px 10px 4px 0;border-radius:10px}.bandtxt{display:block}.bandtxt .box{clear:both;margin-top:8px!important}}html.tab .bandpic{flex-basis:260px}
 /* v3.34 RYU: 그림 옆 설명 글자 작게 (한국어 배우기 앱 크기) */#band .bandtxt .bintro{font-size:14.5px!important;line-height:1.55!important}#band .bandtxt .box{font-size:14px!important;padding:7px 12px!important}#band .bandtxt .box p{font-size:14px!important;line-height:1.5!important}@media (max-width:600px){#band .bandtxt .bintro{font-size:14.5px!important}#band .bandtxt .box,#band .bandtxt .box p{font-size:14px!important}}
@@ -819,7 +819,7 @@ html:not(.L-lo) #app header .hart{display:none}/* v1.0.10 RYU: the Lao temple sk
   #app .band:not(.tipopen) .box{display:none}
   #app .bandrow{display:grid!important;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:12px;row-gap:4px;align-items:start}
   #app .bandrow::after{display:none}
-  #app .bandpic{float:none!important;width:auto!important;margin:2px 0 0!important;grid-column:1;grid-row:1}
+  #app .bandpic{float:none;width:auto!important;margin:2px 0 0!important;grid-column:1;grid-row:1}
   #app .bandtxt{display:contents!important}
   #app .bandtxt .bintro{grid-column:2;grid-row:1 / span 2;margin:0!important}
   #app .bandtxt .tiptog{grid-column:1;grid-row:2;justify-self:stretch;align-self:start;margin-top:8px}
@@ -872,7 +872,7 @@ html:not(.L-lo) #app header .hart{display:none}/* v1.0.10 RYU: the Lao temple sk
 .info.hdeco .hhd{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:76px;margin:0 0 14px;padding:14px 110px 14px 18px;border-radius:18px;background:linear-gradient(120deg,var(--accent),#C0801F);color:#fff;overflow:hidden}
 .info.hdeco .hhd h2{margin:0;color:#fff;font-size:22px;border:0;padding:0}.info.hdeco .hhd h2::before,.info.hdeco .hhd h2::after{display:none}
 .info.hdeco .hhd .sub2{color:rgba(255,255,255,.85);margin:2px 0 0;font-size:14px}
-#app .info.hdeco .hhd .hhele{position:absolute;right:14px;bottom:-6px;height:96px;width:auto;border:0!important;box-shadow:none!important;background:none!important;border-radius:0!important;padding:0!important;margin:0!important;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
+#app .info.hdeco .hhd .hhele{position:absolute;right:14px;bottom:-6px;height:96px;width:auto;border:0;box-shadow:none!important;background:none!important;border-radius:0;padding:0!important;margin:0;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
 .info.hdeco .hlead{font-size:15.5px;line-height:1.65;margin:0 2px 14px}
 .info.hdeco .hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
 @media (min-width:900px){.info.hdeco .hgrid.many{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -898,7 +898,7 @@ html:not(.L-lo) #app header .hart{display:none}/* v1.0.10 RYU: the Lao temple sk
 .info.hdeco .hbox{border-top:3px solid var(--hbc,var(--accent))}
 .info.hdeco .hbox[data-c="0"]{--hbc:#2E6BC4}.info.hdeco .hbox[data-c="1"]{--hbc:#1E8A4F}.info.hdeco .hbox[data-c="2"]{--hbc:#C94A6E}.info.hdeco .hbox[data-c="3"]{--hbc:#C0801F}
 .info.hdeco .hbox>h3{background:color-mix(in srgb,var(--hbc) 10%,var(--sheet))}
-.info.hdeco .hbox>h3::before{display:none!important;content:none!important}
+.info.hdeco .hbox>h3::before{display:none;content:none!important}
 .info.hdeco .hnum{flex:0 0 auto;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--hbc);color:#fff;font:700 13px/1 var(--display);font-style:normal}
 .info.hdeco .hlead{background:var(--tint);border-radius:14px;padding:12px 16px}
 .info.hdeco .hbb .shots{margin:4px 0 8px}.info.hdeco .hbb .shots figure{background:none;padding:0}
@@ -918,7 +918,7 @@ html:not(.L-lo) #app header .hart{display:none}/* v1.0.10 RYU: the Lao temple sk
 /* v4.11 RYU: PC에서 검색창·내 학습·메뉴 글자도 phasaKAO·KoJey와 같게 (머리처럼 1.1/1.3로 줄임; 본문은 그대로) */
 @media (hover:hover) and (pointer:fine){#app>.search,#app>#mine,#app>#svbox,#app>.menubox{zoom:calc(1/1.12)}}@media (hover:hover) and (pointer:fine) and (min-width:900px){#app>.search,#app>#mine,#app>#svbox,#app>.menubox{zoom:calc(1.1/1.3)}}
 /* v4.16 RYU: 패드에서 소분류·설명 글자를 phasaKAO처럼 줄임 (대분류가 소분류보다 살짝 크게) */
-html.tab #app #groups .group{font-size:16px!important}html.tab #app #subs .sub{font-size:16px!important;padding:5px 12px!important}html.tab #app #subs .sub .code{font-size:12.5px!important}html.tab #app #subs .sub .name{font-size:15px!important}html.tab #app .sinfo{font-size:14.5px!important}
+html.tab #app #groups .group{font-size:16px!important}html.tab #app #subs .sub{font-size:16px;padding:5px 12px!important}html.tab #app #subs .sub .code{font-size:12.5px!important}html.tab #app #subs .sub .name{font-size:15px}html.tab #app .sinfo{font-size:14.5px!important}
 html.tab #band .bandtxt .bintro{font-size:18.5px!important}html.tab #band .bandtxt .box,html.tab #band .bandtxt .box p,html.tab #band .bandtxt .box li{font-size:17px!important}
 /* v4.25 RYU: iPad·폰에서도 위에 붙는 메뉴만 보이고(묶음 이름·검색 줄 없음), iPad 이상은 본문 메뉴 자리 그대로 같은 크기 (PC 값은 아래 v4.23 줄이 덮어씀) */
 .stick .strow{display:none}
@@ -954,7 +954,7 @@ html.introwait #app,html.mainwait #app{display:none!important}</style><style>/* 
 .box.rel .rjump:hover{background:var(--accent-soft)}
 /* previous / next: two equal cards */
 .nextrow{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
-#app .nextrow .nextbun,#app .nextrow .nextbun.prevbun{width:100%!important;max-width:none!important;border-radius:16px!important;border:1px solid var(--line)!important;background:var(--sheet)!important;padding:12px 16px!important;gap:2px;font-size:15px}
+#app .nextrow .nextbun,#app .nextrow .nextbun.prevbun{width:100%;max-width:none;border-radius:16px!important;border:1px solid var(--line)!important;background:var(--sheet)!important;padding:12px 16px!important;gap:2px;font-size:15px}
 .nextrow .nextbun .nbn{font-size:13px;color:var(--ink);opacity:1}
 .nextrow .nextbun:only-child{grid-column:2}.nextrow .nextbun.prevbun:only-child{grid-column:1}
 /* quiz answers: softer, a little taller */
@@ -971,7 +971,7 @@ html.introwait #app,html.mainwait #app{display:none!important}</style><style>/* 
 .rvseg button.on{background:var(--accent);color:var(--sheet);font-weight:700}
 .feedback.rvhide{display:none}
 /* v1.1.2 (RYU 2026-11-29): the quiz centred like JeyCampus: question, reading and count in the middle, answers 2×2 under it, Next on the right */
-#app .quiz:not(.dict){margin-left:auto!important;margin-right:auto!important;width:100%;max-width:880px!important;align-items:stretch}
+#app .quiz:not(.dict){margin-left:auto!important;margin-right:auto!important;width:100%;max-width:880px;align-items:stretch}
 #app .quiz:not(.dict) .q-top{flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
 #app .quiz:not(.dict) .q-text{text-align:center;margin-top:4px}
 #app .quiz:not(.dict) .q-text .word{display:block;font-size:34px;font-weight:700;line-height:1.25}
@@ -999,12 +999,12 @@ html.tab #app .quiz:not(.dict) .q-text .word{font-size:48px}html.tab #app .quiz:
 #app #controls #bact [data-chain]{order:2}
 .kbbtn{display:none}
 @media (min-width:761px){
-  #app #controls{flex-wrap:wrap!important;justify-content:flex-start!important;column-gap:8px!important;row-gap:8px!important;align-items:center}
+  #app #controls{flex-wrap:wrap;justify-content:flex-start!important;column-gap:8px;row-gap:8px;align-items:center}
   #app #controls .seg{order:1;margin:0!important}
-  #app #controls #bact{order:2!important;flex:0 0 auto!important;width:auto!important;margin:0!important;padding:0!important;border:0!important;justify-content:flex-start!important}
+  #app #controls #bact{order:2!important;flex:0 0 auto;width:auto!important;margin:0!important;padding:0!important;border:0!important;justify-content:flex-start}
   #app #controls .opts{order:3;margin-left:auto!important;display:flex;flex:0 0 auto;align-items:center;gap:6px}
   #app #controls .opts .olab{display:none!important}
-  #app #controls #kbinfo{order:4!important;flex:0 0 auto!important;flex-basis:auto!important;width:auto!important;margin:0!important;gap:6px!important;align-items:center;justify-content:flex-end}
+  #app #controls #kbinfo{order:4!important;flex:0 0 auto;flex-basis:auto;width:auto!important;margin:0!important;gap:6px!important;align-items:center;justify-content:flex-end}
   #app #controls #kbinfo>span{display:none!important}
   #app #controls #kbinfo label{border:1px solid var(--line2,var(--line));border-radius:999px;padding:4px 10px;background:var(--sheet)}
   .kbbtn{border:1px solid var(--line2,var(--line));border-radius:999px;background:var(--sheet);color:var(--muted);font:inherit;font-family:system-ui,"Noto Sans Symbols 2","Segoe UI Symbol","Apple Symbols",sans-serif;font-size:16px;line-height:1;padding:5px 11px;cursor:pointer;align-items:center}
@@ -1028,7 +1028,7 @@ html.tab .qzb .qa{font-size:21px}html.tab .qzb .qhd{font-size:18px}html.tab .qzb
 .bq.qzb>.bhead{margin-bottom:2px}
 /* v1.2.5 RYU 2026-11-30: when the one row does not fit (PC window ~1100px, iPad), the two play buttons go down to a second row, centred; tabs · repeat · speed · ⌨ · 한국어 음성 stay on the first row (class "two" set by the fit script at the end of the page) */
 @media (min-width:761px){
-  #app #controls.two #bact{order:9!important;flex:1 0 100%!important;justify-content:center!important}
+  #app #controls.two #bact{order:9!important;flex:1 0 100%;justify-content:center!important}
 }
 /* v1.5.2 RYU 2026-11-30: the chosen tab (예문보기·단어공부·확인퀴즈) in inverted colours, key badge inverted too */
 #app .controls .seg button[aria-pressed="true"]{background:var(--accent)!important;color:var(--sheet)!important;box-shadow:0 1px 3px rgba(0,0,0,.22)}
@@ -1054,7 +1054,7 @@ html.tab .qzb .qa{font-size:21px}html.tab .qzb .qhd{font-size:18px}html.tab .qzb
 #app .entry>.entry-head .speak.all{align-self:start}
 /* v1.52.2 RYU 2026-12-04 (mockup A): on phones 단어 반복 = a narrow 3-line tab (icon / 단어 / 반복) stuck to the head's right edge, vertically centred, so the meaning line gets the width */
 @media (max-width:599px){#app .entry>.entry-head{padding-right:0!important}
- #app .entry>.entry-head .speak.all{grid-column:2!important;grid-row:1/3!important;align-self:center!important;flex-direction:column!important;height:auto!important;width:auto!important;gap:3px!important;line-height:1.15!important;margin:0!important;border-radius:14px 0 0 14px!important;border-right:0!important;padding:12px 9px 12px 10px!important}
+ #app .entry>.entry-head .speak.all{grid-column:2!important;grid-row:1/3!important;align-self:center;flex-direction:column;height:auto;width:auto;gap:3px!important;line-height:1.15!important;margin:0!important;border-radius:14px 0 0 14px!important;border-right:0!important;padding:12px 9px 12px 10px!important}
  #app .entry>.entry-head .speak.all>svg{width:20px!important;height:20px!important}
  #app .entry>.entry-head .speak.all>span{display:block;max-width:2.3em;text-align:center;font-size:12.5px;line-height:1.2;word-break:keep-all}
  /* v1.52.3 (RYU 2026-12-04): the tab's top and bottom lines run on as a right edge line up to the head's top and down to its bottom; the tab's own spot stays open (ㄷ, not ㅁ) */
@@ -1102,7 +1102,7 @@ html.tab #app .line.cl .t2,html.tab #app .line.cl .ko{font-size:19px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #band{--sx1:#6FA3EE;--sx2:#5CC28A;--sx3:#E888A6;--sx4:#E6B455}}
 :root[data-theme="dark"] #band{--sx1:#6FA3EE;--sx2:#5CC28A;--sx3:#E888A6;--sx4:#E6B455}
 #band .brow.bh{position:relative;display:flex;align-items:center;gap:10px;background:var(--bh-tint);border-radius:12px;padding:9px 12px 9px 14px;box-shadow:inset 4px 0 0 var(--accent)}
-#band .brow.bh::after{display:none!important}
+#band .brow.bh::after{display:none}
 #band .brow.bh #bsel{position:absolute;inset:0;opacity:0;width:100%!important;height:100%;margin:0;cursor:pointer;z-index:2}
 #band .brow.bh:has(#bsel:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
 #band .bh-no{flex:none;font:600 12px/1 var(--display);color:var(--accent);background:var(--sheet);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:999px;padding:4px 9px;letter-spacing:.02em}
@@ -1167,25 +1167,25 @@ html.tab #band .box p.bl.ex .bk{font-size:15.5px!important}html.tab #band .bch .
 #app .mine .ml{font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.2;order:-1}
 #app .mine .mn b{font:700 18px/1.15 var(--display)!important;color:var(--ink)!important;display:flex;align-items:baseline;gap:4px}
 #app .mine .mn b em{white-space:nowrap;font:500 11.5px/1 system-ui,sans-serif;font-style:normal;color:var(--muted)}
-#app .mine .mn-pr .mbar{position:absolute!important;left:12px!important;right:12px!important;bottom:7px!important;height:4px!important;margin:0!important;border-radius:3px!important;background:var(--line)!important}
-#app .mine .mn-pr .mbar i{background:var(--accent)!important;border-radius:3px!important}
+#app .mine .mn-pr .mbar{position:absolute!important;left:12px;right:12px;bottom:7px;height:4px;margin:0!important;border-radius:3px!important;background:var(--line)!important}
+#app .mine .mn-pr .mbar i{background:var(--accent)!important;border-radius:3px}
 #app .mine .mn-pr{padding-bottom:16px!important}
 /* next bundle = like lesson header strip: tint + left colour bar, small label pill, round arrow */
 #app .mine .mn-nx{grid-column:1/-1!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;background:color-mix(in srgb,var(--accent) 13%,var(--sheet))!important;border:1px solid var(--mt-acl)!important;box-shadow:inset 4px 0 0 var(--accent);padding:9px 12px 9px 14px!important}
 #app .mine .mn-nx small{display:inline-block!important;flex:none;font:700 11.5px/1 system-ui,sans-serif!important;letter-spacing:.08em;color:var(--accent)!important;background:var(--sheet);border:1px solid var(--mt-acl);border-radius:999px;padding:4px 9px}
 #app .mine .mn-nx>span{display:block!important;flex:1;min-width:0;font-size:15px!important;font-weight:700!important;color:var(--ink)}
 #app .mine .mn-nx i{display:inline-flex!important;flex:none;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--sheet)!important;font-size:15px;order:3}
-#app .mine .mn-nx .nxele{position:static!important;order:2;height:38px!important;max-height:38px!important;margin:-6px 0}
+#app .mine .mn-nx .nxele{position:static!important;order:2;height:38px;max-height:38px!important;margin:-6px 0}
 /* 2. menu card */
 #app .menubox{padding:8px!important;gap:8px!important}
 /* sub chapters: normal = pale fill + border, chosen = filled (v1.5.1 rule) */
 #app #subs{gap:6px!important;padding:0 2px 2px!important}
 #app #subs .sub{background:var(--mt-tint2)!important;border:1px solid var(--mt-acl)!important;border-radius:999px!important;padding:5px 13px 5px 6px!important;gap:6px!important;color:var(--ink)!important;box-shadow:none!important;transform:none!important}
 #app #subs .sub .code{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 5px;border-radius:999px;background:var(--sheet);border:1px solid var(--mt-acl);font:600 11.5px/1 var(--display)!important;color:var(--accent)!important}
-#app #subs .sub .name{font-weight:600!important}
+#app #subs .sub .name{font-weight:600}
 #app #subs .sub[aria-selected="true"]{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--sheet)!important}
 #app #subs .sub[aria-selected="true"] .code{background:var(--sheet);border-color:var(--sheet);color:var(--accent)!important}
-#app #subs .sub[aria-selected="true"] .name{color:var(--sheet)!important;font-weight:700!important}
+#app #subs .sub[aria-selected="true"] .name{color:var(--sheet)!important;font-weight:700}
 #app #subs .sub .sbar,#app #subs .sub .prog,#app #subs .sub::after,#app #subs .sub::before{display:none!important}
 /* info line = chips like word card */
 #app .sinfo{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:0 4px 2px!important;margin:0!important}
@@ -1198,11 +1198,11 @@ html.tab #band .box p.bl.ex .bk{font-size:15.5px!important}html.tab #band .bch .
  #app .mine .mn-nx{grid-column:auto!important}
  #app .mine .mn{padding:11px 16px 12px!important}
  #app .mine .mn b{font-size:21px!important}
- #app .mine .mn-pr .mbar{left:16px!important;right:16px!important}
- #app .mine .mn-nx .nxele{height:48px!important;max-height:48px!important}
+ #app .mine .mn-pr .mbar{left:16px;right:16px}
+ #app .mine .mn-nx .nxele{height:48px;max-height:48px!important}
  /* group tabs spread over the whole track (left/right balance) */
  #app #groups{justify-content:space-between}
- #app #groups .group{flex:1 1 auto!important;justify-content:center;text-align:center}
+ #app #groups .group{flex:1 1 auto;justify-content:center;text-align:center}
  /* sub chips left, info right on the same row */
  /* v1.11.2 RYU: pad has no .hs wrappers, so no grid; flex-wrap puts the info chips on their own line when the sub chips need the whole width */
  #app .menubox{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:16px}
@@ -1219,9 +1219,9 @@ html.tab #band .box p.bl.ex .bk{font-size:15.5px!important}html.tab #band .bch .
 #app #subs .sub[aria-selected="true"] .sprog::after{background:var(--sheet)}
 /* v1.36.11 RYU 2026-12-03: unchosen sub chips show the number as plain text (no small pill inside the pill); the chosen chip keeps its filled 01 circle */
 #app #subs .sub:not([aria-selected="true"]){padding-left:13px!important}
-#app #subs .sub:not([aria-selected="true"]) .code{background:none!important;border:0!important;min-width:0!important;padding:0!important;height:auto!important;color:color-mix(in srgb,var(--accent) 70%,var(--sheet))!important;font-weight:700!important}
-#app #subs .sub:not([aria-selected="true"]) .sprog{left:13px!important}
-@media (max-width:899px){#app .mine .mn{padding:7px 11px 8px!important}#app .mine .mn-pr{padding-bottom:13px!important}#app .mine .mn-pr .mbar{bottom:6px!important}#app .mine .mn b{font-size:17px!important}#app .mine .mn-nx{padding:6px 10px 6px 13px!important}#app .mine .mn-nx i{width:26px;height:26px;font-size:13px}#app .mine .mn-nx .nxele{height:32px!important}}
+#app #subs .sub:not([aria-selected="true"]) .code{background:none!important;border:0!important;min-width:0;padding:0!important;height:auto!important;color:color-mix(in srgb,var(--accent) 70%,var(--sheet))!important;font-weight:700!important}
+#app #subs .sub:not([aria-selected="true"]) .sprog{left:13px}
+@media (max-width:899px){#app .mine .mn{padding:7px 11px 8px!important}#app .mine .mn-pr{padding-bottom:13px!important}#app .mine .mn-pr .mbar{bottom:6px}#app .mine .mn b{font-size:17px!important}#app .mine .mn-nx{padding:6px 10px 6px 13px!important}#app .mine .mn-nx i{width:26px;height:26px;font-size:13px}#app .mine .mn-nx .nxele{height:32px}}
 /* v1.9.0 RYU 2026-11-30: lower 예문보기 sections match the word card — one section head style (bar + title + line),
    round section buttons, dialogue/pair lines as card lines (speaker first on PC, role pills, note chips), 정답 보기 and 관련 묶음 as tinted pills */
 #app .pairs>.sechd,#app .dlg>.sechd,#app .smb>.sec,#app .qzb>.qhd,#app .box.rel>h4{display:flex;align-items:center;gap:8px;border-left:4px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 6px 10px;margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--accent)}
@@ -1245,7 +1245,7 @@ html.tab #band .box p.bl.ex .bk{font-size:15.5px!important}html.tab #band .bch .
 #app .box.rel{border:0!important;padding:0!important;background:none!important;box-shadow:none!important}
 #app .box.rel ul{flex-direction:row!important;flex-wrap:wrap;gap:8px!important}
 #app .box.rel li{padding:0!important}
-#app .box.rel .rjump{display:inline-flex;align-items:baseline;gap:6px;width:auto!important;padding:5px 12px 5px 6px!important;border-radius:999px!important;border:1px solid var(--line);background:color-mix(in srgb,var(--raise) 70%,var(--sheet));font-size:13.5px;text-decoration:none!important}
+#app .box.rel .rjump{display:inline-flex;align-items:baseline;gap:6px;width:auto;padding:5px 12px 5px 6px!important;border-radius:999px!important;border:1px solid var(--line);background:color-mix(in srgb,var(--raise) 70%,var(--sheet));font-size:13.5px;text-decoration:none}
 #app .box.rel .rjump .rn{padding:1px 7px;border-radius:999px;background:var(--accent-soft);font-size:12px}
 @media (hover:hover) and (pointer:fine){#app .box.rel .rjump:hover{border-color:color-mix(in srgb,var(--accent) 45%,transparent);background:var(--accent-soft)}}
 html.tab #app .box.rel .rjump{font-size:18px}
@@ -1268,14 +1268,14 @@ html.tab #app .cards .face .hint.hm{font-size:20px}
 html.tab #app .cards .face .hn2,html.tab #app .cards .face .hc{font-size:16px}
 html.tab #app .cards .face .hc .lo{font-size:18px}
 /* v1.10.0 RYU 2026-11-30: lines with word notes — the sentence part (speaker + sentence) sits in its own box, notes outside it */
-#app :is(.entry,.dlg) .line.cl::before{content:"";grid-column:1/3!important;grid-row:1!important;align-self:stretch;margin:-8px -10px;border-radius:12px;background:var(--sheet);border:1px solid var(--line);pointer-events:none}
+#app :is(.entry,.dlg) .line.cl::before{content:"";grid-column:1/3;grid-row:1;align-self:stretch;margin:-8px -10px;border-radius:12px;background:var(--sheet);border:1px solid var(--line);pointer-events:none}
 #app .entry .line.cl::before{background:color-mix(in srgb,var(--raise) 55%,var(--sheet))}
-#app :is(.entry,.dlg) .line.cl.playing::before{background:var(--play-soft)!important;border-color:var(--play)}
+#app :is(.entry,.dlg) .line.cl.playing::before{background:var(--play-soft);border-color:var(--play)}
 #app :is(.entry,.dlg) .line.cl>.speak,#app :is(.entry,.dlg) .line.cl>.lm{position:relative;z-index:1}
 #app :is(.entry,.dlg) .line.cl>.nt{margin-top:16px}
-@media (min-width:900px){#app :is(.entry,.dlg) .line.cl>.nt{border-left:0!important;padding-left:8px!important;margin-top:0}}
+@media (min-width:900px){#app :is(.entry,.dlg) .line.cl>.nt{border-left:0;padding-left:8px!important;margin-top:0}}
 /* v1.11.0 RYU 2026-11-30: 확인퀴즈 redesign (see app.js v1.11.0) */
-#app .qz2{--qt:color-mix(in srgb,var(--accent) 9%,var(--sheet));--qt2:color-mix(in srgb,var(--accent) 5%,var(--sheet));--qal:color-mix(in srgb,var(--accent) 35%,var(--line));gap:12px!important;max-width:880px!important;margin-left:auto!important;margin-right:auto!important;width:100%}
+#app .qz2{--qt:color-mix(in srgb,var(--accent) 9%,var(--sheet));--qt2:color-mix(in srgb,var(--accent) 5%,var(--sheet));--qal:color-mix(in srgb,var(--accent) 35%,var(--line));gap:12px!important;max-width:880px;margin-left:auto!important;margin-right:auto!important;width:100%}
 /* head: type pill · progress bar · 3/10 · ✓2 */
 #app .qz-head{display:flex;align-items:center;gap:10px}
 #app .qz-type{flex:none;font:700 12.5px/1 system-ui,sans-serif;color:var(--accent);background:var(--qt);border:1px solid var(--qal);border-radius:999px;padding:6px 11px}
@@ -1352,7 +1352,7 @@ html.tab #app .cards .face .hc .lo{font-size:18px}
 #app .qwrong .qw b{margin-left:auto}
 /* PC: card left, choices right (left/right balance); feedback below as one row */
 @media (min-width:900px){
- #app .qz2{gap:16px!important;max-width:980px!important}
+ #app .qz2{gap:16px!important;max-width:980px}
  #app .qz-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;align-items:stretch}
  #app .qz-card{min-height:100%;padding:22px 24px 24px 28px}
  #app .qz-w{font-size:46px}#app .qz-w.lo{font-size:58px}
@@ -1368,22 +1368,22 @@ html.tab #app .cards .face .hc .lo{font-size:18px}
 }
 @media (max-width:899px){#app .qz-grid{display:flex;flex-direction:column;gap:12px}#app .qz-ex .ko{padding-left:0}}
 #app .qz2.dict .q-text .speak.big svg{width:30px;height:30px}#app .qz2.dict .q-text{display:flex;justify-content:center}#app .qz2.dict .dpool{gap:8px}
-#app .qz2.dict .q-text .speak.big svg,#app .qz2.dict .q-text .speak.big svg *{color:var(--sheet)!important;fill:currentColor!important}#app .qz2.dict .q-text .speak.big{display:inline-flex!important;align-items:center;justify-content:center}
+#app .qz2.dict .q-text .speak.big svg,#app .qz2.dict .q-text .speak.big svg *{color:var(--sheet)!important;fill:currentColor}#app .qz2.dict .q-text .speak.big{display:inline-flex!important;align-items:center;justify-content:center}
 /* v1.11.1 RYU 2026-11-30: phone = one control row: 문장 · 단어 · 퀴즈 | 2회 · x1.0 (no key badges, no 반복/배속 labels, no repeat icon) */
 @media (max-width:760px){
- #app #controls{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;column-gap:6px!important;row-gap:8px!important}
- #app #controls>.seg{order:1;flex:0 1 auto!important;margin:0!important;width:auto!important;min-width:0}
- #app #controls>.seg button{padding:0 9px!important;gap:4px!important;min-width:0}
+ #app #controls{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between!important;column-gap:6px;row-gap:8px}
+ #app #controls>.seg{order:1;flex:0 1 auto;margin:0!important;width:auto!important;min-width:0}
+ #app #controls>.seg button{padding:0 9px!important;gap:4px;min-width:0}
  #app #controls>.seg .ll{display:none!important}#app #controls>.seg .sl{display:inline!important}
  #app #controls .kc{display:none!important}
- #app #controls>.seg{flex:1 1 auto!important;display:flex!important}#app #controls>.seg button{flex:1 1 0!important;justify-content:center}
- #app #controls .opts{order:2;flex:0 0 auto!important;margin:0 0 0 auto!important;width:auto!important;display:flex!important;gap:3px!important;padding:3px!important}
+ #app #controls>.seg{flex:1 1 auto;display:flex!important}#app #controls>.seg button{flex:1 1 0;justify-content:center}
+ #app #controls .opts{order:2;flex:0 0 auto;margin:0 0 0 auto!important;width:auto!important;display:flex!important;gap:3px!important;padding:3px!important}
  #app #controls .opts .olab,#app #controls .opts .repw svg{display:none!important}
  #app #controls .opts #repSel{padding-left:12px!important}
 }
 @media (max-width:350px){#app #controls>.seg button{padding:0 6px!important}#app #controls .opts .bsel.osel{padding-left:8px!important;padding-right:22px!important}
- #app #controls #bact{order:3;flex:1 1 100%!important}
- #app #controls #kbinfo{order:4;flex:1 1 100%!important}
+ #app #controls #bact{order:3;flex:1 1 100%}
+ #app #controls #kbinfo{order:4;flex:1 1 100%}
 }
 
 /* v1.11.5 RYU 2026-11-30: bundle list = left-aligned rows (number pill, title, local word in grey); on wider screens it opens under 「다른 묶음」 on the right */
@@ -1407,14 +1407,14 @@ html.tab #app .cards .face .hc .lo{font-size:18px}
 /* #10 country pages: the bundle band already shows the title and its local name */
 #app #view>.info:not(.hdeco)>h2:first-child,#app #view>.info:not(.hdeco)>h2:first-child+.sub2{display:none}
 /* #15 country facts: pale rows, small grey labels (no lines, no coloured label column) */
-#app .info table.facts{border-collapse:separate!important;border-spacing:0 4px;width:100%}
+#app .info table.facts{border-collapse:separate;border-spacing:0 4px;width:100%}
 #app .info table.facts th,#app .info table.facts td{border:0!important;background:color-mix(in srgb,var(--accent) 6%,var(--sheet))!important;padding:7px 12px!important;vertical-align:top}
 #app .info table.facts th{color:var(--muted)!important;font-weight:600;font-size:13px;white-space:nowrap;border-radius:9px 0 0 9px;box-shadow:inset 3px 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}
 #app .info table.facts td{border-radius:0 9px 9px 0}
 #app .info table.facts tr:nth-child(even) td{background:color-mix(in srgb,var(--accent) 6%,var(--sheet))!important}
 /* #11 word cards: a headword too long for the space beside ☆/speaker goes on its own line under them (fitBig adds .bfull), full card width;
    the word-part chips always sit at the card bottom */
-#app .cards .face .big.bfull{margin-right:0!important;margin-top:36px!important}
+#app .cards .face .big.bfull{margin-right:0;margin-top:36px!important}
 #app .cards .card{display:flex;flex-direction:column}
 #app .cards .card>.face{flex:1 1 auto;display:flex;flex-direction:column}
 #app .cards .card>.face>.fr{flex:1 1 auto;display:flex;flex-direction:column}
@@ -1446,7 +1446,7 @@ html.tab #app .cards .face .hc .lo{font-size:18px}
 #app .info .phr>div:not(.ph-t){padding:5px 0 5px 16px;position:relative}
 #app .info .phr>div:not(.ph-t)>.lo{display:block;font-size:15px}
 #app .info .phr>div:not(.ph-t)::before{content:"";position:absolute;left:2px;top:14px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
-#app .info .phr>div:not(.ph-t)>.r{margin:0 8px 0 0!important;font-size:14px}
+#app .info .phr>div:not(.ph-t)>.r{margin:0 8px 0 0;font-size:14px}
 #app .info .phr>div:not(.ph-t)>.m{font-size:14px}
 /* prev / next: pale tiles with a round arrow on the outer side */
 #app .nextrow .nextbun,#app .nextrow .nextbun.prevbun{display:grid!important;grid-template-columns:minmax(0,1fr) 34px;grid-template-rows:auto auto;column-gap:12px;align-items:center;background:color-mix(in srgb,var(--accent) 7%,var(--sheet))!important;border:1px solid color-mix(in srgb,var(--accent) 16%,var(--line))!important;border-radius:18px!important;padding:12px 14px 12px 18px!important}
@@ -1457,7 +1457,7 @@ html.tab #app .cards .face .hc .lo{font-size:18px}
 #app .nextrow .nextbun.prevbun .nbl,#app .nextrow .nextbun.prevbun .nbn{grid-column:2;justify-self:start}
 #app .nextrow .nextbun .nbl{font-size:12.5px;color:var(--muted);font-weight:600}
 #app .nextrow .nextbun .nbn{font-size:14.5px;font-weight:700;color:var(--ink)}
-#app .nextrow .nextbun .nbn{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
+#app .nextrow .nextbun .nbn{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
 #app .nextrow .nextbun.prevbun .nbn{text-align:left}#app .nextrow .nextbun:not(.prevbun) .nbn{text-align:right}
 @media (max-width:600px){#app .nextrow .nextbun,#app .nextrow .nextbun.prevbun{column-gap:8px;padding:10px 12px!important;grid-template-columns:minmax(0,1fr) 28px}#app .nextrow .nextbun.prevbun{grid-template-columns:28px minmax(0,1fr)}#app .nextrow .nextbun .nba{width:28px;height:28px;font-size:15px}}
 #app .nextrow .nextbun:hover{background:color-mix(in srgb,var(--accent) 12%,var(--sheet))!important}
@@ -1471,8 +1471,8 @@ html.tab #app .cards .face .hc .lo{font-size:18px}
 #app .info.hdeco .hc{background:color-mix(in srgb,var(--accent) 5%,var(--sheet));border-color:color-mix(in srgb,var(--accent) 14%,var(--line));box-shadow:none;padding:11px 14px}
 #app .info.hdeco .hc::before{display:none}
 #app .info.hdeco .hct{padding-bottom:4px;margin-bottom:6px;border-bottom:1px dashed color-mix(in srgb,var(--accent) 22%,var(--line))}
-#app .info.hdeco .hbox{--hbc:var(--accent)!important;background:color-mix(in srgb,var(--accent) 5%,var(--sheet));border:1px solid color-mix(in srgb,var(--accent) 14%,var(--line));box-shadow:none}
-#app .info.hdeco .hbox>h3{background:none!important;border-bottom:1px dashed color-mix(in srgb,var(--accent) 22%,var(--line))!important;margin:0 16px!important;padding:12px 0 9px!important}
+#app .info.hdeco .hbox{--hbc:var(--accent);background:color-mix(in srgb,var(--accent) 5%,var(--sheet));border:1px solid color-mix(in srgb,var(--accent) 14%,var(--line));box-shadow:none}
+#app .info.hdeco .hbox>h3{background:none;border-bottom:1px dashed color-mix(in srgb,var(--accent) 22%,var(--line));margin:0 16px!important;padding:12px 0 9px!important}
 #app .info.hdeco .hbox>h3 .hnum{width:22px;height:22px;font-size:12px}
 #app .info.hdeco .hlead{background:color-mix(in srgb,var(--accent) 8%,var(--sheet));border:1px solid color-mix(in srgb,var(--accent) 16%,var(--line))}
 /* v1.14.2 RYU 2026-11-30: country pages take the help pages' box rhythm (same padding, dashed line under each box title, 12px gaps, phrase box as a pale box) */
@@ -1486,33 +1486,33 @@ html.tab #app .cards .face .hc .lo{font-size:18px}
 #app .info .phr>div:not(.ph-t){border-top-color:color-mix(in srgb,var(--accent) 18%,var(--line))}
 #app .info .phr .ph-t+div{border-top:0!important}
 /* v1.16.2 RYU 2026-12-01: phone prev/next names smaller, one line with … */
-@media (max-width:600px){#app .nextrow .nextbun .nbn{-webkit-line-clamp:1;line-clamp:1;display:block;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;max-width:100%}#app .nextrow .nextbun .nbl{font-size:11.5px}}
+@media (max-width:600px){#app .nextrow .nextbun .nbn{-webkit-line-clamp:1;line-clamp:1;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;max-width:100%}#app .nextrow .nextbun .nbl{font-size:11.5px}}
 /* v1.36.11 RYU 2026-12-03: no 이전/다음 묶음 label on the bottom tiles; the arrow says it, title centred on the arrow */
 #app .nextrow .nextbun .nbn{grid-row:1/3;align-self:center}
 /* v1.16.2 RYU 2026-12-01: main menu as browser tabs; the chosen tab joins the panel holding the sub chips (.tabpanel); info line = counts only (name repeats the chosen chip), none on phones */
 #app{--tbar:color-mix(in srgb,var(--accent) 11%,var(--bg));--tsep:color-mix(in srgb,var(--accent) 25%,var(--line))}#app .menubox.tabbed{display:block!important;padding:0!important;background:var(--tbar)!important;overflow:hidden;border:1px solid var(--tsep)!important}
 :root[data-theme="dark"] #app{--tbar:color-mix(in srgb,var(--accent) 16%,var(--bg))}
-#app .menubox.tabbed>.hs:first-child{margin:0!important}
+#app .menubox.tabbed>.hs:first-child{margin:0}
 :is(#app .menubox.tabbed #groups,#app .stick #stickG){background:transparent!important;border-radius:0!important;padding:7px 14px 0!important;gap:0!important;align-items:flex-end!important;box-shadow:none!important;overflow-y:hidden}
 :is(#app .menubox.tabbed #groups,#app .stick #stickG) .glide{display:none!important}
-:is(#app .menubox.tabbed #groups,#app .stick #stickG) .group{position:relative;border-radius:12px 12px 0 0!important;background:transparent!important;color:var(--muted)!important;box-shadow:none!important;padding:10px 16px 11px!important;margin:0!important;font-weight:600!important;border:0!important;z-index:1}
+:is(#app .menubox.tabbed #groups,#app .stick #stickG) .group{position:relative;border-radius:12px 12px 0 0!important;background:transparent!important;color:var(--muted)!important;box-shadow:none!important;padding:10px 16px 11px!important;margin:0!important;font-weight:600;border:0!important;z-index:1}
 /* separators: thin vertical line, hidden next to the chosen tab (like Chrome) */
-:is(#app .menubox.tabbed #groups,#app .stick #stickG) .group::before{content:""!important;display:block!important;position:absolute!important;left:0!important;top:30%!important;height:40%!important;width:1px!important;transform:none!important;background:var(--tsep)!important;opacity:1!important}
+:is(#app .menubox.tabbed #groups,#app .stick #stickG) .group::before{content:""!important;display:block;position:absolute!important;left:0!important;top:30%!important;height:40%!important;width:1px!important;transform:none!important;background:var(--tsep)!important;opacity:1!important}
 :is(#app .menubox.tabbed #groups,#app .stick #stickG) .group:first-child::before,:is(#app .menubox.tabbed #groups,#app .stick #stickG) .group[aria-pressed="true"]+.group::before{opacity:0!important}
 :is(#app .menubox.tabbed #groups,#app .stick #stickG) .group::after{content:none}
 @media (hover:hover){:is(#app .menubox.tabbed #groups,#app .stick #stickG) .group:not([aria-pressed="true"]):hover{color:var(--accent)!important;background:color-mix(in srgb,var(--sheet) 50%,transparent)!important}}
 /* chosen tab: same colour as the panel below, joined to it, with curved feet; thin accent line on top */
-:is(#app .menubox.tabbed #groups,#app .stick #stickG) .group[aria-pressed="true"]{background:var(--sheet)!important;color:var(--accent)!important;font-weight:800!important;box-shadow:inset 0 3px 0 var(--accent)!important;z-index:2}
-:is(#app .menubox.tabbed #groups,#app .stick #stickG) .group[aria-pressed="true"]::before,:is(#app .menubox.tabbed #groups,#app .stick #stickG) .group[aria-pressed="true"]::after{content:""!important;display:block!important;position:absolute!important;bottom:0!important;top:auto!important;width:12px!important;height:12px!important;opacity:1!important;transform:none!important}
+:is(#app .menubox.tabbed #groups,#app .stick #stickG) .group[aria-pressed="true"]{background:var(--sheet)!important;color:var(--accent)!important;font-weight:800;box-shadow:inset 0 3px 0 var(--accent)!important;z-index:2}
+:is(#app .menubox.tabbed #groups,#app .stick #stickG) .group[aria-pressed="true"]::before,:is(#app .menubox.tabbed #groups,#app .stick #stickG) .group[aria-pressed="true"]::after{content:""!important;display:block;position:absolute!important;bottom:0;top:auto!important;width:12px!important;height:12px!important;opacity:1!important;transform:none!important}
 :is(#app .menubox.tabbed #groups,#app .stick #stickG) .group[aria-pressed="true"]::before{left:-12px!important;background:radial-gradient(circle at 0 0,transparent 11.5px,var(--sheet) 12px)!important}
-:is(#app .menubox.tabbed #groups,#app .stick #stickG) .group[aria-pressed="true"]::after{right:-12px!important;left:auto!important;background:radial-gradient(circle at 100% 0,transparent 11.5px,var(--sheet) 12px)!important}
+:is(#app .menubox.tabbed #groups,#app .stick #stickG) .group[aria-pressed="true"]::after{right:-12px;left:auto;background:radial-gradient(circle at 100% 0,transparent 11.5px,var(--sheet) 12px)}
 /* the country and help tabs sit a little apart */
 :is(#app .menubox.tabbed #groups,#app .stick #stickG) .group[data-g="P8"]{margin-left:10px!important}
 /* panel under the tabs holds the sub chips and the info chips */
 #app .menubox.tabbed .tabpanel{background:var(--sheet);padding:10px 10px 9px;display:flex;flex-direction:column;gap:8px;position:relative;z-index:1}
-#app .menubox.tabbed .tabpanel>.hs{margin:0!important}
+#app .menubox.tabbed .tabpanel>.hs{margin:0}
 @media (min-width:900px){
- :is(#app .menubox.tabbed #groups,#app .stick #stickG) .group{flex:1 1 0!important;justify-content:center;text-align:center;font-size:16px!important}
+ :is(#app .menubox.tabbed #groups,#app .stick #stickG) .group{flex:1 1 0;justify-content:center;text-align:center;font-size:16px!important}
  #app .menubox.tabbed .tabpanel{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:16px;padding:12px 14px 11px}
  #app .menubox.tabbed .tabpanel>:first-child{flex:0 1 auto;min-width:0;max-width:100%}
  #app .menubox.tabbed .tabpanel>.sinfo{flex:0 0 auto;white-space:nowrap}
@@ -1523,14 +1523,14 @@ html.tab #app .cards .face .hc .lo{font-size:18px}
  :is(#app .menubox.tabbed #groups,#app .stick #stickG) .group[data-g="P8"]{margin-left:6px!important}
  #app .menubox.tabbed .tabpanel{padding:9px 8px 8px}
 }
-:is(#app .menubox.tabbed #groups,#app .stick #stickG) .group::before{font-size:0!important;color:transparent!important}
-:is(#app .menubox.tabbed #groups,#app .stick #stickG) .group:not([aria-pressed="true"])::after{display:none!important}
-#app .menubox.tabbed .sinfo .si-t{display:none!important}
+:is(#app .menubox.tabbed #groups,#app .stick #stickG) .group::before{font-size:0;color:transparent!important}
+:is(#app .menubox.tabbed #groups,#app .stick #stickG) .group:not([aria-pressed="true"])::after{display:none}
+#app .menubox.tabbed .sinfo .si-t{display:none}
 /* v1.16.2 RYU: no count line under the chips on any screen */#app .menubox.tabbed .sinfo{display:none!important}
 /* pad / narrow PC: all tabs share the row */
-@media (min-width:641px) and (max-width:899px){:is(#app .menubox.tabbed #groups,#app .stick #stickG) .group{flex:1 1 auto!important;justify-content:center;padding:10px 8px 11px!important}}
+@media (min-width:641px) and (max-width:899px){:is(#app .menubox.tabbed #groups,#app .stick #stickG) .group{flex:1 1 auto;justify-content:center;padding:10px 8px 11px!important}}
 /* bar that sticks on top while scrolling: same tab bar, the chosen tab joins the bar's white edge below */
-#app .stick.stick #stickG{background:var(--tbar)!important;border-radius:14px 14px 0 0!important;padding:6px 14px 0!important;align-self:stretch!important}
+#app .stick.stick #stickG{background:var(--tbar)!important;border-radius:14px 14px 0 0!important;padding:6px 14px 0!important;align-self:stretch}
 /* v1.16.2 RYU 2026-12-01: lesson number pill inverted (filled accent) = the chosen bundle, like the chosen chip */#band .bh-no{background:var(--accent)!important;color:var(--sheet)!important;border-color:var(--accent)!important}
 
 /* v1.16.3 RYU 2026-12-01: phones hide the 다음 새 묶음 line (it takes a whole row); iPad/PC keep it */@media (max-width:600px){#app .mine .mn-nx{display:none!important}}
@@ -1546,8 +1546,8 @@ html.tab #app .cards .face .hc .lo{font-size:18px}
 #app header h1.lotitle{font-size:46px!important;line-height:50px!important;height:auto!important}
 #app header .search{order:9;flex:0 0 auto;width:min(600px,calc(100% - 200px));margin-top:12px!important;position:relative;z-index:3}
 #app header .search input{border:0!important;box-shadow:0 2px 10px rgba(0,0,0,.14)!important}
-#app header .elehd{bottom:50px!important;max-height:126px!important}
-#app header .hart{bottom:46px!important;height:72%!important}
+#app header .elehd{bottom:50px;max-height:126px!important}
+#app header .hart{bottom:46px;height:72%!important}
 #app #mine{margin-top:-52px!important;position:relative;z-index:4;padding:0 28px}
 /* every line of the hero starts on one left edge (eyebrow, title, count pills, search, stat cards) */
 #app header .eyebrow{padding-left:0!important}
@@ -1563,13 +1563,13 @@ html.tab #app .cards .face .hc .lo{font-size:18px}
  #app header{padding:12px 12px 28px!important}
  #app header h1.lotitle{font-size:30px!important;line-height:36px!important}
  #app header .search{width:100%;margin-top:10px!important}
- #app header .elehd{bottom:auto!important;top:6px;max-height:70px!important}
- #app header .hart{bottom:84px!important;height:52%!important}
+ #app header .elehd{bottom:auto;top:6px;max-height:70px!important}
+ #app header .hart{bottom:84px;height:52%!important}
  #app #mine{margin-top:-26px!important;padding:0 12px}
  /* phone: search and the three cards share the same left and right edges; card text starts at the top; 내 진도 drops the "3 / 735 묶음" line (the bar shows it) so the cards are lower */
  #app .mine .mn{justify-content:flex-start!important;padding:7px 10px 8px!important}
  #app .mine .mn-pr{padding-bottom:14px!important}
- #app .mine .mn-pr .mbar{left:10px!important;right:10px!important}
+ #app .mine .mn-pr .mbar{left:10px;right:10px}
  #app .mine .mn-pr b em{display:none!important}
  #app header .brand,#app header .eyebrow{padding-left:0!important}
  #app header .elehd{right:6px!important}
@@ -1653,118 +1653,118 @@ html #app .lh #band{margin:0!important;padding:0!important;background:none!impor
 html #app .lh #band .brow.bh{background:none!important;box-shadow:none!important;border-radius:0!important;padding:14px 18px 12px!important;border-bottom:1px solid var(--line)!important;gap:12px!important}
 html #app .lh #band .bh-no{font:600 11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace!important;color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 10%,var(--sheet))!important;border:0!important;border-radius:6px!important;padding:5px 7px!important;letter-spacing:.02em}
 html #app .lh #band .bh-tt b{font-size:18px!important;letter-spacing:-.01em}
-html #app .lh #band .bh-tt .lo{font-size:15px!important;font-weight:500!important;color:var(--accent)!important}
-html #app .lh #band .bh-pick{gap:6px!important;font-size:12.5px!important;font-weight:600;color:var(--muted)!important;background:none!important;border:1px solid var(--line)!important;border-radius:8px!important;padding:6px 10px!important}
+html #app .lh #band .bh-tt .lo{font-size:15px;font-weight:500;color:var(--accent)!important}
+html #app .lh #band .bh-pick{gap:6px!important;font-size:12.5px;font-weight:600;color:var(--muted)!important;background:none!important;border:1px solid var(--line)!important;border-radius:8px!important;padding:6px 10px!important}
 html #app .lh #band .bh-pick svg{color:var(--muted)}html #app .lh #band .bh-pick i{color:var(--muted)!important;font-size:11px}
 html #app .lh #band .bandrow{background:none!important;border:0!important;border-radius:0!important;padding:16px 18px!important;gap:18px!important;margin:0!important;align-items:flex-start!important}
-html #app .lh #band .bandpic{flex:0 0 184px!important;max-width:184px!important;display:block!important}
-html #app .lh #band .bandpic svg{width:100%!important;height:auto!important;aspect-ratio:4/3;max-height:none!important;border-radius:10px!important;object-fit:cover}
-html #app .lh #band .bandtxt{justify-content:flex-start!important;gap:0}
+html #app .lh #band .bandpic{flex:0 0 184px!important;max-width:184px;display:block!important}
+html #app .lh #band .bandpic svg{width:100%!important;height:auto!important;aspect-ratio:4/3;max-height:none;border-radius:10px!important;object-fit:cover}
+html #app .lh #band .bandtxt{justify-content:flex-start;gap:0}
 html #app .lh #band .bintro{font-size:15px!important;line-height:1.6!important;color:var(--ink)!important;margin:0 0 12px!important;font-weight:500}
-html #app .lh #band .bandtxt .box{display:grid!important;grid-template-columns:1fr 1fr!important;gap:0 22px!important;margin:0!important;border-top:1px solid var(--line)!important}
+html #app .lh #band .bandtxt .box{display:grid!important;grid-template-columns:1fr 1fr;gap:0 22px!important;margin:0!important;border-top:1px solid var(--line)!important}
 html #app .lh #band .box p.bl{position:relative;background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:8px 0 8px 22px!important;font-size:13.5px!important;line-height:1.55!important;color:var(--ink2,var(--ink))!important;margin:0!important}
-html #app .lh #band .box p.bl::before{content:attr(data-n)!important;display:block!important;position:absolute;left:0;top:10px;width:15px;height:15px;border-radius:4px;background:color-mix(in srgb,var(--accent) 12%,var(--sheet));color:var(--accent);font:700 10px/15px var(--display,system-ui);text-align:center}
+html #app .lh #band .box p.bl::before{content:attr(data-n);display:block;position:absolute;left:0;top:10px;width:15px;height:15px;border-radius:4px;background:color-mix(in srgb,var(--accent) 12%,var(--sheet));color:var(--accent);font:700 10px/15px var(--display,system-ui);text-align:center}
 /* controls = card footer */
-html #app .lh #controls{margin:0!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:color-mix(in srgb,var(--accent) 4%,var(--sheet))!important;padding:10px 14px!important;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important;justify-content:flex-start!important}
-html #app .lh #controls>.seg{order:1!important;background:color-mix(in srgb,var(--accent) 9%,var(--sheet))!important;border-radius:9px!important;padding:3px!important;margin:0!important;flex:0 0 auto!important}
+html #app .lh #controls{margin:0!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:color-mix(in srgb,var(--accent) 4%,var(--sheet))!important;padding:10px 14px!important;display:flex!important;flex-wrap:nowrap;align-items:center;gap:8px;justify-content:flex-start!important}
+html #app .lh #controls>.seg{order:1;background:color-mix(in srgb,var(--accent) 9%,var(--sheet))!important;border-radius:9px!important;padding:3px!important;margin:0!important;flex:0 0 auto}
 html #app .lh #controls>.seg button{border-radius:7px!important;height:30px!important;font-size:13px!important;padding:0 10px!important;border:0!important}
 html #app .lh #controls>.seg button[aria-pressed=true]{background:var(--sheet)!important;color:var(--accent)!important;box-shadow:0 1px 2px rgba(0,0,0,.12)!important;border:0!important}
 html #app .lh #controls>.seg button[aria-pressed=true] .kc{background:transparent!important;color:var(--accent)!important;border-color:color-mix(in srgb,var(--accent) 40%,transparent)!important}
-html #app .lh #controls .kc{font-size:9.5px!important;min-width:15px!important;height:15px!important;line-height:13px!important;padding:0 3px!important;opacity:.75}
-html #app .lh #controls .opts{order:2!important;margin:0 0 0 auto!important;background:none!important;padding:0!important;gap:6px!important;display:flex!important}
+html #app .lh #controls .kc{font-size:9.5px;min-width:15px;height:15px!important;line-height:13px!important;padding:0 3px!important;opacity:.75}
+html #app .lh #controls .opts{order:2;margin:0 0 0 auto!important;background:none!important;padding:0!important;gap:6px!important;display:flex!important}
 html #app .lh #controls .opts .olab{display:none!important}
 html #app .lh #controls .bsel.osel,html #app .lh #controls .repw{border-radius:8px!important;height:32px!important}
-html #app .lh #controls .bsel.osel{border:1px solid var(--line)!important;background-color:var(--sheet)!important;font-size:13px!important;color:var(--ink)!important}
-html #app .lh #controls #kbinfo{order:3!important;margin:0!important;flex:0 0 auto!important;gap:6px!important;display:flex!important;align-items:center}
+html #app .lh #controls .bsel.osel{border:1px solid var(--line)!important;background-color:var(--sheet)!important;font-size:13px;color:var(--ink)!important}
+html #app .lh #controls #kbinfo{order:3!important;margin:0!important;flex:0 0 auto;gap:6px!important;display:flex!important;align-items:center}
 html #app .lh #controls #kbinfo>span{display:none!important}
-html #app .lh #controls #kbinfo label,html #app .lh #controls .kbbtn{border-radius:8px!important;height:32px!important;border:1px solid var(--line)!important;font-size:12.5px!important;padding:0 9px!important;display:inline-flex!important;align-items:center!important;gap:5px}
-html #app .lh #controls #bact{order:4!important;flex:0 0 auto!important;margin:0 0 0 4px!important;padding:0 0 0 12px!important;border:0!important;border-left:1px solid var(--line)!important;gap:6px!important;width:auto!important;justify-content:flex-end!important}
+html #app .lh #controls #kbinfo label,html #app .lh #controls .kbbtn{border-radius:8px!important;height:32px!important;border:1px solid var(--line)!important;font-size:12.5px;padding:0 9px!important;display:inline-flex!important;align-items:center!important;gap:5px}
+html #app .lh #controls #bact{order:4!important;flex:0 0 auto;margin:0 0 0 4px!important;padding:0 0 0 12px!important;border:0!important;border-left:1px solid var(--line)!important;gap:6px!important;width:auto!important;justify-content:flex-end!important}
 html #app .lh #controls #bact .speak.all{height:32px!important;border-radius:8px!important;font-size:13px!important;padding:0 11px!important}
-html #app .lh #controls #bact .speak.all:not([data-chain]){order:1!important;background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important}
+html #app .lh #controls #bact .speak.all:not([data-chain]){order:1;background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important}
 html #app .lh #controls #bact .speak.all:not([data-chain]) span,html #app .lh #controls #bact .speak.all:not([data-chain]) svg{color:#fff!important}
 html #app .lh #controls #bact .speak.all:not([data-chain]) .kc{color:#fff!important;border-color:rgba(255,255,255,.6)!important;background:transparent!important}
-html #app .lh #controls #bact [data-chain]{order:2!important}
+html #app .lh #controls #bact [data-chain]{order:2}
 /* iPad / narrower PC: footer may wrap into 2 rows, play buttons right */
-@media (max-width:1180px) and (min-width:601px){html #app .lh #controls{flex-wrap:wrap!important;row-gap:8px!important}html #app .lh #controls #bact{margin-left:auto!important}}
+@media (max-width:1180px) and (min-width:601px){html #app .lh #controls{flex-wrap:wrap;row-gap:8px}html #app .lh #controls #bact{margin-left:auto!important}}
 /* phone */
 @media (max-width:600px){
  html #app .lh{margin:4px 8px 8px;border-radius:14px}
  html #app .lh #band .brow.bh{padding:11px 12px 10px!important;gap:9px!important;align-items:center!important}
- html #app .lh #band .bh-tt{flex-direction:column!important;align-items:flex-start!important;gap:1px!important}
- html #app .lh #band .bh-tt b{font-size:17px!important}html #app .lh #band .bh-tt .lo{font-size:13.5px!important}
+ html #app .lh #band .bh-tt{flex-direction:column;align-items:flex-start!important;gap:1px!important}
+ html #app .lh #band .bh-tt b{font-size:17px!important}html #app .lh #band .bh-tt .lo{font-size:13.5px}
  html #app .lh #band .bh-pick{padding:7px 9px!important}
- html #app .lh #band .bandrow{padding:12px!important;gap:12px!important;flex-direction:row!important;flex-wrap:wrap!important}
- html #app .lh #band .bandpic{flex:0 0 108px!important;max-width:108px!important}
- html #app .lh #band .bandtxt{flex:1 1 0!important;min-width:0}
+ html #app .lh #band .bandrow{padding:12px!important;gap:12px!important;flex-direction:row;flex-wrap:wrap}
+ html #app .lh #band .bandpic{flex:0 0 108px!important;max-width:108px}
+ html #app .lh #band .bandtxt{flex:1 1 0;min-width:0}
  html #app .lh #band .bintro{font-size:14px!important;line-height:1.55!important;margin:0!important}
- html #app .lh #band .tiptog{margin-top:8px!important;background:none!important;border:0!important;padding:0!important;font-size:12.5px!important;color:var(--accent)!important;height:auto!important;width:auto!important;font-weight:700}
- html #app .lh #controls{flex-wrap:wrap!important;padding:10px!important;gap:8px!important}
- html #app .lh #controls>.seg{flex:1 1 auto!important;order:1!important}
- html #app .lh #controls>.seg button{flex:1 1 0!important;justify-content:center}
- html #app .lh #controls .opts{order:2!important;gap:4px!important}
+ html #app .lh #band .tiptog{margin-top:8px!important;background:none!important;border:0!important;padding:0!important;font-size:12.5px;color:var(--accent)!important;height:auto!important;width:auto!important;font-weight:700}
+ html #app .lh #controls{flex-wrap:wrap;padding:10px!important;gap:8px}
+ html #app .lh #controls>.seg{flex:1 1 auto;order:1}
+ html #app .lh #controls>.seg button{flex:1 1 0;justify-content:center}
+ html #app .lh #controls .opts{order:2;gap:4px!important}
  html #app .lh #controls .bsel.osel{padding-left:9px!important}
  html #app .lh #controls #kbinfo{display:none!important}
- html #app .lh #controls #bact{order:3!important;flex:1 1 100%!important;border:0!important;padding:0!important;margin:0!important;display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}
- html #app .lh #controls #bact .speak.all{justify-content:center!important;height:36px!important}
+ html #app .lh #controls #bact{order:3!important;flex:1 1 100%;border:0!important;padding:0!important;margin:0!important;display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}
+ html #app .lh #controls #bact .speak.all{justify-content:center;height:36px!important}
 }
 html #app .lh #controls>.seg button[aria-pressed=true] span{color:var(--accent)!important}
-html #app .lh #band{gap:0!important}html #app .lh #band>*{margin-top:0!important}
+html #app .lh #band{gap:0}html #app .lh #band>*{margin-top:0!important}
 html #app .lh #band .brow.bh{padding:11px 16px!important}
 html #app .lh #band .bandrow{padding:14px 16px 14px!important}
 @media (min-width:601px){html #app .lh #band .tiptog{display:none!important}}
 @media (max-width:600px){
- html #app .lh #band .bandtxt .box{grid-template-columns:1fr!important;flex-basis:100%}
+ html #app .lh #band .bandtxt .box{grid-template-columns:1fr;flex-basis:100%}
  html #app .lh #band:not(.tipopen) .bandtxt .box{display:none!important}
  html #app .lh #band .tiptog{position:static!important;display:inline-flex!important;gap:4px}
 }
-@media (max-width:600px){html #app .lh #band .bandrow>.box{flex:1 1 100%!important;border-top:1px solid var(--line)!important;margin:0!important}}
+@media (max-width:600px){html #app .lh #band .bandrow>.box{flex:1 1 100%;border-top:1px solid var(--line)!important;margin:0!important}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #app .lh #controls #bact .speak.all:not([data-chain]) :is(span,svg){color:var(--sheet)!important}}
 :root[data-theme="dark"] #app .lh #controls #bact .speak.all:not([data-chain]) :is(span,svg){color:var(--sheet)!important}
 :root[data-theme="dark"] #app .lh #controls #bact .speak.all:not([data-chain]) .kc{color:var(--sheet)!important;border-color:color-mix(in srgb,var(--sheet) 50%,transparent)!important}
 @media (max-width:600px){
- html #app .lh #band .bandrow>.tiptog{flex:1 1 100%!important;display:flex!important;justify-content:space-between!important;align-items:center;margin:0!important;padding:10px 0 0!important;border-top:1px solid var(--line)!important;border-radius:0!important;font-size:13px!important;color:var(--ink)!important;font-weight:600}
+ html #app .lh #band .bandrow>.tiptog{flex:1 1 100%;display:flex!important;justify-content:space-between;align-items:center;margin:0!important;padding:10px 0 0!important;border-top:1px solid var(--line)!important;border-radius:0!important;font-size:13px;color:var(--ink)!important;font-weight:600}
  html #app .lh #band .bandrow>.tiptog i{color:var(--accent)}
  html #app .lh #band .bandrow{row-gap:10px!important}
  html #app .lh #band .bandrow>.box{border-top:0!important}
 }
 /* ===== 시안 B: 그림을 머리띠 안 작은 그림으로, 팁은 한 줄 3칸 ===== */
 html #app .lh #band .brow.bh{align-items:center!important;padding:14px 16px!important;gap:16px!important;border-bottom:0!important}
-html #app .lh #band .brow.bh .bandpic{flex:0 0 132px!important;max-width:132px!important}
+html #app .lh #band .brow.bh .bandpic{flex:0 0 132px!important;max-width:132px}
 html #app .lh #band .bhcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 html #app .lh #band .bhtop{display:flex;align-items:center;gap:10px}
-html #app .lh #band .bhcol .bintro{margin:0!important;font-size:14.5px!important;font-weight:400!important;color:var(--muted)!important;line-height:1.55!important}
+html #app .lh #band .bhcol .bintro{margin:0!important;font-size:14.5px!important;font-weight:400;color:var(--muted)!important;line-height:1.55!important}
 html #app .lh #band .brow.bh{align-items:flex-start!important}html #app .lh #band .bh-pick{align-self:flex-start}
 html #app .lh #band .bandrow{padding:0 16px 14px!important}
 html #app .lh #band .bandrow .bandtxt{width:100%}
-html #app .lh #band .bandtxt .box{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;border:1px solid var(--line)!important;border-radius:10px;background:color-mix(in srgb,var(--accent) 3%,var(--sheet))!important}
+html #app .lh #band .bandtxt .box{grid-template-columns:repeat(3,minmax(0,1fr));gap:0!important;border:1px solid var(--line)!important;border-radius:10px;background:color-mix(in srgb,var(--accent) 3%,var(--sheet))!important}
 html #app .lh #band .box p.bl{grid-column:auto!important;border:0!important;border-left:1px solid var(--line)!important;padding:10px 12px 10px 34px!important;font-size:13px!important}
 html #app .lh #band .box p.bl:first-child{border-left:0!important}
 html #app .lh #band .box p.bl::before{left:12px;top:12px}
-@media (max-width:900px) and (min-width:601px){html #app .lh #band .bandtxt .box{grid-template-columns:1fr!important}html #app .lh #band .box p.bl{border-left:0!important;border-top:1px solid var(--line)!important}html #app .lh #band .box p.bl:first-child{border-top:0!important}}
+@media (max-width:900px) and (min-width:601px){html #app .lh #band .bandtxt .box{grid-template-columns:1fr}html #app .lh #band .box p.bl{border-left:0!important;border-top:1px solid var(--line)!important}html #app .lh #band .box p.bl:first-child{border-top:0!important}}
 @media (max-width:600px){
- html #app .lh #band .brow.bh{padding:12px!important;gap:12px!important;flex-wrap:wrap!important}
- html #app .lh #band .brow.bh .bandpic{flex:0 0 76px!important;max-width:76px!important}
- html #app .lh #band .brow.bh .bandpic svg{aspect-ratio:1/1!important}
+ html #app .lh #band .brow.bh{padding:12px!important;gap:12px!important;flex-wrap:wrap}
+ html #app .lh #band .brow.bh .bandpic{flex:0 0 76px!important;max-width:76px}
+ html #app .lh #band .brow.bh .bandpic svg{aspect-ratio:1/1}
  html #app .lh #band .bhtop .bh-no{display:none}
  html #app .lh #band .bhcol .bintro{font-size:13px!important}
  html #app .lh #band .bandrow{padding:0 12px 12px!important}
- html #app .lh #band .bandtxt .box{grid-template-columns:1fr!important}
+ html #app .lh #band .bandtxt .box{grid-template-columns:1fr}
  html #app .lh #band .box p.bl{border-left:0!important;border-top:1px solid var(--line)!important}html #app .lh #band .box p.bl:first-child{border-top:0!important}
 }
-html #app .lh #band .brow.bh .bandpic{flex:0 0 120px!important;max-width:120px!important}
-html #app .lh #band .brow.bh .bandpic svg{aspect-ratio:3/2!important}
+html #app .lh #band .brow.bh .bandpic{flex:0 0 120px!important;max-width:120px}
+html #app .lh #band .brow.bh .bandpic svg{aspect-ratio:3/2}
 html #app .lh #band .bhcol{align-self:center}
-@media (max-width:600px){html #app .lh #band .bandrow>.tiptog{width:100%}html #app .lh #band .bandrow{flex-direction:column!important}html #app .lh #band .brow.bh .bandpic{flex-basis:76px!important;max-width:76px!important}html #app .lh #band .brow.bh .bandpic svg{aspect-ratio:1/1!important}html #app .lh #band .bhcol{align-self:flex-start}}
-@media (max-width:600px){html #app .lh #band .bandrow{display:flex!important;flex-wrap:wrap!important;grid-template-columns:none!important}html #app .lh #band .bandrow>.tiptog,html #app .lh #band .bandrow>.box{flex:1 1 100%!important;width:100%!important;max-width:none!important;grid-column:1/-1!important}html #app .lh #band .bandrow>.box{background:none!important;padding:0!important;border-radius:0!important}}
-@media (max-width:1180px) and (min-width:601px){html #app .lh #controls{flex-wrap:nowrap!important}html #app .lh #controls .kc{display:none!important}html #app .lh #controls>.seg button{padding:0 9px!important}html #app .lh #controls #bact{margin-left:0!important;padding-left:8px!important}html #app .lh #controls .opts{gap:4px!important}}
-@media (max-width:960px) and (min-width:601px){html #app .lh #controls{flex-wrap:wrap!important}html #app .lh #controls #bact{margin-left:auto!important;border-left:0!important}}
-@media (max-width:600px){html #app .lh #band .brow.bh{align-items:center!important;row-gap:10px!important}html #app .lh #band .brow.bh>.bintro{flex:1 1 100%!important;margin:0!important;font-size:13.5px!important;color:var(--muted)!important;line-height:1.55!important}
-html #app .lh #band .brow.bh .bandpic{flex-basis:60px!important;max-width:60px!important}html #app .lh #band .bhcol{align-self:center}html #app .lh #band .bh-pick{align-self:center}}
+@media (max-width:600px){html #app .lh #band .bandrow>.tiptog{width:100%}html #app .lh #band .bandrow{flex-direction:column}html #app .lh #band .brow.bh .bandpic{flex-basis:76px!important;max-width:76px}html #app .lh #band .brow.bh .bandpic svg{aspect-ratio:1/1}html #app .lh #band .bhcol{align-self:flex-start}}
+@media (max-width:600px){html #app .lh #band .bandrow{display:flex!important;flex-wrap:wrap;grid-template-columns:none}html #app .lh #band .bandrow>.tiptog,html #app .lh #band .bandrow>.box{flex:1 1 100%;width:100%!important;max-width:none;grid-column:1/-1!important}html #app .lh #band .bandrow>.box{background:none!important;padding:0!important;border-radius:0!important}}
+@media (max-width:1180px) and (min-width:601px){html #app .lh #controls{flex-wrap:nowrap}html #app .lh #controls .kc{display:none!important}html #app .lh #controls>.seg button{padding:0 9px!important}html #app .lh #controls #bact{margin-left:0!important;padding-left:8px!important}html #app .lh #controls .opts{gap:4px!important}}
+@media (max-width:960px) and (min-width:601px){html #app .lh #controls{flex-wrap:wrap}html #app .lh #controls #bact{margin-left:auto!important;border-left:0!important}}
+@media (max-width:600px){html #app .lh #band .brow.bh{align-items:center!important;row-gap:10px!important}html #app .lh #band .brow.bh>.bintro{flex:1 1 100%;margin:0!important;font-size:13.5px!important;color:var(--muted)!important;line-height:1.55!important}
+html #app .lh #band .brow.bh .bandpic{flex-basis:60px!important;max-width:60px}html #app .lh #band .bhcol{align-self:center}html #app .lh #band .bh-pick{align-self:center}}
 @media (max-width:600px){html #app .lh #band .bh-pick svg{display:none}html #app .lh #band .bh-pick{padding:6px 9px!important}}
 /* B: columns follow the tip count — 1 = full width, 2 = halves, 3 = thirds, 4 = 2×2 */
 @media (min-width:901px){
- html #app .lh #band .bandtxt .box:has(>p.bl:only-child){grid-template-columns:1fr!important}
- html #app .lh #band .bandtxt .box:has(>p.bl:nth-child(2):last-child),html #app .lh #band .bandtxt .box:has(>p.bl:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html #app .lh #band .bandtxt .box:has(>p.bl:only-child){grid-template-columns:1fr}
+ html #app .lh #band .bandtxt .box:has(>p.bl:nth-child(2):last-child),html #app .lh #band .bandtxt .box:has(>p.bl:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
  html #app .lh #band .bandtxt .box:has(>p.bl:nth-child(4):last-child)>p.bl:nth-child(n+3){border-top:1px solid var(--line)!important}
  html #app .lh #band .bandtxt .box:has(>p.bl:nth-child(4):last-child)>p.bl:nth-child(3){border-left:0!important}
 }
@@ -1772,23 +1772,23 @@ html #app .lh #band .bandtxt .box:not(:has(p.bl)){display:none!important}
 html #app .lh #band .box p.bl.ex .bk{margin-bottom:6px}
 /* tips: one strip, each tip as wide as its text needs (flex-grow = text length) so the cells end at about the same height; 4 tips = 2 rows */
 @media (min-width:901px){
- html #app .lh #band .bandtxt .box{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;grid-template-columns:none!important}
- html #app .lh #band .box p.bl{flex:var(--g,1) 1 0!important;min-width:22%!important;box-sizing:border-box}
- html #app .lh #band .bandtxt .box:has(>p.bl:nth-child(4):last-child)>p.bl{min-width:34%!important}
+ html #app .lh #band .bandtxt .box{display:flex!important;flex-direction:row;flex-wrap:wrap;grid-template-columns:none}
+ html #app .lh #band .box p.bl{flex:var(--g,1) 1 0;min-width:22%;box-sizing:border-box}
+ html #app .lh #band .bandtxt .box:has(>p.bl:nth-child(4):last-child)>p.bl{min-width:34%}
 }
 html #app .lh #band .box p.bl{line-height:1.45!important}
 /* keyboard key hints off in the settings bar (the keyboard button lists the keys) */
 html #app .lh #controls .kc{display:none!important}
 
 /* iPad (html.tab): keep the iPad text sizes (intro 18.5px, tips 17px, title 22px) and the tips strip side by side from 601px */
-html.tab #app .lh #band .bh-tt b{font-size:22px!important}html.tab #app .lh #band .bh-tt .lo{font-size:20px!important}
+html.tab #app .lh #band .bh-tt b{font-size:22px!important}html.tab #app .lh #band .bh-tt .lo{font-size:20px}
 html.tab #app .lh #band .bintro{font-size:18.5px!important}html.tab #app .lh #band .box p.bl{font-size:17px!important}
-html.tab #app .lh #band .bh-no,html.tab #app .lh #band .bh-pick{font-size:15px!important}html.tab #app .lh #band .brow.bh .bandpic{flex-basis:150px!important;max-width:150px!important}
+html.tab #app .lh #band .bh-no,html.tab #app .lh #band .bh-pick{font-size:15px!important}html.tab #app .lh #band .brow.bh .bandpic{flex-basis:150px!important;max-width:150px}
 @media (min-width:601px) and (max-width:900px){
- html #app .lh #band .bandtxt .box{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important}
- html #app .lh #band .box p.bl{flex:var(--g,1) 1 0!important;min-width:30%!important;box-sizing:border-box;border-top:0!important;border-left:1px solid var(--line)!important}
+ html #app .lh #band .bandtxt .box{display:flex!important;flex-direction:row;flex-wrap:wrap}
+ html #app .lh #band .box p.bl{flex:var(--g,1) 1 0;min-width:30%;box-sizing:border-box;border-top:0!important;border-left:1px solid var(--line)!important}
  html #app .lh #band .box p.bl:first-child{border-left:0!important}
- html #app .lh #band .bandtxt .box:has(>p.bl:nth-child(4):last-child)>p.bl{min-width:40%!important}
+ html #app .lh #band .bandtxt .box:has(>p.bl:nth-child(4):last-child)>p.bl{min-width:40%}
 }
 /* v1.36.0 RYU 2026-12-03 (C안): picture in a white frame, number as a filled (reversed) pill, title 20px bold, tip words inline (word bold,
    meaning grey) instead of pills, number/title/다른 묶음 on the picture's top edge (PC and phone). Mockups /mnt/project-files/speakworld/lesson-first-mockup2/ */
@@ -1799,23 +1799,23 @@ html #app .lh #band .bandpic svg{border-radius:10px!important;display:block}
 html #app .lh #band .bh-no{background:var(--accent)!important;color:#fff!important;font:700 12.5px/1 var(--display,system-ui)!important;letter-spacing:.03em;border-radius:999px!important;padding:5px 10px!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #app .lh #band .bh-no{color:var(--sheet)!important}}
 :root[data-theme="dark"] #app .lh #band .bh-no{color:var(--sheet)!important}
-html #app .lh #band .bh-tt b{font-size:20px!important;font-weight:800!important;letter-spacing:-.015em}
-html #app .lh #band .bh-tt .lo{font-size:16px!important;font-weight:600!important}
+html #app .lh #band .bh-tt b{font-size:20px!important;font-weight:800;letter-spacing:-.015em}
+html #app .lh #band .bh-tt .lo{font-size:16px;font-weight:600}
 /* tip words: no pills, inline bold word + grey meaning */
 html #app .lh #band .box p.bl.ex .bk{display:inline!important;margin:0 4px 0 0!important;color:var(--ink)!important;font-size:inherit!important}
 html #app .lh #band .bch{display:inline!important}
-html #app .lh #band .bch .ni{display:inline!important;background:none!important;border:0!important;padding:0!important;border-radius:0!important;font-size:inherit!important;color:var(--muted)!important}
-html #app .lh #band .bch .ni .lo{font-size:inherit!important;font-weight:700!important;color:var(--ink)!important;margin-right:3px}
+html #app .lh #band .bch .ni{display:inline!important;background:none!important;border:0!important;padding:0!important;border-radius:0!important;font-size:inherit;color:var(--muted)!important}
+html #app .lh #band .bch .ni .lo{font-size:inherit!important;font-weight:700;color:var(--ink)!important;margin-right:3px}
 html #app .lh #band .bch .ni:not(:last-child)::after{content:",";margin-right:5px;color:var(--muted)}
-@media (max-width:600px){html #app .lh #band .bh-no{display:inline-block!important;font-size:11px!important;padding:4px 8px!important}html #app .lh #band .bh-tt b{font-size:18px!important}html #app .lh #band .bh-tt .lo{font-size:14px!important}}
+@media (max-width:600px){html #app .lh #band .bh-no{display:inline-block!important;font-size:11px!important;padding:4px 8px!important}html #app .lh #band .bh-tt b{font-size:18px!important}html #app .lh #band .bh-tt .lo{font-size:14px}}
 /* C1: B layout kept; title on its own line, intro under a hairline */
 html #app .lh #band .bhtop{gap:10px!important}
 html #app .lh #band .bhcol{gap:8px!important}
-html #app .lh #band .brow.bh .bandpic{flex:0 0 132px!important;max-width:132px!important}
-@media (max-width:600px){html #app .lh #band .brow.bh .bandpic{flex:0 0 72px!important;max-width:72px!important;padding:3px!important;border-radius:12px!important}}
+html #app .lh #band .brow.bh .bandpic{flex:0 0 132px!important;max-width:132px}
+@media (max-width:600px){html #app .lh #band .brow.bh .bandpic{flex:0 0 72px!important;max-width:72px;padding:3px!important;border-radius:12px!important}}
 /* number, title and 다른 묶음 line up with the top edge of the picture (RYU) */
 html #app .lh #band .brow.bh{align-items:flex-start!important}
-html #app .lh #band .bhcol,html #app .lh #band .bh-pick{align-self:flex-start!important}
+html #app .lh #band .bhcol,html #app .lh #band .bh-pick{align-self:flex-start}
 html #app .lh #band .bhtop{min-height:34px;align-items:center!important}
 html #app .lh #band .bh-pick{height:34px;box-sizing:border-box;margin-top:0!important}
 @media (max-width:600px){html #app .lh #band .bhtop{min-height:30px;flex-wrap:wrap}html #app .lh #band .bh-pick{height:30px}}
@@ -1826,7 +1826,7 @@ html #app .lh #band .bh-pick{height:34px;box-sizing:border-box;margin-top:0!impo
 /* v1.37.1 RYU 2026-12-03 (option C): hero = language colour + dotted world map with the route Korea -> the country (img/hero/, tools/world/hero-map.mjs); no Lao temple sketch, no big mascot; counts as text with dividers (phones too); bigger title/search. --hc/--hdp/--hmap/--hmapp set in start() */
 #app header{isolation:isolate;box-shadow:0 10px 30px -12px color-mix(in srgb,var(--hdp) 70%,transparent)!important}
 #app header .hart{display:none!important}
-#app header::after{content:"";position:absolute;inset:0;width:auto;height:auto;opacity:1;filter:none;border-radius:inherit;z-index:-1;pointer-events:none;display:block!important;background:none}
+#app header::after{content:"";position:absolute;inset:0;width:auto;height:auto;opacity:1;filter:none;border-radius:inherit;z-index:-1;pointer-events:none;display:block;background:none}
 #app header::before{content:"";position:absolute;width:auto;height:auto;opacity:1;filter:none;border-radius:inherit;z-index:-2;pointer-events:none;display:block!important}
 /* text: title bigger, eyebrow quieter, stats as one line with dividers */
 #app header h1.lotitle{text-shadow:0 2px 18px rgba(0,0,0,.28)!important}
@@ -1864,7 +1864,7 @@ html:root #app .lh #controls #bact .speak.all:not([data-chain]):not(.act) .kc{co
 /* v1.37.3 RYU 2026-12-03: phone shows the 한국어 음성 checkbox again, left of the two play buttons on one line (as JeyCampus / PhasaKAO), short label KOR */
 #app #controls label.kok .kshort{display:none}
 @media (max-width:600px){
-html #app .lh #controls #bact:has(>label.kok){grid-template-columns:auto 1fr 1fr!important}
+html #app .lh #controls #bact:has(>label.kok){grid-template-columns:auto 1fr 1fr}
 html #app .lh #controls #bact>label.kok{display:inline-flex!important;align-items:center;justify-content:center;gap:5px;height:36px;box-sizing:border-box;padding:0 10px!important;border:1px solid var(--line)!important;border-radius:8px!important;background:var(--sheet)!important;font-size:13px!important;font-weight:600;color:var(--ink);white-space:nowrap;margin:0!important}
 html #app .lh #controls #bact>label.kok .kfull,html #app .lh #controls #bact>label.kok .kc{display:none!important}
 html #app .lh #controls #bact>label.kok .kshort{display:inline!important}
@@ -1872,24 +1872,24 @@ html #app .lh #controls #bact>label.kok input{margin:0;width:16px;height:16px;ac
 }
 /* v1.38.0 RYU 2026-12-03 (mockup A): word notes in a box with square bullets, not pills. PC: box = sentence card height (top and bottom line up);
    phone/iPad: box under the sentence, same width as the card. 실생활 tag outline only (filled = selected in this app) */
-#app :is(.entry,.dlg) .line.cl>.nt.chips{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 14px!important;align-content:start!important;align-items:baseline;margin:14px -10px 0!important;padding:9px 14px!important;border-radius:12px;background:var(--sheet);border:1px solid var(--line)!important}
+#app :is(.entry,.dlg) .line.cl>.nt.chips{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 14px!important;align-content:start;align-items:baseline;margin:14px -10px 0;padding:9px 14px!important;border-radius:12px;background:var(--sheet);border:1px solid var(--line)!important}
 #app .entry .line.cl>.nt.chips{background:color-mix(in srgb,var(--raise) 55%,var(--sheet))}
 #app :is(.entry,.dlg) .line.cl.playing>.nt.chips{border-color:color-mix(in srgb,var(--play) 45%,var(--line))!important}
-#app :is(.entry,.dlg) .line.cl>.nt.chips .ni{position:relative;display:flex!important;align-items:baseline;flex-wrap:nowrap;white-space:nowrap;gap:0 5px!important;min-width:0;max-width:100%;padding:0 0 0 14px!important;border:0!important;background:none!important;border-radius:0!important;font-size:13.5px!important;line-height:1.45}
+#app :is(.entry,.dlg) .line.cl>.nt.chips .ni{position:relative;display:flex!important;align-items:baseline;flex-wrap:nowrap;white-space:nowrap;gap:0 5px;min-width:0;max-width:100%;padding:0 0 0 14px!important;border:0!important;background:none!important;border-radius:0!important;font-size:13.5px!important;line-height:1.45}
 #app :is(.entry,.dlg) .line.cl>.nt.chips .ni::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:1px;background:var(--accent)}
-#app :is(.entry,.dlg) .line.cl>.nt.chips .ni .lo{font-size:14.5px!important;font-weight:700!important}
+#app :is(.entry,.dlg) .line.cl>.nt.chips .ni .lo{font-size:14.5px!important;font-weight:700}
 #app :is(.entry,.dlg) .line.cl>.nt.chips .ni .nm{overflow:hidden;text-overflow:ellipsis;min-width:0}
 html.tab #app :is(.entry,.dlg) .line.cl>.nt.chips .ni{font-size:16px!important}html.tab #app :is(.entry,.dlg) .line.cl>.nt.chips .ni .lo{font-size:18px!important}html.tab #app :is(.entry,.dlg) .line.cl>.nt.chips .ni::before{width:7px;height:7px}
 @media (max-width:899px){#app :is(.entry,.dlg) .line.cl>.nt.chips{display:flex!important;flex-wrap:wrap;gap:5px 16px!important}}
-@media (min-width:900px){#app :is(.entry,.dlg) .line.cl>.nt.chips{align-self:stretch!important;margin:-8px 0!important;padding:10px 16px!important}}
-#app .entry .line.cl.r .ko::after{background:transparent!important;color:var(--accent)!important;border:1.5px solid var(--accent);line-height:18px!important}
+@media (min-width:900px){#app :is(.entry,.dlg) .line.cl>.nt.chips{align-self:stretch;margin:-8px 0;padding:10px 16px!important}}
+#app .entry .line.cl.r .ko::after{background:transparent;color:var(--accent)!important;border:1.5px solid var(--accent);line-height:18px}
 /* v1.38.1 RYU 2026-12-03 (option 1): word head note (낱말 짜임 etc.) without a pill: grey text after a pale vertical line; word parts = bold word + grey meaning.
    v1.38.1: example notes flow in rows on PC (2 fixed columns cut long notes) */
-#app .entry>.entry-head .hint{padding:0 0 0 12px!important;margin-left:4px!important;border:0!important;border-left:2px solid var(--line)!important;border-radius:0!important;background:none!important;font-size:13px!important;line-height:1.45}
+#app .entry>.entry-head .hint{padding:0 0 0 12px!important;margin-left:4px!important;border:0;border-left:2px solid var(--line);border-radius:0;background:none;font-size:13px!important;line-height:1.45}
 #app .entry>.entry-head .hint .hp b{font-weight:700;color:var(--ink);font-size:14.5px}
 #app .entry>.entry-head .hint .pl{margin:0 8px;font-weight:600}
 #app .entry>.entry-head .hint .hd{margin:0 6px}
-@media (max-width:600px){#app .entry>.entry-head .hint{border-left:0!important;padding-left:0!important;margin-left:0!important}}
+@media (max-width:600px){#app .entry>.entry-head .hint{border-left:0;padding-left:0!important;margin-left:0!important}}
 html.tab #app .entry>.entry-head .hint{font-size:16px!important}html.tab #app .entry>.entry-head .hint .hp b{font-size:18px}
 @media (min-width:900px){#app :is(.entry,.dlg) .line.cl>.nt.chips{display:flex!important;flex-wrap:wrap;gap:5px 18px!important}}
 /* v1.38.2 RYU 2026-12-03 ("해석이 안 보이는 경우가 많음"): PC notes column wider (48%, sentence side narrower), notes text smaller than the sentence, smaller square */
@@ -1905,13 +1905,13 @@ html.tab #app :is(.entry,.dlg) .line.cl>.nt.chips .ni{font-size:15px!important}h
 /* v1.39.0 RYU 2026-12-03: sentence + word notes in ONE box per row; PC = pale vertical line between them, phone = pale horizontal line;
    the line stops short of the box edges */
 @media (min-width:900px){
-#app :is(.entry,.dlg) .line.cl::before{grid-column:1/-1!important}
-#app :is(.entry,.dlg) .line.cl>.nt.chips{border:0!important;background:linear-gradient(var(--line),var(--line)) no-repeat 0 50%/1px calc(100% - 28px)!important;border-radius:0!important;margin:-8px 0!important;padding:10px 6px 10px 20px!important;position:relative;z-index:1}
-#app :is(.entry,.dlg) .line.cl:not(:has(>.nt.chips))::after{border:0!important;background:linear-gradient(var(--line),var(--line)) no-repeat 0 50%/1px calc(100% - 28px)!important;border-radius:0!important;z-index:1}
+#app :is(.entry,.dlg) .line.cl::before{grid-column:1/-1}
+#app :is(.entry,.dlg) .line.cl>.nt.chips{border:0!important;background:linear-gradient(var(--line),var(--line)) no-repeat 0 50%/1px calc(100% - 28px)!important;border-radius:0!important;margin:-8px 0;padding:10px 6px 10px 20px!important;position:relative;z-index:1}
+#app :is(.entry,.dlg) .line.cl:not(:has(>.nt.chips))::after{border:0!important;background:linear-gradient(var(--line),var(--line)) no-repeat 0 50%/1px calc(100% - 28px);border-radius:0;z-index:1}
 }
 @media (max-width:899px){
-#app :is(.entry,.dlg) .line.cl:has(>.nt.chips)::before{grid-row:1/3!important;grid-column:1/-1!important}
-#app :is(.entry,.dlg) .line.cl>.nt.chips{border:0!important;background:linear-gradient(var(--line),var(--line)) no-repeat 50% 0/calc(100% - 28px) 1px!important;border-radius:0!important;margin:16px 0 0!important;padding:10px 4px 2px 20px!important;position:relative;z-index:1}
+#app :is(.entry,.dlg) .line.cl:has(>.nt.chips)::before{grid-row:1/3;grid-column:1/-1}
+#app :is(.entry,.dlg) .line.cl>.nt.chips{border:0!important;background:linear-gradient(var(--line),var(--line)) no-repeat 50% 0/calc(100% - 28px) 1px!important;border-radius:0!important;margin:16px 0 0;padding:10px 4px 2px 20px!important;position:relative;z-index:1}
 }
 /* v1.39.1 RYU 2026-12-03 ("여기도 가운데 선을 위아래 닿지 않게"): lines between the lesson tips stop short of the box edges, like the example rows */
 html #app .lh #band .bandtxt .box>p.bl{border-left-color:transparent!important;border-top-color:transparent!important}
@@ -1925,7 +1925,7 @@ html #app .lh #band .bandtxt .box:has(>p.bl:nth-child(4):last-child)>p.bl:nth-ch
 /* v1.41.0 RYU 2026-12-03 (A안): filled = chosen, so the chosen main tab is filled accent too; browser-tab shape and feet kept, joined to the sub-chip panel by a 3px accent line */
 :is(#app .menubox.tabbed #groups,#app .stick #stickG) .group[aria-pressed="true"]{background:var(--accent)!important;color:var(--sheet)!important;box-shadow:none!important}
 :is(#app .menubox.tabbed #groups,#app .stick #stickG) .group[aria-pressed="true"]::before{background:radial-gradient(circle at 0 0,transparent 11.5px,var(--accent) 12px)!important}
-:is(#app .menubox.tabbed #groups,#app .stick #stickG) .group[aria-pressed="true"]::after{background:radial-gradient(circle at 100% 0,transparent 11.5px,var(--accent) 12px)!important}
+:is(#app .menubox.tabbed #groups,#app .stick #stickG) .group[aria-pressed="true"]::after{background:radial-gradient(circle at 100% 0,transparent 11.5px,var(--accent) 12px)}
 #app .menubox.tabbed .tabpanel{box-shadow:inset 0 3px 0 var(--accent);padding-top:13px!important}
 /* v1.41.1 RYU 2026-12-03 ("상단 고정도 줄을 쭉 … 메뉴 아래 왼쪽끝에서 오른쪽 끝까지"): the sticky bar gets a 3px accent line along the whole bottom of the menu row, under the filled tab (on the .hs wrapper, so the nav's right fade does not cut it) */
 #app #stick .hs:has(>#stickG)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--accent);z-index:3;pointer-events:none}
@@ -1950,9 +1950,9 @@ html #app #band .bh-pick svg{flex:none}
 @media (max-width:600px){html #app #band .bh-pick svg,html #app .lh #band .bh-pick svg{display:block!important}}
 /* v1.53.0 RYU 2026-12-04: phone 묶음 button = the word-repeat tab's shape (icon / 묶음 / ▾ one per line), stuck to the head's right edge, vertically centred; its list hangs right under it (app.js open) */
 @media (max-width:600px){
-html #app .lh #band .brow.bh .bh-pick{flex-direction:column!important;align-self:center!important;height:auto!important;gap:3px!important;padding:10px 7px 8px 8px!important;margin:0 -12px 0 0!important;border-radius:12px 0 0 12px!important;border-right:0!important;line-height:1.15;text-align:center}
+html #app .lh #band .brow.bh .bh-pick{flex-direction:column;align-self:center;height:auto!important;gap:3px!important;padding:10px 7px 8px 8px!important;margin:0 -12px 0 0!important;border-radius:12px 0 0 12px!important;border-right:0!important;line-height:1.15;text-align:center}
 html #app .lh #band .brow.bh .bh-pick svg{width:18px!important;height:18px!important}
-html #app .lh #band .brow.bh .bh-pick i{line-height:1;font-size:12px!important}
+html #app .lh #band .brow.bh .bh-pick i{line-height:1;font-size:12px}
 }
 /* v1.55.0 RYU 2026-12-04: PC/iPad 단어 반복 and 다른 묶음 stay one line but sit on the right edge, with the edge line running up and down from them (= phone) */
 @media (min-width:600px){
@@ -1974,7 +1974,7 @@ html #app .lh #band .brow.bh .bh-pick::before{bottom:100%}html #app .lh #band .b
 /* v1.56.1 RYU ("단어반복 버튼 우측은 열린상태로 둬"): the outline is drawn inside the box (::after) so the 단어 반복 button, above it, leaves the right edge open where it sits */
 #app .entry:has(>.entry-head .speak.all)::after{content:"";position:absolute;inset:0;box-sizing:border-box;border:1.5px solid color-mix(in srgb,var(--accent) 38%,transparent);border-left:0;border-radius:13px 16.5px 16.5px 13px/16.5px;pointer-events:none;z-index:3}
 #app .entry>.entry-head .speak.all{z-index:4;background-clip:padding-box}
-#app .entry>.entry-head .speak.all::before,#app .entry>.entry-head .speak.all::after{display:none!important}
+#app .entry>.entry-head .speak.all::before,#app .entry>.entry-head .speak.all::after{display:none}
 }
 /* v1.56.1 RYU: on phones the word head reaches the box's right edge too, so the 단어 반복 tab sits on the edge line */
 @media (max-width:599px){#app .entry:has(>.entry-head .speak.all)>.entry-head{margin-right:-8px!important}}
@@ -1985,7 +1985,7 @@ html #app .mine .mn-pr .mbar{display:none!important}
 html #app .mine .mn{padding-top:7px!important;padding-bottom:8px!important}
 @media (min-width:900px){html #app .mine .mn{padding-top:8px!important;padding-bottom:9px!important}}
 @media (max-width:899px){html #app .mine .mn{padding-top:6px!important;padding-bottom:6px!important}}
-@media (min-width:601px) and (max-width:899px){html #app .mine .mn-pr b{flex-wrap:nowrap!important}html #app .mine .mn-pr b em{flex-basis:auto!important}}/* v1.50.5: iPad keeps "0 / 434 묶음" on the same line, so the lower cards stay low */
+@media (min-width:601px) and (max-width:899px){html #app .mine .mn-pr b{flex-wrap:nowrap!important}html #app .mine .mn-pr b em{flex-basis:auto}}/* v1.50.5: iPad keeps "0 / 434 묶음" on the same line, so the lower cards stay low */
 
 /* v1.57.0 RYU 2026-12-04 ("버튼 모양 통일"): 담는 것(카드·그림·팁 상자) = 둥근 사각형, 누르는 것 = 알약, 아이콘만 = 원.
    ① 설정줄 탭·반복·속도·음성·재생 = 알약, 키보드 = 원  ② 다른 묶음 = 단어 반복과 같은 벽 탭(연한 바탕·강조색 테두리), 폰은 ≡ ▾ 만
@@ -1993,63 +1993,63 @@ html #app .mine .mn{padding-top:7px!important;padding-bottom:8px!important}
    Same in JeyCampus v1.84.0 / PhasaKAO v3.74.0 (src/core/design.css). */
 html body #app .lh #controls>.seg,html body #app .lh #controls>.seg button{border-radius:999px!important}
 html body #app .lh #controls .bsel.osel,html body #app .lh #controls .repw,html body #app .lh #controls #bact .speak.all,html body #app .lh #controls #kbinfo label,html body #app .lh #controls .kok,html body #app .lh #controls #bact .kok{border-radius:999px!important}
-html body #app .lh #controls .kbbtn{border-radius:50%!important;width:32px!important;min-width:32px!important;padding:0!important;justify-content:center}
+html body #app .lh #controls .kbbtn{border-radius:50%!important;width:32px!important;min-width:32px;padding:0!important;justify-content:center}
 /* 다른 묶음 = 단어 반복과 같은 벽 탭 (연한 바탕, 강조색 테두리·글자) */
-html body #app .lh #band .brow.bh .bh-pick{background:color-mix(in srgb,var(--accent) 8%,var(--sheet))!important;border:1px solid color-mix(in srgb,var(--accent) 38%,transparent)!important;border-right:0!important;color:var(--accent)!important;font-weight:600!important;border-radius:14px 0 0 14px!important}
+html body #app .lh #band .brow.bh .bh-pick{background:color-mix(in srgb,var(--accent) 8%,var(--sheet))!important;border:1px solid color-mix(in srgb,var(--accent) 38%,transparent)!important;border-right:0!important;color:var(--accent)!important;font-weight:600;border-radius:14px 0 0 14px!important}
 html body #app .lh #band .brow.bh .bh-pick svg,html body #app .lh #band .brow.bh .bh-pick i{color:var(--accent)!important}
 /* 폰: 글자 없이 ≡ ▾ 만 (한국어 앱과 같은 작은 탭) */
 @media (max-width:600px){
-html body #app .lh #band .brow.bh .bh-pick{flex-direction:row!important;align-self:flex-start!important;gap:6px!important;padding:7px 10px 7px 11px!important;height:auto!important;margin-top:6px!important}
+html body #app .lh #band .brow.bh .bh-pick{flex-direction:row;align-self:flex-start;gap:6px!important;padding:7px 10px 7px 11px!important;height:auto!important;margin-top:6px!important}
 html body #app .lh #band .brow.bh .bh-pick>span{display:none!important}
 html body #app .lh #band .brow.bh .bh-pick svg{width:16px!important;height:16px!important}
-html body #app .lh #band .brow.bh .bh-pick i{font-size:11px!important}
+html body #app .lh #band .brow.bh .bh-pick i{font-size:11px}
 }
 /* 폰 설정줄 3줄: 1) 탭  2) 반복·속도·음성 체크  3) 재생 버튼 둘 — 모두 가운데 */
 @media (max-width:600px){
-html body #app #lhead.lh #controls{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;column-gap:6px!important;row-gap:8px!important}
-html body #app #lhead.lh #controls>.seg{order:1!important;flex:0 0 100%!important;margin:0!important}
-html body #app #lhead.lh #controls>.opts{order:2!important;flex:0 0 auto!important;margin:0!important}
+html body #app #lhead.lh #controls{display:flex!important;flex-wrap:wrap;justify-content:center!important;align-items:center!important;column-gap:6px!important;row-gap:8px!important}
+html body #app #lhead.lh #controls>.seg{order:1;flex:0 0 100%;margin:0!important}
+html body #app #lhead.lh #controls>.opts{order:2;flex:0 0 auto;margin:0!important}
 html body #app #lhead.lh #controls>#bact,html body #app #lhead.lh #controls>#ctlrep{display:contents!important}
-html body #app #lhead.lh #controls #bact>.kok,html body #app #lhead.lh #controls #ctlrep>#loLbl{order:3!important;flex:0 0 auto!important;width:auto!important;margin:0!important}
-html body #app #lhead.lh #controls #bact>button,html body #app #lhead.lh #controls #ctlrep>button{order:6!important;flex:1 1 40%!important;max-width:200px!important;width:auto!important;min-width:0!important;margin:0!important;justify-content:center!important}
-html body #app #lhead.lh #controls #bact>button:last-child,html body #app #lhead.lh #controls #ctlrep>button:last-child{order:5!important}
+html body #app #lhead.lh #controls #bact>.kok,html body #app #lhead.lh #controls #ctlrep>#loLbl{order:3;flex:0 0 auto;width:auto!important;margin:0!important}
+html body #app #lhead.lh #controls #bact>button,html body #app #lhead.lh #controls #ctlrep>button{order:6;flex:1 1 40%;max-width:200px!important;width:auto!important;min-width:0!important;margin:0!important;justify-content:center!important}
+html body #app #lhead.lh #controls #bact>button:last-child,html body #app #lhead.lh #controls #ctlrep>button:last-child{order:5}
 }
 /* 이전·다음 묶음 = 알약 */
 html body #app .nextrow .nextbun,html body #app .nextrow .nextbun.prevbun{border-radius:999px!important;padding-left:14px!important;padding-right:14px!important}
 html body #app .pnrow .pn.pn,html body #app .pnrow .pn.pv.pv,html body #app .pnrow .pn.nx.nx{border-radius:999px!important}
 /* 시안 A: 떠 있는 알약 막대 (가운데, 내용 너비만큼) */
-html body #dock .dkbar{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:auto!important;max-width:calc(100vw - 24px)!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;border-radius:999px!important;padding:6px!important;gap:6px!important;border:1px solid var(--line,#e5e0d8)!important;box-shadow:0 8px 28px rgba(10,30,60,.18)!important;box-sizing:border-box}
+html body #dock .dkbar{left:50%;right:auto!important;transform:translateX(-50%)!important;width:auto!important;max-width:calc(100vw - 24px);bottom:calc(12px + env(safe-area-inset-bottom));border-radius:999px!important;padding:6px!important;gap:6px!important;border:1px solid var(--line,#e5e0d8)!important;box-shadow:0 8px 28px rgba(10,30,60,.18)!important;box-sizing:border-box}
 html body #dock .dkbar>button{border-radius:999px!important;height:40px!important;border:1px solid var(--line,#e5e0d8)!important;margin:0!important}
-html body #dock .dkbar>.dkhome,html body #dock .dkbar>.dkback,html body #dock .dkbar>.dkmin{width:40px!important;min-width:40px!important;padding:0!important;justify-content:center!important;border-radius:50%!important}
+html body #dock .dkbar>.dkhome,html body #dock .dkbar>.dkback,html body #dock .dkbar>.dkmin{width:40px;min-width:40px;padding:0!important;justify-content:center!important;border-radius:50%!important}
 html body #dock .dkbar>.dkmin{border-color:transparent!important;background:transparent!important}
-html body #dock .dkbar>.dksp{flex:0 0 0!important;width:0!important}
-html body #dock .dkbar>.dksep{height:24px!important;margin:0 2px!important}
-html body #dock .dkbar>.dkgo{border-color:transparent!important;padding:0 18px!important;min-width:0!important}
+html body #dock .dkbar>.dksp{flex:0 0 0!important;width:0}
+html body #dock .dkbar>.dksep{height:24px;margin:0 2px!important}
+html body #dock .dkbar>.dkgo{border-color:transparent!important;padding:0 18px!important;min-width:0}
 /* 재생 버튼 = 인트로 '공부 시작하기'처럼 알약 안 왼쪽에 동그라미 ▶ */
 html body #dock .dkbar>.dkgo{padding:0 18px 0 5px!important;gap:9px!important}
-html body #dock .dkbar>.dkgo>.ico{width:30px!important;height:30px!important;min-width:30px;border-radius:50%!important;background:var(--sheet,#fff)!important;color:var(--accent)!important;display:grid!important;place-items:center!important;margin:0!important}
+html body #dock .dkbar>.dkgo>.ico{width:30px;height:30px;min-width:30px;border-radius:50%;background:var(--sheet,#fff);color:var(--accent)!important;display:grid!important;place-items:center!important;margin:0}
 html body #dock .dkbar>.dkgo>.ico svg{width:14px!important;height:14px!important;margin-left:2px}
-@media (max-width:600px){html body #dock .dkbar>.dkgo{padding:0 5px!important;min-width:72px!important;justify-content:center!important}}
+@media (max-width:600px){html body #dock .dkbar>.dkgo{padding:0 5px!important;min-width:72px;justify-content:center!important}}
 /* 재생 중(#dock.play): 일시정지 = 재생과 같은 알약 + 동그라미, 정지 = 원, 제목은 남는 폭만큼 */
 html body #dock .dkbar>.dkpa{border-radius:999px!important;height:40px!important;border-color:transparent!important;padding:0 16px 0 5px!important;gap:9px!important;margin:0!important}
-html body #dock .dkbar>.dkpa>.ico{width:30px!important;height:30px!important;min-width:30px;border-radius:50%!important;background:var(--sheet,#fff)!important;color:var(--accent)!important;display:grid!important;place-items:center!important;margin:0!important}
+html body #dock .dkbar>.dkpa>.ico{width:30px;height:30px;min-width:30px;border-radius:50%;background:var(--sheet,#fff);color:var(--accent)!important;display:grid!important;place-items:center!important;margin:0}
 html body #dock .dkbar>.dkpa>.ico svg{width:14px!important;height:14px!important}
-html body #dock .dkbar>.dkst{width:40px!important;min-width:40px!important;height:40px!important;padding:0!important;justify-content:center!important;border-radius:50%!important;margin:0!important}
+html body #dock .dkbar>.dkst{width:40px;min-width:40px;height:40px!important;padding:0!important;justify-content:center!important;border-radius:50%!important;margin:0!important}
 html body #dock.play .dkbar>.dkt{max-width:220px}
-@media (max-width:600px){html body #dock .dkbar>.dkpa{padding:0 5px!important;min-width:56px!important;justify-content:center!important}html body #dock.play .dkbar>.dkt{display:none!important}html body #dock .dkbar{gap:4px!important;padding:5px!important}html body #dock .dkbar>.dkmin{width:30px!important;min-width:30px!important}html body #dock .dkbar>.dkrep,html body #dock .dkbar>.dkrate{padding:0 9px!important}html body #dock .dkbar>.dksep{margin:0!important}}
+@media (max-width:600px){html body #dock .dkbar>.dkpa{padding:0 5px!important;min-width:56px;justify-content:center!important}html body #dock.play .dkbar>.dkt{display:none!important}html body #dock .dkbar{gap:4px!important;padding:5px!important}html body #dock .dkbar>.dkmin{width:30px;min-width:30px}html body #dock .dkbar>.dkrep,html body #dock .dkbar>.dkrate{padding:0 9px!important}html body #dock .dkbar>.dksep{margin:0!important}}
 /* 폰: 막대 안 버튼을 36px로 — 재생 중(일시정지·정지)에도 작은 폰(340px)에서 한 줄에 */
 @media (max-width:600px){
 html body #dock .dkbar>button{height:36px!important}
-html body #dock .dkbar>.dkhome,html body #dock .dkbar>.dkback,html body #dock .dkbar>.dkst{width:36px!important;min-width:36px!important;height:36px!important}
-html body #dock .dkbar>.dkgo,html body #dock .dkbar>.dkpa{min-width:52px!important;padding:0 4px!important}
-html body #dock .dkbar>.dkgo>.ico,html body #dock .dkbar>.dkpa>.ico{width:28px!important;height:28px!important;min-width:28px}
+html body #dock .dkbar>.dkhome,html body #dock .dkbar>.dkback,html body #dock .dkbar>.dkst{width:36px;min-width:36px;height:36px!important}
+html body #dock .dkbar>.dkgo,html body #dock .dkbar>.dkpa{min-width:52px;padding:0 4px!important}
+html body #dock .dkbar>.dkgo>.ico,html body #dock .dkbar>.dkpa>.ico{width:28px;height:28px;min-width:28px}
 html body #dock .dkbar>.dkrep,html body #dock .dkbar>.dkrate{padding:0 8px!important}
 }
 @media (max-width:380px){
 html body #dock .dkbar{gap:3px!important;padding:4px!important}
 html body #dock .dkbar>.dksep{display:none!important}
 html body #dock .dkbar>.dkrep,html body #dock .dkbar>.dkrate{padding:0 6px!important}
-html body #dock .dkbar>.dkhome,html body #dock .dkbar>.dkback,html body #dock .dkbar>.dkst{width:34px!important;min-width:34px!important}
+html body #dock .dkbar>.dkhome,html body #dock .dkbar>.dkback,html body #dock .dkbar>.dkst{width:34px;min-width:34px}
 }
 /* 아래 고정 막대 바탕 = 인트로 노랑을 연하게 (v1.59.0 RYU 2026-12-04 시안 C; same in JeyCampus v1.85.0 / PhasaKAO v3.75.0): 흰 본문과 구분되지만 튀지 않게. 재생 버튼은 앱 색 그대로 */
 html body #dock .dkbar{background:#FFF6D6!important;border-color:#F2D57A!important;box-shadow:0 8px 26px rgba(150,110,0,.22)!important}
@@ -2087,7 +2087,7 @@ html:root body #dock .dkbar>:is(.dkgo,.dkpa):hover{outline:3px solid color-mix(i
    under the mouse with .hv; (2) each sentence box gets a darker edge on mouse-over, like PhasaKAO / JeyCampus */
 @media (hover:hover) and (pointer:fine){
 html:root body #app :is(#lhead,.lh) #controls .bsel.osel.hv{background-color:color-mix(in srgb,var(--accent) 13%,var(--sheet))!important;border-color:color-mix(in srgb,var(--accent) 70%,var(--line))!important}
-html body #app :is(.entry,.dlg) .line.cl:not(.playing):hover::before{border-color:color-mix(in srgb,var(--accent) 70%,var(--line))!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent)}
+html body #app :is(.entry,.dlg) .line.cl:not(.playing):hover::before{border-color:color-mix(in srgb,var(--accent) 70%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent)}
 }
 
 /* v1.66.0 RYU 2026-12-04 (option B, "메뉴 아래 선을 양쪽 끝까지 … 디지털 세계지도"): on a computer the sticky menu bar is one band from screen edge to screen edge,
@@ -2107,9 +2107,9 @@ html body #app :is(.entry,.dlg) .line.cl:not(.playing):hover::before{border-colo
  html #stick.sbmap .stin::before{right:calc(100% + 18px);background:var(--sbw) right center/contain no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%);mask-image:linear-gradient(90deg,transparent,#000 12%)}
  html #stick.sbmap .stin::after{left:calc(100% + 18px);background:var(--sbr) left center/contain no-repeat;-webkit-mask-image:linear-gradient(270deg,transparent,#000 12%);mask-image:linear-gradient(270deg,transparent,#000 12%)}
  /* RYU 2026-12-04: when the side maps show, a thin | before the first tab and after the last one, so the menu reads as its own block */
- html #app #stick.sbmap .hs:has(>#stickG)::before,html #app #stick.sbmap .hs:has(>#stickG)::after{content:""!important;display:block!important;position:absolute!important;top:calc(7px + 30%)!important;height:40%!important;width:1px!important;bottom:auto!important;background:var(--tsep)!important;z-index:3!important;pointer-events:none}
- html #app #stick.sbmap .hs:has(>#stickG)::before{left:0!important;right:auto!important}
- html #app #stick.sbmap .hs:has(>#stickG)::after{right:0!important;left:auto!important}
+ html #app #stick.sbmap .hs:has(>#stickG)::before,html #app #stick.sbmap .hs:has(>#stickG)::after{content:"";display:block;position:absolute;top:calc(7px + 30%);height:40%;width:1px;bottom:auto;background:var(--tsep);z-index:3;pointer-events:none}
+ html #app #stick.sbmap .hs:has(>#stickG)::before{left:0;right:auto}
+ html #app #stick.sbmap .hs:has(>#stickG)::after{right:0;left:auto}
 }
 /* v1.66.0 RYU 2026-12-04: a playing word (headword) is marked like the example sentences under it: a rounded box inside the head with the play colour background and border (was a very pale wash only) */
 #app .entry>.entry-head.playing{background:color-mix(in srgb,var(--accent-soft) 55%,var(--sheet))!important;position:relative;isolation:isolate}
@@ -2120,17 +2120,17 @@ html body #app :is(.entry,.dlg) .line.cl:not(.playing):hover::before{border-colo
    3 Plex KR 700 now loaded (link above), so bold Korean is real bold, not synthesised.  4 dark backgrounds neutral (--D-* above: language colour 2-3%, was 7-10%).
    5 numbers in Plex with tabular figures; Space Grotesk stays for the brand and the big language name. */
 #app .line.cl .lm>.role,#app .line.cl.r .lm>.role{background:transparent!important;color:var(--muted)!important;border-color:var(--line2)!important}
-#app .entry .line.cl.r .ko::after{background:transparent!important;color:var(--muted)!important;border:1px solid var(--line2)!important;line-height:18px!important}
+#app .entry .line.cl.r .ko::after{background:transparent;color:var(--muted)!important;border:1px solid var(--line2);line-height:18px}
 #app .line:not(.playing) .speak:not(.all){background:transparent!important;border-color:var(--line2)!important;color:var(--muted)!important}
 #app .line .t2,#app .entry-head .ehs .r{color:color-mix(in srgb,var(--accent) 62%,var(--ink))!important}
 #app .line .t2{font-weight:500!important}
 #app .line .nt .ni b{color:var(--muted)!important;font-weight:500!important}
-#app :is(.entry,.dlg) .line.cl>.nt.chips .ni::before{background:var(--line2)!important}
-html body #app .entry .line.cl:not(.playing)::before{border-color:transparent!important;box-shadow:none!important;background:transparent!important}
+#app :is(.entry,.dlg) .line.cl>.nt.chips .ni::before{background:var(--line2)}
+html body #app .entry .line.cl:not(.playing)::before{border-color:transparent;box-shadow:none!important;background:transparent}
 html body #app .entry .line.cl{margin:0!important;border-radius:0!important;box-shadow:none!important;border-top:1px solid var(--line)!important}
 html body #app .entry .line.cl:not(.playing){background:transparent!important}
 #app .entry-head{border-bottom:1px solid var(--line)}
-#app .line.cl>.nt{border-left-width:1px!important}
+#app .line.cl>.nt{border-left-width:1px}
 #app #stats b,#app .mn b,#app .sub .code,#app .bh-no{font-family:"IBM Plex Sans KR",system-ui,sans-serif!important;font-variant-numeric:tabular-nums}
 /* v1.67.1 RYU 2026-12-04: the second speaker's name vanished (v1.67.0 made the filled name pill clear, but .dlg .s kept white text) — now an accent outline, speaker 1 grey outline;
    짝 문장 비교 boxes had no border on a very pale ground — now a white sheet with a line, like the dialogue boxes */
@@ -2164,8 +2164,8 @@ html body #app#app#app .bh-tt>b{font-size:calc(var(--ts-ttl) / var(--tzn))!impor
 html body #app#app#app .bh-tt>.lo{font-size:calc(var(--ts-body) / var(--tzn))!important}
 html body #app#app#app .bintro{font-size:calc(var(--ts-ui) / var(--tzn))!important}
 html body #app#app#app .box>p.bl,html body #app#app#app .bl .lo,html body #app#app#app .tiptog>span,html body #app#app#app .box>h4{font-size:calc(var(--ts-sm) / var(--tzn))!important}
-html body #app#app#app .sechd>.sec,html body #app#app#app .dlg>.sec,html body #app#app#app .qzb>.qhd{font-size:calc(var(--ts-ui) / var(--tzn))!important;font-weight:700!important}
-html body #app#app#app .qz-w{font-size:calc(var(--ts-qw) / var(--tzn))!important}
+html body #app#app#app .sechd>.sec,html body #app#app#app .dlg>.sec,html body #app#app#app .qzb>.qhd{font-size:calc(var(--ts-ui) / var(--tzn))!important;font-weight:700}
+html body #app#app#app .qz-w{font-size:calc(var(--ts-qw) / var(--tzn))}
 html body #app#app#app .qz-r,html body #app#app#app .opt>.ot,html body #app#app#app .qq>.qt,html body #app#app#app .qt .lo,html body #app#app#app .qt>b{font-size:calc(var(--ts-body) / var(--tzn))!important}
 html body #app#app#app .qz-ask,html body #app#app#app .qz-type,html body #app#app#app .qz-head>.qz-n,html body #app#app#app .qz-head>.qz-sc,html body #app#app#app .opt>.on,html body #app#app#app .qq>.qn,html body #app#app#app .qr>button.ghost{font-size:calc(var(--ts-sm) / var(--tzn))!important}
 html body #app#app#app .sub>.code,html body #app#app#app .mn>.ml,html body #app#app#app .mn>small,html body #app#app#app .rjump>.rn,html body #app#app#app .stats>span{font-size:calc(var(--ts-cap) / var(--tzn))!important}
@@ -2173,7 +2173,7 @@ html body #app#app#app .rjump,html body #app#app#app .rjump .lo,html body #app#a
 /* v1.69.0 RYU 2026-12-04 (card: dialogue B): a short dialogue is one card — lines are rows split by a hairline, the second speaker's rows lightly tinted, names kept */
 html body #app#app .dlg:not(.smb){gap:0!important}
 html body #app#app .dlg:not(.smb)>.line.cl{margin:0!important;border-radius:0!important;box-shadow:none!important;background:var(--sheet)!important;border:solid var(--line2)!important;border-width:0 1px 0 1px!important}
-html body #app#app .dlg:not(.smb)>.line.cl::before{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+html body #app#app .dlg:not(.smb)>.line.cl::before{border:0;border-radius:0;background:transparent;box-shadow:none}
 html body #app#app .dlg:not(.smb)>.line.cl.s{background:color-mix(in srgb,var(--accent-soft) 45%,var(--sheet))!important}
 html body #app#app .dlg:not(.smb)>.line.cl+.line.cl{border-top:1px solid var(--line)!important}
 html body #app#app .dlg:not(.smb)>.sechd+.line.cl,html body #app#app .dlg:not(.smb)>.line.cl:first-child{border-top-width:1px!important;border-top-color:var(--line2)!important;border-radius:16px 16px 0 0!important;margin-top:10px!important}
@@ -2184,7 +2184,7 @@ html body #app#app .dlg:not(.smb)>.line.cl.playing{background:var(--play-soft)!i
 html body #app#app .entry .line.cl:is(.playing,.now){background:transparent!important}
 </style><style>/* v1.68.1 한 문장 모아 읽기 = one plain card like 대화·짝 문장 (no grey halo) */
 html body #app#app .dlg.smb>.line.cl{background:var(--sheet)!important;border:1px solid var(--line2)!important;border-radius:16px!important;box-shadow:none!important}
-html body #app#app .dlg.smb>.line.cl::before{border:0!important;background:transparent!important;box-shadow:none!important}
+html body #app#app .dlg.smb>.line.cl::before{border:0;background:transparent;box-shadow:none}
 html body #app#app .dlg.smb>.line.cl:is(.playing,.now){background:var(--play-soft)!important}
 </style><style>/* v1.68.1 이전/다음 묶음: name one step up, smaller circle, lower pill */
 html{--nb-c:30px;--nb-py:7px}
@@ -2210,7 +2210,7 @@ html{--tzh:1}
 @media (hover:hover) and (pointer:fine) and (min-width:900px){html{--tzh:1.1}}
 
 /* #6 outline arrows */
-html body #app#app#app .nextrow .nextbun>.nba,html body #app#app#app .mine .mn-nx>i{background:transparent!important;border:1.5px solid var(--accent)!important;color:var(--accent)!important;box-sizing:border-box!important;transition:background-color .15s}
+html body #app#app#app .nextrow .nextbun>.nba,html body #app#app#app .mine .mn-nx>i{background:transparent!important;border:1.5px solid var(--accent)!important;color:var(--accent)!important;box-sizing:border-box;transition:background-color .15s}
 html body #app#app#app .nextrow .nextbun:hover>.nba,html body #app#app#app .mine .mn-nx:hover>i{background:var(--accent-soft)!important}
 
 /* #8 corners — cards */
@@ -2300,30 +2300,30 @@ html body #app#app#app header .eyebrow .logo.lg svg{display:none!important}
 html body #app#app#app header .eyebrow .logo.lg .lt b{font:700 17px "Space Grotesk","IBM Plex Sans KR",sans-serif;color:#fff;letter-spacing:.01em}
 html body #app#app#app header .eyebrow #hdsub{padding-left:12px;border-left:1px solid rgba(255,255,255,.35)}
 @media (hover:hover) and (pointer:fine){html body #app#app#app header .eyebrow .logo.lg:hover .lt b{text-decoration:underline;text-underline-offset:3px}}
-@media (max-width:599px){html body #app#app#app header .eyebrow{flex-wrap:nowrap!important;padding-right:70px;gap:10px!important}html body #app#app#app header .eyebrow #hdsub{padding-left:10px;white-space:nowrap}html body #app#app#app header .eyebrow #hdsub .hs2{display:none}}
-html body #app#app#app #mine .mn b{font-family:"IBM Plex Sans KR",system-ui,sans-serif!important;font-variant-numeric:tabular-nums!important;letter-spacing:0!important}
+@media (max-width:599px){html body #app#app#app header .eyebrow{flex-wrap:nowrap;padding-right:70px;gap:10px!important}html body #app#app#app header .eyebrow #hdsub{padding-left:10px;white-space:nowrap}html body #app#app#app header .eyebrow #hdsub .hs2{display:none}}
+html body #app#app#app #mine .mn b{font-family:"IBM Plex Sans KR",system-ui,sans-serif!important;font-variant-numeric:tabular-nums!important;letter-spacing:0}
 </style><style>/* v1.69.4 (RYU 2026-12-04): NEXT stays on the stats row on narrower PC windows and iPad too (601–899px; phones hide NEXT) instead of dropping to its own line */
-@media (min-width:601px) and (max-width:899px){html body #app#app#app .mine .mn-pr b{flex-wrap:wrap!important;row-gap:1px}html body #app#app#app .mine .mn-pr b em{flex-basis:100%!important;margin-left:0!important}html body #app#app .mine{grid-template-columns:1fr 1fr 1fr 1.7fr!important;align-items:stretch}html body #app#app .mine .mn-nx{grid-column:auto!important;padding:6px 8px 6px 10px!important;gap:6px!important;min-width:0}html body #app#app .mine .mn-nx .nxele{display:none!important}html body #app#app .mine .mn-nx>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media (min-width:601px) and (max-width:899px){html body #app#app#app .mine .mn-pr b{flex-wrap:wrap!important;row-gap:1px}html body #app#app#app .mine .mn-pr b em{flex-basis:100%;margin-left:0}html body #app#app .mine{grid-template-columns:1fr 1fr 1fr 1.7fr!important;align-items:stretch}html body #app#app .mine .mn-nx{grid-column:auto!important;padding:6px 8px 6px 10px!important;gap:6px!important;min-width:0}html body #app#app .mine .mn-nx .nxele{display:none!important}html body #app#app .mine .mn-nx>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 </style><style>/* v1.70.0 (RYU 2026-12-04): word-card parts = dotted list under a hairline at the same height in every card (JS sets the gap), tighter lines */
 html body #app#app#app .cards .face .fr>.hcs{display:flex!important;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:0!important;margin-top:0;padding-top:6px!important;border-top:1px solid var(--line);width:100%}
 html body #app#app#app .cards .face .fr{gap:2px}
-html body #app#app#app .cards .face .hc{display:block!important;position:relative;background:none!important;border:0!important;border-radius:0!important;padding:0 0 0 12px!important;line-height:1.35!important;white-space:normal!important;text-align:left}
+html body #app#app#app .cards .face .hc{display:block!important;position:relative;background:none!important;border:0!important;border-radius:0!important;padding:0 0 0 12px!important;line-height:1.35!important;white-space:normal;text-align:left}
 html body #app#app#app .cards .face .hc::before{content:"";position:absolute;left:2px;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--muted);opacity:.7}
 html body #app#app#app .cards .face .hc>span+span{margin-left:5px}
 html body #app#app#app .cards .face .hint.hm,html body #app#app#app .cards .face .hn2{line-height:1.35!important}
 </style><style>/* v1.70.1 (RYU 2026-12-04): word-card reading uses the same colour as the example-line reading (.line .t2) */
 html body #app#app#app .cards .face .rd{color:color-mix(in srgb,var(--accent) 62%,var(--ink))!important;font-weight:600}
 </style><style>/* v1.70.2 (RYU 2026-12-04): word card — front Korean meaning not bold; back text on the type scale (reading ui, meaning body, example body/sm) and starts below the ☆/speaker buttons (JS sets padding-top) */
-html body #app#app#app .cards .face .hint.hm,html body #app#app#app .cards .face .hc>.lo:only-child{font-weight:500!important}
+html body #app#app#app .cards .face .hint.hm,html body #app#app#app .cards .face .hc>.lo:only-child{font-weight:500}
 html body #app#app#app .cards .face .bk>.rd{font-size:calc(var(--ts-ui) / var(--tzr))!important;line-height:1.35}
-html body #app#app#app .cards .face .bk>.ko{font-size:calc(var(--ts-body) / var(--tzr))!important;font-weight:600!important;line-height:1.35;color:var(--ink)}
+html body #app#app#app .cards .face .bk>.ko{font-size:calc(var(--ts-body) / var(--tzr))!important;font-weight:600;line-height:1.35;color:var(--ink)}
 html body #app#app#app .cards .face .bk>.ex{font-size:calc(var(--ts-sm) / var(--tzn))!important;line-height:1.45;color:var(--muted);margin-top:4px}
 html body #app#app#app .cards .face .bk>.ex .lo{font-size:calc(var(--ts-body) / var(--tzn))!important;line-height:1.5}
 </style><style>/* v1.70.3 (RYU 2026-12-04): header subtitle sits on the same baseline as the app name */
 html body #app#app#app header .eyebrow #hdsub{position:relative;top:var(--hd-dy,0px)}
 </style><style>/* v1.70.4 (RYU 2026-12-04): mouse-over on 짝 문장 / 짧은 대화 / 한 문장 모아 읽기 rows (their white row background hid the old ::before hover) */
 @media (hover:hover) and (pointer:fine){html body #app#app#app :is(.pairs,.dlg) .line.cl:not(.playing):not(.now):hover{background-color:color-mix(in srgb,var(--accent) 9%,var(--sheet))!important;box-shadow:inset 3px 0 0 color-mix(in srgb,var(--accent) 60%,transparent)!important;cursor:pointer}}
-</style><style>/* v1.70.5 example lines hover = Jey (row tint + accent edge, no outline box) */@media (hover:hover) and (pointer:fine){html body #app#app#app .entry .line.cl:not(.playing):not(.now):hover{background-color:color-mix(in srgb,var(--accent) 9%,var(--sheet))!important;box-shadow:inset 3px 0 0 color-mix(in srgb,var(--accent) 60%,transparent)!important;cursor:pointer}html body #app#app#app :is(.entry,.dlg) .line.cl:not(.playing):not(.now):hover::before{border-color:transparent!important;box-shadow:none!important}}</style><style>/* v1.70.6 menu text = JeyCampus (RYU 2026-12-04 "메뉴 글자크기가 다른데 SW를 Jey 맞춰야"): tabs 14 phone / 15 tablet / 17.6 PC, chip name 14 / 15.4, number 11.5 / 12.7 rendered px */html body #app#app#app :is(.menubox #groups,#stickG) .group{font-size:15px!important}html body #app#app#app :is(#subs,.subs) .sub .name{font-size:14px!important}html body #app#app#app :is(#subs,.subs) .sub .code{font-size:11.5px!important}@media (max-width:600px){html body #app#app#app :is(.menubox #groups,#stickG) .group{font-size:14px!important}}@media (hover:hover) and (pointer:fine) and (min-width:900px){html body #app#app#app :is(.menubox #groups,#stickG) .group{font-size:16px!important}html body #app#app#app :is(#subs,.subs) .sub .name{font-size:14px!important}html body #app#app#app :is(#subs,.subs) .sub .code{font-size:11.55px!important}}</style><style>/* v1.70.7 headword hover = sentence rows (RYU 2026-12-04): deeper tint + 3px inset left edge, no outline box */@media (hover:hover) and (pointer:fine){html body #app#app#app .entry-head:not(.playing):not(.now):hover{outline:0!important;box-shadow:inset 3px 0 0 color-mix(in srgb,var(--accent) 60%,transparent)!important}}</style><style>/* v1.70.8 (RYU 2026-12-04 "다른 묶음 우측 하단 선 2중"): the lesson head box now has its own right border, so the pill's up/down connector lines doubled it */html body #app#app#app .lh #band .brow.bh .bh-pick::before,html body #app#app#app .lh #band .brow.bh .bh-pick::after{display:none!important;content:none!important}</style><style>/* v1.71.3 */
+</style><style>/* v1.70.5 example lines hover = Jey (row tint + accent edge, no outline box) */@media (hover:hover) and (pointer:fine){html body #app#app#app .entry .line.cl:not(.playing):not(.now):hover{background-color:color-mix(in srgb,var(--accent) 9%,var(--sheet))!important;box-shadow:inset 3px 0 0 color-mix(in srgb,var(--accent) 60%,transparent)!important;cursor:pointer}html body #app#app#app :is(.entry,.dlg) .line.cl:not(.playing):not(.now):hover::before{border-color:transparent;box-shadow:none!important}}</style><style>/* v1.70.6 menu text = JeyCampus (RYU 2026-12-04 "메뉴 글자크기가 다른데 SW를 Jey 맞춰야"): tabs 14 phone / 15 tablet / 17.6 PC, chip name 14 / 15.4, number 11.5 / 12.7 rendered px */html body #app#app#app :is(.menubox #groups,#stickG) .group{font-size:15px!important}html body #app#app#app :is(#subs,.subs) .sub .name{font-size:14px!important}html body #app#app#app :is(#subs,.subs) .sub .code{font-size:11.5px!important}@media (max-width:600px){html body #app#app#app :is(.menubox #groups,#stickG) .group{font-size:14px!important}}@media (hover:hover) and (pointer:fine) and (min-width:900px){html body #app#app#app :is(.menubox #groups,#stickG) .group{font-size:16px!important}html body #app#app#app :is(#subs,.subs) .sub .name{font-size:14px!important}html body #app#app#app :is(#subs,.subs) .sub .code{font-size:11.55px!important}}</style><style>/* v1.70.7 headword hover = sentence rows (RYU 2026-12-04): deeper tint + 3px inset left edge, no outline box */@media (hover:hover) and (pointer:fine){html body #app#app#app .entry-head:not(.playing):not(.now):hover{outline:0!important;box-shadow:inset 3px 0 0 color-mix(in srgb,var(--accent) 60%,transparent)!important}}</style><style>/* v1.70.8 (RYU 2026-12-04 "다른 묶음 우측 하단 선 2중"): the lesson head box now has its own right border, so the pill's up/down connector lines doubled it */html body #app#app#app .lh #band .brow.bh .bh-pick::before,html body #app#app#app .lh #band .brow.bh .bh-pick::after{display:none;content:none}</style><style>/* v1.71.3 */
 /* Header C (RYU 2026-12-04 "제목 부분 C로 세 앱 적용"): one compact header in SpeakWorld, JeyCampus and PhasaKAO.
    Every number = rendered px. Inside the header the zoom is 1 (touch, narrow mouse) or 1.1 (mouse >= 900px) in all
    three apps, so values divide by --hz. Tablet values are the default, then phone (<=600) and PC (mouse >= 900). */
@@ -2349,13 +2349,13 @@ html body #app#app#app #stats>span{height:calc(20px/var(--hz))!important;align-i
 html body #app#app#app #stats b{font-size:calc(var(--hc-sb)/var(--hz))!important;line-height:1.3!important}
 html body #app#app#app header .search{margin-top:calc(var(--hc-sm)/var(--hz))!important;height:calc(var(--hc-sh)/var(--hz))!important}
 html body #app#app#app header #q{height:calc(var(--hc-sh)/var(--hz))!important;font-size:calc(var(--hc-sf)/var(--hz))!important}
-@media (min-width:601px){html body #app#app#app header .search{width:calc(var(--hc-sw)/var(--hz))!important;max-width:calc(100% - 140px)!important}}
-html body #app#app#app .mine .mn{box-sizing:border-box!important;height:calc(var(--hc-ch)/var(--hz))!important;min-height:0!important;padding-top:calc(var(--hc-cp)/var(--hz))!important;padding-bottom:calc(var(--hc-cp)/var(--hz))!important}
-html body #app#app#app .mine .mn:not(.mn-nx){display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;justify-content:center!important;gap:calc(2px/var(--hz))!important}
-html body #app#app#app .mine .mn:not(.mn-nx) .ml{font-size:calc(var(--hc-cl)/var(--hz))!important;line-height:1.25!important;margin:0!important;white-space:nowrap!important;order:0!important;position:static!important;float:none!important}
-html body #app#app#app .mine .mn:not(.mn-nx)>b{font-size:calc(var(--hc-cn)/var(--hz))!important;line-height:1.2!important;white-space:nowrap!important;position:static!important;order:0!important;float:none!important;display:flex!important;align-items:baseline!important;gap:calc(5px/var(--hz))!important;margin:0!important;max-width:100%!important;overflow:hidden!important}
-html body #app#app#app .mine .mn:not(.mn-nx)>b em{font-size:calc(var(--hc-cu)/var(--hz))!important;margin:0!important;font-weight:500!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
-html body #app#app#app .mine .mn .fire{font-size:calc(var(--hc-cf)/var(--hz))!important;align-self:center!important}
+@media (min-width:601px){html body #app#app#app header .search{width:calc(var(--hc-sw)/var(--hz))!important;max-width:calc(100% - 140px)}}
+html body #app#app#app .mine .mn{box-sizing:border-box;height:calc(var(--hc-ch)/var(--hz))!important;min-height:0!important;padding-top:calc(var(--hc-cp)/var(--hz))!important;padding-bottom:calc(var(--hc-cp)/var(--hz))!important}
+html body #app#app#app .mine .mn:not(.mn-nx){display:flex!important;flex-direction:column!important;flex-wrap:nowrap;justify-content:center!important;gap:calc(2px/var(--hz))!important}
+html body #app#app#app .mine .mn:not(.mn-nx) .ml{font-size:calc(var(--hc-cl)/var(--hz))!important;line-height:1.25!important;margin:0!important;white-space:nowrap;order:0;position:static!important;float:none}
+html body #app#app#app .mine .mn:not(.mn-nx)>b{font-size:calc(var(--hc-cn)/var(--hz))!important;line-height:1.2!important;white-space:nowrap;position:static!important;order:0;float:none;display:flex!important;align-items:baseline!important;gap:calc(5px/var(--hz))!important;margin:0!important;max-width:100%;overflow:hidden}
+html body #app#app#app .mine .mn:not(.mn-nx)>b em{font-size:calc(var(--hc-cu)/var(--hz))!important;margin:0!important;font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #app#app#app .mine .mn .fire{font-size:calc(var(--hc-cf)/var(--hz))!important;align-self:center}
 html body #app#app#app .mine .mn .mbar{display:none!important}
 html body #app#app#app .mine .mn-nx{align-items:center!important;gap:calc(12px/var(--hz))!important}
 html body #app#app#app .mine .mn-nx small{font-size:calc(var(--hc-nl)/var(--hz))!important}
@@ -2366,21 +2366,21 @@ html body #app#app#app .mine .mn-nx>i{width:calc(var(--hc-na)/var(--hz))!importa
 html body #app#app#app{padding-top:6px!important}
 @media (max-width:600px){html body #app#app#app{padding-top:4px!important}}
 @media (hover:hover) and (pointer:fine) and (min-width:601px){html body #app#app#app{padding-top:calc(6px/1.12)!important;padding-left:calc(16px/1.12)!important;padding-right:calc(16px/1.12)!important}}
-@media (hover:hover) and (pointer:fine) and (min-width:900px){html body #app#app#app{padding-top:calc(6px/1.3)!important;padding-left:calc(17.6px/1.3)!important;padding-right:calc(17.6px/1.3)!important;max-width:calc(1176px*1.1/1.3)!important}}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){html body #app#app#app{padding-top:calc(6px/1.3)!important;padding-left:calc(17.6px/1.3)!important;padding-right:calc(17.6px/1.3)!important;max-width:calc(1176px*1.1/1.3)}}
 @media (hover:hover) and (pointer:fine) and (max-width:600px){html body #app#app#app{padding-top:calc(4px/1.12)!important}}
 </style><style>/* v1.71.3 */
 /* Header C fix (RYU 2026-12-04 iPad): progress cards a little taller so the number line never shrinks/clips; iPad page top room 16px (top of the header was under Safari's bar blur). */
 html body #app#app#app{--hc-ch:60px}
 @media (max-width:600px){html body #app#app#app{--hc-ch:54px}}
 @media (hover:hover) and (pointer:fine) and (min-width:900px){html body #app#app#app{--hc-ch:62px}}
-html body #app#app#app .mine .mn:not(.mn-nx)>*{flex-shrink:0!important}
+html body #app#app#app .mine .mn:not(.mn-nx)>*{flex-shrink:0}
 @media (pointer:coarse) and (min-width:601px){html body #app#app#app{padding-top:16px!important}}
 html body #app#app#app #mine.mine .mn{box-sizing:border-box!important;height:calc(var(--hc-ch)/var(--hz))!important;min-height:0!important;padding-top:calc(var(--hc-cp)/var(--hz))!important;padding-bottom:calc(var(--hc-cp)/var(--hz))!important}
 html body #app#app#app #mine.mine .mn:not(.mn-nx){display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;justify-content:center!important;gap:calc(2px/var(--hz))!important}
-html body #app#app#app #mine.mine .mn:not(.mn-nx) .ml{font-size:calc(var(--hc-cl)/var(--hz))!important;line-height:1.25!important;margin:0!important;white-space:nowrap!important;order:0!important;position:static!important;float:none!important}
-html body #app#app#app #mine.mine .mn:not(.mn-nx)>b{font-size:calc(var(--hc-cn)/var(--hz))!important;line-height:1.2!important;white-space:nowrap!important;position:static!important;order:0!important;float:none!important;display:flex!important;align-items:baseline!important;gap:calc(5px/var(--hz))!important;margin:0!important;max-width:100%!important;overflow:hidden!important}
-html body #app#app#app #mine.mine .mn:not(.mn-nx)>b em{font-size:calc(var(--hc-cu)/var(--hz))!important;margin:0!important;font-weight:500!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
-html body #app#app#app #mine.mine .mn .fire{font-size:calc(var(--hc-cf)/var(--hz))!important;align-self:center!important}
+html body #app#app#app #mine.mine .mn:not(.mn-nx) .ml{font-size:calc(var(--hc-cl)/var(--hz))!important;line-height:1.25!important;margin:0!important;white-space:nowrap;order:0;position:static!important;float:none}
+html body #app#app#app #mine.mine .mn:not(.mn-nx)>b{font-size:calc(var(--hc-cn)/var(--hz))!important;line-height:1.2!important;white-space:nowrap;position:static!important;order:0;float:none;display:flex!important;align-items:baseline!important;gap:calc(5px/var(--hz))!important;margin:0!important;max-width:100%;overflow:hidden}
+html body #app#app#app #mine.mine .mn:not(.mn-nx)>b em{font-size:calc(var(--hc-cu)/var(--hz))!important;margin:0!important;font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #app#app#app #mine.mine .mn .fire{font-size:calc(var(--hc-cf)/var(--hz))!important;align-self:center}
 html body #app#app#app #mine.mine .mn .mbar{display:none!important}
 html body #app#app#app #mine.mine .mn-nx{align-items:center!important;gap:calc(12px/var(--hz))!important}
 html body #app#app#app #mine.mine .mn-nx small{font-size:calc(var(--hc-nl)/var(--hz))!important}
@@ -2393,7 +2393,7 @@ html.tab body #app#app#app :is(.menubox #groups,#stickG) .group{font-size:15px!i
 html.tab body #app#app#app :is(#subs,.subs) .sub .name{font-size:16.5px!important}
 html.tab body #app#app#app :is(#subs,.subs) .sub .code{font-size:14px!important}
 </style><style>/* v1.71.3 iPad page width = JeyCampus/PhasaKAO (RYU 2026-12-04 "PC는 같은데 패드가 달라"): touch screens max 1176px (was 1000px), sticky bar box too */
-@media (pointer:coarse) and (min-width:601px){html body #app#app#app{max-width:1176px!important}html body .stick .stin{max-width:1176px!important}}
+@media (pointer:coarse) and (min-width:601px){html body #app#app#app{max-width:1176px}html body .stick .stin{max-width:1176px!important}}
 </style></head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
    this screen (img/splash, tools/splash.js, light or dark by the device). The page takes it over with the same screen and keeps it
@@ -2443,7 +2443,7 @@ var iv=setInterval(function(){var n=Date.now()-t0;if(n>=1200&&!R.classList.conta
     <div class="body" id="view"></div>
   </section>
   <div class="player" id="player" hidden><span class="t" id="pt"></span><button id="ppause" aria-label="일시정지"><span class="pm">❙❙</span><span class="bt"> 일시정지</span></button><button id="pstop" class="pcancel" aria-label="취소"><span class="pm">■</span><span class="bt"> 취소</span></button></div>
-  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-04 v1.71.3 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
+  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-04 v1.71.4 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
 </div>
 
 
