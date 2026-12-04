@@ -2475,9 +2475,17 @@ html.tab body #app#app#app#app :is(.menubox #groups,#stickG) .group{font-size:17
   .xl-b:hover,.xl-swap:hover,.xl-hbtn:hover,.xl-go:hover,.xl-appsay:hover{background:color-mix(in srgb,var(--accent) 13%,var(--sheet));border-color:color-mix(in srgb,var(--accent) 70%,transparent);color:var(--accent)}
   .xl-row:hover{background:color-mix(in srgb,var(--accent) 9%,var(--sheet));box-shadow:inset 3px 0 0 var(--accent)}
   .xl-sbtn:hover{color:var(--accent)}}
-/* core xlate END */</style><style>/* v1.72.0 (RYU 2026-12-05): 번역 page — no lesson head / play dock while it shows */
+/* core xlate END */</style><style>/* v1.73.0 (RYU 2026-12-05): 번역 page — no lesson head / play dock while it shows */
 html.xlon #lhead,html.xlon #dock,html.xlon #player{display:none!important}
 html.xlon #view{padding-top:8px}
+</style><style>/* v1.72.0 RYU 2026-12-04 (option B): the title (hero) is a plain rectangle band from screen edge to screen edge, from the very top; title, search and cards stay where they were.
+   The band's colour is the header's own gradient drawn by ::after; ::before = the hero map widened (img/hero/band-<code>.svg, tools/world/band-map.mjs: the same dotted
+   map goes on to both edges + faint 15° grid + city dots with dashed links). JS (app.js v1.72.0) sets --bs (room beside the header), --bt (room above it), --bh (header height),
+   --bx (how far the picture reaches past the header's right edge) in header px; html.hband only once they are set, html.hbw when the wide picture is used */
+html.hband #app#app header{border-radius:0!important;overflow:visible!important;isolation:isolate;background-size:0 0!important}
+html.hband #app#app header::after{content:""!important;display:block!important;position:absolute!important;inset:calc(-1*var(--bt,0px)) calc(-1*var(--bs,0px)) 0!important;width:auto!important;height:auto!important;margin:0!important;background-image:inherit!important;background-color:inherit!important;background-size:100% 100%!important;background-position:0 0!important;background-repeat:no-repeat!important;border-radius:0!important;opacity:1!important;filter:none!important;transform:none!important;animation:none!important;box-shadow:none!important;-webkit-mask-image:none!important;mask-image:none!important;z-index:-2!important;pointer-events:none}
+html.hband #app#app header::before{inset:calc(-1*var(--bt,0px)) calc(-1*var(--bs,0px)) 0!important;z-index:-1!important;border-radius:0!important;-webkit-mask-image:none!important;mask-image:none!important;background-size:auto var(--bh)!important;background-position:right calc(var(--bs,0px) - var(--bx,0px)) top var(--bt,0px)!important;background-repeat:no-repeat!important}
+html.hband.hbw #app#app header::before{background-image:var(--bimg)!important}
 </style></head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
    this screen (img/splash, tools/splash.js, light or dark by the device). The page takes it over with the same screen and keeps it
@@ -2527,7 +2535,7 @@ var iv=setInterval(function(){var n=Date.now()-t0;if(n>=1200&&!R.classList.conta
     <div class="body" id="view"></div>
   </section>
   <div class="player" id="player" hidden><span class="t" id="pt"></span><button id="ppause" aria-label="일시정지"><span class="pm">❙❙</span><span class="bt"> 일시정지</span></button><button id="pstop" class="pcancel" aria-label="취소"><span class="pm">■</span><span class="bt"> 취소</span></button></div>
-  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-04 v1.72.0 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
+  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-04 v1.73.0 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
 </div>
 
 

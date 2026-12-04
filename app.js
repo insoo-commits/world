@@ -1581,7 +1581,7 @@ document.addEventListener("mouseleave",()=>set(null))})();
   };
 })();
 /* core xlate END */
-/* v1.72.0 (RYU 2026-12-05): 번역 page (core xlate above). Opened by the 번역 button at the right end of the search box (RYU chose B) or the icon
+/* v1.73.0 (RYU 2026-12-05): 번역 page (core xlate above). Opened by the 번역 button at the right end of the search box (RYU chose B) or the icon
    beside the sticky bar's search icon; address #<code>/tr. Korean <-> this language; app sentences first (native clip, link to the lesson),
    then Microsoft machine translation through functions/api/tr.js (key in Cloudflare; without it only app sentences show). */
 (function(){
@@ -1613,3 +1613,19 @@ document.addEventListener("mouseleave",()=>set(null))})();
   XLATE.button(document.querySelector("#app header .search"));/* the sticky bar shows no search row now (only tabs), so no stick icon */
   if(/\/tr$/.test(location.hash))open(false);
 })();
+/* v1.72.0 RYU 2026-12-04 (option B): the title band reaches both screen edges and the very top (CSS block v1.72.0 in index.html). Measures the room beside/above the header
+   in header px (the header sits inside the PC zoom) and picks the wide map img/hero/band-<code>.svg wherever the hero shows map-<code>.svg (PC, iPad landscape) */
+(function(){const R=document.documentElement,h=document.querySelector("#app header");if(!h)return;let busy=false;
+ const fit=()=>{if(busy)return;busy=true;R.classList.remove("hband","hbw");
+  const b=getComputedStyle(h,"::before"),img=b.backgroundImage||"",px=b.backgroundPositionX||"",rc=h.getBoundingClientRect();
+  if(!rc.width||!h.offsetWidth){busy=false;return}
+  const s=rc.width/h.offsetWidth,side=Math.max(0,(R.clientWidth-rc.width)/2/s),top=Math.max(0,(rc.top-R.getBoundingClientRect().top)/s),hh=h.offsetHeight;
+  h.style.setProperty("--bs",side.toFixed(2)+"px");h.style.setProperty("--bt",top.toFixed(2)+"px");h.style.setProperty("--bh",hh+"px");
+  const m=/^url\("?(.*)\/map-([a-z]+)\.svg"?\)$/.exec(img);
+  if(m){h.style.setProperty("--bimg",'url("'+m[1]+"/band-"+m[2]+'.svg")');h.style.setProperty("--bx",(hh*1820/320).toFixed(1)+"px");R.classList.add("hbw")}
+  else{const q=/100% - ([\d.]+)px/.exec(px);h.style.setProperty("--bx",(q?-q[1]:0)+"px")}
+  R.classList.add("hband");busy=false};
+ let t=0;const later=()=>{clearTimeout(t);t=setTimeout(fit,60)};
+ fit();addEventListener("resize",later,{passive:true});addEventListener("pageshow",later);
+ if(window.ResizeObserver)new ResizeObserver(later).observe(h);
+ document.fonts&&document.fonts.ready.then(later)})();
