@@ -1420,3 +1420,10 @@ document.addEventListener("mouseleave",()=>set(null))})();
  new MutationObserver(()=>{key="";paint()}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","class"]});
  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{key="";paint()});
  addEventListener("resize",side,{passive:true})})();
+/* v1.69.3 (RYU 2026-12-04): on phones the header reads "[logo] SpeakWorld | 라오스어" on one line — the part after the comma is wrapped so CSS can hide it there */
+(function(){
+  function split(){var e=document.getElementById("hdsub");if(!e||e.querySelector(".hs2"))return;var t=e.textContent,i=t.indexOf(",");if(i<0)return;
+    var a=document.createElement("span");a.className="hs2";a.textContent=t.slice(i);e.textContent=t.slice(0,i);e.appendChild(a);}
+  function go(){split();var e=document.getElementById("hdsub");if(e&&window.MutationObserver)new MutationObserver(split).observe(e,{childList:true,characterData:true,subtree:true});}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
+})();
