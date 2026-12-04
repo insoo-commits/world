@@ -7,12 +7,13 @@
      codas: n ㄴ · l ㄹ · m ㅁ · s z 스 · r 르 · d ㄷ (usted 우스뗃) · c k g ㄱ (doctor 독또르) · p b ㅂ · t ㅅ · x ㄱ스 · j (reloj) silent
      a consonant before l or r with a vowel after (tres, plato, gracias) gets 으: 뜨레스, 쁠라또, 그라시아스.
    p t c are not breathy in Spanish, so ㅃ ㄸ ㄲ like the other packs. EXC: names and words said differently from the rules. */
+const {tcoda} = require("../core/rdfix.js");   /* final t = ㅌ (RYU 2026-12-05) */
 const L = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ", M = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ", T = " ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ";
 const blk = (l, m, t) => String.fromCharCode(0xAC00 + (L.indexOf(l) * 21 + M.indexOf(m)) * 28 + (t ? T.indexOf(t) : 0));
 const VW = {a: "ㅏ", e: "ㅔ", i: "ㅣ", o: "ㅗ", u: "ㅜ"};
 const YV = {a: "ㅑ", e: "ㅖ", i: "ㅣ", o: "ㅛ", u: "ㅠ"}, WV = {a: "ㅘ", e: "ㅞ", i: "ㅟ", o: "ㅝ", u: "ㅜ"};
-const ON = {b: "ㅂ", d: "ㄷ", f: "ㅍ", g: "ㄱ", h: "ㅎ", k: "ㄲ", l: "ㄹ", m: "ㅁ", n: "ㄴ", p: "ㅃ", r: "ㄹ", s: "ㅅ", t: "ㄸ", C: "ㅊ", Y: "ㅇ", N: "ㄴ", W: "ㅇ"};
-const CODA = {n: "ㄴ", l: "ㄹ", m: "ㅁ", d: "ㄷ", k: "ㄱ", g: "ㄱ", p: "ㅂ", b: "ㅂ", t: "ㅅ"};
+const ON = {b: "ㅂ", d: "ㄷ", f: "ㅍ", g: "ㄱ", h: "ㅎ", k: "ㄲ", l: "ㄹ", m: "ㅁ", n: "ㄴ", p: "ㅃ", r: "ㄹ", s: "ㅆ", t: "ㄸ", C: "ㅊ", Y: "ㅇ", N: "ㄴ", W: "ㅇ"};
+const CODA = {n: "ㄴ", l: "ㄹ", m: "ㅁ", d: "ㄷ", k: "ㄱ", g: "ㄱ", p: "ㅂ", b: "ㅂ", t: "ㅌ"};
 const EXC = {insu: "인수", ok: "오께", wifi: "와이파이", whatsapp: "왓츠앱", internet: "인떼르넷", email: "이메일", app: "앱", taxi: "딱시",
   guatemala: "과떼말라", nicaragua: "니까라과", managua: "마나과", méxico: "메히꼬", mexico: "메히꼬", mexicano: "메히까노", corea: "꼬레아", seúl: "서울", seul: "서울",
   xela: "셸라", quetzaltenango: "께살떼낭고", xocomil: "쇼꼬밀", tikal: "띠깔", atitlán: "아띠뜰란", atitlan: "아띠뜰란", chichicastenango: "치치까스떼낭고",
@@ -98,5 +99,5 @@ function word(w0){
   return syl(d);
 }
 const rd = t => String(t).replace(/[A-Za-zÁÉÍÓÚÑÜáéíóúñü]+/g, m => word(m)).replace(/[¿¡“”"]/g, "").replace(/(\S)-(\S)/g, "$1 $2").replace(/\s+/g, " ").trim();
-module.exports = {rd, bad, EXC};
+module.exports = {rd: t => tcoda(rd(t)), bad, EXC};
 if (require.main === module) for (const a of process.argv.slice(2)) console.log(a, "→", rd(a));

@@ -51,11 +51,12 @@ function phones(w){
   return out;
 }
 const ON = {k:"ㄲ",kh:"ㅋ",g:"ㄱ",gh:"ㄱ",c:"ㅉ",ch:"ㅊ",j:"ㅈ",jh:"ㅈ",T:"ㄸ",Th:"ㅌ",D:"ㄷ",Dh:"ㄷ",t:"ㄸ",th:"ㅌ",d:"ㄷ",dh:"ㄷ",n:"ㄴ",
-  p:"ㅃ",ph:"ㅍ",b:"ㅂ",bh:"ㅂ",m:"ㅁ",r:"ㄹ",l:"ㄹ",s:"ㅅ",h:"ㅎ",ng:"ㅇ",y:"ㅇ",w:"ㅇ","":"ㅇ"};
-const CODA = {k:"ㄱ",T:"ㅅ",t:"ㅅ",p:"ㅂ",n:"ㄴ",m:"ㅁ",ng:"ㅇ",l:"ㄹ"};
+  p:"ㅃ",ph:"ㅍ",b:"ㅂ",bh:"ㅂ",m:"ㅁ",r:"ㄹ",l:"ㄹ",s:"ㅆ",h:"ㅎ",ng:"ㅇ",y:"ㅇ",w:"ㅇ","":"ㅇ"};
+const CODA = {k:"ㄱ",T:"ㅌ",t:"ㅌ",p:"ㅂ",n:"ㄴ",m:"ㅁ",ng:"ㅇ",l:"ㄹ"};
 const VJ = {a:"ㅏ",A:"ㅓ",i:"ㅣ",u:"ㅜ",e:"ㅔ",o:"ㅗ",E:"ㅐ"};
 const VY = {a:"ㅑ",A:"ㅕ",i:"ㅣ",u:"ㅠ",e:"ㅖ",o:"ㅛ",E:"ㅒ"};
 const VW = {a:"ㅘ",A:"ㅝ",i:"ㅟ",u:"ㅜ",e:"ㅞ",o:"ㅝ",E:"ㅙ"};
+const {tcoda} = require("../core/rdfix.js");   /* final t = ㅌ (RYU 2026-12-05) */
 const L = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ", MV = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ", T = " ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ";
 const syl = (o, v, t) => String.fromCharCode(0xAC00 + (L.indexOf(o) * 21 + MV.indexOf(v)) * 28 + (t ? T.indexOf(t) : 0));
 const lone = c => syl(c === "c" ? "ㅊ" : ON[c], /^(c|ch|j|jh)$/.test(c) ? "ㅣ" : "ㅡ", "");
@@ -93,5 +94,5 @@ function rd(text){
   return String(text).replace(/[।॥]/g, ".").replace(/[ऀ-ॿ‌‍]+/g, m => /^[०-९]+$/.test(m) ? m.replace(/[०-९]/g, d => d.charCodeAt(0) - 0x966) : word(m))
     .replace(/\s*\.\s*$/, "").replace(/\s+/g, " ").trim();
 }
-module.exports = {rd, word, phones, EXC};
+module.exports = {rd: t => tcoda(rd(t)).replace(/쓰/g, "스"),   /* s with no vowel after it: 스 (bus 버스) */ word, phones, EXC};
 if (require.main === module){ for (const a of process.argv.slice(2)) console.log(a, "→", rd(a)); }

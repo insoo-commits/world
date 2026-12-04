@@ -9,15 +9,16 @@
    Codas: k ㄱ (said with a catch: tidak 띠닥) · t ㅅ · p ㅂ · m ㅁ · n ㄴ · ng ㅇ · l ㄹ · r 르 (rolled: pasar 빠사르) · s 스 · h not written (sudah 수다) ·
      b ㅂ · d ㅅ · g ㄱ · f 프. Vowels a 아 · i 이 · u 우 · o 오 · e 으/에; ai 아이, au 아우, oi 오이 are written as two.
    EXC: names and loanwords said differently from the spelling. */
+const {tcoda} = require("../core/rdfix.js");   /* final t = ㅌ (RYU 2026-12-05) */
 const L = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ", M = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ", T = " ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ";
 const blk = (l, m, t) => String.fromCharCode(0xAC00 + (L.indexOf(l) * 21 + M.indexOf(m)) * 28 + (t ? T.indexOf(t) : 0));
-const ON = {b:"ㅂ",c:"ㅉ",d:"ㄷ",f:"ㅍ",v:"ㅍ",g:"ㄱ",h:"ㅎ",j:"ㅈ",k:"ㄲ",q:"ㄲ",kh:"ㅋ",l:"ㄹ",m:"ㅁ",n:"ㄴ",ng:"ㅇ",ny:"ㄴ",p:"ㅃ",r:"ㄹ",s:"ㅅ",sy:"ㅅ",
-  t:"ㄸ",w:"ㅇ",y:"ㅇ",z:"ㅈ",x:"ㅅ","":"ㅇ"};
+const ON = {b:"ㅂ",c:"ㅉ",d:"ㄷ",f:"ㅍ",v:"ㅍ",g:"ㄱ",h:"ㅎ",j:"ㅈ",k:"ㄲ",q:"ㄲ",kh:"ㅋ",l:"ㄹ",m:"ㅁ",n:"ㄴ",ng:"ㅇ",ny:"ㄴ",p:"ㅃ",r:"ㄹ",s:"ㅆ",sy:"ㅅ",
+  t:"ㄸ",w:"ㅇ",y:"ㅇ",z:"ㅈ",x:"ㅆ","":"ㅇ"};
 const ONS = ["ng","ny","sy","kh","b","c","d","f","v","g","h","j","k","q","l","m","n","p","r","s","t","w","y","z","x"];
 const VW = {a:"ㅏ",i:"ㅣ",u:"ㅜ",o:"ㅗ",e:"ㅡ","é":"ㅔ"};
 const YJ = {"ㅏ":"ㅑ","ㅔ":"ㅖ","ㅗ":"ㅛ","ㅜ":"ㅠ","ㅡ":"ㅡ","ㅣ":"ㅣ"};
 const WJ = {"ㅏ":"ㅘ","ㅔ":"ㅞ","ㅣ":"ㅟ","ㅡ":"ㅝ","ㅗ":"ㅗ","ㅜ":"ㅜ"};
-const CODA = {k:"ㄱ",t:"ㅅ",p:"ㅂ",m:"ㅁ",n:"ㄴ",ng:"ㅇ",l:"ㄹ",b:"ㅂ",d:"ㅅ",g:"ㄱ",c:"ㅅ"};
+const CODA = {k:"ㄱ",t:"ㅌ",p:"ㅂ",m:"ㅁ",n:"ㄴ",ng:"ㅇ",l:"ㄹ",b:"ㅂ",d:"ㅌ",g:"ㄱ",c:"ㅌ"};
 const CODA2 = {r:"르",s:"스",f:"프",v:"프",z:"즈",x:"스",j:"지",kh:"크",sy:"시",ny:"니",w:"우",y:"이",h:""};
 /* names and loanwords */
 const EXC = {insu:"인수",fitri:"피뜨리",sholat:"솔랏",won:"원",ke:"끄",se:"스",money:"머니",changer:"체인저",charger:"차저",helm:"헬름",kilometer:"낄로메뜨르",annyeonghaseyo:"안녕하세요",giga:"기가",laundry:"론드리",supermarket:"수뻐르마르껫",minimarket:"미니마르껫",lotion:"로션",password:"빠스웟",transfer:"뜨란스프르",car:"까르",free:"프리",day:"데이",qris:"께리스",ugd:"우게데",oralit:"오랄릿",m:"엠",siti:"시띠",bakpia:"박삐아",insya:"인샤",candi:"짠디",korea:"꼬레아",seoul:"서울",busan:"부산",indonesia:"인도네시아",jakarta:"자까르따",yogyakarta:"족자까르따",jogja:"족자",yogya:"족자",
@@ -198,5 +199,5 @@ function word(w0){
 }
 /* a hyphen joins a doubled word (anak-anak 아낙아낙, sehari-hari 스하리하리) */
 const rd = t => String(t).replace(/[A-Za-zÉé]+(?:'[a-z]+)?/g, m => word(m.replace(/'.*/, ""))).replace(/(\S)-(\S)/g, "$1$2").replace(/[“”"]/g, "").replace(/\s+/g, " ").trim();
-module.exports = {rd, bad, EXC, EE};
+module.exports = {rd: t => tcoda(rd(t)), bad, EXC, EE};
 if (require.main === module) for (const a of process.argv.slice(2)) console.log(a, "→", rd(a));
