@@ -1248,7 +1248,7 @@ renderAutoQuiz=function(){const html=prev();const Q=S.quiz;if(!Q||!Q.qs||!Q.qs.l
   fb=`<div class="qz-fb ${ok?"ok":"no"}" role="status"><div class="qz-st"><span class="qz-ic">${ok?OK:NO}</span><b>${ok?"정답이에요!":"아쉬워요, 정답은"}</b>${ok||w?"":`<span class="qz-ans">정답 <b class="${q.lo?"lo":""}">${esc(q.answer)}</b></span>`}</div>
    ${w?`<div class="qz-wd">${spkBtn(w[0],w[2],"단어 듣기")}<span class="lo">${esc(w[0])}</span><span class="r">${esc(w[2])}</span><span class="m">${esc(w[3])}</span></div>`:""}
    ${sent&&k!=="blank"?`<div class="qz-ex"><span class="qz-pill">예문</span><span class="lo">${hl(sent[0],w?w[0]:"")}</span><span class="ko">${esc(sent[2])}</span></div>`:""}
-   ${rv}<button class="primary qz-next" id="next">${Q.i+1<N?"다음 문제":"결과 보기"}<span class="ar">→</span><kbd class="kc">Enter</kbd></button></div>`}
+   ${rv}<button class="primary qz-next" id="next">${Q.i+1<N?"다음 문제":"결과 보기"}<span class="ar">→</span></button></div>`}
  return `<div class="quiz qz2${done?" done":""}">${qzHead(q.type,Q.i,N,Q.score,segs)}<div class="qz-grid">${card}${opts}</div>${fb}</div>`};
 /* 받아쓰기: same head + card */
 const pd=renderDict;renderDict=function(){let h=pd();const D=S.dict;if(!D||!D.L||D.i>=D.L.length)return h;
@@ -1426,4 +1426,11 @@ document.addEventListener("mouseleave",()=>set(null))})();
     var a=document.createElement("span");a.className="hs2";a.textContent=t.slice(i);e.textContent=t.slice(0,i);e.appendChild(a);}
   function go(){split();var e=document.getElementById("hdsub");if(e&&window.MutationObserver)new MutationObserver(split).observe(e,{childList:true,characterData:true,subtree:true});}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
+})();
+/* v1.70.0 (RYU 2026-12-04): word-card front — the word parts sit under one hairline drawn at the same height in every card of a set, listed with dots (not chips), tight lines */
+(function(){if(typeof fitBig!=="function")return;var fb=fitBig;
+  function cardLine(){document.querySelectorAll(".cards").forEach(function(g){var hs=[].slice.call(g.querySelectorAll(".face .fr>.hcs"));if(!hs.length)return;
+    hs.forEach(function(h){h.style.marginTop=""});var cs=g.querySelectorAll(".card");if(cs.length<2||cs[0].getBoundingClientRect().top!==cs[1].getBoundingClientRect().top)return;/* one column (phone): no alignment */var top=hs.map(function(h){var f=h.parentElement,r=f.getBoundingClientRect(),k=f.offsetHeight?r.height/f.offsetHeight:1;return (h.getBoundingClientRect().top-r.top)/(k||1)}),m=Math.max.apply(null,top);
+    hs.forEach(function(h,i){h.style.marginTop=Math.max(0,m-top[i]).toFixed(1)+"px"})})}
+  fitBig=function(){fb.apply(this,arguments);cardLine()};
 })();
