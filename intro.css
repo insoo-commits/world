@@ -854,3 +854,10 @@ html.lc #intro.m.dk:not(.w){--ml:color-mix(in srgb,var(--lc) 10%,#2E2F32);--tint
 @media (hover:hover) and (pointer:fine){
 #intro .dl .go:not(.y):not(.ok):hover,#intro .addr button:hover,#intro .play:hover{background:color-mix(in srgb,var(--blue) 10%,var(--ms));border-color:color-mix(in srgb,var(--blue) 50%,transparent);filter:none}
 }
+
+/* v1.69.0 (RYU 2026-12-04): intro text about A+ size (x1.15 on every scale step) */
+#intro{--ts-cap:14.5px;--ts-sm:16.0px;--ts-ui:17.0px;--ts-body:19.5px;--ts-ttl:23.0px;--ts-sen:26.5px;--ts-hw:37.0px}
+html.tab #intro{--ts-cap:17.0px;--ts-sm:19.5px;--ts-ui:20.5px;--ts-body:23.5px;--ts-ttl:27.5px;--ts-sen:32.0px;--ts-hw:46.0px}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){#intro{--ts-cap:15.0px;--ts-sm:17.0px;--ts-ui:18.5px;--ts-body:20.5px;--ts-ttl:24.0px;--ts-sen:27.5px;--ts-hw:39.0px}}
+/* iPad: the setup card is the narrow one of the pair, so it keeps the unscaled steps (bigger text crowded its controls) */
+html.tab #intro .pass{--f-cap:calc(15px * var(--fz,1));--f-sm:calc(17px * var(--fz,1));--f-ui:calc(18px * var(--fz,1));--f-body:calc(20.5px * var(--fz,1));--f-ttl:calc(24px * var(--fz,1));--f-sen:calc(28px * var(--fz,1));--f-hw:calc(40px * var(--fz,1))}
