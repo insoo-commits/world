@@ -9,7 +9,7 @@
    Codas: c ch ㄱ · m ㅁ · n ㄴ · ng nh ㅇ · p ㅂ · t ㅅ; anh ach = 아잉 아익 (bánh 바잉, sách 사익), ênh êch = 엥 엑, inh ich = 잉 익.
    EXC: words the rules miss (loanwords, names). */
 const ON = {b:"ㅂ",c:"ㄲ",k:"ㄲ",q:"ㄲ",ch:"ㅉ",tr:"ㅉ",d:"ㅈ",gi:"ㅈ",r:"ㅈ","đ":"ㄷ",g:"ㄱ",gh:"ㄱ",h:"ㅎ",kh:"ㅋ",l:"ㄹ",m:"ㅁ",n:"ㄴ",nh:"ㄴ",
-  ng:"ㅇ",ngh:"ㅇ",p:"ㅃ",ph:"ㅍ",s:"ㅅ",t:"ㄸ",th:"ㅌ",v:"ㅂ",x:"ㅆ",f:"ㅍ",j:"ㅈ",w:"ㅇ",z:"ㅈ","":"ㅇ"};
+  ng:"ㅇ",ngh:"ㅇ",p:"ㅃ",ph:"ㅍ",s:"ㅆ",t:"ㄸ",th:"ㅌ",v:"ㅂ",x:"ㅆ",f:"ㅍ",j:"ㅈ",w:"ㅇ",z:"ㅈ","":"ㅇ"};
 const ONS = ["ngh","ng","nh","ch","gh","gi","kh","ph","th","tr","b","c","d","đ","g","h","k","l","m","n","p","q","r","s","t","v","x","f","j","w","z"];
 const CODA = ["ng","nh","ch","c","m","n","p","t"];
 /* nucleus → vowels (one Hangul block each); "w" first = a glide joined with the onset */
@@ -22,7 +22,8 @@ const NU = {a:["ㅏ"],"ă":["ㅏ"],"â":["ㅓ"],e:["ㅐ"],"ê":["ㅔ"],i:["ㅣ"]
   "uây":["w","ㅓ","ㅣ"],uya:["w","ㅣ","ㅓ"],"uyê":["ㅜ","ㅖ"],uyu:["w","ㅣ","ㅜ"],oao:["w","ㅏ","ㅗ"],oeo:["w","ㅐ","ㅗ"]};
 const WJ = {"ㅏ":"ㅘ","ㅐ":"ㅙ","ㅓ":"ㅝ","ㅔ":"ㅞ","ㅣ":"ㅟ"};
 const YJ = {"ㅏ":"ㅑ","ㅐ":"ㅒ","ㅓ":"ㅕ","ㅔ":"ㅖ","ㅗ":"ㅛ","ㅜ":"ㅠ","ㅣ":"ㅣ"};
-const CJ = {c:"ㄱ",ch:"ㄱ",m:"ㅁ",n:"ㄴ",ng:"ㅇ",nh:"ㅇ",p:"ㅂ",t:"ㅅ","":""};
+const CJ = {c:"ㄱ",ch:"ㄱ",m:"ㅁ",n:"ㄴ",ng:"ㅇ",nh:"ㅇ",p:"ㅂ",t:"ㅌ","":""};
+const {tcoda} = require("../core/rdfix.js");   /* final t = ㅌ (RYU 2026-12-05) */
 const L = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ", M = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ", T = " ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ";
 const blk = (l, m, t) => String.fromCharCode(0xAC00 + (L.indexOf(l) * 21 + M.indexOf(m)) * 28 + (t ? T.indexOf(t) : 0));
 /* words the rules miss: Hangul as said */
@@ -80,5 +81,5 @@ function rd(text){
 }
 /* tone of each syllable, for the tone table (lang/vi/lang.js) */
 const toneOf = w => split(w).tone;
-module.exports = {rd, syl, split, toneOf, EXC, bad};
+module.exports = {rd: t => tcoda(rd(t)), syl, split, toneOf, EXC, bad};
 if (require.main === module){ for (const a of process.argv.slice(2)) console.log(a, "→", rd(a)); if (bad.size) console.log("unread:", [...bad].join(" ")); }

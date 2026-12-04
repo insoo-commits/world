@@ -87,10 +87,11 @@ function phones(w){
 /* phone string -> Hangul */
 const ON = {k:"ㄲ",kh:"ㅋ",g:"ㄱ",gh:"ㄱ",c:"ㅉ",ch:"ㅊ",j:"ㅈ",jh:"ㅈ",T:"ㄸ",Th:"ㅌ",D:"ㄷ",Dh:"ㄷ",t:"ㄸ",th:"ㅌ",d:"ㄷ",dh:"ㄷ",n:"ㄴ",
   p:"ㅃ",ph:"ㅍ",b:"ㅂ",bh:"ㅂ",m:"ㅁ",r:"ㄹ",R:"ㄹ",l:"ㄹ",sh:"ㅅ",s:"ㅅ",h:"ㅎ",ng:"ㅇ",y:"ㅇ","":"ㅇ"};
-const CODA = {k:"ㄱ",T:"ㅅ",t:"ㅅ",p:"ㅂ",n:"ㄴ",m:"ㅁ",ng:"ㅇ",NG:"ㅇ",l:"ㄹ"};
+const CODA = {k:"ㄱ",T:"ㅌ",t:"ㅌ",p:"ㅂ",n:"ㄴ",m:"ㅁ",ng:"ㅇ",NG:"ㅇ",l:"ㄹ"};
 const GEM = {k:"ㄱ",kh:"ㄱ",g:"ㄱ",gh:"ㄱ",T:"ㅅ",Th:"ㅅ",D:"ㅅ",Dh:"ㅅ",t:"ㅅ",th:"ㅅ",d:"ㅅ",dh:"ㅅ",c:"ㅅ",ch:"ㅅ",j:"ㅅ",jh:"ㅅ",p:"ㅂ",ph:"ㅂ",b:"ㅂ",bh:"ㅂ",sh:"ㅅ",s:"ㅅ"};
 const VJ = {a:"ㅏ",i:"ㅣ",u:"ㅜ",e:"ㅔ",o:"ㅗ",E:"ㅐ"};
 const VY = {a:"ㅑ",i:"ㅣ",u:"ㅠ",e:"ㅖ",o:"ㅛ",E:"ㅒ"};
+const {tcoda} = require("../core/rdfix.js");   /* final t = ㅌ (RYU 2026-12-05) */
 const L = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ", MV = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ", T = " ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ";
 const syl = (o, v, t) => String.fromCharCode(0xAC00 + (L.indexOf(o) * 21 + MV.indexOf(v)) * 28 + (t ? T.indexOf(t) : 0));
 function fixNg(q){ const o = []; q.forEach((t, k) => { o.push(t); if (t.c === "ng" && q[k+1] && (q[k+1].c === "l" || q[k+1].c === "r")) o.push({c:"g"}); }); return o; }
@@ -158,5 +159,5 @@ function rd(text){
   return String(text).replace(/।/g, ".").replace(/[ঀ-৿‌‍]+/g, m => /^[০-৯]+$/.test(m) ? m.replace(/[০-৯]/g, d => d.charCodeAt(0) - 0x9E6) : word(m))
     .replace(/\s*\.\s*$/, "").replace(/\s+/g, " ").trim();
 }
-module.exports = {rd, word, phones, EXC};
+module.exports = {rd: t => tcoda(rd(t)), word, phones, EXC};
 if (require.main === module){ for (const a of process.argv.slice(2)) console.log(a, "→", rd(a), " ", phones(a)); }

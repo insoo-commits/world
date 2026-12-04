@@ -123,7 +123,7 @@ w l · r | 자음 · ㄹ (l은 혀를 대고, r는 혀를 떨어요) | ㄹ (lima
 e N | lima | 다섯
 e N | Rumah saya dekat. | 우리 집은 가까워요.
 e N | pasar | 시장
-w s | 자음 · ㅅ | ㅅ (satu 하나) | ㅅ
+w s | 자음 · ㅆ | ㅆ (satu 하나) | ㅆ
 e N | satu | 하나
 e N | Sudah selesai. | 다 끝났어요.
 e N | sisa | 남은 것
@@ -139,7 +139,7 @@ w -k | 받침 · 목에서 끊는 ㄱ | ㄱ (tidak 아니다) | ㄱ
 e N | tidak | 아니다
 e N | Anak saya banyak. | 제 아이는 많아요.
 e N | enak | 맛있다
-w -t · -p | 받침 · ㅅ(ㄷ) · ㅂ | ㅅ·ㅂ (empat 넷, siap 준비되다) | ㅅ·ㅂ
+w -t · -p | 받침 · ㅌ · ㅂ | ㅌ·ㅂ (empat 넷, siap 준비되다) | ㅌ·ㅂ
 e N | empat | 넷
 e N | Siap, Pak! | 알겠습니다!
 e N | cepat | 빠르다

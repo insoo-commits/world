@@ -7,9 +7,10 @@
      п ㅍ · р ㄹ · с ㅅ · т ㅌ · ф ㅍ · х ㅎ · ц ч ㅊ · ш ㅅ+y (шар 샤르) · й y. Codas: г ㄱ · н ㄴ · л ㄹ · м ㅁ · б в ㅂ (end of a word: 브);
      the others get 으: р 르 · с 스 · т 트 · д 드 · х 흐 · ж 지 · з 즈 · ц 츠 · ч 치 · ш 시 · к 크 · п 프 · ф 프. ь ъ are not written.
    EXC: names, loanwords and set phrases said differently from the rules. */
+const {tcoda} = require("../core/rdfix.js");   /* final t = ㅌ (RYU 2026-12-05) */
 const L = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ", M = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ", T = " ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ";
 const blk = (l, m, t) => String.fromCharCode(0xAC00 + (L.indexOf(l) * 21 + M.indexOf(m)) * 28 + (t ? T.indexOf(t) : 0));
-const ON = {б:"ㅂ",в:"ㅂ",г:"ㄱ",д:"ㄷ",ж:"ㅈ",з:"ㅈ",к:"ㅋ",л:"ㄹ",м:"ㅁ",н:"ㄴ",п:"ㅍ",р:"ㄹ",с:"ㅅ",т:"ㅌ",ф:"ㅍ",х:"ㅎ",ц:"ㅊ",ч:"ㅊ",ш:"ㅅ",щ:"ㅅ",й:"ㅇ"};
+const ON = {б:"ㅂ",в:"ㅂ",г:"ㄱ",д:"ㄷ",ж:"ㅈ",з:"ㅈ",к:"ㅋ",л:"ㄹ",м:"ㅁ",н:"ㄴ",п:"ㅍ",р:"ㄹ",с:"ㅆ",т:"ㅌ",ф:"ㅍ",х:"ㅎ",ц:"ㅊ",ч:"ㅊ",ш:"ㅅ",щ:"ㅅ",й:"ㅇ"};
 const CODA = {г:"ㄱ",н:"ㄴ",л:"ㄹ",м:"ㅁ",б:"ㅂ",в:"ㅂ"};
 const CODA2 = {р:"르",с:"스",т:"트",д:"드",х:"흐",ж:"지",з:"즈",ц:"츠",ч:"치",ш:"시",щ:"시",к:"크",п:"프",ф:"프",б:"브",в:"브",й:"이"};
 /* vowel nuclei, longest first: [spelling, Korean vowel, glide y?, long?] */
@@ -116,5 +117,5 @@ function rd(t){
   s = s.replace(/[А-Яа-яЁёӨөҮү]+/g, m => word(m)).replace(/\u0001(\d+)\u0002/g, (m, k) => parts[+k]);
   return s.replace(/(\S)-(\S)/g, "$1$2").replace(/[“”"«»]/g, "").replace(/\s+/g, " ").trim();
 }
-module.exports = {rd, bad, EXC};
+module.exports = {rd: t => tcoda(rd(t)), bad, EXC};
 if (require.main === module) for (const a of process.argv.slice(2)) console.log(a, "→", rd(a));
