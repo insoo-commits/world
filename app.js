@@ -1400,3 +1400,7 @@ addEventListener("hashchange",()=>{const r=hashBun(),id=r?r[0]:location.hash.len
   function fix(){if(Math.abs(innerWidth-w)<60)return;w=innerWidth;reset()}
   addEventListener("orientationchange",function(){setTimeout(function(){w=-999;fix()},250)});addEventListener("resize",fix);
   addEventListener("pageshow",function(e){if(e.persisted)reset()});reset()})();
+/* v1.63.2 RYU 2026-12-04: the 횟수 / 배속 selects take no mouse events (html.cdd), so the hover look is set here: .hv on the one under the mouse */
+(function(){if(!matchMedia("(hover:hover) and (pointer:fine)").matches)return;let cur=null;const set=s=>{if(s===cur)return;if(cur)cur.classList.remove("hv");cur=s;if(s)s.classList.add("hv")};
+document.addEventListener("mousemove",e=>{const o=e.target.closest&&e.target.closest("#controls .opts");if(!o){set(null);return}let hit=null;for(const s of o.querySelectorAll("select.bsel")){const r=s.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){hit=s;break}}set(hit)},{passive:true});
+document.addEventListener("mouseleave",()=>set(null))})();
