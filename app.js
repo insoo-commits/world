@@ -1404,3 +1404,19 @@ addEventListener("hashchange",()=>{const r=hashBun(),id=r?r[0]:location.hash.len
 (function(){if(!matchMedia("(hover:hover) and (pointer:fine)").matches)return;let cur=null;const set=s=>{if(s===cur)return;if(cur)cur.classList.remove("hv");cur=s;if(s)s.classList.add("hv")};
 document.addEventListener("mousemove",e=>{const o=e.target.closest&&e.target.closest("#controls .opts");if(!o){set(null);return}let hit=null;for(const s of o.querySelectorAll("select.bsel")){const r=s.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){hit=s;break}}set(hit)},{passive:true});
 document.addEventListener("mouseleave",()=>set(null))})();
+/* v1.65.0 RYU 2026-12-04 (option B): the sticky bar's side maps on a wide computer screen. The SVGs carry stand-in colours (#010101 …, see tools/world/stick-map.mjs);
+   here they get the theme's accent / sheet / muted / bar colours. Shown only when the room beside the menu is at least 200px (about 1700px windows and wider) */
+(function(){const mq=matchMedia("(hover:hover) and (pointer:fine) and (min-width:900px)"),st=document.getElementById("stick"),app=document.getElementById("app");if(!st||!app)return;
+ const c=window.LANGCODE||"lo",si=st.querySelector(".stin");let svg=null,key="",busy=false;
+ const col=v=>{const t=document.createElement("i");t.style.cssText="position:absolute;width:0;height:0;color:var("+v+")";app.appendChild(t);const r=getComputedStyle(t).color;t.remove();return r};
+ const bar=()=>{const t=document.createElement("i");t.style.cssText="position:absolute;width:0;height:0;background:var(--tbar)";app.appendChild(t);const r=getComputedStyle(t).backgroundColor;t.remove();return r};
+ const paint=()=>{if(!svg)return;const k=[col("--accent"),col("--sheet"),col("--muted"),bar()];const kk=k.join();if(kk===key)return;key=kk;
+  const f=s=>'url("data:image/svg+xml,'+encodeURIComponent(s.replace(/#010101/g,k[0]).replace(/#020202/g,k[0]).replace(/#030303/g,k[1]).replace(/#040404/g,k[2]).replace(/#050505/g,k[3]))+'")';
+  st.style.setProperty("--sbw",f(svg[0]));st.style.setProperty("--sbr",f(svg[1]))};
+ const side=()=>{if(!mq.matches||st.hidden){return}const r=si.getBoundingClientRect();if(!r.width)return;const z=si.offsetWidth/r.width,sd=(document.documentElement.clientWidth-r.width)/2*z;
+  st.style.setProperty("--side",sd.toFixed(1)+"px");const on=sd>=200;st.classList.toggle("sbmap",on&&!!svg);
+  if(on&&!svg&&!busy){busy=true;Promise.all(["w","r"].map(x=>fetch("img/stick/"+c+"-"+x+".svg").then(q=>q.ok?q.text():Promise.reject()))).then(a=>{svg=a;paint();side()}).catch(()=>{})}};
+ new MutationObserver(()=>{side();paint()}).observe(st,{attributes:true,attributeFilter:["hidden"]});
+ new MutationObserver(()=>{key="";paint()}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","class"]});
+ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{key="";paint()});
+ addEventListener("resize",side,{passive:true})})();
