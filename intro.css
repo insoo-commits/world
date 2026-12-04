@@ -25,7 +25,7 @@ html.introon,html.introon body{overflow:hidden}
 #intro .scarf{height:8px;background:
   linear-gradient(135deg,transparent 0 35%,var(--gold) 35% 65%,transparent 65%) 0 0/12px 8px,
   linear-gradient(45deg,transparent 0 35%,var(--gold) 35% 65%,transparent 65%) 0 0/12px 8px,var(--red)}
-#intro .brand{display:flex;align-items:center;gap:10px}
+#intro .brand{display:flex;align-items:center}
 #intro .brand img{width:36px;height:36px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 #intro .brand b{font-family:var(--display);font-size:20px;letter-spacing:-.01em;line-height:1}
 #intro .brand span{display:block;font-size:11px;letter-spacing:.02em;opacity:.85;margin-top:3px}
@@ -42,43 +42,40 @@ html.introon,html.introon body{overflow:hidden}
 #intro .stats{display:flex;gap:0;font-variant-numeric:tabular-nums}
 #intro .stats div{flex:1;padding:0 12px;border-left:1px solid rgba(255,255,255,.25)}
 #intro .stats div:first-child{border-left:0;padding-left:0}
-#intro .stats b{display:block;font-family:var(--display);font-size:1.45em;line-height:1.1;font-weight:700}
+#intro .stats b{display:block;font-size:1.45em;line-height:1.1;font-weight:700}
 #intro .stats span{font-size:.76em;opacity:.88}
 #intro .pass{color:var(--mi);background:var(--ms);border-radius:22px;box-shadow:0 1px 2px rgba(70,40,15,.06),0 18px 40px rgba(70,40,15,.16);overflow:hidden;position:relative;border:1px solid var(--ml)}
-#intro .passhead{background:radial-gradient(120% 160% at 0% 0%,#D9973A 0%,#A65A1C 50%,#4A2008 100%);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;position:relative;overflow:hidden}
+#intro .passhead{padding:14px 18px;display:flex;align-items:center;gap:12px;position:relative;overflow:hidden}
 #intro .passhead::after{content:"";position:absolute;right:-40px;top:-60px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#FFC46A 0%,transparent 68%);opacity:.6}
-#intro .passhead .ph{width:50px;height:56px;border-radius:12px;background:rgba(255,255,255,.95);display:grid;place-items:end center;overflow:hidden;flex:none}
+#intro .passhead .ph{width:50px;height:56px;border-radius:12px;display:grid;place-items:end center;overflow:hidden;flex:none}
 #intro .passhead .ph img{width:48px;height:auto;display:block;margin-bottom:-4px}
-#intro .passhead .pt{font-family:var(--display);font-weight:700;letter-spacing:.12em;font-size:.74em;opacity:.85}
-#intro .passhead .pn{font-weight:600;font-size:1em;line-height:1.35}
-#intro .passhead .pn small{display:block;font-family:var(--ko);font-weight:500;font-size:.74em;opacity:.8}
-#intro .passhead .pid{margin-left:auto;font-family:var(--display);font-size:.72em;letter-spacing:.08em;text-align:right;opacity:.85;line-height:1.4;position:relative;z-index:1}
+#intro .passhead .pt{font-family:var(--display);font-weight:700;letter-spacing:.12em}
+#intro .passhead .pn{font-weight:600;line-height:1.35}
+#intro .passhead .pn small{display:block;font-family:var(--ko);font-weight:500;opacity:.8}
+#intro .passhead .pid{margin-left:auto;letter-spacing:.08em;text-align:right;line-height:1.4;position:relative;z-index:1}
 #intro .passbody{padding:6px 18px 16px;display:grid;gap:2px}
 #intro .row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px;padding:11px 0;border-bottom:1px dashed var(--ml)}
 #intro .row:last-of-type{border-bottom:0}
-#intro .row .lab{font-weight:600;font-size:.92em;line-height:1.35}
-#intro .row .lab small{display:block;font-family:var(--ko);color:var(--mm);font-weight:500;font-size:.78em}
+#intro .row .lab{font-weight:600;line-height:1.35}
+#intro .row .lab small{display:block;font-family:var(--ko);color:var(--mm);font-weight:500}
 #intro .row.full{grid-template-columns:1fr}
 #intro .seg{display:inline-flex;background:var(--tint);border-radius:11px;padding:3px;gap:2px}
-#intro .seg button{border:0;background:none;border-radius:8px;padding:5px 10px;font-weight:600;font-size:.85em;color:var(--mm);font-family:var(--display);min-width:34px}
-#intro .seg button.on{background:var(--ms);color:var(--blue);box-shadow:0 1px 3px rgba(70,40,15,.18)}
-#intro.m.dk .seg button.on{background:var(--blue2);color:#17110B}
-#intro .seg.txt button{font-family:inherit}
-#intro .rate{display:flex;align-items:center;gap:10px}
+#intro .seg button{border:0;background:none;border-radius:8px;padding:5px 10px;font-weight:600;color:var(--mm);min-width:34px}
+#intro .rate{display:flex;gap:10px}
 #intro .rate input{flex:1;accent-color:var(--blue2);min-width:0}
-#intro .rate output{font-family:var(--display);font-weight:700;color:var(--blue);min-width:3.4em;text-align:right;font-variant-numeric:tabular-nums}
-#intro .ticks{display:flex;justify-content:space-between;font-family:var(--display);font-size:.68em;color:var(--mm);padding:0 2px;margin-top:-4px}
+#intro .rate output{font-weight:700;color:var(--blue);text-align:right}
+#intro .ticks{justify-content:space-between;font-family:var(--display);font-size:.68em;color:var(--mm)}
 #intro .sw{width:50px;height:30px;border-radius:99px;border:0;background:var(--ml);position:relative;flex:none;transition:background .2s}
-#intro .sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+#intro .sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
 #intro .sw.on{background:var(--blue2)}
 #intro .sw.on::after{transform:translateX(20px)}
-#intro .sample{display:flex;align-items:center;gap:12px;background:var(--tint);border-radius:14px;padding:10px 12px;margin-top:8px}
-#intro .play{width:42px;height:42px;border-radius:50%;border:0;background:var(--blue2);color:#fff;display:grid;place-items:center;flex:none}
+#intro .sample{display:flex;align-items:center;gap:12px;background:var(--tint);padding:10px 12px;margin-top:8px}
+#intro .play{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none}
 #intro .play svg{width:18px;height:18px}
 #intro .sample .s1{font-family:var(--ko);font-weight:600;line-height:1.35}
-#intro .sample .s2{font-size:.85em;color:var(--mm);line-height:1.4}
+#intro .sample .s2{color:var(--mm)}
 #intro .sample .s3{margin-left:auto;font-family:var(--display);font-size:.72em;color:var(--mm);text-align:right;line-height:1.3;font-variant-numeric:tabular-nums}
-#intro .passfoot{font-size:.8em;color:var(--mm);padding:10px 18px 12px;background:var(--mb);border-top:1px solid var(--ml);line-height:1.45}
+#intro .passfoot{color:var(--mm);padding:10px 18px 12px;background:var(--mb);border-top:1px solid var(--ml);line-height:1.45}
 #intro .cta{display:flex;gap:10px;flex-wrap:wrap}
 #intro .btn{border:0;border-radius:14px;padding:14px 20px;font-weight:700;font-size:1em;display:inline-flex;align-items:center;justify-content:center;gap:10px;line-height:1.25}
 #intro .btn .ko{font-weight:600;opacity:.85;font-size:.85em}
@@ -88,38 +85,36 @@ html.introon,html.introon body{overflow:hidden}
 #intro .btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
 #intro .btn svg{width:18px;height:18px}
 #intro .sh{display:flex;align-items:flex-start;gap:12px}
-#intro .sh .n{width:28px;height:28px;border-radius:50%;background:var(--blue2);color:#fff;font-family:var(--display);font-weight:700;display:grid;place-items:center;flex:none;font-size:.85em;margin-top:2px}
-#intro .sh h2{font-size:1.12em}
-#intro .sh p{margin:2px 0 0;font-size:.85em;color:var(--mm);line-height:1.5}
+#intro .sh .n{width:28px;height:28px;border-radius:50%;font-family:var(--display);font-weight:700;display:grid;place-items:center;flex:none;margin-top:2px}
+#intro .sh p{margin:2px 0 0;color:var(--mm);line-height:1.5}
 #intro .how3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 #intro .hstep{background:var(--ms);border:1px solid var(--ml);border-radius:16px;padding:10px 8px 10px;text-align:center;display:grid;justify-items:center;gap:2px;position:relative}
 #intro .hstep img{width:64px;height:auto;display:block}
-#intro .hstep b{font-size:.9em;line-height:1.3}
-#intro .hstep small{font-family:var(--ko);font-size:.74em;color:var(--mm);line-height:1.2}
-#intro .hstep .k{position:absolute;top:8px;left:8px;font-family:var(--display);font-weight:700;font-size:.7em;color:var(--blue2);background:var(--tint);border-radius:6px;padding:0 6px;line-height:1.7}
+#intro .hstep b{line-height:1.3}
+#intro .hstep small{font-family:var(--ko);color:var(--mm)}
+#intro .hstep .k{position:absolute;top:8px;left:8px;font-weight:700;color:var(--blue2);background:var(--tint);border-radius:6px;padding:0 6px;line-height:1.7}
 #intro .hstep+.hstep::before{content:"";position:absolute;left:-7px;top:46px;width:6px;height:6px;border-top:2px solid var(--mm);border-right:2px solid var(--mm);transform:rotate(45deg);opacity:.6}
 #intro .menus{display:grid;gap:8px}
-#intro .mgl{grid-column:1/-1;font-size:.8em;font-weight:600;color:var(--mm);display:flex;align-items:center;gap:8px;margin-top:4px}
+#intro .mgl{grid-column:1/-1;font-weight:600;color:var(--mm);display:flex;align-items:center;gap:8px;margin-top:4px}
 #intro .mgl::after{content:"";flex:1;height:1px;background:var(--ml)}
 #intro .mt{display:flex;align-items:center;gap:10px;background:var(--ms);border:1px solid var(--ml);border-radius:12px;padding:6px 10px 6px 6px;min-width:0}
-#intro .mt .g{width:38px;height:38px;border-radius:10px;background:var(--tint);color:var(--blue);font-family:var(--ko);font-weight:700;display:grid;place-items:center;flex:none;font-size:.78em;letter-spacing:-.04em}
+#intro .mt .g{width:38px;height:38px;border-radius:10px;background:var(--tint);color:var(--blue);font-family:var(--ko);font-weight:700;display:grid;place-items:center;flex:none;letter-spacing:-.04em}
 #intro .mt.live .g{background:#E4EEF8;color:#1F5C9A}
 #intro.m.dk .mt.live .g{background:#1A2A3A;color:#9AC8F0}
 #intro .mt .t{min-width:0;line-height:1.3}
-#intro .mt .t b{display:block;font-size:.88em;font-weight:600;line-height:1.3}
-#intro .mt .t small{font-family:var(--ko);color:var(--mm);font-size:.72em;line-height:1.2;display:block}
-#intro .inst{border-radius:24px;overflow:hidden;position:relative;color:#fff;isolation:isolate;background:var(--deep)}
+#intro .mt .t b{display:block;font-weight:600;line-height:1.3}
+#intro .mt .t small{font-family:var(--ko);color:var(--mm);display:block}
+#intro .inst{border-radius:24px;overflow:hidden;position:relative;isolation:isolate}
 #intro .inst>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.5}
 #intro .inst::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,rgba(30,14,4,.6),rgba(138,74,22,.93))}
-#intro .detect{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:5px 12px 5px 6px;font-size:.82em;justify-self:start}
-#intro .detect i{width:22px;height:22px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:#1A1400;font-style:normal}
+#intro .detect{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:5px 12px 5px 6px;justify-self:start}
+#intro .detect i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal}
 #intro .detect i svg{width:13px;height:13px}
 #intro .otabs{display:flex;gap:6px;flex-wrap:wrap}
-#intro .otabs button{border:1px solid rgba(255,255,255,.3);background:none;color:#fff;border-radius:99px;padding:5px 12px;font-size:.8em;font-weight:600;font-family:var(--display)}
-#intro .otabs button.on{background:#fff;color:#8A4A16;border-color:#fff}
+#intro .otabs button{border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:5px 12px;font-weight:600}
 #intro .steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
-#intro .steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;line-height:1.55;font-size:.92em}
-#intro .steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:.8em}
+#intro .steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+#intro .steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);display:grid;place-items:center;font-family:var(--display);font-weight:700}
 #intro .kbd{display:inline-grid;place-items:center;vertical-align:-.3em;width:1.6em;height:1.6em;border-radius:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);margin:0 2px}
 #intro .kbd svg{width:.95em;height:.95em}
 #intro .dls{display:grid;gap:10px}
@@ -129,42 +124,35 @@ html.introon,html.introon body{overflow:hidden}
 #intro .dl .ic img.pst{width:42px;height:42px;border-radius:0;object-fit:cover;object-position:top}
 #intro .dl .ic svg{width:20px;height:20px}
 #intro .dl .tx{min-width:0;flex:1;line-height:1.4}
-#intro .dl .tx b{display:block;font-size:.92em}
-#intro .dl .tx small{color:var(--mm);font-size:.78em;display:block}
-#intro .dl .go{border:0;border-radius:10px;padding:8px 12px;font-weight:700;font-size:.82em;background:var(--blue2);color:#fff;flex:none;white-space:nowrap}
+#intro .dl .tx b{display:block}
+#intro .dl .tx small{color:var(--mm);display:block}
+#intro .dl .go{border:0;white-space:nowrap}
 #intro .dl .go.y{background:#F2B200;color:#1A1400}
 #intro .qrbox{background:#fff;border-radius:16px;padding:12px;display:inline-grid;place-items:center}
 #intro .qrbox canvas,#intro .qrbox img{display:block;width:132px!important;height:132px!important}
-#intro .addr{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:6px 6px 6px 12px;font-family:var(--display);font-size:.9em}
-#intro .addr button{margin-left:auto;border:0;background:#fff;color:#8A4A16;border-radius:8px;padding:6px 10px;font-weight:700;font-size:.78em;font-family:var(--txt)}
-#intro .foot{color:var(--mm);font-size:.78em;line-height:1.6}
-#intro .foot b{font-family:var(--display);color:var(--mi);font-size:1.15em}
-#intro .toast{background:var(--mi);color:var(--mb);padding:8px 14px;border-radius:10px;font-size:.85em;z-index:20}
-#intro.P .hero{padding:58px 20px 24px;min-height:470px;display:flex;flex-direction:column}
+#intro .addr{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:6px 6px 6px 12px;font-family:var(--display)}
+#intro .addr button{margin-left:auto}
+#intro .foot{color:var(--mm);line-height:1.6}
+#intro .foot b{font-family:var(--display);color:var(--mi)}
+#intro .toast{background:var(--mi);color:var(--mb);padding:8px 14px;border-radius:10px;z-index:20}
+#intro.P .hero{display:flex;flex-direction:column}
 #intro.P .hero>img.bg{object-position:center 30%}
 #intro.P .hero .top{display:flex;align-items:center;justify-content:space-between}
-#intro.P .hero .copy{margin-top:auto;display:grid;gap:9px}
-#intro.P .hero h1{font-size:2.5em}
-#intro.P .hero .losub{font-size:1.02em}
-#intro.P .hero .lead{font-size:.88em}
-#intro.P .hero .stats{margin-top:6px}
-#intro.P .sec{padding:22px 18px 0;display:grid;gap:14px}
+#intro.P .hero .copy{display:grid}
+#intro.P .sec{display:grid}
 #intro.P .menus{grid-template-columns:1fr 1fr}
-#intro.P .sticky{position:sticky;bottom:0;padding:12px 16px 26px;background:linear-gradient(180deg,rgba(0,0,0,0),var(--mb) 30%);z-index:4;margin-top:8px}
-#intro.P .sticky .btn{width:100%}
-#intro.P .inst{margin:24px 12px 0;padding:22px 18px;display:grid;gap:14px}
-#intro.P .foot{padding:22px 20px 8px;display:flex;gap:12px;align-items:flex-end}
+#intro.P .sticky{position:sticky;bottom:0;z-index:4;margin-top:8px}
+#intro.P .inst{display:grid}
+#intro.P .foot{display:flex;gap:12px;align-items:flex-end}
 #intro.P .foot img{width:64px;flex:none}
 #intro.T .hero{padding:30px 36px 100px;min-height:580px;display:flex;flex-direction:column}
-#intro.T .hero::after{background:linear-gradient(180deg,rgba(58,28,8,.45) 0%,rgba(58,28,8,0) 26%,rgba(138,74,22,.62) 62%,var(--deep) 100%)}
 #intro.T .hero .top{display:flex;align-items:center;justify-content:space-between}
 #intro.T .hero .copy{margin-top:auto;display:grid;gap:12px;max-width:620px}
 #intro.T .hero h1{font-size:3.4em}
-#intro.T .hero .losub{font-size:1.2em}
 #intro.T .hero .stats{max-width:520px;margin-top:8px}
 #intro.T .wrap{padding:0 30px;display:grid;gap:26px}
-#intro.T .duo{display:grid;grid-template-columns:300px 1fr;gap:22px;margin-top:-62px;position:relative;z-index:2;align-items:start}
-#intro.T .lcard{background:var(--ms);border-radius:22px;padding:18px;border:1px solid var(--ml);box-shadow:0 18px 40px rgba(70,40,15,.14);display:grid;gap:14px}
+#intro.T .duo{display:grid;gap:22px;margin-top:-62px;position:relative;z-index:2;align-items:start}
+#intro.T .lcard{background:var(--ms);border-radius:22px;padding:18px;border:1px solid var(--ml);display:grid;gap:14px}
 #intro.T .hcard .how3{grid-template-columns:repeat(3,1fr)}
 #intro.T .hcard .hstep{grid-template-columns:64px 1fr;text-align:left;justify-items:start;align-items:center;column-gap:12px;padding:8px 12px 8px 8px}
 #intro.T .hcard .hstep img{grid-row:span 2;width:60px}
@@ -172,14 +160,13 @@ html.introon,html.introon body{overflow:hidden}
 #intro.T .hcard .hstep+.hstep::before{left:-7px;top:50%;transform:translateY(-50%) rotate(45deg)}
 #intro.T .menus{grid-template-columns:repeat(3,1fr)}
 #intro.T .ctarow{display:grid;grid-template-columns:1fr 3fr;gap:14px}
-#intro.T .ctarow .btn{padding:20px;font-size:1.2em;border-radius:18px;white-space:nowrap}
+#intro.T .ctarow .btn{padding:20px;font-size:1.2em;white-space:nowrap}
 #intro.T .inst{margin:6px 30px 0;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
 #intro.T .frow{padding:26px 30px 30px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
-#intro.D .hero{min-height:620px;padding:22px 64px 46px;background:radial-gradient(120% 140% at 0% 0%,#D9973A 0%,#A65A1C 42%,#4A2008 100%)}
-#intro.D .hero::after{display:none}
+#intro.D .hero{min-height:620px;padding:22px 64px 46px}
 #intro.D .hero .glow1,#intro.D .hero .glow2{position:absolute;border-radius:50%;z-index:-1;pointer-events:none}
 #intro.D .hero .glow1{width:520px;height:520px;right:-120px;top:-260px;background:radial-gradient(circle,#FFE2A8 0%,rgba(255,196,106,.6) 45%,transparent 70%);opacity:.75}
-#intro.D .hero .glow2{width:620px;height:620px;right:260px;bottom:-460px;background:radial-gradient(circle,#F28A2E 0%,transparent 66%);opacity:.55}
+#intro.D .hero .glow2{width:620px;height:620px;right:260px;bottom:-460px;background:radial-gradient(circle,#F28A2E 0%,transparent 66%)}
 #intro.D .nav{display:flex;align-items:center;gap:26px}
 #intro.D .nav a{color:#fff;opacity:.85;text-decoration:none;font-size:.88em;font-weight:500}
 #intro.D .nav .sp{margin-left:auto}
@@ -187,12 +174,11 @@ html.introon,html.introon body{overflow:hidden}
 #intro.D .hgrid{display:grid;grid-template-columns:1fr 430px;gap:64px;align-items:center;margin-top:30px}
 #intro.D .copy{display:grid;gap:16px;max-width:620px}
 #intro.D .hero h1{font-size:4.2em}
-#intro.D .hero .losub{font-size:1.3em}
-#intro.D .hero .lead{font-size:1.02em;max-width:560px}
+#intro.D .hero .lead{max-width:560px}
 #intro.D .hero .stats{max-width:520px;margin-top:6px}
-#intro.D .copy .cta .btn{padding:17px 28px;font-size:1.1em;border-radius:16px}
+#intro.D .copy .cta .btn{padding:17px 28px;font-size:1.1em}
 #intro.D .strip{display:flex;gap:8px;margin-top:6px}
-#intro.D .strip img{width:176px;height:99px;object-fit:cover;border-radius:12px;border:2px solid rgba(255,255,255,.35);display:block}
+#intro.D .strip img{width:176px;height:99px;object-fit:cover;border:2px solid rgba(255,255,255,.35);display:block}
 #intro.D .passwrap{position:relative}
 #intro.D .passwrap .elep{position:absolute;left:-128px;bottom:-18px;width:140px;z-index:3;filter:drop-shadow(0 10px 18px rgba(0,0,0,.3))}
 #intro.D .passcta{padding:0 18px 14px}
@@ -201,12 +187,10 @@ html.introon,html.introon body{overflow:hidden}
 #intro.D.w .band{grid-template-columns:1fr 1fr}   /* RYU 2026-11-28: world first screen: 공부 방법 and 이럴 때 써요 get equal halves (captions no longer wrap) */
 #intro.D.w .band{grid-template-rows:auto auto 1fr}#intro.D.w .band>div{grid-row:span 3;grid-template-rows:subgrid}#intro.D.w .band p{word-break:keep-all}#intro.D.w .band .uses{align-items:stretch}#intro.D.w .band .use{align-content:center}
 #intro .use small{word-break:keep-all}
-#intro.D .band h2{font-size:1.6em}
 #intro.D .menus{grid-template-columns:repeat(3,1fr)}
-#intro.T .menus .mt:last-child,#intro.D .menus .mt:last-child{grid-column:span 2}
 #intro.D .how3 .hstep img{width:76px}
 #intro.D .gal{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;margin-top:18px}
-#intro.D .gal img{width:100%;height:130px;object-fit:cover;border-radius:14px;display:block}
+#intro.D .gal img{width:100%;height:130px;object-fit:cover;display:block}
 #intro.D .inst{margin:46px 64px 0;padding:36px;display:grid;grid-template-columns:1.15fr .8fr 1.1fr;gap:34px}
 #intro.D .frow{padding:30px 64px 40px;display:flex;justify-content:space-between;align-items:flex-end}
 @media (prefers-reduced-motion:no-preference){#intro.m .pass{animation:plrise .6s ease-out both}
@@ -215,7 +199,6 @@ html.introon,html.introon body{overflow:hidden}
 
 
 /* #intro .wrapin (status-bar strip) = core edge.css */
-#intro.P .sticky{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 #intro a.go{text-decoration:none;display:inline-block}
 #intro .dlmsg{display:block;color:var(--blue2);font-weight:600}
 #intro .mt{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
@@ -269,26 +252,21 @@ html.introon,html.introon body{overflow:hidden}
 #intro .lpill{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.55);background:rgba(58,28,8,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:600 14px var(--ko);white-space:nowrap}
 #intro .lpill .gl{width:16px;height:16px}#intro .lpill .cv{width:11px;height:11px}
 #intro .langs{background:var(--ms);color:var(--mi);border-radius:22px;padding:18px;border:1px solid var(--ml);box-shadow:0 18px 40px rgba(70,40,15,.14);display:grid;gap:8px;align-content:start}
-#intro .langs .sh{margin-bottom:4px}#intro .langs .sh p{margin:2px 0 0;color:var(--mm);font-size:.88em;line-height:1.5}
+#intro .langs .sh{margin-bottom:4px}#intro .langs .sh p{margin:2px 0 0;color:var(--mm);line-height:1.5}
 #intro .langs .lq{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1.5px solid var(--ml);background:var(--mb);color:inherit;font:inherit;font-size:16px}
-#intro .llist{display:grid;gap:8px;max-height:420px;overflow-y:auto}
-#intro .lrow{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;box-sizing:border-box;padding:6px 12px;border-radius:14px;border:1.5px solid var(--ml);background:var(--ms);color:inherit;font:inherit;text-align:left}
-#intro .lrow[hidden]{display:none}
-#intro .lrow.on{border:2px solid var(--c);background:var(--s)}
-#intro.m.dk .lrow.on{background:var(--tint)}
+#intro .llist{display:grid;overflow-y:auto}
+#intro .lrow{display:flex;align-items:center;width:100%;box-sizing:border-box;border:1.5px solid var(--ml);background:var(--ms);color:inherit;font:inherit;text-align:left}
+#intro .lrow.on{border:2px solid var(--c)}
 #intro .lrow:disabled{cursor:default;opacity:.62}#intro .lrow.wait{opacity:.6}
 #intro .lcc{flex:none;width:34px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font:700 12px var(--display);background:var(--s);color:var(--c)}
-#intro .lrow.on .lcc{background:var(--c);color:#fff}
-#intro .lnm{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
-#intro .lnat{font-size:1.08em;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#intro .lrow small{color:var(--mm);font-size:.82em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#intro .ldot{margin-left:auto;flex:none;width:24px;height:24px;border-radius:50%;box-sizing:border-box;border:2px solid var(--ml);color:transparent;display:flex;align-items:center;justify-content:center}
-#intro .ldot svg{width:14px;height:14px}#intro .lrow.on .ldot{background:var(--c);border-color:var(--c);color:#fff}
-#intro .lsoon{margin-left:auto;flex:none;font-size:11px;color:var(--mm);border:1px solid var(--ml);border-radius:99px;padding:2px 8px}
-#intro.P .sec>.langs{box-shadow:none}
+#intro .lnm{flex:1;min-width:0;display:flex;line-height:1.25}
+#intro .lnat{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#intro .lrow small{color:var(--mm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#intro .ldot{margin-left:auto;flex:none;border-radius:50%;box-sizing:border-box;border:2px solid var(--ml);color:transparent;display:flex;align-items:center;justify-content:center}
+#intro .ldot svg{width:14px;height:14px}
+#intro .lsoon{margin-left:auto;flex:none;color:var(--mm);border:1px solid var(--ml);border-radius:99px;padding:2px 8px}
 #intro.T .hcard{margin-top:4px}
 #intro.D .copy .langs{max-width:580px;margin:6px 0 4px;padding:14px 16px}
-#intro.D .copy .langs .llist{grid-template-columns:1fr 1fr;max-height:240px}
 /* SpeakWorld world screen (RYU 2026-11-28): before a language is chosen. Night-sea colours, world map, Korean title */
 #intro.m.w{--blue:#0F5F86;--blue2:#1C86B8;--sky:#4FB3E0;--tint:#E3F1F8;--deep:#0A1F33}
 #intro.m.w.dk{--blue:#7CC6EA;--blue2:#4FB3E0;--tint:#13293A;--deep:#06121F}
@@ -300,8 +278,7 @@ html.introon,html.introon body{overflow:hidden}
 #intro .uses{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 #intro .use{background:var(--ms);border:1px solid var(--ml);border-radius:16px;padding:12px 10px;display:grid;justify-items:center;text-align:center;gap:3px}
 #intro .use .ui{width:40px;height:40px;border-radius:12px;background:var(--tint);color:var(--blue);display:flex;align-items:center;justify-content:center;margin-bottom:3px}
-#intro .use .ui svg{width:22px;height:22px}
-#intro .use b{font-size:.92em}#intro .use small{font-size:.74em;color:var(--mm);line-height:1.3}
+#intro .use .ui svg{width:22px;height:22px}#intro .use small{color:var(--mm)}
 #intro.T .wduo{display:grid;grid-template-columns:330px 1fr;gap:22px;margin-top:-62px;position:relative;z-index:2;align-items:start}
 #intro.T .wduo>.lcard:not(.langs){display:grid;gap:12px}
 #intro.D .passwrap>.langs{position:relative;z-index:1}
@@ -314,18 +291,16 @@ html.introon,html.introon body{overflow:hidden}
 #intro .llist{gap:6px;grid-template-columns:minmax(0,1fr)}
 #intro.D .copy .langs .llist{grid-template-columns:repeat(2,minmax(0,1fr))}
 #intro .lnm{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:0}
-#intro .lnat{font-size:1em;line-height:1.3;max-width:100%}
+#intro .lnat{line-height:1.3;max-width:100%}
 #intro .lrow small{line-height:1.25}
-#intro .lrow .lcc{width:32px;height:24px;font-size:11px;border-radius:7px}
+#intro .lrow .lcc{width:32px;height:24px}
 #intro .ldot{width:22px;height:22px}
 /* pad: the language card a little wider, 나의 학습 설정 a little narrower */
-#intro.T .duo{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
 /* RYU 2026-11-28: on a language's intro, 나의 학습 설정 and the "<언어>로 시작하기" buttons take that language's colour
    (html.lc + --lc from langs.js c, as the main page; Lao keeps the original). */
 html.lc #intro.m:not(.w){--blue:var(--lc);--blue2:color-mix(in srgb,var(--lc) 70%,#fff);--sky:color-mix(in srgb,var(--lc) 55%,#fff);--red:var(--lc);
   --tint:color-mix(in srgb,var(--lc) 9%,#fff);--ml:color-mix(in srgb,var(--lc) 14%,#E8E4DE);--deep:color-mix(in srgb,var(--lc) 45%,#000)}
 html.lc #intro.m.dk:not(.w){--blue:color-mix(in srgb,var(--lc) 45%,#fff);--blue2:color-mix(in srgb,var(--lc) 60%,#fff);--tint:color-mix(in srgb,var(--lc) 22%,#1A1A1A);--ml:color-mix(in srgb,var(--lc) 25%,#333)}
-html.lc #intro.m:not(.w) .passhead{background:radial-gradient(120% 160% at 0% 0%,color-mix(in srgb,var(--lc) 65%,#fff) 0%,var(--lc) 50%,color-mix(in srgb,var(--lc) 45%,#000) 100%)}
 html.lc #intro.m:not(.w) .passhead::after{background:radial-gradient(circle,color-mix(in srgb,var(--lc) 25%,#fff) 0%,transparent 68%)}
 html.lc #intro.m:not(.w) .hero .badge,html.lc #intro.m:not(.w) .otabs button.on,html.lc #intro.m:not(.w) .addr button{color:var(--lc)}
 html.lc #intro.m:not(.w) .inst::before{background:linear-gradient(160deg,color-mix(in srgb,var(--lc) 35%,rgba(0,0,0,.6)),color-mix(in srgb,var(--lc) 93%,transparent))}   /* install box in the language colour too (RYU 2026-11-28) */
@@ -358,12 +333,11 @@ html.lc #intro.m:not(.w) .hero h1,html.lc #intro.m:not(.w) .hero .losub,html.lc 
 /* RYU 2026-11-29 (option A): on the phone the ten languages take two columns, own name over the Korean name, so the card is
    about a third lower; the chosen one shows by its border and filled code (no check circle in the narrow cell) */
 #intro.P .langs .llist{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}
-#intro.P .lrow{min-height:52px;padding:6px 8px;gap:8px}
+#intro.P .lrow{padding:6px 8px;gap:8px}
 #intro.P .lnm{flex-direction:column;align-items:flex-start}
-#intro.P .lnat{font-size:.95em}#intro.P .lrow small{font-size:.78em}
 #intro.P .ldot{display:none}#intro.P .lrow .lcc{width:30px}
-#intro.P .lsoon{position:absolute;top:4px;right:6px;font-size:10px;padding:0 6px}#intro.P .lrow{position:relative}
-@media (max-width:374px){#intro.P .lrow{padding:6px;gap:6px}#intro.P .lrow .lcc{width:26px;font-size:10px}#intro.P .lnat{font-size:.88em}}
+#intro.P .lsoon{position:absolute;top:4px;right:6px;padding:0 6px}#intro.P .lrow{position:relative}
+@media (max-width:374px){#intro.P .lrow{padding:6px;gap:6px}#intro.P .lrow .lcc{width:26px;font-size:10px}}
 /* RYU 2026-11-29: the settings' controls start on one line under each other (same label column as the speed and volume
    sliders) and the choice buttons fill to the right edge in equal parts; the 한국어 음성 switch stays at the right */
 #intro .passbody .row:not(.full):not(.vc){grid-template-columns:calc(5.6em * .92) minmax(0,1fr);column-gap:10px}
@@ -374,7 +348,6 @@ html.lc #intro.m:not(.w) .hero h1,html.lc #intro.m:not(.w) .hero .losub,html.lc 
 /* RYU 2026-11-29: phone hero top: the greeting badge no longer touches the SpeakWorld name (space under the top bar), no second
    app icon in it and no repeated language name (the pill and the line under the title already say it); the small name under
    SpeakWorld stays readable over a bright photo */
-#intro.P .hero .top{margin-bottom:22px}
 #intro .hero .badge.lg{padding:4px 14px;font-size:.9em}
 #intro .hero .brand span{opacity:1;text-shadow:0 1px 6px rgba(0,0,0,.55)}
 /* RYU 2026-11-29: "SpeakWorld" and "바로 쓰는 현지어" closer together, the two lines as tall as the icon and the language pill */
@@ -384,10 +357,10 @@ html.lc #intro.m:not(.w) .hero h1,html.lc #intro.m:not(.w) .hero .losub,html.lc 
 /* RYU 2026-11-29: install box tidied: the cards line up with the text above them (the app's own .dls rule gave them an 8px
    left margin), one button style for 방법 보기/설치/저장/받기, "설치됨" instead of a bare ✓, steps never leave one syllable alone */
 #intro .dls{margin:0;color:inherit}
-#intro .dl .go{min-width:60px;text-align:center;box-sizing:border-box;padding:9px 12px;border-radius:10px;background:var(--red);color:#fff;font-family:var(--ko)}
-#intro .dl .go.ok{background:var(--tint);color:var(--blue);font-weight:700}
+#intro .dl .go{background:var(--red);color:#fff}
+#intro .dl .go.ok{font-weight:700}
 #intro .steps li>span{text-wrap:pretty}
-#intro.P .inst h2{font-size:1.28em;line-height:1.3}
+#intro.P .inst h2{line-height:1.3}
 /* section heads on the phone: the title and its note on one line when they fit */
 #intro.P .sec>.sh>div{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:2px}
 #intro.P .sec>.sh>div>p{margin:0}
@@ -413,7 +386,7 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 /* #4 the address never pushes 복사 into two lines */
 #intro .addr{min-width:0;max-width:100%;box-sizing:border-box}
 #intro .addr .au{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#intro .addr button{flex:none;white-space:nowrap}
+#intro .addr button{white-space:nowrap}
 /* #5 chosen = the language colour with white text, as on the main page */
 #intro .seg button.on,#intro .seg button[aria-pressed="true"]{background:var(--blue)!important;color:#fff!important;border:0!important;box-shadow:none}
 #intro.m.dk .seg button.on,#intro.m.dk .seg button[aria-pressed="true"]{background:var(--blue2)!important;color:#17110B!important}   /* the app's own .seg [aria-pressed] rule (!important) leaked in */
@@ -422,13 +395,13 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro .lrow.on .lcc{background:#fff;color:var(--c)}
 #intro .lrow.on .ldot{background:#fff;border-color:#fff;color:var(--c)}
 /* #9 strong colour only in the hero: 나의 학습 설정 head and the install box become pale bands with a left colour bar */
-#intro .passhead,html.lc #intro.m:not(.w) .passhead{background:var(--tint);color:var(--mi);box-shadow:inset 5px 0 0 var(--blue),inset 0 -1px 0 var(--ml)}
+#intro .passhead,html.lc #intro.m:not(.w) .passhead{background:var(--tint);color:var(--mi)}
 #intro .passhead::after,html.lc #intro.m:not(.w) .passhead::after{display:none}
 #intro .passhead .ph{background:var(--ms);border:1px solid var(--ml)}
 #intro .passhead .pt{color:var(--blue);opacity:1}
 #intro .passhead .pid{color:var(--mm);opacity:1}
 #intro .scarf{display:none}
-#intro .inst,#intro.w .inst{background:var(--tint);color:var(--mi);border:1px solid var(--ml);box-shadow:inset 6px 0 0 var(--blue)}
+#intro .inst,#intro.w .inst{background:var(--tint);color:var(--mi)}
 #intro .inst>img.bg{display:none}
 #intro .inst::before,#intro.w .inst::before,html.lc #intro.m:not(.w) .inst::before{display:none}
 #intro .inst p,#intro .inst h3{opacity:1!important;color:var(--mm)}
@@ -441,11 +414,9 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro .dl{border:1px solid var(--ml)}
 #intro .qrbox{border:1px solid var(--ml)}
 #intro .addr{background:var(--ms);border-color:var(--ml);color:var(--mi)}
-#intro .addr button,html.lc #intro.m:not(.w) .addr button{background:var(--blue);color:#fff}
-#intro.m.dk .addr button{background:var(--blue2);color:#17110B}
 #intro .inst kbd,#intro .inst .kb{color:inherit}
 /* #7 PC: 공부 방법 | 메뉴 side by side in a 2:3 split, the three photos as one full row under both */
-#intro.D:not(.w) .band{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);column-gap:48px;row-gap:24px}
+#intro.D:not(.w) .band{column-gap:48px}
 #intro.D:not(.w) .band>.gal{grid-column:1/-1;margin-top:0}
 #intro.D:not(.w) .band>.gal img{height:150px}
 /* #8 world PC install box: two columns (the downloads sit under the address) */
@@ -467,11 +438,11 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 /* v1.13.1 (RYU 2026-11-30): 공부 방법 like 메뉴 — no card around it, no note, the three steps as wide tiles on the menu's grid
    (pad and PC: same 3 columns and gap as the menu tiles, picture left, name and line right) */
 #intro.T .how3,#intro.D:not(.w) .how3{grid-template-columns:repeat(3,1fr);gap:8px}
-#intro.T .hblk .hstep,#intro.D:not(.w) .hblk .hstep{grid-template-columns:56px 1fr;text-align:left;justify-items:start;align-items:center;align-content:center;column-gap:10px;row-gap:0;padding:6px 10px 6px 6px;border-radius:12px}
+#intro.T .hblk .hstep,#intro.D:not(.w) .hblk .hstep{grid-template-columns:56px 1fr;text-align:left;justify-items:start;align-items:center;align-content:center;column-gap:10px;row-gap:0;padding:6px 10px 6px 6px}
 #intro.T .hblk .hstep img,#intro.D:not(.w) .hblk .hstep img{grid-row:span 2;width:52px}
 #intro.T .hblk .hstep .k,#intro.D:not(.w) .hblk .hstep .k{left:auto;right:8px;top:8px}
 #intro.T .hblk .hstep+.hstep::before,#intro.D:not(.w) .hblk .hstep+.hstep::before{left:-7px;top:50%;transform:translateY(-50%) rotate(45deg)}
-#intro.D:not(.w) .band{grid-template-columns:minmax(0,1fr)!important;row-gap:28px}
+#intro.D:not(.w) .band{grid-template-columns:minmax(0,1fr)!important}
 /* v1.13.1 RYU 2026-11-30: PC hero lines up. Left: badge, title, then subtitle…buttons, language card, start buttons.
    Right: the pass card runs from the subtitle line to the bottom of the start buttons, so both columns share a top and a bottom edge.
    The language card takes any spare height (row 1fr); its list gets tighter rows from 15 languages and scrolls past its cap. */
@@ -504,21 +475,19 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro.T .duo>.langs .llist{align-content:space-between}
 /* RYU 2026-12-01: install box buttons (설치/저장/받기) and 주소 복사 (복사) all one width and one size, portrait as landscape;
    방법 보기 now brings the steps up and lights them once */
-#intro .dl .go,#intro .addr button{width:64px;min-width:0;flex:none;box-sizing:border-box;padding:9px 0;border-radius:10px;font-size:.82em;font-weight:700;text-align:center;font-family:var(--ko)}
+#intro .dl .go,#intro .addr button{width:64px;min-width:0;flex:none;box-sizing:border-box;padding:9px 0;border-radius:10px;font-weight:700;text-align:center;font-family:var(--ko)}
 #intro .otabs,#intro .steps{scroll-margin-top:72px}
 #intro .steps.flash{border-radius:12px;animation:hflash 1.8s ease-in-out}
 @keyframes hflash{0%,100%{outline:2.5px solid transparent;outline-offset:6px}25%,65%{outline:2.5px solid var(--red);outline-offset:6px}}
-#intro .addr{padding-right:14px}#intro .addr button{font-size:.911em}/* the row's text is .9em: 복사 the same size as 설치, its right edge under theirs */
+#intro .addr{padding-right:14px}/* the row's text is .9em: 복사 the same size as 설치, its right edge under theirs */
 /* v1.29.0 (RYU 2026-12-02, = JeyCampus v1.62.0 phone intro A안): less room above the logo, an even layer of the language's deep colour
    over the photo with a soft text shadow so the white words stand clear, and tighter gaps between the parts. Phones only (#intro.P). */
 #intro.P .hero{padding:calc(16px + env(safe-area-inset-top,0px)) 18px 20px;min-height:0}
 #intro.P .hero .top{margin-bottom:0}
 #intro.P .hero .copy{margin-top:22px;gap:8px}
 #intro.P .hero h1{font-size:2.2em}
-#intro.P .hero .losub{font-size:.98em}
-#intro.P .hero .lead{font-size:.86em;line-height:1.5}
+#intro.P .hero .lead{line-height:1.5}
 #intro.P .hero .stats{margin-top:2px}
-#intro.P .hero .stats b{font-size:1.28em}
 #intro.P .hero .sbtn{min-height:38px}
 #intro.P .hero::after{background:linear-gradient(180deg,color-mix(in srgb,var(--deep) 80%,transparent) 0%,color-mix(in srgb,var(--deep) 66%,transparent) 40%,color-mix(in srgb,var(--deep) 80%,transparent) 72%,var(--deep) 100%)!important}
 #intro.P .hero h1,#intro.P .hero .losub,#intro.P .hero .lead,#intro.P .hero .stats,#intro.P .brand{text-shadow:0 1px 2px rgba(20,10,2,.55),0 2px 14px rgba(20,10,2,.45)!important}
@@ -541,23 +510,19 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro .ytv .ytplay{position:absolute;left:50%;top:50%;margin:-22px 0 0 -32px;width:64px;height:44px;border-radius:14px;background:#E62117;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .15s}
 #intro .ytv .ytplay::after{content:"";position:absolute;left:25px;top:12px;border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff}
 #intro .ytv:hover .ytplay{transform:scale(1.08)}
-#intro .ytv .ytlen{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;font-size:.78em;font-weight:600;padding:3px 8px;border-radius:6px}
+#intro .ytv .ytlen{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;font-weight:600;padding:3px 8px;border-radius:6px}
 #intro .ytv.on{cursor:default;background:#000}
 #intro .ytv.on iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-#intro.dk .ytv{box-shadow:0 6px 22px rgba(0,0,0,.45)}
 /* iPad and PC: title centred over the video, as in JeyCampus; PC as wide as the 공부 방법 + 이 앱에는 columns but at most 960px */
 #intro .tsec,#intro .bsec{display:grid;gap:12px;justify-items:center;text-align:center}
 #intro .tsec .sh,#intro .bsec .sh{justify-content:center}
-#intro .tsec h2,#intro .bsec h2{display:inline-flex;align-items:center;gap:10px;font-size:1.25em;margin:0}
+#intro .tsec h2,#intro .bsec h2{display:inline-flex;align-items:center;gap:10px;margin:0}
 #intro .tsec h2::before,#intro .bsec h2::before{content:"";width:4px;height:1em;border-radius:2px;background:var(--blue);flex:none}
 #intro .tsec .ytv{max-width:none}
-#intro.T .tsec{margin-bottom:22px}
 #intro .bsec{grid-column:1/-1;margin-top:10px}
 #intro .bsec .ytv{max-width:960px}
-#intro.D .band .bsec h2{font-size:1.6em}
 #intro .vsec .kosub{font-weight:500}
-#intro.P .vsec .ytv{border-radius:14px}
-#intro.P .ytv .ytplay{width:54px;height:38px;margin:-19px 0 0 -27px;border-radius:12px}#intro.P .ytv .ytplay::after{left:21px;top:10px;border-width:9px 0 9px 15px}
+#intro.P .ytv .ytplay{width:54px;height:38px;margin:-19px 0 0 -27px}#intro.P .ytv .ytplay::after{left:21px;top:10px;border-width:9px 0 9px 15px}
 #intro.D.w .band>.bsec{grid-row:auto;grid-template-rows:none}
 
 /* v1.45.3 (RYU 2026-12-03): iPad portrait — 13 languages made the language list taller than the learning-setup card beside it.
@@ -566,7 +531,7 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro.T .duo>.langs .lrow{min-height:36px;padding-block:2px}
 
 /* v1.48.0 RYU 2026-12-03: learners beside the Korean name, PC only */
-#intro .lcnt{display:none}#intro.D .lcnt{display:inline;font-size:.92em;font-variant-numeric:tabular-nums;opacity:.85}
+#intro .lcnt{display:none}#intro.D .lcnt{display:inline;font-variant-numeric:tabular-nums;opacity:.85}
 /* v1.46.1 (RYU 2026-12-03): phone language list as dense as PC/iPad now that there are 13 languages — rows 52 → 44px, smaller gaps. */
 #intro.P .langs .llist{gap:5px}
 #intro.P .lrow{min-height:44px;padding-block:3px}
@@ -576,8 +541,7 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 /* v1.47.0 (RYU 2026-12-03 chose mockup C): phone bottom start button = floating pill in the middle (yellow kept), dark play dot on the left,
    no full-width slab or fade band; only the pill takes taps so the page under the empty sides stays usable. */
 #intro.P .sticky{background:none;pointer-events:none;display:flex;justify-content:center;padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px))}
-#intro.P .sticky .btn{pointer-events:auto;width:auto;max-width:100%;min-height:54px;padding:0 26px 0 8px;border-radius:999px;font-size:1em;gap:12px;white-space:nowrap;
-  box-shadow:0 12px 30px -6px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.4)}
+#intro.P .sticky .btn{pointer-events:auto;width:auto;max-width:100%;min-height:54px;padding:0 26px 0 8px;border-radius:999px;font-size:1em;gap:12px;white-space:nowrap}
 #intro.P .sticky .btn .bp{width:38px;height:38px;border-radius:50%;background:#1A1400;color:#F2B200;display:grid;place-items:center;padding-left:2px;box-sizing:border-box;flex:none}
 #intro.P .sticky .btn .bp svg{width:14px;height:14px}
 
@@ -585,37 +549,31 @@ html.introfade #intro{animation:swfade .45s ease-out both}
    loose items over the photo. White sheet (dark sheet in dark mode) like the main page top bar, ink text, 3px line in the language colour
    (--tbc from intro.js; world screen navy). PC: logo | menus centred with thin dividers | language + start. Phone/iPad: logo | language. */
 #intro .hero{padding-top:0!important}
-#intro .tband{position:relative;z-index:5;box-sizing:border-box;background:var(--ms);box-shadow:inset 0 -3px 0 var(--tbc,#1F3B63),0 2px 10px rgba(0,0,0,.12);margin:0 -64px 22px;padding:12px 64px}
+#intro .tband{position:relative;z-index:5;box-sizing:border-box;background:var(--ms);margin:0 -64px 22px;padding:12px 64px}
 #intro.T .tband{margin:0 -36px 22px;padding:12px 36px}
-#intro.P .tband{margin:0 -18px 16px;padding:calc(10px + env(safe-area-inset-top,0px)) 18px 10px}
-#intro .tband .brand,#intro .tband .brand *{color:var(--mi);text-shadow:none!important}
-#intro .tband .brand span{opacity:.7}
-#intro .tband .lpill{color:var(--mi);background:none!important;border-color:var(--ml);-webkit-backdrop-filter:none;backdrop-filter:none}
+#intro.P .tband{margin:0 -18px 16px}
+#intro .tband .brand,#intro .tband .brand *{text-shadow:none!important}
+#intro .tband .lpill{background:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 #intro.P .hero .tband .top,#intro.T .hero .tband .top{margin-bottom:0}
 #intro.D .tband .nav{display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:center}
 #intro.D .tband .nav .nm{display:flex;align-items:center}
-#intro.D .tband .nav .nm a{color:var(--mi);opacity:1;padding:6px 20px;font-weight:600;border-left:1px solid var(--ml)}
+#intro.D .tband .nav .nm a{opacity:1;font-weight:600;border-left:1px solid var(--ml)}
 #intro.D .tband .nav .nm a:first-child{border-left:0}
-#intro.D .tband .nav .nm a:hover{color:var(--tbc,var(--blue))}
 #intro.D .tband .nav .nr{display:flex;gap:10px;align-items:center;justify-self:end}
-#intro.D .tband .nav .btn{white-space:nowrap;padding:9px 16px}
+#intro.D .tband .nav .btn{white-space:nowrap}
 /* v1.49.1 RYU 2026-12-03 ("폰에서는 로고와 글씨를 더 작게 … 띠 높이 컴팩트 … 두꺼운 가로선은 얇은 선으로 … 선 아래 공백은 좀 줄여"):
    1px line instead of 3px everywhere, less room under the band; phone band lower with a smaller logo, name and language pill. */
-#intro .tband{box-shadow:inset 0 -1px 0 var(--tbc,#1F3B63),0 1px 6px rgba(0,0,0,.10);margin-bottom:16px}
+#intro .tband{margin-bottom:16px}
 #intro.T .tband{margin-bottom:14px}
 #intro.P .tband{margin-bottom:10px;padding:calc(6px + env(safe-area-inset-top,0px)) 18px 6px;margin-left:-18px;margin-right:-18px}
 #intro.P .tband .brand{gap:8px}
-#intro.P .tband .brand img{width:28px;height:28px;border-radius:8px}
-#intro.P .tband .brand b{font-size:16px}
-#intro.P .tband .brand span{font-size:9.5px;margin-top:2px}
-#intro.P .tband .lpill{height:30px;padding:0 11px;gap:5px;font-size:12.5px}
+#intro.P .tband .lpill{padding:0 11px;gap:5px;font-size:12.5px}
 #intro.P .tband .lpill .gl{width:14px;height:14px}
 
 #intro.P .hero .tband+.copy{margin-top:4px}
 /* RYU 2026-12-03 ("폰에서 띠 윗쪽과 아랫쪽에 같은 선 … 위의 시간과 헷갈려"): phones also get the same 1px line on the band's top edge,
    just under the status bar (safe area), so the band does not run into the clock row. */
 #intro.P .tband::before{content:"";position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);height:1px;background:var(--tbc,#1F3B63);pointer-events:none}
-#intro.P .tband{padding-top:calc(7px + env(safe-area-inset-top,0px))}
 /* RYU 2026-12-03 ("speak.. 와 바로쓰는... 줄간격 줄이고 글자크기 줄여서 로고 및 우측 버튼 높이에 맞게 … 띠 높이가 커 보임"):
    phone name block = logo height (28px): two tight lines, band 5px top/bottom. */
 #intro.P .tband{padding-top:calc(5px + env(safe-area-inset-top,0px));padding-bottom:5px}
@@ -627,12 +585,11 @@ html.introfade #intro{animation:swfade .45s ease-out both}
    and start button all one height (30px), band 6px top/bottom. */
 #intro.D .tband,#intro.T .tband{padding-top:6px;padding-bottom:6px}
 #intro.D .tband .brand,#intro.T .tband .brand{gap:8px}
-#intro.D .tband .brand img,#intro.T .tband .brand img{width:30px;height:30px;border-radius:8px}
+#intro.D .tband .brand img,#intro.T .tband .brand img{width:30px;height:30px}
 #intro.D .tband .brand b,#intro.T .tband .brand b{font-size:16px;line-height:17px;display:block}
 #intro.D .tband .brand span,#intro.T .tband .brand span{font-size:10px;line-height:12px;margin-top:1px}
 #intro.D .tband .lpill,#intro.T .tband .lpill{height:30px;padding:0 12px;gap:6px;font-size:13px}
 #intro.D .tband .lpill .gl,#intro.T .tband .lpill .gl{width:14px;height:14px}
-#intro.D .tband .nav .nm a{padding:3px 18px;font-size:.84em;line-height:24px}
 #intro.D .tband .nav .btn{height:30px;box-sizing:border-box;padding:0 14px;font-size:.84em;border-radius:9px;box-shadow:none}
 #intro.D .tband .nav .btn svg{width:15px;height:15px}
 /* RYU 2026-12-03 ("PC버전의 공부 시작하기 버튼을 폰의 알약 형태로"): PC/iPad start buttons = the phone's pill: round ends, dark play dot
@@ -640,9 +597,7 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro:not(.P) .btn.pill{border-radius:999px!important;display:inline-flex;align-items:center;gap:10px;white-space:nowrap;padding:0 22px 0 6px;min-height:48px}
 #intro:not(.P) .btn.pill .bp{width:34px;height:34px;border-radius:50%;background:#1A1400;color:#F2B200;display:grid;place-items:center;padding-left:2px;box-sizing:border-box;flex:none}
 #intro:not(.P) .btn.pill .bp svg{width:13px;height:13px}
-#intro.D .tband .nav .btn.pill{height:30px;min-height:0;padding:0 14px 0 4px;gap:7px;border-radius:999px!important}
-#intro.D .tband .nav .btn.pill .bp{width:22px;height:22px}
-#intro.D .tband .nav .btn.pill .bp svg{width:9px;height:9px}
+#intro.D .tband .nav .btn.pill{min-height:0;border-radius:999px!important}
 #intro .hero .cta .btn,#intro .ctarow .btn{border-radius:999px!important}
 /* RYU 2026-12-03 ("pc 세로화면에서 상단에 내용이 너무 없으니까 시작하기 버튼이라도"): iPad / portrait PC band = logo | language + start pill (30px). */
 #intro.T .tband .top .nr{display:flex;align-items:center;gap:10px}
@@ -652,7 +607,7 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 /* RYU 2026-12-03 ("세로 화면에서 우측의 폭을 조금 줄여서 좌측에 국가별 인원수가 나올 수 있으면"): iPad / portrait PC — language card a bit
    wider than the settings card, and the learners count (v1.48.0, PC only until now) shows there too. */
 #intro.T .duo{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
-#intro.T .lcnt{display:inline;font-size:.92em;font-variant-numeric:tabular-nums;opacity:.85}
+#intro.T .lcnt{display:inline;font-variant-numeric:tabular-nums;opacity:.85}
 
 /* v1.50.0 band A (RYU 2026-12-03): band joins the photo — frosted glass in the language's deep colour, white text, no lines */
 #intro .tband{box-shadow:none!important}
@@ -673,7 +628,7 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro .btn.sec{border:1.5px solid color-mix(in srgb,var(--blue) 42%,transparent)!important}
 /* v1.50.2 RYU 2026-12-03 ("pc 화면은 크니까, 로고와 폰트를 20%만 키우자"): PC band 20% larger — logo 36px, name 19px, menus, language and start 36px */
 #intro.D .tband .brand{gap:10px}
-#intro.D .tband .brand img{width:36px;height:36px;border-radius:10px}
+#intro.D .tband .brand img{width:36px;height:36px}
 #intro.D .tband .brand b{font-size:19px;line-height:20px}
 #intro.D .tband .brand span{font-size:12px;line-height:14px}
 #intro.D .tband .nav .nm a{font-size:1em;line-height:29px;padding:3px 22px}
@@ -686,8 +641,7 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 @media (max-width:1219px){#intro.D .tband .nav .nm a{padding:3px 10px;font-size:.88em}#intro.D .tband .nav .nr{gap:8px}}
 /* v1.50.3 RYU 2026-12-03: sample row without the right "2회 · ×1.0 들어 보기" text; reading and Korean meaning on their own lines */
 /* RYU 2026-12-03 ("독음과 한글은 위의 작게·크게 등과 같은 글자 크기로"): reading and meaning = the settings' small labels */
-#intro .sample .s2{font-size:.773em;line-height:1.35}
-#intro.P .sample .s2{font-size:.7176em}
+#intro .sample .s2{line-height:1.35}
 #intro .sample .sfit .sm{display:inline-block;max-width:100%}
 #intro .sample .sfit .sep{font-style:normal}
 #intro .sample .sfit .sm.wr .sep{display:none}
@@ -703,7 +657,7 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro .otabs button:not(.on):hover{background-color:color-mix(in srgb,currentColor 14%,transparent)!important;border-color:currentColor!important}
 #intro :is(.seg,.opts,.fz,.rate,.cnt,.sw) button.on:hover,#intro .lrow.on:hover,#intro button.sw.on:hover{outline:2px solid color-mix(in srgb,var(--blue) 45%,transparent);outline-offset:2px}
 #intro .otabs button.on:hover{box-shadow:0 0 0 2px color-mix(in srgb,currentColor 35%,transparent)}
-#intro .addr button:hover{filter:brightness(.92);outline:3px solid color-mix(in srgb,var(--blue) 35%,rgba(255,255,255,.5));outline-offset:1px}
+#intro .addr button:hover{outline:3px solid color-mix(in srgb,var(--blue) 35%,rgba(255,255,255,.5));outline-offset:1px}
 #intro :is(.btn.pri,.go:not(.ok),.play,.btn.pill):hover{filter:brightness(1.06);outline:3px solid color-mix(in srgb,var(--blue) 28%,transparent);outline-offset:1px}
 #intro a[href]:not(.go):not(.btn):hover,#intro .nav .nm a:hover{text-decoration:underline;text-underline-offset:3px}
 #intro input[type=range]:hover{filter:brightness(1.1)}
@@ -714,7 +668,6 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 html #intro.m.D:not(.w) .hero.cut{background:var(--mb)}
 #intro.D:not(.w) .hero.cut>img.bg,#intro.D:not(.w) .hero.cut::after{bottom:auto;height:var(--cut)}
 #intro.D:not(.w) .hero.cut .cta .btn.ghost{background:var(--tint);color:var(--blue);border:1px solid var(--ml);text-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
-#intro.D:not(.w) .hero.cut .copy>.langs,#intro.D:not(.w) .hero.cut .pass{box-shadow:0 14px 34px rgba(40,20,5,.16)}
 #intro.D:not(.w) .hero.cut .glow1,#intro.D:not(.w) .hero.cut .glow2{display:none}
 /* narrow PC window: the start and install buttons go to two rows when they do not fit side by side (= JeyCampus v1.87.2) */
 #intro.D:not(.w) .hgrid>.copy>.cta{display:flex;flex-wrap:wrap;gap:12px}
