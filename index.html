@@ -2136,7 +2136,7 @@ html body #app .entry .line.cl:not(.playing){background:transparent!important}
    짝 문장 비교 boxes had no border on a very pale ground — now a white sheet with a line, like the dialogue boxes */
 html body #app#app .dlg .line.s .role{background:transparent!important;color:var(--accent)!important;border-color:color-mix(in srgb,var(--accent) 50%,transparent)!important}
 html body #app .pair .line.cl:not(.playing){background:var(--sheet)!important;border:1px solid var(--line2)!important}
-/* v1.68.2 SpeakWorld type scale (RYU 2026-12-04, picked with dialogue B on the card "영역 및 항목별 폰트 크기를 전문 프로그램 답게"): every text uses one of these steps, as the size seen on screen.
+/* v1.69.0 SpeakWorld type scale (RYU 2026-12-04, picked with dialogue B on the card "영역 및 항목별 폰트 크기를 전문 프로그램 답게"): every text uses one of these steps, as the size seen on screen.
    step        phone  tablet  PC   used for
    --ts-cap    12.5   15      13   counters, chip numbers, name pills, badges
    --ts-sm     14     17      15   word notes, hints, small buttons, quiz labels
@@ -2170,7 +2170,7 @@ html body #app#app#app .qz-r,html body #app#app#app .opt>.ot,html body #app#app#
 html body #app#app#app .qz-ask,html body #app#app#app .qz-type,html body #app#app#app .qz-head>.qz-n,html body #app#app#app .qz-head>.qz-sc,html body #app#app#app .opt>.on,html body #app#app#app .qq>.qn,html body #app#app#app .qr>button.ghost{font-size:calc(var(--ts-sm) / var(--tzn))!important}
 html body #app#app#app .sub>.code,html body #app#app#app .mn>.ml,html body #app#app#app .mn>small,html body #app#app#app .rjump>.rn,html body #app#app#app .stats>span{font-size:calc(var(--ts-cap) / var(--tzn))!important}
 html body #app#app#app .rjump,html body #app#app#app .rjump .lo,html body #app#app#app .nextbun>.nbn,html body #app#app#app .speak>span{font-size:calc(var(--ts-sm) / var(--tzn))!important}
-/* v1.68.2 RYU 2026-12-04 (card: dialogue B): a short dialogue is one card — lines are rows split by a hairline, the second speaker's rows lightly tinted, names kept */
+/* v1.69.0 RYU 2026-12-04 (card: dialogue B): a short dialogue is one card — lines are rows split by a hairline, the second speaker's rows lightly tinted, names kept */
 html body #app#app .dlg:not(.smb){gap:0!important}
 html body #app#app .dlg:not(.smb)>.line.cl{margin:0!important;border-radius:0!important;box-shadow:none!important;background:var(--sheet)!important;border:solid var(--line2)!important;border-width:0 1px 0 1px!important}
 html body #app#app .dlg:not(.smb)>.line.cl::before{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
@@ -2180,7 +2180,7 @@ html body #app#app .dlg:not(.smb)>.sechd+.line.cl,html body #app#app .dlg:not(.s
 html body #app#app .dlg:not(.smb)>.line.cl:last-child{border-bottom-width:1px!important;border-radius:0 0 16px 16px!important}
 html body #app#app .dlg:not(.smb)>.sechd+.line.cl:last-child{border-radius:16px!important}
 html body #app#app .dlg:not(.smb)>.line.cl.playing{background:var(--play-soft)!important}
-</style><style>/* v1.68.2 (RYU 2026-12-04): a playing example line in a word card colours only inside its rounded box, not the whole row */
+</style><style>/* v1.69.0 (RYU 2026-12-04): a playing example line in a word card colours only inside its rounded box, not the whole row */
 html body #app#app .entry .line.cl:is(.playing,.now){background:transparent!important}
 </style><style>/* v1.68.1 한 문장 모아 읽기 = one plain card like 대화·짝 문장 (no grey halo) */
 html body #app#app .dlg.smb>.line.cl{background:var(--sheet)!important;border:1px solid var(--line2)!important;border-radius:16px!important;box-shadow:none!important}
@@ -2194,6 +2194,102 @@ html body #app#app#app .nextrow .nextbun,html body #app#app#app .nextrow .nextbu
 html body #app#app#app .nextrow .nextbun.prevbun{grid-template-columns:var(--nb-c) minmax(0,1fr)}
 html body #app#app#app .nextrow .nextbun>.nba{width:var(--nb-c)!important;height:var(--nb-c)!important;font-size:calc(var(--nb-c) * .56)!important}
 html body #app#app#app .nextrow .nextbun>.nbn{font-size:calc(var(--ts-ui) / var(--tzn))!important}
+</style><style>/* v1.69.0 lesson polish (RYU 2026-12-04, owner-approved #6 #8 #9 #10, app pages only — the intro has its own sheet)
+   #6  a filled circle means "selected": the NEXT tile arrow and the 이전/다음 묶음 arrows are outlines (accent line + accent glyph), hover = light fill
+   #8  three corner sizes in CSS px: --r-s 8 (photos, table cells, list items, small chips), --r-c 14 (cards, boxes, sheets, popovers), --r-p 999 (pills, bars).
+       50% circles, 0 and the one-side shapes (sticky/word-card tabs, the dialogue card's first/last rows) stay, on the card size
+   #10 two shadow levels: flat for everything in the page flow; --sh-lift for what floats (bottom bar, sticky band, lists, dial, toasts, scroll arrows).
+       rings (playing, focus) and inset lines stay; pictures get a hairline instead of a shadow so a white flag keeps its edge
+   #9  help, country, main tiles, search, word cards, header: sizes on the v1.68.1 scale (--ts-*), the lesson body rules above are untouched */
+html{--tzh:1}
+:root{--r-s:8px;--r-c:14px;--r-p:999px;--sh-lift:0 6px 20px rgba(0,0,0,.08),0 1px 3px rgba(0,0,0,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sh-lift:0 6px 20px rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{--sh-lift:0 6px 20px rgba(0,0,0,.45)}
+/* the header, search, my-study tiles and the menu box have their own zoom on a mouse screen (1/1.12, PC 1.1/1.3): --tzh is the zoom they end up at */
+@media (hover:hover) and (pointer:fine){html{--tzh:calc(1/1.12)}}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){html{--tzh:1.1}}
+
+/* #6 outline arrows */
+html body #app#app#app .nextrow .nextbun>.nba,html body #app#app#app .mine .mn-nx>i{background:transparent!important;border:1.5px solid var(--accent)!important;color:var(--accent)!important;box-sizing:border-box!important;transition:background-color .15s}
+html body #app#app#app .nextrow .nextbun:hover>.nba,html body #app#app#app .mine .mn-nx:hover>i{background:var(--accent-soft)!important}
+
+/* #8 corners — cards */
+html body #app#app#app header,html body #app#app#app .menubox,html body #app#app#app .sheet,html body #app#app#app #mine .mn,html body #app#app#app header .search input,
+html body #app#app#app .entry,html body #app#app#app .qz-card,html body #app#app#app .box,html body #app#app#app .box.rel,html body #app#app#app .lh,
+html body #app#app#app .dlg.smb>.line.cl,html body #app#app#app .pair .line.cl,html body #app#app#app .qzb .qa,html body #app#app#app .opt,html body #app#app#app .qw,
+html body #app#app#app .cards .card,html body #app#app#app .info .card,html body #app#app#app .info .two>div,html body #app#app#app .info .phr,html body #app#app#app .info .terms,html body #app#app#app .info .warn,
+html body #app#app#app .info.hdeco .hhd,html body #app#app#app .info.hdeco .hc,html body #app#app#app .info.hdeco .hbox,html body #app#app#app .info.hdeco .hlead,html body #app#app#app .info figure.poster img,html body #app#app#app .info .elerow figure,html body #app#app#app .info figure.shot,
+html body #app#app#app .nextrow .nextbun,html body #app#app#app .nextrow .nextbun.prevbun,html body #app#app#app .lh #band .bandpic,html body #app#app#app .lh #band .bandpic svg,html body #app#app#app .band .bandpic,html body #app#app#app .bandpic svg,
+html body .ddl,html body .ddl.ddj,html body .ddl.dial{border-radius:var(--r-c)!important}
+/* one-side and top-only shapes keep their open side, on the card size */
+html body #app#app#app :is(#groups,#stickG) .group{border-radius:var(--r-c) var(--r-c) 0 0!important}
+html body #app#app#app .dlg:not(.smb)>.sechd+.line.cl,html body #app#app#app .dlg:not(.smb)>.line.cl:first-child{border-radius:var(--r-c) var(--r-c) 0 0!important}
+html body #app#app#app .dlg:not(.smb)>.line.cl:last-child{border-radius:0 0 var(--r-c) var(--r-c)!important}
+html body #app#app#app .dlg:not(.smb)>.sechd+.line.cl:last-child{border-radius:var(--r-c)!important}
+html body #app#app#app .lh #band .brow.bh .bh-pick{border-radius:var(--r-c) 0 0 var(--r-c)!important}
+html body #app#app#app .info table.facts th{border-radius:var(--r-s) 0 0 var(--r-s)!important}
+html body #app#app#app .info table.facts td:last-child{border-radius:0 var(--r-s) var(--r-s) 0!important}
+/* small */
+html body #app#app#app .info figure svg.flag,html body #app#app#app .info figure img:not(.hl-l),html body #app#app#app .info .gal figure img,html body #app#app#app .info figure.shot img,html body #app#app#app .info .note,html body #app#app#app .info .clr i,
+html body #app#app#app header .stats,html body #app#app#app header .eyebrow .logo,html body #app#app#app .box.rel .rjump,html body #app#app#app .lh #band .bandtxt .box,html body #app#app#app .sinfo .si-c,html body #app#app#app .qz-s .blank,
+html body #app#app#app .nt.chips .ni,html body #app#app#app #band .bch .ni,html body #app#app#app .lh #band .bh-no,html body #app#app#app .card .swatch,html body #app#app#app .svtext,
+html body .ddl.ddj button,html body .ddl button,html body .dial .dwin{border-radius:var(--r-s)!important}
+html body #app#app#app .info figure.poster img{border-radius:var(--r-c)!important}
+/* pills: segmented control, bars, small chips */
+html body #app#app#app .qz-bar i,html body #app#app#app .qz-bar.cont,html body #app#app#app .mine .mn-pr .mbar,html body #app#app#app .mine .mn-pr .mbar i,html body #app#app#app .mbar,html body #app#app#app .mbar i,
+html body #app#app#app .sprog,html body #app#app#app .sprog::after,html body #app#app#app .bar,html body #app#app#app .groups .glide::after,html body #app#app#app .cards .face .hc,html body #app#app#app .info h3::before{border-radius:var(--r-p)!important}
+
+/* #10 shadows — flat in the flow */
+html body #app#app#app header,html body #app#app#app .menubox,html body #app#app#app .sheet,html body #app#app#app #mine .mn,html body #app#app#app header .search input,html body #app#app#app header .stats,
+html body #app#app#app .lh,html body #app#app#app .lh #band .bandpic,html body #app#app#app .band .bandpic,html body #app#app#app .band .bigsel,html body #app#app#app #bsel,
+html body #app#app#app .entry,html body #app#app#app .pairs,html body #app#app#app .dlg,html body #app#app#app .sub,html body #app#app#app .sub:hover,
+html body #app#app#app .controls .seg button,html body #app#app#app .lh #controls>.seg button[aria-pressed],html body #app#app#app .lh #controls>.seg button[aria-pressed]:hover,
+html body #app#app#app .info.hdeco .hc,html body #app#app#app .info.hdeco .hbox{box-shadow:none!important}
+html body #app#app#app .mine .mn-nx{box-shadow:none!important}
+/* pictures: a hairline, not a shadow */
+html body #app#app#app .info figure svg.flag,html body #app#app#app .info figure img,html body #app#app#app .info figure.poster img,html body #app#app#app .info figure.shot img{box-shadow:0 0 0 1px var(--line)!important}
+/* dark: the sheet and menu box drew their edge with the shadow — keep that edge as a border */
+html body #app#app#app .menubox,html body #app#app#app .sheet{outline:1px solid transparent}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body #app#app#app .menubox,:root:not([data-theme="light"]) body #app#app#app .sheet{box-shadow:0 0 0 1px var(--line)!important}}
+:root[data-theme="dark"] body #app#app#app .menubox,:root[data-theme="dark"] body #app#app#app .sheet{box-shadow:0 0 0 1px var(--line)!important}
+/* floating */
+html body #dock#dock .dkbar,html #app#app #stick#stick,html body #app#app .hsb,html body .ddl,html body .ddl.ddj,html body .ddl.dial,html body #audwait,html body .player{box-shadow:var(--sh-lift)!important}
+html.tab body #app#app #stick#stick{box-shadow:var(--sh-lift)!important}
+
+/* #9 type scale on the other app pages */
+html body #app#app#app .info,html body #app#app#app .info h3,html body #app#app#app .info h3.more,html body #app#app#app .info:not(.hdeco) .card h4,html body #app#app#app .info .card h4,html body #app#app#app .info .phr .ph-t,html body #app#app#app .info .terms .lo,
+html body #app#app#app .info.hdeco .hlead,html body #app#app#app .info.hdeco .hct,html body #app#app#app .info.hdeco .hbox>h3,html body #app#app#app .info.hdeco .hhd .sub2,
+html body #app#app#app .pair .vs{font-size:calc(var(--ts-body) / var(--tzn))!important}
+html body #app#app#app .info .phr>div:not(.ph-t)>.lo,html body #app#app#app .cards .face .hint.hm,html body #app#app#app .hit .w{font-size:calc(var(--ts-body) / var(--tzn))!important}
+html body #app#app#app .info h2,html body #app#app#app .info.hdeco .hhd h2,html body #app#app#app .band h2{font-size:calc(var(--ts-ttl) / var(--tzn))!important}
+html body #app#app#app .info .facts,html body #app#app#app .info table.facts th,html body #app#app#app .info table.facts td,html body #app#app#app .info .phr>div:not(.ph-t)>.r,html body #app#app#app .info .phr>div:not(.ph-t)>.m,
+html body #app#app#app .info .note,html body #app#app#app .info .warn,html body #app#app#app .info .sub2,html body #app#app#app .info.hdeco .hcd,html body #app#app#app .info.hdeco .hgrid.many.short .hcd,html body #app#app#app .info .rel button,html body #app#app#app .info .terms .r,html body #app#app#app .info .terms .m,
+html body #app#app#app .cards .face .hc .lo,html body #app#app#app .controls .seg .sl,html body #app#app#app .controls .seg .ll,
+html body #app#app#app #controls label.kok .kshort,html body #app#app#app #controls label.kok .kfull,html body #app#app#app .qz-head>.qz-n b,html body #app#app#app .hit .m{font-size:calc(var(--ts-sm) / var(--tzn))!important}
+html body #app#app#app .info figcaption,html body #app#app#app .info figcaption small,html body #app#app#app .info .asof,html body #app#app#app .info .gal-t,html body #app#app#app .info .gal figcaption,html body #app#app#app .info .elerow figcaption,
+html body #app#app#app .info figure.poster figcaption,html body #app#app#app .info figure.shot figcaption,html body #app#app#app .info.hdeco .hbox>h3 .hnum,html body #app#app#app .info ol.steps li::before,html body #app#app#app .info.hdeco .kc,
+html body #app#app#app .cards .face .hc,html body #app#app#app .cards .face .hn2,html body #app#app#app .tleg,html body #app#app#app .s-h,html body #app#app#app .band h2 small,html body #app#app#app .band .gname,
+html body #app#app#app .hit .where,html body #app#app#app .fbox .pb,html body #app#app#app .fbox>.note.foot{font-size:calc(var(--ts-cap) / var(--tzn))!important}
+/* header, my-study tiles, menu box: on their own zoom (--tzh); this also puts the v1.68.1 cap rule for chip numbers, tile labels and stats on the step there */
+html body #app#app#app #mine .mn-nx>span,html body #app#app#app #groups .group{font-size:calc(var(--ts-ui) / var(--tzh))!important}
+html body #app#app#app #mine .mn b{font-size:calc(var(--ts-ttl) / var(--tzh))!important}
+html body #app#app#app #subs .sub .name,html body #app#app#app header .stats b{font-size:calc(var(--ts-sm) / var(--tzh))!important}
+html body #app#app#app header .eyebrow .logo,html body #app#app#app #hdsub,html body #app#app#app #mine .mn-nx small,html body #app#app#app #mine .mn b em,html body #app#app#app #mine .mn>.ml,html body #app#app#app #mine .mn>small,html body #app#app#app #subs .sub>.code,html body #app#app#app header .stats>span{font-size:calc(var(--ts-cap) / var(--tzh))!important}
+</style><style>/* v1.69.0 tone marks (RYU item #11, Vietnamese): the small tone line above each syllable of a headword / word card is a quiet grey,
+   centred on its own syllable (the right-hand grey stem of the tone letter is left out, the contour is centred), and sits closer to the word;
+   it takes its tone colour only while that word is playing. Thai/Lao keep their marks over the initial consonant, as before. */
+html.L-vi body .entry-head .w .tm,html.L-vi body .cards .face .big .tm{color:var(--muted,#6b6b6b)!important;opacity:.7;transform:translate(-44.44%,-125%)!important;transition:color .2s,opacity .2s}
+html.L-vi body .entry-head .w .tm[data-tn=t6],html.L-vi body .cards .face .big .tm[data-tn=t6]{transform:translate(-36.1%,-125%)!important}
+html.L-vi body .entry-head .w .tm .st,html.L-vi body .cards .face .big .tm .st{display:none!important}
+html.L-vi body .entry-head.playing .w .tm,html.L-vi body .card.playing .face .big .tm{color:var(--tc)!important;opacity:1}
+</style><style>/* v1.69.0 (RYU 2026-12-04, 12-A): phone 단어 반복 tab = repeat icon only (label kept for screen readers via aria-label) */
+@media (max-width:599px){html body #app#app .entry>.entry-head .speak.all>span{display:none!important}
+html body #app#app .entry>.entry-head .speak.all{padding:14px 9px 14px 10px!important;gap:0!important}
+html body #app#app .entry>.entry-head .speak.all>svg{width:22px!important;height:22px!important}}
+</style><style>/* v1.69.0 (RYU 2026-12-04): lesson text ~10% bigger by default (between old A and A+), text only, spacing unchanged */
+#view,#band{--ts-cap:14px;--ts-sm:15.5px;--ts-ui:16.5px;--ts-body:18.5px;--ts-ttl:22px;--ts-sen:25.5px;--ts-hw:35px}
+html.tab #view,html.tab #band{--ts-cap:16.5px;--ts-sm:18.5px;--ts-ui:20px;--ts-body:22.5px;--ts-ttl:26.5px;--ts-sen:31px;--ts-hw:44px}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){#view,#band{--ts-cap:14.5px;--ts-sm:16.5px;--ts-ui:17.5px;--ts-body:20px;--ts-ttl:23px;--ts-sen:26.5px;--ts-hw:37.5px}}
 </style></head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
    this screen (img/splash, tools/splash.js, light or dark by the device). The page takes it over with the same screen and keeps it
@@ -2243,7 +2339,7 @@ var iv=setInterval(function(){var n=Date.now()-t0;if(n>=1200&&!R.classList.conta
     <div class="body" id="view"></div>
   </section>
   <div class="player" id="player" hidden><span class="t" id="pt"></span><button id="ppause" aria-label="일시정지"><span class="pm">❙❙</span><span class="bt"> 일시정지</span></button><button id="pstop" class="pcancel" aria-label="취소"><span class="pm">■</span><span class="bt"> 취소</span></button></div>
-  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-04 v1.68.2 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
+  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-04 v1.69.0 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
 </div>
 
 
