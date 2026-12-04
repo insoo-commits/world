@@ -2,7 +2,7 @@
    node tools/mn/voice.js plan    -> writes /tmp/mn-voice/plan.json and prints counts
      female <akey>.mp3      : mn-MN-YesuiNeural (words, examples, female speakers' dialog lines)
      male   m_<akey>.mp3    : mn-MN-BataaNeural (예문 2, male speakers' dialog lines)
-     pitch raised (RYU 2026-12-03, default voices sounded too low): Yesui +45Hz, Bataa +30Hz
+     voices at their own pitch, same as JeyCampus Mongolian (RYU 2026-12-04; the +45Hz/+30Hz raise of 2026-12-03 sounded different from Jey)
      Korean k_<akey(ko)>.mp3: the same Korean clip from another pack (lang/<code>/audio/k_*.mp3, same key = same words) when there is one, else ko-KR-SunHiNeural
    node tools/mn/voice.js index   -> writes lang/mn/audio/index.js from the clips on disk (--bump: new version for every Mongolian clip)
    Clips are mono 24 kHz 16 kbps (ffmpeg), like the other packs. Making the TTS clips: python3 tools/vi/tts.py /tmp/mn-voice/plan.json lang/mn/audio */
@@ -26,7 +26,7 @@ if (cmd === "plan"){
   };
   for (const x of T){
     const k = akey(x.t);
-    if (x.m) want("m_" + k + ".mp3", "mn-MN-BataaNeural", x.t, "+30Hz"); else want(k + ".mp3", "mn-MN-YesuiNeural", x.t, "+45Hz");
+    if (x.m) want("m_" + k + ".mp3", "mn-MN-BataaNeural", x.t); else want(k + ".mp3", "mn-MN-YesuiNeural", x.t);
     if (x.ko) want("k_" + akey(x.ko) + ".mp3", "ko-KR-SunHiNeural", koSay(x.ko));
   }
   for (const c of plan.copy) fs.copyFileSync(c.from, path.join(AD, c.file));
