@@ -871,7 +871,13 @@ html body #intro.P#intro.P .inst p,html body #intro.P#intro.P .inst li span{font
 #intro .hero .copy{grid-template-columns:minmax(0,1fr)}
 #intro .hero .copy>*{min-width:0}
 #intro.P .hero .stats{width:100%!important}
-#intro.P .hero .stats>div{flex:1 1 auto;min-width:0;padding:0 10px!important}
+#intro.P .hero .stats>div{flex:1 1 auto;padding:0 10px!important}
 #intro.P .hero .stats>div:first-child{padding-left:0!important}
 #intro.P .hero .stats>div:last-child,#intro.P .hero .stats>div:has(+[hidden]){padding-right:0!important}
-#intro.P .hero .stats b{white-space:nowrap}
+#intro.P .hero .stats{padding:12px 14px!important}
+#intro.P .hero .stats>div{padding:0 7px!important}
+#intro.P .hero .stats>div:first-child{padding-left:0!important}
+#intro.P .hero .stats>div:last-child,#intro.P .hero .stats>div:has(+[hidden]){padding-right:0!important}
+#intro.P .hero .stats b{white-space:nowrap;font-size:min(23.5px,5.9vw)!important}
+#intro.P .hero .stats span{display:block;line-height:1.25;margin-top:3px;font-size:min(14.5px,3.45vw)!important}   /* narrow phones (320–360px): numbers and labels step down with the screen so four still fit */
+@media (max-width:340px){#intro.P .hero .stats{padding:12px 10px!important}#intro.P .hero .stats>div{padding:0 5px!important}#intro.P .hero .stats>div:first-child{padding-left:0!important}#intro.P .hero .stats>div:last-child,#intro.P .hero .stats>div:has(+[hidden]){padding-right:0!important}}
