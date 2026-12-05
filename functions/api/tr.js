@@ -6,7 +6,7 @@
 const GAS = "https://script.google.com/macros/s/AKfycbz4N0lcbqN0qloLnHzNsejA48IO987xFx6tHA-MpaZO7AEPo6YCDAVoi7S3-8SC08InCg/exec";   /* Apps Script web app URL (https://script.google.com/macros/s/…/exec); GAS_URL in Cloudflare wins */
 const MAX = 300;
 const CODE = {mn: "mn-Cyrl", zh: "zh-Hans"};   /* app language code -> Microsoft code where they differ */
-const OK = /^https:\/\/([a-z0-9-]+\.)*(speakworld|kor-app|kor-app-en|phasakao|jeycampus)[a-z0-9-]*\.pages\.dev$|^http:\/\/localhost(:\d+)?$/;
+const OK = /^https:\/\/([a-z0-9-]+\.)*(speakworld|kor-app|kor-app-en|phasakao|jeycampus)[a-z0-9-]*\.pages\.dev$|^https:\/\/insoo-commits\.github\.io$|^http:\/\/localhost(:\d+)?$/;
 function cors(req){ const o = req.headers.get("Origin") || ""; return OK.test(o) ? {"Access-Control-Allow-Origin": o, "Vary": "Origin", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type"} : {}; }
 function out(req, obj, status){ return new Response(JSON.stringify(obj), {status: status || 200, headers: Object.assign({"Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store"}, cors(req))}); }
 /* Apps Script: one call gives the translation and the back translation (GET, follows Google's redirect) */

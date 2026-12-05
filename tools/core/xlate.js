@@ -1,4 +1,4 @@
-/* core xlate v1.5 (RYU 2026-12-05; v1.1 server voice for 듣기, v1.2 reading of machine output, v1.3 C.log per machine call for stats, v1.4 C.say app clips first, v1.5 count a sentence after 3 s). Translation page: Korean <-> the app's other language, made in SpeakWorld first and shared with PhasaKAO and JeyCampus
+/* core xlate v1.6 (RYU 2026-12-05; v1.1 server voice for 듣기, v1.2 reading of machine output, v1.3 C.log per machine call for stats, v1.4 C.say app clips first, v1.5 count a sentence after 3 s, v1.6 말하기 one recognizer, always ends). Translation page: Korean <-> the app's other language, made in SpeakWorld first and shared with PhasaKAO and JeyCampus
    (they copy this file unchanged; when ported, the master moves to kor-app src/core like the other core parts).
    Shows sentences the app already has (offline, native voice, link to the lesson) and a machine translation from the shared server
    (Cloudflare Pages Function /api/tr of SpeakWorld, Microsoft Translator; the key stays on the server). No app names, data or colours here:
@@ -120,8 +120,23 @@
     (root.closest("#app") || document.body).appendChild(d);
   }
   function swap(clear){
+    micOff();
     var o = st.res && st.res.t; st.dir = st.dir ? 0 : 1; st.text = clear ? "" : (o || st.text); st.out = null; st.res = null;
     root.innerHTML = page(); bind(); q(".xl-in").value = st.text; run(); if (clear) q(".xl-in").focus();
+  }
+  /* v1.6 (RYU 2026-12-05 "말하기 단추가 한 번 쓰면 꺼지지 않고 말도 못 받음"): one recognizer at a time. A press while listening stops it;
+     every way it can end (result, error, no speech, end, 12 s watchdog) clears the button, and a new press always starts from a fresh one */
+  var REC = null, RTM = 0;
+  function micOff(btn){ clearTimeout(RTM); var r = REC; REC = null; if (r){ r.onresult = r.onerror = r.onend = null; try{ r.abort(); }catch(e){} } if (btn) btn.classList.remove("on"); var b = q(".xl-mic"); if (b) b.classList.remove("on"); }
+  function mic(btn, inp){
+    if (REC){ var r0 = REC; try{ r0.stop(); }catch(e){ micOff(btn); } RTM = setTimeout(function(){ micOff(btn); }, 1500); return; }
+    var r; try{ r = new SR(); }catch(e){ return; } REC = r;
+    r.lang = src().tts || src().code; r.interimResults = false; r.continuous = false; r.maxAlternatives = 1;
+    r.onresult = function(ev){ var res = ev.results[ev.results.length - 1], s = res && res[0] ? res[0].transcript : ""; if (s){ inp.value = (inp.value ? inp.value + " " : "") + s.trim(); later(); } };
+    r.onerror = function(){ if (REC === r) micOff(btn); };
+    r.onend = function(){ if (REC === r) micOff(btn); };
+    btn.classList.add("on"); RTM = setTimeout(function(){ if (REC === r) micOff(btn); }, 12000);
+    try{ r.start(); }catch(e){ micOff(btn); }
   }
   function bind(){
     var inp = q(".xl-in");
@@ -133,15 +148,13 @@
       if (t.classList.contains("xl-say")){ tts(st.res.t, dst().tts); return; }
       if (t.classList.contains("xl-cp")){ try{ navigator.clipboard.writeText(st.res.t); }catch(x){} var s = t.querySelector("span"), o = s.textContent; s.textContent = L("copied"); setTimeout(function(){ s.textContent = o; }, 1400); return; }
       if (t.classList.contains("xl-bigb")){ showBig(); return; }
-      if (t.classList.contains("xl-mic") && SR){ try{ var r = new SR(); r.lang = src().tts || src().code; r.interimResults = false; t.classList.add("on");
-        r.onresult = function(ev){ var s = ev.results[0][0].transcript; inp.value = (inp.value ? inp.value + " " : "") + s; later(); };
-        r.onend = function(){ t.classList.remove("on"); }; r.start(); }catch(x){} return; }
+      if (t.classList.contains("xl-mic") && SR){ mic(t, inp); return; }
     });
   }
   window.XLATE = {
     init: function(cfg){ C = cfg || {}; },
     /* the page inside el; keeps what was typed when the app draws it again */
-    mount: function(el){ root = el; el.innerHTML = page(); bind(); q(".xl-in").value = st.text; count(); run(); },
+    mount: function(el){ micOff(); root = el; el.innerHTML = page(); bind(); q(".xl-in").value = st.text; count(); run(); },
     open: function(){ C.open && C.open(); },
     /* the 번역 button at the right end of the app's search box (RYU 2026-12-05: B) */
     button: function(box){ if (!box || box.querySelector(".xl-hbtn")) return; var b = document.createElement("button"); b.type = "button"; b.className = "xl-hbtn"; b.title = L("title");

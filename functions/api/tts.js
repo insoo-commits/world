@@ -1,7 +1,7 @@
 /* Voice for the 번역 page's 듣기 (core xlate v1.1, RYU 2026-12-05 "듣기 버튼은 작동 안된다": phones/PCs often have no voice for
    Swahili, Khmer… so speechSynthesis stayed silent). GET /api/tts?l=sw&t=Naomba%20maji -> audio/mpeg from Google Translate's speech,
    cached at Cloudflare for 30 days. A language Google cannot speak answers 404 and the page falls back to the device voice. */
-const OK = /^https:\/\/([a-z0-9-]+\.)*(speakworld|kor-app|kor-app-en|phasakao|jeycampus)[a-z0-9-]*\.pages\.dev$|^http:\/\/localhost(:\d+)?$/;
+const OK = /^https:\/\/([a-z0-9-]+\.)*(speakworld|kor-app|kor-app-en|phasakao|jeycampus)[a-z0-9-]*\.pages\.dev$|^https:\/\/insoo-commits\.github\.io$|^http:\/\/localhost(:\d+)?$/;
 export async function onRequestGet({request, waitUntil}){
   const u = new URL(request.url), l = u.searchParams.get("l") || "", t = (u.searchParams.get("t") || "").trim().slice(0, 200);
   const o = request.headers.get("Origin") || "", h = OK.test(o) ? {"Access-Control-Allow-Origin": o, "Vary": "Origin"} : {};
