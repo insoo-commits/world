@@ -21,7 +21,7 @@
  */
 var EVENTS = 'events', SUMMARY = 'summary';
 var HEAD = ['received', 'device time', 'device id', 'event', 'lesson', 'value 1', 'value 2', 'device', 'OS', 'app version', 'language', 'installed', 'study language'];
-var OK_EVENTS = {open: 1, lesson: 1, quiz: 1, topik: 1, play: 1, speak: 1};
+var OK_EVENTS = {open: 1, lesson: 1, quiz: 1, topik: 1, play: 1, speak: 1, tr: 1};  // tr = 번역 page machine call (lesson = <tl>:ko>sw, value 1 = chars, value 2 = engine), 2026-12-05
 var SURVEY = 'survey', SHEAD = ['received', 'device id', 'stars', 'most helpful menu', 'recommend', 'comment', 'app version', 'device', 'OS', 'language', 'study language'];
 
 function doPost(e) {
@@ -92,6 +92,7 @@ function stats_(only) {
     else if (ev === 'quiz') { var R = +r[5], N = +r[6]; if (N > 0) { t.quizzes++; qR += R; qN += N; hist[Math.min(4, Math.floor(5 * R / N))]++; } }
     else if (ev === 'topik') { var R2 = +r[5], N2 = +r[6]; if (N2 > 0) { t.topik++; tR += R2; tN += N2; } }
     else if (ev === 'play') t.plays++;
+    else if (ev === 'tr') { t.translations = (t.translations || 0) + 1; D.tr = (D.tr || 0) + 1; }
     else if (ev === 'speak') { var sp = +r[5]; if (sp >= 0) { t.speaks = (t.speaks || 0) + 1; spS += sp; } }
   });
   var devs = {}, oss = {};
@@ -104,7 +105,7 @@ function stats_(only) {
   if (t.speaks) t.speakAvg = Math.round(spS / t.speaks);
   if (t.devices) t.perLearner = Math.round(10 * t.lessons / t.devices) / 10;
   var pairs = function (o) { return Object.keys(o).map(function (k) { return [k, o[k]]; }).sort(function (a, b) { return b[1] - a[1]; }); };
-  var dayList = Object.keys(days).sort().slice(-60).map(function (k) { return [k, Object.keys(days[k].ids).length, days[k].lessons]; });
+  var dayList = Object.keys(days).sort().slice(-60).map(function (k) { return [k, Object.keys(days[k].ids).length, days[k].lessons, days[k].tr || 0]; });
   var monList = Object.keys(months).sort().map(function (k) { return [k, Object.keys(months[k].ids).length, months[k].lessons]; });
   return {tl: only || '', updated: Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm') + ' KST', first: first ? Utilities.formatDate(first, TZ, 'yyyy-MM-dd') : '',
     survey: survey_(only), totals: t, langs: Object.keys(langs).map(function (k) { return [k, Object.keys(langs[k].ids).length, langs[k].lessons]; }), daily: dayList, monthly: monList, top: pairs(lessons).slice(0, 15), areas: pairs(areas), devices: pairs(devs), os: pairs(oss), quizHist: hist, hours: hours};
@@ -140,6 +141,7 @@ function setup() {
     ['TOPIK sets finished', '=COUNTIF(' + E + 'D2:D,"topik")'],
     ['TOPIK average (%)', '=IFERROR(ROUND(100*SUMIF(' + E + 'D2:D,"topik",' + E + 'F2:F)/SUMIF(' + E + 'D2:D,"topik",' + E + 'G2:G),1),"")'],
     ['Audio plays', '=COUNTIF(' + E + 'D2:D,"play")'],
+    ['Translations (machine)', '=COUNTIF(' + E + 'D2:D,"tr")'],
     ['First event', '=IFERROR(MIN(' + E + 'A2:A),"")'],
     ['Last event', '=IFERROR(MAX(' + E + 'A2:A),"")']
   ];
