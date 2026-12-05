@@ -2446,6 +2446,9 @@ html body #app#app#app#app#app .lm>.t2,html body #app#app#app#app#app .lm>.ko,ht
    now the footer ends ~12px above the dock; the 번역 page (no dock) keeps only a small margin */
 html body #app#app#app{padding-bottom:16px!important}
 html.xlon body{padding-bottom:12px!important}
+/* v1.81.0 RYU 2026-12-05 "앱 세로에서 문장 단어 퀴즈 버튼만 들어가니까 4글자": phone portrait — the mode buttons have their own row, so the full names
+   문장연습·단어카드·확인퀴즈 are shown there too; the 2-letter names come back only when that row is too narrow (601–760px the row is shared with 반복/배속, so 2 letters stay there) */
+@media (max-width:600px){#app #controls>.seg .ll{display:inline!important}#app #controls>.seg .sl{display:none!important}}
 </style></head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
    this screen (img/splash, tools/splash.js, light or dark by the device). The page takes it over with the same screen and keeps it
@@ -2495,7 +2498,7 @@ var iv=setInterval(function(){var n=Date.now()-t0;if(n>=1200&&!R.classList.conta
     <div class="body" id="view"></div>
   </section>
   <div class="player" id="player" hidden><span class="t" id="pt"></span><button id="ppause" aria-label="일시정지"><span class="pm">❙❙</span><span class="bt"> 일시정지</span></button><button id="pstop" class="pcancel" aria-label="취소"><span class="pm">■</span><span class="bt"> 취소</span></button></div>
-  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-05 v1.80.0 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
+  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-05 v1.81.0 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
 </div>
 
 
