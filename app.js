@@ -1777,7 +1777,7 @@ var LORD = (function(){
     return out; }
   /* text -> reading; dict = Map(lao word -> reading); returns {rd, known (0..1)} */
   function read(text, dict, maxw){
-    var out = [], segs = [], parts = String(text).split(/(\s+)/);
+    var out = [], segs = [], rds = [], parts = String(text).split(/(\s+)/);
     var tot = 0, ok = 0;
     parts.forEach(function(seg){
       if (!seg) return;
@@ -1796,16 +1796,16 @@ var LORD = (function(){
       var path = best[n].path, buf = "", prev = "", lastS = "", lastW = null;
       path.forEach(function(it, k){
         if (it.t==="x"){ buf += it.s; prev = "x"; return; }
-        if (it.t==="rep"){ if (lastS){ buf += " " + lastS; prev = "d"; segs.push(lastW); } return; }
-        if (it.t==="u"){ tot += 1; prev = "u"; segs.push(null); lastW = null; return; }
+        if (it.t==="rep"){ if (lastS){ buf += " " + lastS; prev = "d"; segs.push(lastW); rds.push(lastS); } return; }
+        if (it.t==="u"){ tot += 1; prev = "u"; segs.push(null); rds.push(null); lastW = null; return; }
         tot += it.n; ok += it.n;
-        if (it.t==="d"){ buf += (buf && !/\s$/.test(buf) ? " " : "") + it.s; prev = "d"; lastS = it.s; lastW = it.w; segs.push(it.w); }
+        if (it.t==="d"){ buf += (buf && !/\s$/.test(buf) ? " " : "") + it.s; prev = "d"; lastS = it.s; lastW = it.w; segs.push(it.w); rds.push(it.s); }
         else { var s1 = it.s;
-          buf += (prev==="r" || !buf || /\s$/.test(buf) ? "" : " ") + s1; prev = "r"; lastS = s1; lastW = null; segs.push(null); }
+          buf += (prev==="r" || !buf || /\s$/.test(buf) ? "" : " ") + s1; prev = "r"; lastS = s1; lastW = it.src || null; segs.push(it.src || null); rds.push(s1); }
       });
       out.push(buf);
     });
-    return {rd: out.join("").replace(/\s+([?.!,])/g,"$1").trim(), known: tot ? ok/tot : 0, segs: segs};
+    return {rd: out.join("").replace(/\s+([?.!,])/g,"$1").trim(), known: tot ? ok/tot : 0, segs: segs, rds: rds};
   }
   return {read: read};
 })();
@@ -1913,17 +1913,30 @@ var THRD = (function(){
   return {read: read};
 })();
   let LOD=null,LOW=1;function lodict(){if(LOD)return LOD;LOD=new Map();for(const b of Object.values(B)){if(b.info)continue;for(const w of b.w)if(w[0]&&w[2]&&w[0].length>1&&!/[\s◌]/.test(w[0])&&!LOD.has(w[0])){LOD.set(w[0],w[2]);LOW=Math.max(LOW,w[0].length)}}return LOD}
-  const SCRD={lo:LORD,th:THRD};/* script languages with a reader (v1.81.0: th) */
+  const SCRD={lo:LORD,th:THRD};
+  /* v1.81.1: a Lao syllable with no clip borrows the clip of a one-syllable app word read the same in 한글 (tone may differ) */
+  let LSY=null;function loSyl(h){if(!LSY){LSY=new Map();for(const b of Object.values(B)){if(b.info)continue;for(const w of b.w){const r=w[2]||"";if(/^[가-힣]$/.test(r)&&!LSY.has(r)){const k=keyOf({text:w[0]});if(k)LSY.set(r,k)}}}}
+    if(!/^[가-힣]+$/.test(h))return null;if(LSY.has(h))return LSY.get(h);return null}/* script languages with a reader (v1.81.0: th) */
   let RDD=null;const rtok=s=>String(s||"").replace(/[,.!?¿¡;:…"“”()\[\]—–]/g," ").trim().split(/\s+/).filter(Boolean);
   function rdict(){if(RDD)return RDD;RDD=new Map();const add=(t,r)=>{if(!t||!r)return;const a=rtok(t),c=rtok(r);if(a.length!==c.length)return;a.forEach((x,i)=>{const k=fold(x);if(!RDD.has(k))RDD.set(k,c[i])})};
     for(const b of Object.values(B)){if(b.info)continue;for(const w of b.w){add(w[0],w[2]);for(const e of w[4]||[])add(e[0],e[1])}for(const d of b.dl||[])add(d[1],d[2])}return RDD}
   const RULES={sw:1,id:1,rw:1,es:1};
   /* v1.80.0 (RYU 2026-12-05 "라오어 듣기 안 됨": Google has no Lao voice): 듣기 plays the app's native clips first —
      the whole sentence if it is an app sentence, else (Lao) the app words found in it, one after another */
-  let XSQ=0;
+  let XSQ=0,XAC=null,XSRC=[];
+  /* v1.81.1 (RYU 2026-12-05 "단어별로 끊어져서 부드럽지 않다"): word clips decoded with Web Audio, silence at both ends cut
+     (level < 2%, 20 ms kept before / 40 ms after), then played back to back with a 30 ms gap */
+  function sayWA(ks,my){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+    try{if(!XAC)XAC=new AC();const r=XAC.resume();if(r&&r.catch)r.catch(()=>{})}catch(e){return false}
+    Promise.all(ks.map(k=>(ABLOB[k]?Promise.resolve(ABLOB[k]):blobUrl(k)).then(u=>fetch(u)).then(r=>r.arrayBuffer()).then(b=>new Promise((res,rej)=>XAC.decodeAudioData(b,res,rej))).catch(()=>null))).then(bufs=>{
+      if(my!==XSQ)return;let t=XAC.currentTime+.05;
+      bufs.forEach(b=>{if(!b)return;const d=b.getChannelData(0),sr=b.sampleRate;let s=0,e=d.length-1;while(s<e&&Math.abs(d[s])<.02)s++;while(e>s&&Math.abs(d[e])<.02)e--;
+        s=Math.max(0,s-(sr*.02|0));e=Math.min(d.length,e+(sr*.04|0));if(e<=s)return;const src=XAC.createBufferSource();src.buffer=b;src.connect(XAC.destination);src.start(t,s/sr,(e-s)/sr);XSRC.push(src);t+=(e-s)/sr+.03})});
+    return true}
   function sayX(t,code){if(code!==LANG.code||!AUD||!hasTTS)return false;let ks=[];const k0=keyOf({text:String(t).trim()});
-    if(k0)ks=[k0];else if(code==="lo"){const r=LORD.read(t,lodict(),LOW),n=r.segs.length;ks=r.segs.map(w=>w&&keyOf({text:w})).filter(Boolean);if(!ks.length||ks.length<n*.5)return false}else return false;
-    try{if(P.active)stopPlay()}catch(e){}const my=++XSQ,a=aud();let i=0;
+    if(k0)ks=[k0];else if(code==="lo"){const r=LORD.read(t,lodict(),LOW),n=r.segs.length;ks=r.segs.map((w,j)=>w&&(keyOf({text:w})||(r.rds&&r.rds[j]&&loSyl(r.rds[j])))).filter(Boolean);if(!ks.length||ks.length<n*.5)return false}else return false;
+    try{if(P.active)stopPlay()}catch(e){}const my=++XSQ;XSRC.forEach(x=>{try{x.stop()}catch(e){}});XSRC=[];
+    if(ks.length>1&&sayWA(ks,my))return true;const a=aud();let i=0;
     const go=u=>{if(my!==XSQ)return;a.src=u;const p=a.play();if(p&&p.catch)p.catch(()=>{})};
     const next=()=>{if(my!==XSQ||i>=ks.length){a.onended=null;return}const k=ks[i++];if(ABLOB[k])go(ABLOB[k]);else blobUrl(k).then(go,next)};
     a.onended=()=>{if(my===XSQ)setTimeout(next,ks.length>1?90:0)};a.onerror=null;next();return true}

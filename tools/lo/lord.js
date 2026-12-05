@@ -89,7 +89,7 @@ var LORD = (function(){
     return out; }
   /* text -> reading; dict = Map(lao word -> reading); returns {rd, known (0..1)} */
   function read(text, dict, maxw){
-    var out = [], segs = [], parts = String(text).split(/(\s+)/);
+    var out = [], segs = [], rds = [], parts = String(text).split(/(\s+)/);
     var tot = 0, ok = 0;
     parts.forEach(function(seg){
       if (!seg) return;
@@ -108,16 +108,16 @@ var LORD = (function(){
       var path = best[n].path, buf = "", prev = "", lastS = "", lastW = null;
       path.forEach(function(it, k){
         if (it.t==="x"){ buf += it.s; prev = "x"; return; }
-        if (it.t==="rep"){ if (lastS){ buf += " " + lastS; prev = "d"; segs.push(lastW); } return; }
-        if (it.t==="u"){ tot += 1; prev = "u"; segs.push(null); lastW = null; return; }
+        if (it.t==="rep"){ if (lastS){ buf += " " + lastS; prev = "d"; segs.push(lastW); rds.push(lastS); } return; }
+        if (it.t==="u"){ tot += 1; prev = "u"; segs.push(null); rds.push(null); lastW = null; return; }
         tot += it.n; ok += it.n;
-        if (it.t==="d"){ buf += (buf && !/\s$/.test(buf) ? " " : "") + it.s; prev = "d"; lastS = it.s; lastW = it.w; segs.push(it.w); }
+        if (it.t==="d"){ buf += (buf && !/\s$/.test(buf) ? " " : "") + it.s; prev = "d"; lastS = it.s; lastW = it.w; segs.push(it.w); rds.push(it.s); }
         else { var s1 = it.s;
-          buf += (prev==="r" || !buf || /\s$/.test(buf) ? "" : " ") + s1; prev = "r"; lastS = s1; lastW = null; segs.push(null); }
+          buf += (prev==="r" || !buf || /\s$/.test(buf) ? "" : " ") + s1; prev = "r"; lastS = s1; lastW = it.src || null; segs.push(it.src || null); rds.push(s1); }
       });
       out.push(buf);
     });
-    return {rd: out.join("").replace(/\s+([?.!,])/g,"$1").trim(), known: tot ? ok/tot : 0, segs: segs};
+    return {rd: out.join("").replace(/\s+([?.!,])/g,"$1").trim(), known: tot ? ok/tot : 0, segs: segs, rds: rds};
   }
   return {read: read};
 })();
