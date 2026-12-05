@@ -180,9 +180,14 @@ function downloads(dev){ const ios = (dev === "phone" && os.phone === "ios") || 
 function addr(){ return `<div class="addr"><span class="au">${URL_APP}</span><button type="button" data-act="copy">${esc(x.copy)}</button></div>`; }
 function foot(pic){ return `<div class="foot">${pic ? `<img src="img/ele/try.webp" alt="">` : ""}<div><b>SpeakWorld</b> · ${WORLD ? esc(W.title) : `<span class="lo">${esc(LANG.title)}</span>`}<div>${esc(WORLD ? "여러 나라 말을 배우는 모든 분께 무료로." : x.foot)}</div><div>${URL_APP} · ${esc(ver())} · Copyleft</div></div></div>`; }
 function cta(){ const dot = `<span class="bp">${ICON.play}</span>`; /* v1.49.1 RYU: PC/iPad start button = the phone's pill (play dot + label) */ if (WORLD) return `<button type="button" class="btn pri pill" data-act="langs">${dot}배울 언어 고르기</button>`; return `<button type="button" class="btn pri pill" data-act="start">${dot}${esc(LANG.name)} 공부 ${esc(x.start)}</button>`; }
-/* v1.47.0 RYU 2026-12-03 (chose mockup C): the phone's bottom start button is a floating pill, play dot + short label, not a full-width slab */
-function ctaP(){ const dot = `<span class="bp">${ICON.play}</span>`; if (WORLD) return `<button type="button" class="btn pri" data-act="langs">${dot}배울 언어 고르기</button>`; return `<button type="button" class="btn pri" data-act="start">${dot}${esc(LANG.name)} 공부 시작</button>`; }
-function howBtn(cls){ return `<button type="button" class="btn ${cls}" data-act="how">${esc(x.how)}</button>`; }
+/* v1.83.0 RYU 2026-12-05 (chose mockup B): 설치 방법 + start pinned to the bottom of the screen in one small floating glass capsule
+   (phone, iPad, PC); the copies inside the page (PC hero, iPad under the cards, world PC hero) are gone, the top band keeps its start button.
+   Already installed (standalone): the start button only. CSS end of intro.css. */
+function dock(dev){ const dot = `<span class="bp">${ICON.play}</span>`;
+  const go = WORLD ? `<button type="button" class="btn pri dgo" data-act="langs">${dot}배울 언어 고르기</button>`
+    : `<button type="button" class="btn pri dgo" data-act="start">${dot}${esc(LANG.name)} 공부 ${dev === "P" ? "시작" : esc(x.start)}</button>`;
+  const how = standalone ? "" : `<button type="button" class="btn dhow" data-act="how"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>${esc(x.how)}</button>`;
+  return `<div class="dock"><div class="dk-in">${how}${go}</div></div>`; }
 
 /* v1.49.0 RYU 2026-12-03 (chose mockup C): the intro's top = one full-width band (.tband, white sheet like the main page top bar, 3px line in the
    language colour). PC: three balanced columns — logo | menus in the middle with thin dividers | language + start. Phone/iPad: logo | language. CSS intro.css end. */
@@ -200,7 +205,7 @@ function phone(){ return `
   ${detectChip("phone")}<h2>${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.88em">${esc(x.itn)}</p>
   ${osTabs("phone")}${steps("phone")}${downloads("phone")}${addr()}</div>
  ${foot(true)}
- <div class="sticky">${ctaP()}</div>`; }
+ ${dock("P")}`; }
 function pad(){ return `
  <div class="hero"><img class="bg" loading="lazy" src="${PIC.pad}" alt="">
   <div class="tband"><div class="top">${brand()}<span class="nr">${langPill()}${cta()}</span></div></div>
@@ -210,7 +215,6 @@ function pad(){ return `
    ${langCard(0)}
    ${pass(false)}
   </div>
-  <div class="ctarow" style="margin-top:-8px">${howBtn("sec")}${cta()}</div>
   <div class="hblk" style="display:grid;gap:12px"><h2 style="font-size:1.25em">${esc(x.s2)} <span class="kosub lo">${LO.s2}</span></h2>${how3()}</div>
   <div style="display:grid;gap:12px"><h2 style="font-size:1.25em">${esc(x.inside)} <span class="kosub lo">${LO.inside}</span></h2>${menus()}</div>
   ${video("tsec")}
@@ -219,12 +223,13 @@ function pad(){ return `
   <div style="display:grid;gap:14px;align-content:start">${detectChip("pad")}<h2 style="font-size:1.4em">${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.9em">${esc(x.itn)}</p>${osTabs("pad")}${steps("pad")}</div>
   <div style="display:grid;gap:12px;align-content:start"><h3 style="font-size:1em;opacity:.9">${esc(x.dlt)}</h3>${downloads("pad")}${addr()}</div>
  </div>
- <div class="frow">${foot(false)}<img src="img/ele/happy.webp" alt="" class="frpic"></div>`; }
+ <div class="frow">${foot(false)}<img src="img/ele/happy.webp" alt="" class="frpic"></div>
+ ${dock()}`; }
 function pc(){ return `
  <div class="hero"><img class="bg" loading="lazy" src="${PIC.pc}" alt=""><span class="glow2"></span>
   <div class="tband"><div class="nav">${brand()}<span class="nm">${[0, 1, LEARN, LEARN + 1].map(i => `<a href="#" data-area="${MENUS[i][0]}">${esc(MENUS[i][2])}</a>`).join("")}</span><span class="nr">${langPill()}${cta()}</span></div></div>
   <div class="hgrid">
-   <div class="copy">${heroCopy()}${langCard(0)}<div class="cta">${cta()}${howBtn("ghost")}</div></div>
+   <div class="copy">${heroCopy()}${langCard(0)}</div>
    <div class="passwrap"><img class="elep" src="img/ele/main.webp" alt="">${pass(false)}</div>
   </div></div>
  <div class="band">
@@ -238,7 +243,8 @@ function pc(){ return `
   <div style="display:grid;gap:12px;align-content:start;justify-items:start"><h3 style="font-size:1em">${esc(x.qr)}</h3><div class="qrbox"><img src="img/qr.svg" alt="QR ${URL_APP}"></div><p style="margin:0;opacity:.85;font-size:.85em">${esc(x.qrd)}</p>${addr()}</div>
   <div style="display:grid;gap:12px;align-content:start"><h3 style="font-size:1em;opacity:.9">${esc(x.dlt)}</h3>${downloads("pc")}</div>
  </div>
- <div class="frow">${foot(false)}<img src="img/ele/happy.webp" alt="" class="frpic"></div>`; }
+ <div class="frow">${foot(false)}<img src="img/ele/happy.webp" alt="" class="frpic"></div>
+ ${dock()}`; }
 
 /* the world screen (nothing chosen yet): language card first, how to study, what it is for, install */
 function wPhone(){ return `
@@ -253,7 +259,7 @@ function wPhone(){ return `
   ${detectChip("phone")}<h2>${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.88em">${esc(x.itn)}</p>
   ${osTabs("phone")}${steps("phone")}${downloads("phone")}${addr()}</div>
  ${foot(true)}
- <div class="sticky">${ctaP()}</div>`; }
+ ${dock("P")}`; }
 function wPad(){ return `
  <div class="hero"><img class="bg" loading="lazy" src="${W.pics.pad}" alt="">
   <div class="tband"><div class="top">${brand()}<span class="nr">${langPill()}${cta()}</span></div></div>
@@ -266,12 +272,13 @@ function wPad(){ return `
   <div style="display:grid;gap:14px;align-content:start">${detectChip("pad")}<h2 style="font-size:1.4em">${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.9em">${esc(x.itn)}</p>${osTabs("pad")}${steps("pad")}</div>
   <div style="display:grid;gap:12px;align-content:start"><h3 style="font-size:1em;opacity:.9">${esc(x.dlt)}</h3>${downloads("pad")}${addr()}</div>
  </div>
- <div class="frow">${foot(false)}<img src="img/ele/happy.webp" alt="" class="frpic"></div>`; }
+ <div class="frow">${foot(false)}<img src="img/ele/happy.webp" alt="" class="frpic"></div>
+ ${dock()}`; }
 function wPc(){ return `
  <div class="hero"><img class="bg" loading="lazy" src="${W.pics.pc}" alt=""><span class="glow2"></span>
   <div class="tband"><div class="nav">${brand()}<span class="nm"></span><span class="nr">${langPill()}</span></div></div>
   <div class="hgrid">
-   <div class="copy">${heroCopy().replace("제안·신청하기</button></div>", `제안·신청하기</button><button type="button" class="vbtn hbtn" data-act="how"><span class="vp">${ICON.pc}</span>${esc(x.how)}</button></div>`)}</div>
+   <div class="copy">${heroCopy()}</div>
    <div class="passwrap"><img class="elep" src="img/ele/main.webp" alt="">${langCard(0)}</div>
   </div></div>
  <div class="band">
@@ -283,7 +290,8 @@ function wPc(){ return `
   <div style="display:grid;gap:14px;align-content:start">${detectChip("pc")}<h2 style="font-size:1.5em">${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.92em">${esc(x.itn)}</p>${osTabs("pc")}${steps("pc")}</div>
   <div style="display:grid;gap:12px;align-content:start;justify-items:start"><h3 style="font-size:1em">${esc(x.qr)}</h3><div class="qrbox"><img src="img/qr.svg" alt="QR ${URL_APP}"></div><p style="margin:0;opacity:.85;font-size:.85em">${esc(x.qrd)}</p>${addr()}<h3 style="font-size:1em;opacity:.9;margin-top:8px">${esc(x.dlt)}</h3>${downloads("pc")}</div>
  </div>
- <div class="frow">${foot(false)}<img src="img/ele/happy.webp" alt="" class="frpic"></div>`; }
+ <div class="frow">${foot(false)}<img src="img/ele/happy.webp" alt="" class="frpic"></div>
+ ${dock()}`; }
 
 /* ---- show, redraw, close ---- */
 let box = null, curDev = null;
