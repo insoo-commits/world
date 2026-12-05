@@ -14,7 +14,7 @@ const x = {   /* words the same in every language; the language's own ones (hell
  start:"시작하기", how:"설치 방법",
  s2:"공부 방법", s2n:"묶음마다 세 가지로 공부해요.", h3:[["문장연습","듣고 따라 말하기","main"],["단어카드",typeof TN !== "undefined" ? "뜻·독음·성조 표시" : "뜻과 독음 익히기","happy"],["확인퀴즈","4지선다로 확인","think"]], h3k:["S","W","Q"],
  inside:"메뉴",
- it:"SpeakWorld를 홈 화면에 설치", itn:"앱처럼 화면 가득 열리고, 음성을 저장하면 인터넷 없이도 들을 수 있어요. 앱스토어는 필요 없어요.", det:"지금 쓰는 기기",
+ it:"SpeakWorld를 홈 화면에 설치", itn:"앱처럼 화면 가득 열리고, 음성을 저장하면 인터넷 없이도 들을 수 있어요. 앱스토어는 필요 없어요.", it2:"홈 화면에 설치", its:"앱스토어 없이, 앱처럼 화면 가득 열려요.", det:"지금 쓰는 기기",
  dlt:"내려받기", dla:"앱 설치", dlad:"홈 화면에서 바로 열어요.", inst:"설치", seehow:"방법 보기",
  dlv:"음성 전체 저장", save:"저장",
  dlp:"사용 안내 포스터", dlpd:"A4 한 장. 주변에 소개해 주세요.", dl:"받기",
@@ -180,6 +180,12 @@ function downloads(dev){ const ios = (dev === "phone" && os.phone === "ios") || 
   </div>`; }
 /* v1.85.0 RYU 2026-12-05: every page section starts with the same left "| title" (설치 방법 had none; 소개 영상 was centred);
    the two cards (배울 언어 고르기, 나의 학습 설정) carry their own coloured top instead, so the phone's "재생 설정" title above the settings card is gone */
+/* v1.87.0 RYU 2026-12-05 "설치 방법 글씨들이 산만하게 흩어진 느낌, 그룹핑": the install area = cards with the same pale top band + icon box
+   as the language/settings cards: 홈 화면에 설치 (device, OS tabs, steps) · 휴대폰으로 열기 (PC only: QR + address) · 내려받기 (one card,
+   rows split by hairlines; the address is its last row on phone/iPad). CSS end of intro.css. */
+function igrp(cls, ico, t, sub, body){ return `<section class="ig ${cls}"><div class="igh"><span class="igi">${ico}</span><div><h3>${t}</h3>${sub ? `<p>${sub}</p>` : ""}</div></div><div class="igb">${body}</div></section>`; }
+function instBox(dev){ const pc = dev === "pc";
+  return `<div class="inst igrid">${igrp("igs", ICON.inst, esc(x.it2), esc(x.its), detectChip(dev) + osTabs(dev) + steps(dev))}${pc ? igrp("igq", ICON.phone, esc(x.qr), esc(x.qrd), `<div class="qrbox"><img src="img/qr.svg" alt="QR ${URL_APP}"></div>${addr()}`) : ""}${igrp("igd", ICON.audio, esc(x.dlt), (WORLD ? [] : ["앱", !WORLD && document.querySelector(".dlp a.dla") && "음성", LANG.poster && !WORLD && "포스터", !pc && "주소"]).filter(Boolean).join(" · "), downloads(dev) + (pc ? "" : addr()))}</div>`; }
 function ihead(){ return `<div class="sec ihd"><div class="sh"><div><h2>설치 방법 <span class="kosub">앱 설치 · 음성 저장 · 포스터</span></h2></div></div></div>`; }
 function addr(){ return `<div class="addr"><span class="au">${URL_APP}</span><button type="button" data-act="copy">${esc(x.copy)}</button></div>`; }
 function foot(pic){ return `<div class="foot">${pic ? `<img src="img/ele/try.webp" alt="">` : ""}<div><b>SpeakWorld</b> · ${WORLD ? esc(W.title) : `<span class="lo">${esc(LANG.title)}</span>`}<div>${esc(WORLD ? "여러 나라 말을 배우는 모든 분께 무료로." : x.foot)}</div><div>${URL_APP} · ${esc(ver())} · Copyleft</div></div></div>`; }
@@ -205,9 +211,7 @@ function phone(){ return `
  <div class="sec">${step(0, "s2")}${how3()}</div>
  <div class="sec"><div class="sh"><div><h2>${esc(x.inside)} <span class="kosub lo">${LO.inside}</span></h2></div></div>${menus()}</div>
  ${video()}
- ${ihead()}<div class="inst"><img class="bg" loading="lazy" src="${PIC.inst}" alt="">
-  ${detectChip("phone")}<h2>${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.88em">${esc(x.itn)}</p>
-  ${osTabs("phone")}${steps("phone")}${downloads("phone")}${addr()}</div>
+ ${ihead()}${instBox("phone")}
  ${foot(true)}
  ${dock("P")}`; }
 function pad(){ return `
@@ -223,10 +227,7 @@ function pad(){ return `
   <div style="display:grid;gap:12px"><h2 style="font-size:1.25em">${esc(x.inside)} <span class="kosub lo">${LO.inside}</span></h2>${menus()}</div>
   ${video("tsec")}
  </div>
- ${ihead()}<div class="inst"><img class="bg" loading="lazy" src="${PIC.inst}" alt="">
-  <div style="display:grid;gap:14px;align-content:start">${detectChip("pad")}<h2 style="font-size:1.4em">${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.9em">${esc(x.itn)}</p>${osTabs("pad")}${steps("pad")}</div>
-  <div style="display:grid;gap:12px;align-content:start"><h3 style="font-size:1em;opacity:.9">${esc(x.dlt)}</h3>${downloads("pad")}${addr()}</div>
- </div>
+ ${ihead()}${instBox("pad")}
  <div class="frow">${foot(false)}<img src="img/ele/happy.webp" alt="" class="frpic"></div>
  ${dock()}`; }
 function pc(){ return `
@@ -241,11 +242,7 @@ function pc(){ return `
   <div><h2 style="margin-bottom:12px">${esc(x.inside)} <span class="kosub lo">${LO.inside}</span></h2>${menus()}</div>
   ${video("bsec", `<div class="gal vgal">${PIC.gal.map(g => `<img src="${g[0]}" alt="${esc(g[1])}">`).join("")}</div>`)}
  </div>
- ${ihead()}<div class="inst"><img class="bg" loading="lazy" src="${PIC.inst}" alt="">
-  <div style="display:grid;gap:14px;align-content:start">${detectChip("pc")}<h2 style="font-size:1.5em">${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.92em">${esc(x.itn)}</p>${osTabs("pc")}${steps("pc")}</div>
-  <div style="display:grid;gap:12px;align-content:start;justify-items:start"><h3 style="font-size:1em">${esc(x.qr)}</h3><div class="qrbox"><img src="img/qr.svg" alt="QR ${URL_APP}"></div><p style="margin:0;opacity:.85;font-size:.85em">${esc(x.qrd)}</p>${addr()}</div>
-  <div style="display:grid;gap:12px;align-content:start"><h3 style="font-size:1em;opacity:.9">${esc(x.dlt)}</h3>${downloads("pc")}</div>
- </div>
+ ${ihead()}${instBox("pc")}
  <div class="frow">${foot(false)}<img src="img/ele/happy.webp" alt="" class="frpic"></div>
  ${dock()}`; }
 
@@ -258,9 +255,7 @@ function wPhone(){ return `
  <div class="sec">${step(0, "s2", "s2n")}${how3()}</div>
  <div class="sec"><div class="sh"><div><h2>이럴 때 써요</h2></div></div>${uses()}</div>
  ${video()}
- ${ihead()}<div class="inst"><img class="bg" loading="lazy" src="${W.pics.inst}" alt="">
-  ${detectChip("phone")}<h2>${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.88em">${esc(x.itn)}</p>
-  ${osTabs("phone")}${steps("phone")}${downloads("phone")}${addr()}</div>
+ ${ihead()}${instBox("phone")}
  ${foot(true)}
  ${dock("P")}`; }
 function wPad(){ return `
@@ -271,10 +266,7 @@ function wPad(){ return `
   <div class="wduo">${langCard(0)}<div class="lcard">${step(0, "s2", "s2n")}${how3()}<div class="sh" style="margin-top:6px"><div><h2>이럴 때 써요</h2></div></div>${uses()}</div></div>
   ${video("tsec")}
  </div>
- ${ihead()}<div class="inst"><img class="bg" loading="lazy" src="${W.pics.inst}" alt="">
-  <div style="display:grid;gap:14px;align-content:start">${detectChip("pad")}<h2 style="font-size:1.4em">${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.9em">${esc(x.itn)}</p>${osTabs("pad")}${steps("pad")}</div>
-  <div style="display:grid;gap:12px;align-content:start"><h3 style="font-size:1em;opacity:.9">${esc(x.dlt)}</h3>${downloads("pad")}${addr()}</div>
- </div>
+ ${ihead()}${instBox("pad")}
  <div class="frow">${foot(false)}<img src="img/ele/happy.webp" alt="" class="frpic"></div>
  ${dock()}`; }
 function wPc(){ return `
@@ -289,10 +281,7 @@ function wPc(){ return `
   <div style="display:grid;gap:14px;align-content:start"><h2>이럴 때 써요</h2><p style="margin:0;color:var(--mm);font-size:.92em">공부보다 현지에서 바로 쓰는 말이 먼저예요.</p>${uses()}</div>
   ${video("bsec")}
  </div>
- ${ihead()}<div class="inst"><img class="bg" loading="lazy" src="${W.pics.inst}" alt="">
-  <div style="display:grid;gap:14px;align-content:start">${detectChip("pc")}<h2 style="font-size:1.5em">${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.92em">${esc(x.itn)}</p>${osTabs("pc")}${steps("pc")}</div>
-  <div style="display:grid;gap:12px;align-content:start;justify-items:start"><h3 style="font-size:1em">${esc(x.qr)}</h3><div class="qrbox"><img src="img/qr.svg" alt="QR ${URL_APP}"></div><p style="margin:0;opacity:.85;font-size:.85em">${esc(x.qrd)}</p>${addr()}<h3 style="font-size:1em;opacity:.9;margin-top:8px">${esc(x.dlt)}</h3>${downloads("pc")}</div>
- </div>
+ ${ihead()}${instBox("pc")}
  <div class="frow">${foot(false)}<img src="img/ele/happy.webp" alt="" class="frpic"></div>
  ${dock()}`; }
 
