@@ -644,9 +644,18 @@ function alignRep(){document.querySelectorAll("#view .entry>.entry-head").forEac
   const asc=cx.measureText(t).actualBoundingBoxAscent,pb=document.createElement("span");pb.style.cssText="display:inline-block;width:0;height:0;vertical-align:baseline";w.insertBefore(pb,w.firstChild);/* first line's baseline when the word wraps */
   const py=pb.getBoundingClientRect().top;pb.remove();const wr=w.getBoundingClientRect(),br=b.getBoundingClientRect(),rw=wr.width/w.offsetWidth,rb=br.width/b.offsetWidth;
   const d=(py-asc*rw-br.top)/rb;if(d>0)b.style.setProperty("margin-top",Math.round(d)+"px","important")})}
-function placeTones(root){(root||document).querySelectorAll(".cards .face .big,.entry-head .w.tn").forEach(big=>{big.querySelectorAll(".tm").forEach(e=>e.remove());const br=big.getBoundingClientRect(),zk=br.width?big.offsetWidth/br.width:1;
+function placeTones(root){(root||document).querySelectorAll(".cards .face .big,.entry-head .w.tn").forEach(big=>{big.querySelectorAll(".tm").forEach(e=>e.remove());
+  /* v1.84.3 (RYU 2026-12-05 "이 높이를 고려해야 함", ເຈົ້າ): on word heads the marks sit just above the real ink of the word (canvas glyph metrics), so stacked vowels + tone marks never touch them;
+     the room above is sized once for the tallest stack of the script (ເຈົ້າ, ปั้น …), so every head has the same height. Vietnamese keeps its own mark offsets. */
+  const ink=big.matches(".entry-head .w.tn")&&!document.documentElement.classList.contains("L-vi");big.classList.toggle("ink",ink);let cx=null,fs=0,fa=0,gap=0,mh=0;
+  if(ink){const cs=getComputedStyle(big);fs=parseFloat(cs.fontSize)||32;cx=(placeTones.cv||(placeTones.cv=document.createElement("canvas"))).getContext("2d");cx.font=cs.fontStyle+" "+cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;
+    const ref=cx.measureText("ເຈົ້າ ປັ້ນ ຫຼື້ ກີ້ ปั้น ฟื้น ญี่ ซื้อ");fa=ref.fontBoundingBoxAscent||fs*.9;gap=fs*.07;mh=fs*.54*12/18;
+    big.style.setProperty("padding-top",Math.max(0,Math.ceil((ref.actualBoundingBoxAscent||fa)-fa+gap+mh+2))+"px","important")}else big.style.removeProperty("padding-top");
+  const br=big.getBoundingClientRect(),zk=br.width?big.offsetWidth/br.width:1;
   big.querySelectorAll(".sy").forEach(sy=>{const tn=sy.firstChild;if(!tn)return;const ci=+sy.dataset.ci,cl=+sy.dataset.cl,r=document.createRange();r.setStart(tn,ci);r.setEnd(tn,ci+cl);const rc=r.getBoundingClientRect();
-    const m=document.createElement("span");m.className="tm";m.dataset.tn=sy.dataset.tn;m.innerHTML=`<svg viewBox="0 0 18 12" aria-hidden="true"><path class="st" d="M16 1V11"/><path d="${TN.MK[sy.dataset.tn]}"/></svg>`;m.style.left=(rc.left-br.left+rc.width/2)*zk+"px";m.style.top=(rc.top-br.top)*zk+"px";big.appendChild(m)})});try{alignRep();alignNotes()}catch(e){}}
+    const m=document.createElement("span");m.className="tm";m.dataset.tn=sy.dataset.tn;m.innerHTML=`<svg viewBox="0 0 18 12" aria-hidden="true"><path class="st" d="M16 1V11"/><path d="${TN.MK[sy.dataset.tn]}"/></svg>`;m.style.left=(rc.left-br.left+rc.width/2)*zk+"px";
+    let top=(rc.top-br.top)*zk;m.dataset.ln=top;if(ink){const mt=cx.measureText(sy.textContent);top+=fa-(mt.actualBoundingBoxAscent||fa)-gap}m.style.top=top+"px";big.appendChild(m)});
+  if(ink){/* one level row: over the tallest syllable of the word */const ms=[...big.querySelectorAll(".tm")],L={};ms.forEach(m=>{const k=Math.round(+m.dataset.ln/fs);m.dataset.lk=k;L[k]=Math.min(L[k]??1e9,parseFloat(m.style.top))});ms.forEach(m=>{m.style.top=L[m.dataset.lk]+"px"})/* each wrapped line keeps its own row */}});try{alignRep();alignNotes()}catch(e){}}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(typeof S!=="undefined"){if(S.mode==="cards")fitBig();else placeTones()}});
 const TONE_IDS={has:()=>typeof TN!=="undefined"}; /* RYU 2026-11-17: tone marks on every bundle (languages with a tone table TN in lang.js) */
 const toneLegend=()=>`<div class="tleg" aria-label="성조 표시 안내">${TLEG.map(([k,t])=>`<span data-tn="${k}"><svg viewBox="0 0 18 12" aria-hidden="true"><path class="st" d="M16 1V11"/><path d="${TN.MK[k]}"/></svg>${t}</span>`).join("")}</div>`;
