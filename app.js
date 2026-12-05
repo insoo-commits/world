@@ -650,7 +650,8 @@ function placeTones(root){(root||document).querySelectorAll(".cards .face .big,.
   const ink=big.matches(".entry-head .w.tn")&&!document.documentElement.classList.contains("L-vi");big.classList.toggle("ink",ink);let cx=null,fs=0,fa=0,gap=0,mh=0;
   if(ink){const cs=getComputedStyle(big);fs=parseFloat(cs.fontSize)||32;cx=(placeTones.cv||(placeTones.cv=document.createElement("canvas"))).getContext("2d");cx.font=cs.fontStyle+" "+cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;
     const ref=cx.measureText("ເຈົ້າ ປັ້ນ ຫຼື້ ກີ້ ปั้น ฟื้น ญี่ ซื้อ");fa=ref.fontBoundingBoxAscent||fs*.9;gap=fs*.07;mh=fs*.54*12/18;
-    big.style.setProperty("padding-top",Math.max(0,Math.ceil((ref.actualBoundingBoxAscent||fa)-fa+gap+mh+2))+"px","important")}else big.style.removeProperty("padding-top");
+    big.style.setProperty("padding-top","0px","important");const s0=big.querySelector(".sy");let off=0;if(s0&&s0.firstChild){const r0=document.createRange();r0.selectNodeContents(s0);off=(r0.getBoundingClientRect().top-big.getBoundingClientRect().top)*(big.offsetWidth/(big.getBoundingClientRect().width||1))}
+    /* v1.84.4: off = where the glyph box starts inside the word box (negative with the tight line height) */big.style.setProperty("padding-top",Math.max(0,Math.ceil((ref.actualBoundingBoxAscent||fa)-fa+gap+mh+2-off))+"px","important")}else big.style.removeProperty("padding-top");
   const br=big.getBoundingClientRect(),zk=br.width?big.offsetWidth/br.width:1;
   big.querySelectorAll(".sy").forEach(sy=>{const tn=sy.firstChild;if(!tn)return;const ci=+sy.dataset.ci,cl=+sy.dataset.cl,r=document.createRange();r.setStart(tn,ci);r.setEnd(tn,ci+cl);const rc=r.getBoundingClientRect();
     const m=document.createElement("span");m.className="tm";m.dataset.tn=sy.dataset.tn;m.innerHTML=`<svg viewBox="0 0 18 12" aria-hidden="true"><path class="st" d="M16 1V11"/><path d="${TN.MK[sy.dataset.tn]}"/></svg>`;m.style.left=(rc.left-br.left+rc.width/2)*zk+"px";
