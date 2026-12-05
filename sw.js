@@ -1,5 +1,5 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.88.2";
+const SHELL="speakworld-shell-v1.88.3";
 const LANGS=["lo","th","rw","sw","km","bn","vi","ne","id","mn","en","es","el"];/* language codes; saved clips of each language: IndexedDB "audio-<code>" */
 const JS="speakworld-js",STC="speakworld-static";/* STC: pictures, fonts, CSS, kept across versions (refreshed in the background) *//* versioned scripts (app.js?v=…, lang/<code>/data.js?v=…) live here, kept across versions, only the newest of each file kept */
 /* RYU 2026-11-29: a language's audio/index.js is kept when that language is first used, not all of them at install (1 MB at the first start) */

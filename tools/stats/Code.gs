@@ -92,7 +92,14 @@ function stats_(only) {
   for (var i = 0; i < 24; i++) hours.push(0);
   var t = {devices: 0, returning: 0, lessons: 0, quizzes: 0, quizAvg: null, topik: 0, topikAvg: null, plays: 0, opens: 0, installed: 0, perLearner: null};
   var qR = 0, qN = 0, tR = 0, tN = 0, spS = 0, first = null;
+  /* v1.88.3 (RYU 2026-12-05): up to app v1.88.2 the world screen (no language chosen yet) loaded the Khmer pack behind it and sent
+     "open" as km, so every first visitor showed up as a Khmer learner. Those devices sent nothing but "open" in km from an app
+     before v1.88.3: leave them out (a real Khmer learner opens a bundle, or uses v1.88.3+). */
+  var ghost = {}, ver_ = function (v) { var m = /v(\d+)\.(\d+)\.(\d+)/.exec(String(v || '')); return m ? (+m[1]) * 1e6 + (+m[2]) * 1e3 + (+m[3]) : 0; };
+  rows.forEach(function (r) { if (String(r[12] || '') !== 'km') return; var id = String(r[2]), g = ghost[id] || (ghost[id] = {only: true});
+    if (r[3] !== 'open' || ver_(r[9]) >= 1088003) g.only = false; });
   rows.forEach(function (r) {
+    if (String(r[12] || '') === 'km' && ghost[String(r[2])] && ghost[String(r[2])].only) return;
     var when = r[0] instanceof Date ? r[0] : new Date(r[0]); if (isNaN(when)) return;
     var id = String(r[2]), ev = r[3], code = r[4] instanceof Date ? Utilities.formatDate(r[4], TZ, 'yy-MM-dd').replace(/^0/, '') : String(r[4] || ''), day = Utilities.formatDate(when, TZ, 'yyyy-MM-dd'), mon = day.slice(0, 7);
     var tl = String(r[12] || (/^([a-z]{2,3}):/.exec(code) || [])[1] || 'lo');  // rows from before SpeakWorld are PhasaLAO (lo)

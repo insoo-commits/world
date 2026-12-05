@@ -110,7 +110,8 @@ document.addEventListener("pointerdown", function(e){ var b = e.target.closest &
 addEventListener("hashchange", function(){ var h = hashLang(); if (h && h !== cur){ put(h); location.reload(); } });
 
 /* the intro's language card: the loaded language just becomes the chosen one (true = no restart); another one restarts */
-function pick(c){ if (!ready(c)) return false; if (c === cur){ put(c); picked = window.SWL.picked = true; return true; } switchTo(c); return false; }
+/* v1.88.3 (RYU 2026-12-05): tell app.js the language is chosen now, so its stats "open" (held back while the world screen shows) goes out */
+function pick(c){ if (!ready(c)) return false; if (c === cur){ put(c); picked = window.SWL.picked = true; try { dispatchEvent(new Event("swl-picked")); } catch (e) {} return true; } switchTo(c); return false; }
 window.SWL = {list: LANGS, cur: cur, picked: picked, get: function(c){ return by[c]; }, waitHTML: waitHTML, waitDark: waitDark, waitShow: waitShow, deep: deepOf, switchTo: switchTo, pick: pick};
 /* the app name pill in the header: open the intro at the language card (intro.js sets PL_INTRO) */
 window.SW_LANG = function(){ if (window.PL_INTRO) window.PL_INTRO("lang"); };
