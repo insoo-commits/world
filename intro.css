@@ -864,3 +864,14 @@ html body #intro.P#intro.P .inst p,html body #intro.P#intro.P .inst li span{font
 #intro .hero .stats span{color:rgba(255,255,255,.68)}
 #intro .hero .stats b{color:#fff}
 #intro .wrapin>.frow:has(~.dock){padding-bottom:0!important}   /* v1.83.1 RYU 2026-12-05: the page ends just under the footer, clear of the capsule (no extra empty room) */
+
+/* v1.84.7 (RYU 2026-12-05): on iPhone the 4-number glass box (with 학습자) was wider than the phone, and because the hero copy is a grid
+   its one column grew with it — title, lead and box ran past the right edge. The column now stays inside the hero padding (same side room as
+   the language card below), and on phones the box fills that width with the numbers sharing it instead of growing past it */
+#intro .hero .copy{grid-template-columns:minmax(0,1fr)}
+#intro .hero .copy>*{min-width:0}
+#intro.P .hero .stats{width:100%!important}
+#intro.P .hero .stats>div{flex:1 1 auto;min-width:0;padding:0 10px!important}
+#intro.P .hero .stats>div:first-child{padding-left:0!important}
+#intro.P .hero .stats>div:last-child,#intro.P .hero .stats>div:has(+[hidden]){padding-right:0!important}
+#intro.P .hero .stats b{white-space:nowrap}
