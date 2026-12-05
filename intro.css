@@ -916,3 +916,11 @@ html body #intro.P#intro.P .inst p,html body #intro.P#intro.P .inst li span{font
    Both now run to the grid's last line, so they share the bottom edge again (RYU 2026-12-01 rule). */
 #intro.D:not(.w) .hgrid>.copy>.langs{grid-row:6/-1}
 #intro.D:not(.w) .hgrid>.passwrap>.pass{grid-row:3/-1}
+/* section titles all start on the left (소개 영상 was centred) + new 설치 방법 title above the install box */
+#intro .tsec,#intro .bsec{justify-items:start;text-align:left}
+#intro .tsec .sh,#intro .bsec .sh{justify-content:flex-start}
+#intro .bsec .ytv,#intro .tsec .ytv{justify-self:start}
+#intro .sec.ihd>.sh{margin:0}
+#intro.D .sec.ihd{margin:var(--gsec) 64px 0;padding:0}
+#intro.T .sec.ihd{margin:var(--gsec) 30px 0;padding:0}
+#intro .sec.ihd+.inst{margin-top:12px}
