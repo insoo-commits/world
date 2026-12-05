@@ -1112,8 +1112,8 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
     const top=merge(d.top,fixCode).filter(r=>B[r[0]]),areas=merge(d.areas,c=>{const f=fixCode(c);return B[f]||/^\d+-/.test(f)?f.split("-")[0]:f}).filter(r=>pname[r[0]]);
     const subName=id=>{const s=Object.values(SUBS).find(x=>x.b.includes(id));return s?s.name:""};
     const tile=(v,ko,sub)=>`<div class="sttile"><b>${v}</b><span>${ko}</span>${sub?`<small>${sub}</small>`:""}</div>`;
-    box.innerHTML=`<div class="stwrap"><div class="sttiles">${tile(fmt(t.devices),"학습자","기기 수")}${tile(fmt(t.returning),"다시 온 학습자","이틀 이상")}${tile(fmt(t.lessons),"묶음 열람")}${tile(t.perLearner==null?"–":t.perLearner,"1인당 묶음")}${tile(fmt(t.quizzes),"퀴즈 완료")}${tile(t.quizAvg==null?"–":t.quizAvg+"%","퀴즈 평균")}${tile(fmt(t.plays),"음성 재생")}</div>`+
-      (d.daily&&d.daily.length?card("날마다",timeChart(d.daily),1):"")+(d.monthly&&d.monthly.length>1?card("달마다",timeChart(d.monthly),1):"")+
+    box.innerHTML=`<div class="stwrap"><div class="sttiles">${tile(fmt(t.devices),"학습자","기기 수")}${tile(fmt(t.returning),"다시 온 학습자","이틀 이상")}${tile(fmt(t.lessons),"묶음 열람")}${tile(t.perLearner==null?"–":t.perLearner,"1인당 묶음")}${tile(fmt(t.quizzes),"퀴즈 완료")}${tile(t.quizAvg==null?"–":t.quizAvg+"%","퀴즈 평균")}${tile(fmt(t.plays),"음성 재생")}${t.translations?tile(fmt(t.translations),"번역","기계 번역"):""}</div>`+
+      (d.daily&&d.daily.length?card("날마다",timeChart(d.daily),1):"")+(d.monthly&&d.monthly.length>1?card("달마다",timeChart(d.monthly),1):"")+(d.daily&&d.daily.some(r=>r[3])?card("날마다 번역 (기계 번역 횟수)",vbars(d.daily.slice(-14).map(r=>[r[0].slice(5),r[3]||0]),"#2E6BC4"),1):"")+
       (top.length?card("많이 본 묶음",hbars(top.slice(0,10).map(r=>[bname(r[0]),r[1],r[0]+" · "+subName(r[0])])),1):"")+
       (areas.length?card("메뉴별 열람",hbars(areas.map(r=>[pname[r[0]],r[1]]))):"")+
       (d.devices&&d.devices.length?card("기기",donut(d.devices.map(r=>[{phone:"휴대폰",tablet:"태블릿",computer:"컴퓨터"}[r[0]]||r[0],r[1]]))):"")+
@@ -1468,7 +1468,7 @@ document.addEventListener("mouseleave",()=>set(null))})();
   function go(){fix();document.fonts&&document.fonts.ready.then(fix);addEventListener("resize",function(){clearTimeout(fix.t);fix.t=setTimeout(fix,150)})}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();
 /* core xlate BEGIN: from tools/core/xlate.js (node tools/core/xlate-embed.js); do not edit between BEGIN and END */
-/* core xlate v1.2 (RYU 2026-12-05; v1.1 server voice for 듣기, v1.2 reading of machine output). Translation page: Korean <-> the app's other language, made in SpeakWorld first and shared with PhasaKAO and JeyCampus
+/* core xlate v1.3 (RYU 2026-12-05; v1.1 server voice for 듣기, v1.2 reading of machine output, v1.3 C.log per machine call for stats). Translation page: Korean <-> the app's other language, made in SpeakWorld first and shared with PhasaKAO and JeyCampus
    (they copy this file unchanged; when ported, the master moves to kor-app src/core like the other core parts).
    Shows sentences the app already has (offline, native voice, link to the lesson) and a machine translation from the shared server
    (Cloudflare Pages Function /api/tr of SpeakWorld, Microsoft Translator; the key stays on the server). No app names, data or colours here:
@@ -1551,10 +1551,11 @@ document.addEventListener("mouseleave",()=>set(null))})();
     if (cache[key]){ st.out = cache[key]; drawOut(); return; }
     if (!C.api){ st.err = "nokey"; drawOut(); return; }
     if (navigator.onLine === false){ st.err = "off"; drawOut(); return; }
-    st.busy = true; drawOut(); var my = ++seq;
+    st.busy = true; drawOut(); var my = ++seq; var src0 = src().code, dst0 = dst().code;
     fetch(C.api, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({text: t, from: src().code, to: dst().code, back: 1})})
       .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j.status = r.status; return j; }); })
-      .then(function(j){ if (my !== seq) return; st.busy = false;
+      .then(function(j){ /* v1.3: count every machine call (quota), even a stale one */ if (j.t && C.log) try{ C.log({from: src0, to: dst0, n: t.length, via: j.via || ""}); }catch(e){}
+        if (my !== seq) return; st.busy = false;
         if (j.t){ st.out = cache[key] = {t: j.t, back: j.back || ""}; } else st.err = j.status === 503 ? "nokey" : "fail"; drawOut(); })
       .catch(function(){ if (my !== seq) return; st.busy = false; st.err = navigator.onLine === false ? "off" : "fail"; drawOut(); });
   }
@@ -1693,7 +1694,7 @@ function word(w,code){
       if(RULES[code]&&/^[A-Za-zÀ-ÿñ'’-]+$/.test(p)){known++;return RDX.word(p,code)}return "…"}).join("");
     return n&&known/n>=.6?out:""}
   XLATE.init({a:{code:"ko",name:"한국어",tag:"KO",tts:"ko-KR"},b:{code:LANG.code,name:LANG.native||LANG.name,tag:LANG.code.toUpperCase(),tts:LANG.tts},
-    find,spk:(t,rd)=>spkBtn(t,rd),go:id=>'data-goto="'+esc(id)+'"',api:location.protocol==="https:"||window.XL_API?"/api/tr":"",voice:location.protocol==="https:"||window.XL_API?"/api/tts":"",read:readOf,open:()=>open(true)});
+    find,spk:(t,rd)=>spkBtn(t,rd),go:id=>'data-goto="'+esc(id)+'"',api:location.protocol==="https:"||window.XL_API?"/api/tr":"",voice:location.protocol==="https:"||window.XL_API?"/api/tts":"",read:readOf,log:o=>{/* v1.79.0 RYU: 번역 수 통계 */try{ST.log("tr",o.from+">"+o.to,o.n,o.via)}catch(e){}},open:()=>open(true)});
   function open(push){if(P.active)stopPlay();const was=XO;XO=true;S.q="";$("#q").value="";R.classList.add("xlon");if(!was)$("#view").innerHTML="";render();
     if(push)try{history.pushState(null,"","#"+LANG.code+"/tr")}catch(e){}
     const sh=$("#sheet");if(sh){const y=sh.getBoundingClientRect().top+scrollY-12;if(Math.abs(scrollY-y)>40)scrollTo({top:Math.max(0,y)})}

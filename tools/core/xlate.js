@@ -1,4 +1,4 @@
-/* core xlate v1.2 (RYU 2026-12-05; v1.1 server voice for 듣기, v1.2 reading of machine output). Translation page: Korean <-> the app's other language, made in SpeakWorld first and shared with PhasaKAO and JeyCampus
+/* core xlate v1.3 (RYU 2026-12-05; v1.1 server voice for 듣기, v1.2 reading of machine output, v1.3 C.log per machine call for stats). Translation page: Korean <-> the app's other language, made in SpeakWorld first and shared with PhasaKAO and JeyCampus
    (they copy this file unchanged; when ported, the master moves to kor-app src/core like the other core parts).
    Shows sentences the app already has (offline, native voice, link to the lesson) and a machine translation from the shared server
    (Cloudflare Pages Function /api/tr of SpeakWorld, Microsoft Translator; the key stays on the server). No app names, data or colours here:
@@ -81,10 +81,11 @@
     if (cache[key]){ st.out = cache[key]; drawOut(); return; }
     if (!C.api){ st.err = "nokey"; drawOut(); return; }
     if (navigator.onLine === false){ st.err = "off"; drawOut(); return; }
-    st.busy = true; drawOut(); var my = ++seq;
+    st.busy = true; drawOut(); var my = ++seq; var src0 = src().code, dst0 = dst().code;
     fetch(C.api, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({text: t, from: src().code, to: dst().code, back: 1})})
       .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j.status = r.status; return j; }); })
-      .then(function(j){ if (my !== seq) return; st.busy = false;
+      .then(function(j){ /* v1.3: count every machine call (quota), even a stale one */ if (j.t && C.log) try{ C.log({from: src0, to: dst0, n: t.length, via: j.via || ""}); }catch(e){}
+        if (my !== seq) return; st.busy = false;
         if (j.t){ st.out = cache[key] = {t: j.t, back: j.back || ""}; } else st.err = j.status === 503 ? "nokey" : "fail"; drawOut(); })
       .catch(function(){ if (my !== seq) return; st.busy = false; st.err = navigator.onLine === false ? "off" : "fail"; drawOut(); });
   }
