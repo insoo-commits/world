@@ -1468,7 +1468,7 @@ document.addEventListener("mouseleave",()=>set(null))})();
   function go(){fix();document.fonts&&document.fonts.ready.then(fix);addEventListener("resize",function(){clearTimeout(fix.t);fix.t=setTimeout(fix,150)})}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();
 /* core xlate BEGIN: from tools/core/xlate.js (node tools/core/xlate-embed.js); do not edit between BEGIN and END */
-/* core xlate v1.3 (RYU 2026-12-05; v1.1 server voice for 듣기, v1.2 reading of machine output, v1.3 C.log per machine call for stats). Translation page: Korean <-> the app's other language, made in SpeakWorld first and shared with PhasaKAO and JeyCampus
+/* core xlate v1.4 (RYU 2026-12-05; v1.1 server voice for 듣기, v1.2 reading of machine output, v1.3 C.log per machine call for stats, v1.4 C.say app clips first). Translation page: Korean <-> the app's other language, made in SpeakWorld first and shared with PhasaKAO and JeyCampus
    (they copy this file unchanged; when ported, the master moves to kor-app src/core like the other core parts).
    Shows sentences the app already has (offline, native voice, link to the lesson) and a machine translation from the shared server
    (Cloudflare Pages Function /api/tr of SpeakWorld, Microsoft Translator; the key stays on the server). No app names, data or colours here:
@@ -1564,7 +1564,8 @@ document.addEventListener("mouseleave",()=>set(null))})();
   var VA = null;
   function devVoice(t, code){ try{ var s = window.speechSynthesis; s.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = code; var v = s.getVoices().filter(function(v){ return v.lang.replace("_", "-").toLowerCase().indexOf(code.split("-")[0].toLowerCase()) === 0; })[0]; if (v) u.voice = v; s.speak(u); }catch(e){} }
   function tts(t, code){
-    var L2 = dst(); if (!C.voice){ devVoice(t, code); return; }
+    var L2 = dst(); /* v1.4: the app's own clips first (C.say returns true when it plays them) */ try{ if (C.say && C.say(t, L2.code)) return; }catch(e){}
+    if (!C.voice){ devVoice(t, code); return; }
     try{ if (VA){ VA.pause(); } VA = new Audio(C.voice + (C.voice.indexOf("?") < 0 ? "?" : "&") + "l=" + encodeURIComponent(L2.code) + "&t=" + encodeURIComponent(t)); VA.setAttribute("playsinline", "");
       var a = VA, done = false, fb = function(){ if (done) return; done = true; devVoice(t, code); };
       a.onerror = fb; var p = a.play(); if (p && p.catch) p.catch(fb); }catch(e){ devVoice(t, code); }
@@ -1685,16 +1686,151 @@ function word(w,code){
 
 
     return {word};})();
+/* v1.80.0 (RYU 2026-12-05 "라오어 독음 안 나온다"): Lao script -> 한글 독음 for machine output. Rules ported from
+   tools/lo/source/src/review_tools/tr.py (the app's reading rules: ㅅ계열 ㅆ, ຍ = ㄴ+y, ə 닫힌 ㅡ/열린 ㅓ, ເ-ັ ㅔ, ແ ㅒ …);
+   segmentation = cheapest path over app words (exact readings) + rule syllables. */
+var LORD = (function(){
+  var C0 = "ກຂຄງຈສຊຍດຕຖທນບປຜຝພຟມຢຣລວຫອຮໜໝ", TONE = "່້໊໋";
+  var FIN = {"ກ":1,"ງ":21,"ດ":7,"ນ":4,"ບ":17,"ມ":16};
+  var L = {"ກ":1,"ຂ":15,"ຄ":15,"ຈ":13,"ສ":10,"ຊ":10,"ດ":3,"ຕ":4,"ຖ":16,"ທ":16,"ນ":2,"ບ":7,"ປ":8,"ຜ":17,"ຝ":17,"ພ":17,"ຟ":17,"ມ":6,"ຣ":5,"ລ":5,"ຫ":18,"ອ":11,"ຮ":18,"ໜ":2,"ໝ":6};
+  var A=0,AE=1,YA=2,YAE=3,EO=4,E=5,YEO=6,YE=7,O=8,WA=9,WAE=10,OE=11,YO=12,U=13,WEO=14,WE=15,WI=16,YU=17,EU=18,UI=19,I=20;
+  var YG = {}; YG[A]=[YA]; YG[AE]=[YAE]; YG[EO]=[YEO]; YG[E]=[YE]; YG[O]=[YO]; YG[U]=[YU]; YG[I]=[I]; YG[EU]=[EU];
+  var WG = {}; WG[A]=[WA]; WG[AE]=[WAE]; WG[EO]=[WEO]; WG[E]=[WE]; WG[I]=[WI]; WG[O]=[O]; WG[U]=[U]; WG[EU]=[EU];
+  function H(l,v,t){ return String.fromCharCode(0xAC00 + l*588 + v*28 + (t||0)); }
+  function onset(init){
+    var i = init === "ຫຼ" ? "ລ" : init.replace("ຼ","");
+    if (i.length===2 && i[0]==="ຫ" && "ງຍນມລວ".indexOf(i[1])>=0) i = i[1];
+    var cl = null;
+    if (i.length===2 && i[1]==="ວ"){ cl="w"; i=i[0]; } else if (i.length===2 && i[1]==="ຣ"){ cl="r"; i=i[0]; }
+    var base = i==="ງ" ? [["응",11,null]] : i==="ຍ" ? [["",2,"y"]] : i==="ຢ" ? [["",11,"y"]] : i==="ວ" ? [["",11,"w"]] : [["",L[i],null]];
+    var out = [];
+    base.forEach(function(b){
+      if (cl==="w") out.push([b[0],b[1],"w"]);
+      else if (cl==="r") out.push([b[0],b[1],null]);
+      else out.push(b);
+    });
+    return out;
+  }
+  function build(init,pieces,fin,off){
+    var b = onset(init)[0], l = b[1], g = b[2], v0 = pieces[0];
+    if (l == null) return "";
+    var v = g==null ? v0 : ((g==="y" ? YG : WG)[v0] || [v0])[0];
+    var seq = [[l,v]].concat(pieces.slice(1).map(function(p){ return [11,p]; }), (off||[]).map(function(p){ return [11,p]; }));
+    var s = b[0];
+    seq.forEach(function(x,k){ s += H(x[0], x[1], k===seq.length-1 ? fin : 0); });
+    return s;
+  }
+  var T = "["+TONE+"]?", Fc = "[ກງດນບມ]", RULES = [];
+  function R(p,fn){ RULES.push([new RegExp(p,"y"), fn]); }
+  function fin(m){ var f = m.groups.f; return f ? FIN[f] : 0; }
+  function offg(m,p){ var o = m.groups.o; return o==="ຍ" ? [I] : o==="ວ" ? [p && p[p.length-1]===A ? O : U] : null; }
+  function make(I_){
+    function V3(pre,mid,p){
+      R(pre+I_+mid+"(?<f>"+Fc+")", function(m){ return build(m.groups.i,p,fin(m)); });
+      R(pre+I_+mid+"(?<o>[ຍວ])", function(m){ return build(m.groups.i,p,0,offg(m,p)); });
+      R(pre+I_+mid, function(m){ return build(m.groups.i,p,0); });
+    }
+    R("ເ"+I_+"[ິີ]"+T+"(?<f>"+Fc+")", function(m){ return build(m.groups.i,[EU],fin(m)); });
+    R("ເ"+I_+"[ິີ]"+T+"ຍ", function(m){ return build(m.groups.i,[EU],0,[I]); });
+    R("ເ"+I_+"[ິີ]"+T, function(m){ return build(m.groups.i,[EO],0); });
+    V3("ເ","[ຶື]"+T+"ອ",[EU,A]);
+    R("ເ"+I_+T+"ົ"+T+"າ", function(m){ return build(m.groups.i,[A,O],0); });
+    R("ເ"+I_+T+"າະ", function(m){ return build(m.groups.i,[EO],0); });
+    R("ເ"+I_+"ັ"+T+"ຍ", function(m){ return build(m.groups.i,[I,YA],0); });
+    R("ເ"+I_+"ັ"+T+"(?<f>"+Fc+")", function(m){ return build(m.groups.i,[E],fin(m)); });
+    R("ເ"+I_+T+"ະ", function(m){ return build(m.groups.i,[E],0); });
+    R("ເ"+I_+T+"ຍ", function(m){ return build(m.groups.i,[I,YA],0); });
+    V3("ເ",T,[E]);
+    R("ແ"+I_+T+"ະ", function(m){ return build(m.groups.i,[AE],0); });
+    R("ແ"+I_+"ັ"+T+"(?<f>"+Fc+")", function(m){ return build(m.groups.i,[AE],fin(m)); });
+    V3("ແ",T,[AE]);
+    R("ໂ"+I_+T+"ະ", function(m){ return build(m.groups.i,[O],0); });
+    V3("ໂ",T,[O]);
+    R("[ໄໃ]"+I_+T, function(m){ return build(m.groups.i,[A,I],0); });
+    R(I_+"ັ"+T+"ອ(?<f>"+Fc+")", function(m){ return build(m.groups.i,[EO],fin(m)); });
+    R(I_+"ັ"+T+"ຽ(?<f>"+Fc+")", function(m){ return build(m.groups.i,[I,A],fin(m)); });
+    R(I_+"ັ"+T+"ວ(?<f>"+Fc+")", function(m){ return build(m.groups.i,[U,A],fin(m)); });
+    R(I_+"ັ"+T+"(?<f>"+Fc+")", function(m){ return build(m.groups.i,[A],fin(m)); });
+    R(I_+"ັ"+T+"(?<o>[ຍວ])", function(m){ return build(m.groups.i,[A],0,offg(m,[A])); });
+    R(I_+"ົ"+T+"ວະ?", function(m){ return build(m.groups.i,[U,A],0); });
+    R(I_+"ົ"+T+"(?<f>"+Fc+")", function(m){ return build(m.groups.i,[O],fin(m)); });
+    R(I_+"ົ"+T+"(?<o>[ຍວ])", function(m){ return build(m.groups.i,[O],0,offg(m)); });
+    R(I_+T+"ະ", function(m){ return build(m.groups.i,[A],0); });
+    V3("",T+"າ",[A]);
+    R(I_+T+"(?:ຳ|ໍ"+T+"າ)", function(m){ return build(m.groups.i,[A],16); });
+    R(I_+T+"ໍ"+T, function(m){ return build(m.groups.i,[EO],0); });
+    V3("","[ິີ]"+T,[I]);
+    V3("","[ຶື]"+T,[EU]);
+    V3("","[ຸູ]"+T,[U]);
+    R(I_+T+"ອ(?<f>"+Fc+")", function(m){ return build(m.groups.i,[EO],fin(m)); });
+    R(I_+T+"ອ(?<o>ຍ)", function(m){ return build(m.groups.i,[EO],0,[I]); });
+    R(I_+T+"ຽ(?<f>"+Fc+")", function(m){ return build(m.groups.i,[I,A],fin(m)); });
+    R(I_+T+"ຽວ", function(m){ return build(m.groups.i,[I,A],0,[U]); });
+    R(I_+T+"ວ(?<f>"+Fc+")", function(m){ return build(m.groups.i,[U,A],fin(m)); });
+    R(I_+T+"ວຍ", function(m){ return build(m.groups.i,[U,A],0,[I]); });
+  }
+  make("(?<i>(?:ຫ[ງຍນມລວ]|ຫຼ|["+C0+"])ຼ?)");
+  make("(?<i>["+C0+"][ວຣ])");
+  var LAO = /[຀-໿]/;
+  function cands(s,p){ var out = [];
+    RULES.forEach(function(r){ r[0].lastIndex = p; var m = r[0].exec(s); if (m){ var k = r[1](m); if (k) out.push([p + m[0].length, k]); } });
+    return out; }
+  /* text -> reading; dict = Map(lao word -> reading); returns {rd, known (0..1)} */
+  function read(text, dict, maxw){
+    var out = [], segs = [], parts = String(text).split(/(\s+)/);
+    var tot = 0, ok = 0;
+    parts.forEach(function(seg){
+      if (!seg) return;
+      if (!LAO.test(seg)){ out.push(seg); return; }
+      var n = seg.length, best = new Array(n+1).fill(null); best[0] = {c:0, path:[]};
+      for (var p = 0; p < n; p++){ var b = best[p]; if (!b) continue;
+        var add = function(e,c,item){ if (e>n) return; var nc = b.c + c; if (!best[e] || nc < best[e].c) best[e] = {c:nc, path:b.path.concat([item])}; };
+        var ch = seg[p];
+        if (!LAO.test(ch) || /[໐-໙]/.test(ch)){ add(p+1, 0.2, {t:"x", s:ch}); continue; }
+        if (ch === "ໆ"){ add(p+1, 0.1, {t:"rep"}); continue; }
+        for (var e = Math.min(n, p+maxw); e > p+1; e--){ var w = seg.slice(p,e); if (dict.has(w)) add(e, 1, {t:"d", s:dict.get(w), n:e-p, w:w}); }
+        if (dict.has(ch)) add(p+1, 1, {t:"d", s:dict.get(ch), n:1, w:ch});
+        cands(seg,p).forEach(function(c){ add(c[0], 1.6, {t:"r", s:c[1], n:c[0]-p, src:seg.slice(p,c[0])}); });
+        add(p+1, 8, {t:"u", n:1});
+      }
+      var path = best[n].path, buf = "", prev = "", lastS = "", lastW = null;
+      path.forEach(function(it, k){
+        if (it.t==="x"){ buf += it.s; prev = "x"; return; }
+        if (it.t==="rep"){ if (lastS){ buf += " " + lastS; prev = "d"; segs.push(lastW); } return; }
+        if (it.t==="u"){ tot += 1; prev = "u"; segs.push(null); lastW = null; return; }
+        tot += it.n; ok += it.n;
+        if (it.t==="d"){ buf += (buf && !/\s$/.test(buf) ? " " : "") + it.s; prev = "d"; lastS = it.s; lastW = it.w; segs.push(it.w); }
+        else { var s1 = it.s;
+          buf += (prev==="r" || !buf || /\s$/.test(buf) ? "" : " ") + s1; prev = "r"; lastS = s1; lastW = null; segs.push(null); }
+      });
+      out.push(buf);
+    });
+    return {rd: out.join("").replace(/\s+([?.!,])/g,"$1").trim(), known: tot ? ok/tot : 0, segs: segs};
+  }
+  return {read: read};
+})();
+  let LOD=null,LOW=1;function lodict(){if(LOD)return LOD;LOD=new Map();for(const b of Object.values(B)){if(b.info)continue;for(const w of b.w)if(w[0]&&w[2]&&!/\s/.test(w[0])&&!LOD.has(w[0])){LOD.set(w[0],w[2]);LOW=Math.max(LOW,w[0].length)}}return LOD}
   let RDD=null;const rtok=s=>String(s||"").replace(/[,.!?¿¡;:…"“”()\[\]—–]/g," ").trim().split(/\s+/).filter(Boolean);
   function rdict(){if(RDD)return RDD;RDD=new Map();const add=(t,r)=>{if(!t||!r)return;const a=rtok(t),c=rtok(r);if(a.length!==c.length)return;a.forEach((x,i)=>{const k=fold(x);if(!RDD.has(k))RDD.set(k,c[i])})};
     for(const b of Object.values(B)){if(b.info)continue;for(const w of b.w){add(w[0],w[2]);for(const e of w[4]||[])add(e[0],e[1])}for(const d of b.dl||[])add(d[1],d[2])}return RDD}
   const RULES={sw:1,id:1,rw:1,es:1};
-  function readOf(t,code){if(code!==LANG.code)return "";const D=rdict();let known=0,n=0;
+  /* v1.80.0 (RYU 2026-12-05 "라오어 듣기 안 됨": Google has no Lao voice): 듣기 plays the app's native clips first —
+     the whole sentence if it is an app sentence, else (Lao) the app words found in it, one after another */
+  let XSQ=0;
+  function sayX(t,code){if(code!==LANG.code||!AUD||!hasTTS)return false;let ks=[];const k0=keyOf({text:String(t).trim()});
+    if(k0)ks=[k0];else if(code==="lo"){const r=LORD.read(t,lodict(),LOW),n=r.segs.length;ks=r.segs.map(w=>w&&keyOf({text:w})).filter(Boolean);if(!ks.length||ks.length<n*.5)return false}else return false;
+    try{if(P.active)stopPlay()}catch(e){}const my=++XSQ,a=aud();let i=0;
+    const go=u=>{if(my!==XSQ)return;a.src=u;const p=a.play();if(p&&p.catch)p.catch(()=>{})};
+    const next=()=>{if(my!==XSQ||i>=ks.length){a.onended=null;return}const k=ks[i++];if(ABLOB[k])go(ABLOB[k]);else blobUrl(k).then(go,next)};
+    a.onended=()=>{if(my===XSQ)setTimeout(next,ks.length>1?90:0)};a.onerror=null;next();return true}
+  function readOf(t,code){if(code!==LANG.code)return "";
+    if(code==="lo"){const r=LORD.read(t,lodict(),LOW);try{r.segs.forEach(w=>{const k=w&&keyOf({text:w});if(k)blobUrl(k).catch(()=>{})})}catch(e){}return r.known>=.6?r.rd:""}
+    const D=rdict();let known=0,n=0;
     const out=String(t).split(/(\s+|[,.!?¿¡;:…"“”()\[\]—–]+)/).map(p=>{if(!p||/^(\s+|[,.!?¿¡;:…"“”()\[\]—–]+)$/.test(p))return p;n++;const r=D.get(fold(p));if(r){known++;return r}
       if(RULES[code]&&/^[A-Za-zÀ-ÿñ'’-]+$/.test(p)){known++;return RDX.word(p,code)}return "…"}).join("");
     return n&&known/n>=.6?out:""}
   XLATE.init({a:{code:"ko",name:"한국어",tag:"KO",tts:"ko-KR"},b:{code:LANG.code,name:LANG.native||LANG.name,tag:LANG.code.toUpperCase(),tts:LANG.tts},
-    find,spk:(t,rd)=>spkBtn(t,rd),go:id=>'data-goto="'+esc(id)+'"',api:location.protocol==="https:"||window.XL_API?"/api/tr":"",voice:location.protocol==="https:"||window.XL_API?"/api/tts":"",read:readOf,log:o=>{/* v1.79.0 RYU: 번역 수 통계 */try{ST.log("tr",o.from+">"+o.to,o.n,o.via)}catch(e){}},open:()=>open(true)});
+    find,spk:(t,rd)=>spkBtn(t,rd),go:id=>'data-goto="'+esc(id)+'"',api:location.protocol==="https:"||window.XL_API?"/api/tr":"",voice:location.protocol==="https:"||window.XL_API?"/api/tts":"",read:readOf,say:sayX,log:o=>{/* v1.79.0 RYU: 번역 수 통계 */try{ST.log("tr",o.from+">"+o.to,o.n,o.via)}catch(e){}},open:()=>open(true)});
   function open(push){if(P.active)stopPlay();const was=XO;XO=true;S.q="";$("#q").value="";R.classList.add("xlon");if(!was)$("#view").innerHTML="";render();
     if(push)try{history.pushState(null,"","#"+LANG.code+"/tr")}catch(e){}
     const sh=$("#sheet");if(sh){const y=sh.getBoundingClientRect().top+scrollY-12;if(Math.abs(scrollY-y)>40)scrollTo({top:Math.max(0,y)})}
