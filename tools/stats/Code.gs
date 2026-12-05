@@ -21,7 +21,7 @@
  */
 var EVENTS = 'events', SUMMARY = 'summary';
 var HEAD = ['received', 'device time', 'device id', 'event', 'lesson', 'value 1', 'value 2', 'device', 'OS', 'app version', 'language', 'installed', 'study language'];
-var OK_EVENTS = {open: 1, lesson: 1, quiz: 1, topik: 1, play: 1, speak: 1, tr: 1};  // tr = 번역 page machine call (lesson = <tl>:ko>sw, value 1 = chars, value 2 = engine), 2026-12-05
+var OK_EVENTS = {open: 1, lesson: 1, quiz: 1, topik: 1, play: 1, speak: 1, tr: 1};  // tr = 번역 page sentence (machine result kept 3 s, since v1.81.2) (lesson = <tl>:ko>sw, value 1 = chars, value 2 = engine), 2026-12-05
 var SURVEY = 'survey', SHEAD = ['received', 'device id', 'stars', 'most helpful menu', 'recommend', 'comment', 'app version', 'device', 'OS', 'language', 'study language'];
 
 function doPost(e) {
@@ -60,12 +60,29 @@ function doPost(e) {
  *  v1.2.6 (RYU 2026-11-29): &tl=th gives only that study language's numbers (learners, graphs, top bundles, survey); without tl: all languages. */
 function doGet(e) {
   if (e && e.parameter && e.parameter.board) return json_(boardList_());
+  if (e && e.parameter && e.parameter.tr) {  // 번역 page counter (2026-12-05): every language, cached 5 minutes
+    var c0 = CacheService.getScriptCache(), h0 = c0.get('trc'), j0 = h0 || JSON.stringify(trCount_());
+    if (!h0) c0.put('trc', j0, 300);
+    return ContentService.createTextOutput(j0).setMimeType(ContentService.MimeType.JSON);
+  }
   if (!e || !e.parameter || !e.parameter.stats) return ContentService.createTextOutput('SpeakWorld stats endpoint is working.');
   var tl = /^[a-z]{2,3}$/.test(e.parameter.tl || '') ? e.parameter.tl : '';
   var cache = CacheService.getScriptCache(), key = 'stats' + (tl ? ':' + tl : ''), hit = cache.get(key);
   var json = hit || JSON.stringify(stats_(tl));
   if (!hit) cache.put(key, json, 600);
   return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
+}
+
+/** translated sentences (event tr): total and this month (Korea time), all languages */
+function trCount_() {
+  var sh = sheet_(EVENTS), n = sh.getLastRow(), mon = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM'), t = 0, m = 0;
+  if (n < 2) return {total: 0, month: 0, mon: mon};
+  sh.getRange(2, 1, n - 1, 4).getValues().forEach(function (r) {
+    if (r[3] !== 'tr') return; t++;
+    var w = r[0] instanceof Date ? r[0] : new Date(r[0]);
+    if (!isNaN(w) && Utilities.formatDate(w, 'Asia/Seoul', 'yyyy-MM') === mon) m++;
+  });
+  return {total: t, month: m, mon: mon};
 }
 
 function stats_(only) {

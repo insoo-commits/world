@@ -1,4 +1,4 @@
-/* core xlate v1.4 (RYU 2026-12-05; v1.1 server voice for 듣기, v1.2 reading of machine output, v1.3 C.log per machine call for stats, v1.4 C.say app clips first). Translation page: Korean <-> the app's other language, made in SpeakWorld first and shared with PhasaKAO and JeyCampus
+/* core xlate v1.5 (RYU 2026-12-05; v1.1 server voice for 듣기, v1.2 reading of machine output, v1.3 C.log per machine call for stats, v1.4 C.say app clips first, v1.5 count a sentence after 3 s). Translation page: Korean <-> the app's other language, made in SpeakWorld first and shared with PhasaKAO and JeyCampus
    (they copy this file unchanged; when ported, the master moves to kor-app src/core like the other core parts).
    Shows sentences the app already has (offline, native voice, link to the lesson) and a machine translation from the shared server
    (Cloudflare Pages Function /api/tr of SpeakWorld, Microsoft Translator; the key stays on the server). No app names, data or colours here:
@@ -73,6 +73,11 @@
         '<button type="button" class="xl-go" ' + C.go(r.id) + '>' + esc(r.where || r.id) + ' <i aria-hidden="true">→</i></button></div>'; }).join("");
   }
   function count(){ var c = q(".cnt"); if (c) c.textContent = st.text.length + " / " + MAX; }
+  /* v1.5 (RYU 2026-12-05: fixing a typo counted again): one count per sentence = a machine result that stays 3 s with the
+     text unchanged, once per text per visit (C.log) */
+  var logged = {}, ltmr = 0;
+  function logLater(key, t, from, to, via){ if (!C.log) return; clearTimeout(ltmr);
+    ltmr = setTimeout(function(){ if (logged[key] || st.text.trim() !== t || !root || !root.isConnected) return; logged[key] = 1; try{ C.log({from: from, to: to, n: t.length, via: via}); }catch(e){} }, 3000); }
   function run(){
     var t = st.text.trim(); st.out = null; st.err = ""; st.hits = t ? (C.find(t, src().code) || []).slice(0, 5) : [];
     drawFrom(); count();
@@ -84,7 +89,7 @@
     st.busy = true; drawOut(); var my = ++seq; var src0 = src().code, dst0 = dst().code;
     fetch(C.api, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({text: t, from: src().code, to: dst().code, back: 1})})
       .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j.status = r.status; return j; }); })
-      .then(function(j){ /* v1.3: count every machine call (quota), even a stale one */ if (j.t && C.log) try{ C.log({from: src0, to: dst0, n: t.length, via: j.via || ""}); }catch(e){}
+      .then(function(j){ /* v1.5: counted later by logLater (3 s on screen) */ if (j.t && my === seq) logLater(key, t, src0, dst0, j.via || "");
         if (my !== seq) return; st.busy = false;
         if (j.t){ st.out = cache[key] = {t: j.t, back: j.back || ""}; } else st.err = j.status === 503 ? "nokey" : "fail"; drawOut(); })
       .catch(function(){ if (my !== seq) return; st.busy = false; st.err = navigator.onLine === false ? "off" : "fail"; drawOut(); });

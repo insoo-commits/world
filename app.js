@@ -1112,8 +1112,8 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
     const top=merge(d.top,fixCode).filter(r=>B[r[0]]),areas=merge(d.areas,c=>{const f=fixCode(c);return B[f]||/^\d+-/.test(f)?f.split("-")[0]:f}).filter(r=>pname[r[0]]);
     const subName=id=>{const s=Object.values(SUBS).find(x=>x.b.includes(id));return s?s.name:""};
     const tile=(v,ko,sub)=>`<div class="sttile"><b>${v}</b><span>${ko}</span>${sub?`<small>${sub}</small>`:""}</div>`;
-    box.innerHTML=`<div class="stwrap"><div class="sttiles">${tile(fmt(t.devices),"학습자","기기 수")}${tile(fmt(t.returning),"다시 온 학습자","이틀 이상")}${tile(fmt(t.lessons),"묶음 열람")}${tile(t.perLearner==null?"–":t.perLearner,"1인당 묶음")}${tile(fmt(t.quizzes),"퀴즈 완료")}${tile(t.quizAvg==null?"–":t.quizAvg+"%","퀴즈 평균")}${tile(fmt(t.plays),"음성 재생")}${t.translations?tile(fmt(t.translations),"번역","기계 번역"):""}</div>`+
-      (d.daily&&d.daily.length?card("날마다",timeChart(d.daily),1):"")+(d.monthly&&d.monthly.length>1?card("달마다",timeChart(d.monthly),1):"")+(d.daily&&d.daily.some(r=>r[3])?card("날마다 번역 (기계 번역 횟수)",vbars(d.daily.slice(-14).map(r=>[r[0].slice(5),r[3]||0]),"#2E6BC4"),1):"")+
+    box.innerHTML=`<div class="stwrap"><div class="sttiles">${tile(fmt(t.devices),"학습자","기기 수")}${tile(fmt(t.returning),"다시 온 학습자","이틀 이상")}${tile(fmt(t.lessons),"묶음 열람")}${tile(t.perLearner==null?"–":t.perLearner,"1인당 묶음")}${tile(fmt(t.quizzes),"퀴즈 완료")}${tile(t.quizAvg==null?"–":t.quizAvg+"%","퀴즈 평균")}${tile(fmt(t.plays),"음성 재생")}${t.translations?tile(fmt(t.translations),"번역","문장 수"):""}</div>`+
+      (d.daily&&d.daily.length?card("날마다",timeChart(d.daily),1):"")+(d.monthly&&d.monthly.length>1?card("달마다",timeChart(d.monthly),1):"")+(d.daily&&d.daily.some(r=>r[3])?card("날마다 번역한 문장",vbars(d.daily.slice(-14).map(r=>[r[0].slice(5),r[3]||0]),"#2E6BC4"),1):"")+
       (top.length?card("많이 본 묶음",hbars(top.slice(0,10).map(r=>[bname(r[0]),r[1],r[0]+" · "+subName(r[0])])),1):"")+
       (areas.length?card("메뉴별 열람",hbars(areas.map(r=>[pname[r[0]],r[1]]))):"")+
       (d.devices&&d.devices.length?card("기기",donut(d.devices.map(r=>[{phone:"휴대폰",tablet:"태블릿",computer:"컴퓨터"}[r[0]]||r[0],r[1]]))):"")+
@@ -1468,7 +1468,7 @@ document.addEventListener("mouseleave",()=>set(null))})();
   function go(){fix();document.fonts&&document.fonts.ready.then(fix);addEventListener("resize",function(){clearTimeout(fix.t);fix.t=setTimeout(fix,150)})}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();
 /* core xlate BEGIN: from tools/core/xlate.js (node tools/core/xlate-embed.js); do not edit between BEGIN and END */
-/* core xlate v1.4 (RYU 2026-12-05; v1.1 server voice for 듣기, v1.2 reading of machine output, v1.3 C.log per machine call for stats, v1.4 C.say app clips first). Translation page: Korean <-> the app's other language, made in SpeakWorld first and shared with PhasaKAO and JeyCampus
+/* core xlate v1.5 (RYU 2026-12-05; v1.1 server voice for 듣기, v1.2 reading of machine output, v1.3 C.log per machine call for stats, v1.4 C.say app clips first, v1.5 count a sentence after 3 s). Translation page: Korean <-> the app's other language, made in SpeakWorld first and shared with PhasaKAO and JeyCampus
    (they copy this file unchanged; when ported, the master moves to kor-app src/core like the other core parts).
    Shows sentences the app already has (offline, native voice, link to the lesson) and a machine translation from the shared server
    (Cloudflare Pages Function /api/tr of SpeakWorld, Microsoft Translator; the key stays on the server). No app names, data or colours here:
@@ -1543,6 +1543,11 @@ document.addEventListener("mouseleave",()=>set(null))})();
         '<button type="button" class="xl-go" ' + C.go(r.id) + '>' + esc(r.where || r.id) + ' <i aria-hidden="true">→</i></button></div>'; }).join("");
   }
   function count(){ var c = q(".cnt"); if (c) c.textContent = st.text.length + " / " + MAX; }
+  /* v1.5 (RYU 2026-12-05: fixing a typo counted again): one count per sentence = a machine result that stays 3 s with the
+     text unchanged, once per text per visit (C.log) */
+  var logged = {}, ltmr = 0;
+  function logLater(key, t, from, to, via){ if (!C.log) return; clearTimeout(ltmr);
+    ltmr = setTimeout(function(){ if (logged[key] || st.text.trim() !== t || !root || !root.isConnected) return; logged[key] = 1; try{ C.log({from: from, to: to, n: t.length, via: via}); }catch(e){} }, 3000); }
   function run(){
     var t = st.text.trim(); st.out = null; st.err = ""; st.hits = t ? (C.find(t, src().code) || []).slice(0, 5) : [];
     drawFrom(); count();
@@ -1554,7 +1559,7 @@ document.addEventListener("mouseleave",()=>set(null))})();
     st.busy = true; drawOut(); var my = ++seq; var src0 = src().code, dst0 = dst().code;
     fetch(C.api, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({text: t, from: src().code, to: dst().code, back: 1})})
       .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j.status = r.status; return j; }); })
-      .then(function(j){ /* v1.3: count every machine call (quota), even a stale one */ if (j.t && C.log) try{ C.log({from: src0, to: dst0, n: t.length, via: j.via || ""}); }catch(e){}
+      .then(function(j){ /* v1.5: counted later by logLater (3 s on screen) */ if (j.t && my === seq) logLater(key, t, src0, dst0, j.via || "");
         if (my !== seq) return; st.busy = false;
         if (j.t){ st.out = cache[key] = {t: j.t, back: j.back || ""}; } else st.err = j.status === 503 ? "nokey" : "fail"; drawOut(); })
       .catch(function(){ if (my !== seq) return; st.busy = false; st.err = navigator.onLine === false ? "off" : "fail"; drawOut(); });
@@ -1953,7 +1958,13 @@ var THRD = (function(){
     const sh=$("#sheet");if(sh){const y=sh.getBoundingClientRect().top+scrollY-12;if(Math.abs(scrollY-y)>40)scrollTo({top:Math.max(0,y)})}
     if(matchMedia("(hover:hover) and (pointer:fine)").matches)setTimeout(()=>XLATE.focus(),60)}
   function close(){if(!XO)return;XO=false;R.classList.remove("xlon");try{history.replaceState(null,"","#"+LANG.code+"/"+curBun())}catch(e){}}
-  const _r=render;render=function(){if(!XO)return _r();renderTop();showSel($("#groups"),'[aria-pressed="true"]');$("#controls").hidden=true;$("#app").dataset.g=S.part;const v=$("#view");if(!v.querySelector(".xl"))XLATE.mount(v)};
+  /* v1.82.0 (RYU 2026-12-05): 총 번역 · 이번 달 번역 under the page title, from the stats sheet (?tr=1, all languages, 5 min cache) */
+  function trCount(v){if(!STATS_URL)return;const CK=LK+"trc",fmt=n=>Number(n||0).toLocaleString("en-US");
+    const put=d=>{const h=v.querySelector(".xl-head p");if(!h||!d||d.total==null)return;let e=v.querySelector(".xl-cnt");if(!e){e=document.createElement("p");e.className="xl-cnt";h.after(e)}
+      e.innerHTML=`지금까지 번역 <b>${fmt(d.total)}</b>문장 · 이번 달 <b>${fmt(d.month)}</b>문장`};
+    let old=null;try{old=JSON.parse(localStorage.getItem(CK)||"null")}catch(e){}if(old)put(old);
+    fetch(STATS_URL+"?tr=1",{cache:"no-store"}).then(r=>r.json()).then(d=>{if(d&&d.total!=null){try{localStorage.setItem(CK,JSON.stringify(d))}catch(e){}put(d)}}).catch(()=>{})}
+  const _r=render;render=function(){if(!XO)return _r();renderTop();showSel($("#groups"),'[aria-pressed="true"]');$("#controls").hidden=true;$("#app").dataset.g=S.part;const v=$("#view");if(!v.querySelector(".xl")){XLATE.mount(v);trCount(v)}};
   document.addEventListener("click",e=>{if(!XO)return;const t=e.target.closest&&e.target.closest("[data-part],[data-sub],[data-goto],[data-mode],.dkhome,#stickG .group");if(t&&!t.closest(".xl-big"))close()},true);
   document.addEventListener("input",e=>{if(XO&&e.target&&e.target.id==="q")close()},true);
   document.addEventListener("keydown",e=>{const t=e.target,tn=t&&t.tagName;if(!XO||tn==="INPUT"||tn==="TEXTAREA")return;if(e.key===","||e.key==="."||e.key==="<"||e.key===">")close();if(e.key==="Escape"){const b=document.querySelector(".xl-big");if(b)b.remove()}},true);
