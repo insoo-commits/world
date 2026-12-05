@@ -1024,3 +1024,6 @@ html body #intro#intro#intro .dl .go.ok{font-family:var(--ko,inherit)!important;
 html body #intro#intro#intro .foot>div,html body #intro#intro#intro .foot div div{font-size:var(--c-d)!important;line-height:1.55}
 html body #intro#intro#intro .foot b{font-size:var(--c-i)!important}
 html body #intro#intro#intro .igh p{font-size:var(--c-s)!important}   /* card small line = --c-s, like the language/settings cards */
+/* RYU 2026-12-05 "아이콘 크기 차이가 큼": every card icon box the same size as the settings gear box (50×56, icon 26) */
+html body #intro#intro .igi{width:50px;height:56px;border-radius:12px}
+html body #intro#intro .igi svg{width:26px;height:26px}
