@@ -987,16 +987,16 @@ function open(sel){close();if(sel.classList.contains("osel")&&!PCF.matches){var 
   if(l.scrollWidth>w+1){l.querySelectorAll("button").forEach(function(b){b.style.whiteSpace="normal"})}
   var left=pk?Math.max(m,pr.right/k-w):big?r.left:Math.min(Math.max(m,r.left),vw-m-w);l.style.left=left+"px";
   var below=vh-pb.bottom-m,above=pb.top-m,h=l.scrollHeight;
-  if(pk){l.style.top=(pb.bottom-1)+"px";l.style.maxHeight=Math.max(below+1,160)+"px";l.style.borderTopRightRadius="0"}
+  if(pk){/* v1.84.6 RYU: the list hangs just under the button, the button keeps its own look */l.style.top=(pb.bottom+6)+"px";l.style.maxHeight=Math.max(below-6,160)+"px"}
   else if(big){var bh=Math.max(below-6,160);l.style.top=(r.bottom+6)+"px";l.style.maxHeight=bh+"px"}
   else if(h<=below||below>=above){l.style.top=(r.bottom+4)+"px";l.style.maxHeight=(below-4)+"px"}
   else{var hh=Math.min(h,above-4);l.style.top=(r.top-4-hh)+"px";l.style.maxHeight=hh+"px"}
   /* v1.53.1 RYU: the 묶음 button shows above the dimmed page as an open tab joined to its list (one piece) */
-  if(pk){var tb=pk.cloneNode(true),ls=getComputedStyle(l),P=["display","flexDirection","alignItems","justifyContent","gap","paddingTop","paddingRight","paddingBottom","paddingLeft","fontSize","fontWeight","fontFamily","lineHeight","color","textAlign","whiteSpace","width","height","letterSpacing","boxSizing","borderTopLeftRadius","borderTopRightRadius"],src=[pk].concat([].slice.call(pk.querySelectorAll("*"))),dst=[tb].concat([].slice.call(tb.querySelectorAll("*")));
+  if(pk){var tb=pk.cloneNode(true),ls=getComputedStyle(l),P=["display","flexDirection","alignItems","justifyContent","gap","paddingTop","paddingRight","paddingBottom","paddingLeft","fontSize","fontWeight","fontFamily","lineHeight","color","textAlign","whiteSpace","width","height","letterSpacing","boxSizing","borderTopLeftRadius","borderTopRightRadius","borderBottomLeftRadius","borderBottomRightRadius","borderTopWidth","borderRightWidth","borderBottomWidth","borderLeftWidth","borderTopStyle","borderRightStyle","borderBottomStyle","borderLeftStyle","borderTopColor","borderRightColor","borderBottomColor","borderLeftColor","backgroundColor","boxShadow"],src=[pk].concat([].slice.call(pk.querySelectorAll("*"))),dst=[tb].concat([].slice.call(tb.querySelectorAll("*")));
     src.forEach(function(e,i){var c=getComputedStyle(e),d=dst[i];if(!d)return;P.forEach(function(q){d.style[q]=c[q]})});
-    tb.className="ddtab";tb.setAttribute("aria-hidden","true");tb.style.cssText+=";position:fixed;margin:0;z-index:62;cursor:pointer;left:"+(pr.left/k)+"px;top:"+(pr.top/k)+"px;width:"+(pr.width/k)+"px;height:"+(pr.height/k+2)+"px;background:"+ls.backgroundColor+";border:1px solid "+ls.borderTopColor+";border-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0;box-shadow:0 -4px 12px rgba(0,0,0,.12)";
+    tb.className="ddtab";tb.setAttribute("aria-hidden","true");tb.style.cssText+=";position:fixed;margin:0;z-index:62;cursor:pointer;left:"+(pr.left/k)+"px;top:"+(pr.top/k)+"px;width:"+(pr.width/k)+"px;height:"+(pr.height/k)+"px";
     tb.onclick=close;document.body.appendChild(tb);l._tab=tb;l._tt=pr.top/k;
-    if(parseFloat(tb.style.borderTopLeftRadius)>0)l.style.borderTopRightRadius="0"}
+  }
   var cur=l.querySelector('[aria-selected=true]');if(cur&&cur.offsetTop>l.clientHeight-40)l.scrollTop=cur.offsetTop-l.clientHeight/2;
   /* v2.43 RYU: the open list moves with its box when the page scrolls (phone) */
   var t0=parseFloat(l.style.top),y0=r0.top;l._follow=function(){if(!l.parentNode)return;var el=(sel.id&&document.getElementById(sel.id))||sel,nr=el.getBoundingClientRect();if(!nr.height||nr.bottom<0||nr.top>innerHeight){close();return}l.style.top=(t0+(nr.top-y0)/k)+"px";if(l._tab)l._tab.style.top=(l._tt+(nr.top-y0)/k)+"px"}}
