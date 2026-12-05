@@ -1,4 +1,4 @@
-/* core xlate v1.1 (RYU 2026-12-05; v1.1 server voice for 듣기). Translation page: Korean <-> the app's other language, made in SpeakWorld first and shared with PhasaKAO and JeyCampus
+/* core xlate v1.2 (RYU 2026-12-05; v1.1 server voice for 듣기, v1.2 reading of machine output). Translation page: Korean <-> the app's other language, made in SpeakWorld first and shared with PhasaKAO and JeyCampus
    (they copy this file unchanged; when ported, the master moves to kor-app src/core like the other core parts).
    Shows sentences the app already has (offline, native voice, link to the lesson) and a machine translation from the shared server
    (Cloudflare Pages Function /api/tr of SpeakWorld, Microsoft Translator; the key stays on the server). No app names, data or colours here:
@@ -8,6 +8,7 @@
      spk(t, rd)     -> HTML of the app's own speaker button for an app sentence (native clip)
      go(id)         -> attributes of a button that opens that lesson (e.g. data-goto="1-03-05")
      voice     address of the voice server ("/api/tts"): 듣기 plays its mp3, the device voice only if it fails
+     read(t, code)  -> Korean reading (한글 독음) of a machine translation into the study language, or "" (optional)
      api       server address ("/api/tr" or "https://speakworld.pages.dev/api/tr")
      open()    the app shows the page (its own render), then calls XLATE.mount(el)
      L         labels (Korean defaults below)
@@ -53,6 +54,7 @@
     if (!root) return; var b = dst(), o = q(".xl-o"), acts = q(".xl-acts"), lab = q(".xl-ol"), t = st.text.trim();
     var hit = !st.dir && t ? exact(t) : null;   /* typed Korean that is exactly an app sentence: show the app's own text, reading and voice */
     var res = hit ? {t: hit.t, rd: hit.rd, app: hit} : st.out;
+    if (res && !res.app && !res.rd && C.read && !st.dir) try{ res.rd = C.read(res.t, b.code) || ""; }catch(e){}   /* v1.2: Korean reading of a machine translation (app words, then spelling rules) */
     lab.textContent = b.name.toUpperCase() + (res && !res.app ? " · " + L("mt") : "");
     if (!t){ o.innerHTML = '<div class="xl-ph">' + esc(L("empty")) + '</div>'; acts.innerHTML = ""; return; }
     if (!res){ o.innerHTML = '<div class="xl-ph">' + esc(st.busy ? L("wait") : (st.err ? L(st.err) : L("empty"))) + '</div>'; acts.innerHTML = ""; return; }
