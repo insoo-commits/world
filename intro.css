@@ -833,3 +833,33 @@ html body #intro.P#intro.P .inst p,html body #intro.P#intro.P .inst li span{font
 #intro .hero.tbhost>.tband.pin.sc{background:color-mix(in srgb,var(--deep) 90%,transparent)!important;box-shadow:0 2px 12px rgba(0,0,0,.18)}   /* over the page below the photo: nearly solid, so the text under it does not show through */
 #intro .hero .tbsp{flex:none}
 #intro.P .hero .tbsp+.copy{margin-top:4px}
+
+/* v1.83.0 (RYU 2026-12-05, chose mockup B): 설치 방법 + start in one floating glass capsule pinned to the screen bottom (intro.js dock()).
+   Install = outline only (filled means "selected"); start = the one yellow. The page keeps room under its last block so nothing hides. */
+#intro .wrapin{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+#intro .dock{position:fixed;left:0;right:var(--isb,0px);bottom:0;z-index:70;pointer-events:none;display:flex;justify-content:center;padding:0 12px calc(14px + env(safe-area-inset-bottom,0px))}
+#intro .dock .dk-in{pointer-events:auto;display:flex;align-items:center;gap:6px;max-width:100%;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--sheet,#fff) 88%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 10px 30px rgba(0,0,0,.18),0 0 0 1px color-mix(in srgb,currentColor 10%,transparent)}
+#intro.dk .dock .dk-in{background:rgba(24,28,26,.86);box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.12)}
+#intro .dock .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;height:44px;min-height:0;width:auto;margin:0;border-radius:999px!important;font-weight:700;font-size:15px;line-height:1;box-shadow:none!important;text-shadow:none}
+#intro .dock .dhow{background:transparent!important;color:var(--blue);border:0!important;padding:0 14px}
+#intro.dk .dock .dhow{color:#fff}
+#intro .dock .dhow svg{width:17px;height:17px;flex:none}
+#intro .dock .dgo{background:#F2B200!important;color:#1A1400!important;border:0!important;padding:0 20px 0 6px}
+#intro .dock .dgo .bp{width:32px;height:32px;border-radius:50%;background:#1A1400;color:#F2B200;display:grid;place-items:center;padding-left:2px;box-sizing:border-box;flex:none}
+#intro .dock .dgo .bp svg{width:12px;height:12px}
+#intro.P .dock .btn{font-size:14.5px}
+#intro.P .dock .dhow{padding:0 10px}
+#intro.P .dock .dgo{padding:0 16px 0 6px}
+#intro.D .dock .btn{height:48px;font-size:16px}
+#intro.D .dock .dgo .bp{width:36px;height:36px}
+
+/* v1.83.0 (RYU 2026-12-05): hero text not all one white — title white, the one-line sub warm yellow, the lead soft white,
+   the numbers grouped in one glass box (two groups only: words, numbers) */
+#intro .hero .losub{color:#FFD45C!important;font-weight:700}
+#intro .hero .lead{opacity:1;color:rgba(255,255,255,.86)}
+#intro .hero .stats{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);border-radius:14px;padding:12px 16px!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-sizing:border-box;width:max-content;max-width:100%!important;gap:0}
+#intro .hero .stats>div{padding:0 18px!important}
+#intro .hero .stats>div:first-child{padding-left:0!important}
+#intro .hero .stats>div:last-child,#intro .hero .stats>div:has(+[hidden]){padding-right:0!important}
+#intro .hero .stats span{color:rgba(255,255,255,.68)}
+#intro .hero .stats b{color:#fff}
