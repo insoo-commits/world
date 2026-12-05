@@ -133,7 +133,7 @@ function lorder(){ const L = SWL.list.slice(), m = lrank(); if (!m) return L; co
 /* v1.48.0 RYU 2026-12-03: on PC the Korean name is followed by " · 120명" (learners, small); only when the numbers are known (online), CSS hides it on phone/pad */
 function lcnt(c){ const m = lrank(); return m && m[c] ? `<span class="lcnt"> · ${lfmt(m[c])}명</span>` : ""; }
 function langCard(n){ const L = lorder(); getLearners(true);   // fixed order = langs.js (RYU 2026-11-28); online = most learners first (RYU 2026-12-03)
-  return `<div class="lcard langs" id="ilangs"><div class="sh">${n ? `<span class="n">${n}</span>` : ""}<div><h2>배울 언어 고르기</h2><p>언어마다 진도와 설정이 따로 저장돼요.</p></div></div>
+  return `<div class="lcard langs" id="ilangs"><div class="sh">${n ? `<span class="n">${n}</span>` : ""}<span class="ph lph" aria-hidden="true">${ICON.globe}</span><div><h2>배울 언어 고르기</h2><p>진도·설정은 언어마다 따로 저장</p></div></div>
   ${L.length >= 15 ? `<input class="lq" type="search" placeholder="언어 찾기 (예: 태국어)" aria-label="언어 찾기">` : ""}
   <div class="llist${L.length > 14 ? " dense" : ""}" role="radiogroup" aria-label="배울 언어">${L.map(l => { const on = !WORLD && l.code === SWL.cur;
     return `<button type="button" class="lrow${on ? " on" : ""}" role="radio" aria-checked="${on}" data-lang="${l.code}" data-q="${esc((l.ko + " " + l.native + " " + l.code).toLowerCase())}" style="--c:${l.c};--s:${l.s}"${l.ready ? "" : " disabled"}>
@@ -144,7 +144,7 @@ function step(n, k, note){ return `<div class="sh">${n ? `<span class="n">${n}</
 function seg(name, opts, cur, cls){ return `<div class="seg${cls ? " " + cls : ""}" role="group">${opts.map(([v, l]) => `<button type="button" data-${name}="${v}" class="${String(v) === String(cur) ? "on" : ""}" aria-pressed="${String(v) === String(cur)}">${esc(l)}</button>`).join("")}</div>`; }
 function pass(withCta){
   return `<div class="pass">
-  <div class="passhead"><span class="ph"><img src="img/ele/main.webp" alt=""></span><div><div class="pt">SPEAKWORLD PASS</div><div class="pn">${esc(x.pass)}<small class="lo">${LO.pass}</small></div></div><div class="pid">KOR · <span class="lo">${esc((SWL.get(LANG.code) || {}).tile || "")}</span><br>${new Date().getFullYear()}</div></div>
+  <div class="passhead"><span class="ph pgear" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><div><div class="pn">${esc(x.pass)}<small class="lo">${LO.pass}</small></div></div><div class="pid">KOR · <span class="lo">${esc((SWL.get(LANG.code) || {}).tile || "")}</span><br>${new Date().getFullYear()}</div></div>
   <div class="scarf"></div>
   <div class="passbody">
    <div class="row"><div class="lab">${esc(x.rep)}<small>몇 번 들을지</small></div>${seg("rep", [1,2,3,4,5,0].map(n => [n, n ? n + "회" : "∞"]), rep())}</div>
@@ -156,7 +156,6 @@ function pass(withCta){
    <div class="row"><div class="lab">${esc(x.fz)}<small>읽기 편하게</small></div>${seg("fz", [[0.9, "A−"], [1, "A"], [1.15, "A+"], [1.3, "A++"]], fz())}</div>
   </div>
   ${withCta ? `<div class="passcta">${cta()}</div>` : ""}
-  <div class="passfoot">${esc(x.s1n)}</div>
  </div>`; }
 function how3(){ return `<div class="how3">${x.h3.map((h, i) => `<div class="hstep"><span class="k">${x.h3k[i]}</span><img src="img/ele/${h[2]}.webp" alt=""><b>${esc(h[0])}</b><small>${h[1].indexOf("·") < 0 ? esc(h[1]) : esc(h[1]).split("·").map((t, j, a) => `<span class="hnw">${t}${j < a.length - 1 ? "·" : ""}</span>`).join("<wbr>")}</small></div>`).join("")}</div>`; }
 function menus(){ const tile = (m, i) => `<button type="button" class="mt${i >= LEARN ? " live" : ""}" data-area="${m[0]}"><span class="g${new RegExp("[" + LANG.chars + "]").test(m[1]) ? " lo" : ""}">${esc(m[1])}</span><span class="t"><b>${esc(m[2])}</b><small>${esc(m[3])}</small></span></button>`;
