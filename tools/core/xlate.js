@@ -1,4 +1,4 @@
-/* core xlate v1.3 (RYU 2026-12-05; v1.1 server voice for 듣기, v1.2 reading of machine output, v1.3 C.log per machine call for stats). Translation page: Korean <-> the app's other language, made in SpeakWorld first and shared with PhasaKAO and JeyCampus
+/* core xlate v1.4 (RYU 2026-12-05; v1.1 server voice for 듣기, v1.2 reading of machine output, v1.3 C.log per machine call for stats, v1.4 C.say app clips first). Translation page: Korean <-> the app's other language, made in SpeakWorld first and shared with PhasaKAO and JeyCampus
    (they copy this file unchanged; when ported, the master moves to kor-app src/core like the other core parts).
    Shows sentences the app already has (offline, native voice, link to the lesson) and a machine translation from the shared server
    (Cloudflare Pages Function /api/tr of SpeakWorld, Microsoft Translator; the key stays on the server). No app names, data or colours here:
@@ -94,7 +94,8 @@
   var VA = null;
   function devVoice(t, code){ try{ var s = window.speechSynthesis; s.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = code; var v = s.getVoices().filter(function(v){ return v.lang.replace("_", "-").toLowerCase().indexOf(code.split("-")[0].toLowerCase()) === 0; })[0]; if (v) u.voice = v; s.speak(u); }catch(e){} }
   function tts(t, code){
-    var L2 = dst(); if (!C.voice){ devVoice(t, code); return; }
+    var L2 = dst(); /* v1.4: the app's own clips first (C.say returns true when it plays them) */ try{ if (C.say && C.say(t, L2.code)) return; }catch(e){}
+    if (!C.voice){ devVoice(t, code); return; }
     try{ if (VA){ VA.pause(); } VA = new Audio(C.voice + (C.voice.indexOf("?") < 0 ? "?" : "&") + "l=" + encodeURIComponent(L2.code) + "&t=" + encodeURIComponent(t)); VA.setAttribute("playsinline", "");
       var a = VA, done = false, fb = function(){ if (done) return; done = true; devVoice(t, code); };
       a.onerror = fb; var p = a.play(); if (p && p.catch) p.catch(fb); }catch(e){ devVoice(t, code); }
