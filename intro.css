@@ -950,3 +950,11 @@ html body #intro#intro :is(.pass .row .lab,.pass .rate output,.lrow .lnat){font-
 html body #intro#intro :is(.pass .seg button){font-size:var(--c-s)!important}
 html body #intro#intro :is(.pass .row .lab small,.pass .ticks span,.lrow .lnm small,.lrow .lcnt){font-size:var(--c-d)!important}
 html body #intro#intro .lrow .lnm small .lcnt{font-size:1em!important}
+/* v1.86.0 RYU 2026-12-05 (landscape): 설치 방법 title starts where the install box starts on wide screens;
+   소개 영상 = video on the left, the three photos stacked in a column on its right (same height as the video) */
+#intro.D .sec.ihd{margin-inline:max(64px,calc((100% - 1320px) / 2))}
+#intro .vrow{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:10px;width:100%;align-items:stretch}
+#intro .vrow>.ytv{max-width:none!important;width:100%;justify-self:stretch}
+#intro .vrow>.vgal{display:grid;grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px;margin:0;min-height:0}
+#intro.D .vrow>.vgal img,#intro .vrow>.vgal img{width:100%;height:100%;min-height:0;object-fit:cover;display:block;border-radius:var(--r-c)}
+#intro .vrow>.vgal{height:0;min-height:100%}

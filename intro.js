@@ -77,7 +77,9 @@ const INTRO_VIDEO = "zI0Ei-gYxDg";
 const VID = (m => m ? m[1] : "")(/(?:^|v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})(?:[?&#]|$)/.exec(INTRO_VIDEO.trim()));
 /* v1.28.0 (RYU 2026-12-02, like JeyCampus): the video is its own section near the page bottom, after the menus and before the
    install box. A picture with a play button until it is tapped; then the YouTube player takes its place right there */
-function video(cls){ return VID ? `<div class="${cls || "sec"} vsec"><div class="sh"><div><h2>소개 영상 <span class="kosub">SpeakWorld 둘러보기 · 3:20</span></h2></div></div><button type="button" class="ytv" data-yt="${VID}" aria-label="소개 영상 재생"><img src="img/intro-video.webp" alt="SpeakWorld 소개 영상" width="960" height="540" loading="lazy"><span class="ytplay" aria-hidden="true"></span><span class="ytlen">3:20 · 한국어</span></button></div>` : ""; }
+/* v1.86.0 RYU 2026-12-05: on PC (landscape) the video is on the left and the photos stand in a column on its right (side = their html) */
+function video(cls, side){ const yt = `<button type="button" class="ytv" data-yt="${VID}" aria-label="소개 영상 재생"><img src="img/intro-video.webp" alt="SpeakWorld 소개 영상" width="960" height="540" loading="lazy"><span class="ytplay" aria-hidden="true"></span><span class="ytlen">3:20 · 한국어</span></button>`;
+  return VID ? `<div class="${cls || "sec"} vsec"><div class="sh"><div><h2>소개 영상 <span class="kosub">SpeakWorld 둘러보기 · 3:20</span></h2></div></div>${side ? `<div class="vrow">${yt}${side}</div>` : yt}</div>` : (side || ""); }
 /* 제안·신청하기 (v1.4.0, RYU 2026-11-30): a public board (board.js, loaded on the first tap; posts in the SpeakWorld sheet, tab 제안) */
 const BOARD_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>';
 function heroBtns(){ return `<div class="hbtns"><button type="button" class="vbtn sbtn" data-act="board"><span class="vp">${BOARD_ICON}</span>제안·신청하기</button></div>`; }
@@ -237,8 +239,7 @@ function pc(){ return `
  <div class="band">
   <div class="hblk" style="display:grid;gap:12px;align-content:start"><h2>${esc(x.s2)} <span class="kosub lo">${LO.s2}</span></h2>${how3()}</div>
   <div><h2 style="margin-bottom:12px">${esc(x.inside)} <span class="kosub lo">${LO.inside}</span></h2>${menus()}</div>
-  <div class="gal">${PIC.gal.map(g => `<img src="${g[0]}" alt="${esc(g[1])}">`).join("")}</div>
-  ${video("bsec")}
+  ${video("bsec", `<div class="gal vgal">${PIC.gal.map(g => `<img src="${g[0]}" alt="${esc(g[1])}">`).join("")}</div>`)}
  </div>
  ${ihead()}<div class="inst"><img class="bg" loading="lazy" src="${PIC.inst}" alt="">
   <div style="display:grid;gap:14px;align-content:start">${detectChip("pc")}<h2 style="font-size:1.5em">${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.92em">${esc(x.itn)}</p>${osTabs("pc")}${steps("pc")}</div>
