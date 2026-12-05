@@ -3,7 +3,7 @@
    (tools/translate/Code.gs, LanguageApp.translate = Google Translate, about 5,000 calls a day). Its address: Cloudflare variable GAS_URL,
    or the GAS constant below. If it fails or is not set: Google Cloud (GOOGLE_KEY) > Microsoft (AZ_KEY + AZ_REGION) > Cloudflare Workers AI (binding AI).
    POST {text, from, to, back} -> {t, back, via}; 503 {err:"nokey"} when nothing is set. PhasaKAO / JeyCampus call it from their own sites (CORS below). */
-const GAS = "";   /* Apps Script web app URL (https://script.google.com/macros/s/…/exec); GAS_URL in Cloudflare wins */
+const GAS = "https://script.google.com/macros/s/AKfycbz4N0lcbqN0qloLnHzNsejA48IO987xFx6tHA-MpaZO7AEPo6YCDAVoi7S3-8SC08InCg/exec";   /* Apps Script web app URL (https://script.google.com/macros/s/…/exec); GAS_URL in Cloudflare wins */
 const MAX = 300;
 const CODE = {mn: "mn-Cyrl", zh: "zh-Hans"};   /* app language code -> Microsoft code where they differ */
 const OK = /^https:\/\/([a-z0-9-]+\.)*(speakworld|kor-app|kor-app-en|phasakao|jeycampus)[a-z0-9-]*\.pages\.dev$|^http:\/\/localhost(:\d+)?$/;
