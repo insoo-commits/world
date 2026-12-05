@@ -881,3 +881,46 @@ html body #intro.P#intro.P .inst p,html body #intro.P#intro.P .inst li span{font
 #intro.P .hero .stats b{white-space:nowrap;font-size:min(23.5px,5.9vw)!important}
 #intro.P .hero .stats span{display:block;line-height:1.25;margin-top:3px;font-size:min(14.5px,3.45vw)!important}   /* narrow phones (320–360px): numbers and labels step down with the screen so four still fit */
 @media (max-width:340px){#intro.P .hero .stats{padding:12px 10px!important}#intro.P .hero .stats>div{padding:0 5px!important}#intro.P .hero .stats>div:first-child{padding-left:0!important}#intro.P .hero .stats>div:last-child,#intro.P .hero .stats>div:has(+[hidden]){padding-right:0!important}}
+/* v1.85.0 RYU 2026-12-05: 학습 설정 — the options on the right (1회…∞, 자동/밝게/어둡게, A−…A++, scale numbers, ×1.0 / 65%) read bigger than
+   the labels on the left (반복, 배속…). Options go one step down the type scale and lose the bold, so the labels read as the heading;
+   the chosen option keeps 600. Scale numbers stay --f-cap but plain weight (their bold made 0.7 and 1.0 run together on the phone). */
+#intro .pass .seg button{font-size:var(--f-sm);font-weight:500}
+#intro .pass .seg button.on,#intro .pass .seg button[aria-pressed="true"]{font-weight:600}
+#intro .pass .rate output{font-size:var(--f-ui)}
+#intro .pass .ticks,#intro .pass .ticks span{font-weight:500}
+#intro.T .pass .seg button{font-size:var(--f-cap)}
+#intro.T .pass .rate output{font-size:var(--f-sm)}
+/* phone + iPad: the 배속/음량 slider gets the full card width under its label (label left, value right on the top line), so the scale numbers
+   never run together (0.7 and 1.0 sat on top of each other on a 375px iPhone, RYU 2026-12-05) */
+#intro:is(.P,.T) .pass .rate{display:grid;grid-template-columns:1fr auto;grid-template-areas:"lab out" "trk trk";column-gap:10px;row-gap:6px;align-items:end}
+#intro:is(.P,.T) .pass .rate .lab{grid-area:lab;flex:none}
+#intro:is(.P,.T) .pass .rate .lab small{display:inline;margin-left:.45em}
+#intro:is(.P,.T) .pass .rate output{grid-area:out;min-width:0;padding-top:0}
+#intro:is(.P,.T) .pass .rate .rtrack{grid-area:trk}
+/* v1.85.0 RYU 2026-12-05 "정보가 너무 많아서 단순화": the 배울 언어 고르기 card gets the same tinted top as 나의 학습 설정 (icon box + title +
+   one small line), SPEAKWORLD PASS line and the settings card's bottom note are gone, so both card tops are two lines. */
+#intro:not(.w) .langs>.sh{display:flex;align-items:center;gap:12px;margin:-18px -18px 6px;padding:14px 18px;background:var(--tint);color:var(--mi);border-radius:14px 14px 0 0;box-shadow:inset 0 -1px 0 var(--ml)}
+#intro.D:not(.w) .langs>.sh{margin:-14px -16px 2px;padding:14px 16px}
+#intro.P:not(.w) .langs>.sh{padding-top:10px;padding-bottom:10px}
+#intro:not(.w) .langs>.sh h2::before{display:none!important}
+#intro:not(.w) .langs>.sh h2{margin:0;font-size:var(--f-body);font-weight:600;line-height:1.35}
+#intro:not(.w) .langs>.sh p{margin:0;line-height:1.35;color:var(--mm)}
+#intro:not(.w) .langs>.sh .lph{width:50px;height:56px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--ms);border:1px solid var(--ml);color:var(--blue)}
+#intro:not(.w) .langs>.sh .lph svg{width:28px;height:28px}
+#intro.w .langs>.sh .lph{display:none}   /* world screen (no language yet): the card beside it has a plain heading, so this one stays plain too */
+#intro .passhead .pn{line-height:1.35}
+/* RYU 2026-12-05: left card = globe, right card = gear (the mascot picture in the settings top is gone) */
+#intro .passhead .ph.pgear{place-items:center;color:var(--blue)}
+#intro .passhead .ph.pgear svg{width:28px;height:28px}
+/* PC: since the start buttons moved to the bottom capsule (v1.83.0) the language card ended one row-gap (16px) above the settings card.
+   Both now run to the grid's last line, so they share the bottom edge again (RYU 2026-12-01 rule). */
+#intro.D:not(.w) .hgrid>.copy>.langs{grid-row:6/-1}
+#intro.D:not(.w) .hgrid>.passwrap>.pass{grid-row:3/-1}
+/* section titles all start on the left (소개 영상 was centred) + new 설치 방법 title above the install box */
+#intro .tsec,#intro .bsec{justify-items:start;text-align:left}
+#intro .tsec .sh,#intro .bsec .sh{justify-content:flex-start}
+#intro .bsec .ytv,#intro .tsec .ytv{justify-self:start}
+#intro .sec.ihd>.sh{margin:0}
+#intro.D .sec.ihd{margin:var(--gsec) 64px 0;padding:0}
+#intro.T .sec.ihd{margin:var(--gsec) 30px 0;padding:0}
+#intro .sec.ihd+.inst{margin-top:12px}
