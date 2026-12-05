@@ -1468,7 +1468,7 @@ document.addEventListener("mouseleave",()=>set(null))})();
   function go(){fix();document.fonts&&document.fonts.ready.then(fix);addEventListener("resize",function(){clearTimeout(fix.t);fix.t=setTimeout(fix,150)})}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();
 /* core xlate BEGIN: from tools/core/xlate.js (node tools/core/xlate-embed.js); do not edit between BEGIN and END */
-/* core xlate v1.0 (RYU 2026-12-05). Translation page: Korean <-> the app's other language, made in SpeakWorld first and shared with PhasaKAO and JeyCampus
+/* core xlate v1.1 (RYU 2026-12-05; v1.1 server voice for 듣기). Translation page: Korean <-> the app's other language, made in SpeakWorld first and shared with PhasaKAO and JeyCampus
    (they copy this file unchanged; when ported, the master moves to kor-app src/core like the other core parts).
    Shows sentences the app already has (offline, native voice, link to the lesson) and a machine translation from the shared server
    (Cloudflare Pages Function /api/tr of SpeakWorld, Microsoft Translator; the key stays on the server). No app names, data or colours here:
@@ -1477,6 +1477,7 @@ document.addEventListener("mouseleave",()=>set(null))})();
      find(q, code)  -> [{t, rd, ko, id, where}] app sentences like the text q written in language code (t = study-language text, ko = Korean)
      spk(t, rd)     -> HTML of the app's own speaker button for an app sentence (native clip)
      go(id)         -> attributes of a button that opens that lesson (e.g. data-goto="1-03-05")
+     voice     address of the voice server ("/api/tts"): 듣기 plays its mp3, the device voice only if it fails
      api       server address ("/api/tr" or "https://speakworld.pages.dev/api/tr")
      open()    the app shows the page (its own render), then calls XLATE.mount(el)
      L         labels (Korean defaults below)
@@ -1527,7 +1528,7 @@ document.addEventListener("mouseleave",()=>set(null))})();
     if (!res){ o.innerHTML = '<div class="xl-ph">' + esc(st.busy ? L("wait") : (st.err ? L(st.err) : L("empty"))) + '</div>'; acts.innerHTML = ""; return; }
     o.innerHTML = '<div class="t" lang="' + esc(b.code) + '">' + esc(res.t) + '</div>' + (res.rd ? '<div class="r">' + esc(res.rd) + '</div>' : '') +
       (res.back && !res.app ? '<div class="bk">' + esc(L("back", {a: src().name})) + ' <b>' + esc(res.back) + '</b></div>' : '');
-    var say = res.app ? C.spk(res.app.t, res.app.rd).replace(/^<button /, '<button data-xl="1" ') : (window.speechSynthesis && b.tts ? '<button type="button" class="xl-b xl-say">' + I.spk + '<span>' + esc(L("listen")) + '</span></button>' : '');
+    var say = res.app ? C.spk(res.app.t, res.app.rd).replace(/^<button /, '<button data-xl="1" ') : ((C.voice || window.speechSynthesis) && b.tts ? '<button type="button" class="xl-b xl-say">' + I.spk + '<span>' + esc(L("listen")) + '</span></button>' : '');
     if (res.app) say = '<span class="xl-appsay">' + say + '<span>' + esc(L("listen")) + '</span></span>';
     acts.innerHTML = say + '<button type="button" class="xl-b xl-cp">' + I.cp + '<span>' + esc(L("copy")) + '</span></button><button type="button" class="xl-b xl-bigb">' + I.big + '<span class="lg">' + esc(L("big")) + '</span><span class="sm">' + esc(L("bigS")) + '</span></button>';
     st.res = res;
@@ -1556,13 +1557,21 @@ document.addEventListener("mouseleave",()=>set(null))})();
       .catch(function(){ if (my !== seq) return; st.busy = false; st.err = navigator.onLine === false ? "off" : "fail"; drawOut(); });
   }
   function later(){ clearTimeout(tmr); st.text = q(".xl-in").value; count(); tmr = setTimeout(run, 450); }
-  function tts(t, code){ try{ var s = window.speechSynthesis; s.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = code; var v = s.getVoices().filter(function(v){ return v.lang.replace("_", "-").toLowerCase().indexOf(code.split("-")[0].toLowerCase()) === 0; })[0]; if (v) u.voice = v; s.speak(u); }catch(e){} }
+  /* v1.1: the server's voice first (C.voice, e.g. "/api/tts"; many devices have no Swahili/Khmer voice), then the device voice */
+  var VA = null;
+  function devVoice(t, code){ try{ var s = window.speechSynthesis; s.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = code; var v = s.getVoices().filter(function(v){ return v.lang.replace("_", "-").toLowerCase().indexOf(code.split("-")[0].toLowerCase()) === 0; })[0]; if (v) u.voice = v; s.speak(u); }catch(e){} }
+  function tts(t, code){
+    var L2 = dst(); if (!C.voice){ devVoice(t, code); return; }
+    try{ if (VA){ VA.pause(); } VA = new Audio(C.voice + (C.voice.indexOf("?") < 0 ? "?" : "&") + "l=" + encodeURIComponent(L2.code) + "&t=" + encodeURIComponent(t)); VA.setAttribute("playsinline", "");
+      var a = VA, done = false, fb = function(){ if (done) return; done = true; devVoice(t, code); };
+      a.onerror = fb; var p = a.play(); if (p && p.catch) p.catch(fb); }catch(e){ devVoice(t, code); }
+  }
   function showBig(){
     var r = st.res; if (!r) return; var d = document.createElement("div"), b = dst();
     d.className = "xl-big"; d.setAttribute("role", "dialog");
     d.innerHTML = '<div class="top"><span>' + esc(L("show", {b: b.name})) + '</span><button type="button" class="xl-b ic gh xl-bx" aria-label="' + esc(L("close")) + '">' + I.x + '</button></div>' +
       '<div class="t" lang="' + esc(b.code) + '">' + esc(r.t) + '</div>' + (r.rd ? '<div class="r">' + esc(r.rd) + '</div>' : '') + '<div class="ko">' + esc(st.text.trim()) + '</div>' +
-      '<div class="bot">' + (r.app ? '<span class="xl-appsay">' + C.spk(r.app.t, r.app.rd) + '<span>' + esc(L("listen")) + '</span></span>' : (window.speechSynthesis && b.tts ? '<button type="button" class="xl-b xl-say">' + I.spk + '<span>' + esc(L("listen")) + '</span></button>' : '')) +
+      '<div class="bot">' + (r.app ? '<span class="xl-appsay">' + C.spk(r.app.t, r.app.rd) + '<span>' + esc(L("listen")) + '</span></span>' : ((C.voice || window.speechSynthesis) && b.tts ? '<button type="button" class="xl-b xl-say">' + I.spk + '<span>' + esc(L("listen")) + '</span></button>' : '')) +
       '<button type="button" class="xl-b xl-rep">' + I.sw + '<span>' + esc(L("reply")) + '</span></button></div>';
     try{ var z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1; if (z !== 1) d.style.zoom = String(1 / z); }catch(e){}
     d.addEventListener("click", function(e){ var t = e.target.closest("button"); if (!t) return;
@@ -1623,7 +1632,7 @@ document.addEventListener("mouseleave",()=>set(null))})();
     for(const x of ix){const s=ko?x.k:x.f;let m=0;for(const g of qg)if(s.has(g))m+=w(g);if(!m)continue;const cov=m/tot;if(cov<.25)continue;r.push([cov-Math.max(0,s.size-qg.size)*.004,x])}
     r.sort((a,b)=>b[0]-a[0]);return r.slice(0,5).map(([,x])=>{const s=subOf(x.id);return{t:x.t,rd:x.rd,ko:x.ko,id:x.id,where:x.id+(s?" · "+s.name:"")}})}
   XLATE.init({a:{code:"ko",name:"한국어",tag:"KO",tts:"ko-KR"},b:{code:LANG.code,name:LANG.native||LANG.name,tag:LANG.code.toUpperCase(),tts:LANG.tts},
-    find,spk:(t,rd)=>spkBtn(t,rd),go:id=>'data-goto="'+esc(id)+'"',api:location.protocol==="https:"||window.XL_API?"/api/tr":"",open:()=>open(true)});
+    find,spk:(t,rd)=>spkBtn(t,rd),go:id=>'data-goto="'+esc(id)+'"',api:location.protocol==="https:"||window.XL_API?"/api/tr":"",voice:location.protocol==="https:"||window.XL_API?"/api/tts":"",open:()=>open(true)});
   function open(push){if(P.active)stopPlay();const was=XO;XO=true;S.q="";$("#q").value="";R.classList.add("xlon");if(!was)$("#view").innerHTML="";render();
     if(push)try{history.pushState(null,"","#"+LANG.code+"/tr")}catch(e){}
     const sh=$("#sheet");if(sh){const y=sh.getBoundingClientRect().top+scrollY-12;if(Math.abs(scrollY-y)>40)scrollTo({top:Math.max(0,y)})}
