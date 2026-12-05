@@ -232,7 +232,7 @@ window.APPCFG = {
   if (hd) hd.addEventListener("scroll", function(){ if (hd.scrollTop || hd.scrollLeft){ hd.scrollTop = 0; hd.scrollLeft = 0; } }, {passive: true});
   var q = $("stickQ"); if (q) q.addEventListener("click", function(e){ if (C.stop) e.stopPropagation(); window.scrollTo(0, 0); $("q").focus(); });
 })();
-/* core vol v1.2 (from kor-app; copy, do not edit here). Shared by PhasaKAO, JeyCampus, PhasaLAO.
+/* core vol v1.3 (from kor-app; copy, do not edit here). Shared by PhasaKAO, JeyCampus, PhasaLAO.
    Edit only this master, raise the version, then run  node tools/core-copy.js  to copy it to the other apps.
    Per-app values come from window.APPCFG (src/app-config.js, loaded first): APPCFG.vol.sub = the small second label.
    No app names, labels, keys or colours are written here (the slider colour is the app's own CSS). */
@@ -260,7 +260,7 @@ window.APPCFG = {
     try { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
       ctx = new C(); gain = ctx.createGain(); gain.gain.value = V; gain.connect(ctx.destination);
       /* v1.2: the iPhone mic, a call or Siri stops Web Audio ("interrupted"); start it again as soon as that ends */
-      ctx.onstatechange = function(){ if (ctx.state !== "running" && !document.hidden) setTimeout(wake, 300); }; } catch (e) { ctx = null; }
+      ctx.onstatechange = function(){ if (!ctx) return; if (ctx.state === "interrupted") hurt = true; if (ctx.state !== "running" && !document.hidden) setTimeout(wake, 300); }; } catch (e) { ctx = null; }
     return ctx;
   }
   function wake(){ session(); try { if (ctx && ctx.state !== "running") ctx.resume(); } catch (e) {} }
@@ -286,13 +286,33 @@ window.APPCFG = {
   /* v1.2 (RYU 2026-12-04, iPhone: after using the mic elsewhere and coming back, the app played on without sound): the mic leaves
      the phone in record mode, so on coming back the session is set again (auto, then playback) before waking the sound */
   var away = false;
-  document.addEventListener("visibilitychange", function(){ if (document.hidden){ away = true; return; }
+  /* v1.3 (RYU 2026-12-05, iPhone: a phone call came in while a lesson played; after the call no sound at all until the app was
+     closed and opened again): a call (or another app, Siri, the mic) can leave the app's audio element and Web Audio dead for good,
+     and they stay dead however often play is pressed. So after any such break (the app was hidden, Web Audio or the audio session
+     said "interrupted", or the player found its sound stopped) the next play that the learner starts with a tap gets a new audio
+     element (app side, AVOL.fresh()) and a new Web Audio context here. Only on a tap, in sight, because iPhone lets a new element
+     sound only then; playing on in the background keeps the old one. */
+  var hurt = false;
+  try { var as0 = navigator.audioSession; if (as0 && as0.addEventListener) as0.addEventListener("statechange", function(){ if (as0.state === "interrupted") hurt = true; }); } catch (e) {}
+  function renew(){
+    if (ctx){ try { ctx.onstatechange = null; ctx.close(); } catch (e) {} }
+    ctx = null; gain = null; routed = []; seen = [];
+  }
+  document.addEventListener("visibilitychange", function(){ if (document.hidden){ away = true; hurt = true; return; }
     if (away){ away = false; try { var as = navigator.audioSession; if (as){ as.type = "auto"; as.type = "playback"; } } catch (e) {} } wake(); });
   window.AVOL = {
     get: function(){ return V; },
     /* v1.2: ok() = false while the routed sound (level below 100%) is stopped by the system; wake() tries to start it again */
     ok: function(){ return !ctx || !routed.length || ctx.state === "running"; },
     wake: function(){ wake(); },
+    /* v1.3: hurt() = the player saw its sound stop; fresh() = true when the app should drop its old audio element now (a break
+       happened and this is a tap in sight); Web Audio is made again with the next routed play */
+    hurt: function(){ hurt = true; },
+    fresh: function(){
+      if (!hurt || document.hidden) return false;
+      try { var ua = navigator.userActivation; if (ua && !ua.isActive) return false; } catch (e) {}
+      hurt = false; renew(); session(); return true;
+    },
     pct: function(){ return Math.round(V * 100); },
     set: function(v){
       V = Math.max(0, Math.min(1, +v || 0));
@@ -397,7 +417,9 @@ const spkBtn=(lo,rd,label)=>`<button class="speak" data-say="${esc(lo)}" data-rd
 /* ---------- TTS ---------- */
 const AUD=window.AUDIO_INDEX||null;const hasSS="speechSynthesis" in window;const hasTTS=hasSS||!!AUD;
 function akey(t){t=rep(String(t)).replace(/\s+/g," ").trim();let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(36)}
-let AEL=null;const ABLOB={};function aud(){if(!AEL){AEL=new Audio();AEL.preload="auto";AEL.setAttribute("playsinline","")}return AEL}
+/* v1.76.0 (RYU 2026-12-05, iPhone: a call came in while a lesson played; afterwards no sound until the app was opened again): after such a
+   break the old audio element can stay dead for good, so the next sound started by a tap gets a new one (core vol v1.3 AVOL.fresh()) */
+let AEL=null;const ABLOB={};function aud(){if(AEL&&window.AVOL&&AVOL.fresh&&AVOL.fresh()){const o=AEL;AEL=null;try{o.onended=o.onerror=null;o.pause();o.removeAttribute("src");o.load()}catch(e){}try{if(hasSS)speechSynthesis.cancel()}catch(e){}}if(!AEL){AEL=new Audio();AEL.preload="auto";AEL.setAttribute("playsinline","")}return AEL}
 function unlockAud(){if(!AUD)return;const a=aud();if(a._u)return;a._u=1;try{a.src="data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAABwAAA2AAVVVVVVVVVVVVVVVVVVVxcXFxcXFxcXFxcXFxcY6Ojo6Ojo6Ojo6Ojo6Oqqqqqqqqqqqqqqqqqqqqx8fHx8fHx8fHx8fHx8fj4+Pj4+Pj4+Pj4+Pj4///////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQEIAAAAAAAAANgmVBi7QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV";const p=a.play();if(p&&p.catch)p.catch(()=>{a._u=0})}catch(e){a._u=0}}
 let REP=store.get(LK+"rep",2);/* v2.76 RYU: K = Korean voice on/off */let SAYKO=store.get(LK+"sayko",true)!==false; /* v2.16 RYU: first launch = 2회 *//* v1.3.0 RYU: 0 = ∞ */if(![0,1,2,3,4,5].includes(REP))REP=1;
 /* v1.3.0 RYU (2026-11-30): one sentence / card tapped = repeat the chosen count, then stop (∞ = until tapped again); 묶음·연속·예문·대화 재생 with ∞ = 5 times each, then the next one */
@@ -455,6 +477,8 @@ function play(items,follow,each,chain){if(!hasTTS||!items.length)return;let busy
   if(busy){showPlayer();setTimeout(()=>nextPlay(tok),300)}else nextPlay(tok)}
 /* background playback: keep one audio element busy (silent gap clips instead of timers) + lock-screen controls */
 function setPaused(v){if(!P.active)return;P.paused=!!v;
+  /* v1.76.0: ▶ 재개 after a call: a new audio element, so start the current line again on it */
+  if(!v&&AUD&&AEL){const o=AEL;if(aud()!==o){P._resume=null;const tok=++P.token;unlockAud();nextPlay(tok);try{navigator.mediaSession.playbackState="playing"}catch(e){}const b=document.getElementById("ppause");if(b)pbtn(b,"❙❙ 일시정지");return}}
   if(!v&&P._resume){const r=P._resume;P._resume=null;r()}else try{if(v)aud().pause();else{const pr=aud().play();if(pr&&pr.catch)pr.catch(()=>{})}}catch(e){}
   try{if(hasSS){if(v)speechSynthesis.pause();else speechSynthesis.resume()}}catch(e){}
   try{navigator.mediaSession.playbackState=v?"paused":"playing"}catch(e){}
@@ -465,7 +489,7 @@ function setPaused(v){if(!P.active)return;P.paused=!!v;
 {let bad=0;setInterval(()=>{if(!P.active||P.paused||P.loading||document.hidden||!AEL||!AUD){bad=0;return}
   const it=P.queue[P.i],a=AEL,stuck=a.paused&&!a.ended&&!!a.src&&!!it&&!it.noAud&&!!keyOf(it),ok=!window.AVOL||!AVOL.ok||AVOL.ok();
   if(!stuck&&ok){bad=0;return}
-  if(++bad===2){try{if(window.AVOL&&AVOL.wake)AVOL.wake()}catch(e){}if(stuck)try{const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
+  if(++bad===2){try{if(window.AVOL&&AVOL.hurt)AVOL.hurt();if(window.AVOL&&AVOL.wake)AVOL.wake()}catch(e){}if(stuck)try{const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
   else if(bad>=4){bad=0;setPaused(true)}},1000)}
 /* v4.52 (RYU 2026-11-28): player button = mark + word; phones show only the mark (same bar as PhasaKAO / JeyCampus) */
 function pbtn(b,s){const i=s.indexOf(" ");b.innerHTML='<span class="pm">'+s.slice(0,i)+'</span><span class="bt">'+s.slice(i)+'</span>';b.setAttribute("aria-label",s.slice(i+1))}
