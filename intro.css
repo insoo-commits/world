@@ -924,3 +924,29 @@ html body #intro.P#intro.P .inst p,html body #intro.P#intro.P .inst li span{font
 #intro.D .sec.ihd{margin:var(--gsec) 64px 0;padding:0}
 #intro.T .sec.ihd{margin:var(--gsec) 30px 0;padding:0}
 #intro .sec.ihd+.inst{margin-top:12px}
+/* v1.85.1 RYU 2026-12-05: the language card reads like the settings card beside it — title/small line = 나의 학습 설정's title/small line,
+   native name = the settings labels (반복, 배속…), the Korean name and learner count one step smaller than the native name */
+#intro#intro:not(.w) .langs>.sh h2{font-size:var(--f-body)}
+#intro#intro:not(.w) .langs>.sh p{font-size:var(--f-sm)}
+#intro#intro .lrow .lnat,#intro#intro.m.P .lrow .lnat{font-size:var(--f-ui)}
+#intro#intro.T .lrow .lnat{font-size:var(--f-sm)}
+#intro#intro .lrow small,#intro#intro.P .lrow small,#intro#intro .lrow .lcnt{font-size:var(--f-cap)}
+#intro#intro .lrow small .lcnt{font-size:1em}
+/* iPad: the language card uses the same unscaled steps as the settings card beside it (so both titles and rows match) */
+html.tab #intro .langs{--f-cap:calc(15px * var(--fz,1));--f-sm:calc(17px * var(--fz,1));--f-ui:calc(18px * var(--fz,1));--f-body:calc(20.5px * var(--fz,1))}
+/* phone (RYU "내용부분도 살짝 줄이는 것이 폰에서 자연스러운 크기"): native name 16, Korean name + learners 14, both card small lines 15 */
+html body #intro.P#intro.P .lrow .lnat{font-size:calc(16px * var(--fz,1))!important}
+html body #intro.P#intro.P .lrow .lnm small{font-size:calc(14px * var(--fz,1))!important;font-weight:500!important}
+html body #intro.P#intro.P .passhead .pn small,html body #intro.P#intro.P .langs>.sh p{font-size:calc(15px * var(--fz,1))!important}
+/* v1.85.1 RYU 2026-12-05 "제목·내용·세부 설명 글자표 체계": one size table for both intro cards (language + settings), all apps:
+     card title | item (native name, 반복/배속…, value) | card small line + options (one step below the item) | detail (Korean name·learners, 몇 번 들을지…, scale numbers)
+   phone 19.5 | 16 | 15 | 14     iPad 20.5 | 17 | 16 | 15     PC 20.5 | 18.5 | 17 | 15   (× the learner's text size) */
+#intro{--c-t:calc(19.5px * var(--fz,1));--c-i:calc(16px * var(--fz,1));--c-s:calc(15px * var(--fz,1));--c-d:calc(14px * var(--fz,1))}
+html.tab #intro{--c-t:calc(20.5px * var(--fz,1));--c-i:calc(17px * var(--fz,1));--c-s:calc(16px * var(--fz,1));--c-d:calc(15px * var(--fz,1))}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){#intro{--c-t:calc(20.5px * var(--fz,1) / var(--izn));--c-i:calc(18.5px * var(--fz,1) / var(--izn));--c-s:calc(17px * var(--fz,1) / var(--izn));--c-d:calc(15px * var(--fz,1) / var(--izn))}}
+html body #intro#intro:not(.w) :is(.passhead .pn,.langs>.sh h2){font-size:var(--c-t)!important}
+html body #intro#intro:not(.w) :is(.passhead .pn small,.langs>.sh p){font-size:var(--c-s)!important}
+html body #intro#intro :is(.pass .row .lab,.pass .rate output,.lrow .lnat){font-size:var(--c-i)!important}
+html body #intro#intro :is(.pass .seg button){font-size:var(--c-s)!important}
+html body #intro#intro :is(.pass .row .lab small,.pass .ticks span,.lrow .lnm small,.lrow .lcnt){font-size:var(--c-d)!important}
+html body #intro#intro .lrow .lnm small .lcnt{font-size:1em!important}
