@@ -863,3 +863,4 @@ html body #intro.P#intro.P .inst p,html body #intro.P#intro.P .inst li span{font
 #intro .hero .stats>div:last-child,#intro .hero .stats>div:has(+[hidden]){padding-right:0!important}
 #intro .hero .stats span{color:rgba(255,255,255,.68)}
 #intro .hero .stats b{color:#fff}
+#intro .wrapin>.frow:has(~.dock){padding-bottom:0!important}   /* v1.83.1 RYU 2026-12-05: the page ends just under the footer, clear of the capsule (no extra empty room) */
