@@ -12,7 +12,7 @@ const x = {   /* words the same in every language; the language's own ones (hell
  pass:"나의 학습 설정", rep:"반복", spd:"배속", vol:"음량", voice:"한국어 음성",
  theme:"화면", th:["자동","밝게","어둡게"], fz:"글자 크기", listen:"들어 보기",
  start:"시작하기", how:"설치 방법",
- s2:"공부 방법", s2n:"묶음마다 세 가지로 공부해요.", h3:[["예문보기","듣고 따라 말하기","main"],["단어공부",typeof TN !== "undefined" ? "낱말카드·성조 표시" : "낱말카드·뜻과 독음","happy"],["확인퀴즈","4지선다로 확인","think"]], h3k:["S","W","Q"],
+ s2:"공부 방법", s2n:"묶음마다 세 가지로 공부해요.", h3:[["문장연습","듣고 따라 말하기","main"],["단어카드",typeof TN !== "undefined" ? "뜻·독음·성조 표시" : "뜻과 독음 익히기","happy"],["확인퀴즈","4지선다로 확인","think"]], h3k:["S","W","Q"],
  inside:"메뉴",
  it:"SpeakWorld를 홈 화면에 설치", itn:"앱처럼 화면 가득 열리고, 음성을 저장하면 인터넷 없이도 들을 수 있어요. 앱스토어는 필요 없어요.", det:"지금 쓰는 기기",
  dlt:"내려받기", dla:"앱 설치", dlad:"홈 화면에서 바로 열어요.", inst:"설치", seehow:"방법 보기",

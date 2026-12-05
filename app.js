@@ -438,10 +438,10 @@ function utterOf(it){const u=new SpeechSynthesisUtterance();
   else if(VLO||!it.rd){u.text=rep(it.text);u.lang=LANG.tts;if(VLO)u.voice=VLO;u.rate=RATE}
   else{u.text=it.rd;u.lang="ko-KR";if(VKO)u.voice=VKO;u.rate=RATE}return u}
 function mark(id){document.querySelectorAll(".playing").forEach(e=>e.classList.remove("playing"));if(id){const el=document.getElementById(id);if(el){el.classList.add("playing");const cz=P.ctr;P.ctr=0;/* v1.44.0 RYU 2026-12-03: a playing sentence goes to about 1/3 from the top of the visible area (placeEl) */if((cz&&el.classList.contains("line"))||P.follow)placeEl(el)}}}
-/* v1.3.6 RYU: in 예문보기 a tapped sentence, or one reached with ← →, is placed by placeEl (v1.44.0: about 1/3 from the top) */
+/* v1.3.6 RYU: in 문장연습 a tapped sentence, or one reached with ← →, is placed by placeEl (v1.44.0: about 1/3 from the top) */
 /* the player bar may appear a moment after the tap, so check once more */function ctrSoon(el){requestAnimationFrame(()=>centerEl(el));setTimeout(()=>centerEl(el),400)}
 /* v1.44.0 RYU 2026-12-03: the playing item sits about 1/3 from the top of the visible area (below the pinned menu bar, above the player).
-   Word cards (단어공부): when the whole word list fits on one screen it is only kept fully in view, never moved for each word;
+   Word cards (단어카드): when the whole word list fits on one screen it is only kept fully in view, never moved for each word;
    a longer list moves only when the playing / tapped word is (partly) off screen (v1.45.1). */
 let STH=0;function centerEl(el){placeEl(el)}
 function placeEl(el){if(!el||!el.isConnected)return;const pl=document.getElementById("player"),ph=pl&&!pl.hidden?pl.getBoundingClientRect().height+16:0,H=innerHeight-ph,st=document.getElementById("stick");let T=0;if(st&&!st.hidden){T=Math.max(0,st.getBoundingClientRect().bottom);if(T)STH=T}
@@ -461,7 +461,7 @@ function syncBtn(){const on=P.active&&P._bk;document.querySelectorAll(".speak.al
 setInterval(syncBtn,300);
 function nextRow(id){if(!id)return "";const L=PARTS.flatMap(p=>p.subs.flatMap(x=>x.b)),k=L.indexOf(id);if(k<0)return "";const big=(typeof isBig==="function")&&isBig();const lab=x=>{const NL=BLAB[x]||[B[x].t,""];return `[${big?x:x.slice(-2)}] ${esc(NL[0])}`};const pv=L[(k-1+L.length)%L.length],nx=L[(k+1)%L.length];return `<div class="nextrow"><button class="nextbun prevbun" data-next="${pv}" aria-label="이전 묶음 ${esc(B[pv].t)}"><span class="nba" aria-hidden="true">←</span><span class="nbn">${lab(pv)}</span></button><button class="nextbun" data-next="${nx}" aria-label="다음 묶음 ${esc(B[nx].t)}"><span class="nba" aria-hidden="true">→</span><span class="nbn">${lab(nx)}</span></button></div>`}
 function stopPlay(){P.rel=0;P.token++;P.active=false;clearTimeout(LT);P.loading=false;P.paused=false;P.hold=null;try{holdMark(null)}catch(e){}if(P.cardKey){const k=P.cardKey;P.cardKey=null;P.lastGi=null;if(S.flipped[k]){delete S.flipped[k];try{render()}catch(e){}}}P._resume=null;try{navigator.mediaSession.playbackState="none"}catch(e){}try{if(AEL)AEL.pause()}catch(e){}try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}mark(null);showPlayer()}
-function bundleItems(id){const sec=document.getElementById("bd-"+id),items=[];if(!sec){/* 단어공부: word cards of this bundle */return [...document.querySelectorAll(".cards .card")].filter(c=>c.id.startsWith("cd-"+id+"-")).map(c=>{const b=c.querySelector(".card-foot [data-say]");return b&&{text:b.dataset.say,rd:b.dataset.rd,id:c.id}}).filter(Boolean)}
+function bundleItems(id){const sec=document.getElementById("bd-"+id),items=[];if(!sec){/* 단어카드: word cards of this bundle */return [...document.querySelectorAll(".cards .card")].filter(c=>c.id.startsWith("cd-"+id+"-")).map(c=>{const b=c.querySelector(".card-foot [data-say]");return b&&{text:b.dataset.say,rd:b.dataset.rd,id:c.id}}).filter(Boolean)}
   sec.querySelectorAll(".entry-head,.line").forEach(el=>{if(el.classList.contains("entry-head")){const b=el.querySelector("[data-sayall]");items.push({text:b.dataset.say,rd:b.dataset.rd,id:el.id,head:1})}else items.push(sayItem(el))});
   return items.filter(Boolean)}
 /* 전체 반복: after the last line of a bundle, move to the next bundle of the same 소분류 (after the last, back to the first) and keep going */
@@ -472,7 +472,7 @@ function play(items,follow,each,chain){if(!hasTTS||!items.length)return;let busy
   /* RYU v12.55: Lao → Korean once, then Lao only for the remaining repeats (words and sentences) */
   const groups=items.map(it=>{/* v2.56 RYU: 짝 문장 비교 = Lao only, left right left right … REP times per pair */if(it&&it.pair)return it.pair.map(x=>({...x}));const ko=it&&!it.ko&&koOf(it.id);if(!ko)return [{...it}];/* v1.51.0 RYU: always Lao, Korean, Lao; the last Lao (tail) is skipped while the count is 1, so a mid-play count change works */return [{...it},{text:ko,ko:1,id:it.id},{...it,tail:1}]});
   const q=[];groups.forEach((g,gi)=>{const gs=q.length,kg=g.length>1&&g[1].ko;g.forEach(x=>{x.rs=kg&&g.length===3?gs+2:gs;x.kg=kg;x.gi=gi;x.gs=gs;x.ge=gs+g.length-1;q.push(x)})});
-  /* v2.78 RYU: the Lao-only review pass after 단어공부 묶음 재생 (v2.1) is removed; K turns Korean off instead */
+  /* v2.78 RYU: the Lao-only review pass after 단어카드 묶음 재생 (v2.1) is removed; K turns Korean off instead */
   stopPlay();unlockAud();P.each=each||1;P.single=single;P.eff=eff;P.ng=groups.length;P.k=0;P.follow=!!follow;P.chain=!!chain&&!single;P.queue=q;P.i=0;P.rk=0;P.round=1;P.active=true;const tok=P.token;
   if(busy){showPlayer();setTimeout(()=>nextPlay(tok),300)}else nextPlay(tok)}
 /* background playback: keep one audio element busy (silent gap clips instead of timers) + lock-screen controls */
@@ -689,14 +689,14 @@ function renderBundle(id){
   const b=B[id],cur=id===curBun();let h=`<section class="bundle${b.lis?" lis":""}" id="bd-${id}">${cur?"":bhead(id,true)}`;
   if(b.tp.length&&!cur)h+=`<div class="box"><h4>구별 포인트</h4>${b.tp.map(t=>`<p>${laoWrap(t)}</p>`).join("")}</div>`;
   if(!cur)h+=`<div class="row" style="justify-content:flex-end;gap:8px"><button class="speak all" data-playbundle="${id}" data-chain="1" aria-label="이 묶음부터 다음 묶음으로 이어서 반복">${RPT}<span>연속 재생</span></button><button class="speak all" data-playbundle="${id}">${RPT}<span>묶음 재생</span></button></div>`;
-  /* v2.90 RYU: 듣기연습 예문보기 = text only (key words live in 단어공부 cards) */
+  /* v2.90 RYU: 듣기연습 문장연습 = text only (key words live in 단어카드 cards) */
   if(!b.lis)b.w.forEach((w,wi)=>{const [lo,hint,rd,ko,ex]=w;
     h+=`<article class="entry"><div class="entry-head" id="eh-${id}-${wi}"><span class="w tn">${toneHtml(lo)}</span><span class="ehs"><span class="r">${esc(rd)}</span><span class="m">${esc(ko)}</span>${hintPlus(hintLeft(hint,ko),lo)?`<span class="hint">${hintParts(hintPlus(hintLeft(hint,ko),lo))}</span>`:""}</span><button class="speak all" data-sayall="1" data-say="${esc(lo)}" data-rd="${esc(rd)}" aria-label="${esc(lo)} 예문 전체 듣기">${RPT}<span>단어 반복</span></button></div>
     ${ex.map((e,ei)=>lineHTML(["g","s","r"][ei]||"n",ei===2?"실생활":`예문 ${ei+1}`,e[0],e[1],e[2],`ln-${id}-${wi}-${ei}`,lo,1)).join("")}</article>`});
   if(b.pr.length)h+=`<div class="pairs"><div class="sechd"><span class="sec">짝 문장 비교</span><button class="speak all" data-playsec="1" aria-label="전체 예문 듣기">${RPT}<span>예문 반복</span></button></div>${b.pr.map((p,pi)=>`<div class="pair">${lineHTML("n",null,p[0][0],p[0][1],p[0][2],`pr-${id}-${pi}-a`,undefined,1)}<span class="vs">↔</span>${lineHTML("n",null,p[1][0],p[1][1],p[1][2],`pr-${id}-${pi}-b`,undefined,1)}</div>`).join("")}</div>`;
   if(b.dl.length){const r0=b.dl[0][0];h+=`<div class="dlg${b.lis?["lo","rd","ko"].map(k=>S.lh&&S.lh[k]?" h-"+k:"").join(""):""}"><div class="sechd"><span class="sec">${b.lis?"듣기 본문":"짧은 대화"}</span>${b.lis?`<span class="lhide">${[["lo",LANG.short||LANG.name],["rd","독음"],["ko","뜻"]].map(([k,n])=>`<button class="ghost${S.lh&&S.lh[k]?" on":""}" data-lh="${k}" aria-pressed="${!!(S.lh&&S.lh[k])}">${n} 가리기</button>`).join("")}</span>`:""}<button class="speak all" data-playsec="1" aria-label="대화 전체 듣기">${RPT}<span>${b.lis?"본문 반복":"대화 반복"}</span></button></div>${b.dl.map((d,di)=>lineHTML(b.nar||(b.lis&&!d[0])?"n":d[0]===(b.lis?(b.dl.find(x=>x[0])||[])[0]:r0)?"g":"s",b.nar||!d[0]?null:d[0],d[1],d[2],d[3],`dl-${id}-${di}`,undefined,1)).join("")}</div>`}
   if(b.sm&&b.sm[0])h+=`<div class="dlg smb"><span class="sec">한 문장에 모아 읽기</span>${lineHTML("n",null,b.sm[0],b.sm[1],b.sm[2],`sm-${id}`,undefined,1)}</div>`;
-  /* v1.2.0 RYU: 확인 문제 (book questions) at the bottom of 예문보기, answers hidden until tapped */
+  /* v1.2.0 RYU: 확인 문제 (book questions) at the bottom of 문장연습, answers hidden until tapped */
   /* v1.2.5 RYU 2026-11-30 (확인 문제 통일, same as JeyCampus·PhasaKAO): one card row per question, number dot, 정답 보기 always at the right end, answer in green beside it */
   if((b.qz||[]).length)h+=`<div class="qzb"><div class="qhd">${b.lis?"내용 확인 문제":"확인 문제"}</div>${b.qz.map((q,qi)=>qaRow(id+"-"+qi,q,qi)).join("")}</div>`;
   {const rl=relOf(id);if(rl.length){const big=isBig();h+=`<div class="box rel"><h4>관련 묶음</h4><ul>${rl.map(x=>{const L=BLAB[x]||[B[x].t,""];return `<li><button class="rjump" data-goto="${x}"><span class="rn">[${x}]</span> ${esc(L[0])}${L[1]?` <span class="lo rlo">(${esc(L[1])})</span>`:""}</button></li>`}).join("")}</ul></div>`}}
@@ -726,7 +726,7 @@ function makeQuiz(rev){
   return {qs:qs.filter(Boolean),i:0,score:0,picked:null,rev:!!rev};
 }
 function renderAutoQuiz(){
-  if(S.qkind==="rev"&&!revKeys().length)return `<p class="empty">아직 복습할 단어가 없어요. 4지선다 퀴즈에서 틀린 단어와, 단어공부 카드에서 ☆를 누른 단어가 여기에 모여요.</p>`;
+  if(S.qkind==="rev"&&!revKeys().length)return `<p class="empty">아직 복습할 단어가 없어요. 4지선다 퀴즈에서 틀린 단어와, 단어카드에서 ☆를 누른 단어가 여기에 모여요.</p>`;
   const Q=S.quiz&&!!S.quiz.rev===(S.qkind==="rev")?S.quiz:(S.quiz=makeQuiz(S.qkind==="rev"));
   if(!Q.qs.length)return `<p class="empty">문제를 만들 단어가 부족해요.</p>`;
   if(Q.i>=Q.qs.length){const r=Q.score/Q.qs.length;
@@ -755,14 +755,14 @@ function newDict(){const L=scopeB().flatMap(id=>B[id].dl.map((d,i)=>[id,i])).fil
 function dictSetup(){const D=S.dict,c=D.L[D.i];if(!c)return;const d=B[c[0]].dl[c[1]],ws=dictWords(d[1]);let o;do{o=shuffle(ws.map((w,j)=>j))}while(ws.length>1&&o.every((v,j)=>v===j));Object.assign(D,{ws,o,pick:[],done:false,ok:false})}
 function renderDict(){if(!S.dict||S.dict.key!==curBun()){newDict();S.dict.key=curBun()}const D=S.dict;
   if(!D.L.length)return `<p class="empty">받아쓰기할 문장이 없어요.</p>`;
-  if(D.i>=D.L.length)return `<div class="result"><span class="q-type">RESULT</span><span class="score">${D.score} / ${D.L.length}</span><p style="margin:0">${D.score===D.L.length?"완벽해요!":"틀린 문장은 예문보기에서 다시 들어 보세요."}</p><button class="primary" id="dreset">처음부터 다시</button></div>`;
+  if(D.i>=D.L.length)return `<div class="result"><span class="q-type">RESULT</span><span class="score">${D.score} / ${D.L.length}</span><p style="margin:0">${D.score===D.L.length?"완벽해요!":"틀린 문장은 문장연습에서 다시 들어 보세요."}</p><button class="primary" id="dreset">처음부터 다시</button></div>`;
   const c=D.L[D.i],d=B[c[0]].dl[c[1]];
   return `<div class="quiz dict"><div class="q-top"><span class="q-type">받아쓰기</span><span>${D.i+1} / ${D.L.length} · 맞힌 개수 ${D.score}</span></div>
    <p class="q-text">${spkBtn(d[1],d[2],"문장 듣기").replace('class="speak"','class="speak big"')}<span class="sub-ko">소리를 듣고 낱말을 순서대로 누르세요.</span></p>
    <div class="dans lo">${D.pick.map(j=>`<button class="dw lo" data-dback="${j}" ${D.done?"disabled":""}>${esc(D.ws[j])}</button>`).join("")||'<span class="dhint">여기에 문장이 만들어져요</span>'}</div>
    ${D.done?"":`<div class="dpool">${D.o.map(j=>D.pick.includes(j)?`<span class="dw gone lo">${esc(D.ws[j])}</span>`:`<button class="dw lo" data-dw="${j}" ${D.done?"disabled":""}>${esc(D.ws[j])}</button>`).join("")}</div>`}
    ${D.done?`<p class="feedback ${D.ok?"ok":"no"}">${D.ok?"정답이에요!":"아쉬워요. 정답은 아래 문장이에요."}</p><p class="dsol"><span class="lo">${esc(d[1])}</span><br><span class="t2">${esc(d[2])}</span> · ${esc(d[3])}</p><div class="row"><button class="primary" id="dnext">${D.i+1<D.L.length?"다음 문장":"결과 보기"}</button></div>`:`<div class="row"><button class="ghost" id="dclear">다시 놓기</button><button class="primary" id="dcheck" ${D.pick.length===D.ws.length?"":"disabled"}>확인</button></div>`}</div>`}
-/* v1.2.0 RYU 2026-11-29: the quiz tab is one quiz (no 복습·오답 노트; 확인 문제 moved under 예문보기); 듣기연습 also has 받아쓰기 */
+/* v1.2.0 RYU 2026-11-29: the quiz tab is one quiz (no 복습·오답 노트; 확인 문제 moved under 문장연습); 듣기연습 also has 받아쓰기 */
 function renderQuiz(){
   if(S.qkind!=="auto"&&!(S.qkind==="dict"&&isLis()))S.qkind="auto";
   return `${isLis()?`<div class="row"><div class="seg" role="group" aria-label="퀴즈 종류"><button data-qkind="auto" aria-pressed="${S.qkind==="auto"}">4지선다 퀴즈</button><button data-qkind="dict" aria-pressed="${S.qkind==="dict"}">받아쓰기</button></div></div>`:""}
@@ -812,13 +812,13 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   /* v2.76 RYU: K (ㅏ) = Korean voice on/off, checkbox #koChk shows it */
   if(e.key==="k"||e.key==="K"||e.key==="ㅏ"){e.preventDefault();setSayKo(!SAYKO);return}
   /* ? = shortcut list (any key or click closes it) */
-  {const h=document.getElementById("kbhelp");if(h){h.remove();e.preventDefault();return}else if(e.key==="?"){e.preventDefault();const d=document.createElement("div");d.id="kbhelp";d.style.cssText="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35)";d.innerHTML='<div style="background:var(--sheet,#fff);color:var(--ink,#222);border-radius:16px;padding:18px 22px;max-width:92vw;max-height:88vh;overflow:auto;font-size:15px;line-height:1.75;box-shadow:0 10px 40px rgba(0,0,0,.3)"><b style="font-size:17px">키보드 단축키</b><table style="border-collapse:collapse;margin-top:8px">'+[["Space","묶음 재생 시작 · 일시정지 · 재개"],["C","연속 재생"],["G","묶음 재생"],["Esc","정지"],["← →","이전 · 다음 문장"],["< >  (, .)","이전 · 다음 묶음"],["1 ~ 5, 0","반복 횟수 (0 = ∞)"],["-  =","배속 느리게 · 빠르게"],["S W Q","예문보기 · 단어공부 · 확인퀴즈"],["K","한국어 음성 켜기 · 끄기"],["?","이 목록 열기 · 닫기"]].map(r=>'<tr><td style="padding:1px 16px 1px 0;white-space:nowrap"><b>'+r[0]+'</b></td><td>'+r[1]+'</td></tr>').join("")+'</table></div>';d.addEventListener("click",()=>d.remove());document.body.appendChild(d);return}}
+  {const h=document.getElementById("kbhelp");if(h){h.remove();e.preventDefault();return}else if(e.key==="?"){e.preventDefault();const d=document.createElement("div");d.id="kbhelp";d.style.cssText="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35)";d.innerHTML='<div style="background:var(--sheet,#fff);color:var(--ink,#222);border-radius:16px;padding:18px 22px;max-width:92vw;max-height:88vh;overflow:auto;font-size:15px;line-height:1.75;box-shadow:0 10px 40px rgba(0,0,0,.3)"><b style="font-size:17px">키보드 단축키</b><table style="border-collapse:collapse;margin-top:8px">'+[["Space","묶음 재생 시작 · 일시정지 · 재개"],["C","연속 재생"],["G","묶음 재생"],["Esc","정지"],["← →","이전 · 다음 문장"],["< >  (, .)","이전 · 다음 묶음"],["1 ~ 5, 0","반복 횟수 (0 = ∞)"],["-  =","배속 느리게 · 빠르게"],["S W Q","문장연습 · 단어카드 · 확인퀴즈"],["K","한국어 음성 켜기 · 끄기"],["?","이 목록 열기 · 닫기"]].map(r=>'<tr><td style="padding:1px 16px 1px 0;white-space:nowrap"><b>'+r[0]+'</b></td><td>'+r[1]+'</td></tr>').join("")+'</table></div>';d.addEventListener("click",()=>d.remove());document.body.appendChild(d);return}}
   /* C = 연속 재생, G = 묶음 재생 (again = stop), 1-5 = 횟수, ↑/↓ = 배속 */
   {const k=e.key.toLowerCase(),ctl=document.getElementById("controls");if(ctl&&!ctl.hidden&&!S.q.trim()){
     if(k==="c"||k==="ㅊ"||k==="g"||k==="ㅎ"){const b=document.querySelector(k==="c"||k==="ㅊ"?'#bact [data-playbundle][data-chain]':'#bact [data-playbundle]:not([data-chain])');if(b){e.preventDefault();b.click()}return}
     if(/^[0-5]$/.test(e.key)){const r=document.getElementById("repSel");if(r){e.preventDefault();r.value=e.key;r.dispatchEvent(new Event("change",{bubbles:true}))}return}
     /* v2.74 RYU: speed = - and = (arrows up/down scroll the page again) */if(e.key==="-"||e.key==="_"||e.key==="="||e.key==="+"){const r=document.getElementById("rateSel");if(r){e.preventDefault();const j=Math.max(0,Math.min(r.options.length-1,r.selectedIndex+(e.key==="="||e.key==="+"?1:-1)));if(j!==r.selectedIndex){r.selectedIndex=j;r.dispatchEvent(new Event("change",{bubbles:true}))}}return}
-    /* S W Q = 예문보기 단어공부 확인퀴즈 (RYU 2026-11-30 v1.5.2: E → Q in all apps) */{const m={s:"m-dlg","ㄴ":"m-dlg",w:"m-cards","ㅈ":"m-cards",q:"m-quiz","ㅂ":"m-quiz"}[k];if(m){const b=document.getElementById(m);if(b){e.preventDefault();if(P.active)stopPlay();b.click()}return}}
+    /* S W Q = 문장연습 단어카드 확인퀴즈 (RYU 2026-11-30 v1.5.2: E → Q in all apps) */{const m={s:"m-dlg","ㄴ":"m-dlg",w:"m-cards","ㅈ":"m-cards",q:"m-quiz","ㅂ":"m-quiz"}[k];if(m){const b=document.getElementById(m);if(b){e.preventDefault();if(P.active)stopPlay();b.click()}return}}
     /* Space while nothing plays = 묶음 재생 */if((e.key===" "||e.code==="Space")&&!P.active&&tn!=="BUTTON"&&tn!=="A"){const b=document.querySelector('#bact [data-playbundle]:not([data-chain])');if(b){e.preventDefault();b.click()}return}}}
   if(!P.active)return;
   if(e.key===" "||e.code==="Space"){e.preventDefault();if(P.hold!=null)releaseHold();else setPaused(!P.paused);showPlayer();return}
@@ -842,7 +842,7 @@ document.addEventListener("click",e=>{
   if(t.id==="ppause"){if(P.hold!=null)releaseHold();else setPaused(!P.paused);return}
   if(t.dataset.part){const p=PARTS.find(p=>p.id===t.dataset.part);S.part=p.id;{const ls=S.lastSub[p.id];S.sub=(ls&&p.subs.some(x=>x.id===ls))?ls:p.subs[0].id};S.q="";$("#q").value="";S.quiz=null;S.flipped={};save();render();return}
   if(t.dataset.sub){S.sub=t.dataset.sub;S.quiz=null;S.flipped={};save();render();return}
-  if(t.dataset.next){if(P.active)stopPlay();{/* v2.55 RYU: keep 단어공부/퀴즈 mode */const md=S.mode;goto(t.dataset.next);if(md!=="dlg"){S.mode=md;save();render()}}try{const sh=document.getElementById("sheet");if(sh)sh.scrollIntoView({block:"start"})}catch(_){}return}
+  if(t.dataset.next){if(P.active)stopPlay();{/* v2.55 RYU: keep 단어카드/퀴즈 mode */const md=S.mode;goto(t.dataset.next);if(md!=="dlg"){S.mode=md;save();render()}}try{const sh=document.getElementById("sheet");if(sh)sh.scrollIntoView({block:"start"})}catch(_){}return}
   if(t.dataset.goto){goto(t.dataset.goto);return}
   if(t.dataset.mode){S.mode=t.dataset.mode;S.quiz=null;save();render();return}
   if(t.dataset.qkind){S.qkind=t.dataset.qkind;if(P.active)stopPlay();render();return}
@@ -1191,7 +1191,7 @@ const _renderBand=renderBand;renderBand=function(){_renderBand();const band=$("#
   if(bx&&!band.querySelector(".tiptog")){const n=bx.children.length;bx.insertAdjacentHTML("beforebegin",`<button class="tiptog" type="button" aria-expanded="${TIPOPEN}">팁 ${n}<i aria-hidden="true">▾</i></button>`)}};
 document.addEventListener("click",e=>{const t=e.target.closest(".tiptog");if(!t)return;e.stopPropagation();TIPOPEN=!TIPOPEN;$("#band").classList.toggle("tipopen",TIPOPEN);t.setAttribute("aria-expanded",String(TIPOPEN))},true);
 
-/* ---------- v1.7.0 RYU 2026-11-30: 묶음 머리 = 단어공부 카드 모양 (제목 띠, 다른 묶음 단추, 주어+동사+목적어 칩, 예시 칩, 그림 높이) ---------- */
+/* ---------- v1.7.0 RYU 2026-11-30: 묶음 머리 = 단어카드 모양 (제목 띠, 다른 묶음 단추, 주어+동사+목적어 칩, 예시 칩, 그림 높이) ---------- */
 {const _rb=renderBand;renderBand=function(){_rb();const bd=$("#band"),bw=bd.querySelector(".brow"),o=bd.querySelector("#bsel option:checked");
   if(bw&&o){const id=o.value;bw.classList.add("bh");bw.insertAdjacentHTML("afterbegin",`<span class="bh-no" aria-hidden="true">${esc(isBig()?id:id.split("-").pop())}</span><span class="bh-tt" aria-hidden="true"><b>${esc(o.dataset.ko)}</b>${o.dataset.lo?`<span class="lo">${esc(o.dataset.lo)}</span>`:""}</span><span class="bh-pick" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>${innerWidth>600?"다른 묶음":"묶음"}</span><i>▾</i></span>`)}
   /* 'A + B + C' (short Korean parts only) → coloured chips */
@@ -1239,7 +1239,7 @@ const _renderAutoQuiz=renderAutoQuiz;renderAutoQuiz=function(){const Q=S.quiz;
 /* 오답 노트: 복습 탭 위에 단어 목록 (틀린 단어 + ☆), 하나씩 지울 수 있음 */
 const _renderQuiz=renderQuiz;renderQuiz=function(){const html=_renderQuiz();if(S.qkind!=="rev")return html;const ks=revKeys();if(!ks.length)return html;
   const rows=ks.map(k=>{const i=k.indexOf("::"),bid=k.slice(0,i),w=B[bid].w.find(w=>w[0]===k.slice(i+2));return `<li><span class="lo">${esc(w[0])}</span><span class="r">${esc(w[2])}</span><span class="m">${esc(w[3])}</span><span class="src">${WRONG[k]?"틀림":""}${WRONG[k]&&STAR[k]?" · ":""}${STAR[k]?"★":""}</span><button type="button" class="wbgo" data-goto="${bid}" title="${esc(bname(bid))}">${bid}</button><button type="button" class="wbdel" data-wbdel="${esc(k)}" aria-label="목록에서 빼기">✕</button></li>`}).join("");
-  const nb=`<details class="wbook"${S.wbOpen?" open":""}><summary>오답 노트 · ${ks.length}단어</summary><ul>${rows}</ul><p class="wbhint">퀴즈에서 틀린 단어와 단어공부에서 ☆를 누른 단어예요. 복습 퀴즈에서 맞히면 목록에서 뺄지 남길지 고를 수 있어요.</p></details>`;
+  const nb=`<details class="wbook"${S.wbOpen?" open":""}><summary>오답 노트 · ${ks.length}단어</summary><ul>${rows}</ul><p class="wbhint">퀴즈에서 틀린 단어와 단어카드에서 ☆를 누른 단어예요. 복습 퀴즈에서 맞히면 목록에서 뺄지 남길지 고를 수 있어요.</p></details>`;
   const j=html.indexOf('<div class="quiz');return j<0?nb+html:html.slice(0,j)+nb+html.slice(j)};
 document.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("wbook"))S.wbOpen=e.target.open},true);
 document.addEventListener("click",e=>{const t=e.target.closest("[data-wbdel]");if(!t)return;e.stopPropagation();const k=t.dataset.wbdel;delete WRONG[k];delete STAR[k];store.set(LK+"wrong",WRONG);store.set(LK+"star",STAR);S.quiz=null;render()},true);
@@ -1317,7 +1317,7 @@ const _render40=render;render=function(){_render40();if(!S.q.trim()){const b=cur
 
 /* ===== v4.6 RYU 2026-11-26: 도움말 쪽 디자인 = 영역별 카드 묶음 + 화면 캡처 (KoJey 방식, img/help, tools/help_shots.js) ===== */
 const HELPSHOTS={"처음 시작하기":[["menu","① 대분류 ② 소분류"],["band","③ 묶음 이름 칸 ④ 팁 버튼(폰)"]],
- "예문보기·단어공부·확인퀴즈":[["dlg","예문보기"],["cards","단어공부 카드"],["quizres","퀴즈 결과"]],
+ "문장연습·단어카드·확인퀴즈":[["dlg","문장연습"],["cards","단어카드"],["quizres","퀴즈 결과"]],
  "재생 방법":[["controls","공부 화면 고르기와 재생 버튼"]],
  "내 학습과 화면 설정":[["mine","내 학습 카드"],["prefs","화면·글자 크기 (맨 아래)"]]};
 function helpDeco(art,bid){if(!art||art.dataset.deco)return;art.dataset.deco="1";art.classList.add("hdeco");
