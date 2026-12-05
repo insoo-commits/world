@@ -857,7 +857,7 @@ html body #intro.P#intro.P .inst p,html body #intro.P#intro.P .inst li span{font
    the numbers grouped in one glass box (two groups only: words, numbers) */
 #intro .hero .losub{color:#FFD45C!important;font-weight:700}
 #intro .hero .lead{opacity:1;color:rgba(255,255,255,.86)}
-#intro .hero .stats{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);border-radius:14px;padding:12px 16px!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-sizing:border-box;width:max-content;max-width:100%!important;gap:0}
+#intro .hero .stats{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);border-radius:14px;padding:12px 16px!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-sizing:border-box;width:max-content!important;max-width:100%!important;gap:0}
 #intro .hero .stats>div{padding:0 18px!important}
 #intro .hero .stats>div:first-child{padding-left:0!important}
 #intro .hero .stats>div:last-child,#intro .hero .stats>div:has(+[hidden]){padding-right:0!important}
