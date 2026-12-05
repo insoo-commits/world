@@ -1027,3 +1027,7 @@ html body #intro#intro#intro .igh p{font-size:var(--c-s)!important}   /* card sm
 /* RYU 2026-12-05 "아이콘 크기 차이가 큼": every card icon box the same size as the settings gear box (50×56, icon 26) */
 html body #intro#intro .igi{width:50px;height:56px;border-radius:12px}
 html body #intro#intro .igi svg{width:26px;height:26px}
+/* v1.89.0 RYU 2026-12-06 "폰에서는 앞의 인사 어순 등 구분이 중복되므로 버튼 모양 삭제": phone menu tiles drop the left badge box
+   (인사, ກຂ, 어순 …) — the title already says it. PC/iPad keep it. */
+html body #intro.P#intro.P .menus .mt .g{display:none}
+html body #intro.P#intro.P .menus .mt{padding:9px 12px}
