@@ -1468,7 +1468,7 @@ document.addEventListener("mouseleave",()=>set(null))})();
   function go(){fix();document.fonts&&document.fonts.ready.then(fix);addEventListener("resize",function(){clearTimeout(fix.t);fix.t=setTimeout(fix,150)})}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();
 /* core xlate BEGIN: from tools/core/xlate.js (node tools/core/xlate-embed.js); do not edit between BEGIN and END */
-/* core xlate v1.1 (RYU 2026-12-05; v1.1 server voice for 듣기). Translation page: Korean <-> the app's other language, made in SpeakWorld first and shared with PhasaKAO and JeyCampus
+/* core xlate v1.2 (RYU 2026-12-05; v1.1 server voice for 듣기, v1.2 reading of machine output). Translation page: Korean <-> the app's other language, made in SpeakWorld first and shared with PhasaKAO and JeyCampus
    (they copy this file unchanged; when ported, the master moves to kor-app src/core like the other core parts).
    Shows sentences the app already has (offline, native voice, link to the lesson) and a machine translation from the shared server
    (Cloudflare Pages Function /api/tr of SpeakWorld, Microsoft Translator; the key stays on the server). No app names, data or colours here:
@@ -1478,6 +1478,7 @@ document.addEventListener("mouseleave",()=>set(null))})();
      spk(t, rd)     -> HTML of the app's own speaker button for an app sentence (native clip)
      go(id)         -> attributes of a button that opens that lesson (e.g. data-goto="1-03-05")
      voice     address of the voice server ("/api/tts"): 듣기 plays its mp3, the device voice only if it fails
+     read(t, code)  -> Korean reading (한글 독음) of a machine translation into the study language, or "" (optional)
      api       server address ("/api/tr" or "https://speakworld.pages.dev/api/tr")
      open()    the app shows the page (its own render), then calls XLATE.mount(el)
      L         labels (Korean defaults below)
@@ -1523,6 +1524,7 @@ document.addEventListener("mouseleave",()=>set(null))})();
     if (!root) return; var b = dst(), o = q(".xl-o"), acts = q(".xl-acts"), lab = q(".xl-ol"), t = st.text.trim();
     var hit = !st.dir && t ? exact(t) : null;   /* typed Korean that is exactly an app sentence: show the app's own text, reading and voice */
     var res = hit ? {t: hit.t, rd: hit.rd, app: hit} : st.out;
+    if (res && !res.app && !res.rd && C.read && !st.dir) try{ res.rd = C.read(res.t, b.code) || ""; }catch(e){}   /* v1.2: Korean reading of a machine translation (app words, then spelling rules) */
     lab.textContent = b.name.toUpperCase() + (res && !res.app ? " · " + L("mt") : "");
     if (!t){ o.innerHTML = '<div class="xl-ph">' + esc(L("empty")) + '</div>'; acts.innerHTML = ""; return; }
     if (!res){ o.innerHTML = '<div class="xl-ph">' + esc(st.busy ? L("wait") : (st.err ? L(st.err) : L("empty"))) + '</div>'; acts.innerHTML = ""; return; }
@@ -1631,8 +1633,67 @@ document.addEventListener("mouseleave",()=>set(null))})();
     const w=g=>Math.log(1+N/(1+(df.get(g)||0)));let tot=0;for(const g of qg)tot+=w(g);const r=[];
     for(const x of ix){const s=ko?x.k:x.f;let m=0;for(const g of qg)if(s.has(g))m+=w(g);if(!m)continue;const cov=m/tot;if(cov<.25)continue;r.push([cov-Math.max(0,s.size-qg.size)*.004,x])}
     r.sort((a,b)=>b[0]-a[0]);return r.slice(0,5).map(([,x])=>{const s=subOf(x.id);return{t:x.t,rd:x.rd,ko:x.ko,id:x.id,where:x.id+(s?" · "+s.name:"")}})}
+  /* v1.78.0 (RYU 2026-12-05 "외국어를 글자 그대로 한국독음"): reading of a machine translation. Words the app knows keep the app's own reading
+     (word and example lines whose word counts match); other words: spelling rules for languages read as written (sw id rw es), else none */
+  const RDX=(function(){
+/* Latin letters -> Hangul reading for languages read as written (sw, id, rw, es). Words the app knows use the app's own reading instead. */
+const CHO={g:0,kk:1,n:2,d:3,tt:4,r:5,m:6,b:7,pp:8,s:9,ss:10,"":11,j:12,jj:13,ch:14,k:15,t:16,p:17,h:18};
+const JUNG={a:0,ya:2,e:5,ye:7,o:8,wa:9,we:15,yo:12,u:13,wo:14,wi:16,yu:17,eu:18,i:20,wae:10};
+const JONG={"":0,k:1,n:4,t:7,l:8,m:16,p:17,s:19,ng:21};
+const syl=(c,v,f)=>String.fromCharCode(0xAC00+(CHO[c]*21+JUNG[v])*28+JONG[f||""]);
+const TENSE={sw:1,id:1,rw:1,es:1};
+const CONS=(code)=>{const t=TENSE[code];const m={b:"b",c:t?"kk":"k",d:"d",f:"p",g:"g",h:"h",j:"j",k:t?"kk":"k",l:"r",m:"m",n:"n",p:t?"pp":"p",q:"k",r:"r",s:t?"ss":"s",t:t?"tt":"t",v:"b",x:"s",z:"j",
+  ch:"ch",sh:"s",th:"ss",dh:"d",gh:"g",kh:"h",ny:"n",ph:"p",ll:"",w:"",y:""};
+  if(code==="id"||code==="rw")m.c="ch";if(code==="es"){m.j="h";m.h="";m.z="ss";m.ll=""}if(code==="id")m.c="jj";return m};
+const V=/[aeiou]/;
+function word(w,code){
+  const X=CONS(code);w=w.toLowerCase().replace(/['’]/g,"").normalize("NFD").replace(/[̀-ͯ]/g,m=>m==="̃"?m:"").normalize("NFC").replace(/ñ/g,"ny");
+  if(code==="id")w=w.replace(/h$/,"").replace(/h(?=[^aeiou])/g,"");
+  if(code==="es")w=w.replace(/y$/,"i");
+  if(code==="es"){w=w.replace(/qu(?=[ei])/g,"k").replace(/gu(?=[ei])/g,"g").replace(/c(?=[ei])/g,"s").replace(/g(?=[ei])/g,"h").replace(/ll/g,"y")}
+  const S=[];let i=0;const last=()=>S[S.length-1];const open=()=>last()&&!last().f;
+  const coda=f=>{if(open())last().f=f;else S.push({c:"",v:"eu",f})};
+  while(i<w.length){
+    let c="";for(const k of ["ch","sh","th","dh","gh","kh","ny","ng","ph"])if(w.startsWith(k,i)){c=k;break}
+    if(!c&&!V.test(w[i]))c=w[i];i+=c.length;
+    const nx=w[i]||"";
+    if(c==="ng"){ coda("ng"); if(!V.test(nx))continue; c=(code==="id")?"":"g"; }
+    if(c==="g"&&S.length&&last().f==="ng"&&V.test(nx)){} 
+    if((c==="m"||c==="n")&&nx&&!V.test(nx)&&nx!=="y"&&!(c==="m"&&nx==="w")&&!(c==="n"&&nx==="y")){coda(c);continue}
+    let gl="";if(nx==="w"&&V.test(w[i+1]||"")&&c&&c!=="w"){gl="w";i++}else if(nx==="y"&&V.test(w[i+1]||"")&&c&&c!=="y"){gl="y";i++}
+    if(c==="w")gl="w";if(c==="y")gl="y";if(c==="sh"||c==="ny")gl=gl||"y";
+    let cho=c?(X[c]!==undefined?X[c]:""):"";
+    if(c==="l"){ if(open()&&last().v!=="eu")last().f="l"; cho="r"; }
+    if(c==="l"&&S.length===0)cho="r";
+    if(V.test(w[i]||"")){
+      const v=w[i++];let jv={a:"a",e:"e",i:"i",o:"o",u:"u"}[v];
+      if(gl==="w")jv={a:"wa",e:"we",i:"wi",o:"wo",u:"u"}[v];
+      if(gl==="y")jv={a:"ya",e:"ye",i:"i",o:"yo",u:"yu"}[v];
+      if(c==="sh"&&v==="i"){jv="wi"}
+      if(cho==="ch"&&jv[0]==="y")jv=jv.slice(1)||"i";
+      S.push({c:cho in CHO?cho:"",v:jv,f:""});
+    }else if(c&&c!=="w"&&c!=="y"){
+      const cm={m:"m",n:"n",l:"l",k:"k",p:"p",t:code==="id"?"t":"",d:code==="es"?"t":""}[c];
+      if(cm&&open()&&(code==="es"||code==="id"||!nx))last().f=cm;
+      else if(c==="r"&&code==="es"&&!nx){S.push({c:"r",v:"eu",f:""})}
+      else S.push({c:cho in CHO?cho:"",v:c==="sh"||c==="ch"?"i":"eu",f:""});
+    }
+  }
+  return S.map(x=>syl(x.c,x.v||"eu",x.f)).join("");
+}
+
+
+    return {word};})();
+  let RDD=null;const rtok=s=>String(s||"").replace(/[,.!?¿¡;:…"“”()\[\]—–]/g," ").trim().split(/\s+/).filter(Boolean);
+  function rdict(){if(RDD)return RDD;RDD=new Map();const add=(t,r)=>{if(!t||!r)return;const a=rtok(t),c=rtok(r);if(a.length!==c.length)return;a.forEach((x,i)=>{const k=fold(x);if(!RDD.has(k))RDD.set(k,c[i])})};
+    for(const b of Object.values(B)){if(b.info)continue;for(const w of b.w){add(w[0],w[2]);for(const e of w[4]||[])add(e[0],e[1])}for(const d of b.dl||[])add(d[1],d[2])}return RDD}
+  const RULES={sw:1,id:1,rw:1,es:1};
+  function readOf(t,code){if(code!==LANG.code)return "";const D=rdict();let known=0,n=0;
+    const out=String(t).split(/(\s+|[,.!?¿¡;:…"“”()\[\]—–]+)/).map(p=>{if(!p||/^(\s+|[,.!?¿¡;:…"“”()\[\]—–]+)$/.test(p))return p;n++;const r=D.get(fold(p));if(r){known++;return r}
+      if(RULES[code]&&/^[A-Za-zÀ-ÿñ'’-]+$/.test(p)){known++;return RDX.word(p,code)}return "…"}).join("");
+    return n&&known/n>=.6?out:""}
   XLATE.init({a:{code:"ko",name:"한국어",tag:"KO",tts:"ko-KR"},b:{code:LANG.code,name:LANG.native||LANG.name,tag:LANG.code.toUpperCase(),tts:LANG.tts},
-    find,spk:(t,rd)=>spkBtn(t,rd),go:id=>'data-goto="'+esc(id)+'"',api:location.protocol==="https:"||window.XL_API?"/api/tr":"",voice:location.protocol==="https:"||window.XL_API?"/api/tts":"",open:()=>open(true)});
+    find,spk:(t,rd)=>spkBtn(t,rd),go:id=>'data-goto="'+esc(id)+'"',api:location.protocol==="https:"||window.XL_API?"/api/tr":"",voice:location.protocol==="https:"||window.XL_API?"/api/tts":"",read:readOf,open:()=>open(true)});
   function open(push){if(P.active)stopPlay();const was=XO;XO=true;S.q="";$("#q").value="";R.classList.add("xlon");if(!was)$("#view").innerHTML="";render();
     if(push)try{history.pushState(null,"","#"+LANG.code+"/tr")}catch(e){}
     const sh=$("#sheet");if(sh){const y=sh.getBoundingClientRect().top+scrollY-12;if(Math.abs(scrollY-y)>40)scrollTo({top:Math.max(0,y)})}
