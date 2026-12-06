@@ -1107,7 +1107,7 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
     const step=Math.ceil(n/Math.max(3,Math.floor(CW/70)));rows.forEach((r,i)=>{const x=L+i*bw;const rw=Math.max(1,Math.min(44,bw*.7));k.push(sv("rect",{x:x+(bw-rw)/2,y:y(r[1],mA),width:rw,height:Math.max(0,H-Bm-y(r[1],mA)),rx:2,style:"fill:"+PAL[0]}));if(i%step===0||i===n-1)k.push(sv("text",{x:x+bw/2,y:H-8,class:"stax","text-anchor":"middle"},r[0].length>7?r[0].slice(5):r[0]))});
     if(rows.length>1)k.push(sv("polyline",{points:rows.map((r,i)=>(L+i*bw+bw/2)+","+y(r[2],mB)).join(" "),class:"stline"}));
     return svg(W,H,k)+`<div class="stleg"><span class="sw" style="background:${PAL[0]}"></span>학습자 <span class="sw ln"></span>열어 본 묶음 (오른쪽 기준, 최대 ${fmt(mB)})</div>`}
-  const hbars=rows=>{const m=Math.max(1,...rows.map(r=>r[1]));return `<div class="sthb">${rows.map((r,i)=>`<div class="sthr"><div class="sthl">${esc(r[0])}${r[2]?`<small>${esc(r[2])}</small>`:""}</div><div class="stht"><i style="width:${(100*r[1]/m).toFixed(1)}%;background:${PAL[i%PAL.length]}"></i></div><b>${fmt(r[1])}</b></div>`).join("")}</div>`};
+  const hbars=rows=>{const m=Math.max(1,...rows.map(r=>r[1]));return `<div class="sthb">${rows.map((r,i)=>`<div class="sthr"><div class="sthl">${esc(r[0])}${r[2]?`<small>${esc(r[2])}</small>`:""}</div><div class="stht"><i style="width:${(100*r[1]/m).toFixed(1)}%;background:${r[3]||PAL[i%PAL.length]}"></i></div><b>${fmt(r[1])}</b></div>`).join("")}</div>`};
   function donut(rows,unit){const tot=rows.reduce((t,r)=>t+r[1],0)||1,Rr=70,C=2*Math.PI*Rr,k=[];let off=0;
     rows.forEach((r,i)=>{const len=C*r[1]/tot;k.push(sv("circle",{cx:100,cy:100,r:Rr,class:"stdn",style:"stroke:"+PAL[i%PAL.length],"stroke-dasharray":len+" "+(C-len),"stroke-dashoffset":-off,transform:"rotate(-90 100 100)"}));off+=len});
     k.push(sv("text",{x:100,y:100,class:"stdc","text-anchor":"middle"},fmt(tot)),sv("text",{x:100,y:122,class:"stax","text-anchor":"middle"},unit||"명"));
@@ -1125,19 +1125,29 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
     const subName=id=>{const s=Object.values(SUBS).find(x=>x.b.includes(id));return s?s.name:""};
     const tile=(v,ko,sub)=>`<div class="sttile"><b>${v}</b><span>${ko}</span>${sub?`<small>${sub}</small>`:""}</div>`;
     box.innerHTML=`<div class="stwrap"><div class="sttiles">${tile(fmt(t.devices),"학습자","기기 수")}${tile(fmt(t.returning),"다시 온 학습자","이틀 이상")}${tile(fmt(t.lessons),"묶음 열람")}${tile(t.perLearner==null?"–":t.perLearner,"1인당 묶음")}${tile(fmt(t.quizzes),"퀴즈 완료")}${tile(t.quizAvg==null?"–":t.quizAvg+"%","퀴즈 평균")}${tile(fmt(t.plays),"음성 재생")}${t.translations?tile(fmt(t.translations),"번역","문장 수"):""}</div>`+
+      (!d.tl&&d.langs&&d.langs.length?card("언어별 학습자",hbars(d.langs.slice().sort((a,b)=>b[1]-a[1]).map(r=>{const l=window.SWL&&SWL.get(r[0]);return [l?l.ko:r[0],r[1],"묶음 열람 "+fmt(r[2]),l&&l.c]})),1):"")+
       (d.daily&&d.daily.length?card("날마다",timeChart(d.daily),1):"")+(d.monthly&&d.monthly.length>1?card("달마다",timeChart(d.monthly),1):"")+(d.daily&&d.daily.some(r=>r[3])?card("날마다 번역한 문장",vbars(d.daily.slice(-14).map(r=>[r[0].slice(5),r[3]||0]),"#2E6BC4"),1):"")+
-      (top.length?card("많이 본 묶음",hbars(top.slice(0,10).map(r=>[bname(r[0]),r[1],r[0]+" · "+subName(r[0])])),1):"")+
-      (areas.length?card("메뉴별 열람",hbars(areas.map(r=>[pname[r[0]],r[1]]))):"")+
+      (d.tl&&top.length?card("많이 본 묶음",hbars(top.slice(0,10).map(r=>[bname(r[0]),r[1],r[0]+" · "+subName(r[0])])),1):"")+
+      (d.tl&&areas.length?card("메뉴별 열람",hbars(areas.map(r=>[pname[r[0]],r[1]]))):"")+
       (d.devices&&d.devices.length?card("기기",donut(d.devices.map(r=>[{phone:"휴대폰",tablet:"태블릿",computer:"컴퓨터"}[r[0]]||r[0],r[1]]))):"")+
       (d.os&&d.os.length?card("운영체제",hbars(d.os)):"")+
       (d.survey&&d.survey.n?card("만족도 설문",`<div class="sttiles">${tile(fmt(d.survey.n),"응답")}${tile(d.survey.avg==null?"–":d.survey.avg+" ★","평균 별점")}${tile(d.survey.recPct==null?"–":d.survey.recPct+"%","추천 의향")}</div>`+vbars(["1★","2★","3★","4★","5★"].map((l,i)=>[l,(d.survey.dist||[])[i]||0]),"#C0801F")):"")+
       (d.quizHist&&d.quizHist.some(Boolean)?card("퀴즈 점수 분포",vbars(["0–19%","20–39%","40–59%","60–79%","80–100%"].map((l,i)=>[l,d.quizHist[i]||0]),"#1E7F4F")):"")+
       (d.hours&&d.hours.some(Boolean)?card("공부하는 시간 (한국 시간)",vbars(d.hours.map((v,i)=>[String(i),v]),"#0F8A8A"),1):"")+
       `<p class="stnote">${d.updated?"업데이트 "+esc(d.updated):""}${d.first?" · "+esc(d.first)+"부터":""}. ${d.tl===LANG.code?esc(LANG.name)+"를 공부한 기기만 센 합계예요":"모든 언어를 합친 합계예요"}. 이름 없이 모아요. 기기 번호나 한 사람의 점수는 보여 주지 않아요. 2026-11-28부터 묶음 열람은 10초 넘게 본 묶음만 셉니다(그 전보다 적게 나와요).</p></div>`}
-  function page(box){requestAnimationFrame(()=>{let old=null;try{old=JSON.parse(localStorage.getItem(CK)||"null")}catch(e){}/* v1.3.1 RYU: a copy saved before v1.2.6 holds all languages: not shown */if(old&&old.tl!==LANG.code)old=null;
-    if(window.__STATS_DEMO){draw(box,window.__STATS_DEMO);return}
+  /* v1.92.0 RYU 2026-12-06 (A안 알약 스위치): 위쪽 단추로 "이 언어만 / 모든 언어" 골라 보기 (Code.gs: &tl= 이 언어, 없으면 모든 언어). 고른 쪽은 기기에 저장 */
+  let MODE="one";try{MODE=localStorage.getItem(CK+"-m")==="all"?"all":"one"}catch(e){}
+  const ckOf=m=>m==="all"?CK+"-all":CK,cached=m=>{let o=null;try{o=JSON.parse(localStorage.getItem(ckOf(m))||"null")}catch(e){}/* v1.3.1: a copy saved before v1.2.6 holds all languages */if(o&&(m==="all"?o.tl:o.tl!==LANG.code))o=null;return o};
+  const LC=()=>(window.SWL&&SWL.get(LANG.code)||{}).c||"var(--accent)";
+  function sw(box){let w=document.getElementById("stsw");if(!w){w=document.createElement("div");w.id="stsw";box.parentNode.insertBefore(w,box);w.addEventListener("click",e=>{const b=e.target.closest("[data-stm]");if(!b||b.dataset.stm===MODE)return;MODE=b.dataset.stm;try{localStorage.setItem(CK+"-m",MODE)}catch(_){}load(box)})}
+    const on=m=>MODE===m?" on":"",ap=m=>` aria-pressed="${MODE===m}"`;
+    w.className="stsw";w.setAttribute("role","group");w.setAttribute("aria-label","통계 범위");w.style.setProperty("--lc",LC());
+    w.innerHTML=`<button type="button" data-stm="one" class="stb${on("one")}"${ap("one")}><i class="stdot"></i>${esc(LANG.name)}</button><button type="button" data-stm="all" class="stb${on("all")}"${ap("all")}>🌐 모든 언어</button>`}
+  function load(box){const m=MODE,old=cached(m);sw(box);
+    if(window.__STATS_DEMO){draw(box,window.__STATS_DEMO[m]);return}
     if(old)draw(box,old);else box.innerHTML=`<p class="empty">통계를 불러오는 중…</p>`;
-    /* v1.2.6 RYU: only this language's numbers (Code.gs &tl=) */fetch(STATS_URL+"?stats=1&tl="+LANG.code,{cache:"no-store"}).then(r=>r.json()).then(d=>{if(!d||!d.totals)throw 0;try{localStorage.setItem(CK,JSON.stringify(d))}catch(e){}if(box.isConnected)draw(box,d)}).catch(()=>{if(!old&&box.isConnected)box.innerHTML=`<p class="empty">통계를 불러오지 못했어요. 인터넷이 연결되면 다시 열어 보세요.</p>`})})}
+    fetch(STATS_URL+"?stats=1"+(m==="one"?"&tl="+LANG.code:""),{cache:"no-store"}).then(r=>r.json()).then(d=>{if(!d||!d.totals)throw 0;if(m==="one"?d.tl!==LANG.code:d.tl)throw 0;try{localStorage.setItem(ckOf(m),JSON.stringify(d))}catch(e){}if(box.isConnected&&MODE===m){draw(box,d);sw(box)}}).catch(()=>{if(!old&&box.isConnected&&MODE===m)box.innerHTML=`<p class="empty">통계를 불러오지 못했어요. 인터넷이 연결되면 다시 열어 보세요.</p>`})}
+  function page(box){requestAnimationFrame(()=>load(box))}
   return {page};
 })();
 
