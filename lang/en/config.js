@@ -10,7 +10,7 @@ window.LANG = {
   code: "en",                       /* address tag and folder name (lang/en/) */
   name: "영어",                     /* Korean name, used in sentences ("영어 녹음") */
   native: "English",
-  title: "English",                 /* header h1 */
+  title: "Learning English",                 /* header h1 */
   app: "SpeakWorld",                /* app name inside this language (core parts, stats) */
   store: "en-",                     /* storage prefix: never change, learners' progress is saved under it */
   chars: "A-Za-z",                  /* letters of the language (regex class body): search; Latin, so no foreign-text marking (wrap) */

@@ -8,7 +8,7 @@ window.LANG = {
   code: "es",                       /* address tag and folder name (lang/es/) */
   name: "스페인어",              /* Korean name, used in sentences ("스페인어 녹음") */
   native: "Español",
-  title: "Español",        /* header h1 */
+  title: "Aprender español",        /* header h1 */
   app: "SpeakWorld",                /* app name inside this language (core parts, stats) */
   store: "es-",                     /* storage prefix: never change, learners' progress is saved under it */
   chars: "A-Za-zÁÉÍÓÚÑÜáéíóúñü",    /* letters of the language (regex class body): search; Latin, so no foreign-text marking (wrap) */

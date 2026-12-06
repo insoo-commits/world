@@ -8,7 +8,7 @@ window.LANG = {
   code: "vi",                       /* address tag and folder name (lang/vi/) */
   name: "베트남어",                  /* Korean name, used in sentences ("베트남어 녹음") */
   native: "Tiếng Việt",
-  title: "Tiếng Việt",              /* header h1 */
+  title: "Học tiếng Việt",              /* header h1 */
   app: "SpeakWorld",                /* app name inside this language (core parts, stats) */
   store: "vi-",                     /* storage prefix: never change, learners' progress is saved under it */
   chars: "A-Za-z\\u00C0-\\u00FF\\u0102\\u0103\\u0110\\u0111\\u0128\\u0129\\u0168\\u0169\\u01A0\\u01A1\\u01AF\\u01B0\\u0300-\\u0323\\u1EA0-\\u1EF9", /* Vietnamese letters (regex class body): foreign-text runs, search */

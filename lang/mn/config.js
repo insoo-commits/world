@@ -9,7 +9,7 @@ window.LANG = {
   code: "mn",                       /* address tag and folder name (lang/mn/) */
   name: "몽골어",                    /* Korean name, used in sentences ("몽골어 녹음") */
   native: "Монгол хэл",
-  title: "Монгол хэл",              /* header h1 */
+  title: "Монгол хэл сурах",              /* header h1 */
   app: "SpeakWorld",                /* app name inside this language (core parts, stats) */
   store: "mn-",                     /* storage prefix: never change, learners' progress is saved under it */
   chars: "\\u0400-\\u04FF",          /* Cyrillic letters (regex class body): foreign-text runs (class lo, Cyrillic font), search */
