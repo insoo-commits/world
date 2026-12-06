@@ -578,23 +578,34 @@ function kenv(k,src){if(KENV[k])return KENV[k];
     const cum=new Float32Array(n+1);for(let i=0;i<n;i++)cum[i+1]=cum[i]+v[i];return {cum,tot:cum[n]||1,n}}).catch(()=>null);
   return KENV[k]}
 function karaEl(id){const h=id&&document.getElementById(id);if(!h)return null;if(h.classList.contains("entry-head"))return h.querySelector(":scope>.w");if(h.classList.contains("card"))return h.querySelector(".face .big");return h.querySelector(".t1")}
-function karaMap(t){if(t._km&&t._kmt===t.textContent)return t._km;const g=[];let tot=0;const w=document.createTreeWalker(t,NodeFilter.SHOW_TEXT,{acceptNode:x=>x.parentElement&&x.parentElement.closest(".tm")?2:1});
-  for(let nd;(nd=w.nextNode());){const s=nd.nodeValue;const parts=KSEG?[...KSEG.segment(s)].map(x=>[x.index,x.segment]):[...s].map((c,i)=>[i,c]);
-    for(const [i,c] of parts){const wt=/^\s+$/.test(c)?.35:/^[\p{P}\p{S}]+$/u.test(c)?.15:1;g.push({nd,i,l:c.length,a:tot,b:tot+wt});tot+=wt}}
-  t._km={g,tot:tot||1};t._kmt=t.textContent;return t._km}
-function karaOff(t){if(!t)return;t.classList.remove("kara");t.style.removeProperty("--kx");t.style.removeProperty("--ky");t.style.removeProperty("--ka")}
-function kara(it,a,k,src,tok){const gen=++KGEN;/* v1.94.1 RYU: the glow of the line before must not stay */document.querySelectorAll(".kara").forEach(karaOff);let env=null,x=null,y=null,al=0,last=null;kenv(k,src).then(r=>{env=r});
+/* v1.96.0 (RYU 2026-12-06): the glow moves word by word — it sits on the middle of the word being read and slides to the next word in
+   about 0.15 s (ease), instead of creeping letter by letter. Words = spaces; Lao/Thai/Khmer (no spaces) use the 단어 띄우기 word list
+   (window.WSG from lang/<code>/ws.js, loaded for the glow even when 단어 띄우기 is off). Punctuation joins the word before it. */
+function karaMap(t){const wg=window.WSG&&WSG.ready();if(t._km&&t._kmt===t.textContent&&t._kmw===wg)return t._km;const g=[];let tot=0,off=0;const nodes=[];const w=document.createTreeWalker(t,NodeFilter.SHOW_TEXT,{acceptNode:x=>x.parentElement&&x.parentElement.closest(".tm")?2:1});
+  for(let nd;(nd=w.nextNode());)nodes.push(nd);const full=nodes.map(n=>n.nodeValue).join("");const gaps=new Set(wg?WSG.gaps(full):[]);
+  const W=[];let cur=null;
+  for(const nd of nodes){const s=nd.nodeValue;const parts=KSEG?[...KSEG.segment(s)].map(x=>[x.index,x.segment]):[...s].map((c,i)=>[i,c]);
+    for(const [i,c] of parts){const sp=/^\s+$/.test(c),pu=/^[\p{P}\p{S}]+$/u.test(c),wt=sp?.35:pu?.15:1,q={nd,i,l:c.length,a:tot,b:tot+wt};g.push(q);
+      if(sp)cur=null;else{if(!cur||(gaps.has(off+i)&&!pu)){cur={s:q,e:q,a:q.a,b:q.b};W.push(cur)}else{cur.e=q;cur.b=q.b}}
+      tot+=wt}off+=s.length}
+  /* the spaces after a word count as its time, so the glow stays on it until the next word starts */
+  for(let k=0;k<W.length;k++)W[k].b2=k+1<W.length?W[k+1].a:tot;
+  t._km={g,W,tot:tot||1};t._kmt=t.textContent;t._kmw=wg;return t._km}
+function karaOff(t){if(!t)return;t.classList.remove("kara");t.style.removeProperty("--kx");t.style.removeProperty("--ky");t.style.removeProperty("--ka");t.style.removeProperty("--kw")}
+function kara(it,a,k,src,tok){const gen=++KGEN;/* v1.94.1 RYU: the glow of the line before must not stay */document.querySelectorAll(".kara").forEach(karaOff);if(window.WSG)WSG.need();let env=null,x=null,y=null,kw=0,mv=null,al=0,last=null;kenv(k,src).then(r=>{env=r});
   const rng=document.createRange();
   const step=()=>{if(gen!==KGEN){if(last&&last!==karaEl(P.queue[P.i]&&P.queue[P.i].id))karaOff(last);return}const t=karaEl(it.id);if(last&&last!==t)karaOff(last);last=t;
     if(tok!==P.token||P.queue[P.i]!==it||(a.ended&&!a.loop)){karaOff(t);return}
     if(t&&a.duration){const ct=a.currentTime;let p;
       if(env){const f=Math.min(env.n,Math.max(0,Math.floor(ct*100)));p=env.cum[f]/env.tot}else p=Math.min(1,Math.max(0,(ct-.22)/Math.max(.3,a.duration-.95)));
       const live=p>0&&p<1&&!a.paused;al+=((live?1:0)-al)*.18;
-      const m=karaMap(t),pos=p*m.tot;let c=m.g.find(q=>q.b>pos)||m.g[m.g.length-1];
-      if(c){try{rng.setStart(c.nd,c.i);rng.setEnd(c.nd,c.i+c.l);const r=rng.getClientRects()[0]||rng.getBoundingClientRect(),tr=t.getBoundingClientRect(),sc=t.offsetWidth&&tr.width?t.offsetWidth/tr.width:1;
-        const frac=(pos-c.a)/Math.max(.01,c.b-c.a),tx=(r.left+r.width*Math.min(1,Math.max(0,frac))-tr.left)*sc,ty=(r.top+r.height/2-tr.top)*sc;
-        if(x===null||Math.abs(ty-y)>4){x=tx;y=ty}else x+=(tx-x)*.15;
-        t.classList.add("kara");t.style.setProperty("--kx",x.toFixed(1)+"px");t.style.setProperty("--ky",y.toFixed(1)+"px");t.style.setProperty("--ka",al.toFixed(3))}catch(e){}}}
+      const m=karaMap(t),pos=p*m.tot,wd=m.W.find(q=>q.b2>pos)||m.W[m.W.length-1];
+      if(wd){try{rng.setStart(wd.s.nd,wd.s.i);rng.setEnd(wd.e.nd,wd.e.i+wd.e.l);const rs=rng.getClientRects(),r=rs[0]||rng.getBoundingClientRect(),tr=t.getBoundingClientRect(),sc=t.offsetWidth&&tr.width?t.offsetWidth/tr.width:1;
+        let L=r.left,R=r.right;for(const q of rs)if(Math.abs(q.top-r.top)<2){L=Math.min(L,q.left);R=Math.max(R,q.right)}
+        const tx=((L+R)/2-tr.left)*sc,ty=(r.top+r.height/2-tr.top)*sc,tw=(R-L)*sc,now=performance.now();
+        if(x===null){x=tx;y=ty;kw=tw;mv=null}else if(!mv||mv.w!==wd){mv={w:wd,t0:now,x0:x,y0:y,w0:kw}}
+        if(mv){const u=Math.min(1,(now-mv.t0)/150),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;x=mv.x0+(tx-mv.x0)*e;y=mv.y0+(ty-mv.y0)*e;kw=mv.w0+(tw-mv.w0)*e}
+        t.classList.add("kara");t.style.setProperty("--kx",x.toFixed(1)+"px");t.style.setProperty("--ky",y.toFixed(1)+"px");t.style.setProperty("--kw",(kw/2).toFixed(1)+"px");t.style.setProperty("--ka",al.toFixed(3))}catch(e){}}}
     requestAnimationFrame(step)};
   requestAnimationFrame(step)}
 function nextPlay(tok){
@@ -2113,6 +2124,8 @@ var THRD = (function(){
  const apply=()=>{if(busy)return;busy=true;try{if(on&&V)document.querySelectorAll(SEL).forEach(one);else document.querySelectorAll(SEL).forEach(t=>{if(!t.dataset.ws)return;t.querySelectorAll(".wg").forEach(e=>e.remove());t.normalize();delete t.dataset.ws;delete t._km})}finally{busy=false}};
  const load=()=>{if(V){apply();return}const s=document.createElement("script");s.src="lang/"+C+"/ws.js"+((window.SWH&&SWH[C+"/ws.js"])?"?v="+SWH[C+"/ws.js"]:"?v=1.95.0");
    s.onload=()=>{V=new Set((window.WSV||"").split("|"));X=window.WSX||{};MX=0;for(const v of V)MX=Math.max(MX,v.length);apply();try{if(S.mode==="dlg")fitNotes()}catch(_){}};document.head.appendChild(s)};
+ /* v1.96.0: the play glow uses the same words (loads the list even when 단어 띄우기 is off; apply() only spaces when on) */
+ window.WSG={ready:()=>!!V,gaps:t=>V?gapsOf(t):[],need:()=>{if(!V&&!WSG._l){WSG._l=1;load()}}};
  const set=v=>{on=!!v;store.set(K,on);if(chk)chk.checked=on;document.documentElement.classList.toggle("wson",on);if(on)load();else apply()};
  if(chk){chk.checked=on;chk.addEventListener("change",()=>{set(chk.checked);try{chk.blur()}catch(_){}})}
  document.documentElement.classList.toggle("wson",on);if(on)load();
