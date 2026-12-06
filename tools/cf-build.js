@@ -77,7 +77,7 @@ for (const code of fs.readdirSync(path.join(root, "lang")).sort()){
 /* RYU 2026-11-29: each language's pack files get a content version (index.html loads lang/<code>/data.js?v=<hash>), so an app
    update downloads only the files that really changed */
 { const SWH = {};
-  for (const code of fs.readdirSync(path.join(out, "lang")).sort()) for (const f of ["config.js", "data.js", "lang.js", "audio/index.js"]){
+  for (const code of fs.readdirSync(path.join(out, "lang")).sort()) for (const f of ["config.js", "data.js", "lang.js", "audio/index.js", "ws.js"]){
     const p = path.join(out, "lang", code, f); if (fs.existsSync(p)) SWH[code + "/" + f] = crypto.createHash("sha1").update(fs.readFileSync(p)).digest("hex").slice(0, 10);
   }
   fs.appendFileSync(path.join(out, "langs.js"), "\nwindow.SWH=" + JSON.stringify(SWH) + ";\n"); }

@@ -2519,7 +2519,18 @@ html body #app#app#app#app .line.playing .t1 mark{color:inherit!important;text-d
 html body #app#app#app#app .kara{background-image:radial-gradient(ellipse 2.75em .72em at var(--kx,0) var(--ky,0),rgba(255,212,0,calc(.8*var(--ka,0))),rgba(255,212,0,calc(.45*var(--ka,0))) 40%,transparent 100%);background-repeat:no-repeat}
 :root[data-theme="dark"] body #app#app#app#app .kara{background-image:radial-gradient(ellipse 2.75em .72em at var(--kx,0) var(--ky,0),rgba(255,200,0,calc(.5*var(--ka,0))),rgba(255,200,0,calc(.25*var(--ka,0))) 40%,transparent 100%)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body #app#app#app#app .kara{background-image:radial-gradient(ellipse 2.75em .72em at var(--kx,0) var(--ky,0),rgba(255,200,0,calc(.5*var(--ka,0))),rgba(255,200,0,calc(.25*var(--ka,0))) 40%,transparent 100%)}}
-</style></head><body>
+</style><style>/* v1.95.0 RYU 2026-12-06 (A): 단어 띄우기 — gap between Lao/Thai/Khmer words; phone: [띄우기][KOR] row, 반복·배속 only in the bottom bar */
+html body #app#app#app#app .t1 .wg{display:inline-block;width:.34em}
+html body #app #controls .wbrk{display:none}
+html body #app #controls label.wsp[hidden]{display:none!important}
+@media (max-width:600px){
+html.wsl body #app#app #controls .opts{display:none!important}
+html body #app#app #controls .wbrk{display:block;order:3!important;flex:0 0 100%;height:0;margin:0!important;padding:0!important}
+html body #app#app #controls label.wsp,html body #app#app #controls label.kok{order:3!important}
+html body #app#app #controls label.wsp:not([hidden]){margin-left:auto!important}
+html body #app#app #controls label.wsp:not([hidden])+label.kok{margin-right:auto!important}}
+</style>
+</head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
    this screen (img/splash, tools/splash.js, light or dark by the device). The page takes it over with the same screen and keeps it
    1.2 s more, then it fades, so a fast start is not a blink. Only the first page of a home-screen start (not a reload, not a browser tab,
@@ -2563,12 +2574,12 @@ var iv=setInterval(function(){var n=Date.now()-t0;if(n>=1200&&!R.classList.conta
       <span class="opts"><span class="ll olab">반복<kbd class="kc">1~5</kbd></span><span class="repw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg><select id="repSel" class="bsel osel" aria-label="음성 반복 횟수"><option value="1">1회</option><option value="2">2회</option><option value="3">3회</option><option value="4">4회</option><option value="5">5회</option><option value="0">∞</option></select></span>
       <span class="ll olab">배속<kbd class="kc">±</kbd></span><select id="rateSel" class="bsel osel" aria-label="재생 속도"><option value="0.7">x 0.7</option><option value="0.8">x 0.8</option><option value="0.9">x 0.9</option><option value="1">x 1.0</option><option value="1.1">x 1.1</option><option value="1.2">x 1.2</option><option value="1.3">x 1.3</option><option value="1.4">x 1.4</option><option value="1.5">x 1.5</option><option value="1.6">x 1.6</option><option value="1.7">x 1.7</option><option value="1.8">x 1.8</option><option value="1.9">x 1.9</option><option value="2">x 2.0</option></select></span>
       <div class="bact" id="bact"></div>
-      <div class="kbinfo" id="kbinfo"><span><kbd class="kc">Space</kbd>일시정지/재개</span><span><kbd class="kc">Esc</kbd>재생 정지</span><span><kbd class="kc">←</kbd>이전 문장</span><span><kbd class="kc">→</kbd>다음 문장</span><label class="kok"><input type="checkbox" id="koChk" checked><kbd class="kc">K</kbd><span class="kfull">한국어 음성</span><span class="kshort" aria-hidden="true">KOR</span></label></div>
+      <div class="kbinfo" id="kbinfo"><span><kbd class="kc">Space</kbd>일시정지/재개</span><span><kbd class="kc">Esc</kbd>재생 정지</span><span><kbd class="kc">←</kbd>이전 문장</span><span><kbd class="kc">→</kbd>다음 문장</span><label class="kok wsp" id="wsLbl" hidden><input type="checkbox" id="wsChk"><span class="kfull">단어 띄우기</span><span class="kshort" aria-hidden="true">띄우기</span></label><label class="kok"><input type="checkbox" id="koChk" checked><kbd class="kc">K</kbd><span class="kfull">한국어 음성</span><span class="kshort" aria-hidden="true">KOR</span></label></div>
     </div></div>
     <div class="body" id="view"></div>
   </section>
   <div class="player" id="player" hidden><span class="t" id="pt"></span><button id="ppause" aria-label="일시정지"><span class="pm">❙❙</span><span class="bt"> 일시정지</span></button><button id="pstop" class="pcancel" aria-label="취소"><span class="pm">■</span><span class="bt"> 취소</span></button></div>
-  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-06 v1.94.3 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
+  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-06 v1.95.0 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
 </div>
 
 
