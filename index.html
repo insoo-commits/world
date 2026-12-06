@@ -826,6 +826,25 @@ body{background:var(--bg)}
 .svbtns{display:flex;justify-content:flex-end;margin-top:8px}.svdone p{margin:0}
 /* stats page */
 .stwrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+/* v1.92.0 stats scope switch (이 언어 / 모든 언어): chosen = filled (RYU rule), other = outline */
+.stsw{display:flex;gap:8px;margin:4px 0 14px}.stsw .stb{font:inherit;cursor:pointer;color:var(--ink);background:var(--sheet);border:1.5px solid var(--line);transition:background .15s,border-color .15s}
+.stsw .stdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--lc);margin-right:7px;vertical-align:1px}
+.stsw .stb.on .stdot{background:#fff}
+.stsw-A{display:inline-flex;padding:4px;border:1.5px solid var(--line);border-radius:999px;background:var(--sheet);gap:2px}
+.stsw-A .stb{border:0;border-radius:999px;padding:8px 18px;font-size:15px;font-weight:600;background:transparent;min-height:40px}
+.stsw-A .stb:hover:not(.on){background:color-mix(in srgb,var(--lc) 10%,transparent)}
+.stsw-A .stb.on{background:var(--lc);color:#fff}
+.stsw-B{display:grid;grid-template-columns:1fr 1fr;max-width:560px}
+.stsw-B .stb{text-align:left;border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.stsw-B .stb-t{font-size:14px;font-weight:600}.stsw-B .stb b{font:700 24px/1.1 var(--display)}.stsw-B .stb small{font-size:12px;color:var(--muted)}
+.stsw-B .stb:hover:not(.on){border-color:var(--lc)}
+.stsw-B .stb.on{background:var(--lc);border-color:var(--lc);color:#fff}.stsw-B .stb.on small{color:rgba(255,255,255,.85)}
+.stsw-C{gap:4px;border-bottom:2px solid var(--lc);margin-bottom:14px}
+.stsw-C .stb{border-bottom:0;border-radius:10px 10px 0 0;padding:9px 18px;font-size:15px;font-weight:600;margin-bottom:-2px}
+.stsw-C .stb:hover:not(.on){background:color-mix(in srgb,var(--lc) 10%,var(--sheet))}
+.stsw-C .stb.on{background:var(--lc);border-color:var(--lc);color:#fff}
+@media (max-width:600px){.stsw-A{display:flex}.stsw-A .stb{flex:1;padding:8px 10px}.stsw-B{max-width:none}.stsw-C .stb{flex:1;padding:9px 8px}}
+
 .sttiles{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
 .sttile{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}
 .sttile b{font:700 22px/1.1 var(--display)}.sttile span{font-size:12.5px}.sttile small{font-size:11px;color:var(--muted)}
