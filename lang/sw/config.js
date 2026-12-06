@@ -17,7 +17,7 @@ window.LANG = {
   rep: null,                        /* no repeat mark */
   voices: { f: "sw-TZ-RehemaNeural", m: "sw-TZ-DaudiNeural", ko: "ko-KR-SunHiNeural" },   /* m_ clips: 예문 2 and every 2nd dialog line */
   audio: "lang/sw/audio/",          /* clips: <key>.mp3, m_<key>.mp3 (male), k_<key>.mp3 (Korean meaning) */
-  color: "#1A7A45",
+  color: "#0E651D",
   stats: "https://script.google.com/macros/s/AKfycbywZiYjaY1W-1vSO1ay8v6p0h0lARDHcmuY5zeSrdbRLEBd3qUvT3aq5X9YT8F2Twkk6A/exec",   /* anonymous stats: SpeakWorld sheet (RYU 2026-11-28, tools/stats/Code.gs); one sheet for every language, lesson codes as sw:1-01-01 */
   short: "스와힐리어",
   nostart: "",                      /* Lao/Thai letter rules: none for Latin letters (lang.js LWORDS finds the words) */

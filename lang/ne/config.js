@@ -17,7 +17,7 @@ window.LANG = {
   rep: null,                        /* no repeat mark */
   voices: { f: "ne-NP-HemkalaNeural", m: "ne-NP-SagarNeural", ko: "ko-KR-SunHiNeural" },   /* f: JeyCampus clips (Hemkala) and new ones; m_ clips: 예문 2 and every 2nd dialog line */
   audio: "lang/ne/audio/",          /* clips: <key>.mp3, m_<key>.mp3 (male), k_<key>.mp3 (Korean meaning) */
-  color: "#34489A",
+  color: "#8F283B",
   stats: "https://script.google.com/macros/s/AKfycbywZiYjaY1W-1vSO1ay8v6p0h0lARDHcmuY5zeSrdbRLEBd3qUvT3aq5X9YT8F2Twkk6A/exec",   /* anonymous stats: SpeakWorld sheet; lesson codes as ne:1-01-01 */
   short: "네팔어",
   nostart: "\\u0900-\\u0903\\u093A-\\u094F\\u0951-\\u0957\\u0962\\u0963", /* ※ notes: vowel signs and marks cannot start a word */

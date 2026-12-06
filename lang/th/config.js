@@ -17,7 +17,7 @@ window.LANG = {
   rep: null,                        /* no repeat-mark rule: the Thai voice reads ๆ itself */
   voices: { f: "th-TH-PremwadeeNeural", m: "th-TH-NiwatNeural", ko: "ko-KR-SunHiNeural" },   /* Edge TTS, 16 kbps mono */
   audio: "lang/th/audio/",          /* clips: <key>.mp3, m_<key>.mp3 (male), k_<key>.mp3 (Korean meaning) */
-  color: "#8E1F3B",
+  color: "#534590",
   stats: "https://script.google.com/macros/s/AKfycbywZiYjaY1W-1vSO1ay8v6p0h0lARDHcmuY5zeSrdbRLEBd3qUvT3aq5X9YT8F2Twkk6A/exec",   /* anonymous stats: SpeakWorld sheet (RYU 2026-11-28, tools/stats/Code.gs); one sheet for every language, lesson codes as lo:1-01-01 */
   short: "태국어",
   nostart: "\\u0E30-\\u0E3A\\u0E45-\\u0E4E",   /* ※ notes: letters a word cannot start with (THAI Lang) */

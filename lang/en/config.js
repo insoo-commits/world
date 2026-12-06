@@ -20,7 +20,7 @@ window.LANG = {
   rep: null,                        /* no repeat mark */
   voices: { f: "en-US-AvaNeural", m: "en-US-AndrewNeural", ko: "ko-KR-SunHiNeural" },   /* m_ clips: 예문 2 and male speakers' dialog lines */
   audio: "lang/en/audio/",          /* clips: <key>.mp3, m_<key>.mp3 (male), k_<key>.mp3 (Korean meaning) */
-  color: "#B02A30",
+  color: "#005595",
   stats: "https://script.google.com/macros/s/AKfycbywZiYjaY1W-1vSO1ay8v6p0h0lARDHcmuY5zeSrdbRLEBd3qUvT3aq5X9YT8F2Twkk6A/exec",   /* anonymous stats: SpeakWorld sheet; lesson codes as en:1-01-01 */
   short: "영어",
   nostart: "",

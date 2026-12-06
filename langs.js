@@ -14,39 +14,39 @@ var LANGS = [
      Spanish (2026-11-30, RYU let Claude choose): last, after the African languages, as the first language of the Americas (Central America).
      English (2026-12-01, RYU let Claude choose): just before Spanish, after the African languages: the shared language of the Philippines, East Africa and South Asia.
      Greek (2026-12-03, RYU asked for it, Claude chose the place): last, after Spanish, as the first language of Europe. */
-  {code:"lo", store:"lao-", ko:"라오스어", native:"ພາສາລາວ", tile:"ລາວ", greet:"ສະບາຍດີ", b:"735", w:"4,506", mb:"209", c:"#8A4A16", s:"#F8EEDF", f:"'Lao Local','Noto Sans Lao Looped','Noto Sans Lao'", ready:1,
+  {code:"lo", store:"lao-", ko:"라오스어", native:"ພາສາລາວ", tile:"ລາວ", greet:"ສະບາຍດີ", b:"735", w:"4,506", mb:"209", c:"#374A9E", s:"#E9EEFC", f:"'Lao Local','Noto Sans Lao Looped','Noto Sans Lao'", ready:1,
     title:"ຮຽນ ພາສາລາວ", ph:"라오스어, 독음, 뜻으로 검색 (예: ໝາກ, 막, 과일)", hd:"", fl:'"Lao Local","Noto Sans Lao Looped","Phetsarath OT","Saysettha OT","Lao UI",sans-serif'},
-  {code:"th", store:"tha-", ko:"태국어", native:"ภาษาไทย", tile:"ไทย", greet:"สวัสดี", b:"434", w:"2,302", mb:"225", c:"#8E1F3B", s:"#F6E4E8", f:"'Thai Local','Noto Sans Thai'", ready:1,
+  {code:"th", store:"tha-", ko:"태국어", native:"ภาษาไทย", tile:"ไทย", greet:"สวัสดี", b:"434", w:"2,302", mb:"225", c:"#534590", s:"#EEEDF9", f:"'Thai Local','Noto Sans Thai'", ready:1,
     title:"เรียนภาษาไทย", ph:"태국어, 독음, 뜻으로 검색 (예: น้ำ, 남, 물)", hd:"lang/th/", fl:'"Thai Local","Noto Sans Thai Looped","Thonburi","Leelawadee UI","Tahoma",sans-serif'},
-  {code:"km", store:"khm-", ko:"크메르어", native:"ភាសាខ្មែរ", tile:"ខ្មែរ", greet:"សួស្តី", b:"90", w:"618", mb:"42", c:"#5B3A8C", s:"#ECE5F4", f:"'Khmer Local','Noto Sans Khmer'", ready:1,
+  {code:"km", store:"khm-", ko:"크메르어", native:"ភាសាខ្មែរ", tile:"ខ្មែរ", greet:"សួស្តី", b:"90", w:"618", mb:"42", c:"#8B2F32", s:"#FAEAE9", f:"'Khmer Local','Noto Sans Khmer'", ready:1,
     title:"រៀនភាសាខ្មែរ", ph:"크메르어, 독음, 뜻으로 검색 (예: ទឹក, 뜩, 물)", hd:"lang/km/", fl:'"Khmer Local","Noto Sans Khmer","Khmer Sangam MN","Khmer OS","Leelawadee UI",sans-serif'},
-  {code:"vi", store:"vi-", ko:"베트남어", native:"Tiếng Việt", tile:"Việt", greet:"Xin chào", b:"116", w:"713", mb:"28", c:"#B5541C", s:"#F8E9DF", f:"var(--display,'Space Grotesk')", ready:1,
+  {code:"vi", store:"vi-", ko:"베트남어", native:"Tiếng Việt", tile:"Việt", greet:"Xin chào", b:"116", w:"713", mb:"28", c:"#912B01", s:"#FBEAE5", f:"var(--display,'Space Grotesk')", ready:1,
     title:"Tiếng Việt", ph:"베트남어, 독음, 뜻으로 검색 (예: nước, 느억, 물)", hd:"lang/vi/", fl:'"Viet Local","Be Vietnam Pro","Segoe UI","Helvetica Neue",system-ui,sans-serif'},
-  {code:"id", store:"id-", ko:"인도네시아어", native:"Bahasa Indonesia", tile:"Indo", greet:"Halo", b:"113", w:"683", mb:"31", c:"#A12C6B", s:"#F6E3EE", f:"var(--display,'Space Grotesk')", ready:1,
+  {code:"id", store:"id-", ko:"인도네시아어", native:"Bahasa Indonesia", tile:"Indo", greet:"Halo", b:"113", w:"683", mb:"31", c:"#B71B14", s:"#FFEBE8", f:"var(--display,'Space Grotesk')", ready:1,
     title:"Bahasa Indonesia", ph:"인도네시아어, 독음, 뜻으로 검색 (예: air, 아이르, 물)", hd:"lang/id/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'},
-  {code:"ne", store:"ne-", ko:"네팔어", native:"नेपाली", tile:"नेपाली", greet:"नमस्ते", b:"113", w:"729", mb:"29", c:"#34489A", s:"#E5E9F5", f:"'Devanagari Local','Noto Sans Devanagari'", ready:1,
+  {code:"ne", store:"ne-", ko:"네팔어", native:"नेपाली", tile:"नेपाली", greet:"नमस्ते", b:"113", w:"729", mb:"29", c:"#8F283B", s:"#FBEAEB", f:"'Devanagari Local','Noto Sans Devanagari'", ready:1,
     title:"नेपाली सिकौँ", ph:"네팔어, 독음, 뜻으로 검색 (예: पानी, 빠니, 물)", hd:"lang/ne/", fl:'"Devanagari Local","Noto Sans Devanagari","Kohinoor Devanagari","Devanagari Sangam MN","Nirmala UI",sans-serif'},
-  {code:"bn", store:"bn-", ko:"벵골어", native:"বাংলা", tile:"বাংলা", greet:"আসসালামু আলাইকুম", b:"113", w:"709", mb:"28", c:"#0F7C75", s:"#E0F1EF", f:"'Bengali Local','Noto Sans Bengali'", ready:1,
+  {code:"bn", store:"bn-", ko:"벵골어", native:"বাংলা", tile:"বাংলা", greet:"আসসালামু আলাইকুম", b:"113", w:"709", mb:"28", c:"#0E6343", s:"#E5F2EB", f:"'Bengali Local','Noto Sans Bengali'", ready:1,
     title:"বাংলা শিখি", ph:"벵골어, 독음, 뜻으로 검색 (예: পানি, 빠니, 물)", hd:"lang/bn/", fl:'"Bengali Local","Noto Sans Bengali","Bangla Sangam MN","Kohinoor Bangla","Vrinda","Nirmala UI",sans-serif'},
-  {code:"mn", store:"mn-", ko:"몽골어", native:"Монгол хэл", tile:"Монгол", greet:"Сайн байна уу", b:"112", w:"630", mb:"24", c:"#7A6510", s:"#F3EED8", f:"'Cyrillic Local','IBM Plex Sans',var(--display,'Space Grotesk')", ready:1,
+  {code:"mn", store:"mn-", ko:"몽골어", native:"Монгол хэл", tile:"Монгол", greet:"Сайн байна уу", b:"112", w:"630", mb:"24", c:"#045A80", s:"#E3F1FA", f:"'Cyrillic Local','IBM Plex Sans',var(--display,'Space Grotesk')", ready:1,
     title:"Монгол хэл", ph:"몽골어, 독음, 뜻으로 검색 (예: ус, 오스, 물)", hd:"lang/mn/", fl:'"Cyrillic Local","IBM Plex Sans KR","Segoe UI",Roboto,system-ui,sans-serif'},
-  {code:"sw", store:"sw-", ko:"스와힐리어", native:"Kiswahili", tile:"Sw", greet:"Habari", b:"278", w:"1,737", mb:"84", c:"#1A7A45", s:"#E1F1E7", f:"var(--display,'Space Grotesk')", ready:1,
+  {code:"sw", store:"sw-", ko:"스와힐리어", native:"Kiswahili", tile:"Sw", greet:"Habari", b:"278", w:"1,737", mb:"84", c:"#0E651D", s:"#E8F2E7", f:"var(--display,'Space Grotesk')", ready:1,
     title:"Kiswahili", ph:"스와힐리어, 독음, 뜻으로 검색 (예: maji, 마지, 물)", hd:"lang/sw/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'},
-  {code:"rw", store:"rw-", ko:"르완다어", native:"Ikinyarwanda", tile:"Rw", greet:"Muraho", b:"322", w:"1,630", mb:"64", c:"#0E6E9E", s:"#E0EEF5", f:"var(--display,'Space Grotesk')", ready:1,
+  {code:"rw", store:"rw-", ko:"르완다어", native:"Ikinyarwanda", tile:"Rw", greet:"Muraho", b:"322", w:"1,630", mb:"64", c:"#077092", s:"#DEF4FF", f:"var(--display,'Space Grotesk')", ready:1,
     title:"Kinyarwanda", ph:"르완다어, 독음, 뜻으로 검색 (예: amazi, 아마지, 물)", hd:"lang/rw/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'},
-  {code:"en", store:"en-", ko:"영어", native:"English", tile:"En", greet:"Hello", b:"121", w:"668", mb:"28", c:"#B02A30", s:"#F7E3E4", f:"var(--display,'Space Grotesk')", ready:1,
+  {code:"en", store:"en-", ko:"영어", native:"English", tile:"En", greet:"Hello", b:"121", w:"668", mb:"28", c:"#005595", s:"#E6F0FA", f:"var(--display,'Space Grotesk')", ready:1,
     title:"English", ph:"영어, 독음, 뜻으로 검색 (예: water, 워터, 물)", hd:"lang/en/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'},
-  {code:"es", store:"es-", ko:"스페인어", native:"Español", tile:"Es", greet:"Hola", b:"113", w:"642", mb:"27", c:"#4E7A1E", s:"#E9F1DE", f:"var(--display,'Space Grotesk')", ready:1,
+  {code:"es", store:"es-", ko:"스페인어", native:"Español", tile:"Es", greet:"Hola", b:"113", w:"642", mb:"27", c:"#665009", s:"#F3EEE2", f:"var(--display,'Space Grotesk')", ready:1,
     title:"Español", ph:"스페인어, 독음, 뜻으로 검색 (예: agua, 아구아, 물)", hd:"lang/es/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'},
-  {code:"el", store:"el-", ko:"그리스어", native:"Ελληνικά", tile:"Ελ", greet:"Γεια σας", b:"122", w:"686", mb:"31", c:"#1F57C3", s:"#E4ECFA", f:"'Greek Local','IBM Plex Sans',var(--display,'Space Grotesk')", ready:1,
+  {code:"el", store:"el-", ko:"그리스어", native:"Ελληνικά", tile:"Ελ", greet:"Γεια σας", b:"122", w:"686", mb:"31", c:"#0961BB", s:"#E7F1FF", f:"'Greek Local','IBM Plex Sans',var(--display,'Space Grotesk')", ready:1,
     title:"Ελληνικά", ph:"그리스어, 독음, 뜻으로 검색 (예: νερό, 네로, 물)", hd:"lang/el/", fl:'"Greek Local","IBM Plex Sans KR",system-ui,sans-serif'}
 ];
 var KEY = "speakworld-lang";
 var by = {}; LANGS.forEach(function(l){ by[l.code] = l; });
 var get = function(){ try { return localStorage.getItem(KEY); } catch (e) { return null; } };
 /* the dark shade of a language's colour: the colour shown while the app (re)starts in that language (RYU 2026-11-28; index.html reads it
-   before anything loads). Same mix as the CSS --intro-deep: 45% colour, 55% black; Lao keeps its original brown. */
-var deepOf = function(c){ var l = by[c]; if (!l) return ""; if (c === "lo") return "#3A1C08";
+   before anything loads). Same mix as the CSS --intro-deep: 45% colour, 55% black. v1.91.0 (RYU 2026-12-06): colours = each country's flag colour (same as JeyCampus); Lao no longer keeps its brown. */
+var deepOf = function(c){ var l = by[c]; if (!l) return ""; 
   var h = l.c.replace("#", ""), o = "#"; for (var i = 0; i < 6; i += 2){ var v = Math.round(parseInt(h.substr(i, 2), 16) * .45); o += (v < 16 ? "0" : "") + v.toString(16); } return o; };
 var put = function(c){ try { localStorage.setItem(KEY, c); localStorage.setItem(KEY + "-wait", deepOf(c)); } catch (e) {} };
 var ready = function(c){ return !!(by[c] && by[c].ready); };

@@ -18,7 +18,7 @@ window.LANG = {
   rep: null,                        /* no repeat mark */
   voices: { f: "id-ID-GadisNeural", m: "id-ID-ArdiNeural", ko: "ko-KR-SunHiNeural" },   /* m_ clips: 예문 2 and male speakers' dialog lines */
   audio: "lang/id/audio/",          /* clips: <key>.mp3, m_<key>.mp3 (male), k_<key>.mp3 (Korean meaning) */
-  color: "#A12C6B",
+  color: "#B71B14",
   stats: "https://script.google.com/macros/s/AKfycbywZiYjaY1W-1vSO1ay8v6p0h0lARDHcmuY5zeSrdbRLEBd3qUvT3aq5X9YT8F2Twkk6A/exec",   /* anonymous stats: SpeakWorld sheet; lesson codes as id:1-01-01 */
   short: "인도네시아어",
   nostart: "",
