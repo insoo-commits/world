@@ -1135,15 +1135,14 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
       (d.quizHist&&d.quizHist.some(Boolean)?card("퀴즈 점수 분포",vbars(["0–19%","20–39%","40–59%","60–79%","80–100%"].map((l,i)=>[l,d.quizHist[i]||0]),"#1E7F4F")):"")+
       (d.hours&&d.hours.some(Boolean)?card("공부하는 시간 (한국 시간)",vbars(d.hours.map((v,i)=>[String(i),v]),"#0F8A8A"),1):"")+
       `<p class="stnote">${d.updated?"업데이트 "+esc(d.updated):""}${d.first?" · "+esc(d.first)+"부터":""}. ${d.tl===LANG.code?esc(LANG.name)+"를 공부한 기기만 센 합계예요":"모든 언어를 합친 합계예요"}. 이름 없이 모아요. 기기 번호나 한 사람의 점수는 보여 주지 않아요. 2026-11-28부터 묶음 열람은 10초 넘게 본 묶음만 셉니다(그 전보다 적게 나와요).</p></div>`}
-  /* v1.92.0 RYU 2026-12-06: 위쪽 단추로 "이 언어만 / 모든 언어" 골라 보기 (Code.gs: &tl= 이 언어, 없으면 모든 언어). 고른 쪽은 기기에 저장 */
+  /* v1.92.0 RYU 2026-12-06 (A안 알약 스위치): 위쪽 단추로 "이 언어만 / 모든 언어" 골라 보기 (Code.gs: &tl= 이 언어, 없으면 모든 언어). 고른 쪽은 기기에 저장 */
   let MODE="one";try{MODE=localStorage.getItem(CK+"-m")==="all"?"all":"one"}catch(e){}
   const ckOf=m=>m==="all"?CK+"-all":CK,cached=m=>{let o=null;try{o=JSON.parse(localStorage.getItem(ckOf(m))||"null")}catch(e){}/* v1.3.1: a copy saved before v1.2.6 holds all languages */if(o&&(m==="all"?o.tl:o.tl!==LANG.code))o=null;return o};
   const LC=()=>(window.SWL&&SWL.get(LANG.code)||{}).c||"var(--accent)";
   function sw(box){let w=document.getElementById("stsw");if(!w){w=document.createElement("div");w.id="stsw";box.parentNode.insertBefore(w,box);w.addEventListener("click",e=>{const b=e.target.closest("[data-stm]");if(!b||b.dataset.stm===MODE)return;MODE=b.dataset.stm;try{localStorage.setItem(CK+"-m",MODE)}catch(_){}load(box)})}
-    const V=window.__STV||"A",n=m=>{const d=window.__STATS_DEMO?__STATS_DEMO[m]:cached(m);return d&&d.totals&&d.totals.devices!=null?fmt(d.totals.devices):"–"},on=m=>MODE===m?" on":"",ap=m=>` aria-pressed="${MODE===m}"`;
-    w.className="stsw stsw-"+V;w.setAttribute("role","group");w.setAttribute("aria-label","통계 범위");w.style.setProperty("--lc",LC());
-    w.innerHTML=V==="B"?`<button type="button" data-stm="one" class="stb${on("one")}"${ap("one")}><span class="stb-t"><i class="stdot"></i>${esc(LANG.name)}</span><b>${n("one")}</b><small>명이 공부해요</small></button><button type="button" data-stm="all" class="stb${on("all")}"${ap("all")}><span class="stb-t">🌐 모든 언어</span><b>${n("all")}</b><small>명 · 언어 ${(window.SWL?SWL.list.filter(l=>l.ready).length:"")}개 합계</small></button>`
-      :`<button type="button" data-stm="one" class="stb${on("one")}"${ap("one")}>${V==="A"?'<i class="stdot"></i>':""}${esc(LANG.name)}${V==="A"?"":" 통계"}</button><button type="button" data-stm="all" class="stb${on("all")}"${ap("all")}>🌐 모든 언어${V==="A"?"":" 통계"}</button>`}
+    const on=m=>MODE===m?" on":"",ap=m=>` aria-pressed="${MODE===m}"`;
+    w.className="stsw";w.setAttribute("role","group");w.setAttribute("aria-label","통계 범위");w.style.setProperty("--lc",LC());
+    w.innerHTML=`<button type="button" data-stm="one" class="stb${on("one")}"${ap("one")}><i class="stdot"></i>${esc(LANG.name)}</button><button type="button" data-stm="all" class="stb${on("all")}"${ap("all")}>🌐 모든 언어</button>`}
   function load(box){const m=MODE,old=cached(m);sw(box);
     if(window.__STATS_DEMO){draw(box,window.__STATS_DEMO[m]);return}
     if(old)draw(box,old);else box.innerHTML=`<p class="empty">통계를 불러오는 중…</p>`;

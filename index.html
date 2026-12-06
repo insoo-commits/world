@@ -826,24 +826,12 @@ body{background:var(--bg)}
 .svbtns{display:flex;justify-content:flex-end;margin-top:8px}.svdone p{margin:0}
 /* stats page */
 .stwrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-/* v1.92.0 stats scope switch (이 언어 / 모든 언어): chosen = filled (RYU rule), other = outline */
-.stsw{display:flex;gap:8px;margin:4px 0 14px}.stsw .stb{font:inherit;cursor:pointer;color:var(--ink);background:var(--sheet);border:1.5px solid var(--line);transition:background .15s,border-color .15s}
-.stsw .stdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--lc);margin-right:7px;vertical-align:1px}
-.stsw .stb.on .stdot{background:#fff}
-.stsw-A{display:inline-flex;padding:4px;border:1.5px solid var(--line);border-radius:999px;background:var(--sheet);gap:2px}
-.stsw-A .stb{border:0;border-radius:999px;padding:8px 18px;font-size:15px;font-weight:600;background:transparent;min-height:40px}
-.stsw-A .stb:hover:not(.on){background:color-mix(in srgb,var(--lc) 10%,transparent)}
-.stsw-A .stb.on{background:var(--lc);color:#fff}
-.stsw-B{display:grid;grid-template-columns:1fr 1fr;max-width:560px}
-.stsw-B .stb{text-align:left;border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
-.stsw-B .stb-t{font-size:14px;font-weight:600}.stsw-B .stb b{font:700 24px/1.1 var(--display)}.stsw-B .stb small{font-size:12px;color:var(--muted)}
-.stsw-B .stb:hover:not(.on){border-color:var(--lc)}
-.stsw-B .stb.on{background:var(--lc);border-color:var(--lc);color:#fff}.stsw-B .stb.on small{color:rgba(255,255,255,.85)}
-.stsw-C{gap:4px;border-bottom:2px solid var(--lc);margin-bottom:14px}
-.stsw-C .stb{border-bottom:0;border-radius:10px 10px 0 0;padding:9px 18px;font-size:15px;font-weight:600;margin-bottom:-2px}
-.stsw-C .stb:hover:not(.on){background:color-mix(in srgb,var(--lc) 10%,var(--sheet))}
-.stsw-C .stb.on{background:var(--lc);border-color:var(--lc);color:#fff}
-@media (max-width:600px){.stsw-A{display:flex}.stsw-A .stb{flex:1;padding:8px 10px}.stsw-B{max-width:none}.stsw-C .stb{flex:1;padding:9px 8px}}
+/* v1.92.0 stats scope switch (RYU A안 2026-12-06): pill with 이 언어 / 모든 언어; chosen = filled, other = plain */
+.stsw{display:inline-flex;gap:2px;margin:4px 0 14px;padding:4px;border:1.5px solid var(--line);border-radius:999px;background:var(--sheet)}
+.stsw .stb{font:inherit;font-size:15px;font-weight:600;cursor:pointer;color:var(--ink);background:transparent;border:0;border-radius:999px;padding:8px 18px;min-height:40px;transition:background .15s}
+.stsw .stb:hover:not(.on){background:color-mix(in srgb,var(--lc) 10%,transparent)}.stsw .stb.on{background:var(--lc);color:#fff}
+.stsw .stdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--lc);margin-right:7px;vertical-align:1px}.stsw .stb.on .stdot{background:#fff}
+@media (max-width:600px){.stsw{display:flex}.stsw .stb{flex:1;padding:8px 10px}}
 
 .sttiles{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
 .sttile{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}
@@ -2547,7 +2535,7 @@ var iv=setInterval(function(){var n=Date.now()-t0;if(n>=1200&&!R.classList.conta
     <div class="body" id="view"></div>
   </section>
   <div class="player" id="player" hidden><span class="t" id="pt"></span><button id="ppause" aria-label="일시정지"><span class="pm">❙❙</span><span class="bt"> 일시정지</span></button><button id="pstop" class="pcancel" aria-label="취소"><span class="pm">■</span><span class="bt"> 취소</span></button></div>
-  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-06 v1.91.1 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
+  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-06 v1.92.0 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
 </div>
 
 
