@@ -1983,7 +1983,7 @@ var THRD = (function(){
     find,spk:(t,rd)=>spkBtn(t,rd),go:id=>'data-goto="'+esc(id)+'"',api:location.protocol==="https:"||window.XL_API?"/api/tr":"",voice:location.protocol==="https:"||window.XL_API?"/api/tts":"",read:readOf,say:sayX,log:o=>{/* v1.79.0 RYU: 번역 수 통계 */try{ST.log("tr",o.from+">"+o.to,o.n,o.via)}catch(e){}},open:()=>open(true)});
   function open(push){if(P.active)stopPlay();const was=XO;XO=true;S.q="";$("#q").value="";R.classList.add("xlon");if(!was)$("#view").innerHTML="";render();
     if(push)try{history.pushState(null,"","#"+LANG.code+"/tr")}catch(e){}
-    const sh=$("#sheet");if(sh){const y=sh.getBoundingClientRect().top+scrollY-12;if(Math.abs(scrollY-y)>40)scrollTo({top:Math.max(0,y)})}
+    const sh=$("#app .menubox")||$("#sheet");if(sh){const y=sh.getBoundingClientRect().top+scrollY-8;/* v1.91.0: from the dock 🔍 deep in a lesson, land on the menu row so the sticky band does not cover the 번역 title */if(Math.abs(scrollY-y)>40)scrollTo({top:Math.max(0,y)})}
     if(matchMedia("(hover:hover) and (pointer:fine)").matches)setTimeout(()=>XLATE.focus(),60)}
   function close(){if(!XO)return;XO=false;R.classList.remove("xlon");try{history.replaceState(null,"","#"+LANG.code+"/"+curBun())}catch(e){}}
   /* v1.82.0 (RYU 2026-12-05): 총 번역 · 이번 달 번역 under the page title, from the stats sheet (?tr=1, all languages, 5 min cache) */
@@ -1997,7 +1997,13 @@ var THRD = (function(){
   document.addEventListener("input",e=>{if(XO&&e.target&&e.target.id==="q")close()},true);
   document.addEventListener("keydown",e=>{const t=e.target,tn=t&&t.tagName;if(!XO||tn==="INPUT"||tn==="TEXTAREA")return;if(e.key===","||e.key==="."||e.key==="<"||e.key===">")close();if(e.key==="Escape"){const b=document.querySelector(".xl-big");if(b)b.remove()}},true);
   addEventListener("hashchange",()=>{const tr=/\/tr$/.test(location.hash);if(tr&&!XO)open(false);else if(!tr&&XO){XO=false;R.classList.remove("xlon");render()}});
-  XLATE.button(document.querySelector("#app header .search"));/* the sticky bar shows no search row now (only tabs), so no stick icon */
+  XLATE.button(document.querySelector("#app header .search"));
+  /* v1.91.0 (RYU 2026-12-06): 🔍 next to ⌂ in the bottom dock opens this 번역 page from anywhere on the page (the top search box is out of sight once scrolled; the sticky band is full). The dock now also stays on the 번역 page; its play buttons first close the page and draw the lesson again. */
+  (function dkSearch(n){const h=document.querySelector("#dock .dkhome");if(!h){if(n<40)setTimeout(()=>dkSearch(n+1),250);return}if(h.parentNode.querySelector(".dksrch"))return;
+    const b=document.createElement("button");b.type="button";b.className="dksrch";b.setAttribute("aria-label","번역");b.title="번역";
+    b.innerHTML='<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>';
+    b.onclick=()=>{if(XO){try{XLATE.focus()}catch(e){}return}XLATE.open()};h.after(b)})(0);
+  document.addEventListener("click",e=>{if(!XO)return;const t=e.target.closest&&e.target.closest("#dock .dkgo,#dock .dkmp");if(t){close();render()}},true);/* the sticky bar shows no search row now (only tabs), so no stick icon */
   if(/\/tr$/.test(location.hash))open(false);
 })();
 /* v1.72.0 RYU 2026-12-04 (option B): the title band reaches both screen edges and the very top (CSS block v1.72.0 in index.html). Measures the room beside/above the header
