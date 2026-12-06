@@ -824,7 +824,7 @@ body{background:var(--bg)}
 .svchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.svchip{border:1px solid var(--line);background:var(--sheet);border-radius:999px;padding:4px 11px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer}.svchip.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .svtext{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink);margin-top:4px}
 .svbtns{display:flex;justify-content:flex-end;margin-top:8px}.svdone p{margin:0}
-/* v1.93.0 (RYU 2026-12-06): 설문 v2 — 세 부분, 문항 번호, 1–5 단추, 넓은 화면 2단; 결과 = 응답자 구성 막대 + 학습자 한마디. 채움 = 고른 것만 */
+/* v1.94.0 (RYU 2026-12-06): 설문 v2 — 세 부분, 문항 번호, 1–5 단추, 넓은 화면 2단; 결과 = 응답자 구성 막대 + 학습자 한마디. 채움 = 고른 것만 */
 .sv2{display:grid;gap:12px;margin:8px 0 4px}.sv2 .sv2top{margin:0}
 .sv2box{border:1px solid var(--line);border-radius:14px;background:var(--sheet);overflow:hidden}
 .sv2 .sv2sec{margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:9px 14px;background:color-mix(in srgb,var(--accent) 7%,var(--sheet));border-bottom:1px solid var(--line);line-height:1.35}
@@ -2508,6 +2508,13 @@ html body #app#app .entry:has(>.entry-head .speak.all)::after{left:-5px;border-t
    like the table rows on the same pages. */
 html body #app#app#app#app #view .info .phr>div:not(.ph-t)>.lo,html body #app#app#app#app #view .info .terms .lo{font-size:calc(var(--ts-sm) / var(--tzn))!important;font-weight:700}
 html body #app#app#app#app #view .info .phr>div:not(.ph-t)>.r,html body #app#app#app#app #view .info .phr>div:not(.ph-t)>.m{font-size:calc(var(--ts-cap) / var(--tzn))!important}
+</style><style>/* v1.94.0 (RYU 2026-12-06, mockup A): the original text of the playing sentence / word turns the play colour (colour only, nothing moves; reading and meaning unchanged).
+   .kara = a soft highlighter glow behind the part being read (app.js kara(): --kx/--ky place, --ka strength), strong centre, fading sides. */
+html body #app#app#app#app :is(.entry-head.playing>.w,.line.playing .t1,.card.playing .face .big){color:var(--play)!important}
+html body #app#app#app#app .line.playing .t1 mark{color:inherit!important;text-decoration-color:currentColor!important}
+html body #app#app#app#app .kara{background-image:radial-gradient(ellipse 1.9em .72em at var(--kx,0) var(--ky,0),rgba(255,212,0,calc(.8*var(--ka,0))),rgba(255,212,0,calc(.45*var(--ka,0))) 40%,transparent 100%);background-repeat:no-repeat}
+:root[data-theme="dark"] body #app#app#app#app .kara{background-image:radial-gradient(ellipse 1.9em .72em at var(--kx,0) var(--ky,0),rgba(255,200,0,calc(.5*var(--ka,0))),rgba(255,200,0,calc(.25*var(--ka,0))) 40%,transparent 100%)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body #app#app#app#app .kara{background-image:radial-gradient(ellipse 1.9em .72em at var(--kx,0) var(--ky,0),rgba(255,200,0,calc(.5*var(--ka,0))),rgba(255,200,0,calc(.25*var(--ka,0))) 40%,transparent 100%)}}
 </style></head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
    this screen (img/splash, tools/splash.js, light or dark by the device). The page takes it over with the same screen and keeps it
@@ -2557,7 +2564,7 @@ var iv=setInterval(function(){var n=Date.now()-t0;if(n>=1200&&!R.classList.conta
     <div class="body" id="view"></div>
   </section>
   <div class="player" id="player" hidden><span class="t" id="pt"></span><button id="ppause" aria-label="일시정지"><span class="pm">❙❙</span><span class="bt"> 일시정지</span></button><button id="pstop" class="pcancel" aria-label="취소"><span class="pm">■</span><span class="bt"> 취소</span></button></div>
-  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-06 v1.93.0 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
+  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-06 v1.94.0 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
 </div>
 
 
