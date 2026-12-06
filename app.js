@@ -563,6 +563,40 @@ function releaseHold(){const it=P.queue[P.hold];const tok=++P.token;try{aud().pa
 function advQ(){if(P.hold!=null){P.k++;/* v1.3.0 RYU: a tapped line repeats the chosen count, then the list goes on from the next one (Enter = no end) */if(!P.holdInf&&P.k>=repN(true)){const h=P.queue[P.hold];P.hold=null;holdMark(null);P.k=0;P.i=h?h.ge+1:P.i+1;return}P.i=P.hold;return}const it=P.queue[P.i];if(!it){P.i++;return}/* v2.73 Enter released the loop: go on to the next item */if(P.rel){P.rel=0;P.k=0;P.i=it.ge+1;return}if(P.i<it.ge){const nx=P.queue[P.i+1];if(nx&&nx.tail&&P.eff<2){P.k=0;P.i=it.ge+1;return}P.i++;return}
   if(it.rv){P.k=0;if(it.rvl&&(P.rk||0)<P.eff-1){P.rk=(P.rk||0)+1;P.i=it.rv0}else{if(it.rvl)P.rk=0;P.i++}return}
   if(P.k<(it.kg?P.eff-2:P.eff-1)){P.k++;P.i=it.rs;return}P.k=0;P.i=it.ge+1}
+/* v1.94.0 (RYU 2026-12-06): while a sentence or word plays, a soft highlighter glow follows the part being read in the original text
+   (centre strong, sides fading, so a small timing error still looks right). The clips have no word timings, so the place is estimated:
+   the clip is decoded once (Web Audio) to find where the voice is; the time spent voicing (pauses skipped) is spread over the letters
+   (graphemes; spaces and punctuation count little). Colour only: CSS background on the text box (--kx/--ky/--ka), the letters never move. */
+const KENV={};let KCTX=null,KGEN=0;const KSEG=(()=>{try{return new Intl.Segmenter(undefined,{granularity:"grapheme"})}catch(e){return null}})();
+function kenv(k,src){if(KENV[k])return KENV[k];
+  KENV[k]=fetch(src).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>{if(!KCTX){const C=window.OfflineAudioContext||window.webkitOfflineAudioContext;KCTX=new C(1,1,24000)}const pr=KCTX.decodeAudioData(b,ok,no);if(pr&&pr.then)pr.then(ok,no)})).then(ab=>{
+    const d=ab.getChannelData(0),sr=ab.sampleRate,fl=Math.round(sr*.01),n=Math.floor(d.length/fl),e=new Float32Array(n);let mx=0;
+    for(let i=0;i<n;i++){let s2=0;for(let j=i*fl,J=j+fl;j<J;j++)s2+=d[j]*d[j];e[i]=Math.sqrt(s2/fl);if(e[i]>mx)mx=e[i]}
+    const th=mx*.1,v=new Uint8Array(n);for(let i=0;i<n;i++)v[i]=e[i]>th?1:0;
+    /* gaps shorter than 90 ms inside speech (stops, short breaths) count as voice */
+    for(let i=0;i<n;){if(v[i]){i++;continue}let j=i;while(j<n&&!v[j])j++;if(i>0&&j<n&&j-i<9)for(let q=i;q<j;q++)v[q]=1;i=j}
+    const cum=new Float32Array(n+1);for(let i=0;i<n;i++)cum[i+1]=cum[i]+v[i];return {cum,tot:cum[n]||1,n}}).catch(()=>null);
+  return KENV[k]}
+function karaEl(id){const h=id&&document.getElementById(id);if(!h)return null;if(h.classList.contains("entry-head"))return h.querySelector(":scope>.w");if(h.classList.contains("card"))return h.querySelector(".face .big");return h.querySelector(".t1")}
+function karaMap(t){if(t._km&&t._kmt===t.textContent)return t._km;const g=[];let tot=0;const w=document.createTreeWalker(t,NodeFilter.SHOW_TEXT,{acceptNode:x=>x.parentElement&&x.parentElement.closest(".tm")?2:1});
+  for(let nd;(nd=w.nextNode());){const s=nd.nodeValue;const parts=KSEG?[...KSEG.segment(s)].map(x=>[x.index,x.segment]):[...s].map((c,i)=>[i,c]);
+    for(const [i,c] of parts){const wt=/^\s+$/.test(c)?.35:/^[\p{P}\p{S}]+$/u.test(c)?.15:1;g.push({nd,i,l:c.length,a:tot,b:tot+wt});tot+=wt}}
+  t._km={g,tot:tot||1};t._kmt=t.textContent;return t._km}
+function karaOff(t){if(!t)return;t.classList.remove("kara");t.style.removeProperty("--kx");t.style.removeProperty("--ky");t.style.removeProperty("--ka")}
+function kara(it,a,k,src,tok){const gen=++KGEN;let env=null,x=null,y=null,al=0,last=null;kenv(k,src).then(r=>{env=r});
+  const rng=document.createRange();
+  const step=()=>{if(gen!==KGEN)return;const t=karaEl(it.id);if(last&&last!==t)karaOff(last);last=t;
+    if(tok!==P.token||P.queue[P.i]!==it||(a.ended&&!a.loop)){karaOff(t);return}
+    if(t&&a.duration){const ct=a.currentTime;let p;
+      if(env){const f=Math.min(env.n,Math.max(0,Math.floor(ct*100)));p=env.cum[f]/env.tot}else p=Math.min(1,Math.max(0,(ct-.22)/Math.max(.3,a.duration-.95)));
+      const live=p>0&&p<1&&!a.paused;al+=((live?1:0)-al)*.18;
+      const m=karaMap(t),pos=p*m.tot;let c=m.g.find(q=>q.b>pos)||m.g[m.g.length-1];
+      if(c){try{rng.setStart(c.nd,c.i);rng.setEnd(c.nd,c.i+c.l);const r=rng.getClientRects()[0]||rng.getBoundingClientRect(),tr=t.getBoundingClientRect(),sc=t.offsetWidth&&tr.width?t.offsetWidth/tr.width:1;
+        const frac=(pos-c.a)/Math.max(.01,c.b-c.a),tx=(r.left+r.width*Math.min(1,Math.max(0,frac))-tr.left)*sc,ty=(r.top+r.height/2-tr.top)*sc;
+        if(x===null||Math.abs(ty-y)>4){x=tx;y=ty}else x+=(tx-x)*.3;
+        t.classList.add("kara");t.style.setProperty("--kx",x.toFixed(1)+"px");t.style.setProperty("--ky",y.toFixed(1)+"px");t.style.setProperty("--ka",al.toFixed(3))}catch(e){}}}
+    requestAnimationFrame(step)};
+  requestAnimationFrame(step)}
 function nextPlay(tok){
   if(tok!==P.token)return;if(P.paused){P._resume=()=>nextPlay(tok);return}
   if(P.i>=P.queue.length){if(P.chain){chainNext();return}if(P.single){stopPlay();return}P.round++;P.i=0}
@@ -570,7 +604,7 @@ function nextPlay(tok){
   if(AUD&&!it.noAud){const k=keyOf(it);if(k){const a=aud();let done=false;
     const fin=()=>{if(done||tok!==P.token)return;done=true;a.onended=a.onerror=null;advQ();gapThen(tok,gapMs(it))};
     a.onended=fin;a.onerror=()=>{if(done||tok!==P.token)return;done=true;it.noAud=1;if(!ABLOB[k]){SNDBAD.add(it);sndNote()}nextPlay(tok)};
-    const go=src=>{if(tok!==P.token)return;loadDone();try{a.src=src;a.playbackRate=RATE;a.defaultPlaybackRate=RATE;const pr=a.play();if(pr&&pr.catch)pr.catch(e=>{if(tok!==P.token)return;if(e&&e.name==="NotAllowedError"){stopPlay();ttsWarn();return}a.onerror()})}catch(e){a.onerror()}};
+    const go=src=>{if(tok!==P.token)return;loadDone();try{a.src=src;a.playbackRate=RATE;a.defaultPlaybackRate=RATE;if(!it.ko)kara(it,a,k,src,tok);const pr=a.play();if(pr&&pr.catch)pr.catch(e=>{if(tok!==P.token)return;if(e&&e.name==="NotAllowedError"){stopPlay();ttsWarn();return}a.onerror()})}catch(e){a.onerror()}};
     msMeta(it);if(ABLOB[k])go(ABLOB[k]);else{loadStart();blobUrl(k).then(go,()=>go(aurl(k)))}
     for(let j=1;j<=3;j++){const nx=P.queue[P.i+j];const nk=nx&&keyOf(nx);if(nk)blobUrl(nk).catch(()=>{})}
     return}}
