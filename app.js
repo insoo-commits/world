@@ -648,9 +648,9 @@ function renderBand(){
   /* RYU v12.60: band = bundle picker + intro + 구별 포인트 (like KOR Lang) */
   const b=curBun(),bb=B[b];
   /* v3.34 RYU: 소분류 그림 왼쪽, 설명 오른쪽 */const _txt=`${bb&&bb.i?`<p class="bintro">${laoWrap(bb.i)}</p>`:""}${bb&&bb.tp.length?`<div class="box">${bb.tp.map(t=>/^•\s*/.test(t)?`<p class="bl">${laoWrap(t.replace(/^•\s*/,""))}</p>`:`<p>${laoWrap(t)}</p>`).join("")}</div>`:""}`,_pic=SUBPIC[s.id];$("#band").innerHTML=`<div class="brow"><select id="bsel" class="bsel bigsel" aria-label="묶음 고르기"></select></div>${_pic&&_txt?`<div class="bandrow"><div class="bandpic" aria-hidden="true">${_pic}</div><div class="bandtxt">${_txt}</div></div>`:_txt}${bb&&bb.yt?`<p class="ytrow"><a class="ytbtn" href="${bb.yt}" target="_blank" rel="noopener">▶ YouTube에서 노래 찾아 듣기</a></p>`:""}`;
-  /* v1.37.3 (RYU): phone keeps the 한국어 음성 checkbox left of the play buttons, as JeyCampus; keep it out of #bact while it is redrawn */const KOK=document.querySelector("#controls label.kok");if(KOK)document.getElementById("kbinfo").append(KOK);
+  /* v1.37.3 (RYU): phone keeps the 한국어 음성 checkbox left of the play buttons, as JeyCampus; keep it out of #bact while it is redrawn */const KOK=document.querySelector("#controls label.kok:not(.wsp)"),WSL=document.getElementById("wsLbl");if(KOK)document.getElementById("kbinfo").append(KOK);/* v1.95.0: 단어 띄우기 sits just left of it */if(WSL&&KOK)KOK.before(WSL);
   $("#bact").innerHTML=S.mode==="quiz"||!bb?"":`<button class="speak all" data-playbundle="${b}" data-chain="1" aria-label="이 묶음부터 다음 묶음으로 이어서 반복">${RPT}<span>연속 재생</span><kbd class="kc">C</kbd></button><button class="speak all" data-playbundle="${b}">${RPT}<span>묶음 재생</span><kbd class="kc">G</kbd></button>`;/* v1.13.0 (RYU): keep the playing look through a redraw (card flip etc.) instead of waiting for the 300ms syncBtn tick */try{syncBtn()}catch(_){}
-  if(KOK&&matchMedia("(max-width:600px)").matches&&document.querySelector("#bact .speak.all"))document.getElementById("bact").prepend(KOK);
+  if(KOK&&matchMedia("(max-width:600px)").matches&&document.querySelector("#bact .speak.all")){const BA=document.getElementById("bact");BA.prepend(KOK);/* v1.95.0 RYU: phone row = [띄우기][KOR], the two play buttons on the next row (반복·배속 only in the bottom bar) */if(WSL&&!WSL.hidden){KOK.before(WSL);KOK.after(Object.assign(document.createElement("i"),{className:"wbrk"}))}}
   $("#bsel").innerHTML=s.b.map(id=>{const L=BLAB[id]||[B[id].t,""];return `<option value="${id}" data-ko="${esc(L[0])}" data-lo="${esc(L[1])}"${id===b?" selected":""}>${id===b?"["+(document.documentElement.classList.contains("tab")||matchMedia("(hover:hover) and (pointer:fine)").matches?id:id.split("-").pop())+"] ":""}${esc(L[0])}${L[1]?" ("+esc(L[1])+")":""}</option>`}).join("");
   document.querySelectorAll("[data-mode]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.mode===S.mode));
   $("#repSel").value=String(REP);$("#rateSel").value=String(RATE);
@@ -2093,3 +2093,28 @@ var THRD = (function(){
  fit();addEventListener("resize",later,{passive:true});addEventListener("pageshow",later);
  if(window.ResizeObserver)new ResizeObserver(later).observe(h);
  document.fonts&&document.fonts.ready.then(later)})();
+/* v1.95.0 RYU 2026-12-06 (mockup A): 단어 띄우기 — Lao/Thai/Khmer sentences get a small gap between words.
+   Words come from lang/<code>/ws.js (tools/ws/build.js, the same on every device); the gap is an empty span, so the text, ※ notes and the play glow stay as they are. */
+(function(){const C=window.LANGCODE||LANG.code;if(!/^(lo|th|km)$/.test(C))return;
+ const K=LK+"ws";let on=!!store.get(K,false),V=null,MX=0,X={},busy=false;
+ const lbl=document.getElementById("wsLbl"),chk=document.getElementById("wsChk");if(lbl)lbl.hidden=false;document.documentElement.classList.add("wsl");/* the phone row was laid out before the toggle showed: lay it out again */try{if(matchMedia("(max-width:600px)").matches)renderBand()}catch(_){}
+ const RUN=new RegExp("["+FLC+"ๆໆៗ]+","g");
+ /* fewest words from the list (a lone unknown letter costs 5); unknown letters next to each other stay one piece */
+ const split=t=>{if(X[t])return X[t].split("|");const n=t.length,b=new Array(n+1).fill(null);b[n]={c:0,p:[]};
+   for(let i=n-1;i>=0;i--){let r=null;for(let l=Math.min(MX,n-i);l>=1;l--){const s=t.substr(i,l),k=V.has(s)?1:l===1?5:-1;if(k<0)continue;const nx=b[i+l];if(nx&&(!r||nx.c+k<r.c))r={c:nx.c+k,p:[s].concat(nx.p)}}b[i]=r}
+   const o=[];for(const p of b[0].p){if(o.length&&!V.has(p)&&!V.has(o[o.length-1]))o[o.length-1]+=p;else o.push(p)}return o};
+ const gapsOf=s=>{const g=[];let m;RUN.lastIndex=0;while((m=RUN.exec(s))){let p=m.index;const ps=split(m[0]);for(let i=0;i<ps.length-1;i++){p+=ps[i].length;g.push(p)}}return g};
+ const one=t=>{if(t.dataset.ws)return;t.dataset.ws="1";const nodes=[];const w=document.createTreeWalker(t,NodeFilter.SHOW_TEXT,{acceptNode:x=>x.parentElement.closest(".tm")?2:1});for(let n;(n=w.nextNode());)nodes.push(n);
+   const g=gapsOf(nodes.map(n=>n.nodeValue).join("")).reverse();
+   for(const c of g){let a=0;for(let i=0;i<nodes.length;i++){const n=nodes[i],L=n.nodeValue.length;if(c>a&&c<a+L){const r=n.splitText(c-a);nodes.splice(i+1,0,r);r.before(Object.assign(document.createElement("span"),{className:"wg"}));break}
+     if(c===a+L&&nodes[i+1]){let e=nodes[i+1];while(e.parentNode!==t)e=e.parentNode;e.before(Object.assign(document.createElement("span"),{className:"wg"}));break}a+=L}}
+   delete t._km};
+ const SEL="#view .line .t1, #view .xl-row .t1";
+ const apply=()=>{if(busy)return;busy=true;try{if(on&&V)document.querySelectorAll(SEL).forEach(one);else document.querySelectorAll(SEL).forEach(t=>{if(!t.dataset.ws)return;t.querySelectorAll(".wg").forEach(e=>e.remove());t.normalize();delete t.dataset.ws;delete t._km})}finally{busy=false}};
+ const load=()=>{if(V){apply();return}const s=document.createElement("script");s.src="lang/"+C+"/ws.js"+((window.SWH&&SWH[C+"/ws.js"])?"?v="+SWH[C+"/ws.js"]:"?v=1.95.0");
+   s.onload=()=>{V=new Set((window.WSV||"").split("|"));X=window.WSX||{};MX=0;for(const v of V)MX=Math.max(MX,v.length);apply();try{if(S.mode==="dlg")fitNotes()}catch(_){}};document.head.appendChild(s)};
+ const set=v=>{on=!!v;store.set(K,on);if(chk)chk.checked=on;document.documentElement.classList.toggle("wson",on);if(on)load();else apply()};
+ if(chk){chk.checked=on;chk.addEventListener("change",()=>{set(chk.checked);try{chk.blur()}catch(_){}})}
+ document.documentElement.classList.toggle("wson",on);if(on)load();
+ const vw=document.getElementById("view");if(vw&&window.MutationObserver)new MutationObserver(()=>{if(on&&V&&!busy)requestAnimationFrame(apply)}).observe(vw,{childList:true,subtree:true});
+})();
