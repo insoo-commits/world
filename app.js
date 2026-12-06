@@ -593,7 +593,7 @@ function kara(it,a,k,src,tok){const gen=++KGEN;/* v1.94.1 RYU: the glow of the l
       const m=karaMap(t),pos=p*m.tot;let c=m.g.find(q=>q.b>pos)||m.g[m.g.length-1];
       if(c){try{rng.setStart(c.nd,c.i);rng.setEnd(c.nd,c.i+c.l);const r=rng.getClientRects()[0]||rng.getBoundingClientRect(),tr=t.getBoundingClientRect(),sc=t.offsetWidth&&tr.width?t.offsetWidth/tr.width:1;
         const frac=(pos-c.a)/Math.max(.01,c.b-c.a),tx=(r.left+r.width*Math.min(1,Math.max(0,frac))-tr.left)*sc,ty=(r.top+r.height/2-tr.top)*sc;
-        if(x===null||Math.abs(ty-y)>4){x=tx;y=ty}else x+=(tx-x)*.3;
+        if(x===null||Math.abs(ty-y)>4){x=tx;y=ty}else x+=(tx-x)*.15;
         t.classList.add("kara");t.style.setProperty("--kx",x.toFixed(1)+"px");t.style.setProperty("--ky",y.toFixed(1)+"px");t.style.setProperty("--ka",al.toFixed(3))}catch(e){}}}
     requestAnimationFrame(step)};
   requestAnimationFrame(step)}

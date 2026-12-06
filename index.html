@@ -824,7 +824,7 @@ body{background:var(--bg)}
 .svchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.svchip{border:1px solid var(--line);background:var(--sheet);border-radius:999px;padding:4px 11px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer}.svchip.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .svtext{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink);margin-top:4px}
 .svbtns{display:flex;justify-content:flex-end;margin-top:8px}.svdone p{margin:0}
-/* v1.94.2 (RYU 2026-12-06): 설문 v2 — 세 부분, 문항 번호, 1–5 단추, 넓은 화면 2단; 결과 = 응답자 구성 막대 + 학습자 한마디. 채움 = 고른 것만 */
+/* v1.94.3 (RYU 2026-12-06): 설문 v2 — 세 부분, 문항 번호, 1–5 단추, 넓은 화면 2단; 결과 = 응답자 구성 막대 + 학습자 한마디. 채움 = 고른 것만 */
 .sv2{display:grid;gap:12px;margin:8px 0 4px}.sv2 .sv2top{margin:0}
 .sv2box{border:1px solid var(--line);border-radius:14px;background:var(--sheet);overflow:hidden}
 .sv2 .sv2sec{margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:9px 14px;background:color-mix(in srgb,var(--accent) 7%,var(--sheet));border-bottom:1px solid var(--line);line-height:1.35}
@@ -2508,7 +2508,7 @@ html body #app#app .entry:has(>.entry-head .speak.all)::after{left:-5px;border-t
    like the table rows on the same pages. */
 html body #app#app#app#app #view .info .phr>div:not(.ph-t)>.lo,html body #app#app#app#app #view .info .terms .lo{font-size:calc(var(--ts-sm) / var(--tzn))!important;font-weight:700}
 html body #app#app#app#app #view .info .phr>div:not(.ph-t)>.r,html body #app#app#app#app #view .info .phr>div:not(.ph-t)>.m{font-size:calc(var(--ts-cap) / var(--tzn))!important}
-</style><style>/* v1.94.2 (RYU 2026-12-06, mockup A): the original text of the playing sentence / word turns the play colour (colour only, nothing moves; reading and meaning unchanged).
+</style><style>/* v1.94.3 (RYU 2026-12-06, mockup A): the original text of the playing sentence / word turns the play colour (colour only, nothing moves; reading and meaning unchanged).
    .kara = a soft highlighter glow behind the part being read (app.js kara(): --kx/--ky place, --ka strength), strong centre, fading sides. */
 /* RYU 2026-12-06: gold text and the yellow glow got lost on the gold shading, so every menu now uses the blue playing shade of 기초회화 */
 html body #app#app,html body #app#app[data-g]{--play:#1f6fb8;--play-soft:rgba(40,120,205,.15)}
@@ -2568,7 +2568,7 @@ var iv=setInterval(function(){var n=Date.now()-t0;if(n>=1200&&!R.classList.conta
     <div class="body" id="view"></div>
   </section>
   <div class="player" id="player" hidden><span class="t" id="pt"></span><button id="ppause" aria-label="일시정지"><span class="pm">❙❙</span><span class="bt"> 일시정지</span></button><button id="pstop" class="pcancel" aria-label="취소"><span class="pm">■</span><span class="bt"> 취소</span></button></div>
-  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-06 v1.94.2 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
+  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-06 v1.94.3 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
 </div>
 
 
