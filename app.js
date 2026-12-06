@@ -1070,29 +1070,43 @@ const ST=(()=>{const QK=LK+"stats",IK=LK+"sid",MAX=400;const get=k=>{try{return 
   return {log,send,lesson,meta:()=>({id,v:APPVER,dev,os,pwa,lang:navigator.language||"",tl:LANG.code})};
 })();
 
-/* ---------- 만족도 설문: 내 학습 카드 아래 (묶음 5개, 이틀 이상 공부한 뒤), 도움말에서는 언제든 ---------- */
-const SV=(()=>{const DK=LK+"survey",PK=LK+"svq";const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+/* ---------- 만족도 설문 v2 (v1.93.0, RYU 2026-12-06): 도움말 > 통계·의견 > 의견 보내기에서만 (공부 중에 뜨던 카드는 없앰)
+   9문항: 앱 평가 4 (별점, 도움 1–5, 메뉴, 추천) · 나에 대해 4 (성별, 연령대, 목적, 관심 언어 여럿, 모두 선택) · 바라는 점.
+   새 저장 키(survey2)라 예전 설문에 답한 사람도 한 번 더 답할 수 있어요. 시트 열은 tools/stats/Code.gs SV2와 같은 코드. ---------- */
+const SV2BG=[["g","성별",[["m","남"],["f","여"],["x","응답 안 함"]]],["a","연령대",[["10","10대"],["20","20대"],["30","30대"],["40","40대"],["50","50대"],["60","60대 이상"]]],
+  ["p","배우는 목적",[["vol","봉사·선교"],["trip","여행"],["work","일·출장"],["live","유학·거주"],["int","관심·취미"],["ot","기타"]]]];
+const SV=(()=>{const DK=LK+"survey2",PK=LK+"svq";const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
   const state=()=>{try{return JSON.parse(get(DK)||"{}")}catch(e){return {}}};const ymd=()=>dayStr(new Date());
   function flush(){const p=get(PK);if(!p||!STATS_URL||!navigator.onLine)return;fetch(STATS_URL,{method:"POST",mode:"no-cors",body:p,keepalive:true}).then(()=>put(PK,""),()=>{})}
-  function form(box,inPage){const st=state();
-    if(st.done){box.innerHTML=`<div class="svcard svdone"><p><b>의견 고마워요!</b> 앱을 고치는 데 잘 쓸게요.</p></div>`;return}
-    const a={stars:0,menu:"",rec:"",text:""};
-    box.innerHTML=`<div class="svcard">${inPage?"":`<button type="button" class="svx" aria-label="나중에" title="나중에">×</button>`}<p class="svq"><b>이 앱 어때요?</b> <span class="svs">별을 눌러 주세요</span></p>
-      <div class="svstars" role="radiogroup" aria-label="별점">${[1,2,3,4,5].map(i=>`<button type="button" class="svstar" data-i="${i}" aria-label="별 ${i}개">★</button>`).join("")}</div>
-      <div class="svmore" hidden><p class="svq">가장 도움이 된 메뉴</p><div class="svchips" data-k="menu">${PARTS.filter(p=>p.id!=="PH").map(p=>`<button type="button" class="svchip" data-v="${p.id}">${esc(p.ko)}</button>`).join("")}</div>
-      <p class="svq">친구에게 추천할래요?</p><div class="svchips" data-k="rec"><button type="button" class="svchip" data-v="yes">네</button><button type="button" class="svchip" data-v="maybe">글쎄요</button><button type="button" class="svchip" data-v="no">아니요</button></div>
-      <textarea class="svtext" maxlength="300" rows="3" placeholder="바라는 점이나 고칠 점 (선택)"></textarea><div class="svbtns"><button type="button" class="primary svsend">보내기</button></div></div></div>`;
-    const c=box.firstChild,more=c.querySelector(".svmore");
+  function form(box){const st=state();
+    if(st.done){box.innerHTML=`<div class="svcard svdone"><p><b>의견 고마워요!</b> 앱을 고치는 데 잘 쓸게요. 모은 결과는 <b>사용 통계</b>에서 볼 수 있어요.</p></div>`;return}
+    const a={v:2,stars:0,h:0,menu:"",rec:"",text:"",bg:{l:[]}};let n=0;
+    const chips=(k,opts,multi)=>`<div class="svchips" data-k="${k}"${multi?" data-multi":""}>${opts.map(o=>`<button type="button" class="svchip" data-v="${esc(o[0])}">${esc(o[1])}</button>`).join("")}</div>`;
+    const q=(t,body,sub)=>`<div class="sv2q"><p class="svq"><span class="sv2n">${++n}</span>${t}${sub?` <span class="svs">${sub}</span>`:""}</p>${body}</div>`;
+    const sec=(t,nums,sub)=>`<h4 class="sv2sec"><span class="sv2t">${t}</span>${sub?`<small>${sub}</small>`:""}<em class="sv2cnt">${nums}</em></h4>`,part=(h,b)=>`<section class="sv2box">${h}<div class="sv2body">${b}</div></section>`;
+    const langs=((window.SWL&&SWL.list)||[]).filter(l=>l.ready).map(l=>[l.code,l.ko]);
+    box.innerHTML=`<div class="sv2"><p class="svq sv2top"><b>1분이면 끝나요</b> <span class="svs">이름·이메일 없이 보내져요</span></p>
+      ${part(sec("앱 평가","1–4"),`<div class="sv2grid">
+      ${q("이 앱 어때요?",`<div class="svstars" role="radiogroup" aria-label="별점">${[1,2,3,4,5].map(i=>`<button type="button" class="svstar" data-i="${i}" aria-label="별 ${i}개">★</button>`).join("")}</div><p class="sv2warn" hidden>별점을 먼저 골라 주세요.</p>`,"전체 만족도")}
+      ${q("현지어 공부에 도움이 됐나요?",`<div class="sv2scale">${[1,2,3,4,5].map(i=>`<button type="button" data-h="${i}">${i}</button>`).join("")}</div><div class="sv2ends"><span>전혀</span><span>매우</span></div>`)}
+      ${q("가장 도움이 된 메뉴",chips("menu",PARTS.filter(p=>p.id!=="PH").map(p=>[p.id,p.ko])),esc(LANG.name))}
+      ${q("친구에게 추천할래요?",chips("rec",[["yes","네"],["maybe","글쎄요"],["no","아니요"]]))}</div>`)}
+      ${part(sec("나에 대해","5–8","고르지 않아도 돼요"),`<div class="sv2grid">
+      ${SV2BG.map(b=>q(b[1],chips(b[0],b[2]))).join("")}
+      ${langs.length?q("관심 있는 언어",chips("l",langs,1),"여러 개 골라도 돼요"):""}</div>`)}
+      ${part(sec("바라는 점","9"),q("바라는 점이나 고칠 점","<textarea class=\"svtext\" maxlength=\"300\" rows=\"3\" placeholder=\"자유롭게 써 주세요\"></textarea>","선택")+`
+      <div class="sv2foot"><p class="sv2note">사용 통계에는 합계만 공개하고, 글은 운영자가 고른 것만 이름 없이 보여요.</p><button type="button" class="primary svsend">보내기</button></div>`)}</div>`;
+    const c=box.firstChild,warn=c.querySelector(".sv2warn");
     c.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;e.stopPropagation();
-      if(t.classList.contains("svx")){const d=new Date();d.setDate(d.getDate()+3);put(DK,JSON.stringify({later:dayStr(d)}));box.innerHTML="";return}
-      if(t.classList.contains("svstar")){a.stars=+t.dataset.i;c.querySelectorAll(".svstar").forEach((b,k)=>b.classList.toggle("on",k<a.stars));more.hidden=false;return}
-      if(t.classList.contains("svchip")){const g=t.parentNode;a[g.dataset.k]=t.dataset.v;g.querySelectorAll(".svchip").forEach(b=>b.classList.toggle("on",b===t));return}
-      if(t.classList.contains("svsend")){if(!a.stars)return;a.text=c.querySelector(".svtext").value.trim().slice(0,300);put(PK,JSON.stringify(Object.assign(ST.meta(),{survey:a})));put(DK,JSON.stringify({done:ymd()}));flush();form(box,inPage);if(!inPage)setTimeout(()=>{box.innerHTML=""},4000)}})}
-  function offer(box,seen,days){if(!box||!STATS_URL)return;const st=state();
-    if(st.done||(st.later&&st.later>ymd())||seen<5||days<2){if(!box.querySelector(".svmore:not([hidden])"))box.innerHTML="";return}
-    if(!box.firstChild)form(box,false)}
+      if(t.classList.contains("svstar")){a.stars=+t.dataset.i;warn.hidden=true;c.querySelectorAll(".svstar").forEach((b,k)=>b.classList.toggle("on",k<a.stars));return}
+      if(t.dataset.h){a.h=+t.dataset.h;t.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===t));return}
+      if(t.classList.contains("svchip")){const g=t.parentNode,k=g.dataset.k,v=t.dataset.v;
+        if(g.hasAttribute("data-multi")){const i=a.bg.l.indexOf(v);if(i<0)a.bg.l.push(v);else a.bg.l.splice(i,1);t.classList.toggle("on",i<0);return}
+        if(k==="menu"||k==="rec")a[k]=v;else a.bg[k]=v;g.querySelectorAll(".svchip").forEach(b=>b.classList.toggle("on",b===t));return}
+      if(t.classList.contains("svsend")){if(!a.stars){warn.hidden=false;c.querySelector(".svstars").scrollIntoView({block:"center",behavior:"smooth"});return}
+        a.text=c.querySelector(".svtext").value.trim().slice(0,300);put(PK,JSON.stringify(Object.assign(ST.meta(),{survey:a})));put(DK,JSON.stringify({done:ymd()}));flush();form(box);box.scrollIntoView({block:"start",behavior:"smooth"})}})}
   if(STATS_URL){setTimeout(flush,5000);addEventListener("online",flush)}
-  return {form,offer};
+  return {form};
 })();
 
 /* ---------- 공개 사용 통계 쪽 (도움말 > 사용 통계): 시트가 낸 합계만 ---------- */
@@ -1113,6 +1127,19 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
     k.push(sv("text",{x:100,y:100,class:"stdc","text-anchor":"middle"},fmt(tot)),sv("text",{x:100,y:122,class:"stax","text-anchor":"middle"},unit||"명"));
     return `<div class="stdnw">${svg(200,200,k)}<ul class="stdl">${rows.map((r,i)=>`<li><span class="sw" style="background:${PAL[i%PAL.length]}"></span>${esc(r[0])} <b>${Math.round(100*r[1]/tot)}%</b> (${fmt(r[1])})</li>`).join("")}</ul></div>`}
   function vbars(rows,color){const W=CW,H=160,Bm=24,T=16,n=rows.length,bw=(W-8)/n,m=Math.max(1,...rows.map(r=>r[1])),k=[];rows.forEach((r,i)=>{const hh=(H-Bm-T)*r[1]/m,x=4+i*bw;k.push(sv("rect",{x:x+bw*.12,y:H-Bm-hh,width:bw*.76,height:hh,rx:3,style:"fill:"+color}));if(r[1]&&n<=12)k.push(sv("text",{x:x+bw/2,y:H-Bm-hh-4,class:"stax","text-anchor":"middle"},fmt(r[1])));if(n<=12||i%3===0)k.push(sv("text",{x:x+bw/2,y:H-7,class:"stax","text-anchor":"middle"},r[0]))});return svg(W,H,k)}
+  /* v1.93.0 (RYU 2026-12-06): 설문 v2 결과. Code.gs가 5명 미만인 문항·집단은 빼거나 null로 보내고, 글은 운영자가 "공개"에 체크한 것만 보냄 */
+  function sv2(d,tile){const s=d.survey,pct=(n,t)=>t?Math.round(100*n/t):0,lab=(k,c)=>{const b=SV2BG.find(x=>x[0]===k),o=b&&b[2].find(x=>x[0]===c);return o?o[1]:c};
+    const grey="color-mix(in srgb,var(--muted) 40%,var(--sheet))";
+    let h=card("만족도 설문",`<div class="sttiles">${tile(fmt(s.n),"응답")}${tile(s.avg==null?"–":s.avg+" ★","평균 별점")}${tile(s.helpedPct==null?"–":s.helpedPct+"%","도움 됐다","4–5점")}${tile(s.recPct==null?"–":s.recPct+"%","추천 의향")}</div>`+vbars(["1★","2★","3★","4★","5★"].map((l,i)=>[l,(s.dist||[])[i]||0]),"#C0801F"),1);
+    const menus=d.tl===LANG.code?(s.menus||[]).map(r=>[(PARTS.find(p=>p.id===r[0])||{}).ko,r[1]]).filter(r=>r[0]):[];
+    if(menus.length){const t=menus.reduce((x,r)=>x+r[1],0);h+=card("가장 도움 된 메뉴",`<div class="sthb">${menus.slice(0,8).map((r,i)=>`<div class="sthr"><div class="sthl">${esc(r[0])}</div><div class="stht"><i style="width:${pct(r[1],menus[0][1])}%;background:${PAL[i%PAL.length]}"></i></div><b>${pct(r[1],t)}%</b></div>`).join("")}</div>`)}
+    const mix=s.mix||{},keys=SV2BG.map(b=>b[0]).filter(k=>mix[k]&&mix[k].length);
+    if(keys.length)h+=card("응답자 구성",`<div class="stmix">${keys.map(k=>{const rows=mix[k],t=rows.reduce((x,r)=>x+r[1],0),col=(c,i)=>/^(x|ot)$/.test(c)?grey:PAL[i%PAL.length];
+      return `<div class="stmq"><div class="stmql">${esc(SV2BG.find(b=>b[0]===k)[1])}</div><div class="stmbar">${rows.map((r,i)=>`<i style="width:${(100*r[1]/t).toFixed(1)}%;background:${col(r[0],i)}" title="${esc(lab(k,r[0]))} ${pct(r[1],t)}%"></i>`).join("")}</div><div class="stleg stmleg">${rows.map((r,i)=>`<span><span class="sw" style="background:${col(r[0],i)}"></span>${esc(lab(k,r[0]))} ${pct(r[1],t)}%</span>`).join("")}</div></div>`}).join("")}</div>`);
+    if(s.langs&&s.langs.length&&s.langsN){h+=card("관심 있는 언어",`<div class="sthb">${s.langs.slice(0,13).map(r=>{const l=window.SWL&&SWL.get(r[0]);return `<div class="sthr"><div class="sthl">${esc(l?l.ko:r[0])}</div><div class="stht"><i style="width:${pct(r[1],s.langsN)}%;background:${l&&l.c||PAL[0]}"></i></div><b>${pct(r[1],s.langsN)}%</b></div>`}).join("")}</div><p class="stnote">답한 ${fmt(s.langsN)}명 가운데 고른 비율 (여러 개 고를 수 있어요)</p>`)}
+    if(s.by&&s.by.some(r=>r[1]!=null))h+=card("목적별 도움 됐다",`<div class="sthb">${s.by.map(r=>`<div class="sthr"><div class="sthl">${esc(lab("p",r[0]))}</div><div class="stht"><i style="width:${r[1]==null?0:r[1]}%;background:${PAL[0]}"></i></div><b>${r[1]==null?"–":r[1]+"%"}</b></div>`).join("")}</div><p class="stnote">5명 미만인 집단은 –로 숨겨요.</p>`);
+    if(s.quotes&&s.quotes.length)h+=card("학습자 한마디",`<div class="stqs">${s.quotes.slice(0,6).map(x=>{const l=window.SWL&&SWL.get(x.l);return `<blockquote class="stq"><p>“${esc(x.t)}”</p>${x.ko&&x.ko!==x.t?`<p class="stqk">${esc(x.ko)}</p>`:""}<small>${[l?l.ko:"",x.p?lab("p",x.p):""].filter(Boolean).map(esc).join(" · ")}</small></blockquote>`}).join("")}</div>`,1);
+    return h}
   function draw(box,d){CTAG=d.tl===LANG.code;CW=Math.max(280,Math.min(1000,(box.clientWidth||640)-30));const t=d.totals||{};
     const pname={};PARTS.forEach((p,i)=>{pname[String(i+1)]=p.ko});
     /* v4.5: 시트에 다른 앱(복사해 온 시트) 기록이 섞여 있어도 이 앱 묶음·메뉴만 보여 줌 *//* v4.14: 구글 시트가 "1-01-01" 같은 묶음 번호를 날짜(2001-01-01)로 바꿔 저장해서, 통계가 "Mon Jan 01 2001 ..." 같은 글로 와요. 다시 묶음 번호로 되돌림 */
@@ -1131,7 +1158,7 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
       (d.tl&&areas.length?card("메뉴별 열람",hbars(areas.map(r=>[pname[r[0]],r[1]]))):"")+
       (d.devices&&d.devices.length?card("기기",donut(d.devices.map(r=>[{phone:"휴대폰",tablet:"태블릿",computer:"컴퓨터"}[r[0]]||r[0],r[1]]))):"")+
       (d.os&&d.os.length?card("운영체제",hbars(d.os)):"")+
-      (d.survey&&d.survey.n?card("만족도 설문",`<div class="sttiles">${tile(fmt(d.survey.n),"응답")}${tile(d.survey.avg==null?"–":d.survey.avg+" ★","평균 별점")}${tile(d.survey.recPct==null?"–":d.survey.recPct+"%","추천 의향")}</div>`+vbars(["1★","2★","3★","4★","5★"].map((l,i)=>[l,(d.survey.dist||[])[i]||0]),"#C0801F")):"")+
+      (d.survey&&d.survey.n&&d.survey.v2?sv2(d,tile):"")+(d.survey&&d.survey.n&&!d.survey.v2?card("만족도 설문",`<div class="sttiles">${tile(fmt(d.survey.n),"응답")}${tile(d.survey.avg==null?"–":d.survey.avg+" ★","평균 별점")}${tile(d.survey.recPct==null?"–":d.survey.recPct+"%","추천 의향")}</div>`+vbars(["1★","2★","3★","4★","5★"].map((l,i)=>[l,(d.survey.dist||[])[i]||0]),"#C0801F")):"")+
       (d.quizHist&&d.quizHist.some(Boolean)?card("퀴즈 점수 분포",vbars(["0–19%","20–39%","40–59%","60–79%","80–100%"].map((l,i)=>[l,d.quizHist[i]||0]),"#1E7F4F")):"")+
       (d.hours&&d.hours.some(Boolean)?card("공부하는 시간 (한국 시간)",vbars(d.hours.map((v,i)=>[String(i),v]),"#0F8A8A"),1):"")+
       `<p class="stnote">${d.updated?"업데이트 "+esc(d.updated):""}${d.first?" · "+esc(d.first)+"부터":""}. ${d.tl===LANG.code?esc(LANG.name)+"를 공부한 기기만 센 합계예요":"모든 언어를 합친 합계예요"}. 이름 없이 모아요. 기기 번호나 한 사람의 점수는 보여 주지 않아요. 2026-11-28부터 묶음 열람은 10초 넘게 본 묶음만 셉니다(그 전보다 적게 나와요).</p></div>`}
@@ -1157,7 +1184,7 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
   `<h3>함께 공부하는 말풍선 친구</h3><p>${LANG.mascot}</p><div class="elerow"><figure>${ele("main","")}<figcaption>반가워요</figcaption></figure><figure>${ele("happy","")}<figcaption>잘했어요 (퀴즈 80% 이상)</figcaption></figure><figure>${ele("think","")}<figcaption>다음 묶음은?</figcaption></figure><figure>${ele("try","")}<figcaption>다시 해 봐요</figcaption></figure></div>`}
   const ph=PARTS.find(p=>p.id==="PH");if(ph&&STATS_URL&&!B[HP+"-03-01"]){const mk=(t,info)=>({t,h:"",i:"",w:[],tp:[],nx:[],pr:[],dl:[],sm:null,qz:[],info});
     B[HP+"-03-01"]=mk("사용 통계",`<h2>사용 통계</h2><div class="sub2">이 앱을 얼마나, 어떻게 쓰는지</div><p>몇 명이 이 앱으로 공부하는지, 어떤 묶음을 많이 여는지, 퀴즈 점수는 어떤지 모은 합계예요. 이름이나 이메일은 모으지 않고, 기기마다 무작위 번호만 써요.</p><div id="stbox"></div>`);
-    B[HP+"-03-02"]=mk("의견 보내기",`<h2>이 앱 어때요?</h2><div class="sub2">짧은 만족도 설문</div><p>별점과 한두 가지 질문이에요. 이름 없이 보내지고, 앱을 고치는 데 써요.</p><div id="svpage"></div>`);
+    B[HP+"-03-02"]=mk("의견 보내기",`<h2>이 앱 어때요?</h2><div class="sub2">짧은 만족도 설문</div><p>앱 평가 4개, 나에 대해 4개(선택), 바라는 점 1개예요. 이름 없이 보내지고, 모은 합계는 사용 통계에서 볼 수 있어요.</p><div id="svpage"></div>`);
     {/* v4.4 RYU: 한국어배우기처럼 도움말에 "통계·의견" 소분류 */const sc={id:"PH-C",name:"통계·의견",b:[HP+"-03-01",HP+"-03-02"],part:"PH",code:HP+"-"+String(ph.subs.length+1).padStart(2,"0")};ph.subs.push(sc);SUBS[sc.id]=sc;/* v4.30 RYU: 새로고침해도 통계·의견 화면 그대로 (이 소분류는 S보다 늦게 생겨서 첫 메뉴로 돌아갔음) */if(saved.part==="PH"&&saved.sub===sc.id&&S.sub!==sc.id){S.part="PH";S.sub=sc.id;S.lastSub.PH=sc.id;try{render()}catch(_){}}}Object.assign(BLAB,{[HP+"-03-01"]:["사용 통계",""],[HP+"-03-02"]:["의견 보내기 (설문)",""]})}}
 
 /* ---------- 내 학습 카드 ---------- */
@@ -1192,7 +1219,7 @@ const streak=()=>MINE.streak(DAYS);
 function drawMine(){const box=document.getElementById("mine");if(!box)return;
   const L=LORDER(),{n,pct,bar}=MINE.prog(L,isSeen),nx=MINE.next(L,L.indexOf(curBun()),isSeen);
   const t=today(),tl=Object.keys(t.s).length,st=streak(),rv=revKeys().length;
-  SV.offer(document.getElementById("svbox"),Object.keys(SEEN).length,DAYS.length);
+  /* v1.93.0 RYU 2026-12-06: 공부 중에 뜨던 설문 카드 없앰 (설문은 도움말 > 의견 보내기에만) */
   box.innerHTML=/* v1.8.0 RYU: label on top, number below, unit small */`<div class="mn mn-st${st?" on":""}"><span class="ml">연속 학습</span><b><span class="fire" aria-hidden="true">🔥</span>${st}<em>일</em></b></div>`+
    `<div class="mn mn-pr"><span class="ml">내 진도</span><b>${pct}%<em>${n.toLocaleString()} / ${L.length.toLocaleString()} 묶음</em></b><div class="mbar"><i style="width:${bar}%"></i></div></div>`+
    `<div class="mn mn-td"><span class="ml">오늘 공부</span><b>${tl}<em>묶음${t.q?" · 퀴즈 "+t.q+"번":""}</em></b></div>`+
@@ -1333,7 +1360,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-playbundle
 /* ---------- render: 기록, 내 학습, 도움말 쪽 ---------- */
 const _render40=render;render=function(){_render40();if(!S.q.trim()){const b=curBun();track(b);
   if(b===HP+"-03-01"){const x=document.getElementById("stbox");if(x)STP.page(x)}
-  if(b===HP+"-03-02"){const x=document.getElementById("svpage");if(x)SV.form(x,true)}}
+  if(b===HP+"-03-02"){const x=document.getElementById("svpage");if(x)SV.form(x)}}
   drawMine()};
 /* render(); RYU 2026-11-29 (faster start): the render() after the help-page wrapper below draws this too, so the main page is drawn twice at start, not three times */
 

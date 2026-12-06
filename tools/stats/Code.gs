@@ -10,6 +10,8 @@
  *           speak (value 1 = % match of a spoken sentence, v1.13)
  *           quiz (value 1 = right, value 2 = questions) · topik (same, TOPIK practice set) · play (value 1 = lesson/all)
  * Sheet "summary": totals and tables made with formulas from "events".
+ * Survey v2 (app v1.93.0, RYU 2026-12-06): 9 questions; new columns after 'study language' (helped, 성별, 연령대, 목적, 관심 언어,
+ *   comment (Korean) = automatic translation, 공개 (한마디) checkbox, survey version 2). Old rows stay as they are.
  * Sheet "survey" (v1.11): one row per answer of the in-app satisfaction survey.
  *   received | device id | stars (1-5) | most helpful menu | recommend (yes/maybe/no) | comment | app version | device | OS | language | study language
  * v4.14: lesson codes like 1-01-01 are written as text (leading ') because Sheets turned them into dates; old date cells are read back as yy-MM-dd.
@@ -22,7 +24,18 @@
 var EVENTS = 'events', SUMMARY = 'summary';
 var HEAD = ['received', 'device time', 'device id', 'event', 'lesson', 'value 1', 'value 2', 'device', 'OS', 'app version', 'language', 'installed', 'study language'];
 var OK_EVENTS = {open: 1, lesson: 1, quiz: 1, topik: 1, play: 1, speak: 1, tr: 1};  // tr = 번역 page sentence (machine result kept 3 s, since v1.81.2) (lesson = <tl>:ko>sw, value 1 = chars, value 2 = engine), 2026-12-05
-var SURVEY = 'survey', SHEAD = ['received', 'device id', 'stars', 'most helpful menu', 'recommend', 'comment', 'app version', 'device', 'OS', 'language', 'study language'];
+var SURVEY = 'survey', SHEAD = ['received', 'device id', 'stars', 'most helpful menu', 'recommend', 'comment', 'app version', 'device', 'OS', 'language', 'study language',
+  'helped (1-5)', '성별', '연령대', '목적', '관심 언어', 'comment (Korean)', '공개 (한마디)', 'survey version'];
+/* survey v2 (app v1.93.0, RYU 2026-12-06): the app sends codes, the sheet keeps Korean words. Same codes as app.js SV2BG.
+   RYU: tick "공개 (한마디)" on a row and its comment shows, with no name, under 학습자 한마디 on 사용 통계 (within 10 minutes). */
+var SV2 = {
+  g: {m: '남', f: '여', x: '응답 안 함'},
+  a: {'10': '10대', '20': '20대', '30': '30대', '40': '40대', '50': '50대', '60': '60대 이상'},
+  p: {vol: '봉사·선교', trip: '여행', work: '일·출장', live: '유학·거주', int: '관심·취미', ot: '기타'}
+};
+var SV2_ORDER = {g: ['m', 'f', 'x'], a: ['10', '20', '30', '40', '50', '60'], p: ['vol', 'trip', 'work', 'live', 'int', 'ot']};
+var SV2_COL = {g: '성별', a: '연령대', p: '목적'}, SV2_MIN = 5;   // a question or a group with fewer answers than SV2_MIN is not shown in the app
+var LKO = {lo: '라오스어', th: '태국어', km: '크메르어', vi: '베트남어', id: '인도네시아어', ne: '네팔어', bn: '벵골어', mn: '몽골어', sw: '스와힐리어', rw: '르완다어', en: '영어', es: '스페인어', el: '그리스어'};
 
 function doPost(e) {
   var bd0 = null; try { bd0 = JSON.parse(e.postData.contents).board; } catch (err) {}
@@ -45,7 +58,15 @@ function doPost(e) {
     if (sv && sv.stars >= 1 && sv.stars <= 5) {
       var ss = sheet_(SURVEY);
       if (ss.getLastRow() === 0) ss.getRange(1, 1, 1, SHEAD.length).setValues([SHEAD]).setFontWeight('bold');
-      ss.appendRow([now, id, Math.round(sv.stars), clean_(sv.menu, 10), clean_(sv.rec, 10), clean_(sv.text, 300), clean_(d.v, 30), clean_(d.dev, 12), clean_(d.os, 12), clean_(d.lang, 12), tl]);
+      var row = [now, id, Math.round(sv.stars), clean_(sv.menu, 10), clean_(sv.rec, 10), clean_(sv.text, 300), clean_(d.v, 30), clean_(d.dev, 12), clean_(d.os, 12), clean_(d.lang, 12), tl];
+      if (sv.v === 2) {
+        if (ss.getLastColumn() < SHEAD.length) ss.getRange(1, 1, 1, SHEAD.length).setValues([SHEAD]).setFontWeight('bold');
+        var bg = sv.bg || {}, h = Math.round(Number(sv.h)), ls = (Array.isArray(bg.l) ? bg.l : []).filter(function (c) { return LKO[c]; }).slice(0, 13);
+        row = row.concat([h >= 1 && h <= 5 ? h : '', SV2.g[String(bg.g)] || '', SV2.a[String(bg.a)] || '', SV2.p[String(bg.p)] || '',
+          ls.map(function (c) { return LKO[c]; }).join(', '), koText_(String(sv.text || '').slice(0, 300)), false, 2]);
+      }
+      ss.appendRow(row);
+      if (sv.v === 2) ss.getRange(ss.getLastRow(), SHEAD.indexOf('공개 (한마디)') + 1).insertCheckboxes();
       CacheService.getScriptCache().removeAll(['stats', 'stats:' + (tl || 'lo')]);
     }
     return ContentService.createTextOutput('ok ' + rows.length);
@@ -135,16 +156,47 @@ function stats_(only) {
     survey: survey_(only), totals: t, langs: Object.keys(langs).map(function (k) { return [k, Object.keys(langs[k].ids).length, langs[k].lessons]; }), daily: dayList, monthly: monList, top: pairs(lessons).slice(0, 15), areas: pairs(areas), devices: pairs(devs), os: pairs(oss), quizHist: hist, hours: hours};
 }
 
-/** survey totals for the public page: no comments, no device ids */
+/** survey totals for the public page: no device ids; comments only where RYU ticked 공개 (한마디).
+ *  v2 (app v1.93.0): helpedPct, menus, mix (who answered), langs (interested, several each), by (helped by purpose), quotes. Under SV2_MIN: left out / null. */
 function survey_(only) {
-  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SURVEY), out = {n: 0, avg: null, dist: [0, 0, 0, 0, 0], recPct: null};
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SURVEY), out = {v2: true, n: 0, avg: null, dist: [0, 0, 0, 0, 0], recPct: null, helpedPct: null, menus: [], mix: {}, langs: [], langsN: 0, by: [], quotes: []};
   if (!sh || sh.getLastRow() < 2) return out;
-  var rows = sh.getRange(2, 1, sh.getLastRow() - 1, SHEAD.length).getValues(), sum = 0, rec = 0, recN = 0;
-  rows.forEach(function (r) { var st = Number(r[2]); if (!(st >= 1 && st <= 5)) return; if (only && String(r[10] || 'lo') !== only) return; out.n++; sum += st; out.dist[st - 1]++;
-    if (r[4]) { recN++; if (r[4] === 'yes') rec++; } });
+  var nc = Math.min(sh.getLastColumn(), SHEAD.length), rows = sh.getRange(2, 1, sh.getLastRow() - 1, nc).getValues(), sum = 0, rec = 0, recN = 0, hp = 0, hN = 0, menus = {}, langs = {};
+  var C = function (name) { return SHEAD.indexOf(name); }, back = {}, cnt = {}, by = {}, lback = {};
+  for (var k in SV2) { back[k] = {}; cnt[k] = {}; for (var c in SV2[k]) back[k][SV2[k][c]] = c; }
+  for (var l in LKO) lback[LKO[l]] = l;
+  SV2_ORDER.p.forEach(function (c) { by[c] = [0, 0]; });
+  rows.forEach(function (r) {
+    var st = Number(r[2]); if (!(st >= 1 && st <= 5)) return; if (only && String(r[10] || 'lo') !== only) return;
+    out.n++; sum += st; out.dist[st - 1]++;
+    if (r[4]) { recN++; if (r[4] === 'yes') rec++; }
+    if (r[3]) menus[r[3]] = (menus[r[3]] || 0) + 1;
+    if (nc < SHEAD.length || Number(r[C('survey version')]) !== 2) return;
+    var h = Number(r[C('helped (1-5)')]), ok = h >= 1 && h <= 5, good = h >= 4;
+    if (ok) { hN++; if (good) hp++; }
+    for (var k in SV2_COL) { var code = back[k][String(r[C(SV2_COL[k])])]; if (code != null) cnt[k][code] = (cnt[k][code] || 0) + 1; }
+    var pc = back.p[String(r[C('목적')])]; if (pc != null && ok) { by[pc][0]++; if (good) by[pc][1]++; }
+    var ls = String(r[C('관심 언어')] || '').split(/\s*,\s*/).map(function (x) { return lback[x]; }).filter(Boolean);
+    if (ls.length) { out.langsN++; ls.forEach(function (x) { langs[x] = (langs[x] || 0) + 1; }); }
+    if (r[C('공개 (한마디)')] === true && r[5]) out.quotes.push({t: String(r[5]).slice(0, 300), ko: String(r[C('comment (Korean)')] || ''), l: String(r[10] || 'lo'), p: pc || ''});
+  });
   if (out.n) out.avg = Math.round(10 * sum / out.n) / 10;
   if (recN) out.recPct = Math.round(100 * rec / recN);
+  if (hN >= SV2_MIN) out.helpedPct = Math.round(100 * hp / hN);
+  out.menus = Object.keys(menus).map(function (k) { return [k, menus[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
+  for (var k in SV2_COL) { var list = SV2_ORDER[k].filter(function (c) { return cnt[k][c]; }).map(function (c) { return [c, cnt[k][c]]; });
+    if (list.reduce(function (t, x) { return t + x[1]; }, 0) >= SV2_MIN) out.mix[k] = list; }
+  if (out.langsN >= SV2_MIN) out.langs = Object.keys(langs).map(function (k) { return [k, langs[k]]; }).sort(function (a, b) { return b[1] - a[1]; }); else out.langsN = 0;
+  out.by = SV2_ORDER.p.map(function (c) { return [c, by[c][0] >= SV2_MIN ? Math.round(100 * by[c][1] / by[c][0]) : null]; });
+  out.quotes = out.quotes.reverse().slice(0, 6);   // newest first
   return out;
+}
+/** Korean translation of a survey comment (Google Translate in Apps Script); Korean text stays as it is */
+function koText_(t) {
+  if (!t) return '';
+  var hg = (t.match(/[\uAC00-\uD7A3]/g) || []).length;
+  if (hg * 2 >= t.replace(/\s/g, '').length) return clean_(t, 300);
+  try { return clean_(LanguageApp.translate(t, '', 'ko'), 400); } catch (e) { return ''; }
 }
 
 /** Run once from the editor: makes the two sheets with headers and summary formulas. */
