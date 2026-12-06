@@ -437,7 +437,7 @@ function utterOf(it){const u=new SpeechSynthesisUtterance();
   if(it.ko){u.text=koSay(it.text);u.lang="ko-KR";if(VKO)u.voice=VKO;u.rate=RATE}
   else if(VLO||!it.rd){u.text=rep(it.text);u.lang=LANG.tts;if(VLO)u.voice=VLO;u.rate=RATE}
   else{u.text=it.rd;u.lang="ko-KR";if(VKO)u.voice=VKO;u.rate=RATE}return u}
-function mark(id){document.querySelectorAll(".playing").forEach(e=>e.classList.remove("playing"));if(id){const el=document.getElementById(id);if(el){el.classList.add("playing");const cz=P.ctr;P.ctr=0;/* v1.44.0 RYU 2026-12-03: a playing sentence goes to about 1/3 from the top of the visible area (placeEl) */if((cz&&el.classList.contains("line"))||P.follow)placeEl(el)}}}
+function mark(id){document.querySelectorAll(".playing").forEach(e=>e.classList.remove("playing"));document.querySelectorAll(".kara").forEach(e=>{const h=id&&document.getElementById(id);if(!h||!h.contains(e))karaOff(e)});if(id){const el=document.getElementById(id);if(el){el.classList.add("playing");const cz=P.ctr;P.ctr=0;/* v1.44.0 RYU 2026-12-03: a playing sentence goes to about 1/3 from the top of the visible area (placeEl) */if((cz&&el.classList.contains("line"))||P.follow)placeEl(el)}}}
 /* v1.3.6 RYU: in 문장연습 a tapped sentence, or one reached with ← →, is placed by placeEl (v1.44.0: about 1/3 from the top) */
 /* the player bar may appear a moment after the tap, so check once more */function ctrSoon(el){requestAnimationFrame(()=>centerEl(el));setTimeout(()=>centerEl(el),400)}
 /* v1.44.0 RYU 2026-12-03: the playing item sits about 1/3 from the top of the visible area (below the pinned menu bar, above the player).
@@ -583,9 +583,9 @@ function karaMap(t){if(t._km&&t._kmt===t.textContent)return t._km;const g=[];let
     for(const [i,c] of parts){const wt=/^\s+$/.test(c)?.35:/^[\p{P}\p{S}]+$/u.test(c)?.15:1;g.push({nd,i,l:c.length,a:tot,b:tot+wt});tot+=wt}}
   t._km={g,tot:tot||1};t._kmt=t.textContent;return t._km}
 function karaOff(t){if(!t)return;t.classList.remove("kara");t.style.removeProperty("--kx");t.style.removeProperty("--ky");t.style.removeProperty("--ka")}
-function kara(it,a,k,src,tok){const gen=++KGEN;let env=null,x=null,y=null,al=0,last=null;kenv(k,src).then(r=>{env=r});
+function kara(it,a,k,src,tok){const gen=++KGEN;/* v1.94.1 RYU: the glow of the line before must not stay */document.querySelectorAll(".kara").forEach(karaOff);let env=null,x=null,y=null,al=0,last=null;kenv(k,src).then(r=>{env=r});
   const rng=document.createRange();
-  const step=()=>{if(gen!==KGEN)return;const t=karaEl(it.id);if(last&&last!==t)karaOff(last);last=t;
+  const step=()=>{if(gen!==KGEN){if(last&&last!==karaEl(P.queue[P.i]&&P.queue[P.i].id))karaOff(last);return}const t=karaEl(it.id);if(last&&last!==t)karaOff(last);last=t;
     if(tok!==P.token||P.queue[P.i]!==it||(a.ended&&!a.loop)){karaOff(t);return}
     if(t&&a.duration){const ct=a.currentTime;let p;
       if(env){const f=Math.min(env.n,Math.max(0,Math.floor(ct*100)));p=env.cum[f]/env.tot}else p=Math.min(1,Math.max(0,(ct-.22)/Math.max(.3,a.duration-.95)));
