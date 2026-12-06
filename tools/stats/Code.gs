@@ -27,7 +27,7 @@ var OK_EVENTS = {open: 1, lesson: 1, quiz: 1, topik: 1, play: 1, speak: 1, tr: 1
 var SURVEY = 'survey', SHEAD = ['received', 'device id', 'stars', 'most helpful menu', 'recommend', 'comment', 'app version', 'device', 'OS', 'language', 'study language',
   'helped (1-5)', '성별', '연령대', '목적', '관심 언어', 'comment (Korean)', '공개 (한마디)', 'survey version'];
 /* survey v2 (app v1.93.0, RYU 2026-12-06): the app sends codes, the sheet keeps Korean words. Same codes as app.js SV2BG.
-   RYU: tick "공개 (한마디)" on a row and its comment shows, with no name, under 학습자 한마디 on 사용 통계 (within 10 minutes). */
+   RYU: tick "공개 (한마디)" on a row and its comment shows, with no name, under 학습자 한마디 on 사용 통계 (within 1 minute). */
 var SV2 = {
   g: {m: '남', f: '여', x: '응답 안 함'},
   a: {'10': '10대', '20': '20대', '30': '30대', '40': '40대', '50': '50대', '60': '60대 이상'},
@@ -77,7 +77,7 @@ function doPost(e) {
   }
 }
 
-/** GET ?stats=1: totals only (no device ids, no single scores) for the app's public 학습 통계 page. Cached 10 minutes.
+/** GET ?stats=1: totals only (no device ids, no single scores) for the app's public 학습 통계 page. Cached 1 minute (RYU 2026-12-06: was 10 minutes; a new number shows within a minute).
  *  v1.2.6 (RYU 2026-11-29): &tl=th gives only that study language's numbers (learners, graphs, top bundles, survey); without tl: all languages. */
 function doGet(e) {
   if (e && e.parameter && e.parameter.board) return json_(boardList_());
@@ -90,7 +90,7 @@ function doGet(e) {
   var tl = /^[a-z]{2,3}$/.test(e.parameter.tl || '') ? e.parameter.tl : '';
   var cache = CacheService.getScriptCache(), key = 'stats' + (tl ? ':' + tl : ''), hit = cache.get(key);
   var json = hit || JSON.stringify(stats_(tl));
-  if (!hit) cache.put(key, json, 600);
+  if (!hit) cache.put(key, json, 60);
   return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
 }
 
