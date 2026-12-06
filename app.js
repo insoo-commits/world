@@ -2109,12 +2109,12 @@ var THRD = (function(){
    for(const c of g){let a=0;for(let i=0;i<nodes.length;i++){const n=nodes[i],L=n.nodeValue.length;if(c>a&&c<a+L){const r=n.splitText(c-a);nodes.splice(i+1,0,r);r.before(Object.assign(document.createElement("span"),{className:"wg"}));break}
      if(c===a+L&&nodes[i+1]){let e=nodes[i+1];while(e.parentNode!==t)e=e.parentNode;e.before(Object.assign(document.createElement("span"),{className:"wg"}));break}a+=L}}
    delete t._km};
- const SEL="#view .line .t1, #view .xl-row .t1";
+ const SEL="#view .line .t1, #view .xl-row .t1, #intro .sample .s1";/* v1.95.3: the intro sample sentence too */
  const apply=()=>{if(busy)return;busy=true;try{if(on&&V)document.querySelectorAll(SEL).forEach(one);else document.querySelectorAll(SEL).forEach(t=>{if(!t.dataset.ws)return;t.querySelectorAll(".wg").forEach(e=>e.remove());t.normalize();delete t.dataset.ws;delete t._km})}finally{busy=false}};
  const load=()=>{if(V){apply();return}const s=document.createElement("script");s.src="lang/"+C+"/ws.js"+((window.SWH&&SWH[C+"/ws.js"])?"?v="+SWH[C+"/ws.js"]:"?v=1.95.0");
    s.onload=()=>{V=new Set((window.WSV||"").split("|"));X=window.WSX||{};MX=0;for(const v of V)MX=Math.max(MX,v.length);apply();try{if(S.mode==="dlg")fitNotes()}catch(_){}};document.head.appendChild(s)};
  const set=v=>{on=!!v;store.set(K,on);if(chk)chk.checked=on;document.documentElement.classList.toggle("wson",on);if(on)load();else apply()};
  if(chk){chk.checked=on;chk.addEventListener("change",()=>{set(chk.checked);try{chk.blur()}catch(_){}})}
  document.documentElement.classList.toggle("wson",on);if(on)load();
- const vw=document.getElementById("view");if(vw&&window.MutationObserver)new MutationObserver(()=>{if(on&&V&&!busy)requestAnimationFrame(apply)}).observe(vw,{childList:true,subtree:true});
+ const MO=()=>{if(on&&V&&!busy)requestAnimationFrame(apply)};if(window.MutationObserver){const vw=document.getElementById("view");if(vw)new MutationObserver(MO).observe(vw,{childList:true,subtree:true});const it=()=>{const e=document.getElementById("intro");if(e)new MutationObserver(MO).observe(e,{childList:true,subtree:true});return !!e};if(!it())addEventListener("load",it,{once:true})}
 })();

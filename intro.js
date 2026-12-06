@@ -58,6 +58,8 @@ window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); bip = 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const kb = s => esc(s).replace(/\{(share|inst|dots)\}/g, (m, k) => '<span class="kbd">' + ICON[k] + '</span>');
 /* the app's own settings (app.js globals): REP, RATE, SAYKO, PREF */
+/* v1.95.3 RYU: 단어 띄우기 also asked on the intro (Lao/Thai/Khmer), the same switch as 한국어 음성; it drives the lesson checkbox #wsChk */
+const wsOK = () => /^(lo|th|km)$/.test(window.LANGCODE || ""), wsOn = () => !!store.get(LK+"ws", false);
 const rep = () => String(REP), rate = () => String(RATE), voice = () => !!SAYKO, theme = () => PREF.theme || "auto", fz = () => PREF.fz || 1;
 function isDark(){ const th = theme(); if (th === "dark") return true; if (th === "light") return false; return !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches); }
 function devOf(){ const w = window.innerWidth; return w < 700 ? "phone" : w < 1100 ? "pad" : "pc"; }
@@ -152,6 +154,7 @@ function pass(withCta){
    <div class="row"><div class="lab">${esc(x.rep)}<small>몇 번 들을지</small></div>${seg("rep", [1,2,3,4,5,0].map(n => [n, n ? n + "회" : "∞"]), rep())}</div>
    <div class="row full"><div class="rate"><div class="lab">${esc(x.spd)}<small>느리게 · 빠르게</small></div><div class="rtrack"><input type="range" min="0.7" max="2" step="0.1" value="${rate()}" data-rate aria-label="${esc(x.spd)}"><div class="ticks" aria-hidden="true">${[0.7, 1, 1.5, 2].map(v => `<span style="left:${((v - 0.7) / 1.3 * 100).toFixed(2)}%">${v.toFixed(1)}</span>`).join("")}</div></div><output>×${(+rate()).toFixed(1)}</output></div></div>
    <div class="row full">${window.AVOL && AVOL.row ? AVOL.row(x.vol) : ""}</div>
+   ${wsOK() ? `<div class="row vc"><div class="lab">단어 띄우기<small>붙어 쓰는 문장을 단어마다 띄어서 보기</small></div><button type="button" class="sw${wsOn() ? " on" : ""}" data-ws role="switch" aria-checked="${wsOn()}" aria-label="단어 띄우기"></button></div>` : ""}
    <div class="row vc"><div class="lab">${esc(x.voice)}<small>${esc(x.voiceN)}</small></div><button type="button" class="sw${voice() ? " on" : ""}" data-voice role="switch" aria-checked="${voice()}" aria-label="${esc(x.voice)}"></button></div>
    <div class="sample"><button type="button" class="play" data-act="sample" aria-label="${esc(x.listen)}">${playing ? ICON.stop : ICON.play}</button><div><div class="s1 lo">${esc(SAMPLE_LO)}</div><div class="s2 sfit"><span>${esc(SAMPLE_RD)}</span> <span class="sm"><i class="sep">· </i>${esc(SAMPLE_KO)}</span></div></div></div>
    <div class="row"><div class="lab">${esc(x.theme)}<small>밝기</small></div>${seg("theme", [["auto", x.th[0]], ["light", x.th[1]], ["dark", x.th[2]]], theme(), "txt")}</div>
@@ -405,6 +408,7 @@ document.addEventListener("click", ev => {
   if (b.dataset.theme){ setPref("theme", b.dataset.theme); render(); return; }
   if (b.dataset.fz){ setPref("fz", +b.dataset.fz); render(); return; }
   if (b.hasAttribute("data-voice")){ setSayKo(!voice()); render(); return; }
+  if (b.hasAttribute("data-ws")){ const k = document.getElementById("wsChk"); if (k) k.click(); else store.set(LK+"ws", !wsOn()); render(); return; }
   if (b.dataset.os){ const [d, k] = b.dataset.os.split(":"); os[d] = k; render(); return; }
   if (b.dataset.area){ ev.preventDefault(); goArea(b.dataset.area); return; }
   const a = b.dataset.act; if (!a) return;
