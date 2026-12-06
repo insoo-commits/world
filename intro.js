@@ -291,6 +291,12 @@ function wPc(){ return `
 /* ---- show, redraw, close ---- */
 let box = null, curDev = null;
 /* v1.50.3 RYU 2026-12-03: reading · meaning on one line when it fits, otherwise the meaning on its own line (no leading dot) */
+/* v1.97.0 (RYU 2026-12-07): the language title stays on one line on phones (shrunk only when needed) and takes at most 2 lines on iPad/PC, no word wider than the column */
+function titleFit(){ const f = () => { const h = box && box.querySelector(".hero h1:not(.wt)"); if (!h) return; h.style.removeProperty("font-size");
+  const fs = parseFloat(getComputedStyle(h).fontSize);
+  if (box.classList.contains("P")){ if (h.scrollWidth > h.clientWidth + 1) h.style.setProperty("font-size", Math.floor(fs * h.clientWidth / h.scrollWidth * 10) / 10 + "px", "important"); return; }
+  const lh = parseFloat(getComputedStyle(h).lineHeight) || fs * 1.15; let n = fs; while ((h.getBoundingClientRect().height > lh * (n / fs) * 2.5 || h.scrollWidth > h.clientWidth + 1) && n > fs * .5){ n -= 1; h.style.setProperty("font-size", n + "px", "important"); } };
+  f(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(f); }
 function sampleFit(){ const f = () => box && box.querySelectorAll(".sfit").forEach(d => { const a = d.firstElementChild, m = d.querySelector(".sm"); if (!a || !m) return; m.classList.remove("wr"); if (m.offsetTop > a.offsetTop + 2) m.classList.add("wr"); }); f(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(f); }
 function render(){
   if (!box) return;
@@ -300,7 +306,7 @@ function render(){
   { let c = ""; try { c = !WORLD && window.SWL && SWL.get(SWL.cur) && SWL.get(SWL.cur).c || ""; } catch (e) {} if (c) box.style.setProperty("--tbc", c); else box.style.removeProperty("--tbc"); }   // band line colour (v1.49.0)
   box.innerHTML = '<div class="wrapin">' + (WORLD ? (d === "phone" ? wPhone() : d === "pad" ? wPad() : wPc()) : (d === "phone" ? phone() : d === "pad" ? pad() : pc())) + "</div>";
   box.scrollTop = d === curDev ? y : 0; curDev = d;
-  mirrorDl(); sampleFit(); heroCut(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(heroCut);
+  mirrorDl(); titleFit(); sampleFit(); heroCut(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(heroCut);
 }
 /* v1.62.0 (RYU 2026-12-04, = JeyCampus v1.87.0): on PC the top photo stops a little below the top of the language list; the page colour
    runs on below, so the language card and the pass sit on the photo's edge. Offsets are layout px (the html zoom does not change them). */
@@ -355,7 +361,7 @@ function close(){
   try { dispatchEvent(new Event("scroll")); requestAnimationFrame(() => dispatchEvent(new Event("scroll"))); } catch (e) {}
 }
 let rT = 0;
-window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { if (box && devOf() !== curDev) render(); else { sampleFit(); heroCut(); } }, 150); });
+window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { if (box && devOf() !== curDev) render(); else { titleFit(); sampleFit(); heroCut(); } }, 150); });
 if (window.matchMedia) { const mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", () => { if (box && theme() === "auto") render(); }); }
 
 function setRep(v){ REP = +v; store.set(LK+"rep", REP); const e = document.getElementById("repSel"); if (e) e.value = String(REP); try { showPlayer(); } catch (x) {} }

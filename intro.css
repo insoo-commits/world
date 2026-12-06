@@ -820,6 +820,8 @@ html.tab #intro .pass{--f-cap:calc(15px * var(--fz,1));--f-sm:calc(17px * var(--
 
 /* v1.73.2 (RYU 2026-12-05): iPhone intro less crowded — title/lead ~10% smaller, small notes regular weight (like JeyCampus). Phone (#intro.P) only. */
 html body #intro.P#intro.P .hero h1{font-size:31px!important}
+/* v1.97.0 (RYU 2026-12-07): every language's title = "<learn> <language>" (like ຮຽນ ພາສາລາວ / KAO 한국어 배우기), phone title = KAO size 35px on ONE line; titleFit() in intro.js shrinks only a title that would not fit (e.g. Belajar Bahasa Indonesia) */
+html body #intro.P#intro.P .hero h1:not(.wt){font-size:35px!important;white-space:nowrap}
 html body #intro.P#intro.P .hero .losub{font-size:17.5px!important}
 html body #intro.P#intro.P .hero .lead{font-size:15.5px!important;line-height:1.6!important}
 html body #intro.P#intro.P h2+p,html body #intro.P#intro.P .passfoot{font-size:15px!important;font-weight:500!important}

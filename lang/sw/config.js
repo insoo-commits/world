@@ -7,7 +7,7 @@ window.LANG = {
   code: "sw",                       /* address tag and folder name (lang/sw/) */
   name: "스와힐리어",                /* Korean name, used in sentences ("스와힐리어 녹음") */
   native: "Kiswahili",
-  title: "Kiswahili",               /* header h1 */
+  title: "Kujifunza Kiswahili",               /* header h1 */
   app: "SpeakWorld",                /* app name inside this language (core parts, stats) */
   store: "sw-",                     /* storage prefix: never change, learners' progress is saved under it (= SWAHILI Lang) */
   chars: "A-Za-z",                  /* letters of the language (regex class body): search; Latin, so no foreign-text marking (wrap) */
