@@ -17,7 +17,7 @@ window.LANG = {
   rep: null,                        /* no repeat mark */
   voices: { f: "facebook/mms-tts-kin", ko: "ko-KR-SunHiNeural" },   /* one voice only (Meta MMS, no Edge voice for Kinyarwanda): no m_ clips */
   audio: "lang/rw/audio/",          /* clips: <key>.mp3, k_<key>.mp3 (Korean meaning) */
-  color: "#0E6E9E",
+  color: "#077092",
   stats: "https://script.google.com/macros/s/AKfycbywZiYjaY1W-1vSO1ay8v6p0h0lARDHcmuY5zeSrdbRLEBd3qUvT3aq5X9YT8F2Twkk6A/exec",   /* anonymous stats: SpeakWorld sheet (RYU 2026-11-28, tools/stats/Code.gs); one sheet for every language, lesson codes as rw:1-01-01 */
   short: "르완다어",
   nostart: "",                      /* Lao/Thai letter rules: none for Latin letters (lang.js LWORDS finds the words) */

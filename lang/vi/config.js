@@ -18,7 +18,7 @@ window.LANG = {
   rep: null,                        /* no repeat mark */
   voices: { f: "vi-VN-HoaiMyNeural", m: "vi-VN-NamMinhNeural", ko: "ko-KR-SunHiNeural" },   /* f: JeyCampus clips (HoaiMy) and new ones; m_ clips: 예문 2 and male speakers' dialog lines */
   audio: "lang/vi/audio/",          /* clips: <key>.mp3, m_<key>.mp3 (male), k_<key>.mp3 (Korean meaning) */
-  color: "#B5541C",
+  color: "#912B01",
   stats: "https://script.google.com/macros/s/AKfycbywZiYjaY1W-1vSO1ay8v6p0h0lARDHcmuY5zeSrdbRLEBd3qUvT3aq5X9YT8F2Twkk6A/exec",   /* anonymous stats: SpeakWorld sheet; lesson codes as vi:1-01-01 */
   short: "베트남어",
   nostart: "",

@@ -305,7 +305,7 @@ html.lc #intro.m:not(.w) .passhead::after{background:radial-gradient(circle,colo
 html.lc #intro.m:not(.w) .hero .badge,html.lc #intro.m:not(.w) .otabs button.on,html.lc #intro.m:not(.w) .addr button{color:var(--lc)}
 html.lc #intro.m:not(.w) .inst::before{background:linear-gradient(160deg,color-mix(in srgb,var(--lc) 35%,rgba(0,0,0,.6)),color-mix(in srgb,var(--lc) 93%,transparent))}   /* install box in the language colour too (RYU 2026-11-28) */
 /* RYU 2026-11-29: Lao too: the start buttons (and the other --red parts) in the Lao colour #8A4A16 (langs.js c), not red */
-html.L-lo #intro.m:not(.w){--red:#8A4A16}
+
 /* RYU 2026-11-29: the shade over the intro's main photo in the language colour too (Lao keeps the brown;
    rgba(58,28,8) -> --deep, rgba(138,74,22) -> --lc) */
 html.lc #intro.m:not(.w){--hd0:color-mix(in srgb,var(--deep) 25%,transparent);--hd1:color-mix(in srgb,var(--lc) 62%,transparent)}

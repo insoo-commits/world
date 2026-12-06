@@ -17,7 +17,7 @@ window.LANG = {
   rep: "ៗ",                         /* repeat mark: lang.js rep() reads the word before it twice */
   voices: { f: "km-KH-SreymomNeural", m: "km-KH-PisethNeural", ko: "ko-KR-SunHiNeural" },   /* m_ clips: 예문 2 and every 2nd dialog line (ចាស / បាទ) */
   audio: "lang/km/audio/",          /* clips: <key>.mp3, m_<key>.mp3 (male), k_<key>.mp3 (Korean meaning) */
-  color: "#5B3A8C",
+  color: "#8B2F32",
   stats: "https://script.google.com/macros/s/AKfycbywZiYjaY1W-1vSO1ay8v6p0h0lARDHcmuY5zeSrdbRLEBd3qUvT3aq5X9YT8F2Twkk6A/exec",   /* anonymous stats: SpeakWorld sheet (RYU 2026-11-28, tools/stats/Code.gs); one sheet for every language, lesson codes as km:1-01-01 */
   short: "크메르어",
   nostart: "\\u17B6-\\u17D3\\u17DD", /* ※ notes: vowel signs and marks cannot start a word (KHMER Lang) */

@@ -15,7 +15,7 @@ window.LANG = {
   rep: "ໆ",                         /* repeat mark (lang.js rep() reads it as ໆ; none = null) */
   voices: { f: "lo-LA-KeomanyNeural", m: "lo-LA-ChanthavongNeural", ko: "ko-KR-SunHiNeural" },   /* Edge TTS, 16 kbps mono */
   audio: "lang/lo/audio/",          /* clips: <key>.mp3, m_<key>.mp3 (male), k_<key>.mp3 (Korean meaning) */
-  color: "#8A4A16",
+  color: "#374A9E",
   short: "라오어",                   /* short name in labels (듣기 본문 가리기 button) */
   nostart: "\\u0EB1\\u0EB4-\\u0EBC\\u0EC8-\\u0ECD",   /* ※ notes: letters a word cannot start with */
   marks: "\\u0EB0-\\u0EBC\\u0EC8-\\u0ECD",          /* vowel signs and tone marks: a headword is not cut before them */
