@@ -2510,6 +2510,10 @@ html body #app#app#app#app #view .info .phr>div:not(.ph-t)>.lo,html body #app#ap
 html body #app#app#app#app #view .info .phr>div:not(.ph-t)>.r,html body #app#app#app#app #view .info .phr>div:not(.ph-t)>.m{font-size:calc(var(--ts-cap) / var(--tzn))!important}
 </style><style>/* v1.94.0 (RYU 2026-12-06, mockup A): the original text of the playing sentence / word turns the play colour (colour only, nothing moves; reading and meaning unchanged).
    .kara = a soft highlighter glow behind the part being read (app.js kara(): --kx/--ky place, --ka strength), strong centre, fading sides. */
+/* RYU 2026-12-06: gold text and the yellow glow got lost on the gold shading, so every menu now uses the blue playing shade of 기초회화 */
+html body #app#app,html body #app#app[data-g]{--play:#1f6fb8;--play-soft:rgba(40,120,205,.15)}
+:root[data-theme="dark"] body #app#app,:root[data-theme="dark"] body #app#app[data-g]{--play:#7ab8f0;--play-soft:rgba(100,170,240,.22)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body #app#app,:root:not([data-theme="light"]) body #app#app[data-g]{--play:#7ab8f0;--play-soft:rgba(100,170,240,.22)}}
 html body #app#app#app#app :is(.entry-head.playing>.w,.line.playing .t1,.card.playing .face .big){color:var(--play)!important}
 html body #app#app#app#app .line.playing .t1 mark{color:inherit!important;text-decoration-color:currentColor!important}
 html body #app#app#app#app .kara{background-image:radial-gradient(ellipse 1.9em .72em at var(--kx,0) var(--ky,0),rgba(255,212,0,calc(.8*var(--ka,0))),rgba(255,212,0,calc(.45*var(--ka,0))) 40%,transparent 100%);background-repeat:no-repeat}
