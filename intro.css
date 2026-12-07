@@ -1073,3 +1073,9 @@ html body #intro.P#intro.P .menus .mt{padding:9px 12px}
 #intro.P .tband .brand span{font-size:11.5px;line-height:13px;margin-top:2px}
 #intro.P .tband .lpill{height:34px;font-size:14px;padding:0 13px}
 #intro.P .tband .lpill .gl{width:16px;height:16px}
+/* v1.105.1 (RYU 2026-12-07 "PC·태블릿은 어설픈 위치"): iPad portrait — the icon's right edge lines up with the band's start pill (hero side padding 36px);
+   landscape (PC, iPad landscape) — G1: the icon at the LEFT of the title and the yellow line, vertically centred on them */
+#intro.T .hero .hid{width:calc(100vw - 72px - var(--isb,0px));max-width:none}
+#intro.D .hero .hid{align-items:center}
+#intro.D .hero .hico{order:-1;margin-top:0}
+#intro.T .hero .hidt .losub,#intro.D .hero .hidt .losub{white-space:nowrap}
