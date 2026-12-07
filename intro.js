@@ -171,7 +171,8 @@ function osTabs(dev){ const o = dev === "phone" ? [["ios","iPhone"],["android","
 function steps(dev){ const k = os[dev] === "atab" ? "android" : os[dev]; return `<ol class="steps">${x.steps[k].map(s => `<li><span>${kb(s)}</span></li>`).join("")}</ol>` + (k === "ipad" || isIPad ? IPTIP : ""); }
 /* v1.71.5 (RYU 2026-12-04): on iPad the top edge of the lesson page looks blurred (iPadOS 26 draws it; a web app cannot turn it off).
    The iPad setting 투명도 줄이기 removes it completely (RYU checked), so the iPad steps end with this tip (also on a real iPad wide enough for the PC layout). */
-const IPTIP = `<p class="iptip">iPad에서 화면 위쪽이 흐리게 보이면: 설정 → 손쉬운 사용 → 디스플레이 및 텍스트 크기 → ‘투명도 줄이기’를 켜요.</p>`;
+/* v1.99.2 RYU 2026-12-07: the tip starts with an ⓘ 참고 icon */
+const IPTIP = `<p class="iptip"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></i><span>iPad에서 화면 위쪽이 흐리게 보이면: 설정 → 손쉬운 사용 → 디스플레이 및 텍스트 크기 → ‘투명도 줄이기’를 켜요.</span></p>`;
 function detectChip(dev){ const name = {phone:{ios:"iPhone · Safari",android:"Android · Chrome"},pad:{ipad:"iPad · Safari",atab:"Android 태블릿"},pc:{chrome:"PC · Chrome/Edge",safari:"Mac · Safari"}}[dev][os[dev]];
   return `<span class="detect"><i>${dev === "pc" ? ICON.pc : ICON.phone}</i>${esc(x.det)}: <b>${name}</b></span>`; }
 function downloads(dev){ const ios = (dev === "phone" && os.phone === "ios") || (dev === "pad" && os.pad === "ipad") || (dev === "pc" && os.pc === "safari");
@@ -187,8 +188,12 @@ function downloads(dev){ const ios = (dev === "phone" && os.phone === "ios") || 
    as the language/settings cards: 홈 화면에 설치 (device, OS tabs, steps) · 휴대폰으로 열기 (PC only: QR + address) · 내려받기 (one card,
    rows split by hairlines; the address is its last row on phone/iPad). CSS end of intro.css. */
 function igrp(cls, ico, t, sub, body){ return `<section class="ig ${cls}"><div class="igh"><span class="igi">${ico}</span><div><h3>${t}</h3>${sub ? `<p>${sub}</p>` : ""}</div></div><div class="igb">${body}</div></section>`; }
-function instBox(dev){ const pc = dev === "pc";
-  return `<div class="inst igrid">${igrp("igs", ICON.inst, esc(x.it2), esc(x.its), detectChip(dev) + osTabs(dev) + steps(dev))}${pc ? igrp("igq", ICON.phone, esc(x.qr), esc(x.qrd), `<div class="qrbox"><img src="img/qr.svg" alt="QR ${URL_APP}"></div>${addr()}`) : ""}${igrp("igd", ICON.audio, esc(x.dlt), (WORLD ? [] : ["앱", !WORLD && document.querySelector(".dlp a.dla") && "음성", LANG.poster && !WORLD && "포스터", !pc && "주소"]).filter(Boolean).join(" · "), downloads(dev) + (pc ? "" : addr()))}</div>`; }
+/* v1.99.2 (RYU 2026-12-07 "PC인데 세로 화면에서는 iPad 잡힌다"): the install steps follow the real device (REAL, from the browser's own
+   name + touch points), not the window width; the width only picks the page layout. A PC in a tall/narrow window keeps PC steps,
+   a real iPad (also iPadOS's Mac name + touch) keeps iPad steps even in the PC layout. */
+const RDEV = REAL === "ios" || REAL === "android" ? "phone" : REAL === "ipad" || REAL === "atab" ? "pad" : "pc";
+function instBox(dev){ const pc = dev === "pc", d = RDEV;
+  return `<div class="inst igrid">${igrp("igs", ICON.inst, esc(x.it2), esc(x.its), detectChip(d) + osTabs(d) + steps(d))}${pc ? igrp("igq", ICON.phone, esc(x.qr), esc(x.qrd), `<div class="qrbox"><img src="img/qr.svg" alt="QR ${URL_APP}"></div>${addr()}`) : ""}${igrp("igd", ICON.audio, esc(x.dlt), (WORLD ? [] : ["앱", !WORLD && document.querySelector(".dlp a.dla") && "음성", LANG.poster && !WORLD && "포스터", !pc && "주소"]).filter(Boolean).join(" · "), downloads(d) + (pc ? "" : addr()))}</div>`; }
 function ihead(){ return `<div class="sec ihd"><div class="sh"><div><h2>설치 방법 <span class="kosub">앱 설치 · 음성 저장 · 포스터</span></h2></div></div></div>`; }
 function addr(){ return `<div class="addr"><span class="au">${URL_APP}</span><button type="button" data-act="copy">${esc(x.copy)}</button></div>`; }
 function foot(pic){ return `<div class="foot">${pic ? `<img src="img/ele/try.webp" alt="">` : ""}<div><b>SpeakWorld</b> · ${WORLD ? esc(W.title) : `<span class="lo">${esc(LANG.title)}</span>`}<div>${esc(WORLD ? "여러 나라 말을 배우는 모든 분께 무료로." : x.foot)}</div><div>${URL_APP} · ${esc(ver())} · Copyleft</div></div></div>`; }
