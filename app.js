@@ -1059,7 +1059,7 @@ function open(sel){close();if(sel.classList.contains("osel")&&!PCF.matches){var 
   /* v2.43 RYU: the open list moves with its box when the page scrolls (phone) */
   var t0=parseFloat(l.style.top),y0=r0.top;l._follow=function(){if(!l.parentNode)return;var el=(sel.id&&document.getElementById(sel.id))||sel,nr=el.getBoundingClientRect();if(!nr.height||nr.bottom<0||nr.top>innerHeight){close();return}l.style.top=(t0+(nr.top-y0)/k)+"px";if(l._tab)l._tab.style.top=(l._tt+(nr.top-y0)/k)+"px"}}
 addEventListener("scroll",function(){var l=document.querySelector(".ddl");if(l&&l._follow)l._follow()},{passive:true,capture:true});
-document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".ddl,.ddbg,#intro,#swboard,#dock"))return;/* v1.0.9: a click on the intro page (it covers the app) is not a click on a bundle box hidden underneath */
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".ddl,.ddbg,#intro,#swboard,#dock,.tiptog"))return;/* v1.107.5: the phone 💡 tips button sits inside the 묶음 head; v1.0.9: a click on the intro page (it covers the app) is not a click on a bundle box hidden underneath */
   var x=e.clientX,y=e.clientY,ss=document.querySelectorAll("select.bsel");
   for(var i=0;i<ss.length;i++){var r=ss[i].getBoundingClientRect();if(r.width&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom){e.preventDefault();e.stopPropagation();open(ss[i]);return}}},true);
 addEventListener("resize",close);
@@ -1327,6 +1327,10 @@ document.addEventListener("click",e=>{const t=e.target.closest(".tiptog");if(!t)
   if(pic)bh.prepend(pic);
   if(bx)[...bx.children].forEach((p,i)=>{p.dataset.n=i+1;p.style.setProperty("--g",Math.max(20,p.textContent.replace(/\s+/g," ").trim().length))});
   if(ph&&row){const t=bd.querySelector(".tiptog");if(bx)row.append(bx);if(t){row.insertBefore(t,bx||null);t.innerHTML=`<span>알아두면 좋은 점 ${bx?bx.children.length:""}</span><i aria-hidden="true">▾</i>`}}
+  /* v1.107.5 RYU 2026-12-08: phone = no "알아두면 좋은 점 3" line; the 💡 ▾ button sits at the top right of the bundle intro (floats, text wraps) */
+  if(ph&&it&&!it.hidden){const t=bd.querySelector(".tiptog");if(t){t.classList.add("tipfl");t.setAttribute("aria-label","알아두면 좋은 점 "+(bx?bx.children.length:""));it.prepend(t)}}
+  /* v1.107.5 RYU: phone = Korean title and its local name on one line when both fit (else two lines as before) */
+  if(ph&&tt){tt.classList.add("one");const b=tt.querySelector("b"),l=tt.querySelector(".lo");if(!b||!l||l.getBoundingClientRect().top>=b.getBoundingClientRect().bottom-2||tt.scrollWidth>tt.clientWidth+1)tt.classList.remove("one")}
   on()}
  /* v1.54.1 RYU 2026-12-04 ("폰 가로에서 묶음 목록이 엉뚱한 위치"): the head is built for phone (≤600px) or wider screens; turning the phone
     crosses that line, so rebuild the head when it does (it kept the portrait layout and the 묶음 button sat on the title) */
