@@ -106,7 +106,10 @@ function worldCopy(){ const R = SWL.list.filter(l => l.ready), sum = k => lfmt(R
 function uses(){ return `<div class="uses">${W.use.map((u, i) => `<div class="use"><span class="ui">${[ICON.plane, ICON.hands, ICON.home][i]}</span><b>${esc(u[0])}</b><small>${esc(u[1])}</small></div>`).join("")}</div>`; }
 /* v1.105.0 (RYU 2026-12-07, chose G3 + 사진·국기): a country icon (the phone hero photo in a rounded square + the round flag) at the right of the title,
    under the language pill. Phone also gets one small line "무료 · 광고 없음 · 오프라인 사용" under the yellow line (PC/iPad don't). CSS end of intro.css */
-function hIcon(){ return `<span class="hico" aria-hidden="true"><img src="${PIC.phone}" alt=""><i class="hflg"><img src="img/flag/${LANG.code}.svg" alt="" onerror="this.parentNode.remove()"></i></span>`; }
+/* v1.105.2 (RYU 2026-12-07 "영어에 자동차만 한 대는 안 어울림"): a language may have its own icon photo (ICO), else the phone hero photo.
+   en = Statue of Liberty, RYU's own photo (2004), brightened. */
+const ICO = {en: "img/en/liberty-icon.jpg"};
+function hIcon(){ return `<span class="hico" aria-hidden="true"><img src="${ICO[LANG.code] || PIC.phone}" alt=""><i class="hflg"><img src="img/flag/${LANG.code}.svg" alt="" onerror="this.parentNode.remove()"></i></span>`; }
 function heroCopy(){ if (WORLD) return worldCopy(); const c = counts(); return `
   <div class="hid"><div class="hidt"><h1 lang="${LANG.code}">${esc(LANG.title)}</h1>
   <p class="losub">${esc(x.losub)}</p>${devOf() === "phone" ? `<p class="htag">무료 · 광고 없음 · 오프라인 사용</p>` : ""}</div>${hIcon()}</div>
