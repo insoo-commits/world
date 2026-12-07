@@ -270,7 +270,7 @@ html[data-fz="3"] #view .entry>.entry-head .ehs>*{line-height:1.3!important}
 html[data-fz="3"] #view .entry>.entry-head{padding-top:6px!important;padding-bottom:7px!important}
 html[data-fz="3"] #view .line.cl>.nt.chips{row-gap:2px!important}
 html[data-fz="3"] #view .line.cl>.nt.chips .ni{line-height:1.3!important}
-</style><link rel="stylesheet" href="intro.css?v=1.106.0"><script>document.documentElement.classList.add("pre")</script><script>/* RYU 2026-11-28: the intro opens after the pack and app.js load; until then show only its colour (no flash of the app page underneath). intro.js removes introwait. */(function(){try{var st=sessionStorage.getItem("pl-intro"),d=document.documentElement;if(st==="open"||(location.hash.length<=1&&st!=="closed")){d.classList.add("introwait");/* RYU 2026-12-01: after a language change the wait screen (langs.js waitHTML) in its own background, light or dark */var wb=sessionStorage.getItem("sw-fade")&&sessionStorage.getItem("sw-wbg");if(wb)d.classList.add("swwait");d.style.setProperty("--introwait",wb||(localStorage.getItem("speakworld-lang")?(localStorage.getItem("speakworld-lang-wait")||"#3A1C08"):"#0A1F33"));setTimeout(function(){d.classList.remove("introwait")},12000)}}catch(e){}})()</script><style>html.introwait,html.introwait body{background:var(--introwait,#0A1F33)!important}html.introwait body>*:not(#intro):not(#boot):not(#swlaunch){visibility:hidden!important}html.swwait #boot:not(.sww){visibility:hidden}
+</style><link rel="stylesheet" href="intro.css?v=1.107.0"><script>document.documentElement.classList.add("pre")</script><script>/* RYU 2026-11-28: the intro opens after the pack and app.js load; until then show only its colour (no flash of the app page underneath). intro.js removes introwait. */(function(){try{var st=sessionStorage.getItem("pl-intro"),d=document.documentElement;if(st==="open"||(location.hash.length<=1&&st!=="closed")){d.classList.add("introwait");/* RYU 2026-12-01: after a language change the wait screen (langs.js waitHTML) in its own background, light or dark */var wb=sessionStorage.getItem("sw-fade")&&sessionStorage.getItem("sw-wbg");if(wb)d.classList.add("swwait");d.style.setProperty("--introwait",wb||(localStorage.getItem("speakworld-lang")?(localStorage.getItem("speakworld-lang-wait")||"#3A1C08"):"#0A1F33"));setTimeout(function(){d.classList.remove("introwait")},12000)}}catch(e){}})()</script><style>html.introwait,html.introwait body{background:var(--introwait,#0A1F33)!important}html.introwait body>*:not(#intro):not(#boot):not(#swlaunch){visibility:hidden!important}html.swwait #boot:not(.sww){visibility:hidden}
 /* RYU 2026-12-01: the language-change wait screen (langs.js waitHTML; #boot after the restart, a cover on the old page before it) */
 .sww{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;color:#fff;font:500 15px "IBM Plex Sans KR",-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
   background:radial-gradient(60% 45% at 50% 40%,color-mix(in srgb,var(--wc) 75%,transparent),transparent 72%),radial-gradient(55% 35% at 90% 100%,color-mix(in srgb,var(--wc) 50%,transparent),transparent 70%),radial-gradient(45% 30% at 0% 0%,color-mix(in srgb,var(--wc) 40%,transparent),transparent 70%),var(--wd)}
@@ -2653,6 +2653,76 @@ html body #app#app#app#app>header>svg,#app header .brand,#app header .stats,#app
 html body #app#app#app#app>header .search{margin:0!important;display:flex!important;width:auto!important}
 }
 @media (max-width:360px){#app header .pband .ppill{padding:0 10px;gap:5px;font-size:13px}#app header .pband .pbr b{font-size:16.5px}#app header .pband .pbr img{width:34px;height:34px}}
+/* v1.107.0 RYU 2026-12-08 (phone 시안 A): phone lesson = one row (문장연습·단어카드·확인퀴즈) in the controls box; 띄우기·KOR and 묶음/연속 재생 move out.
+   Bottom dock on phones: ⌂ · 🔍 · ⚙ · ▶ 묶음 · ▶▶ 연속 · ⌄ (no 뒤로, no 반복·배속 chips: ⚙ opens the 나의 학습 설정 sheet, intro.js setsOpen).
+   🔍 opens one 찾기 · 번역 page: the app's search box (#q, moved out of the main top by app.js v1.107.0) on top, 번역 under it; the main top band
+   loses its search row and gets thinner. 번역 text is smaller on phones so the words and the result fit on one screen. iPad/PC unchanged. */
+@media (min-width:601px){#dock .dkset,#dock .dkpair,#sqhost{display:none!important}}
+@media (max-width:600px){
+html body #app #lhead #controls#controls #bact#bact,html body #app #lhead #controls#controls #kbinfo#kbinfo{display:none!important}
+html body #dock .dkbar>:is(.dkback,.dksep,.dkrep,.dkrate,.dkgo,.dksp,.dkt){display:none!important}
+html body #dock .dkbar{gap:5px!important;padding:5px 6px!important}
+html body #dock .dkbar>button:not(.dkmin){height:46px!important}
+html body #dock .dkbar>:is(.dkhome,.dksrch,.dkset,.dkst){width:46px!important;min-width:46px!important;padding:0!important;justify-content:center!important;border-radius:999px!important;margin:0!important}
+html body #dock .dkbar>.dkset .ico,html body #dock .dkbar>.dkset .ico svg{width:19px;height:19px}
+html body #dock .dkbar>.dkpa{min-width:104px!important}
+#dock .dkpair{display:inline-flex;gap:5px;margin-left:3px}
+#dock.play .dkpair,#dock.noplay .dkpair{display:none!important}
+#dock .dkpair button{height:46px;min-width:60px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px 9px 3px;border-radius:16px;font:inherit;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#dock .dkpair .ico,#dock .dkpair .ico svg{width:19px;height:19px;display:block}
+#dock .dkpair .dkch .ico,#dock .dkpair .dkch .ico svg{width:25px}
+#dock .dkpair .lb{font-size:11px;font-weight:700;letter-spacing:-.2px}
+#dock .dkpair .dkgo1{background:var(--accent);border:1px solid var(--accent);color:#fff}
+#dock .dkpair .dkch{--dkpb:#fff;background:#fff;border:1px solid color-mix(in srgb,var(--accent) 45%,#fff);color:var(--accent)}
+/* 찾기 · 번역 */
+html body #app#app#app#app>header>label.search{display:none!important}
+html body #app#app#app#app>header{padding-bottom:40px!important}
+html body #app#app#app#app>header .pband{margin-bottom:0!important}
+#sqhost{display:none;padding:18px 16px 4px}
+html.sqon #sqhost{display:block}
+#sqhost .sqh{display:flex;align-items:center;gap:8px;margin:0;font-size:calc(var(--ts-ttl,21px) * 1.1);font-weight:800;color:var(--ink)}
+#sqhost .sqh svg{width:24px;height:24px;color:var(--accent);flex:none}
+#sqhost .sqp{margin:4px 0 12px;color:var(--muted);font-size:var(--ts-sm,15px)}
+html.sqon:not(.xlon) #sqhost :is(.sqh,.sqp){display:none}
+html body #sqhost label.search{display:flex!important;align-items:center;gap:8px;position:relative;margin:0!important;width:auto!important;height:50px;box-sizing:border-box;padding:0 6px 0 14px;border:1.5px solid var(--accent)!important;border-radius:999px;background:var(--sheet,#fff)!important;color:var(--muted);box-shadow:0 2px 10px color-mix(in srgb,var(--accent) 12%,transparent)!important}
+html body #sqhost label.search>svg{position:static!important;width:20px;height:20px;flex:none;transform:none!important}
+html body #sqhost label.search input{flex:1;min-width:0;height:100%!important;border:0!important;outline:0;background:transparent!important;box-shadow:none!important;padding:0!important;margin:0!important;font:inherit;font-size:16px!important;color:var(--ink)}
+html body #sqhost label.search input::placeholder{font-size:13.5px;color:var(--muted)}
+html body #sqhost label.search .xl-hbtn{position:static!important;transform:none!important;height:38px;flex:none}
+html body #sqhost label.search .xl-hbtn{position:relative!important;top:auto!important;right:auto!important;margin-left:8px!important}
+html body #sqhost label.search input:focus,html body #sqhost label.search input:focus-visible{outline:none!important;box-shadow:none!important;border:0!important}
+html body #sqhost label.search:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)!important}
+html.xlon #sqhost label.search .xl-hbtn{display:none!important}
+#sqhost .sqdiv{display:none;align-items:center;gap:10px;margin:18px 0 0;color:var(--muted);font-size:13px}
+#sqhost .sqdiv::before,#sqhost .sqdiv::after{content:"";flex:1;height:1px;background:var(--line)}
+html.xlon #sqhost .sqdiv{display:flex}
+html.xlon #view .xl .xl-head h2,html.xlon #view .xl .xl-head>div>p:not(.xl-cnt){display:none!important}
+html.xlon #view .xl{padding-top:8px}
+html.sqon:not(.xlon) #lhead #band{padding-top:10px}
+/* 번역 글자: 입력 말과 결과가 한 화면에 */
+html body .xl .xl-in{font-size:18px!important;line-height:1.4;height:62px!important;padding:4px 14px!important}
+html body .xl .xl-o .t{font-size:19px!important}
+html body .xl .xl-o .r{font-size:15px!important;margin-top:3px}
+html body .xl .xl-o .bk{font-size:13.5px!important;margin-top:8px;padding-top:7px}
+html body .xl .xl-ph{font-size:15px!important}
+html body .xl .xl-lab{min-height:30px;padding-top:8px}
+html body .xl .xl-foot{min-height:0;padding:6px 10px 8px}
+html body .xl .xl-b{height:32px}
+html body .xl .xl-grid{gap:10px}
+html body .xl .xl-note{font-size:12.5px;margin-top:10px}
+/* ⚙ 학습 설정 sheet (intro.js; card look copied from intro.css as #swsets) */
+#swsets{position:fixed;inset:0;z-index:80}
+#swsets .swsbg{position:absolute;inset:0;background:rgba(10,20,40,.4)}
+#swsets .swsp{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:calc(100vw - 32px);max-width:380px;max-height:calc(100% - 70px - env(safe-area-inset-top,0px));overflow:auto;overscroll-behavior:contain;border-radius:22px;box-shadow:0 18px 50px rgba(10,20,40,.35);background:var(--sheet,#fff)}
+#swsets .pass{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;width:auto!important;max-width:none!important}
+#swsets .sample{display:none!important}
+#swsets .swsfoot{position:sticky;bottom:0;padding:10px 16px 14px;background:var(--sheet,#fff);border-top:1px solid var(--line)}
+#swsets .swsok{display:block;width:100%;height:46px;border-radius:999px;border:1.5px solid var(--accent);background:var(--sheet,#fff);color:var(--accent);font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+}
+@media (max-width:600px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) #dock .dkpair .dkgo1{color:var(--sheet)}
+ :root:not([data-theme="light"]) #dock .dkpair .dkch{--dkpb:color-mix(in srgb,var(--accent) 7%,#1A1B1D);background:color-mix(in srgb,var(--accent) 7%,#1A1B1D);border-color:color-mix(in srgb,var(--accent) 40%,#1A1B1D)}}
+@media (max-width:600px){:root[data-theme="dark"] #dock .dkpair .dkgo1{color:var(--sheet)}
+ :root[data-theme="dark"] #dock .dkpair .dkch{--dkpb:color-mix(in srgb,var(--accent) 7%,#1A1B1D);background:color-mix(in srgb,var(--accent) 7%,#1A1B1D);border-color:color-mix(in srgb,var(--accent) 40%,#1A1B1D)}}
 </style>
 </head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
@@ -2703,7 +2773,7 @@ var iv=setInterval(function(){var n=Date.now()-t0;if(n>=1200&&!R.classList.conta
     <div class="body" id="view"></div>
   </section>
   <div class="player" id="player" hidden><span class="t" id="pt"></span><button id="ppause" aria-label="일시정지"><span class="pm">❙❙</span><span class="bt"> 일시정지</span></button><button id="pstop" class="pcancel" aria-label="취소"><span class="pm">■</span><span class="bt"> 취소</span></button></div>
-  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-07 v1.106.0 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
+  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-08 v1.107.0 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
 </div>
 
 

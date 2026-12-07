@@ -56,6 +56,7 @@ let bip = null;   // Chrome/Edge/Android install prompt
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); bip = e; });
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let sbox = null, scss = false;   // v1.107.0 lesson settings sheet (see setsOpen)
 const kb = s => esc(s).replace(/\{(share|inst|dots)\}/g, (m, k) => '<span class="kbd">' + ICON[k] + '</span>');
 /* the app's own settings (app.js globals): REP, RATE, SAYKO, PREF */
 /* v1.95.3 RYU: 단어 띄우기 also asked on the intro (Lao/Thai/Khmer), the same switch as 한국어 음성; it drives the lesson checkbox #wsChk */
@@ -326,6 +327,7 @@ function leadFit(){ const l = box && box.querySelector(".hero .lead"); if (!l ||
   while (lines() > 4 && fs > 13){ fs -= .25; l.style.setProperty("font-size", fs + "px", "important"); } }
 function sampleFit(){ const f = () => box && box.querySelectorAll(".sfit").forEach(d => { const a = d.firstElementChild, m = d.querySelector(".sm"); if (!a || !m) return; m.classList.remove("wr"); if (m.offsetTop > a.offsetTop + 2) m.classList.add("wr"); }); f(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(f); }
 function render(){
+  setsDraw();   // v1.107.0: the lesson's settings sheet (phone) shows the same card
   if (!box) return;
   const d = devOf(), y = box.scrollTop;
   box.className = "m " + (d === "phone" ? "P" : d === "pad" ? "T" : "D") + (isDark() ? " dk" : "") + (WORLD ? " w" : "");
@@ -348,7 +350,7 @@ function toLangs(){ const c = box && box.querySelector("#ilangs"); if (c) c.scro
 let pageY = 0;
 function mainShow(){ const R = document.documentElement; if (!R.classList.contains("mainwait")) return; R.classList.remove("mainwait");
   try { if (window.PL_RELAYOUT) window.PL_RELAYOUT(); } catch (e) {} }   // what measures the page runs again now that it is laid out (app.js)
-function open(where){
+function open(where){ if (sbox) setsClose();
   if (box){ if (where === "lang") toLangs(); return; }
   try { if (P.active) stopPlay(); } catch (e) {}
   /* RYU 2026-12-01 (iPad): back from a scrolled lesson the intro still had iPadOS's blurred top edge of the lesson page, even with the
@@ -391,8 +393,9 @@ let rT = 0;
 window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { if (box && devOf() !== curDev) render(); else { titleFit(); sampleFit(); heroCut(); } }, 150); });
 if (window.matchMedia) { const mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", () => { if (box && theme() === "auto") render(); }); }
 
-function setRep(v){ REP = +v; store.set(LK+"rep", REP); const e = document.getElementById("repSel"); if (e) e.value = String(REP); try { showPlayer(); } catch (x) {} }
-function setRate(v){ RATE = +v; store.set(LK+"rate", RATE); const e = document.getElementById("rateSel"); if (e) e.value = String(RATE); try { if (AEL) AEL.playbackRate = RATE; } catch (x) {} }
+/* v1.107.0: from the lesson's settings sheet the app's own change handlers run too (a new count/speed works at once while playing) */
+function setRep(v){ REP = +v; store.set(LK+"rep", REP); const e = document.getElementById("repSel"); if (e){ e.value = String(REP); if (sbox) e.dispatchEvent(new Event("change", {bubbles: true})); } try { showPlayer(); } catch (x) {} }
+function setRate(v){ RATE = +v; store.set(LK+"rate", RATE); const e = document.getElementById("rateSel"); if (e){ e.value = String(RATE); if (sbox) e.dispatchEvent(new Event("change", {bubbles: true})); } try { if (AEL) AEL.playbackRate = RATE; } catch (x) {} }
 function setPref(k, v){ PREF[k] = v; store.set(LK+"pref", PREF); applyPrefs(); }
 
 /* sample: the first line of 1-01-01 with the app's own recordings: Lao (repeat × at the chosen speed), the Korean meaning once after the first when 한국어 음성 is on */
@@ -432,7 +435,9 @@ function top0(){ try { window.scrollTo({top: 0, left: 0, behavior: "instant"}); 
 function goArea(a){ const b = document.querySelector('#groups [data-g="' + a + '"]'); close(); if (b) b.click(); setTimeout(() => scrollTo(0, 0), 80); }
 
 document.addEventListener("click", ev => {
-  if (!box || !box.contains(ev.target)) return;
+  const inS = !!sbox && sbox.contains(ev.target);
+  if (inS && ev.target.closest("[data-sets-close]")){ setsClose(); return; }
+  if (!inS && (!box || !box.contains(ev.target))) return;
   const b = ev.target.closest("button,a"); if (!b || b.disabled) return;
   if (b.dataset.yt){ ev.preventDefault(); vidPlay(b); return; }
   if (b.dataset.lang && WORLD){ b.classList.add("wait"); if (SWL.pick && SWL.pick(b.dataset.lang)){ WORLD = false; render(); box.scrollTop = 0; toast(LANG.name + " 공부를 시작해요"); } return; }
@@ -457,8 +462,8 @@ document.addEventListener("click", ev => {
 });
 /* volume (RYU 2026-11-27): the slider row and its handler are the shared part core/vol.js (window.AVOL.row) */
 document.addEventListener("input", ev => { if (box && ev.target.matches("#intro .lq")){ const q = ev.target.value.trim().toLowerCase(); box.querySelectorAll("#ilangs .lrow").forEach(r => { r.hidden = !!q && r.dataset.q.indexOf(q) < 0; }); } });
-document.addEventListener("input", ev => { if (box && ev.target.matches("#intro [data-rate]")){ const v = (+ev.target.value).toFixed(1).replace(/\.0$/, ""); setRate(v); const o = ev.target.closest(".rate").querySelector("output"); if (o) o.textContent = "×" + (+v).toFixed(1); } });
-document.addEventListener("change", ev => { if (box && ev.target.matches("#intro [data-rate]")) render(); });
+document.addEventListener("input", ev => { if ((box || sbox) && ev.target.matches("#intro [data-rate],#swsets [data-rate]")){ const v = (+ev.target.value).toFixed(1).replace(/\.0$/, ""); setRate(v); const o = ev.target.closest(".rate").querySelector("output"); if (o) o.textContent = "×" + (+v).toFixed(1); } });
+document.addEventListener("change", ev => { if ((box || sbox) && ev.target.matches("#intro [data-rate],#swsets [data-rate]")) render(); });
 /* while the intro is open, the app's keys stay off; Esc closes it */
 document.addEventListener("keydown", ev => { if (!box) return; if (ev.key === "Escape"){ close(); } else if (!/^(Tab|Enter| )$/.test(ev.key) && !ev.target.closest("#intro input")) ev.stopImmediatePropagation(); }, true);
 
@@ -496,5 +501,33 @@ document.documentElement.classList.remove("introwait");   // index.html hid the 
     if (!I.dataset.pinsc){ I.dataset.pinsc = "1"; I.addEventListener("scroll", () => { const b = I.querySelector(".tband.pin"); if (b) b.classList.toggle("sc", I.scrollTop > 4); }, {passive: true}); } };
   new MutationObserver(pin).observe(document.body, {childList: true, subtree: true}); pin();
 })();
+/* v1.107.0 (RYU 2026-12-08, phone 시안 A): the lesson's 반복·배속·띄우기·한국어 음성 row is gone on the phone; the bottom dock's ⚙ opens this
+   same 나의 학습 설정 card (pass()) in a narrower sheet over the lesson, 닫기 goes back. The card's look is intro.css, copied once for #swsets
+   (the #intro rules that style the card's parts; root #intro rules give only their colour variables). The 들어 보기 sample row is not shown. */
+function setsCss(){ if (scss) return; scss = true;
+  const sh = [...document.styleSheets].find(t => /intro\.css/.test(t.href || "")); if (!sh) return;
+  const TOK = /\.(pass[\w-]*|row|seg|sw|rate|lab|rtrack|ticks|vol|scarf|ph|pgear|vc|full|txt|on)\b|\boutput\b|input\[type="?range/;
+  const ROOT = /^(html[^\s]*\s+)?#intro(\.[\w-]+|:not\([^)]*\))*$/;
+  const split = t => { const o = []; let d = 0, c = ""; for (const ch of t){ if (ch === "(") d++; else if (ch === ")") d--; if (ch === "," && !d){ o.push(c.trim()); c = ""; } else c += ch; } if (c.trim()) o.push(c.trim()); return o; };
+  const walk = rules => { let out = ""; for (const r of rules){
+    if (r.media && r.cssRules){ const inner = walk(r.cssRules); if (inner) out += "@media " + r.conditionText + "{" + inner + "}"; continue; }
+    if (!r.selectorText) continue;
+    const parts = split(r.selectorText).filter(p => p.indexOf("#intro") >= 0);
+    const root = parts.filter(p => ROOT.test(p)), kids = parts.filter(p => !ROOT.test(p) && TOK.test(p));
+    if (kids.length) out += kids.map(p => p.replace(/#intro/g, "#swsets")).join(",") + "{" + r.style.cssText + "}";
+    if (root.length){ let v = ""; for (let i = 0; i < r.style.length; i++){ const n = r.style[i]; if (n.startsWith("--")) v += n + ":" + r.style.getPropertyValue(n) + ";"; } if (v) out += root.map(p => p.replace(/#intro/g, "#swsets")).join(",") + "{" + v + "}"; } }
+    return out; };
+  let css = ""; try { css = walk(sh.cssRules); } catch (e) { return; }
+  const st = document.createElement("style"); st.id = "swsets-css"; st.textContent = css; document.head.appendChild(st); }
+function setsDraw(){ if (!sbox) return; const p = sbox.querySelector(".swsp"), y = p.scrollTop;
+  sbox.className = "m P" + (isDark() ? " dk" : ""); sbox.style.setProperty("--fz", fz());
+  { let c = ""; try { c = window.SWL && SWL.get(SWL.cur) && SWL.get(SWL.cur).c || ""; } catch (e) {} if (c) sbox.style.setProperty("--tbc", c); }
+  p.innerHTML = pass(false) + '<div class="swsfoot"><button type="button" class="swsok" data-sets-close>닫기</button></div>'; p.scrollTop = y; }
+function setsOpen(){ setsCss(); if (!sbox){ sbox = document.createElement("div"); sbox.id = "swsets";
+    sbox.innerHTML = '<div class="swsbg" data-sets-close></div><div class="swsp" role="dialog" aria-modal="true" aria-label="' + esc(x.pass) + '"></div>'; document.body.appendChild(sbox); }
+  setsDraw(); document.documentElement.classList.add("swsetson"); }
+function setsClose(){ stopSample(); if (sbox){ sbox.remove(); sbox = null; } document.documentElement.classList.remove("swsetson"); }
+document.addEventListener("keydown", ev => { if (sbox && ev.key === "Escape"){ ev.stopImmediatePropagation(); setsClose(); } }, true);
+window.SW_SETS = {open: setsOpen, close: setsClose};
 window.PL_INTRO = open;
 })();
