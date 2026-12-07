@@ -301,13 +301,19 @@ let box = null, curDev = null;
 /* v1.50.3 RYU 2026-12-03: reading · meaning on one line when it fits, otherwise the meaning on its own line (no leading dot) */
 /* v1.97.0 (RYU 2026-12-07): the language title stays on one line on phones (shrunk only when needed) and takes at most 2 lines on iPad/PC, no word wider than the column */
 function titleFit(){ const f = () => { const h = box && box.querySelector(".hero h1:not(.wt)"); if (!h) return; h.style.removeProperty("font-size");
+  if (!WORLD && h.textContent !== LANG.title) h.textContent = LANG.title;
   const fs = parseFloat(getComputedStyle(h).fontSize);
-  if (box.classList.contains("P")){ if (h.textContent !== LANG.title) h.textContent = LANG.title;
+  if (box.classList.contains("P")){
     if (h.scrollWidth > h.clientWidth + 1){ let n = Math.floor(fs * h.clientWidth / h.scrollWidth * 10) / 10;
       /* v1.105.0 (RYU): beside the icon a long title shrinks only to 24px; still too long -> the language's own name only (Belajar Bahasa Indonesia -> Bahasa Indonesia) */
       if (n < 24 && LANG.title !== SHORT()){ h.textContent = SHORT(); n = h.scrollWidth > h.clientWidth + 1 ? Math.floor(fs * h.clientWidth / h.scrollWidth * 10) / 10 : fs; }
       if (n < fs) h.style.setProperty("font-size", n + "px", "important"); }
     leadFit(); return; }
+  /* v1.105.1 (RYU): beside the icon a PC/iPad title first tries ONE line (down to 72%), only then wraps as before */
+  h.style.whiteSpace = "nowrap"; let k = fs; while (h.scrollWidth > h.clientWidth + 1 && k > fs * .72){ k -= 1; h.style.setProperty("font-size", k + "px", "important"); }
+  if (h.scrollWidth <= h.clientWidth + 1) return;
+  if (LANG.title !== SHORT()){ h.textContent = SHORT(); k = fs; h.style.removeProperty("font-size"); while (h.scrollWidth > h.clientWidth + 1 && k > fs * .6){ k -= 1; h.style.setProperty("font-size", k + "px", "important"); } if (h.scrollWidth <= h.clientWidth + 1) return; h.textContent = LANG.title; }   // too long: the language's own name, as on the phone
+  h.style.removeProperty("white-space"); h.style.removeProperty("font-size");
   const lh = parseFloat(getComputedStyle(h).lineHeight) || fs * 1.15; let n = fs; while ((h.getBoundingClientRect().height > lh * (n / fs) * 2.5 || h.scrollWidth > h.clientWidth + 1) && n > fs * .5){ n -= 1; h.style.setProperty("font-size", n + "px", "important"); } };
   f(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(f); }
 const SHORT = () => { try { return (SWL.get(LANG.code) || {}).native || LANG.title; } catch (e) { return LANG.title; } };
