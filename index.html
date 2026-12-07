@@ -270,7 +270,7 @@ html[data-fz="3"] #view .entry>.entry-head .ehs>*{line-height:1.3!important}
 html[data-fz="3"] #view .entry>.entry-head{padding-top:6px!important;padding-bottom:7px!important}
 html[data-fz="3"] #view .line.cl>.nt.chips{row-gap:2px!important}
 html[data-fz="3"] #view .line.cl>.nt.chips .ni{line-height:1.3!important}
-</style><link rel="stylesheet" href="intro.css?v=1.103.1"><script>document.documentElement.classList.add("pre")</script><script>/* RYU 2026-11-28: the intro opens after the pack and app.js load; until then show only its colour (no flash of the app page underneath). intro.js removes introwait. */(function(){try{var st=sessionStorage.getItem("pl-intro"),d=document.documentElement;if(st==="open"||(location.hash.length<=1&&st!=="closed")){d.classList.add("introwait");/* RYU 2026-12-01: after a language change the wait screen (langs.js waitHTML) in its own background, light or dark */var wb=sessionStorage.getItem("sw-fade")&&sessionStorage.getItem("sw-wbg");if(wb)d.classList.add("swwait");d.style.setProperty("--introwait",wb||(localStorage.getItem("speakworld-lang")?(localStorage.getItem("speakworld-lang-wait")||"#3A1C08"):"#0A1F33"));setTimeout(function(){d.classList.remove("introwait")},12000)}}catch(e){}})()</script><style>html.introwait,html.introwait body{background:var(--introwait,#0A1F33)!important}html.introwait body>*:not(#intro):not(#boot):not(#swlaunch){visibility:hidden!important}html.swwait #boot:not(.sww){visibility:hidden}
+</style><link rel="stylesheet" href="intro.css?v=1.104.0"><script>document.documentElement.classList.add("pre")</script><script>/* RYU 2026-11-28: the intro opens after the pack and app.js load; until then show only its colour (no flash of the app page underneath). intro.js removes introwait. */(function(){try{var st=sessionStorage.getItem("pl-intro"),d=document.documentElement;if(st==="open"||(location.hash.length<=1&&st!=="closed")){d.classList.add("introwait");/* RYU 2026-12-01: after a language change the wait screen (langs.js waitHTML) in its own background, light or dark */var wb=sessionStorage.getItem("sw-fade")&&sessionStorage.getItem("sw-wbg");if(wb)d.classList.add("swwait");d.style.setProperty("--introwait",wb||(localStorage.getItem("speakworld-lang")?(localStorage.getItem("speakworld-lang-wait")||"#3A1C08"):"#0A1F33"));setTimeout(function(){d.classList.remove("introwait")},12000)}}catch(e){}})()</script><style>html.introwait,html.introwait body{background:var(--introwait,#0A1F33)!important}html.introwait body>*:not(#intro):not(#boot):not(#swlaunch){visibility:hidden!important}html.swwait #boot:not(.sww){visibility:hidden}
 /* RYU 2026-12-01: the language-change wait screen (langs.js waitHTML; #boot after the restart, a cover on the old page before it) */
 .sww{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;color:#fff;font:500 15px "IBM Plex Sans KR",-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
   background:radial-gradient(60% 45% at 50% 40%,color-mix(in srgb,var(--wc) 75%,transparent),transparent 72%),radial-gradient(55% 35% at 90% 100%,color-mix(in srgb,var(--wc) 50%,transparent),transparent 70%),radial-gradient(45% 30% at 0% 0%,color-mix(in srgb,var(--wc) 40%,transparent),transparent 70%),var(--wd)}
@@ -2557,12 +2557,66 @@ html body #app#app#app#app#app :is(.entry,.dlg) .line.cl.playing::before{backgro
 html body #app#app#app#app#app .entry .line.cl.playing>.nt.chips,html body #app#app#app#app#app .entry .line.cl.playing::after{border-color:transparent!important}
 html body #app#app#app#app#app .entry>.entry-head.playing{background:color-mix(in srgb,var(--play) 15%,var(--sheet))!important}
 html body #app#app#app#app#app .entry>.entry-head.playing::before{display:none}
-</style><style>/* v1.103.1 (RYU 2026-12-07): phone — the word card has 8px inner side padding, so the playing background stopped short of the card's left bar and right edge.
+</style><style>/* v1.104.0 (RYU 2026-12-07): phone — the word card has 8px inner side padding, so the playing background stopped short of the card's left bar and right edge.
    Paint the same colour into those 8px with side shadows (nothing moves); the card's own rounded clip (overflow:hidden, radius 14) rounds the word head's corner. */
 @media (max-width:600px){
 html body #app#app#app#app#app .entry .line.cl.playing{box-shadow:-8px 0 0 var(--play-soft),8px 0 0 var(--play-soft)!important}
 html body #app#app#app#app#app .entry>.entry-head.playing{box-shadow:-8px 0 0 color-mix(in srgb,var(--play) 15%,var(--sheet))!important}
 }
+</style><style>/* v1.104.0 (RYU 2026-12-07, 시안 A): lesson sections tidy.
+   1) no full-width line above 짝 문장 / 짧은 대화 / 모아 읽기 (the title already has its underline); every section the same space above.
+   2) 짝 문장 비교 = one card like 짧은 대화: a row per pair. PC: the middle line sits where the dialogue card's notes line is
+      (notes column = 48% of the row's content + 18px padding), inset top and bottom like it, ↔ circle on it; the right half has
+      more room before its speaker. Phone/tablet (<900px): halves stack, dashed line + ↕ inside a pair, solid line between pairs.
+   3) 확인 문제 = one card, rows split by hairlines; question text = the Korean meaning line size (was one step bigger).
+      관련 묶음 = one card, a row per lesson (PC two columns), number as plain accent text (no pill in a pill), › at the end. */
+html body #app#app#app#app#app#app :is(.pairs,.dlg,.dlg.smb){border-top:0!important;padding-top:22px!important}
+html body #app#app#app#app#app#app :is(.qzb,.box.rel){margin-top:22px!important}
+@media (max-width:600px){html body #app#app#app#app#app#app :is(.pairs,.dlg,.dlg.smb){padding-top:16px!important}html body #app#app#app#app#app#app :is(.qzb,.box.rel){margin-top:16px!important}}
+html body #app#app#app#app#app#app .pairs{gap:0!important;row-gap:0!important}
+html body #app#app#app#app#app#app .pairs>.sechd{margin-bottom:10px!important}
+html body #app#app#app#app#app#app .pairs .pair{position:relative;display:grid!important;grid-template-columns:minmax(0,1fr) calc((100% - 36px) * .48 + 18px)!important;gap:0!important;margin:0!important;padding:0!important;border:solid var(--line2)!important;border-width:0 1px!important;background:var(--sheet)!important}
+html body #app#app#app#app#app#app .pairs .pair+.pair{border-top:1px solid var(--line)!important}
+html body #app#app#app#app#app#app .pairs>.sechd+.pair{border-top:1px solid var(--line2)!important;border-radius:var(--r-c) var(--r-c) 0 0}
+html body #app#app#app#app#app#app .pairs .pair:last-child{border-bottom:1px solid var(--line2)!important;border-radius:0 0 var(--r-c) var(--r-c)}
+html body #app#app#app#app#app#app .pairs>.sechd+.pair:last-child{border-radius:var(--r-c)}
+html body #app#app#app#app#app#app .pairs .pair .line.cl{border:0!important;border-radius:0!important;box-shadow:none!important}
+html body #app#app#app#app#app#app .pairs .pair .line.cl:not(.playing){background:transparent!important}
+html body #app#app#app#app#app#app .pairs>.sechd+.pair .line.cl:first-of-type{border-top-left-radius:var(--r-c)!important}
+html body #app#app#app#app#app#app .pairs>.sechd+.pair .line.cl:last-of-type{border-top-right-radius:var(--r-c)!important}
+html body #app#app#app#app#app#app .pairs .pair:last-child .line.cl:first-of-type{border-bottom-left-radius:var(--r-c)!important}
+html body #app#app#app#app#app#app .pairs .pair:last-child .line.cl:last-of-type{border-bottom-right-radius:var(--r-c)!important}
+html body #app#app#app#app#app#app .pairs .pair .line.cl:first-of-type{grid-column:1;grid-row:1}
+html body #app#app#app#app#app#app .pairs .pair .line.cl:last-of-type{grid-column:2;grid-row:1;padding-left:34px!important;background-image:linear-gradient(var(--line),var(--line))!important;background-repeat:no-repeat!important;background-size:1px calc(100% - 28px)!important;background-position:0 50%!important}
+html body #app#app#app#app#app#app .pairs .pair .vs{position:absolute;left:calc(100% - (100% - 36px) * .48 - 18px);top:50%;transform:translate(-50%,-50%)!important;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--sheet);border:1px solid var(--line2);color:var(--accent);font-size:14px!important;opacity:1!important;z-index:2;line-height:1}
+@media (max-width:899px){
+html body #app#app#app#app#app#app .pairs .pair{grid-template-columns:minmax(0,1fr)!important}
+html body #app#app#app#app#app#app .pairs .pair .line.cl:first-of-type{border-bottom:1px dashed var(--line2)!important}
+html body #app#app#app#app#app#app .pairs .pair .line.cl:last-of-type{grid-column:1;grid-row:3;padding-left:18px!important;background-image:none!important}
+html body #app#app#app#app#app#app .pairs>.sechd+.pair .line.cl:first-of-type{border-top-right-radius:var(--r-c)!important}
+html body #app#app#app#app#app#app .pairs>.sechd+.pair .line.cl:last-of-type{border-top-right-radius:0!important}
+html body #app#app#app#app#app#app .pairs .pair:last-child .line.cl:first-of-type{border-bottom-left-radius:0!important}
+html body #app#app#app#app#app#app .pairs .pair:last-child .line.cl:last-of-type{border-bottom-left-radius:var(--r-c)!important}
+html body #app#app#app#app#app#app .pairs .pair .vs{position:relative;left:auto;top:auto;transform:none!important;grid-column:1;grid-row:2;height:0;width:auto;border:0;background:none;display:flex;justify-content:center;align-items:center;font-size:0!important;overflow:visible}
+html body #app#app#app#app#app#app .pairs .pair .vs::after{content:"↕";font-size:13px;color:var(--accent);width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:var(--sheet);border:1px solid var(--line2);flex:none}
+}
+html body #app#app#app#app#app#app .bundle>.qzb{gap:0!important}
+html body #app#app#app#app#app#app .bundle>.qzb>.qa{border:solid var(--line2)!important;border-width:0 1px!important;border-radius:0!important;margin:0!important;background:var(--sheet)!important}
+html body #app#app#app#app#app#app .bundle>.qzb>.qa+.qa{border-top:1px solid var(--line)!important}
+html body #app#app#app#app#app#app .bundle>.qzb>.qhd+.qa{border-top:1px solid var(--line2)!important;border-radius:var(--r-c) var(--r-c) 0 0!important}
+html body #app#app#app#app#app#app .bundle>.qzb>.qa:last-child{border-bottom:1px solid var(--line2)!important;border-radius:0 0 var(--r-c) var(--r-c)!important}
+html body #app#app#app#app#app#app .bundle>.qzb>.qhd+.qa:last-child{border-radius:var(--r-c)!important}
+html body #app#app#app#app#app#app .bundle>.qzb :is(.qq>.qt,.qt .lo,.qt>b){font-size:calc(var(--ts-body) * .9 / var(--tzn))!important}
+html body #app#app#app#app#app#app .box.rel ul{display:grid!important;grid-template-columns:1fr 1fr;gap:0!important;border:1px solid var(--line2);border-radius:var(--r-c);overflow:hidden;background:var(--sheet)}
+html body #app#app#app#app#app#app .box.rel li{border-top:1px solid var(--line)}
+html body #app#app#app#app#app#app .box.rel li:nth-child(-n+2){border-top:0}
+html body #app#app#app#app#app#app .box.rel li:nth-child(odd){border-right:1px solid var(--line)}
+html body #app#app#app#app#app#app .box.rel li:nth-child(odd):last-child{border-right:0}
+html body #app#app#app#app#app#app .box.rel .rjump{display:block!important;width:100%!important;border:0!important;border-radius:0!important;background:transparent!important;padding:11px 16px!important}
+html body #app#app#app#app#app#app .box.rel .rjump::after{content:"›";float:right;margin-left:10px;color:var(--muted);font-weight:700}
+html body #app#app#app#app#app#app .box.rel .rjump .rn{background:none!important;padding:0!important;color:var(--accent);font-weight:700;white-space:nowrap;margin-right:8px}
+@media (hover:hover) and (pointer:fine){html body #app#app#app#app#app#app .box.rel .rjump:hover{background:var(--accent-soft)!important}}
+@media (max-width:899px){html body #app#app#app#app#app#app .box.rel ul{grid-template-columns:1fr}html body #app#app#app#app#app#app .box.rel li:nth-child(2){border-top:1px solid var(--line)}html body #app#app#app#app#app#app .box.rel li{border-right:0!important}}
 </style>
 </head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
@@ -2613,7 +2667,7 @@ var iv=setInterval(function(){var n=Date.now()-t0;if(n>=1200&&!R.classList.conta
     <div class="body" id="view"></div>
   </section>
   <div class="player" id="player" hidden><span class="t" id="pt"></span><button id="ppause" aria-label="일시정지"><span class="pm">❙❙</span><span class="bt"> 일시정지</span></button><button id="pstop" class="pcancel" aria-label="취소"><span class="pm">■</span><span class="bt"> 취소</span></button></div>
-  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-07 v1.103.1 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
+  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-07 v1.104.0 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
 </div>
 
 
