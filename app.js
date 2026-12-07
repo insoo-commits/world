@@ -1455,7 +1455,8 @@ addEventListener("hashchange",()=>{const r=hashBun(),id=r?r[0]:location.hash.len
    iPhone: the bar sits lower, into the home-bar strip (inset − 14px). ⌄ = a small pill at the bottom right, kept on this device (sw-dock = min). */
 (function(){const PCF=matchMedia("(hover:hover) and (pointer:fine)"),H=document.documentElement,KEY="sw-dock";
   const SV={home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/>',back:'<path d="m14.5 5.5-7 6.5 7 6.5"/>',min:'<path d="m6 9.5 6 6 6-6"/>',
-    rep:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>'};
+    rep:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+    set:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'};
   const FI={play:'<path d="M7 4.5v15l13-7.5z"/>',pause:'<rect x="5.5" y="4.5" width="4.5" height="15" rx="1"/><rect x="14" y="4.5" width="4.5" height="15" rx="1"/>',stop:'<rect x="5.5" y="5.5" width="13" height="13" rx="1.5"/>'};
   const ic=k=>'<span class="ico" aria-hidden="true">'+(FI[k]?'<svg viewBox="0 0 24 24" fill="currentColor">'+FI[k]+'</svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+SV[k]+'</svg>')+'</span>';
   const st=document.createElement("style");
@@ -1486,8 +1487,12 @@ addEventListener("hashchange",()=>{const r=hashBun(),id=r?r[0]:location.hash.len
     '@media (hover:hover) and (pointer:fine) and (min-width:900px){#dock .dkbar>*,#dock .dkmi{zoom:calc(1.1/1.3)}#dock .dkbar{padding-top:3.4px;padding-bottom:3.4px}}';
   document.head.appendChild(st);
   const dock=document.createElement("div");dock.id="dock";dock.setAttribute("role","toolbar");dock.setAttribute("aria-label","학습 단추");
-  dock.innerHTML='<div class="dkbar"><button type="button" class="dkhome" aria-label="처음 화면">'+ic("home")+'</button><button type="button" class="dkback" aria-label="뒤로">'+ic("back")+'</button><span class="dksep"></span>'+
+  /* v1.107.0 (RYU 2026-12-08, phone 시안 A): on phones the bar is ⌂ · 🔍 · ⚙ (학습 설정 sheet) · ▶ 묶음 · ▶▶ 연속 · ⌄ — no 뒤로, no 반복·배속 chips
+     (they are in the ⚙ sheet). .dkset and .dkpair show only up to 600px (index.html v1.107.0); PC and iPad keep the bar as it was. */
+  const DBL='<span class="ico" aria-hidden="true"><svg viewBox="0 0 30 24"><path d="M2 4.5v15l13-7.5z" fill="currentColor" opacity=".42"/><path d="M11 4.5v15l13-7.5z" fill="currentColor" stroke="var(--dkpb,#fff)" stroke-width="1.8" stroke-linejoin="round"/></svg></span>';
+  dock.innerHTML='<div class="dkbar"><button type="button" class="dkhome" aria-label="처음 화면">'+ic("home")+'</button><button type="button" class="dkset" aria-label="학습 설정">'+ic("set")+'</button><button type="button" class="dkback" aria-label="뒤로">'+ic("back")+'</button><span class="dksep"></span>'+
     '<button type="button" class="dkrep" aria-label="반복 횟수">'+ic("rep")+'<span></span></button><button type="button" class="dkrate" aria-label="재생 속도"><span></span></button><span class="dkt"></span><span class="dksp"></span>'+
+    '<span class="dkpair"><button type="button" class="dkgo1" aria-label="묶음 재생">'+ic("play")+'<span class="lb">묶음</span></button><button type="button" class="dkch" aria-label="연속 재생">'+DBL+'<span class="lb">연속</span></button></span>'+
     '<button type="button" class="dkgo" aria-label="묶음 재생">'+ic("play")+'<span class="bt">묶음 재생</span></button><button type="button" class="dkpa"></button><button type="button" class="dkst" aria-label="정지">'+ic("stop")+'</button>'+
     '<button type="button" class="dkmin" aria-label="작게">'+ic("min")+'</button></div><div class="dkmi"><button type="button" class="dkmx" aria-label="단추 보기"><span class="dkmt"></span></button><button type="button" class="dkmp" aria-label="재생"></button></div>';
   document.body.appendChild(dock);
@@ -1503,6 +1508,8 @@ addEventListener("hashchange",()=>{const r=hashBun(),id=r?r[0]:location.hash.len
   q(".dkrep").onclick=e=>window.SW_DIAL&&window.SW_DIAL(document.getElementById("repSel"),e.currentTarget);
   q(".dkrate").onclick=e=>window.SW_DIAL&&window.SW_DIAL(document.getElementById("rateSel"),e.currentTarget);
   q(".dkgo").onclick=()=>{const b=playB();if(b)b.click()};
+  q(".dkgo1").onclick=()=>{const b=playB();if(b)b.click()};q(".dkch").onclick=()=>{const b=document.querySelector('#bact [data-playbundle][data-chain]');if(b)b.click()};
+  q(".dkset").onclick=()=>{window.SW_SETS&&window.SW_SETS.open()};
   q(".dkpa").onclick=toggle;q(".dkst").onclick=()=>{stopPlay();upd()};q(".dkmin").onclick=()=>setMin(true);q(".dkmx").onclick=()=>setMin(false);
   q(".dkmp").onclick=()=>{if(P.active)toggle();else{const b=playB();if(b)b.click()}};
   function upd(){
@@ -2098,7 +2105,7 @@ var THRD = (function(){
     const b=document.createElement("button");b.type="button";b.className="dksrch";b.setAttribute("aria-label","번역");b.title="번역";
     b.innerHTML='<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>';
     b.onclick=()=>{if(XO){try{XLATE.focus()}catch(e){}return}XLATE.open()};h.after(b)})(0);
-  document.addEventListener("click",e=>{if(!XO)return;const t=e.target.closest&&e.target.closest("#dock .dkgo,#dock .dkmp");if(t){close();render()}},true);/* the sticky bar shows no search row now (only tabs), so no stick icon */
+  document.addEventListener("click",e=>{if(!XO)return;const t=e.target.closest&&e.target.closest("#dock .dkgo,#dock .dkgo1,#dock .dkch,#dock .dkmp");if(t){close();render()}},true);/* the sticky bar shows no search row now (only tabs), so no stick icon */
   if(/\/tr$/.test(location.hash))open(false);
 })();
 /* v1.72.0 RYU 2026-12-04 (option B): the title band reaches both screen edges and the very top (CSS block v1.72.0 in index.html). Measures the room beside/above the header
@@ -2159,3 +2166,21 @@ var THRD = (function(){
  h.prepend(b);
  if(hs&&window.MutationObserver)new MutationObserver(()=>{const t=hs.firstChild?hs.firstChild.textContent.trim():"";if(t)b.querySelector(".pn").textContent=t}).observe(hs,{childList:true,characterData:true,subtree:true});
 })();
+/* v1.107.0 (RYU 2026-12-08, phone): the main top has no search box any more. The search box (#q with its 번역 button) moves into #sqhost at the
+   top of the page card, shown while the 번역 page is open (dock 🔍 = 찾기 · 번역: search on top, 번역 under it) or while a search is typed
+   (results under it). Clearing the box goes back to 찾기 · 번역; its 번역 button takes the typed words into the translator.
+   iPad/PC: the box stays in the main top as before (moved back when the width grows past 600px). */
+(function(){const PH=matchMedia("(max-width:600px)"),R=document.documentElement;
+  const lab=document.querySelector("#app header label.search"),sheet=document.getElementById("sheet");if(!lab||!sheet)return;
+  const hd=lab.parentNode,nx=lab.nextSibling;
+  const host=document.createElement("div");host.id="sqhost";
+  host.innerHTML='<h2 class="sqh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>찾기 · 번역</h2><p class="sqp">배운 단어와 문장을 찾고, 없는 말은 아래에서 번역해요.</p><div class="sqbox"></div><div class="sqdiv">앱에 없는 말은 번역</div>';
+  sheet.prepend(host);const box=host.querySelector(".sqbox");
+  const place=()=>{if(PH.matches){if(lab.parentNode!==box)box.appendChild(lab)}else if(lab.parentNode!==hd)hd.insertBefore(lab,nx&&nx.parentNode===hd?nx:null)};
+  const sync=()=>{place();R.classList.toggle("sqon",PH.matches&&(R.classList.contains("xlon")||!!(S.q&&S.q.trim())))};
+  {const _r=render;render=function(){_r();try{sync()}catch(e){}}}
+  try{PH.addEventListener("change",sync)}catch(e){}
+  document.addEventListener("input",e=>{if(e.target&&e.target.id==="q"&&PH.matches&&!e.target.value.trim()&&window.XLATE)setTimeout(()=>{if(!S.q.trim())XLATE.open()},0)});
+  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#sqhost .xl-hbtn");if(!b)return;const t=$("#q").value.trim();if(!t)return;
+    setTimeout(()=>{const i=document.querySelector("#view .xl .xl-in");if(i){i.value=t;i.dispatchEvent(new Event("input",{bubbles:true}))}},60)},true);
+  sync()})();
