@@ -104,9 +104,12 @@ function worldCopy(){ const R = SWL.list.filter(l => l.ready), sum = k => lfmt(R
   <p class="lead">${esc(W.lead)}</p>
   <div class="stats"><div><b>${R.length}</b><span>언어</span></div><div><b>${sum("b")}</b><span>${x.st[0]}</span></div><div><b>${sum("w")}</b><span>${x.st[1]}</span></div><div${lhide(true)}><b data-learners="a">${learners(true)}</b><span>${x.st[3]}</span></div></div>${heroBtns()}`; }
 function uses(){ return `<div class="uses">${W.use.map((u, i) => `<div class="use"><span class="ui">${[ICON.plane, ICON.hands, ICON.home][i]}</span><b>${esc(u[0])}</b><small>${esc(u[1])}</small></div>`).join("")}</div>`; }
+/* v1.105.0 (RYU 2026-12-07, chose G3 + 사진·국기): a country icon (the phone hero photo in a rounded square + the round flag) at the right of the title,
+   under the language pill. Phone also gets one small line "무료 · 광고 없음 · 오프라인 사용" under the yellow line (PC/iPad don't). CSS end of intro.css */
+function hIcon(){ return `<span class="hico" aria-hidden="true"><img src="${PIC.phone}" alt=""><i class="hflg"><img src="img/flag/${LANG.code}.svg" alt="" onerror="this.parentNode.remove()"></i></span>`; }
 function heroCopy(){ if (WORLD) return worldCopy(); const c = counts(); return `
-  <h1 lang="${LANG.code}">${esc(LANG.title)}</h1>
-  <p class="losub">${esc(x.losub)}</p>
+  <div class="hid"><div class="hidt"><h1 lang="${LANG.code}">${esc(LANG.title)}</h1>
+  <p class="losub">${esc(x.losub)}</p>${devOf() === "phone" ? `<p class="htag">무료 · 광고 없음 · 오프라인 사용</p>` : ""}</div>${hIcon()}</div>
   <p class="lead">${esc(x.lead)}</p>
   <div class="stats">${c.slice(0, 3).map((n, i) => `<div><b>${esc(n)}</b><span>${x.st[i]}</span></div>`).join("")}<div${lhide()}><b data-learners="l">${learners()}</b><span>${x.st[3]}</span></div></div>${heroBtns()}`; }
 
@@ -299,9 +302,19 @@ let box = null, curDev = null;
 /* v1.97.0 (RYU 2026-12-07): the language title stays on one line on phones (shrunk only when needed) and takes at most 2 lines on iPad/PC, no word wider than the column */
 function titleFit(){ const f = () => { const h = box && box.querySelector(".hero h1:not(.wt)"); if (!h) return; h.style.removeProperty("font-size");
   const fs = parseFloat(getComputedStyle(h).fontSize);
-  if (box.classList.contains("P")){ if (h.scrollWidth > h.clientWidth + 1) h.style.setProperty("font-size", Math.floor(fs * h.clientWidth / h.scrollWidth * 10) / 10 + "px", "important"); return; }
+  if (box.classList.contains("P")){ if (h.textContent !== LANG.title) h.textContent = LANG.title;
+    if (h.scrollWidth > h.clientWidth + 1){ let n = Math.floor(fs * h.clientWidth / h.scrollWidth * 10) / 10;
+      /* v1.105.0 (RYU): beside the icon a long title shrinks only to 24px; still too long -> the language's own name only (Belajar Bahasa Indonesia -> Bahasa Indonesia) */
+      if (n < 24 && LANG.title !== SHORT()){ h.textContent = SHORT(); n = h.scrollWidth > h.clientWidth + 1 ? Math.floor(fs * h.clientWidth / h.scrollWidth * 10) / 10 : fs; }
+      if (n < fs) h.style.setProperty("font-size", n + "px", "important"); }
+    leadFit(); return; }
   const lh = parseFloat(getComputedStyle(h).lineHeight) || fs * 1.15; let n = fs; while ((h.getBoundingClientRect().height > lh * (n / fs) * 2.5 || h.scrollWidth > h.clientWidth + 1) && n > fs * .5){ n -= 1; h.style.setProperty("font-size", n + "px", "important"); } };
   f(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(f); }
+const SHORT = () => { try { return (SWL.get(LANG.code) || {}).native || LANG.title; } catch (e) { return LANG.title; } };
+/* v1.105.0 (RYU 2026-12-07 "설명이 4줄이 넘는 것은 조금 줄여서 4줄에"): phone lead at most 4 lines — the font steps down (not under 13px) until it fits */
+function leadFit(){ const l = box && box.querySelector(".hero .lead"); if (!l || !box.classList.contains("P")) return; l.style.removeProperty("font-size");
+  let fs = parseFloat(getComputedStyle(l).fontSize); const lines = () => Math.round(l.getBoundingClientRect().height / parseFloat(getComputedStyle(l).lineHeight));
+  while (lines() > 4 && fs > 13){ fs -= .25; l.style.setProperty("font-size", fs + "px", "important"); } }
 function sampleFit(){ const f = () => box && box.querySelectorAll(".sfit").forEach(d => { const a = d.firstElementChild, m = d.querySelector(".sm"); if (!a || !m) return; m.classList.remove("wr"); if (m.offsetTop > a.offsetTop + 2) m.classList.add("wr"); }); f(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(f); }
 function render(){
   if (!box) return;

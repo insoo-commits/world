@@ -1042,3 +1042,34 @@ html body #intro.P#intro.P .menus .mt{padding:9px 12px}
 #intro .iptip>i{flex:none;display:grid;width:1.15em;height:1.5em;place-items:center}
 #intro .iptip>i svg{width:1.15em;height:1.15em}
 #intro .iptip>span{word-break:keep-all;overflow-wrap:anywhere}
+
+/* v1.105.0 (RYU 2026-12-07, chose G3 + 사진·국기): country icon at the right of the title (under the language pill): the phone hero photo in a
+   rounded square + the round flag at its bottom-right. Phone: one small "무료 · 광고 없음 · 오프라인 사용" line (.htag); PC/iPad have none.
+   intro.js hIcon(); titleFit() keeps the phone title beside it (24px floor, then the language's own name), leadFit() = lead at most 4 lines. */
+#intro .hero .hid{display:flex;align-items:flex-start;gap:14px;min-width:0}
+#intro .hero .hidt{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:inherit}
+#intro .hero .hico{position:relative;flex:none;width:var(--hico,84px);height:var(--hico,84px);border-radius:calc(var(--hico,84px) * .22);margin-top:4px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+#intro .hero .hico>img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+#intro .hero .hico::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.24);pointer-events:none}
+#intro .hero .hflg{position:absolute;right:calc(var(--hico,84px) * -.07);bottom:calc(var(--hico,84px) * -.07);width:calc(var(--hico,84px) * .36);height:calc(var(--hico,84px) * .36);border-radius:50%;border:2px solid #fff;background:#fff;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.4);z-index:1}
+#intro .hero .hflg img{width:100%;height:100%;display:block}
+#intro.P .hero .hid{gap:12px}
+#intro.P .hero .hidt{gap:4px}
+#intro.P .hero .hidt h1{white-space:nowrap;margin:0}
+#intro.P .hero .hidt .losub{margin:0}
+#intro.P .hero .htag{margin:0;font-size:13px;line-height:1.4;color:rgba(255,255,255,.8);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+#intro.T .hero{--hico:110px}
+#intro.T .hero .hid{gap:20px}
+#intro.T .hero .hidt{gap:10px}
+#intro.D .hero{--hico:128px}
+#intro.D .hero .hid{gap:28px}
+#intro.D .hero .hidt{gap:12px}
+#intro.T .hero .hidt :is(h1,.losub),#intro.D .hero .hidt :is(h1,.losub){margin:0}
+/* phone top band a little taller, logo/name/language pill larger (RYU 2026-12-07 "띠 높이 조금 높여도 됨, 로고도 같이 키워도 됨") */
+#intro.P .tband{padding-top:calc(9px + env(safe-area-inset-top,0px));padding-bottom:9px}
+#intro.P .tband .brand{gap:10px}
+#intro.P .tband .brand img{width:38px;height:38px;border-radius:9px}
+#intro.P .tband .brand b{font-size:18px;line-height:19px}
+#intro.P .tband .brand span{font-size:11.5px;line-height:13px;margin-top:2px}
+#intro.P .tband .lpill{height:34px;font-size:14px;padding:0 13px}
+#intro.P .tband .lpill .gl{width:16px;height:16px}
