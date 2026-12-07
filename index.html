@@ -270,7 +270,7 @@ html[data-fz="3"] #view .entry>.entry-head .ehs>*{line-height:1.3!important}
 html[data-fz="3"] #view .entry>.entry-head{padding-top:6px!important;padding-bottom:7px!important}
 html[data-fz="3"] #view .line.cl>.nt.chips{row-gap:2px!important}
 html[data-fz="3"] #view .line.cl>.nt.chips .ni{line-height:1.3!important}
-</style><link rel="stylesheet" href="intro.css?v=1.105.2"><script>document.documentElement.classList.add("pre")</script><script>/* RYU 2026-11-28: the intro opens after the pack and app.js load; until then show only its colour (no flash of the app page underneath). intro.js removes introwait. */(function(){try{var st=sessionStorage.getItem("pl-intro"),d=document.documentElement;if(st==="open"||(location.hash.length<=1&&st!=="closed")){d.classList.add("introwait");/* RYU 2026-12-01: after a language change the wait screen (langs.js waitHTML) in its own background, light or dark */var wb=sessionStorage.getItem("sw-fade")&&sessionStorage.getItem("sw-wbg");if(wb)d.classList.add("swwait");d.style.setProperty("--introwait",wb||(localStorage.getItem("speakworld-lang")?(localStorage.getItem("speakworld-lang-wait")||"#3A1C08"):"#0A1F33"));setTimeout(function(){d.classList.remove("introwait")},12000)}}catch(e){}})()</script><style>html.introwait,html.introwait body{background:var(--introwait,#0A1F33)!important}html.introwait body>*:not(#intro):not(#boot):not(#swlaunch){visibility:hidden!important}html.swwait #boot:not(.sww){visibility:hidden}
+</style><link rel="stylesheet" href="intro.css?v=1.106.0"><script>document.documentElement.classList.add("pre")</script><script>/* RYU 2026-11-28: the intro opens after the pack and app.js load; until then show only its colour (no flash of the app page underneath). intro.js removes introwait. */(function(){try{var st=sessionStorage.getItem("pl-intro"),d=document.documentElement;if(st==="open"||(location.hash.length<=1&&st!=="closed")){d.classList.add("introwait");/* RYU 2026-12-01: after a language change the wait screen (langs.js waitHTML) in its own background, light or dark */var wb=sessionStorage.getItem("sw-fade")&&sessionStorage.getItem("sw-wbg");if(wb)d.classList.add("swwait");d.style.setProperty("--introwait",wb||(localStorage.getItem("speakworld-lang")?(localStorage.getItem("speakworld-lang-wait")||"#3A1C08"):"#0A1F33"));setTimeout(function(){d.classList.remove("introwait")},12000)}}catch(e){}})()</script><style>html.introwait,html.introwait body{background:var(--introwait,#0A1F33)!important}html.introwait body>*:not(#intro):not(#boot):not(#swlaunch){visibility:hidden!important}html.swwait #boot:not(.sww){visibility:hidden}
 /* RYU 2026-12-01: the language-change wait screen (langs.js waitHTML; #boot after the restart, a cover on the old page before it) */
 .sww{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;color:#fff;font:500 15px "IBM Plex Sans KR",-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
   background:radial-gradient(60% 45% at 50% 40%,color-mix(in srgb,var(--wc) 75%,transparent),transparent 72%),radial-gradient(55% 35% at 90% 100%,color-mix(in srgb,var(--wc) 50%,transparent),transparent 70%),radial-gradient(45% 30% at 0% 0%,color-mix(in srgb,var(--wc) 40%,transparent),transparent 70%),var(--wd)}
@@ -2626,6 +2626,33 @@ html body #app#app#app#app#app#app#app .bundle>.qzb>.qa:hover{background-color:c
 }
 </style><style>/* v1.104.2 (RYU 2026-12-07): 관련 묶음 rows hover = the other rows (accent 9% tint + 3px accent edge), not a plain fill. */
 @media (hover:hover) and (pointer:fine){html body #app#app#app#app#app#app#app .box.rel .rjump:hover{background:color-mix(in srgb,var(--accent) 9%,var(--sheet))!important;box-shadow:inset 3px 0 0 color-mix(in srgb,var(--accent) 60%,transparent)!important;text-decoration:none!important}}
+
+/* v1.106.0 RYU 2026-12-07 (chose A + 디지털 지구): phone main top = the intro top band (logo, SpeakWorld / 바로 쓰는 현지어, language pill)
+   with the search box right under it, in one deep-colour block that scrolls with the page (not fixed). No title, counts, flag badge, mascot
+   or route map on phones; only a faint digital earth (img/hero/earth.svg = grid + dotted map, no route/labels) under the band.
+   Logo/name → intro (PL_INTRO), pill → language list (#langbtn). Markup: app.js "v1.106.0" (.pband). iPad/PC unchanged. */
+#app header .pband{display:none}
+@media (max-width:600px){
+html body #app#app#app#app>header{display:block!important;margin:-4px -6px 0!important;border-radius:0 0 18px 18px!important;height:auto!important;min-height:0!important;max-height:none!important;
+ padding:0 16px 46px!important;background:var(--hdp)!important;background-image:none!important;position:relative!important;overflow:hidden!important;isolation:isolate}
+html body #app#app#app#app>header::after{display:none!important}
+html body #app#app#app#app>header::before{content:""!important;display:block!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;
+ background:url(img/hero/earth.svg) 53% 100%/auto 95% no-repeat!important;opacity:.8!important;filter:none!important;z-index:-1!important;transform:none!important;border-radius:0!important;
+ -webkit-mask:linear-gradient(to bottom,transparent 0,transparent 58px,#000 90px)!important;mask:linear-gradient(to bottom,transparent 0,transparent 58px,#000 90px)!important}
+html body #app#app#app#app>header>svg,#app header .brand,#app header .stats,#app header .elehd,#app header .hflag{display:none!important}
+#app header .pband{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -16px 20px;padding:calc(9px + env(safe-area-inset-top,0px)) 16px 9px;border-bottom:1px solid rgba(255,255,255,.14);color:#fff;position:relative;z-index:1}
+#app header .pband .pbr{display:flex;align-items:center;gap:10px;min-width:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#app header .pband .pbr img{width:38px;height:38px;border-radius:9px;box-shadow:0 0 0 1.5px rgba(255,255,255,.85),0 2px 6px rgba(0,0,0,.25);flex:0 0 auto}
+#app header .pband .pbr span{display:grid;min-width:0}
+#app header .pband .pbr b{font-size:18px;line-height:19px;font-weight:800;color:#fff;white-space:nowrap}
+#app header .pband .pbr small{font-size:11.5px;line-height:13px;margin-top:2px;color:#fff;opacity:.78;white-space:nowrap}
+#app header .pband .ppill{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;font:inherit;font-size:14px;font-weight:700;color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.45);border-radius:var(--r-p,999px);white-space:nowrap;cursor:pointer;flex:0 0 auto}
+#app header .pband .ppill:active{background:rgba(255,255,255,.18)}
+#app header .pband .ppill .gl{width:16px;height:16px}
+#app header .pband .ppill .cv{width:11px;height:11px;opacity:.8}
+html body #app#app#app#app>header .search{margin:0!important;display:flex!important;width:auto!important}
+}
+@media (max-width:360px){#app header .pband .ppill{padding:0 10px;gap:5px;font-size:13px}#app header .pband .pbr b{font-size:16.5px}#app header .pband .pbr img{width:34px;height:34px}}
 </style>
 </head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
@@ -2676,7 +2703,7 @@ var iv=setInterval(function(){var n=Date.now()-t0;if(n>=1200&&!R.classList.conta
     <div class="body" id="view"></div>
   </section>
   <div class="player" id="player" hidden><span class="t" id="pt"></span><button id="ppause" aria-label="일시정지"><span class="pm">❙❙</span><span class="bt"> 일시정지</span></button><button id="pstop" class="pcancel" aria-label="취소"><span class="pm">■</span><span class="bt"> 취소</span></button></div>
-  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-07 v1.105.2 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
+  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-07 v1.106.0 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
 </div>
 
 

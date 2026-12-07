@@ -2144,3 +2144,18 @@ var THRD = (function(){
  document.documentElement.classList.toggle("wson",on);if(on)load();
  const MO=()=>{if(on&&V&&!busy)requestAnimationFrame(apply)};if(window.MutationObserver){const vw=document.getElementById("view");if(vw)new MutationObserver(MO).observe(vw,{childList:true,subtree:true});const it=()=>{const e=document.getElementById("intro");if(e)new MutationObserver(MO).observe(e,{childList:true,subtree:true});return !!e};if(!it())addEventListener("load",it,{once:true})}
 })();
+
+
+/* ---------- v1.106.0 RYU 2026-12-07: phone main top = intro band (logo + name → intro, language pill) + search; CSS index.html "v1.106.0" ---------- */
+(function(){const h=document.querySelector("#app header");if(!h||h.querySelector(".pband"))return;
+ const hs=document.getElementById("hdsub"),nm=(hs&&hs.firstChild?hs.firstChild.textContent:(typeof LANG!=="undefined"&&LANG.name)||"").trim();
+ const gl='<svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>';
+ const b=document.createElement("div");b.className="pband";
+ b.innerHTML=`<div class="pbr" role="link" tabindex="0" title="처음으로"><img src="icon-192.png" alt="" width="38" height="38"><span><b>SpeakWorld</b><small>바로 쓰는 현지어</small></span></div><button type="button" class="ppill" aria-label="배울 언어 바꾸기">${gl}<span class="pn"></span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 7 6-7z" fill="currentColor"/></svg></button>`;
+ b.querySelector(".pn").textContent=nm;
+ const home=ev=>{if(ev)ev.stopPropagation();try{if(P.active)stopPlay()}catch(_){}if(window.PL_INTRO){window.PL_INTRO();return}const br=h.querySelector(".brand");if(br)br.click()};
+ const r=b.querySelector(".pbr");r.addEventListener("click",home);r.addEventListener("keydown",ev=>{if(ev.key==="Enter")home(ev)});
+ b.querySelector(".ppill").addEventListener("click",ev=>{ev.stopPropagation();const l=document.getElementById("langbtn");if(l)l.click()});
+ h.prepend(b);
+ if(hs&&window.MutationObserver)new MutationObserver(()=>{const t=hs.firstChild?hs.firstChild.textContent.trim():"";if(t)b.querySelector(".pn").textContent=t}).observe(hs,{childList:true,characterData:true,subtree:true});
+})();
