@@ -1,0 +1,98 @@
+/* 라오스어 실생활 필수 표현 보강 (RYU 2026-12-07): tools/lo/add/essentials.txt → lang/lo/data.js 새 묶음.
+   node tools/lo/add/build.js [plan.json]   (다시 돌려도 같은 결과: 이미 있는 묶음은 새로 만들어 덮어씀)
+   독음 = tools/lo/lord.js (앱 단어 독음 그대로 + 규칙), tools/lo/add/rdfix.txt (라오=독음) 이 먼저.
+   plan.json: tools/vi/tts.py 용 음성 목록 (라오 여 Keomany, 예문2·대화 짝수 줄·짝 문장 남 Chanthavong m_, 한국어 SunHi k_).
+   tts.py 뒤에 다시 돌리면 lang/lo/audio/index.js 를 디스크의 mp3로 다시 씀. */
+const fs = require("fs"), vm = require("vm"), path = require("path");
+const root = path.join(__dirname, "..", "..", ".."), dp = path.join(root, "lang/lo/data.js"), ap = path.join(root, "lang/lo/audio");
+const LORD = require(path.join(root, "tools/lo/lord.js"));
+let src = fs.readFileSync(dp, "utf8");
+const ctx = {window: {}}; vm.createContext(ctx);
+/* only the data lines: the v1.98.0 regroup block at the end of data.js changes DATA/SUBPIC at load time and must not be baked in */
+/* only the three data lines: other code in data.js (라오스·도움말 tabs, v1.98.0 regroup) changes DATA at load time and must not be written back */
+vm.runInContext(src.split("\n").filter(l => /^const (DATA|BLAB|SUBPIC)=/.test(l)).join("\n") + ";this.DATA=DATA;this.BLAB=BLAB;this.SUBPIC=SUBPIC;", ctx);
+const D = ctx.DATA, BLAB = ctx.BLAB, SUBPIC = ctx.SUBPIC;
+/* rep() lives in lang.js, which also adds tabs to DATA when it loads: run it in its own context so nothing of it is written back */
+const ctx2 = {window: {}}; vm.createContext(ctx2); vm.runInContext(src + ";" + fs.readFileSync(path.join(root, "lang/lo/lang.js"), "utf8"), ctx2);
+const rep = t => vm.runInContext("rep(" + JSON.stringify(t) + ")", ctx2);
+const akey = t => {t = rep(String(t)).replace(/\s+/g, " ").trim(); let h = 0x811c9dc5; for (let i = 0; i < t.length; i++){h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0} return h.toString(36)};
+
+/* parse */
+const bundles = []; let cur = null;
+for (const raw of fs.readFileSync(path.join(__dirname, "essentials.txt"), "utf8").split("\n")){
+  const l = raw.trim(); if (!l || l[0] === "#") continue;
+  const tag = l[0], f = l.slice(2).split("|").map(x => x.trim());
+  if (tag === "B"){ const [id, sub, ko, lo, intro] = f; cur = {id, sub, ko, lo, b: {t: ko, h: "", i: intro, w: [], tp: [], nx: [], pr: [], dl: [], sm: null, qz: []}}; bundles.push(cur); continue; }
+  const b = cur.b;
+  if (tag === "W") b.w.push([f[0], f[1], null, f[2], []]);
+  else if (tag === "E") b.w[b.w.length - 1][4].push([f[0], null, f[1]]);
+  else if (tag === "T") b.tp.push(l.slice(2));
+  else if (tag === "N") b.nx.push(l.slice(2));
+  else if (tag === "P") b.pr.push([[f[0], null, f[1]], [f[2], null, f[3]]]);
+  else if (tag === "D") b.dl.push([f[0], f[1], null, f[2]]);
+  else if (tag === "S") b.sm = [f[0], null, f[1]];
+  else if (tag === "Q") b.qz.push([f[0], f[1]]);
+  else throw new Error("bad line " + l);
+}
+
+/* readings */
+const dict = new Map(); let W = 1;
+const addw = (a, r) => { if (a && r && a.length > 1 && !/[\s◌]/.test(a) && !dict.has(a)){ dict.set(a, r); W = Math.max(W, a.length); } };
+const fixp = path.join(__dirname, "rdfix.txt"), FIX = {};
+if (fs.existsSync(fixp)) for (const l of fs.readFileSync(fixp, "utf8").split("\n")){ const m = /^([^#=]+)=(.+)$/.exec(l.trim()); if (m){ FIX[m[1].trim()] = m[2].trim(); dict.set(m[1].trim(), m[2].trim()); W = Math.max(W, m[1].trim().length); } }
+const mine = new Set(bundles.map(x => x.id));
+for (const [k, b] of Object.entries(D.B)){ if (b.info || mine.has(k)) continue; for (const w of b.w) addw(w[0], w[2]); }
+const low = [];
+const rd = t => { if (FIX[t]) return FIX[t]; const r = LORD.read(t, dict, W); if (r.known < 1) low.push(t + " => " + r.rd); return r.rd; };
+for (const x of bundles) for (const w of x.b.w){ w[2] = rd(w[0]); addw(w[0], w[2]); }
+for (const x of bundles){ const b = x.b;
+  b.h = b.w.map(w => w[0]).join(" · ");
+  for (const w of b.w) for (const e of w[4]) e[1] = rd(e[0]);
+  for (const p of b.pr) for (const q of p) q[1] = rd(q[0]);
+  for (const d of b.dl) d[2] = rd(d[1]);
+  b.sm[1] = b.sm[0].split(" — ").map(rd).join(" — ");
+  if (b.w.some(w => w[4].length !== 3) || b.tp.length > 3 || b.qz.length < 3) throw new Error("check " + x.id);
+}
+
+/* place */
+const P5 = D.P.find(p => p.id === "P5");
+for (const x of bundles){
+  D.B[x.id] = x.b; BLAB[x.id] = [x.ko, x.lo];
+  let s = P5.subs.find(s => s.id === x.sub);
+  if (!s){ s = {id: x.sub, name: "봉사활동", b: []}; const k = P5.subs.findIndex(s => s.id === "P5-I"); P5.subs.splice(k + 1, 0, s); }
+  if (!s.b.includes(x.id)) s.b.push(x.id);
+}
+if (!SUBPIC["P5-V"]){ const base = SUBPIC["P5-L"], T = ["ອາສາສະໝັກ", "ບ້ານ · ໂຮງຮຽນ"]; let n = 0;
+  SUBPIC["P5-V"] = base.replace(/id="([^"]+)"/g, 'id="$1V"').replace(/url\(#([^)]+)\)/g, "url(#$1V)").replace(/(<text[^>]*>)[^<]*(<\/text>)/g, (m, a, b) => a + (T[n++] || "") + b); }
+
+/* write data.js */
+const lines = src.split("\n"), set = (pre, val) => { const n = lines.findIndex(x => x.startsWith(pre)); if (n < 0) throw new Error(pre); lines[n] = val; };
+set("const DATA=", "const DATA=JSON.parse(" + JSON.stringify(JSON.stringify(D)) + ");");
+set("const BLAB=", "const BLAB=" + JSON.stringify(BLAB) + ";");
+set("const SUBPIC=", "const SUBPIC=" + JSON.stringify(SUBPIC) + ";");
+src = lines.join("\n");
+if (!src.includes('"P5-I","P5-V","P5-A"')) src = src.replace('"P5-I","P5-A"', '"P5-I","P5-V","P5-A"');
+fs.writeFileSync(dp, src);
+
+/* voice plan */
+const SAY = [["ໂມງ", "ມົງ"], ["ມື້", "ມື່"], ["ໄຜ່", "ໄຜ"], ["ຜ້າໄໝ", " ຜ້າ ໄໝ"]];
+const say = t => { let s = rep(String(t)).replace(/[…—]/g, " ").replace(/\s+/g, " ").trim(); for (const [a, b] of SAY) s = s.split(a).join(b); s = s.replace(/ໃສ(?![່້໊໋])/g, "ໄຊ"); return s; };
+const koSay = t => String(t).replace(/\s*\([^)]*\)/g, "").replace(/[;·]/g, ",").replace(/~/g, "").replace(/\s+/g, " ").trim() || String(t);
+const tts = [], F = "lo-LA-KeomanyNeural", M = "lo-LA-ChanthavongNeural", K = "ko-KR-SunHiNeural";
+const lo = (t, m) => { tts.push({file: akey(t) + ".mp3", voice: F, text: say(t)}); if (m) tts.push({file: "m_" + akey(t) + ".mp3", voice: M, text: say(t)}); };
+const ko = t => tts.push({file: "k_" + akey(t) + ".mp3", voice: K, text: koSay(t)});
+for (const x of bundles){ const b = x.b;
+  for (const w of b.w){ lo(w[0]); ko(w[3]); w[4].forEach((e, i) => { lo(e[0], i === 1); ko(e[2]); }); }
+  for (const p of b.pr) p.forEach((q, i) => { lo(q[0], i === 1); ko(q[2]); });
+  b.dl.forEach((d, i) => { lo(d[1], i % 2 === 1); ko(d[3]); });
+  lo(b.sm[0]); ko(b.sm[2]);
+}
+const uniq = [...new Map(tts.map(j => [j.file, j])).values()];
+if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify({tts: uniq.filter(j => !fs.existsSync(path.join(ap, j.file)))}));
+const idx = fs.readFileSync(path.join(ap, "index.js"), "utf8"), m = /^window\.AUDIO_INDEX=(\{.*?\});/.exec(idx), A = JSON.parse(m[1]);
+for (const f of fs.readdirSync(ap)) if (f.endsWith(".mp3") && !f.startsWith("_")){ const k = f.slice(0, -4); if (!A[k]) A[k] = 1; }
+const S = {}; for (const k of Object.keys(A).sort()) S[k] = A[k];
+fs.writeFileSync(path.join(ap, "index.js"), idx.replace(m[0], "window.AUDIO_INDEX=" + JSON.stringify(S) + ";"));
+const miss = uniq.filter(j => !fs.existsSync(path.join(ap, j.file))).length;
+console.log("bundles", bundles.length, "words", bundles.reduce((a, x) => a + x.b.w.length, 0), "clips", uniq.length, "missing", miss, "index", Object.keys(S).length);
+if (low.length) console.log("LOW-CONFIDENCE READINGS:\n" + low.join("\n"));
