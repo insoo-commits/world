@@ -214,6 +214,14 @@ html.tab .bundle.lis .line .t1{font-size:33px}html.tab .bundle.lis .line .t2{fon
 .sinfo b{font-weight:600}
 html.pre .sinfo{display:none!important}
 html.tab .group{font-size:20px}html.tab .sub .name{font-size:19px}html.tab .sub .code{font-size:16px!important}html.tab .sinfo{font-size:15px}
+/* v1.100.0 (RYU 2026-12-07): ※ 참고 after a word note's meaning — smaller, grey, in brackets; never cut (meaning shrinks first) */
+#app .ni .nx{flex:0 0 auto;margin-left:3px;font-size:.88em;font-weight:400;color:color-mix(in srgb,var(--muted) 82%,var(--sheet));white-space:nowrap}
+#app .ni .nx::before{content:"("}#app .ni .nx::after{content:")"}
+#app .ni .nx i{font-style:normal;margin-right:3px;color:var(--muted)}
+#app .ni .nx .lo{font-size:1.06em!important;font-weight:600!important;color:var(--muted)!important;margin-right:1px}
+#app :is(.entry,.dlg) .line.cl>.nt.chips .ni.hx{flex-wrap:wrap}
+html.nxB #app .ni .nx i{font-size:0;margin-right:0}html.nxB #app .ni .nx i::after{font-size:var(--nxk,11.5px);margin-right:4px}
+html.nxB #app .ni .nx i[data-k=o]::after{content:"반대"}html.nxB #app .ni .nx i[data-k=c]::after{content:"헷갈림"}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#8a5a12">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
