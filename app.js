@@ -536,8 +536,11 @@ function loadDone(){clearTimeout(LT);if(P.loading){P.loading=false;showPlayer()}
 setTimeout(()=>{if(AUD){blobUrl("_gap75").catch(()=>{});blobUrl("_gap225").catch(()=>{});blobUrl("_gap450").catch(()=>{})}},1500);
 /* v2.76 RYU: the same sentence again = short pause only; v1.3.0 RYU: every pause halved (was 150 / 450 / 900) */
 function gapMs(it){const q=P.queue;if(P.i>=q.length||(q[P.i].rv&&q[P.i].rv0===P.i))return 450;let j=P.i;if(!SAYKO)while(j<q.length&&q[j].ko)j++;const n=q[j];return n&&!it.ko&&!n.ko&&n.text===it.text?75:225}
-function gapThen(tok,ms){const a=aud();let fired=false;const fb=()=>{if(fired)return;fired=true;a.onended=a.onerror=null;setTimeout(()=>nextPlay(tok),ms)};
-  if(tok!==P.token)return;a.onended=()=>{if(fired)return;fired=true;a.onended=a.onerror=null;nextPlay(tok)};a.onerror=fb;
+/* v1.99.1 (RYU 2026-12-07: a sentence tapped or reached with ← → during play sometimes played once and stopped): a pause clip whose play()
+   was still starting is cancelled by the new line (AbortError, after the new line has set its own handlers); its fallback then cleared
+   a.onended of the NEW line, so that line never went on. The fallback now does nothing once the playback it belongs to is gone. */
+function gapThen(tok,ms){const a=aud();let fired=false;const fb=()=>{if(fired||tok!==P.token)return;fired=true;a.onended=a.onerror=null;setTimeout(()=>nextPlay(tok),ms)};
+  if(tok!==P.token)return;a.onended=()=>{if(fired||tok!==P.token)return;fired=true;a.onended=a.onerror=null;nextPlay(tok)};a.onerror=fb;
   try{a.src=ABLOB["_gap"+ms]||(LANG.audio+"_gap"+ms+".mp3");a.playbackRate=1;a.defaultPlaybackRate=1;const pr=a.play();if(pr&&pr.catch)pr.catch(fb)}catch(e){fb()}}
 function msMeta(it){if(!("mediaSession" in navigator))return;try{
   navigator.mediaSession.metadata=new MediaMetadata({title:it.ko?koSay(it.text):rep(it.text),artist:"SpeakWorld",artwork:[{src:"icon-512.png",sizes:"512x512",type:"image/png"}]});
