@@ -2304,17 +2304,19 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
 /* v1.117.0 RYU 2026-12-09 (시안 B, 시험판): 음성 명령. Off by default; turned on in ⚙ 나의 학습 설정 ("음성 명령 시험판" row). The first time,
    a notice (mic only while the app is open, speech goes to the browser maker (Chrome = Google), earphones help, iPhone may not work), then
    the browser's own mic question. Web Speech API, Korean (ko-KR), listening keeps going while it is on and the page is visible.
-   Commands, said alone (a lesson sentence that only CONTAINS 다시 does not count): 다음 · 이전 · 다시 · 멈춰 · 계속 · 다음 묶음 · 이전 묶음.
+   Commands, said alone (a lesson sentence that only CONTAINS 다시 does not count): 다음 · 이전 · 다시 · 멈춰 · 계속 · 시작 · 다음 묶음 · 이전 묶음.
    RYU: "말랑아" (the mascot's name) = playback pauses, 말랑이 hops up above the dock and answers (예 / 부르셨어요? / 안녕하세요 / 네, 말씀하세요,
    device voice, raised pitch), then waits ~8 s for a command (any phrase containing one); no command → playback goes on.
    "말랑아 다음" in one breath works too. While on: the dock gets a red edge and a small pill above it (tap = command list, 끄기). */
 (function(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,H=document.documentElement,KEY="sw-vc",OK="sw-vc-ok",RED="#D9363E";
  const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg>';
  const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+ /* v1.117.2 RYU: on/off lives for this session only — closing the app (or the tab) turns 음성 명령 off again; the notice-seen mark (OK) stays */
+ const sget=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},sput=(k,v)=>{try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}};
  const st=document.createElement("style");st.textContent=
   '.vctag{display:inline-block;vertical-align:2px;margin-left:5px;font-size:11.5px;font-weight:700;line-height:1;padding:3px 7px;border-radius:99px;border:1px solid color-mix(in srgb,#E07A00 55%,transparent);color:#C76A00;background:transparent}'+
   'html.vcon #dock .dkbar{box-shadow:0 -6px 22px rgba(10,30,60,.10),0 0 0 2px color-mix(in srgb,'+RED+' 45%,transparent)}'+
-  '#vcpill{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--dkh,70px) + 10px);z-index:31;align-items:center;gap:8px;padding:5px 6px 5px 5px;border-radius:999px;background:var(--sheet);color:var(--ink);border:1.5px solid color-mix(in srgb,'+RED+' 45%,var(--line));box-shadow:0 8px 24px rgba(10,30,60,.18);white-space:nowrap;font-size:13px;max-width:calc(100vw - 24px);box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}'+
+  '#vcpill{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--vcb,70px) + 10px);z-index:31;align-items:center;gap:8px;padding:5px 6px 5px 5px;border-radius:999px;background:var(--sheet);color:var(--ink);border:1.5px solid color-mix(in srgb,'+RED+' 45%,var(--line));box-shadow:0 8px 24px rgba(10,30,60,.18);white-space:nowrap;font-size:13px;max-width:calc(100vw - 24px);box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}'+
   'html.vcon.dkon:not(.introon):not(.introwait):not(.swsetson) #vcpill{display:flex}'+
   '#vcpill .vci{width:28px;height:28px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,'+RED+' 13%,transparent);color:'+RED+';font-weight:800;font-size:15px}#vcpill .vci svg{width:15px;height:15px}'+
   '#vcpill.live .vci{animation:vcpulse 1.6s ease-in-out infinite}@keyframes vcpulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,'+RED+' 16%,transparent)}}'+
@@ -2322,10 +2324,13 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   '#vcpill .vcoff{flex:none;height:28px;padding:0 11px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}'+
   '#vcpill.ok{border-color:color-mix(in srgb,#1F9D55 55%,var(--line))}#vcpill.ok .vci{background:color-mix(in srgb,#1F9D55 15%,transparent);color:#1F9D55;animation:none}#vcpill.ok .vct b{color:#1F9D55}'+
   '#vcpill.wait{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}#vcpill.wait .vci{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}'+
-  '#vchelp{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--dkh,70px) + 58px);z-index:32;width:min(330px,calc(100vw - 32px));box-sizing:border-box;background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgba(10,30,60,.22);padding:12px 16px 10px;font-size:14px}'+
+  '#vchelp{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--vcb,70px) + 58px);z-index:32;width:min(330px,calc(100vw - 32px));box-sizing:border-box;background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgba(10,30,60,.22);padding:12px 16px 10px;font-size:14px}'+
   '#vchelp .h{display:flex;align-items:center;gap:7px;margin-bottom:6px;font-weight:700;font-size:15.5px}#vchelp .h svg{width:17px;height:17px;color:'+RED+'}'+
   '#vchelp .r{display:flex;gap:10px;padding:6px 0;border-top:1px dashed var(--line);color:var(--muted)}#vchelp .r b{min-width:84px;color:var(--accent)}#vchelp p{margin:7px 0 0;font-size:12.5px;color:var(--muted)}'+
-  '#vcmas{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(var(--dkh,70px) + 52px);z-index:33;width:92px;pointer-events:none;animation:vcin .25s ease-out both}@keyframes vcin{from{opacity:0;translate:0 24px}}'+
+  /* v1.117.2 RYU: while 말랑이 waits for a command, the page behind dims a little (dock, pill and 말랑이 stay bright) = "말랑이가 듣고 있어요" */
+  '#vcdim{position:fixed;inset:0;z-index:29;background:rgba(10,20,40,.32);opacity:0;pointer-events:none;transition:opacity .25s}html.vcwait #vcdim{opacity:1}:root[data-theme=dark] #vcdim{background:rgba(0,0,0,.5)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #vcdim{background:rgba(0,0,0,.5)}}'+
+  '#vcmas img{transition:filter .2s}html.vcwait #vcmas img{animation:vcglow 1.6s ease-in-out infinite}@keyframes vcglow{50%{filter:drop-shadow(0 0 14px rgba(255,214,90,.9)) drop-shadow(0 6px 10px rgba(10,30,60,.25))}}'+
+  '#vcmas{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(var(--vcb,70px) + 52px);z-index:33;width:92px;pointer-events:none;animation:vcin .25s ease-out both}@keyframes vcin{from{opacity:0;translate:0 24px}}'+
   '#vcmas.out{animation:vcout .3s ease-in both}@keyframes vcout{to{opacity:0;translate:0 24px}}'+
   '#vcmas img{width:92px;height:auto;display:block;filter:drop-shadow(0 6px 10px rgba(10,30,60,.25))}'+
   '#vcmas .bb{position:absolute;right:84px;bottom:70px;background:var(--sheet);color:var(--ink);border:1.5px solid var(--accent);border-radius:16px 16px 4px 16px;padding:7px 12px;font-weight:700;font-size:15px;white-space:nowrap;box-shadow:0 6px 18px rgba(10,30,60,.16)}'+
@@ -2342,21 +2347,23 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   'html.vcon #app .line.playing .speak::after,html.vcon #app .card.playing .speak::after{content:"";position:absolute;left:-30%;right:-30%;top:-55%;bottom:-8%;background:url(img/ele/main.webp) center bottom/contain no-repeat;transform-origin:50% 100%;animation:vchop .7s ease-out both;filter:drop-shadow(0 3px 4px rgba(10,30,60,.22));pointer-events:none}'+
   '@keyframes vchop{0%{transform:translateY(-70%) scale(.85,1.1);opacity:.2}45%{transform:translateY(0) scale(1.12,.86);opacity:1}65%{transform:translateY(-14%) scale(.96,1.05)}85%{transform:translateY(0) scale(1.04,.96)}100%{transform:none}}';
  document.head.appendChild(st);
+ /* v1.117.2 RYU (phone, intro → lesson: the pill sat on the dock, --dkh was measured while the dock was hidden): the pill, list and 말랑이 stand on the dock's real top edge */
+ setInterval(()=>{if(!H.classList.contains("vcon"))return;const d=document.querySelector("#dock .dkbar");if(!d||!d.offsetParent)return;const k=parseFloat(getComputedStyle(H).zoom)||1,v=Math.max(0,Math.round(innerHeight-d.getBoundingClientRect().top/k))+"px";if(H.style.getPropertyValue("--vcb")!==v)H.style.setProperty("--vcb",v)},300);
  let on=false,rec=null,live=false,ends=[],waitT=0,wasPlay=false,mas=null,okT=0,done=new Set(),sess=0;
  /* the pill */
- const pill=document.createElement("div");pill.id="vcpill";pill.setAttribute("role","status");document.body.appendChild(pill);
+ const dim=document.createElement("div");dim.id="vcdim";document.body.appendChild(dim);const pill=document.createElement("div");pill.id="vcpill";pill.setAttribute("role","status");document.body.appendChild(pill);
  const IDLE='<b>“말랑아”</b><small>부른 뒤 다음 · 이전 · 다시 · 멈춰</small>';
  const pset=(cls,ico,html)=>{pill.className=(live?"live ":"")+cls;pill.innerHTML='<span class="vci">'+ico+'</span><span class="vct">'+html+'</span><button type="button" class="vcoff">끄기</button>'};
  const idle=()=>{if(waitT)return;pset("",MIC,IDLE)};
  const flash=t=>{clearTimeout(okT);pset("ok","✓",'<b>“'+t+'”</b>');okT=setTimeout(idle,1600)};
  pill.addEventListener("click",e=>{if(e.target.closest(".vcoff")){setOn(false);return}const h=document.getElementById("vchelp");if(h){h.remove();return}
   const d=document.createElement("div");d.id="vchelp";d.innerHTML='<div class="h">'+MIC+'이렇게 말하세요 <span class="vctag">시험판</span></div>'+
-   [["말랑아","먼저 불러요. 멈추고 대답한 뒤 기다려요"],["다음","다음 문장"],["이전","앞 문장"],["다시","지금 문장 한 번 더"],["멈춰","멈추기 (그만·정지)"],["계속","이어서 재생"],["다음 묶음","다음 묶음으로"],["이전 묶음","앞 묶음으로"]].map(a=>'<div class="r"><b>“'+a[0]+'”</b><span>'+a[1]+'</span></div>').join("")+
+   [["말랑아","먼저 불러요. 멈추고 대답한 뒤 기다려요"],["다음","다음 문장"],["이전","앞 문장"],["다시","지금 문장 한 번 더"],["멈춰","멈추기 (그만·정지)"],["시작","지금 화면에 보이는 곳부터 재생"],["계속","멈춘 곳부터 이어서"],["다음 묶음","다음 묶음으로"],["이전 묶음","앞 묶음으로"]].map(a=>'<div class="r"><b>“'+a[0]+'”</b><span>'+a[1]+'</span></div>').join("")+
    '<p>“말랑아 다음”처럼 한 번에 말해도 돼요. 🎧 이어폰을 끼면 더 잘 알아들어요.</p>';d.addEventListener("click",()=>d.remove());document.body.appendChild(d)});
  /* commands */
  const CMD=[["nb",/^(다음묶음|다음과|다음단원|다음레슨)$/],["pb",/^(이전묶음|앞묶음|전묶음|이전과|이전단원)$/],["next",/^(다음|다음거|다음문장|넘겨|넘어가|next)$/],["prev",/^(이전|이전거|이전문장|앞에|앞으로|뒤로|전)$/],
-  ["again",/^(다시|다시해|한번더|또|다시듣기|반복)$/],["stop",/^(멈춰|멈춤|그만|정지|스톱|stop|잠깐|잠깐만)$/],["go",/^(계속|재생|시작|플레이|play|계속해)$/]];
- const LAB={nb:"다음 묶음",pb:"이전 묶음",next:"다음",prev:"이전",again:"다시",stop:"멈춰",go:"계속"};
+  ["again",/^(다시|다시해|한번더|또|다시듣기|반복)$/],["stop",/^(멈춰|멈춤|그만|정지|스톱|stop|잠깐|잠깐만)$/],["start",/^(시작|시작해|여기부터|여기서부터)$/],["go",/^(계속|재생|플레이|play|계속해)$/]];
+ const LAB={nb:"다음 묶음",pb:"이전 묶음",next:"다음",prev:"이전",again:"다시",stop:"멈춰",go:"계속",start:"시작"};
  const WAKE=/(말랑|마랑|발랑|말랭|만랑)(아|이야|이|야)?/;
  const norm=s=>s.toLowerCase().replace(/[\s.,!?~·'"]/g,"").replace(/(요|해줘|해주세요|해요|주세요)$/,"");
  const find=(s,loose)=>{const n=norm(s);for(const [k,re] of CMD){if(re.test(n))return k}if(loose){for(const [k,re] of CMD){const w=re.source.slice(2,-2).split("|");if(w.some(x=>x.length>1&&n.includes(x)))return k}}return null};
@@ -2367,24 +2374,31 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   else if(k==="again"){if(!P.active){const b=pbtn();if(b)b.click()}else if(P.single){const q0=P.queue[0],el=q0&&q0.id&&document.getElementById(q0.id),b=el&&el.querySelector("[data-say]");if(b)b.click()}
    else if(P.hold!=null){try{holdAt(P.hold)}catch(e){}}else{const tok=P.token;try{aud().pause()}catch(e){}P.k=0;P.rel=0;const c=P.queue[Math.min(P.i,P.queue.length-1)];if(c&&c.gs!=null)P.i=c.gs;if(P.paused)setPaused(false);P.ctr=1;nextPlay(tok)}}
   else if(k==="stop"){if(P.active&&!P.paused)setPaused(true)}
-  else if(k==="go"){if(P.active){if(P.hold!=null)releaseHold();else if(P.paused)setPaused(false)}else{const b=pbtn();if(b)b.click()}}
+  /* v1.117.2 RYU: "계속" goes on from the paused line only while that line is still on screen; after the page was moved away it plays from what is on screen now (= 시작) */
+  else if(k==="go"){const c=P.active&&P.queue[Math.min(P.i,P.queue.length-1)],el=c&&c.id&&document.getElementById(c.id),r=el&&el.offsetParent&&el.getBoundingClientRect(),seen=r&&r.bottom>40&&r.top<innerHeight-60;
+   if(P.active&&seen){if(P.hold!=null)releaseHold();else if(P.paused)setPaused(false)}else{run("start");return}}
+  /* v1.117.2 RYU: "시작" = play the bundle from the word / sentence now at the top of the screen (not from its first line) */
+  else if(k==="start"){if(P.active)stopPlay();let its=[];try{its=bundleItems(curBun())}catch(e){}
+   if(!its.length){const b=pbtn();if(b)b.click()}else{const st=document.getElementById("stick"),T=st&&!st.hidden?Math.max(0,st.getBoundingClientRect().bottom):0;
+    const R=it=>{const el=it.id&&document.getElementById(it.id);return el&&el.offsetParent?el.getBoundingClientRect():null};/* the first one that starts on screen; else one cut at the top */let j=its.findIndex(it=>{const r=R(it);return r&&r.top>=T-8&&r.top<innerHeight*.75});if(j<0)j=its.findIndex(it=>{const r=R(it);return r&&r.bottom>T+24&&r.top<innerHeight*.75});
+    play(its.slice(Math.max(0,j)),true,2,false)}}
   else if(k==="nb"||k==="pb"){const was=P.active;key(k==="nb"?".":",");if(was)setTimeout(()=>{const b=pbtn();if(b)b.click()},700)}
   flash(LAB[k])}
  /* 말랑아 */
  const ANS=["예!","부르셨어요?","안녕하세요!","네, 말씀하세요!","네에~"];let ansLast="";
  function say(t){try{if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices().find(x=>/^ko([-_]|$)/i.test(x.lang));u.lang="ko-KR";if(v)u.voice=v;u.pitch=1.7;u.rate=1.08;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
- function masOff(){if(!mas)return;const m=mas;mas=null;m.classList.add("out");setTimeout(()=>m.remove(),300)}
+ function masOff(){H.classList.remove("vcwait");if(!mas)return;const m=mas;mas=null;m.classList.add("out");setTimeout(()=>m.remove(),300)}
  function wake(cmd){clearTimeout(waitT);waitT=0;
   if(!mas){wasPlay=P.active&&!P.paused&&P.hold==null}if(P.active&&!P.paused)setPaused(true);
   if(!mas){mas=document.createElement("div");mas.id="vcmas";mas.innerHTML='<div class="bb"></div><img src="img/ele/main.webp" alt="">';document.body.appendChild(mas)}
   const im=mas.querySelector("img");im.classList.remove("elejump");void im.offsetWidth;im.classList.add("elejump");
-  if(cmd){mas.querySelector(".bb").textContent="네!";setTimeout(()=>{if(P.active&&P.paused&&wasPlay&&cmd!=="stop"&&cmd!=="next"&&cmd!=="prev"&&cmd!=="again")setPaused(false);run(cmd);setTimeout(masOff,900)},250);return}
-  const c=ANS.filter(x=>x!==ansLast);const a=c[Math.floor(Math.random()*c.length)];ansLast=a;mas.querySelector(".bb").textContent=a;say(a);
-  pill.className="wait"+(live?" live":"");pill.innerHTML='<span class="vci">'+MIC+'</span><span class="vct"><b>말씀하세요</b><small>다음 · 이전 · 다시 · 멈춰 · 계속</small></span><button type="button" class="vcoff">끄기</button>';
+  if(cmd){mas.querySelector(".bb").textContent="네!";setTimeout(()=>{if(P.active&&P.paused&&wasPlay&&cmd!=="stop"&&cmd!=="next"&&cmd!=="prev"&&cmd!=="again"&&cmd!=="start"&&cmd!=="go")setPaused(false);run(cmd);setTimeout(masOff,900)},250);return}
+  H.classList.add("vcwait");const c=ANS.filter(x=>x!==ansLast);const a=c[Math.floor(Math.random()*c.length)];ansLast=a;mas.querySelector(".bb").textContent=a;say(a);
+  pill.className="wait"+(live?" live":"");pill.innerHTML='<span class="vci">'+MIC+'</span><span class="vct"><b>말씀하세요</b><small>다음 · 이전 · 다시 · 멈춰 · 시작</small></span><button type="button" class="vcoff">끄기</button>';
   waitT=setTimeout(()=>{waitT=0;masOff();idle();if(wasPlay&&P.active&&P.paused)setPaused(false)},8000)}
  function heard(t){if(!t)return;
   const w=t.match(WAKE);if(w){const rest=t.slice(t.indexOf(w[0])+w[0].length);wake(find(rest,true));return}
-  if(waitT){const k=find(t,true);if(!k)return;clearTimeout(waitT);waitT=0;/* after 말랑아: 계속/다음… go on from the paused place */if(k!=="stop"&&wasPlay&&P.active&&P.paused&&k!=="next"&&k!=="prev"&&k!=="again")setPaused(false);run(k);setTimeout(masOff,700);return}
+  if(waitT){const k=find(t,true);if(!k)return;clearTimeout(waitT);waitT=0;/* after 말랑아: 계속/다음… go on from the paused place */if(k!=="stop"&&wasPlay&&P.active&&P.paused&&k!=="next"&&k!=="prev"&&k!=="again"&&k!=="start"&&k!=="go")setPaused(false);run(k);setTimeout(masOff,700);return}
   const k=find(t,false);if(k)run(k)}
  /* the recogniser */
  function start(){if(!on||!SR||rec||document.hidden)return;sess++;done=new Set();const my=sess;
@@ -2404,7 +2418,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  function stop(){sess++;if(rec){try{rec.abort()}catch(e){}rec=null}live=false}
  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start()});
  function alert0(t){const d=document.createElement("div");d.className="vcask";d.innerHTML='<div class="bg"></div><div class="bx"><div class="ic">'+MIC+'</div><p class="ld">'+t+'</p><div class="bt"><button type="button" class="yes">확인</button></div></div>';d.addEventListener("click",e=>{if(e.target.closest(".yes,.bg"))d.remove()});document.body.appendChild(d)}
- function setOn(v){on=!!v&&!!SR;put(KEY,on?"1":null);H.classList.toggle("vcon",on);clearTimeout(waitT);waitT=0;masOff();const h=document.getElementById("vchelp");if(h)h.remove();
+ function setOn(v){on=!!v&&!!SR;sput(KEY,on?"1":null);H.classList.toggle("vcon",on);clearTimeout(waitT);waitT=0;masOff();const h=document.getElementById("vchelp");if(h)h.remove();
   if(on){idle();start()}else stop();
   document.querySelectorAll("#swsets [data-vc],#intro [data-vc]").forEach(b=>{b.classList.toggle("on",on);b.setAttribute("aria-checked",on)})}
  function ask(){const d=document.createElement("div");d.className="vcask";d.innerHTML='<div class="bg"></div><div class="bx" role="dialog" aria-modal="true"><div class="ic">'+MIC+'</div><h3>음성 명령을 켤까요? <span class="vctag">시험판</span></h3>'+
@@ -2419,4 +2433,4 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  /* RYU 2026-12-09: on the intro's 나의 학습 설정 card too */new MutationObserver(()=>{document.querySelectorAll("#swsets .passbody,#intro .pass .passbody").forEach(b=>{if(b.querySelector(".vcrow"))return;const vc=[...b.querySelectorAll(":scope>.row.vc")].pop();if(vc)vc.insertAdjacentHTML("afterend",ROW());else{const sm=b.querySelector(":scope>.sample");if(sm)sm.insertAdjacentHTML("beforebegin",ROW());else b.insertAdjacentHTML("beforeend",ROW())}})}).observe(document.body,{childList:true,subtree:true});
  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#swsets [data-vc],#intro [data-vc]");if(!b)return;e.preventDefault();e.stopPropagation();if(!SR)return;if(on)setOn(false);else if(get(OK))setOn(true);else ask()},true);
  window.SW_VC={on:()=>on,set:setOn,heard};
- if(get(KEY)&&get(OK)&&SR){on=true;H.classList.add("vcon");idle();/* the browser may want a tap first: start at once, and again on the first tap */start();document.addEventListener("pointerdown",()=>{if(on&&!rec)start()},{once:true})}else idle()})();
+ if(sget(KEY)&&get(OK)&&SR){on=true;H.classList.add("vcon");idle();/* the browser may want a tap first: start at once, and again on the first tap */start();document.addEventListener("pointerdown",()=>{if(on&&!rec)start()},{once:true})}else idle()})();
