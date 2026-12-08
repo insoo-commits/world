@@ -2335,7 +2335,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   '.vcask h3{margin:0 0 6px;font-size:19px}.vcask .ld{margin:0 0 8px;font-size:14.5px;line-height:1.5}.vcask ul{margin:0;padding:0 0 0 18px;font-size:13.5px;line-height:1.5;color:var(--muted)}.vcask li{margin:3px 0}.vcask li b{color:var(--ink)}'+
   '.vcask .nx{font-size:12.5px;color:var(--muted);margin:10px 0;text-align:center}.vcask .bt{display:flex;gap:10px}.vcask .bt button{flex:1;height:46px;border-radius:14px;font:inherit;font-size:16px;font-weight:700;background:transparent;cursor:pointer}'+
   '.vcask .no{border:1px solid var(--line);color:var(--muted)}.vcask .yes{border:2px solid var(--accent);color:var(--accent)}'+
-  '#swsets .row.vcrow .lab small.vcno{color:'+RED+'}'+
+  '#swsets .row.vcrow .lab small.vcno,#intro .row.vcrow .lab small.vcno{color:'+RED+'}'+
   /* RYU 2026-12-09: while 음성 명령 is on, the playing line's 🔊 is the small 말랑이 (from the intro); it hops onto each new line it follows */
   'html.vcon #app .line.playing .speak,html.vcon #app .card.playing .speak{position:relative;overflow:visible!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important}'+
   'html.vcon #app .line.playing .speak>*,html.vcon #app .card.playing .speak>*{opacity:0}'+
@@ -2401,7 +2401,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  function alert0(t){const d=document.createElement("div");d.className="vcask";d.innerHTML='<div class="bg"></div><div class="bx"><div class="ic">'+MIC+'</div><p class="ld">'+t+'</p><div class="bt"><button type="button" class="yes">확인</button></div></div>';d.addEventListener("click",e=>{if(e.target.closest(".yes,.bg"))d.remove()});document.body.appendChild(d)}
  function setOn(v){on=!!v&&!!SR;put(KEY,on?"1":null);H.classList.toggle("vcon",on);clearTimeout(waitT);waitT=0;masOff();const h=document.getElementById("vchelp");if(h)h.remove();
   if(on){idle();start()}else stop();
-  document.querySelectorAll("#swsets [data-vc]").forEach(b=>{b.classList.toggle("on",on);b.setAttribute("aria-checked",on)})}
+  document.querySelectorAll("#swsets [data-vc],#intro [data-vc]").forEach(b=>{b.classList.toggle("on",on);b.setAttribute("aria-checked",on)})}
  function ask(){const d=document.createElement("div");d.className="vcask";d.innerHTML='<div class="bg"></div><div class="bx" role="dialog" aria-modal="true"><div class="ic">'+MIC+'</div><h3>음성 명령을 켤까요? <span class="vctag">시험판</span></h3>'+
    '<p class="ld">재생 중에 “다음”, “이전”, “다시”, “멈춰”라고 말하면 손을 쓰지 않고 넘길 수 있어요. “말랑아” 하고 부르면 멈추고 다음 말을 기다려요.</p><ul>'+
    '<li>마이크는 <b>이 앱이 열려 있는 동안만</b> 들어요. 끄면 바로 멈춰요.</li><li>말소리는 글자로 바꾸려고 <b>브라우저 회사(크롬은 구글)</b>로 보내져요. 앱은 녹음을 저장하지 않아요.</li>'+
@@ -2411,7 +2411,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   d.addEventListener("keydown",e=>e.stopPropagation(),true);document.body.appendChild(d);const y=d.querySelector(".yes");if(y)y.focus()}
  /* the ⚙ sheet row (the sheet redraws its card on each change, so it is put back each time) */
  const ROW=()=>'<div class="row vc vcrow"><div class="lab">음성 명령<span class="vctag">시험판</span>'+(SR?'<small>말랑아 · 다음 · 이전 · 다시 · 멈춰</small>':'<small class="vcno">이 브라우저에서는 쓸 수 없어요 (크롬·엣지·삼성 인터넷)</small>')+'</div><button type="button" class="sw'+(on?" on":"")+'" data-vc role="switch" aria-checked="'+on+'" aria-label="음성 명령"'+(SR?"":" disabled")+'></button></div>';
- new MutationObserver(()=>{const b=document.querySelector("#swsets .passbody");if(!b||b.querySelector(".vcrow"))return;const vc=[...b.querySelectorAll(":scope>.row.vc")].pop();if(vc)vc.insertAdjacentHTML("afterend",ROW());else b.insertAdjacentHTML("beforeend",ROW())}).observe(document.body,{childList:true,subtree:true});
- document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#swsets [data-vc]");if(!b)return;e.preventDefault();e.stopPropagation();if(!SR)return;if(on)setOn(false);else if(get(OK))setOn(true);else ask()},true);
+ /* RYU 2026-12-09: on the intro's 나의 학습 설정 card too */new MutationObserver(()=>{document.querySelectorAll("#swsets .passbody,#intro .pass .passbody").forEach(b=>{if(b.querySelector(".vcrow"))return;const vc=[...b.querySelectorAll(":scope>.row.vc")].pop();if(vc)vc.insertAdjacentHTML("afterend",ROW());else{const sm=b.querySelector(":scope>.sample");if(sm)sm.insertAdjacentHTML("beforebegin",ROW());else b.insertAdjacentHTML("beforeend",ROW())}})}).observe(document.body,{childList:true,subtree:true});
+ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#swsets [data-vc],#intro [data-vc]");if(!b)return;e.preventDefault();e.stopPropagation();if(!SR)return;if(on)setOn(false);else if(get(OK))setOn(true);else ask()},true);
  window.SW_VC={on:()=>on,set:setOn,heard};
  if(get(KEY)&&get(OK)&&SR){on=true;H.classList.add("vcon");idle();/* the browser may want a tap first: start at once, and again on the first tap */start();document.addEventListener("pointerdown",()=>{if(on&&!rec)start()},{once:true})}else idle()})();
