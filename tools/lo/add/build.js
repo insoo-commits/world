@@ -75,7 +75,7 @@ if (!src.includes('"P5-I","P5-V","P5-A"')) src = src.replace('"P5-I","P5-A"', '"
 fs.writeFileSync(dp, src);
 
 /* voice plan */
-const SAY = [["ໂມງ", "ມົງ"], ["ມື້", "ມື່"], ["ໄຜ່", "ໄຜ"], ["ຜ້າໄໝ", " ຜ້າ ໄໝ"], ["ຝຣັ່ງ", "ຝະລັ່ງ"]];  /* ຝຣັ່ງ: TTS read it as one syllable 팡, ຝະລັ່ງ = 팔랑 (RYU 2026-12-08) */
+const SAY = [["ໂມງ", "ມົງ"], ["ມື້", "ມື່"], ["ໄຜ່", "ໄຜ"], ["ຜ້າໄໝ", " ຜ້າ ໄໝ"], ["ຝຣັ່ງ", "ຝະລັ່ງ"], ["ສວາຍ", "ສູວາຍ"]];  /* ຝຣັ່ງ: TTS read it as one syllable 팡, ຝະລັ່ງ = 팔랑 (RYU 2026-12-08); ສວາຍ sounded 싸와이, ສູວາຍ = 쑤와이 (RYU 2026-12-08) */
 const say = t => { let s = rep(String(t)).replace(/[…—]/g, " ").replace(/\s+/g, " ").trim(); for (const [a, b] of SAY) s = s.split(a).join(b); s = s.replace(/ໃສ(?![່້໊໋])/g, "ໄຊ"); s = s.replace(/ເ([ກ-ຮໜໝ])້ຍ(?![ະັາິີຶືຸູົໍ່້])/g, "$1້ຽ"); return s; };  /* ເຈ້ຍ ເຕ້ຍ ເບ້ຍ: TTS read ເ◌້ຍ as 쩨, ◌້ຽ keeps the 이야 glide (2026-12-07) */
 const koSay = t => String(t).replace(/\s*\([^)]*\)/g, "").replace(/[;·]/g, ",").replace(/~/g, "").replace(/\s+/g, " ").trim() || String(t);
 const tts = [], F = "lo-LA-KeomanyNeural", M = "lo-LA-ChanthavongNeural", K = "ko-KR-SunHiNeural";
