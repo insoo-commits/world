@@ -2176,7 +2176,7 @@ var THRD = (function(){
    top of the page card, shown while the 번역 page is open (dock 🔍 = 찾기 · 번역: search on top, 번역 under it) or while a search is typed
    (results under it). Clearing the box goes back to 찾기 · 번역; its 번역 button takes the typed words into the translator.
    iPad/PC: the box stays in the main top as before (moved back when the width grows past 600px). */
-(function(){const PH=matchMedia("(max-width:600px)"),R=document.documentElement;
+(function(){const PH={matches:true,addEventListener(){}},R=document.documentElement;/* v1.108.0: search lives in 🔍 찾기 · 번역 at every width */
   const lab=document.querySelector("#app header label.search"),sheet=document.getElementById("sheet");if(!lab||!sheet)return;
   const hd=lab.parentNode,nx=lab.nextSibling;
   const host=document.createElement("div");host.id="sqhost";
@@ -2197,3 +2197,5 @@ var THRD = (function(){
   document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#sqhost .xl-hbtn");if(!b)return;const t=$("#q").value.trim();if(!t)return;
     setTimeout(()=>{const i=document.querySelector("#view .xl .xl-in");if(i){i.value=t;i.dispatchEvent(new Event("input",{bubbles:true}))}},60)},true);
   sync()})();
+/* v1.108.0 RYU 2026-12-08: the top search box is gone on PC/iPad too → "/" opens 🔍 찾기 · 번역 (like the dock button) */
+document.addEventListener("keydown",e=>{if(e.key!=="/"||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;const b=document.querySelector("#dock .dksrch");if(!b||document.documentElement.classList.contains("sqon"))return;e.preventDefault();b.click();setTimeout(()=>{const q=document.getElementById("q");if(q)q.focus()},120)});

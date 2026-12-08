@@ -270,7 +270,7 @@ html[data-fz="3"] #view .entry>.entry-head .ehs>*{line-height:1.3!important}
 html[data-fz="3"] #view .entry>.entry-head{padding-top:6px!important;padding-bottom:7px!important}
 html[data-fz="3"] #view .line.cl>.nt.chips{row-gap:2px!important}
 html[data-fz="3"] #view .line.cl>.nt.chips .ni{line-height:1.3!important}
-</style><link rel="stylesheet" href="intro.css?v=1.107.12"><script>document.documentElement.classList.add("pre")</script><script>/* RYU 2026-11-28: the intro opens after the pack and app.js load; until then show only its colour (no flash of the app page underneath). intro.js removes introwait. */(function(){try{var st=sessionStorage.getItem("pl-intro"),d=document.documentElement;if(st==="open"||(location.hash.length<=1&&st!=="closed")){d.classList.add("introwait");/* RYU 2026-12-01: after a language change the wait screen (langs.js waitHTML) in its own background, light or dark */var wb=sessionStorage.getItem("sw-fade")&&sessionStorage.getItem("sw-wbg");if(wb)d.classList.add("swwait");d.style.setProperty("--introwait",wb||(localStorage.getItem("speakworld-lang")?(localStorage.getItem("speakworld-lang-wait")||"#3A1C08"):"#0A1F33"));setTimeout(function(){d.classList.remove("introwait")},12000)}}catch(e){}})()</script><style>html.introwait,html.introwait body{background:var(--introwait,#0A1F33)!important}html.introwait body>*:not(#intro):not(#boot):not(#swlaunch){visibility:hidden!important}html.swwait #boot:not(.sww){visibility:hidden}
+</style><link rel="stylesheet" href="intro.css?v=1.108.0"><script>document.documentElement.classList.add("pre")</script><script>/* RYU 2026-11-28: the intro opens after the pack and app.js load; until then show only its colour (no flash of the app page underneath). intro.js removes introwait. */(function(){try{var st=sessionStorage.getItem("pl-intro"),d=document.documentElement;if(st==="open"||(location.hash.length<=1&&st!=="closed")){d.classList.add("introwait");/* RYU 2026-12-01: after a language change the wait screen (langs.js waitHTML) in its own background, light or dark */var wb=sessionStorage.getItem("sw-fade")&&sessionStorage.getItem("sw-wbg");if(wb)d.classList.add("swwait");d.style.setProperty("--introwait",wb||(localStorage.getItem("speakworld-lang")?(localStorage.getItem("speakworld-lang-wait")||"#3A1C08"):"#0A1F33"));setTimeout(function(){d.classList.remove("introwait")},12000)}}catch(e){}})()</script><style>html.introwait,html.introwait body{background:var(--introwait,#0A1F33)!important}html.introwait body>*:not(#intro):not(#boot):not(#swlaunch){visibility:hidden!important}html.swwait #boot:not(.sww){visibility:hidden}
 /* RYU 2026-12-01: the language-change wait screen (langs.js waitHTML; #boot after the restart, a cover on the old page before it) */
 .sww{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;color:#fff;font:500 15px "IBM Plex Sans KR",-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
   background:radial-gradient(60% 45% at 50% 40%,color-mix(in srgb,var(--wc) 75%,transparent),transparent 72%),radial-gradient(55% 35% at 90% 100%,color-mix(in srgb,var(--wc) 50%,transparent),transparent 70%),radial-gradient(45% 30% at 0% 0%,color-mix(in srgb,var(--wc) 40%,transparent),transparent 70%),var(--wd)}
@@ -2657,8 +2657,8 @@ html body #app#app#app#app>header .search{margin:0!important;display:flex!import
    Bottom dock on phones: ⌂ · 🔍 · ⚙ · ▶ 묶음 · ▶▶ 연속 · ⌄ (no 뒤로, no 반복·배속 chips: ⚙ opens the 나의 학습 설정 sheet, intro.js setsOpen).
    🔍 opens one 찾기 · 번역 page: the app's search box (#q, moved out of the main top by app.js v1.107.0) on top, 번역 under it; the main top band
    loses its search row and gets thinner. 번역 text is smaller on phones so the words and the result fit on one screen. iPad/PC unchanged. */
-@media (min-width:601px){#dock .dkset,#dock .dkpair,#sqhost{display:none!important}}
-@media (max-width:600px){
+/* v1.108.0: the phone dock, ⚙ sheet and 찾기 · 번역 page are used at every width (RYU 2026-12-08: PC·패드도 폰처럼) */
+@media all{
 html body #app #lhead #controls#controls #bact#bact,html body #app #lhead #controls#controls #kbinfo#kbinfo,html body #app #lhead #controls#controls>.opts{display:none!important}
 html body #dock .dkbar>:is(.dkback,.dksep,.dkrep,.dkrate,.dkgo,.dksp,.dkt){display:none!important}
 html body #dock .dkbar{gap:5px!important;padding:5px 6px!important}
@@ -2675,9 +2675,9 @@ html body #dock .dkbar>.dkpa{min-width:104px!important}
 #dock .dkpair .dkgo1{background:var(--accent);border:1px solid var(--accent);color:#fff}
 #dock .dkpair .dkch{--dkpb:#fff;background:#fff;border:1px solid color-mix(in srgb,var(--accent) 45%,#fff);color:var(--accent)}
 /* 찾기 · 번역 */
-html body #app#app#app#app>header>label.search{display:none!important}
+@media (max-width:600px){html body #app#app#app#app>header>label.search{display:none!important}
 html body #app#app#app#app>header{padding-bottom:56px!important}
-html body #app#app#app#app>header .pband{margin-bottom:0!important}
+html body #app#app#app#app>header .pband{margin-bottom:0!important}}
 #sqhost{display:none;padding:18px 16px 4px}
 html.sqon #sqhost{display:block}
 #sqhost .sqh{display:flex;align-items:center;gap:8px;margin:0;font-size:calc(var(--ts-ttl,21px) * 1.1);font-weight:800;color:var(--ink)}
@@ -2700,7 +2700,7 @@ html.xlon #view .xl .xl-head h2,html.xlon #view .xl .xl-head>div>p:not(.xl-cnt){
 html.xlon #view .xl{padding-top:8px}
 html.sqon:not(.xlon) #lhead #band{padding-top:10px}
 /* 번역 글자: 입력 말과 결과가 한 화면에 */
-html body .xl .xl-in{font-size:18px!important;line-height:1.4;height:62px!important;padding:4px 14px!important}
+@media (max-width:600px){html body .xl .xl-in{font-size:18px!important;line-height:1.4;height:62px!important;padding:4px 14px!important}
 html body .xl .xl-o .t{font-size:19px!important}
 html body .xl .xl-o .r{font-size:15px!important;margin-top:3px}
 html body .xl .xl-o .bk{font-size:13.5px!important;margin-top:8px;padding-top:7px}
@@ -2709,7 +2709,7 @@ html body .xl .xl-lab{min-height:30px;padding-top:8px}
 html body .xl .xl-foot{min-height:0;padding:6px 10px 8px}
 html body .xl .xl-b{height:32px}
 html body .xl .xl-grid{gap:10px}
-html body .xl .xl-note{font-size:12.5px;margin-top:10px}
+html body .xl .xl-note{font-size:12.5px;margin-top:10px}}
 /* ⚙ 학습 설정 sheet (intro.js; card look copied from intro.css as #swsets) */
 #swsets{position:fixed;inset:0;z-index:80}
 #swsets .swsbg{position:absolute;inset:0;background:rgba(10,20,40,.4)}
@@ -2719,9 +2719,9 @@ html body .xl .xl-note{font-size:12.5px;margin-top:10px}
 #swsets .swsfoot{position:sticky;bottom:0;padding:10px 16px 14px;background:var(--sheet,#fff);border-top:1px solid var(--line)}
 #swsets .swsok{display:block;width:100%;height:46px;border-radius:999px;border:1.5px solid var(--accent);background:var(--sheet,#fff);color:var(--accent);font:inherit;font-weight:700;font-size:16px;cursor:pointer}
 }
-@media (max-width:600px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) #dock .dkpair .dkgo1{color:var(--sheet)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #dock .dkpair .dkgo1{color:var(--sheet)}
  :root:not([data-theme="light"]) #dock .dkpair .dkch{--dkpb:color-mix(in srgb,var(--accent) 7%,#1A1B1D);background:color-mix(in srgb,var(--accent) 7%,#1A1B1D);border-color:color-mix(in srgb,var(--accent) 40%,#1A1B1D)}}
-@media (max-width:600px){:root[data-theme="dark"] #dock .dkpair .dkgo1{color:var(--sheet)}
+@media all{:root[data-theme="dark"] #dock .dkpair .dkgo1{color:var(--sheet)}
  :root[data-theme="dark"] #dock .dkpair .dkch{--dkpb:color-mix(in srgb,var(--accent) 7%,#1A1B1D);background:color-mix(in srgb,var(--accent) 7%,#1A1B1D);border-color:color-mix(in srgb,var(--accent) 40%,#1A1B1D)}}
 /* v1.107.1 RYU 2026-12-08 (phone): lesson head without the small picture; 08 in a circle; bundle intro and 알아두면 좋은 점 at the
    menu size (문장연습 14px); the tips toggle = a 💡 ▾ pill on the right wall like the 묶음 list button; dock a little lower;
@@ -2780,6 +2780,39 @@ html body #app#app#app #view .entry-head .speak.all{width:54px!important;min-wid
 html body #dock .dkpair .dkgo1{--dkpb:#fff;background:#fff;border:1px solid color-mix(in srgb,var(--accent) 45%,#fff);color:var(--accent)}
 :root[data-theme="dark"] body #dock .dkpair .dkgo1{--dkpb:color-mix(in srgb,var(--accent) 7%,#1A1B1D);background:color-mix(in srgb,var(--accent) 7%,#1A1B1D);border-color:color-mix(in srgb,var(--accent) 40%,#1A1B1D);color:var(--accent)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body #dock .dkpair .dkgo1{--dkpb:color-mix(in srgb,var(--accent) 7%,#1A1B1D);background:color-mix(in srgb,var(--accent) 7%,#1A1B1D);border-color:color-mix(in srgb,var(--accent) 40%,#1A1B1D);color:var(--accent)}}
+/* v1.108.0 RYU 2026-12-08 (시안 A, PC·패드도 폰처럼): bottom bar = ⌂ · 🔍 · ⚙ · ▶ 묶음 · ▶▶ 연속 · ⌄ at every width (no ‹ 뒤로, 반복·배속 chips);
+   the lesson box keeps 문장연습 · 단어카드 · 확인퀴즈 + ⌨ (keyboard help) only; the main-top search box moves into the 🔍 찾기 · 번역 page;
+   page-bottom 화면 / 글자 크기 buttons go (⚙ sheet). Main top keeps the big title band, a little lower, with a bigger logo/name and title. */
+html.sqon:not(.xlon) #sqhost .sqh{display:flex!important;margin-bottom:10px}
+#sqhost .sqx{margin-left:auto;width:38px;height:38px;flex:none;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);background:var(--sheet,#fff);color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#sqhost .sqx svg{width:18px;height:18px;color:inherit}
+html body #sqhost label.search .xl-hbtn{display:none!important}
+html.sqon body #dock#dock .dkbar>button.dksrch,html.sqon body #dock#dock .dkbar>button.dksrch .ico{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+#swsets .swsp{bottom:max(6px,calc(env(safe-area-inset-bottom,0px) - 12px))}
+#swsets.dk .swsbg{background:rgba(0,0,0,.66)}
+#swsets.dk .swsp{background:color-mix(in srgb,var(--accent) 9%,#24262b);border:1.5px solid color-mix(in srgb,var(--accent) 55%,#24262b);box-shadow:0 0 0 1px rgba(255,255,255,.06),0 20px 60px rgba(0,0,0,.7)}
+#swsets.dk .pass,#swsets.dk .passbody,#swsets.dk .swsfoot{background:transparent!important}
+#swsets.dk .swsok{background:transparent}
+#swsets.dk .sw:not(.on){background:rgba(255,255,255,.22)!important}
+@media (min-width:601px){
+html body #app #lhead #controls#controls>.opts,html body #app #lhead #controls#controls #bact#bact,html body #app #lhead #controls#controls #kbinfo>:not(.kbbtn){display:none!important}
+html body #app#app #lhead #controls#controls #kbinfo#kbinfo{display:flex!important;margin-left:auto!important;order:9}
+html body #app #lhead #controls#controls #kbinfo .kbbtn{display:inline-flex!important}
+html body #app#app #lhead #controls#controls{flex-wrap:nowrap!important}
+html body #app#app .fbox #prefs,html body #app#app .fbox .introline{display:none!important}
+html body #app#app#app#app>header>label.search{display:none!important}
+html body #app#app#app{--hc-h:206px;--hc-logo:34px;--hc-name:19px;--hc-sub:14.5px;--hc-t:46px;--hc-tk:39px;--hc-lh:53px;--hc-sn:14px;--hc-sb:16px}
+}
+@media (min-width:601px){
+html body #app#app#app .lh #band .bh-pick>i{display:none!important}
+html body #app#app#app .lh #band .bh-pick{height:30px!important;min-height:0!important;padding:0 11px 0 9px!important;border-radius:14px 0 0 14px!important;box-sizing:border-box!important;gap:5px!important}
+html body #app#app#app .lh #band .bhtop{align-items:center!important}
+html body #app#app#app .lh #band .bh-pick{align-self:flex-start!important;margin-top:var(--pkm,2px)!important}
+@media (hover:none),(pointer:coarse){html body #app#app#app .lh #band .bh-pick{--pkm:3.5px}}
+html body #app#app#app .lh #band .bh-no{border-radius:999px!important;margin-top:0!important;padding:5px 12px!important}
+}
+@media (hover:hover) and (pointer:fine){html body #app#app#app .lh #controls .seg button .kc{display:inline-flex!important;margin-left:6px}}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){html body #app#app#app{--hc-h:216px;--hc-logo:36px;--hc-name:20px;--hc-sub:15px;--hc-t:50px;--hc-tk:42.5px;--hc-lh:58px;--hc-sn:14px;--hc-sb:16px}}
 </style>
 </head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
@@ -2830,7 +2863,7 @@ var iv=setInterval(function(){var n=Date.now()-t0;if(n>=1200&&!R.classList.conta
     <div class="body" id="view"></div>
   </section>
   <div class="player" id="player" hidden><span class="t" id="pt"></span><button id="ppause" aria-label="일시정지"><span class="pm">❙❙</span><span class="bt"> 일시정지</span></button><button id="pstop" class="pcancel" aria-label="취소"><span class="pm">■</span><span class="bt"> 취소</span></button></div>
-  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-08 v1.107.12 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
+  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-08 v1.108.0 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
 </div>
 
 
