@@ -1426,15 +1426,62 @@ const _render40=render;render=function(){_render40();if(!S.q.trim()){const b=cur
   drawMine()};
 /* render(); RYU 2026-11-29 (faster start): the render() after the help-page wrapper below draws this too, so the main page is drawn twice at start, not three times */
 
+/* ===== v1.109.0 RYU 2026-12-08: 도움말 = 지금 화면 (아래 단추 줄 ⌂ 🔍 ⚙ ▶ 묶음 ▶▶ 연속 ⌄, ⚙ 나의 학습 설정, 🔍 찾기 · 번역, 위 검색 칸·맨 아래 화면 설정 없음, H 키 목록).
+   One patch for all 13 packs (their help pages are copies of one text), so a pack rebuild does not undo it. Pages found by title. */
+{const N=LANG.name,WS=["lo","th","km"].includes(LANG.code),k=x=>`<kbd class="kc">${x}</kbd>`,pg=t=>Object.keys(B).filter(x=>x.startsWith(HP+"-0")).map(x=>B[x]).find(b=>b&&b.t===t);
+ const p1=pg("처음 시작하기");if(p1&&p1.info&&!p1._hf){p1._hf=1;p1.info=p1.info
+  .replace(/<p>맨 위 제목을 누르면[^<]*<\/p>/,`<p>왼쪽 위 <b>SpeakWorld</b> 로고나 아래 단추 줄의 <b>⌂</b>를 누르면 처음 화면(인트로)으로 가요. 배울 언어도 거기서 바꿔요.</p>`)
+  .replace(/<th>③ 묶음<\/th><td>[^<]*<\/td>/,`<th>③ 묶음</th><td>묶음 제목 오른쪽 <b>≡ 다른 묶음</b>(폰은 <b>≡ ▾</b>)을 누르면 그 소분류의 묶음 목록이 나와요. 한 번 더 누르면 닫혀요.</td>`)
+  .replace(/<th>이전·다음 묶음<\/th><td>화면 맨 아래 [^<]*/,"<th>이전·다음 묶음</th><td>묶음 맨 아래 <b>← 이전 묶음 / 다음 묶음 →</b> 칸. PC·패드는 "+k("&lt;")+" "+k("&gt;")+" 키. 폰에서는 화면을 ")
+  .replace("(PC에서 묶음 이름 칸의 [ ] 안 번호와 같아요)","(묶음 제목 앞 번호와 같아요)")
+  .replace(/<h3>검색<\/h3><p>맨 위 검색 칸에 ([^]*?)<\/p>/,(m,r)=>`<h3>찾기 · 번역</h3><p>아래 단추 줄의 <b>🔍</b>를 누르면 <b>찾기 · 번역</b> 화면이 열려요(PC·패드는 ${k("/")} 키). 찾기 칸에 ${r}</p><p>찾기 칸이 비어 있으면 아래에 <b>번역</b>이 나와요. 앱에 없는 말을 한국어 ↔ ${N}로 번역해요(🎤 말하기도 돼요). 기계 번역이라 중요한 말은 현지 분께 한 번 더 확인하세요.</p><p><b>✕</b>나 <b>🔍</b>를 한 번 더 누르면 공부하던 곳으로 돌아가요.</p>`)}
+ const p2=pg("문장연습·단어카드·확인퀴즈");if(p2&&p2.info&&!p2._hf){p2._hf=1;p2.info=p2.info
+  .replace(/(<th>문장연습<\/th><td>[^<]*?)<\/td>/,"$1 단어 오른쪽 <b>⇄ 단어 반복</b>을 누르면 그 단어와 예문을 차례로 들려줘요.</td>")
+  .replace(/(<th>문장연습<\/th>)/,`<th>문장연습 ${k("S")}</th>`).replace(/<th>단어카드<\/th>/,`<th>단어카드 ${k("W")}</th>`).replace(/<th>확인퀴즈<\/th>/,`<th>확인퀴즈 ${k("Q")}</th>`)
+  .replace(/<p>독음이나 뜻을 가리고 싶으면 문장연습 위의 가리기 버튼을 쓰세요\./,"<p>듣기 본문에서는 위의 <b>가리기</b> 버튼으로 "+N+"·독음·뜻을 가릴 수 있어요.")
+  .replace("<h3>퀴즈 결과</h3>","<h3>공부 화면 고르기</h3><p>묶음 제목 아래 <b>문장연습 · 단어카드 · 확인퀴즈</b>에서 골라요. 고른 것이 색으로 채워져요. PC·패드는 "+k("S")+" "+k("W")+" "+k("Q")+" 키로도 바꿔요.</p><h3>퀴즈 결과</h3>")}
+ const p3=pg("재생 방법");if(p3&&!p3._hf){p3._hf=1;p3.info=`<h2>재생 방법</h2><div class="sub2">듣기 버튼과 아래 단추 줄</div><table class="facts">`+
+  `<tr><th>🔊</th><td>그 단어나 문장 하나를 정한 횟수만큼 들려줘요. 다시 누르면 멈춰요.</td></tr>`+
+  `<tr><th>⇄ 단어 반복</th><td>문장연습에서 단어 오른쪽 단추. 그 단어와 예문을 차례로 들려줘요.</td></tr>`+
+  `<tr><th>▶ 묶음 ${k("G")}</th><td>지금 묶음의 단어·예문·대화를 처음부터 끝까지 들려줘요.</td></tr>`+
+  `<tr><th>▶▶ 연속 ${k("C")}</th><td>지금 묶음이 끝나면 다음 묶음으로 넘어가며 계속 들려줘요. 출퇴근길에 틀어 두기 좋아요.</td></tr>`+
+  `<tr><th>❙❙ · ■</th><td>재생 중에는 ▶ 자리에 <b>❙❙ 일시정지/다시 재생</b>과 <b>■ 정지</b>가 나와요.</td></tr></table>`+
+  `<h3>아래 단추 줄</h3><p>묶음 화면에서는 폰·패드·PC 모두 아래쪽에 단추 줄이 늘 떠 있어서, 위로 올라가지 않아도 돼요. 인트로(처음 화면)에서는 보이지 않아요.</p><table class="facts">`+
+  `<tr><th>⌂</th><td>처음 화면(인트로)으로 가요. 배울 언어를 바꾸는 곳이에요.</td></tr>`+
+  `<tr><th>🔍 ${k("/")}</th><td><b>찾기 · 번역</b> 화면을 열어요. 한 번 더 누르면 공부하던 곳으로 돌아가요.</td></tr>`+
+  `<tr><th>⚙</th><td><b>나의 학습 설정</b> 창을 열어요. 반복·배속·음량·한국어 음성·화면·글자 크기를 여기서 바꿔요.</td></tr>`+
+  `<tr><th>▶ 묶음 · ▶▶ 연속</th><td>위의 묶음 재생·연속 재생과 같아요.</td></tr>`+
+  `<tr><th>⌄</th><td>오른쪽 아래 작은 단추로 줄어들어요. 누르면 다시 펼쳐져요.</td></tr></table>`+
+  `<h3>⚙ 나의 학습 설정</h3><table class="facts">`+
+  `<tr><th>반복</th><td>한 문장을 몇 번 들을지 정해요 (1~5회, ∞). 같은 문장은 짧게 쉬고 바로 반복해요.</td></tr>`+
+  `<tr><th>배속</th><td>x 0.7(느리게)부터 x 2.0(빠르게)까지 0.1씩 바꿀 수 있어요.</td></tr>`+
+  `<tr><th>음량</th><td>앱 소리 크기 (0~100%).</td></tr>`+
+  (WS?`<tr><th>단어 띄우기</th><td>붙여 쓰는 ${N} 문장을 단어마다 띄어서 보여 줘요.</td></tr>`:"")+
+  `<tr><th>한국어 음성</th><td>켜 두면 ${N} 다음에 한국어 뜻을 읽어 줘요. 끄면 ${N}만 들려줘요.</td></tr>`+
+  `<tr><th>화면 · 글자 크기</th><td>자동·밝게·어둡게, A−·A·A+·A++ (내 학습과 화면 설정 쪽 참고).</td></tr></table>`}
+ const p4=pg("키보드 단축키");if(p4&&!p4._hf){p4._hf=1;p4.info=p4.info
+  .replace(/<tr><th><kbd class="kc">\?<\/kbd><\/th><td>단축키 목록 보기<\/td><\/tr>/,`<tr><th>${k("/")} ${k("?")}</th><td>찾기 · 번역</td></tr><tr><th>${k("H")}</th><td>단축키 목록 보기 (공부 상자 오른쪽 ⌨ ${k("H")} 단추와 같아요)</td></tr>`)
+  .replace(/<td>단축키 목록 보기<\/td>/,`<td>단축키 목록 보기 (공부 상자 오른쪽 ⌨ ${k("H")} 단추와 같아요)</td>`)}
+ const p7=pg("내 학습과 화면 설정");if(p7&&!p7._hf){p7._hf=1;p7.info=`<h2>내 학습과 화면 설정</h2><div class="sub2">진도 보기, 글자 크기, 어두운 화면</div><table class="facts">`+
+  `<tr><th>내 학습</th><td>맨 위 제목 띠의 카드예요. <b>🔥 연속 학습</b>(며칠째 이어서 공부했는지), <b>내 진도</b>(열어 본 묶음 수), <b>오늘 공부</b>(오늘 연 묶음·푼 퀴즈)를 보여 줘요. 묶음은 10초 넘게 보면 연 것으로 쳐요.</td></tr>`+
+  `<tr><th>NEXT</th><td>아직 안 연 묶음 중 지금 묶음 다음 것을 알려 줘요(PC·패드). 누르면 바로 그 묶음으로 가요.</td></tr>`+
+  `<tr><th>진도 막대</th><td>소분류 버튼 아래 가는 막대가 그 소분류에서 연 묶음의 비율이에요. 다 열면 초록색이 돼요.</td></tr>`+
+  `<tr><th>화면</th><td>아래 단추 줄 <b>⚙</b> → <b>자동 · 밝게 · 어둡게</b>. 자동은 휴대폰·PC 설정을 따라요.</td></tr>`+
+  `<tr><th>글자 크기</th><td>아래 단추 줄 <b>⚙</b> → <b>A− · A · A+ · A++</b>. 묶음 설명과 본문 글자가 커지거나 작아져요.</td></tr>`+
+  `<tr><th>팁 💡</th><td>폰에서는 묶음 설명 오른쪽 위 <b>💡 ▾</b>를 누르면 팁이 펼쳐져요.</td></tr>`+
+  `<tr><th>처음으로</th><td>왼쪽 위 <b>SpeakWorld</b> 로고나 아래 <b>⌂</b>를 누르면 처음 화면(인트로)으로 가요.</td></tr>`+
+  `<tr><th>언어 바꾸기</th><td>처음 화면의 <b>배울 언어 고르기</b>에서 골라요. 폰에서는 오른쪽 위 <b>🌐 ${N} ▾</b> 단추로도 바꿔요. 진도·설정은 언어마다 따로 저장돼요.</td></tr>`+
+  `<tr><th>사용 통계·설문</th><td>몇 명이 어떤 묶음을 보는지 이름 없이 모아요. 도움말 > <b>통계·의견</b>에서 합계를 볼 수 있고, 설문으로 의견을 보낼 수 있어요.</td></tr></table>`}}
 /* ===== v4.6 RYU 2026-11-26: 도움말 쪽 디자인 = 영역별 카드 묶음 + 화면 캡처 (KoJey 방식, img/help, tools/help_shots.js) ===== */
-const HELPSHOTS={"처음 시작하기":[["menu","① 대분류 ② 소분류"],["band","③ 묶음 이름 칸 ④ 팁 버튼(폰)"]],
+const HELPSHOTS={/* v1.109.0 (2026-12-08): shots of the current screens, tools/help_shots.js v5 */"처음 시작하기":[["menu","① 대분류 ② 소분류"],["band","③ 다른 묶음 ④ 팁 💡"],["search","🔍 찾기 · 번역"]],
  "문장연습·단어카드·확인퀴즈":[["dlg","문장연습"],["cards","단어카드"],["quizres","퀴즈 결과"]],
- "재생 방법":[["controls","공부 화면 고르기와 재생 버튼"]],
- "내 학습과 화면 설정":[["mine","내 학습 카드"],["prefs","화면·글자 크기 (맨 아래)"]]};
+ "재생 방법":[["dock","아래 단추 줄 (위: 평소 · 아래: 재생 중)"]],
+ "키보드 단축키":[["keys","PC·패드 공부 상자: S W Q 키, ⌨ H 단축키 목록"]],
+ "내 학습과 화면 설정":[["mine","내 학습 카드 (폰)"],["sets","⚙ 화면 · 글자 크기"]]};
 function helpDeco(art,bid){if(!art||art.dataset.deco)return;art.dataset.deco="1";art.classList.add("hdeco");
   const h2=art.querySelector(":scope>h2"),s2=h2&&h2.nextElementSibling&&h2.nextElementSibling.classList.contains("sub2")?h2.nextElementSibling:null;
   if(h2){const hd=document.createElement("div");hd.className="hhd";art.prepend(hd);hd.append(h2);if(s2)hd.append(s2);hd.insertAdjacentHTML("afterbegin",`<img class="hhele" src="img/ele/main.webp" alt="" loading="lazy">`)}
-  const sh=HELPSHOTS[(B[bid]||{}).t],HI=LANG.helpimg||"img/help/";if(sh&&h2){const f=document.createElement("div");f.className="shots";f.innerHTML=sh.map(([n,c])=>`<figure class="shot"><img class="hl-l" src="${HI}${n}.jpg" alt="${esc(c)}" loading="lazy"><img class="hl-d" src="${HI}${n}-d.jpg" alt="" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("");
+  const sh=HELPSHOTS[(B[bid]||{}).t],HI=LANG.helpimg||"img/help/";if(sh&&h2){const f=document.createElement("div");f.className="shots";f.innerHTML=sh.map(([n,c])=>`<figure class="shot${n==="keys"?" wide":""}"><img class="hl-l" src="${HI}${n}.jpg?v=109" alt="${esc(c)}" loading="lazy"><img class="hl-d" src="${HI}${n}-d.jpg?v=109" alt="" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("");
     const first=art.querySelector(":scope>h3");if(first)first.before(f);else art.append(f);f.insertAdjacentHTML("beforebegin","<h3>화면 보기</h3>")}
   art.querySelectorAll(":scope>table.facts").forEach(t=>{const g=document.createElement("div");g.className="hgrid";
     for(const tr of t.querySelectorAll("tr")){const th=tr.querySelector("th"),td=tr.querySelector("td");if(!th||!td)continue;const c=document.createElement("div");c.className="hc";c.innerHTML=`<b class="hct">${th.innerHTML}</b><div class="hcd">${td.innerHTML}</div>`;g.append(c)}

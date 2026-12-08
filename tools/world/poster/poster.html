@@ -2,7 +2,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Sans+Lao:wght@600&family=Noto+Sans+Thai:wght@600&family=Noto+Sans+Khmer:wght@600&display=swap">
 <style>@font-face{font-family:"Greek Local";src:url(greek.woff2) format("woff2");unicode-range:U+0370-03FF}@font-face{font-family:"Cyrillic Local";src:url(cyr.woff2) format("woff2");unicode-range:U+0400-04FF}@font-face{font-family:"Khmer Local";src:url(khmer.woff2) format("woff2");unicode-range:U+1780-17FF,U+19E0-19FF,U+200C-200D,U+25CC}@font-face{font-family:"Bengali Local";src:url(bengali.woff2) format("woff2");unicode-range:U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:"Devanagari Local";src:url(devanagari.woff2) format("woff2");unicode-range:U+0900-097F,U+200C-200D,U+25CC}
 *{box-sizing:border-box}
-body{margin:0;width:1200px;height:1697px;background:#F5F0E8;font-family:"IBM Plex Sans KR",sans-serif;color:#1F2A36;padding:34px 52px;display:flex;flex-direction:column;gap:30px}
+.dock{display:flex;align-items:center;gap:8px;background:#EEF1F8;border:1.5px solid #D5DBEA;border-radius:99px;padding:5px 10px;margin:0 0 2px;width:max-content}.dock i{width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid #CBD3E6;display:grid;place-items:center}.dock svg{width:22px;height:22px;fill:none;stroke:#2D4A9A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.dock b{min-width:66px;height:46px;border-radius:14px;background:#fff;border:1.5px solid #9FB0DA;color:#2D4A9A;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;line-height:1;letter-spacing:-2px}.dock b small{font-size:13px;letter-spacing:0;margin-top:4px}.dock em{font-style:normal;color:#2D4A9A;font-size:22px;padding:0 6px}
+
+body{margin:0;width:1200px;height:1697px;background:#F5F0E8;font-family:"IBM Plex Sans KR",sans-serif;color:#1F2A36;padding:34px 52px;display:flex;flex-direction:column;gap:20px}
+body>*{flex-shrink:0}
 .hd{position:relative;border-radius:30px;overflow:hidden;color:#fff;padding:34px 40px;min-height:300px;background:#0A1F33}
 .hd>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%;opacity:.75}
 .hd::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,18,31,.92) 0%,rgba(6,18,31,.55) 62%,rgba(6,18,31,.2) 100%)}
@@ -23,8 +26,8 @@ h1{font-size:64px;margin:18px 0 6px;letter-spacing:-.02em;line-height:1.05}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 ul{margin:0;padding-left:22px;font-size:19px;line-height:1.85}li b{color:#0F5F86}
 .note{margin-top:10px;background:#E8F6EE;border-radius:14px;padding:10px 14px;font-size:16px;color:#1A5A3A;line-height:1.5}
-table{border-collapse:separate;border-spacing:0 7px;font-size:17px;width:100%}td:first-child{width:200px}
-.btn{display:inline-block;border:2px solid #C8341F;color:#C8341F;border-radius:10px;padding:2px 10px;font-weight:700;background:#fff;white-space:nowrap}.btn.f{background:#C8341F;color:#fff}
+table{border-collapse:separate;border-spacing:0 4px;font-size:17px;width:100%}td:first-child{width:200px}
+.btn{display:inline-block;border:2px solid #C8341F;color:#C8341F;border-radius:10px;padding:2px 10px;font-weight:700;background:#fff;white-space:nowrap}
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.hw{background:#F5F0E8;border-radius:18px;padding:16px 14px 18px;display:grid;grid-template-columns:140px 1fr;gap:8px;align-items:center}
 .hw img{width:140px}.hw b{font-size:21px;color:#C8341F}.hw .kk{border:1.5px solid #999;border-radius:6px;padding:0 6px;font-size:14px;color:#555;margin-left:6px}.hw p{margin:4px 0 0;font-size:16px;line-height:1.5}
 .tip{border:2px dashed #E0A04A;background:#FFF8E6;border-radius:20px;padding:14px 20px;font-size:17px;line-height:1.6;display:flex;gap:14px;align-items:center}.tip img{width:110px}.tip b{color:#C8341F}
@@ -45,18 +48,19 @@ table{border-collapse:separate;border-spacing:0 7px;font-size:17px;width:100%}td
  <div class="box"><b>💻 PC (Chrome · Edge)</b>주소창 끝 <span class="k">⊕ 설치</span> 아이콘 → 설치. 바탕화면에서 앱처럼 열려요.</div></div></div>
 <div class="two">
  <div class="card" style="--c:#1A7A45"><div class="h"><span class="n">2</span><h2>배울 언어 고르기</h2></div>
-  <ul><li>첫 화면의 <b>배울 언어 고르기</b>에서 눌러요</li><li>맨 위 <b>SpeakWorld</b>를 누르면 언제든 바꿔요</li><li>진도·설정은 <b>언어마다 따로</b> 저장돼요</li></ul>
+  <ul><li>첫 화면의 <b>배울 언어 고르기</b>에서 눌러요</li><li>왼쪽 위 <b>SpeakWorld</b> 로고나 <b>⌂</b>를 누르면 다시 골라요</li><li>진도·설정은 <b>언어마다 따로</b> 저장돼요</li><li>화면 밝기·글자 크기는 아래 <b>⚙</b>에서 바꿔요</li></ul>
   <div class="note"><b>음성 내려받기</b>: 첫 화면의 <b>음성 전체 저장</b>을 누르면 인터넷 없이도 들려요. 언어마다 약 20~230MB, 꼭 와이파이에서!</div></div>
- <div class="card" style="--c:#C8341F"><div class="h"><span class="n">3</span><h2>듣기 버튼 사용법</h2></div>
-  <table><tr><td><span class="btn f">🔊 누르기</span></td><td>그 문장만 <b>정한 횟수만큼</b> (다시 누르면 멈춤)</td></tr>
-  <tr><td><span class="btn">묶음 재생 G</span></td><td>지금 묶음을 처음부터 끝까지</td></tr>
-  <tr><td><span class="btn">연속 재생 C</span></td><td>다음 묶음으로 쭉 이어서</td></tr>
-  <tr><td><span class="btn">⟲ 2회 · x1.0</span></td><td>반복 1~5회·∞ · 배속 x0.7~x2.0</td></tr>
-  <tr><td><span class="btn">☑ 한국어 음성 K</span></td><td>켜면 한국어 뜻도 읽어 줘요</td></tr></table></div>
+ <div class="card" style="--c:#C8341F"><div class="h"><span class="n">3</span><h2>아래 단추 줄로 듣기</h2></div>
+  <div class="dock"><i><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5"/></svg></i><i><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></i><b>▶<small>묶음</small></b><b>▶▶<small>연속</small></b><em>⌄</em></div>
+  <table><tr><td><span class="btn">🔊 누르기</span></td><td>그 문장만 <b>정한 횟수만큼</b> (다시 누르면 멈춤)</td></tr>
+  <tr><td><span class="btn">▶ 묶음 G</span></td><td>지금 묶음을 처음부터 끝까지</td></tr>
+  <tr><td><span class="btn">▶▶ 연속 C</span></td><td>다음 묶음으로 쭉 이어서</td></tr>
+  <tr><td><span class="btn">⚙ 설정</span></td><td>반복 1~5회·∞ · 배속 · 음량 · 한국어 음성 · 글자 크기</td></tr>
+  <tr><td><span class="btn">🔍 찾기·번역 /</span></td><td>배운 말 찾기, 없는 말은 번역</td></tr></table></div>
 </div>
 <div class="card" style="--c:#E0A04A"><div class="h"><span class="n" style="background:#E0A04A">4</span><h2>묶음마다 세 가지로 공부해요</h2><small>인사·길 묻기·식당·시장·교통까지 주제별 묶음</small></div>
  <div class="how"><div class="hw"><img src="main.svg"><div><b>문장연습<span class="kk">S</span></b><p>원어민 음성을 듣고 따라 말하기. 한글 독음과 뜻이 함께 나와요.</p></div></div>
  <div class="hw"><img src="think.svg"><div><b>단어카드<span class="kk">W</span></b><p>카드로 낱말 익히기. 누르면 뒤집혀 뜻이 나와요.</p></div></div>
  <div class="hw"><img src="happy.svg"><div><b>확인퀴즈<span class="kk">Q</span></b><p>4지선다로 뜻 고르기, 듣고 고르기, 빈칸 채우기.</p></div></div></div></div>
 <div class="tip"><img src="try.svg"><div><b>소리가 안 나요?</b> 처음엔 화면을 <b>한 번 눌러야</b> 소리가 나요. 볼륨과 블루투스 연결을 확인하세요. 새 버전은 앱을 완전히 닫았다가 다시 열면 반영돼요. 궁금한 건 메뉴 끝의 <b>도움말</b>에!</div></div>
-<div class="ft"><img src="icon.svg"><span>SpeakWorld v1.77.0 (2026-12-05) · speakworld.pages.dev</span><span>매일 한 묶음, 듣고 → 따라 말하고 → 퀴즈로 확인!</span></div>
+<div class="ft"><img src="icon.svg"><span>SpeakWorld v1.109.0 (2026-12-08) · speakworld.pages.dev</span><span>매일 한 묶음, 듣고 → 따라 말하고 → 퀴즈로 확인!</span></div>
