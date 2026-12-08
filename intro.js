@@ -234,7 +234,7 @@ function pad(){ return `
   <div class="tband"><div class="top">${brand()}<span class="nr">${langPill()}${cta()}</span></div></div>
   <div class="copy">${heroCopy()}</div></div>
  <div class="wrap">
-  <div class="duo">
+  <div class="duo"><img class="elep" src="img/ele/main.webp" alt="">
    ${langCard(0)}
    ${pass(false)}
   </div>
@@ -278,7 +278,7 @@ function wPad(){ return `
   <div class="tband"><div class="top">${brand()}<span class="nr">${langPill()}${cta()}</span></div></div>
   <div class="copy">${heroCopy()}</div></div>
  <div class="wrap">
-  <div class="wduo">${langCard(0)}<div class="lcard">${step(0, "s2", "s2n")}${how3()}<div class="sh" style="margin-top:6px"><div><h2>이럴 때 써요</h2></div></div>${uses()}</div></div>
+  <div class="wduo"><img class="elep" src="img/ele/main.webp" alt="">${langCard(0)}<div class="lcard">${step(0, "s2", "s2n")}${how3()}<div class="sh" style="margin-top:6px"><div><h2>이럴 때 써요</h2></div></div>${uses()}</div></div>
   ${video("tsec")}
  </div>
  ${ihead()}${instBox("pad")}
