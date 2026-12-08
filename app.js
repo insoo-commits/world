@@ -549,8 +549,10 @@ function msMeta(it){if(!("mediaSession" in navigator))return;try{
     ms.setActionHandler("pause",()=>setPaused(true));
     ms.setActionHandler("play",()=>setPaused(false));
     try{ms.setActionHandler("stop",()=>stopPlay())}catch(e){}
-    try{ms.setActionHandler("nexttrack",()=>{if(!P.active)return;const tok=P.token;try{aud().pause()}catch(e){}P.k=0;P.i++;nextPlay(tok)})}catch(e){}
-    try{ms.setActionHandler("previoustrack",()=>{if(!P.active)return;const tok=P.token;try{aud().pause()}catch(e){}P.k=0;P.i=Math.max(0,P.i-1);nextPlay(tok)})}catch(e){}}
+    /* v1.117.0 RYU 2026-12-09 (C안): earphone / lock-screen / media-key ⏭ ⏮ = the next / previous SENTENCE, exactly like ← → (was: the next clip, so the Korean meaning counted as a step) */
+    const arw=k=>{if(!P.active)return;document.dispatchEvent(new KeyboardEvent("keydown",{key:k,bubbles:true,cancelable:true}))};
+    try{ms.setActionHandler("nexttrack",()=>arw("ArrowRight"))}catch(e){}
+    try{ms.setActionHandler("previoustrack",()=>arw("ArrowLeft"))}catch(e){}}
   navigator.mediaSession.playbackState="playing"}catch(e){}}
 /* single item: REP times (∞ = until tapped again). list: each item REP times, then next; after the last, start over */
 /* tap one line while a list is playing: loop that line; the bottom "▶ 재생" button moves on to the next one */
@@ -2299,3 +2301,117 @@ var THRD = (function(){
   sync()})();
 /* v1.108.0 RYU 2026-12-08: the top search box is gone on PC/iPad too → "/" opens 🔍 찾기 · 번역 (like the dock button) */
 document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;const b=document.querySelector("#dock .dksrch");if(!b||document.documentElement.classList.contains("sqon"))return;e.preventDefault();b.click();setTimeout(()=>{const q=document.getElementById("q");if(q)q.focus()},120)});
+/* v1.117.0 RYU 2026-12-09 (시안 B, 시험판): 음성 명령. Off by default; turned on in ⚙ 나의 학습 설정 ("음성 명령 시험판" row). The first time,
+   a notice (mic only while the app is open, speech goes to the browser maker (Chrome = Google), earphones help, iPhone may not work), then
+   the browser's own mic question. Web Speech API, Korean (ko-KR), listening keeps going while it is on and the page is visible.
+   Commands, said alone (a lesson sentence that only CONTAINS 다시 does not count): 다음 · 이전 · 다시 · 멈춰 · 계속 · 다음 묶음 · 이전 묶음.
+   RYU: "말랑아" (the mascot's name) = playback pauses, 말랑이 hops up above the dock and answers (예 / 부르셨어요? / 안녕하세요 / 네, 말씀하세요,
+   device voice, raised pitch), then waits ~8 s for a command (any phrase containing one); no command → playback goes on.
+   "말랑아 다음" in one breath works too. While on: the dock gets a red edge and a small pill above it (tap = command list, 끄기). */
+(function(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,H=document.documentElement,KEY="sw-vc",OK="sw-vc-ok",RED="#D9363E";
+ const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg>';
+ const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+ const st=document.createElement("style");st.textContent=
+  '.vctag{display:inline-block;vertical-align:2px;margin-left:5px;font-size:11.5px;font-weight:700;line-height:1;padding:3px 7px;border-radius:99px;border:1px solid color-mix(in srgb,#E07A00 55%,transparent);color:#C76A00;background:transparent}'+
+  'html.vcon #dock .dkbar{box-shadow:0 -6px 22px rgba(10,30,60,.10),0 0 0 2px color-mix(in srgb,'+RED+' 45%,transparent)}'+
+  '#vcpill{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--dkh,70px) + 10px);z-index:31;align-items:center;gap:8px;padding:5px 6px 5px 5px;border-radius:999px;background:var(--sheet);color:var(--ink);border:1.5px solid color-mix(in srgb,'+RED+' 45%,var(--line));box-shadow:0 8px 24px rgba(10,30,60,.18);white-space:nowrap;font-size:13px;max-width:calc(100vw - 24px);box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}'+
+  'html.vcon.dkon:not(.introon):not(.introwait):not(.swsetson) #vcpill{display:flex}'+
+  '#vcpill .vci{width:28px;height:28px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,'+RED+' 13%,transparent);color:'+RED+';font-weight:800;font-size:15px}#vcpill .vci svg{width:15px;height:15px}'+
+  '#vcpill.live .vci{animation:vcpulse 1.6s ease-in-out infinite}@keyframes vcpulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,'+RED+' 16%,transparent)}}'+
+  '#vcpill .vct{overflow:hidden;text-overflow:ellipsis;min-width:0}#vcpill .vct b{font-weight:700}#vcpill .vct small{color:var(--muted);font-size:12.5px;margin-left:5px}'+
+  '#vcpill .vcoff{flex:none;height:28px;padding:0 11px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}'+
+  '#vcpill.ok{border-color:color-mix(in srgb,#1F9D55 55%,var(--line))}#vcpill.ok .vci{background:color-mix(in srgb,#1F9D55 15%,transparent);color:#1F9D55;animation:none}#vcpill.ok .vct b{color:#1F9D55}'+
+  '#vcpill.wait{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}#vcpill.wait .vci{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}'+
+  '#vchelp{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--dkh,70px) + 58px);z-index:32;width:min(330px,calc(100vw - 32px));box-sizing:border-box;background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgba(10,30,60,.22);padding:12px 16px 10px;font-size:14px}'+
+  '#vchelp .h{display:flex;align-items:center;gap:7px;margin-bottom:6px;font-weight:700;font-size:15.5px}#vchelp .h svg{width:17px;height:17px;color:'+RED+'}'+
+  '#vchelp .r{display:flex;gap:10px;padding:6px 0;border-top:1px dashed var(--line);color:var(--muted)}#vchelp .r b{min-width:84px;color:var(--accent)}#vchelp p{margin:7px 0 0;font-size:12.5px;color:var(--muted)}'+
+  '#vcmas{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(var(--dkh,70px) + 52px);z-index:33;width:92px;pointer-events:none;animation:vcin .25s ease-out both}@keyframes vcin{from{opacity:0;translate:0 24px}}'+
+  '#vcmas.out{animation:vcout .3s ease-in both}@keyframes vcout{to{opacity:0;translate:0 24px}}'+
+  '#vcmas img{width:92px;height:auto;display:block;filter:drop-shadow(0 6px 10px rgba(10,30,60,.25))}'+
+  '#vcmas .bb{position:absolute;right:84px;bottom:70px;background:var(--sheet);color:var(--ink);border:1.5px solid var(--accent);border-radius:16px 16px 4px 16px;padding:7px 12px;font-weight:700;font-size:15px;white-space:nowrap;box-shadow:0 6px 18px rgba(10,30,60,.16)}'+
+  '.vcask{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center}.vcask .bg{position:absolute;inset:0;background:rgba(10,20,40,.45)}'+
+  '.vcask .bx{position:relative;width:min(380px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box;background:var(--sheet);color:var(--ink);border-radius:22px;padding:20px 20px 16px;box-shadow:0 20px 60px rgba(0,0,0,.3)}'+
+  '.vcask .ic{width:48px;height:48px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,'+RED+' 12%,transparent);color:'+RED+';margin-bottom:10px}.vcask .ic svg{width:26px;height:26px}'+
+  '.vcask h3{margin:0 0 6px;font-size:19px}.vcask .ld{margin:0 0 8px;font-size:14.5px;line-height:1.5}.vcask ul{margin:0;padding:0 0 0 18px;font-size:13.5px;line-height:1.5;color:var(--muted)}.vcask li{margin:3px 0}.vcask li b{color:var(--ink)}'+
+  '.vcask .nx{font-size:12.5px;color:var(--muted);margin:10px 0;text-align:center}.vcask .bt{display:flex;gap:10px}.vcask .bt button{flex:1;height:46px;border-radius:14px;font:inherit;font-size:16px;font-weight:700;background:transparent;cursor:pointer}'+
+  '.vcask .no{border:1px solid var(--line);color:var(--muted)}.vcask .yes{border:2px solid var(--accent);color:var(--accent)}'+
+  '#swsets .row.vcrow .lab small.vcno{color:'+RED+'}'+
+  /* RYU 2026-12-09: while 음성 명령 is on, the playing line's 🔊 is the small 말랑이 (from the intro); it hops onto each new line it follows */
+  'html.vcon #app .line.playing .speak,html.vcon #app .card.playing .speak{position:relative;overflow:visible!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important}'+
+  'html.vcon #app .line.playing .speak>*,html.vcon #app .card.playing .speak>*{opacity:0}'+
+  'html.vcon #app .line.playing .speak::after,html.vcon #app .card.playing .speak::after{content:"";position:absolute;left:-30%;right:-30%;top:-55%;bottom:-8%;background:url(img/ele/main.webp) center bottom/contain no-repeat;transform-origin:50% 100%;animation:vchop .7s ease-out both;filter:drop-shadow(0 3px 4px rgba(10,30,60,.22));pointer-events:none}'+
+  '@keyframes vchop{0%{transform:translateY(-70%) scale(.85,1.1);opacity:.2}45%{transform:translateY(0) scale(1.12,.86);opacity:1}65%{transform:translateY(-14%) scale(.96,1.05)}85%{transform:translateY(0) scale(1.04,.96)}100%{transform:none}}';
+ document.head.appendChild(st);
+ let on=false,rec=null,live=false,ends=[],waitT=0,wasPlay=false,mas=null,okT=0,done=new Set(),sess=0;
+ /* the pill */
+ const pill=document.createElement("div");pill.id="vcpill";pill.setAttribute("role","status");document.body.appendChild(pill);
+ const IDLE='<b>음성 명령</b><small>말랑아 · 다음 · 이전 · 다시 · 멈춰</small>';
+ const pset=(cls,ico,html)=>{pill.className=(live?"live ":"")+cls;pill.innerHTML='<span class="vci">'+ico+'</span><span class="vct">'+html+'</span><button type="button" class="vcoff">끄기</button>'};
+ const idle=()=>{if(waitT)return;pset("",MIC,IDLE)};
+ const flash=t=>{clearTimeout(okT);pset("ok","✓",'<b>“'+t+'”</b>');okT=setTimeout(idle,1600)};
+ pill.addEventListener("click",e=>{if(e.target.closest(".vcoff")){setOn(false);return}const h=document.getElementById("vchelp");if(h){h.remove();return}
+  const d=document.createElement("div");d.id="vchelp";d.innerHTML='<div class="h">'+MIC+'이렇게 말하세요 <span class="vctag">시험판</span></div>'+
+   [["말랑아","멈추고 대답, 다음 말을 기다려요"],["다음","다음 문장"],["이전","앞 문장"],["다시","지금 문장 한 번 더"],["멈춰","멈추기 (그만·정지)"],["계속","이어서 재생"],["다음 묶음","다음 묶음으로"],["이전 묶음","앞 묶음으로"]].map(a=>'<div class="r"><b>“'+a[0]+'”</b><span>'+a[1]+'</span></div>').join("")+
+   '<p>🎧 이어폰을 끼면 더 잘 알아들어요.</p>';d.addEventListener("click",()=>d.remove());document.body.appendChild(d)});
+ /* commands */
+ const CMD=[["nb",/^(다음묶음|다음과|다음단원|다음레슨)$/],["pb",/^(이전묶음|앞묶음|전묶음|이전과|이전단원)$/],["next",/^(다음|다음거|다음문장|넘겨|넘어가|next)$/],["prev",/^(이전|이전거|이전문장|앞에|앞으로|뒤로|전)$/],
+  ["again",/^(다시|다시해|한번더|또|다시듣기|반복)$/],["stop",/^(멈춰|멈춤|그만|정지|스톱|stop|잠깐|잠깐만)$/],["go",/^(계속|재생|시작|플레이|play|계속해)$/]];
+ const LAB={nb:"다음 묶음",pb:"이전 묶음",next:"다음",prev:"이전",again:"다시",stop:"멈춰",go:"계속"};
+ const WAKE=/(말랑|마랑|발랑|말랭|만랑)(아|이야|이|야)?/;
+ const norm=s=>s.toLowerCase().replace(/[\s.,!?~·'"]/g,"").replace(/(요|해줘|해주세요|해요|주세요)$/,"");
+ const find=(s,loose)=>{const n=norm(s);for(const [k,re] of CMD){if(re.test(n))return k}if(loose){for(const [k,re] of CMD){const w=re.source.slice(2,-2).split("|");if(w.some(x=>x.length>1&&n.includes(x)))return k}}return null};
+ const key=k=>document.dispatchEvent(new KeyboardEvent("keydown",{key:k,bubbles:true,cancelable:true}));
+ const pbtn=()=>document.querySelector('#bact [data-playbundle]:not([data-chain])');
+ function run(k){if(document.documentElement.classList.contains("swsetson"))return;
+  if(k==="next"||k==="prev"){if(P.active){if(P.paused&&P.hold==null)setPaused(false);key(k==="next"?"ArrowRight":"ArrowLeft")}else{const b=pbtn();if(b)b.click()}}
+  else if(k==="again"){if(!P.active){const b=pbtn();if(b)b.click()}else if(P.single){const q0=P.queue[0],el=q0&&q0.id&&document.getElementById(q0.id),b=el&&el.querySelector("[data-say]");if(b)b.click()}
+   else if(P.hold!=null){try{holdAt(P.hold)}catch(e){}}else{const tok=P.token;try{aud().pause()}catch(e){}P.k=0;P.rel=0;const c=P.queue[Math.min(P.i,P.queue.length-1)];if(c&&c.gs!=null)P.i=c.gs;if(P.paused)setPaused(false);P.ctr=1;nextPlay(tok)}}
+  else if(k==="stop"){if(P.active&&!P.paused)setPaused(true)}
+  else if(k==="go"){if(P.active){if(P.hold!=null)releaseHold();else if(P.paused)setPaused(false)}else{const b=pbtn();if(b)b.click()}}
+  else if(k==="nb"||k==="pb"){const was=P.active;key(k==="nb"?".":",");if(was)setTimeout(()=>{const b=pbtn();if(b)b.click()},700)}
+  flash(LAB[k])}
+ /* 말랑아 */
+ const ANS=["예!","부르셨어요?","안녕하세요!","네, 말씀하세요!","네에~"];let ansLast="";
+ function say(t){try{if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices().find(x=>/^ko([-_]|$)/i.test(x.lang));u.lang="ko-KR";if(v)u.voice=v;u.pitch=1.7;u.rate=1.08;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+ function masOff(){if(!mas)return;const m=mas;mas=null;m.classList.add("out");setTimeout(()=>m.remove(),300)}
+ function wake(cmd){clearTimeout(waitT);waitT=0;
+  if(!mas){wasPlay=P.active&&!P.paused&&P.hold==null}if(P.active&&!P.paused)setPaused(true);
+  if(!mas){mas=document.createElement("div");mas.id="vcmas";mas.innerHTML='<div class="bb"></div><img src="img/ele/main.webp" alt="">';document.body.appendChild(mas)}
+  const im=mas.querySelector("img");im.classList.remove("elejump");void im.offsetWidth;im.classList.add("elejump");
+  if(cmd){mas.querySelector(".bb").textContent="네!";setTimeout(()=>{if(P.active&&P.paused&&wasPlay&&cmd!=="stop"&&cmd!=="next"&&cmd!=="prev"&&cmd!=="again")setPaused(false);run(cmd);setTimeout(masOff,900)},250);return}
+  const c=ANS.filter(x=>x!==ansLast);const a=c[Math.floor(Math.random()*c.length)];ansLast=a;mas.querySelector(".bb").textContent=a;say(a);
+  pill.className="wait"+(live?" live":"");pill.innerHTML='<span class="vci">'+MIC+'</span><span class="vct"><b>말씀하세요</b><small>다음 · 이전 · 다시 · 멈춰 · 계속</small></span><button type="button" class="vcoff">끄기</button>';
+  waitT=setTimeout(()=>{waitT=0;masOff();idle();if(wasPlay&&P.active&&P.paused)setPaused(false)},8000)}
+ function heard(t){if(!t)return;
+  const w=t.match(WAKE);if(w){const rest=t.slice(t.indexOf(w[0])+w[0].length);wake(find(rest,true));return}
+  if(waitT){const k=find(t,true);if(!k)return;clearTimeout(waitT);waitT=0;/* after 말랑아: 계속/다음… go on from the paused place */if(k!=="stop"&&wasPlay&&P.active&&P.paused&&k!=="next"&&k!=="prev"&&k!=="again")setPaused(false);run(k);setTimeout(masOff,700);return}
+  const k=find(t,false);if(k)run(k)}
+ /* the recogniser */
+ function start(){if(!on||!SR||rec||document.hidden)return;sess++;done=new Set();const my=sess;
+  try{rec=new SR();rec.lang="ko-KR";rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=2}catch(e){rec=null;return}
+  rec.onstart=()=>{live=true;pill.classList.add("live")};
+  rec.onresult=e=>{if(my!==sess)return;for(let i=e.resultIndex;i<e.results.length;i++){if(done.has(i))continue;const r=e.results[i],t=r[0].transcript.trim();
+    if(r.isFinal){done.add(i);let hit=false;for(let a=0;a<r.length&&!hit;a++){const s=r[a].transcript.trim();if(WAKE.test(s)||find(s,!!waitT)){heard(s);hit=true}}continue}
+    /* quicker: a short interim result that already is a command (or the name) */if(WAKE.test(t)&&norm(t).length<=5){done.add(i);heard(t)}else if(!waitT&&find(t,false)&&norm(t).length<=5&&r[0].confidence!==0){done.add(i);heard(t)}}};
+  rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){setOn(false);put(OK,null);alert0("마이크를 쓸 수 없어요. 브라우저 설정에서 이 사이트의 마이크를 허용해 주세요.")}};
+  rec.onend=()=>{live=false;pill.classList.remove("live");rec=null;if(!on)return;const n=Date.now();ends=ends.filter(x=>n-x<10000);ends.push(n);setTimeout(start,ends.length>4?3000:250)};
+  try{rec.start()}catch(e){rec=null}}
+ function stop(){sess++;if(rec){try{rec.abort()}catch(e){}rec=null}live=false}
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start()});
+ function alert0(t){const d=document.createElement("div");d.className="vcask";d.innerHTML='<div class="bg"></div><div class="bx"><div class="ic">'+MIC+'</div><p class="ld">'+t+'</p><div class="bt"><button type="button" class="yes">확인</button></div></div>';d.addEventListener("click",e=>{if(e.target.closest(".yes,.bg"))d.remove()});document.body.appendChild(d)}
+ function setOn(v){on=!!v&&!!SR;put(KEY,on?"1":null);H.classList.toggle("vcon",on);clearTimeout(waitT);waitT=0;masOff();const h=document.getElementById("vchelp");if(h)h.remove();
+  if(on){idle();start()}else stop();
+  document.querySelectorAll("#swsets [data-vc]").forEach(b=>{b.classList.toggle("on",on);b.setAttribute("aria-checked",on)})}
+ function ask(){const d=document.createElement("div");d.className="vcask";d.innerHTML='<div class="bg"></div><div class="bx" role="dialog" aria-modal="true"><div class="ic">'+MIC+'</div><h3>음성 명령을 켤까요? <span class="vctag">시험판</span></h3>'+
+   '<p class="ld">재생 중에 “다음”, “이전”, “다시”, “멈춰”라고 말하면 손을 쓰지 않고 넘길 수 있어요. “말랑아” 하고 부르면 멈추고 다음 말을 기다려요.</p><ul>'+
+   '<li>마이크는 <b>이 앱이 열려 있는 동안만</b> 들어요. 끄면 바로 멈춰요.</li><li>말소리는 글자로 바꾸려고 <b>브라우저 회사(크롬은 구글)</b>로 보내져요. 앱은 녹음을 저장하지 않아요.</li>'+
+   '<li>앱 소리를 명령으로 잘못 들을 수 있어요. <b>이어폰</b>을 쓰면 정확해요.</li><li>아이폰·아이패드(사파리)에서는 아직 잘 안 될 수 있어요.</li></ul>'+
+   '<p class="nx">다음 화면에서 브라우저가 마이크 허용을 물어요.</p><div class="bt"><button type="button" class="no">나중에</button><button type="button" class="yes">켜기</button></div></div>';
+  d.addEventListener("click",e=>{if(e.target.closest(".no,.bg")){d.remove();return}if(e.target.closest(".yes")){d.remove();put(OK,"1");setOn(true)}});
+  d.addEventListener("keydown",e=>e.stopPropagation(),true);document.body.appendChild(d);const y=d.querySelector(".yes");if(y)y.focus()}
+ /* the ⚙ sheet row (the sheet redraws its card on each change, so it is put back each time) */
+ const ROW=()=>'<div class="row vc vcrow"><div class="lab">음성 명령<span class="vctag">시험판</span>'+(SR?'<small>말랑아 · 다음 · 이전 · 다시 · 멈춰</small>':'<small class="vcno">이 브라우저에서는 쓸 수 없어요 (크롬·엣지·삼성 인터넷)</small>')+'</div><button type="button" class="sw'+(on?" on":"")+'" data-vc role="switch" aria-checked="'+on+'" aria-label="음성 명령"'+(SR?"":" disabled")+'></button></div>';
+ new MutationObserver(()=>{const b=document.querySelector("#swsets .passbody");if(!b||b.querySelector(".vcrow"))return;const vc=[...b.querySelectorAll(":scope>.row.vc")].pop();if(vc)vc.insertAdjacentHTML("afterend",ROW());else b.insertAdjacentHTML("beforeend",ROW())}).observe(document.body,{childList:true,subtree:true});
+ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#swsets [data-vc]");if(!b)return;e.preventDefault();e.stopPropagation();if(!SR)return;if(on)setOn(false);else if(get(OK))setOn(true);else ask()},true);
+ window.SW_VC={on:()=>on,set:setOn,heard};
+ if(get(KEY)&&get(OK)&&SR){on=true;H.classList.add("vcon");idle();/* the browser may want a tap first: start at once, and again on the first tap */start();document.addEventListener("pointerdown",()=>{if(on&&!rec)start()},{once:true})}else idle()})();
