@@ -1263,7 +1263,7 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
  /* each mascot gets a twin <img> with the closed eyes, laid exactly over it and kept painted at opacity .001, so showing it is instant (swapping src waited for the decode and the eyes often never closed on screen) */
  const twin=e=>{let t=L.get(e);if(t&&t.parentNode!==e.parentNode){t.remove();t=null}
   if(!t){t=document.createElement("img");t.className="eleb";t.alt="";t.setAttribute("aria-hidden","true");t.src=e.getAttribute("src").replace(/\.webp$/,"-b.webp");e.after(t);L.set(e,t)}
-  const cs=getComputedStyle(e);Object.assign(t.style,{left:e.offsetLeft+"px",top:e.offsetTop+"px",width:cs.width,height:cs.height,filter:cs.filter,zIndex:cs.zIndex==="auto"?"":cs.zIndex});const a=e.getBoundingClientRect(),b=t.getBoundingClientRect();if(b.width){t.style.left=e.offsetLeft+a.x-b.x+"px";t.style.top=e.offsetTop+a.y-b.y+"px"}return t};
+  const cs=getComputedStyle(e);Object.assign(t.style,{left:e.offsetLeft+"px",top:e.offsetTop+"px",width:cs.width,height:cs.height,filter:"none",/* v1.115.0: no second shadow (it darkened the mascot's shadow at every blink) */zIndex:cs.zIndex==="auto"?"":cs.zIndex});const a=e.getBoundingClientRect(),b=t.getBoundingClientRect();if(b.width){t.style.left=e.offsetLeft+a.x-b.x+"px";t.style.top=e.offsetTop+a.y-b.y+"px"}return t};
  const vis=()=>[...document.querySelectorAll(Q)].filter(e=>RE.test(e.getAttribute("src")||"")&&e.complete&&e.offsetParent);
  const shut=(els,ms)=>{const ts=els.map(twin).filter(t=>t.complete&&t.naturalWidth);ts.forEach(t=>t.classList.add("on"));setTimeout(()=>ts.forEach(t=>t.classList.remove("on")),ms)};
  const tilt=e=>{e.classList.remove("eletilt");void e.offsetWidth;e.classList.add("eletilt")};
@@ -1278,7 +1278,8 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
  const hop=ev=>{if(ev.type==="pointerover"&&ev.pointerType!=="mouse")return;const e=ev.target;if(!(e instanceof HTMLImageElement)||!e.closest("#intro")||!IQ.test(e.getAttribute("src")||"")||e.classList.contains("elejump"))return;
   const t=RE.test(e.getAttribute("src"))?twin(e):null;
   if(t&&t.complete&&t.naturalWidth){t.classList.add("on");setTimeout(()=>t.classList.remove("on"),150);setTimeout(()=>{t.classList.add("on");setTimeout(()=>t.classList.remove("on"),120)},330)}
-  if(RM.matches)return;[e,t].forEach(x=>{if(!x)return;x.classList.remove("eletilt","elejump");void x.offsetWidth;x.classList.add("elejump")});
+  /* v1.115.0: the hop plays even with "reduce motion" on (RYU's PC has it on and saw only the blink): it is short and only comes when the user points or taps */
+  [e,t].forEach(x=>{if(!x)return;x.classList.remove("eletilt","elejump");void x.offsetWidth;x.classList.add("elejump")});
   setTimeout(()=>[e,t].forEach(x=>x&&x.classList.remove("elejump")),1020)};
  /* v1.115.0 RYU: a finger tap on the pad/phone does the same (mouse = hover, touch = tap) */
  document.addEventListener("pointerover",hop);
