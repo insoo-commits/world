@@ -1330,7 +1330,7 @@ document.addEventListener("click",e=>{const t=e.target.closest(".tiptog");if(!t)
   /* v1.107.5 RYU 2026-12-08: phone = no "알아두면 좋은 점 3" line; the 💡 ▾ button sits at the top right of the bundle intro (floats, text wraps) */
   if(ph&&it&&!it.hidden){const t=bd.querySelector(".tiptog");if(t){t.classList.add("tipfl");t.setAttribute("aria-label","알아두면 좋은 점 "+(bx?bx.children.length:""));it.prepend(t)}}
   /* v1.107.5 RYU: phone = Korean title and its local name on one line when both fit (else two lines as before) */
-  if(ph&&tt){tt.classList.add("one");const b=tt.querySelector("b"),l=tt.querySelector(".lo");if(!b||!l||l.getBoundingClientRect().top>=b.getBoundingClientRect().bottom-2||tt.scrollWidth>tt.clientWidth+1)tt.classList.remove("one")}
+  if(ph&&tt){tt.classList.add("one");const b=tt.querySelector("b"),l=tt.querySelector(".lo");if(!b||!l||l.getBoundingClientRect().top>=b.getBoundingClientRect().bottom-2||tt.scrollWidth>tt.clientWidth+1||l.scrollWidth>l.clientWidth+1||l.getBoundingClientRect().right>tt.getBoundingClientRect().right+1)tt.classList.remove("one")}
   on()}
  /* v1.54.1 RYU 2026-12-04 ("폰 가로에서 묶음 목록이 엉뚱한 위치"): the head is built for phone (≤600px) or wider screens; turning the phone
     crosses that line, so rebuild the head when it does (it kept the portrait layout and the 묶음 button sat on the title) */
