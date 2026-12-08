@@ -2092,6 +2092,8 @@ var THRD = (function(){
     const sh=$("#app .menubox")||$("#sheet");if(sh){const y=sh.getBoundingClientRect().top+scrollY-8;/* v1.91.0: from the dock 🔍 deep in a lesson, land on the menu row so the sticky band does not cover the 번역 title */if(Math.abs(scrollY-y)>40)scrollTo({top:Math.max(0,y)})}
     if(matchMedia("(hover:hover) and (pointer:fine)").matches)setTimeout(()=>XLATE.focus(),60)}
   function close(){if(!XO)return;XO=false;R.classList.remove("xlon");try{history.replaceState(null,"","#"+LANG.code+"/"+curBun())}catch(e){}}
+  /* v1.107.10 (RYU 2026-12-08 "검색에 들어갔다가 다시 공부로"): 🔍 again or the ✕ beside 찾기 · 번역 leaves 번역 and the search and goes back to the lesson */
+  window.SW_LEAVE=function(){close();S.q="";const q=$("#q");if(q){q.value="";try{q.blur()}catch(e){}}render();requestAnimationFrame(()=>{const h=$("#lhead")||$("#sheet");if(h){const y=h.getBoundingClientRect().top+scrollY-70;scrollTo({top:Math.max(0,y)})}})};
   /* v1.82.0 (RYU 2026-12-05): 총 번역 · 이번 달 번역 under the page title, from the stats sheet (?tr=1, all languages, 5 min cache) */
   function trCount(v){if(!STATS_URL)return;const CK=LK+"trc",fmt=n=>Number(n||0).toLocaleString("en-US");
     const put=d=>{const h=v.querySelector(".xl-head p");if(!h||!d||d.total==null)return;let e=v.querySelector(".xl-cnt");if(!e){e=document.createElement("p");e.className="xl-cnt";h.after(e)}
@@ -2108,7 +2110,7 @@ var THRD = (function(){
   (function dkSearch(n){const h=document.querySelector("#dock .dkhome");if(!h){if(n<40)setTimeout(()=>dkSearch(n+1),250);return}if(h.parentNode.querySelector(".dksrch"))return;
     const b=document.createElement("button");b.type="button";b.className="dksrch";b.setAttribute("aria-label","번역");b.title="번역";
     b.innerHTML='<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>';
-    b.onclick=()=>{if(XO){try{XLATE.focus()}catch(e){}return}XLATE.open()};h.after(b)})(0);
+    b.onclick=()=>{if(XO||R.classList.contains("sqon")||(S.q&&S.q.trim())){window.SW_LEAVE();return}XLATE.open()};h.after(b)})(0);
   document.addEventListener("click",e=>{if(!XO)return;const t=e.target.closest&&e.target.closest("#dock .dkgo,#dock .dkgo1,#dock .dkch,#dock .dkmp");if(t){close();render()}},true);/* the sticky bar shows no search row now (only tabs), so no stick icon */
   if(/\/tr$/.test(location.hash))open(false);
 })();
@@ -2178,7 +2180,7 @@ var THRD = (function(){
   const lab=document.querySelector("#app header label.search"),sheet=document.getElementById("sheet");if(!lab||!sheet)return;
   const hd=lab.parentNode,nx=lab.nextSibling;
   const host=document.createElement("div");host.id="sqhost";
-  host.innerHTML='<h2 class="sqh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>찾기 · 번역</h2><p class="sqp">배운 단어와 문장을 찾고, 없는 말은 아래에서 번역해요.</p><div class="sqbox"></div><div class="sqdiv">앱에 없는 말은 번역</div>';
+  host.innerHTML='<h2 class="sqh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>찾기 · 번역<button type="button" class="sqx" aria-label="닫고 공부로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></h2><p class="sqp">배운 단어와 문장을 찾고, 없는 말은 아래에서 번역해요.</p><div class="sqbox"></div><div class="sqdiv">앱에 없는 말은 번역</div>';
   sheet.prepend(host);const box=host.querySelector(".sqbox");
   const place=()=>{if(PH.matches){if(lab.parentNode!==box)box.appendChild(lab)}else if(lab.parentNode!==hd)hd.insertBefore(lab,nx&&nx.parentNode===hd?nx:null)};
   let comp=false,ct=0;const q0=document.getElementById("q");
@@ -2191,6 +2193,7 @@ var THRD = (function(){
   if(q0){q0.addEventListener("compositionstart",()=>{comp=true});q0.addEventListener("compositionend",()=>{comp=false})}
   document.addEventListener("input",e=>{if(!(e.target&&e.target.id==="q"&&PH.matches&&window.XLATE))return;clearTimeout(ct);if(e.isComposing||comp||e.target.value.trim())return;
     ct=setTimeout(()=>{const q=document.getElementById("q");if(!comp&&q&&!q.value.trim()&&!S.q.trim())XLATE.open()},400)});
+  host.querySelector(".sqx").addEventListener("click",e=>{e.preventDefault();clearTimeout(ct);if(window.SW_LEAVE)SW_LEAVE()});
   document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#sqhost .xl-hbtn");if(!b)return;const t=$("#q").value.trim();if(!t)return;
     setTimeout(()=>{const i=document.querySelector("#view .xl .xl-in");if(i){i.value=t;i.dispatchEvent(new Event("input",{bubbles:true}))}},60)},true);
   sync()})();
