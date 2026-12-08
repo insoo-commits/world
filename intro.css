@@ -1082,3 +1082,7 @@ html body #intro.P#intro.P .menus .mt{padding:9px 12px}
 
 /* v1.114.0 RYU 2026-12-08: the mascot shows on the pad too (standing on the right card's top edge, feet visible) and is raised on PC so the dock / settings card no longer hides its feet */
 #intro.T .duo>.elep,#intro.T .wduo>.elep{position:absolute;right:26px;bottom:calc(100% - 6px);width:104px;z-index:3;filter:drop-shadow(0 8px 14px rgba(0,0,0,.28))}
+/* v1.115.0 RYU 2026-12-08: mascot a little smaller than the country icon (pad icon 110 → mascot 116 wide, visible figure ~108 tall; PC icon 128–141 → 136);
+   on the pad it can be dragged along its card (app.js), so no page scroll sideways and no picture drag/callout */
+#intro.T .duo>.elep,#intro.T .wduo>.elep{width:116px;touch-action:pan-y;-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+#intro.D:not(.w) .hgrid>.passwrap>.elep{width:136px}
