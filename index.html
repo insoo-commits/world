@@ -2719,6 +2719,8 @@ html body .xl .xl-note{font-size:12.5px;margin-top:10px}}
 #swsets .sample{display:none!important}
 #swsets .swsfoot{position:sticky;bottom:0;padding:10px 16px 14px;background:var(--sheet,#fff);border-top:1px solid var(--line)}
 #swsets .swsok{display:block;width:100%;height:46px;border-radius:999px;border:1.5px solid var(--accent);background:var(--sheet,#fff);color:var(--accent);font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+/* v1.113.0 RYU 2026-12-08: the O key opens the sheet on PC/iPad too → centred there (phone keeps it at the bottom over the dock) */
+@media (min-width:601px){#swsets .swsp{top:50%;bottom:auto!important;transform:translate(-50%,-50%);max-width:400px;max-height:calc(100% - 48px)}}
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #dock .dkpair .dkgo1{color:var(--sheet)}
  :root:not([data-theme="light"]) #dock .dkpair .dkch{--dkpb:color-mix(in srgb,var(--accent) 7%,#1A1B1D);background:color-mix(in srgb,var(--accent) 7%,#1A1B1D);border-color:color-mix(in srgb,var(--accent) 40%,#1A1B1D)}}

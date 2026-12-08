@@ -527,7 +527,12 @@ function setsOpen(){ setsCss(); if (!sbox){ sbox = document.createElement("div")
     sbox.innerHTML = '<div class="swsbg" data-sets-close></div><div class="swsp" role="dialog" aria-modal="true" aria-label="' + esc(x.pass) + '"></div>'; document.body.appendChild(sbox); }
   setsDraw(); document.documentElement.classList.add("swsetson"); }
 function setsClose(){ stopSample(); if (sbox){ sbox.remove(); sbox = null; } document.documentElement.classList.remove("swsetson"); }
-document.addEventListener("keydown", ev => { if (sbox && ev.key === "Escape"){ ev.stopImmediatePropagation(); setsClose(); } }, true);
+/* v1.113.0 RYU 2026-12-08: the O key (app.js) opens this sheet on PC too; while it is open, O or Esc closes it and the lesson's other keys wait
+   (Tab, and Enter / Space on the sheet's own controls, still work) */
+document.addEventListener("keydown", ev => { if (!sbox) return;
+  if (ev.key === "Escape" || (!ev.ctrlKey && !ev.metaKey && !ev.altKey && (ev.code === "KeyO" || /^[oOㅐ]$/.test(ev.key)) && !/^(INPUT|TEXTAREA)$/.test(ev.target.tagName))){ ev.preventDefault(); ev.stopImmediatePropagation(); setsClose(); return; }
+  if (ev.key === "Tab" || ((ev.key === "Enter" || ev.key === " ") && ev.target.closest && ev.target.closest("#swsets"))) return;
+  ev.stopImmediatePropagation(); }, true);
 window.SW_SETS = {open: setsOpen, close: setsClose};
 window.PL_INTRO = open;
 })();
