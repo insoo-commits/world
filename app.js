@@ -1263,7 +1263,7 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
  /* each mascot gets a twin <img> with the closed eyes, laid exactly over it and kept painted at opacity .001, so showing it is instant (swapping src waited for the decode and the eyes often never closed on screen) */
  const twin=e=>{let t=L.get(e);if(t&&t.parentNode!==e.parentNode){t.remove();t=null}
   if(!t){t=document.createElement("img");t.className="eleb";t.alt="";t.setAttribute("aria-hidden","true");t.src=e.getAttribute("src").replace(/\.webp$/,"-b.webp");e.after(t);L.set(e,t)}
-  const cs=getComputedStyle(e);Object.assign(t.style,{left:e.offsetLeft+"px",top:e.offsetTop+"px",width:cs.width,height:cs.height,filter:"none",/* v1.115.0: no second shadow (it darkened the mascot's shadow at every blink) */zIndex:cs.zIndex==="auto"?"":cs.zIndex});const a=e.getBoundingClientRect(),b=t.getBoundingClientRect();if(b.width){t.style.left=e.offsetLeft+a.x-b.x+"px";t.style.top=e.offsetTop+a.y-b.y+"px"}return t};
+  const cs=getComputedStyle(e);Object.assign(t.style,{left:e.offsetLeft+"px",top:e.offsetTop+"px",width:cs.width,height:cs.height,filter:"none",/* v1.115.0: no second shadow (it darkened the mascot's shadow at every blink) */zIndex:cs.zIndex==="auto"?"":cs.zIndex});t.style.translate=e.style.translate||"";const a=e.getBoundingClientRect(),b=t.getBoundingClientRect();if(b.width){t.style.left=e.offsetLeft+a.x-b.x+"px";t.style.top=e.offsetTop+a.y-b.y+"px"}return t};
  const vis=()=>[...document.querySelectorAll(Q)].filter(e=>RE.test(e.getAttribute("src")||"")&&e.complete&&e.offsetParent);
  const shut=(els,ms)=>{const ts=els.map(twin).filter(t=>t.complete&&t.naturalWidth);ts.forEach(t=>t.classList.add("on"));setTimeout(()=>ts.forEach(t=>t.classList.remove("on")),ms)};
  const tilt=e=>{e.classList.remove("eletilt");void e.offsetWidth;e.classList.add("eletilt")};
@@ -1286,12 +1286,24 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
  /* v1.115.0 RYU: on the pad the mascot standing on the right card can be dragged left/right along that card (finger).
     The place is not kept: the intro is drawn fresh on every visit, so it starts at its own spot again */
  let dragged=0;
- document.addEventListener("pointerdown",ev=>{if(ev.pointerType==="mouse")return;const e=ev.target;if(!(e instanceof HTMLImageElement)||!e.classList.contains("elep")||!e.closest("#intro.T"))return;
-  const duo=e.parentElement.matches(".duo,.wduo")?e.parentElement:null,card=duo&&duo.lastElementChild;if(!card)return;
-  ev.preventDefault();const x0=ev.clientX,r0=parseFloat(getComputedStyle(e).right)||0,max=Math.max(0,card.offsetWidth-e.offsetWidth);let moved=false;
+ /* v1.116.0 RYU: also with the mouse on PC and on the pad in landscape. Moved with the CSS translate property (the hop animates transform, so the two add up).
+    Range: pad = the right card under it; PC language intro = the settings card under it; PC world screen = from the hero numbers box to where it stands.
+    RYU: the place is remembered on this device (as a share of the range per layout, so it fits any width); window.elePlace() puts it back after each intro render */
+ const PK="speakworld-elepos",pget=()=>{try{return JSON.parse(localStorage.getItem(PK))||{}}catch(_){return {}}};
+ const area=e=>{const par=e.parentElement,R=x=>x&&x.getBoundingClientRect();e.style.translate="";const a=R(e),z=a.width/e.offsetWidth||1;
+  const card=par.matches(".duo,.wduo")?par.lastElementChild:e.closest("#intro.w")?null:par.querySelector(".pass");let lo,hi;
+  if(card){const c=R(card);lo=c.left;hi=c.right}else{const st=R(document.querySelector("#intro .hero .stats"));lo=st?st.right+12:a.left-200;hi=a.right;if(lo>a.left)lo=a.left}
+  return {a,z,lo,hi,k:(e.closest("#intro.T")?"T":"D")+(e.closest("#intro.w")?"w":"")}};
+ const setX=(e,px)=>{e.style.translate=px?px+"px 0":"";const t=L.get(e);if(t)t.style.translate=e.style.translate};
+ window.elePlace=()=>{const e=document.querySelector("#intro img.elep");if(!e||!e.offsetParent)return;const r=pget(),A=area(e),f=r[A.k];if(f==null)return;
+  const span=A.hi-A.lo-A.a.width;if(span<=0)return;setX(e,(A.lo+f*span-A.a.left)/A.z)};
+ document.addEventListener("pointerdown",ev=>{if(ev.pointerType==="mouse"&&ev.button!==0)return;const e=ev.target;if(!(e instanceof HTMLImageElement)||!e.classList.contains("elep")||!e.closest("#intro"))return;
+  const cur=e.style.translate,A=area(e);e.style.translate=cur;const tx0=parseFloat((cur||"0").split(" ")[0])||0,base=A.a.left,span=A.hi-A.lo-A.a.width;
+  ev.preventDefault();const x0=ev.clientX;let moved=false,last=tx0;
   try{e.setPointerCapture(ev.pointerId)}catch(_){}
-  const mv=m=>{const dx=m.clientX-x0;if(!moved&&Math.abs(dx)<8)return;moved=true;e.style.right=Math.min(max,Math.max(0,r0-dx))+"px";if(L.get(e))twin(e)};
-  const up=()=>{e.removeEventListener("pointermove",mv);e.removeEventListener("pointerup",up);e.removeEventListener("pointercancel",up);if(moved)dragged=Date.now()};
+  const mv=m=>{const dx=m.clientX-x0;if(!moved&&Math.abs(dx)<6)return;moved=true;const left=Math.min(A.hi-A.a.width,Math.max(A.lo,base+tx0*A.z+dx));last=(left-base)/A.z;setX(e,last)};
+  const up=()=>{e.removeEventListener("pointermove",mv);e.removeEventListener("pointerup",up);e.removeEventListener("pointercancel",up);
+   if(moved){dragged=Date.now();if(span>0){const r=pget();r[A.k]=Math.round(1000*(base+last*A.z-A.lo)/span)/1000;try{localStorage.setItem(PK,JSON.stringify(r))}catch(_){}}}};
   e.addEventListener("pointermove",mv);e.addEventListener("pointerup",up);e.addEventListener("pointercancel",up)});
  /* v1.115.0 RYU 2026-12-08: a click (or a finger tap) makes the mascot say hello in the language, in a cute child's voice
     (img/ele/hi/<code>.mp3: Edge TTS female voice pitched up ×1.26 with ffmpeg; el = male voice ×1.6, rw = Swahili voice), with a speech bubble.
