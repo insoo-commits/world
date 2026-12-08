@@ -2374,11 +2374,13 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   else if(k==="again"){if(!P.active){const b=pbtn();if(b)b.click()}else if(P.single){const q0=P.queue[0],el=q0&&q0.id&&document.getElementById(q0.id),b=el&&el.querySelector("[data-say]");if(b)b.click()}
    else if(P.hold!=null){try{holdAt(P.hold)}catch(e){}}else{const tok=P.token;try{aud().pause()}catch(e){}P.k=0;P.rel=0;const c=P.queue[Math.min(P.i,P.queue.length-1)];if(c&&c.gs!=null)P.i=c.gs;if(P.paused)setPaused(false);P.ctr=1;nextPlay(tok)}}
   else if(k==="stop"){if(P.active&&!P.paused)setPaused(true)}
-  else if(k==="go"){if(P.active){if(P.hold!=null)releaseHold();else if(P.paused)setPaused(false)}else{run("start");return}}
+  /* v1.117.2 RYU: "계속" goes on from the paused line only while that line is still on screen; after the page was moved away it plays from what is on screen now (= 시작) */
+  else if(k==="go"){const c=P.active&&P.queue[Math.min(P.i,P.queue.length-1)],el=c&&c.id&&document.getElementById(c.id),r=el&&el.offsetParent&&el.getBoundingClientRect(),seen=r&&r.bottom>40&&r.top<innerHeight-60;
+   if(P.active&&seen){if(P.hold!=null)releaseHold();else if(P.paused)setPaused(false)}else{run("start");return}}
   /* v1.117.2 RYU: "시작" = play the bundle from the word / sentence now at the top of the screen (not from its first line) */
   else if(k==="start"){if(P.active)stopPlay();let its=[];try{its=bundleItems(curBun())}catch(e){}
    if(!its.length){const b=pbtn();if(b)b.click()}else{const st=document.getElementById("stick"),T=st&&!st.hidden?Math.max(0,st.getBoundingClientRect().bottom):0;
-    let j=its.findIndex(it=>{const el=it.id&&document.getElementById(it.id);if(!el||!el.offsetParent)return false;const r=el.getBoundingClientRect();return r.bottom>T+24&&r.top<innerHeight*.75});
+    const R=it=>{const el=it.id&&document.getElementById(it.id);return el&&el.offsetParent?el.getBoundingClientRect():null};/* the first one that starts on screen; else one cut at the top */let j=its.findIndex(it=>{const r=R(it);return r&&r.top>=T-8&&r.top<innerHeight*.75});if(j<0)j=its.findIndex(it=>{const r=R(it);return r&&r.bottom>T+24&&r.top<innerHeight*.75});
     play(its.slice(Math.max(0,j)),true,2,false)}}
   else if(k==="nb"||k==="pb"){const was=P.active;key(k==="nb"?".":",");if(was)setTimeout(()=>{const b=pbtn();if(b)b.click()},700)}
   flash(LAB[k])}
@@ -2390,13 +2392,13 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   if(!mas){wasPlay=P.active&&!P.paused&&P.hold==null}if(P.active&&!P.paused)setPaused(true);
   if(!mas){mas=document.createElement("div");mas.id="vcmas";mas.innerHTML='<div class="bb"></div><img src="img/ele/main.webp" alt="">';document.body.appendChild(mas)}
   const im=mas.querySelector("img");im.classList.remove("elejump");void im.offsetWidth;im.classList.add("elejump");
-  if(cmd){mas.querySelector(".bb").textContent="네!";setTimeout(()=>{if(P.active&&P.paused&&wasPlay&&cmd!=="stop"&&cmd!=="next"&&cmd!=="prev"&&cmd!=="again")setPaused(false);run(cmd);setTimeout(masOff,900)},250);return}
+  if(cmd){mas.querySelector(".bb").textContent="네!";setTimeout(()=>{if(P.active&&P.paused&&wasPlay&&cmd!=="stop"&&cmd!=="next"&&cmd!=="prev"&&cmd!=="again"&&cmd!=="start"&&cmd!=="go")setPaused(false);run(cmd);setTimeout(masOff,900)},250);return}
   H.classList.add("vcwait");const c=ANS.filter(x=>x!==ansLast);const a=c[Math.floor(Math.random()*c.length)];ansLast=a;mas.querySelector(".bb").textContent=a;say(a);
   pill.className="wait"+(live?" live":"");pill.innerHTML='<span class="vci">'+MIC+'</span><span class="vct"><b>말씀하세요</b><small>다음 · 이전 · 다시 · 멈춰 · 시작</small></span><button type="button" class="vcoff">끄기</button>';
   waitT=setTimeout(()=>{waitT=0;masOff();idle();if(wasPlay&&P.active&&P.paused)setPaused(false)},8000)}
  function heard(t){if(!t)return;
   const w=t.match(WAKE);if(w){const rest=t.slice(t.indexOf(w[0])+w[0].length);wake(find(rest,true));return}
-  if(waitT){const k=find(t,true);if(!k)return;clearTimeout(waitT);waitT=0;/* after 말랑아: 계속/다음… go on from the paused place */if(k!=="stop"&&wasPlay&&P.active&&P.paused&&k!=="next"&&k!=="prev"&&k!=="again")setPaused(false);run(k);setTimeout(masOff,700);return}
+  if(waitT){const k=find(t,true);if(!k)return;clearTimeout(waitT);waitT=0;/* after 말랑아: 계속/다음… go on from the paused place */if(k!=="stop"&&wasPlay&&P.active&&P.paused&&k!=="next"&&k!=="prev"&&k!=="again"&&k!=="start"&&k!=="go")setPaused(false);run(k);setTimeout(masOff,700);return}
   const k=find(t,false);if(k)run(k)}
  /* the recogniser */
  function start(){if(!on||!SR||rec||document.hidden)return;sess++;done=new Set();const my=sess;
