@@ -2327,6 +2327,9 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   '#vchelp{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--vcb,70px) + 58px);z-index:32;width:min(330px,calc(100vw - 32px));box-sizing:border-box;background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgba(10,30,60,.22);padding:12px 16px 10px;font-size:14px}'+
   '#vchelp .h{display:flex;align-items:center;gap:7px;margin-bottom:6px;font-weight:700;font-size:15.5px}#vchelp .h svg{width:17px;height:17px;color:'+RED+'}'+
   '#vchelp .r{display:flex;gap:10px;padding:6px 0;border-top:1px dashed var(--line);color:var(--muted)}#vchelp .r b{min-width:84px;color:var(--accent)}#vchelp p{margin:7px 0 0;font-size:12.5px;color:var(--muted)}'+
+  /* v1.117.2 RYU: while 말랑이 waits for a command, the page behind dims a little (dock, pill and 말랑이 stay bright) = "말랑이가 듣고 있어요" */
+  '#vcdim{position:fixed;inset:0;z-index:29;background:rgba(10,20,40,.32);opacity:0;pointer-events:none;transition:opacity .25s}html.vcwait #vcdim{opacity:1}:root[data-theme=dark] #vcdim{background:rgba(0,0,0,.5)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #vcdim{background:rgba(0,0,0,.5)}}'+
+  '#vcmas img{transition:filter .2s}html.vcwait #vcmas img{animation:vcglow 1.6s ease-in-out infinite}@keyframes vcglow{50%{filter:drop-shadow(0 0 14px rgba(255,214,90,.9)) drop-shadow(0 6px 10px rgba(10,30,60,.25))}}'+
   '#vcmas{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(var(--vcb,70px) + 52px);z-index:33;width:92px;pointer-events:none;animation:vcin .25s ease-out both}@keyframes vcin{from{opacity:0;translate:0 24px}}'+
   '#vcmas.out{animation:vcout .3s ease-in both}@keyframes vcout{to{opacity:0;translate:0 24px}}'+
   '#vcmas img{width:92px;height:auto;display:block;filter:drop-shadow(0 6px 10px rgba(10,30,60,.25))}'+
@@ -2348,7 +2351,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  setInterval(()=>{if(!H.classList.contains("vcon"))return;const d=document.querySelector("#dock .dkbar");if(!d||!d.offsetParent)return;const k=parseFloat(getComputedStyle(H).zoom)||1,v=Math.max(0,Math.round(innerHeight-d.getBoundingClientRect().top/k))+"px";if(H.style.getPropertyValue("--vcb")!==v)H.style.setProperty("--vcb",v)},300);
  let on=false,rec=null,live=false,ends=[],waitT=0,wasPlay=false,mas=null,okT=0,done=new Set(),sess=0;
  /* the pill */
- const pill=document.createElement("div");pill.id="vcpill";pill.setAttribute("role","status");document.body.appendChild(pill);
+ const dim=document.createElement("div");dim.id="vcdim";document.body.appendChild(dim);const pill=document.createElement("div");pill.id="vcpill";pill.setAttribute("role","status");document.body.appendChild(pill);
  const IDLE='<b>“말랑아”</b><small>부른 뒤 다음 · 이전 · 다시 · 멈춰</small>';
  const pset=(cls,ico,html)=>{pill.className=(live?"live ":"")+cls;pill.innerHTML='<span class="vci">'+ico+'</span><span class="vct">'+html+'</span><button type="button" class="vcoff">끄기</button>'};
  const idle=()=>{if(waitT)return;pset("",MIC,IDLE)};
@@ -2382,13 +2385,13 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  /* 말랑아 */
  const ANS=["예!","부르셨어요?","안녕하세요!","네, 말씀하세요!","네에~"];let ansLast="";
  function say(t){try{if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices().find(x=>/^ko([-_]|$)/i.test(x.lang));u.lang="ko-KR";if(v)u.voice=v;u.pitch=1.7;u.rate=1.08;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
- function masOff(){if(!mas)return;const m=mas;mas=null;m.classList.add("out");setTimeout(()=>m.remove(),300)}
+ function masOff(){H.classList.remove("vcwait");if(!mas)return;const m=mas;mas=null;m.classList.add("out");setTimeout(()=>m.remove(),300)}
  function wake(cmd){clearTimeout(waitT);waitT=0;
   if(!mas){wasPlay=P.active&&!P.paused&&P.hold==null}if(P.active&&!P.paused)setPaused(true);
   if(!mas){mas=document.createElement("div");mas.id="vcmas";mas.innerHTML='<div class="bb"></div><img src="img/ele/main.webp" alt="">';document.body.appendChild(mas)}
   const im=mas.querySelector("img");im.classList.remove("elejump");void im.offsetWidth;im.classList.add("elejump");
   if(cmd){mas.querySelector(".bb").textContent="네!";setTimeout(()=>{if(P.active&&P.paused&&wasPlay&&cmd!=="stop"&&cmd!=="next"&&cmd!=="prev"&&cmd!=="again")setPaused(false);run(cmd);setTimeout(masOff,900)},250);return}
-  const c=ANS.filter(x=>x!==ansLast);const a=c[Math.floor(Math.random()*c.length)];ansLast=a;mas.querySelector(".bb").textContent=a;say(a);
+  H.classList.add("vcwait");const c=ANS.filter(x=>x!==ansLast);const a=c[Math.floor(Math.random()*c.length)];ansLast=a;mas.querySelector(".bb").textContent=a;say(a);
   pill.className="wait"+(live?" live":"");pill.innerHTML='<span class="vci">'+MIC+'</span><span class="vct"><b>말씀하세요</b><small>다음 · 이전 · 다시 · 멈춰 · 시작</small></span><button type="button" class="vcoff">끄기</button>';
   waitT=setTimeout(()=>{waitT=0;masOff();idle();if(wasPlay&&P.active&&P.paused)setPaused(false)},8000)}
  function heard(t){if(!t)return;
