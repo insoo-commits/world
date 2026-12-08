@@ -1273,13 +1273,15 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
   if(n%4===0&&!RM.matches)els.forEach(e=>{tilt(e);tilt(L.get(e))});
   shut(els,140+Math.random()*40);if(Math.random()<.25)setTimeout(()=>shut(vis(),120),300)};
  setTimeout(tick,600);
- /* v1.114.0 RYU 2026-12-08: on the intro, a mouse over a mascot makes it blink and hop (깡총) twice; mouse only (touch taps don't), no hop with reduced motion (the blink stays, same rule as the tilt) */
+ /* v1.114.0 RYU 2026-12-08: on the intro, a mouse over a mascot (v1.115.0: or a tap) makes it blink and hop (깡총) twice; mouse only (touch taps don't), no hop with reduced motion (the blink stays, same rule as the tilt) */
  const IQ=/img\/ele\/[a-z]+\.webp$/;
- document.addEventListener("pointerover",ev=>{if(ev.pointerType!=="mouse")return;const e=ev.target;if(!(e instanceof HTMLImageElement)||!e.closest("#intro")||!IQ.test(e.getAttribute("src")||"")||e.classList.contains("elejump"))return;
+ const hop=ev=>{if(ev.type==="pointerover"?ev.pointerType!=="mouse":ev.pointerType==="mouse")return;const e=ev.target;if(!(e instanceof HTMLImageElement)||!e.closest("#intro")||!IQ.test(e.getAttribute("src")||"")||e.classList.contains("elejump"))return;
   const t=RE.test(e.getAttribute("src"))?twin(e):null;
   if(t&&t.complete&&t.naturalWidth){t.classList.add("on");setTimeout(()=>t.classList.remove("on"),150);setTimeout(()=>{t.classList.add("on");setTimeout(()=>t.classList.remove("on"),120)},330)}
   if(RM.matches)return;[e,t].forEach(x=>{if(!x)return;x.classList.remove("eletilt","elejump");void x.offsetWidth;x.classList.add("elejump")});
-  setTimeout(()=>[e,t].forEach(x=>x&&x.classList.remove("elejump")),920)})})();
+  setTimeout(()=>[e,t].forEach(x=>x&&x.classList.remove("elejump")),1020)};
+ /* v1.115.0 RYU: a finger tap on the pad/phone does the same (mouse = hover, touch = tap) */
+ document.addEventListener("pointerover",hop);document.addEventListener("pointerdown",hop)})();
 function track(id){if(!id||!B[id])return;/* v4.13: 도움말·라오스 같은 읽을거리도 통계에는 보냄 (phasaKAO처럼), 내 진도에는 넣지 않음 */if(B[id].info){ST.lesson(id);return}ST.lesson(id,rec)}
 /* v4.51: 10초 넘게 본 묶음만 내 학습 기록에 (ST.lesson이 부름) */
 function rec(id){const t=today();if(!SEEN[id]){SEEN[id]=t.d;store.set(LK+"seen",SEEN)}
