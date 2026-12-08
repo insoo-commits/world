@@ -2345,14 +2345,14 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  let on=false,rec=null,live=false,ends=[],waitT=0,wasPlay=false,mas=null,okT=0,done=new Set(),sess=0;
  /* the pill */
  const pill=document.createElement("div");pill.id="vcpill";pill.setAttribute("role","status");document.body.appendChild(pill);
- const IDLE='<b>음성 명령</b><small>말랑아 · 다음 · 이전 · 다시 · 멈춰</small>';
+ const IDLE='<b>“말랑아”</b><small>부른 뒤 다음 · 이전 · 다시 · 멈춰</small>';
  const pset=(cls,ico,html)=>{pill.className=(live?"live ":"")+cls;pill.innerHTML='<span class="vci">'+ico+'</span><span class="vct">'+html+'</span><button type="button" class="vcoff">끄기</button>'};
  const idle=()=>{if(waitT)return;pset("",MIC,IDLE)};
  const flash=t=>{clearTimeout(okT);pset("ok","✓",'<b>“'+t+'”</b>');okT=setTimeout(idle,1600)};
  pill.addEventListener("click",e=>{if(e.target.closest(".vcoff")){setOn(false);return}const h=document.getElementById("vchelp");if(h){h.remove();return}
   const d=document.createElement("div");d.id="vchelp";d.innerHTML='<div class="h">'+MIC+'이렇게 말하세요 <span class="vctag">시험판</span></div>'+
-   [["말랑아","멈추고 대답, 다음 말을 기다려요"],["다음","다음 문장"],["이전","앞 문장"],["다시","지금 문장 한 번 더"],["멈춰","멈추기 (그만·정지)"],["계속","이어서 재생"],["다음 묶음","다음 묶음으로"],["이전 묶음","앞 묶음으로"]].map(a=>'<div class="r"><b>“'+a[0]+'”</b><span>'+a[1]+'</span></div>').join("")+
-   '<p>🎧 이어폰을 끼면 더 잘 알아들어요.</p>';d.addEventListener("click",()=>d.remove());document.body.appendChild(d)});
+   [["말랑아","먼저 불러요. 멈추고 대답한 뒤 기다려요"],["다음","다음 문장"],["이전","앞 문장"],["다시","지금 문장 한 번 더"],["멈춰","멈추기 (그만·정지)"],["계속","이어서 재생"],["다음 묶음","다음 묶음으로"],["이전 묶음","앞 묶음으로"]].map(a=>'<div class="r"><b>“'+a[0]+'”</b><span>'+a[1]+'</span></div>').join("")+
+   '<p>“말랑아 다음”처럼 한 번에 말해도 돼요. 🎧 이어폰을 끼면 더 잘 알아들어요.</p>';d.addEventListener("click",()=>d.remove());document.body.appendChild(d)});
  /* commands */
  const CMD=[["nb",/^(다음묶음|다음과|다음단원|다음레슨)$/],["pb",/^(이전묶음|앞묶음|전묶음|이전과|이전단원)$/],["next",/^(다음|다음거|다음문장|넘겨|넘어가|next)$/],["prev",/^(이전|이전거|이전문장|앞에|앞으로|뒤로|전)$/],
   ["again",/^(다시|다시해|한번더|또|다시듣기|반복)$/],["stop",/^(멈춰|멈춤|그만|정지|스톱|stop|잠깐|잠깐만)$/],["go",/^(계속|재생|시작|플레이|play|계속해)$/]];
@@ -2390,11 +2390,16 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  function start(){if(!on||!SR||rec||document.hidden)return;sess++;done=new Set();const my=sess;
   try{rec=new SR();rec.lang="ko-KR";rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=2}catch(e){rec=null;return}
   rec.onstart=()=>{live=true;pill.classList.add("live")};
-  rec.onresult=e=>{if(my!==sess)return;for(let i=e.resultIndex;i<e.results.length;i++){if(done.has(i))continue;const r=e.results[i],t=r[0].transcript.trim();
-    if(r.isFinal){done.add(i);let hit=false;for(let a=0;a<r.length&&!hit;a++){const s=r[a].transcript.trim();if(WAKE.test(s)||find(s,!!waitT)){heard(s);hit=true}}continue}
-    /* quicker: a short interim result that already is a command (or the name) */if(WAKE.test(t)&&norm(t).length<=5){done.add(i);heard(t)}else if(!waitT&&find(t,false)&&norm(t).length<=5&&r[0].confidence!==0){done.add(i);heard(t)}}};
+  /* v1.117.1 RYU 2026-12-09 (iPhone: answers came late): act on the words while they are still being said, not after the final result
+     (iPhone gives the final result 1–2 s after the voice stops). The name acts at once; a command alone acts once it has stayed the
+     same for 0.3 s (a lesson sentence that starts with 다시… grows past it and is dropped); "말랑아 다음" runs 다음 as soon as it is heard. */
+  const hs={};rec.onresult=e=>{if(my!==sess)return;for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i],t=r[0].transcript.trim(),h=hs[i]||(hs[i]={});if(h.end)continue;
+    const w=t.match(WAKE);
+    if(w){const rest=t.slice(t.indexOf(w[0])+w[0].length),k=find(rest,true);if(!h.w){h.w=1;if(k){h.end=1;wake(k)}else wake(null)}else if(k&&waitT){h.end=1;heard(rest)}if(r.isFinal)h.end=1;continue}
+    if(waitT){const k=find(t,true);if(k){h.end=1;heard(t)}else if(r.isFinal)h.end=1;continue}
+    /* v1.117.1 RYU: a command counts only after "말랑아" (the lesson's own Korean voice can no longer set one off) */if(r.isFinal)h.end=1}};
   rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){setOn(false);put(OK,null);alert0("마이크를 쓸 수 없어요. 브라우저 설정에서 이 사이트의 마이크를 허용해 주세요.")}};
-  rec.onend=()=>{live=false;pill.classList.remove("live");rec=null;if(!on)return;const n=Date.now();ends=ends.filter(x=>n-x<10000);ends.push(n);setTimeout(start,ends.length>4?3000:250)};
+  rec.onend=()=>{live=false;pill.classList.remove("live");rec=null;if(!on)return;const n=Date.now();ends=ends.filter(x=>n-x<10000);ends.push(n);setTimeout(start,ends.length>6?3000:80)};
   try{rec.start()}catch(e){rec=null}}
  function stop(){sess++;if(rec){try{rec.abort()}catch(e){}rec=null}live=false}
  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start()});
@@ -2403,14 +2408,14 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   if(on){idle();start()}else stop();
   document.querySelectorAll("#swsets [data-vc],#intro [data-vc]").forEach(b=>{b.classList.toggle("on",on);b.setAttribute("aria-checked",on)})}
  function ask(){const d=document.createElement("div");d.className="vcask";d.innerHTML='<div class="bg"></div><div class="bx" role="dialog" aria-modal="true"><div class="ic">'+MIC+'</div><h3>음성 명령을 켤까요? <span class="vctag">시험판</span></h3>'+
-   '<p class="ld">재생 중에 “다음”, “이전”, “다시”, “멈춰”라고 말하면 손을 쓰지 않고 넘길 수 있어요. “말랑아” 하고 부르면 멈추고 다음 말을 기다려요.</p><ul>'+
+   '<p class="ld">재생 중에 “말랑아” 하고 부르면 멈추고 대답해요. 이어서 “다음”, “이전”, “다시”, “멈춰”라고 말하면 손을 쓰지 않고 넘길 수 있어요.</p><ul>'+
    '<li>마이크는 <b>이 앱이 열려 있는 동안만</b> 들어요. 끄면 바로 멈춰요.</li><li>말소리는 글자로 바꾸려고 <b>브라우저 회사(크롬은 구글)</b>로 보내져요. 앱은 녹음을 저장하지 않아요.</li>'+
    '<li>앱 소리를 명령으로 잘못 들을 수 있어요. <b>이어폰</b>을 쓰면 정확해요.</li><li>아이폰·아이패드(사파리)에서는 아직 잘 안 될 수 있어요.</li></ul>'+
    '<p class="nx">다음 화면에서 브라우저가 마이크 허용을 물어요.</p><div class="bt"><button type="button" class="no">나중에</button><button type="button" class="yes">켜기</button></div></div>';
   d.addEventListener("click",e=>{if(e.target.closest(".no,.bg")){d.remove();return}if(e.target.closest(".yes")){d.remove();put(OK,"1");setOn(true)}});
   d.addEventListener("keydown",e=>e.stopPropagation(),true);document.body.appendChild(d);const y=d.querySelector(".yes");if(y)y.focus()}
  /* the ⚙ sheet row (the sheet redraws its card on each change, so it is put back each time) */
- const ROW=()=>'<div class="row vc vcrow"><div class="lab">음성 명령<span class="vctag">시험판</span>'+(SR?'<small>말랑아 · 다음 · 이전 · 다시 · 멈춰</small>':'<small class="vcno">이 브라우저에서는 쓸 수 없어요 (크롬·엣지·삼성 인터넷)</small>')+'</div><button type="button" class="sw'+(on?" on":"")+'" data-vc role="switch" aria-checked="'+on+'" aria-label="음성 명령"'+(SR?"":" disabled")+'></button></div>';
+ const ROW=()=>'<div class="row vc vcrow"><div class="lab">음성 명령<span class="vctag">시험판</span>'+(SR?'<small>“말랑아” 부르고 다음 · 이전 · 다시 · 멈춰</small>':'<small class="vcno">이 브라우저에서는 쓸 수 없어요 (크롬·엣지·삼성 인터넷)</small>')+'</div><button type="button" class="sw'+(on?" on":"")+'" data-vc role="switch" aria-checked="'+on+'" aria-label="음성 명령"'+(SR?"":" disabled")+'></button></div>';
  /* RYU 2026-12-09: on the intro's 나의 학습 설정 card too */new MutationObserver(()=>{document.querySelectorAll("#swsets .passbody,#intro .pass .passbody").forEach(b=>{if(b.querySelector(".vcrow"))return;const vc=[...b.querySelectorAll(":scope>.row.vc")].pop();if(vc)vc.insertAdjacentHTML("afterend",ROW());else{const sm=b.querySelector(":scope>.sample");if(sm)sm.insertAdjacentHTML("beforebegin",ROW());else b.insertAdjacentHTML("beforeend",ROW())}})}).observe(document.body,{childList:true,subtree:true});
  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#swsets [data-vc],#intro [data-vc]");if(!b)return;e.preventDefault();e.stopPropagation();if(!SR)return;if(on)setOn(false);else if(get(OK))setOn(true);else ask()},true);
  window.SW_VC={on:()=>on,set:setOn,heard};
