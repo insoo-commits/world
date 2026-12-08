@@ -1086,3 +1086,5 @@ html body #intro.P#intro.P .menus .mt{padding:9px 12px}
    on the pad it can be dragged along its card (app.js), so no page scroll sideways and no picture drag/callout */
 #intro.T .duo>.elep,#intro.T .wduo>.elep{width:116px;touch-action:pan-y;-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 #intro.D:not(.w) .hgrid>.passwrap>.elep{width:136px}
+/* v1.116.0 RYU: the mascot can be dragged sideways with the mouse on PC too */
+#intro .elep{touch-action:pan-y;-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}

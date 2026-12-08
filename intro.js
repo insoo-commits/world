@@ -335,7 +335,7 @@ function render(){
   { let c = ""; try { c = !WORLD && window.SWL && SWL.get(SWL.cur) && SWL.get(SWL.cur).c || ""; } catch (e) {} if (c) box.style.setProperty("--tbc", c); else box.style.removeProperty("--tbc"); }   // band line colour (v1.49.0)
   box.innerHTML = '<div class="wrapin">' + (WORLD ? (d === "phone" ? wPhone() : d === "pad" ? wPad() : wPc()) : (d === "phone" ? phone() : d === "pad" ? pad() : pc())) + "</div>";
   box.scrollTop = d === curDev ? y : 0; curDev = d;
-  mirrorDl(); titleFit(); sampleFit(); heroCut(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(heroCut);
+  mirrorDl(); titleFit(); sampleFit(); heroCut(); if (window.elePlace) requestAnimationFrame(() => window.elePlace());   /* v1.116.0 RYU: the mascot back where it was dragged to (app.js) */ if (document.fonts && document.fonts.ready) document.fonts.ready.then(heroCut);
 }
 /* v1.62.0 (RYU 2026-12-04, = JeyCampus v1.87.0): on PC the top photo stops a little below the top of the language list; the page colour
    runs on below, so the language card and the pass sit on the photo's edge. Offsets are layout px (the html zoom does not change them). */
@@ -390,7 +390,7 @@ function close(){
   try { dispatchEvent(new Event("scroll")); requestAnimationFrame(() => dispatchEvent(new Event("scroll"))); } catch (e) {}
 }
 let rT = 0;
-window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { if (box && devOf() !== curDev) render(); else { titleFit(); sampleFit(); heroCut(); } }, 150); });
+window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { if (box && devOf() !== curDev) render(); else { titleFit(); sampleFit(); heroCut(); if (window.elePlace) window.elePlace(); } }, 150); });
 if (window.matchMedia) { const mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", () => { if (box && theme() === "auto") render(); }); }
 
 /* v1.107.0: from the lesson's settings sheet the app's own change handlers run too (a new count/speed works at once while playing) */
