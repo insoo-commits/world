@@ -1282,16 +1282,31 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
   setTimeout(()=>[e,t].forEach(x=>x&&x.classList.remove("elejump")),1020)};
  /* v1.115.0 RYU: a finger tap on the pad/phone does the same (mouse = hover, touch = tap) */
  document.addEventListener("pointerover",hop);
- /* v1.115.0 RYU: on the pad the mascot standing on the right card can be dragged left/right along that card (finger); a tap without moving = blink + hop.
+ /* v1.115.0 RYU: on the pad the mascot standing on the right card can be dragged left/right along that card (finger).
     The place is not kept: the intro is drawn fresh on every visit, so it starts at its own spot again */
- document.addEventListener("pointerdown",ev=>{if(ev.pointerType==="mouse")return;const e=ev.target;if(!(e instanceof HTMLImageElement)||!e.closest("#intro")||!IQ.test(e.getAttribute("src")||""))return;
-  const duo=e.classList.contains("elep")&&e.closest("#intro.T")&&e.parentElement.matches(".duo,.wduo")?e.parentElement:null,card=duo&&duo.lastElementChild;
-  if(!duo||!card){hop(ev);return}
+ let dragged=0;
+ document.addEventListener("pointerdown",ev=>{if(ev.pointerType==="mouse")return;const e=ev.target;if(!(e instanceof HTMLImageElement)||!e.classList.contains("elep")||!e.closest("#intro.T"))return;
+  const duo=e.parentElement.matches(".duo,.wduo")?e.parentElement:null,card=duo&&duo.lastElementChild;if(!card)return;
   ev.preventDefault();const x0=ev.clientX,r0=parseFloat(getComputedStyle(e).right)||0,max=Math.max(0,card.offsetWidth-e.offsetWidth);let moved=false;
   try{e.setPointerCapture(ev.pointerId)}catch(_){}
-  const mv=m=>{const dx=m.clientX-x0;if(!moved&&Math.abs(dx)<8)return;moved=true;e.style.right=Math.min(max,Math.max(0,r0-dx))+"px";const t=L.get(e);if(t)twin(e)};
-  const up=u=>{e.removeEventListener("pointermove",mv);e.removeEventListener("pointerup",up);e.removeEventListener("pointercancel",up);if(!moved&&u.type==="pointerup")hop(u)};
-  e.addEventListener("pointermove",mv);e.addEventListener("pointerup",up);e.addEventListener("pointercancel",up)})})();
+  const mv=m=>{const dx=m.clientX-x0;if(!moved&&Math.abs(dx)<8)return;moved=true;e.style.right=Math.min(max,Math.max(0,r0-dx))+"px";if(L.get(e))twin(e)};
+  const up=()=>{e.removeEventListener("pointermove",mv);e.removeEventListener("pointerup",up);e.removeEventListener("pointercancel",up);if(moved)dragged=Date.now()};
+  e.addEventListener("pointermove",mv);e.addEventListener("pointerup",up);e.addEventListener("pointercancel",up)});
+ /* v1.115.0 RYU 2026-12-08: a click (or a finger tap) makes the mascot say hello in the language, in a cute child's voice
+    (img/ele/hi/<code>.mp3: Edge TTS female voice pitched up ×1.26 with ffmpeg; el = male voice ×1.6, rw = Swahili voice), with a speech bubble.
+    The world screen (no language yet) says it in a different language each time */
+ const HI={lo:["ສະບາຍດີ!","싸바이디!"],th:["สวัสดีค่ะ!","싸왓디 카!"],km:["សួស្តី!","쑤어쓰다이!"],vi:["Xin chào!","씬 짜오!"],id:["Halo!","할로!"],ne:["नमस्ते!","너머스떼!"],bn:["আসসালামু আলাইকুম!","앗살라무 알라이꿈!"],mn:["Сайн уу!","샌 오!"],sw:["Jambo!","잠보!"],rw:["Muraho!","무라호!"],en:["Hello!","헬로!"],es:["¡Hola!","올라!"],el:["Γεια σου!","야 수!"]};
+ let hiA=null,hiLast="";
+ document.addEventListener("click",ev=>{const e=ev.target;if(!(e instanceof HTMLImageElement)||!e.closest("#intro")||!IQ.test(e.getAttribute("src")||""))return;
+  if(Date.now()-dragged<400)return;
+  const w=!!e.closest("#intro.w"),cs=Object.keys(HI).filter(c=>c!==hiLast);let c=!w&&window.LANG&&HI[LANG.code]?LANG.code:cs[Math.floor(Math.random()*cs.length)];hiLast=c;
+  e.classList.remove("elejump");hop({type:"click",target:e});
+  try{if(hiA)hiA.pause();hiA=new Audio("img/ele/hi/"+c+".mp3");hiA.setAttribute("playsinline","");const p=hiA.play();if(p&&p.catch)p.catch(()=>{})}catch(_){}
+  let par=e.parentElement;while(par&&par.id!=="intro"){const ps=getComputedStyle(par);if(ps.display!=="contents"&&ps.position!=="static")break;par=par.parentElement}
+  if(!par)return;document.querySelectorAll("#intro .elehi").forEach(b=>b.remove());
+  const b=document.createElement("div");b.className="elehi";b.setAttribute("aria-hidden","true");b.innerHTML=`<b lang="${c}">${HI[c][0]}</b><small>${HI[c][1]}</small>`;par.appendChild(b);
+  const a=e.getBoundingClientRect(),q=par.getBoundingClientRect();const z=q.width/par.offsetWidth||1;/* PC pages use CSS zoom: rects are zoomed, left/top are not */b.style.left=((a.left-q.left+a.width/2)/z-par.clientLeft+par.scrollLeft)+"px";b.style.top=((a.top-q.top)/z-par.clientTop+par.scrollTop)+"px";
+  setTimeout(()=>{b.classList.add("out");setTimeout(()=>b.remove(),300)},1900)})})();
 function track(id){if(!id||!B[id])return;/* v4.13: 도움말·라오스 같은 읽을거리도 통계에는 보냄 (phasaKAO처럼), 내 진도에는 넣지 않음 */if(B[id].info){ST.lesson(id);return}ST.lesson(id,rec)}
 /* v4.51: 10초 넘게 본 묶음만 내 학습 기록에 (ST.lesson이 부름) */
 function rec(id){const t=today();if(!SEEN[id]){SEEN[id]=t.d;store.set(LK+"seen",SEEN)}
