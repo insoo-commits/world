@@ -270,7 +270,7 @@ html[data-fz="3"] #view .entry>.entry-head .ehs>*{line-height:1.3!important}
 html[data-fz="3"] #view .entry>.entry-head{padding-top:6px!important;padding-bottom:7px!important}
 html[data-fz="3"] #view .line.cl>.nt.chips{row-gap:2px!important}
 html[data-fz="3"] #view .line.cl>.nt.chips .ni{line-height:1.3!important}
-</style><link rel="stylesheet" href="intro.css?v=1.107.10"><script>document.documentElement.classList.add("pre")</script><script>/* RYU 2026-11-28: the intro opens after the pack and app.js load; until then show only its colour (no flash of the app page underneath). intro.js removes introwait. */(function(){try{var st=sessionStorage.getItem("pl-intro"),d=document.documentElement;if(st==="open"||(location.hash.length<=1&&st!=="closed")){d.classList.add("introwait");/* RYU 2026-12-01: after a language change the wait screen (langs.js waitHTML) in its own background, light or dark */var wb=sessionStorage.getItem("sw-fade")&&sessionStorage.getItem("sw-wbg");if(wb)d.classList.add("swwait");d.style.setProperty("--introwait",wb||(localStorage.getItem("speakworld-lang")?(localStorage.getItem("speakworld-lang-wait")||"#3A1C08"):"#0A1F33"));setTimeout(function(){d.classList.remove("introwait")},12000)}}catch(e){}})()</script><style>html.introwait,html.introwait body{background:var(--introwait,#0A1F33)!important}html.introwait body>*:not(#intro):not(#boot):not(#swlaunch){visibility:hidden!important}html.swwait #boot:not(.sww){visibility:hidden}
+</style><link rel="stylesheet" href="intro.css?v=1.107.11"><script>document.documentElement.classList.add("pre")</script><script>/* RYU 2026-11-28: the intro opens after the pack and app.js load; until then show only its colour (no flash of the app page underneath). intro.js removes introwait. */(function(){try{var st=sessionStorage.getItem("pl-intro"),d=document.documentElement;if(st==="open"||(location.hash.length<=1&&st!=="closed")){d.classList.add("introwait");/* RYU 2026-12-01: after a language change the wait screen (langs.js waitHTML) in its own background, light or dark */var wb=sessionStorage.getItem("sw-fade")&&sessionStorage.getItem("sw-wbg");if(wb)d.classList.add("swwait");d.style.setProperty("--introwait",wb||(localStorage.getItem("speakworld-lang")?(localStorage.getItem("speakworld-lang-wait")||"#3A1C08"):"#0A1F33"));setTimeout(function(){d.classList.remove("introwait")},12000)}}catch(e){}})()</script><style>html.introwait,html.introwait body{background:var(--introwait,#0A1F33)!important}html.introwait body>*:not(#intro):not(#boot):not(#swlaunch){visibility:hidden!important}html.swwait #boot:not(.sww){visibility:hidden}
 /* RYU 2026-12-01: the language-change wait screen (langs.js waitHTML; #boot after the restart, a cover on the old page before it) */
 .sww{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;color:#fff;font:500 15px "IBM Plex Sans KR",-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
   background:radial-gradient(60% 45% at 50% 40%,color-mix(in srgb,var(--wc) 75%,transparent),transparent 72%),radial-gradient(55% 35% at 90% 100%,color-mix(in srgb,var(--wc) 50%,transparent),transparent 70%),radial-gradient(45% 30% at 0% 0%,color-mix(in srgb,var(--wc) 40%,transparent),transparent 70%),var(--wd)}
@@ -2640,7 +2640,7 @@ html body #app#app#app#app>header::before{content:""!important;display:block!imp
  background:url(img/hero/earth.svg) 53% 100%/auto 95% no-repeat!important;opacity:.8!important;filter:none!important;z-index:-1!important;transform:none!important;border-radius:0!important;
  -webkit-mask:linear-gradient(to bottom,transparent 0,transparent 58px,#000 90px)!important;mask:linear-gradient(to bottom,transparent 0,transparent 58px,#000 90px)!important}
 html body #app#app#app#app>header>svg,#app header .brand,#app header .stats,#app header .elehd,#app header .hflag{display:none!important}
-#app header .pband{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -16px 20px;padding:calc(9px + env(safe-area-inset-top,0px)) 16px 9px;border-bottom:1px solid rgba(255,255,255,.14);color:#fff;position:relative;z-index:1}
+#app header .pband{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -16px 20px;padding:calc(19px + env(safe-area-inset-top,0px)) 16px 9px;border-bottom:1px solid rgba(255,255,255,.14);color:#fff;position:relative;z-index:1}
 #app header .pband .pbr{display:flex;align-items:center;gap:10px;min-width:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #app header .pband .pbr img{width:38px;height:38px;border-radius:9px;box-shadow:0 0 0 1.5px rgba(255,255,255,.85),0 2px 6px rgba(0,0,0,.25);flex:0 0 auto}
 #app header .pband .pbr span{display:grid;min-width:0}
@@ -2676,7 +2676,7 @@ html body #dock .dkbar>.dkpa{min-width:104px!important}
 #dock .dkpair .dkch{--dkpb:#fff;background:#fff;border:1px solid color-mix(in srgb,var(--accent) 45%,#fff);color:var(--accent)}
 /* 찾기 · 번역 */
 html body #app#app#app#app>header>label.search{display:none!important}
-html body #app#app#app#app>header{padding-bottom:40px!important}
+html body #app#app#app#app>header{padding-bottom:56px!important}
 html body #app#app#app#app>header .pband{margin-bottom:0!important}
 #sqhost{display:none;padding:18px 16px 4px}
 html.sqon #sqhost{display:block}
@@ -2750,7 +2750,7 @@ html body #app#app .lh #band .bintro>.tiptog.tipfl>i::after{content:"▾";font-s
 html body #app#app .lh #band.tipopen .bintro>.tiptog.tipfl>i::after{transform:rotate(180deg)}
 html body #app#app#app .lh #band .brow.bh .bh-pick{margin-top:3px!important;height:30px!important;padding-top:0!important;padding-bottom:0!important;box-sizing:border-box}
 html body #app#app#app .lh #band .bh-tt.one{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:baseline;gap:8px;white-space:nowrap}
-html body #app#app#app .lh #band .bh-tt.one>.lo{margin:0 0 0 2px!important;padding:0!important}
+html body #app#app#app .lh #band .bh-tt.one>*{white-space:nowrap!important;flex:0 0 auto!important}html body #app#app#app .lh #band .bh-tt.one>.lo{margin:0 0 0 2px!important;padding:0!important}
 html body #app#app .lh #band:not(.tipopen) .bandrow{padding-bottom:0!important}
 /* v1.107.9 RYU: the 묶음 list stands out like the ⚙ sheet */
 html body .ddbg:has(+.ddl.ddr){background:rgba(0,0,0,.42)!important}
@@ -2826,7 +2826,7 @@ var iv=setInterval(function(){var n=Date.now()-t0;if(n>=1200&&!R.classList.conta
     <div class="body" id="view"></div>
   </section>
   <div class="player" id="player" hidden><span class="t" id="pt"></span><button id="ppause" aria-label="일시정지"><span class="pm">❙❙</span><span class="bt"> 일시정지</span></button><button id="pstop" class="pcancel" aria-label="취소"><span class="pm">■</span><span class="bt"> 취소</span></button></div>
-  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-08 v1.107.10 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
+  <div class="fbox"><p class="note foot"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 학습 기록은 이 기기에만 저장돼요. 앱을 더 좋게 만들려고 이름·이메일 없이 익명 사용 횟수만 보내요.</p><p class="voice" id="voiceNote"></p><div class="ver">2026-12-08 v1.107.11 · Claude AI로 제작 · <span class="cl" aria-hidden="true">©</span> Copyleft</div></div>
 </div>
 
 
