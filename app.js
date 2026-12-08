@@ -2181,10 +2181,16 @@ var THRD = (function(){
   host.innerHTML='<h2 class="sqh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>찾기 · 번역</h2><p class="sqp">배운 단어와 문장을 찾고, 없는 말은 아래에서 번역해요.</p><div class="sqbox"></div><div class="sqdiv">앱에 없는 말은 번역</div>';
   sheet.prepend(host);const box=host.querySelector(".sqbox");
   const place=()=>{if(PH.matches){if(lab.parentNode!==box)box.appendChild(lab)}else if(lab.parentNode!==hd)hd.insertBefore(lab,nx&&nx.parentNode===hd?nx:null)};
-  const sync=()=>{place();R.classList.toggle("sqon",PH.matches&&(R.classList.contains("xlon")||!!(S.q&&S.q.trim())))};
+  let comp=false,ct=0;const q0=document.getElementById("q");
+  const sync=()=>{place();R.classList.toggle("sqon",PH.matches&&(R.classList.contains("xlon")||!!(S.q&&S.q.trim())||comp||document.activeElement===document.getElementById("q")))};
   {const _r=render;render=function(){_r();try{sync()}catch(e){}}}
   try{PH.addEventListener("change",sync)}catch(e){}
-  document.addEventListener("input",e=>{if(e.target&&e.target.id==="q"&&PH.matches&&!e.target.value.trim()&&window.XLATE)setTimeout(()=>{if(!S.q.trim())XLATE.open()},0)});
+  /* v1.107.8 (RYU: Korean typing kicked out of the box): while a Hangul syllable is being composed the phone keyboard can send an input with an
+     empty box for a moment (ㄱ → 가 replaces the letter), and going back to 찾기 · 번역 then wiped what was typed. Only go back when the box is
+     still empty after the composition is over and a short wait. */
+  if(q0){q0.addEventListener("compositionstart",()=>{comp=true});q0.addEventListener("compositionend",()=>{comp=false})}
+  document.addEventListener("input",e=>{if(!(e.target&&e.target.id==="q"&&PH.matches&&window.XLATE))return;clearTimeout(ct);if(e.isComposing||comp||e.target.value.trim())return;
+    ct=setTimeout(()=>{const q=document.getElementById("q");if(!comp&&q&&!q.value.trim()&&!S.q.trim())XLATE.open()},400)});
   document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#sqhost .xl-hbtn");if(!b)return;const t=$("#q").value.trim();if(!t)return;
     setTimeout(()=>{const i=document.querySelector("#view .xl .xl-in");if(i){i.value=t;i.dispatchEvent(new Event("input",{bubbles:true}))}},60)},true);
   sync()})();
