@@ -76,13 +76,13 @@ const W = {title:"바로 쓰는 현지어", sub:"여행·해외봉사 가기 전
 let WORLD = !!(window.SWL && window.SWL.picked === false);
 /* 소개 영상 (RYU 2026-11-29): YouTube 영상 ID 하나만 적으면 첫 화면 아래쪽에 "소개 영상" 칸이 생겨요. 주소 전체를 붙여도 돼요.
    예: "AbCdEfGhIjK" 또는 "https://youtu.be/AbCdEfGhIjK". 비워 두면 칸이 안 보여요. */
-const INTRO_VIDEO = "zI0Ei-gYxDg";
+const INTRO_VIDEO = "Lbe_MiQBoq8";   /* v1.110.0 RYU 2026-12-08: v2 remake (3:52, no language count, files /mnt/project-files/speakworld/intro-video-v2/) */
 const VID = (m => m ? m[1] : "")(/(?:^|v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})(?:[?&#]|$)/.exec(INTRO_VIDEO.trim()));
 /* v1.28.0 (RYU 2026-12-02, like JeyCampus): the video is its own section near the page bottom, after the menus and before the
    install box. A picture with a play button until it is tapped; then the YouTube player takes its place right there */
 /* v1.86.0 RYU 2026-12-05: on PC (landscape) the video is on the left and the photos stand in a column on its right (side = their html) */
-function video(cls, side){ const yt = `<button type="button" class="ytv" data-yt="${VID}" aria-label="소개 영상 재생"><img src="img/intro-video.webp" alt="SpeakWorld 소개 영상" width="960" height="540" loading="lazy"><span class="ytplay" aria-hidden="true"></span><span class="ytlen">3:20 · 한국어</span></button>`;
-  return VID ? `<div class="${cls || "sec"} vsec"><div class="sh"><div><h2>소개 영상 <span class="kosub">SpeakWorld 둘러보기 · 3:20</span></h2></div></div>${side ? `<div class="vrow">${yt}${side}</div>` : yt}</div>` : (side || ""); }
+function video(cls, side){ const yt = `<button type="button" class="ytv" data-yt="${VID}" aria-label="소개 영상 재생"><img src="img/intro-video.webp?v=2" alt="SpeakWorld 소개 영상" width="960" height="540" loading="lazy"><span class="ytplay" aria-hidden="true"></span><span class="ytlen">3:52 · 한국어</span></button>`;
+  return VID ? `<div class="${cls || "sec"} vsec"><div class="sh"><div><h2>소개 영상 <span class="kosub">SpeakWorld 둘러보기 · 3:52</span></h2></div></div>${side ? `<div class="vrow">${yt}${side}</div>` : yt}</div>` : (side || ""); }
 /* 제안·신청하기 (v1.4.0, RYU 2026-11-30): a public board (board.js, loaded on the first tap; posts in the SpeakWorld sheet, tab 제안) */
 const BOARD_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>';
 function heroBtns(){ return `<div class="hbtns"><button type="button" class="vbtn sbtn" data-act="board"><span class="vp">${BOARD_ICON}</span>제안·신청하기</button></div>`; }
