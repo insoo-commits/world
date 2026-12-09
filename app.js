@@ -2360,12 +2360,14 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  const flash=t=>{clearTimeout(okT);pset("ok","✓",'<b>“'+t+'”</b>');okT=setTimeout(idle,1600)};
  pill.addEventListener("click",e=>{if(e.target.closest(".vcoff")){setOn(false);return}const h=document.getElementById("vchelp");if(h){h.remove();return}
   const d=document.createElement("div");d.id="vchelp";d.innerHTML='<div class="h">'+MIC+'이렇게 말하세요 <span class="vctag">시험판</span></div>'+
-   [["말!랑!아!","또박또박 끊어서 먼저 불러요. 멈추고 대답한 뒤 기다려요"],["다음","다음 문장"],["이전","앞 문장"],["다시","지금 문장 한 번 더"],["멈춰","멈추기 (그만·정지)"],["시작","지금 화면에 보이는 곳부터 재생"],["계속","멈춘 곳부터 이어서"],["다음 묶음","다음 묶음으로"],["이전 묶음","앞 묶음으로"]].map(a=>'<div class="r"><b>“'+a[0]+'”</b><span>'+a[1]+'</span></div>').join("")+
+   [["말!랑!아!","또박또박 끊어서 먼저 불러요. 멈추고 대답한 뒤 기다려요"],["다음","다음 문장"],["이전","앞 문장"],["다시","지금 문장 한 번 더"],["멈춰","멈추기 (그만·정지)"],["시작","지금 화면에 보이는 곳부터 재생"],["계속","멈춘 곳부터 이어서"],["처음","이 묶음 첫 문장부터"],["건너","다음 묶음으로"],["돌아","앞 묶음으로"]].map(a=>'<div class="r"><b>“'+a[0]+'”</b><span>'+a[1]+'</span></div>').join("")+
    '<p>“말!랑!아! 다음”처럼 한 번에 말해도 돼요. 🎧 이어폰을 끼면 더 잘 알아들어요.</p>'+(HEARD.length?'<p class="hd">최근에 들린 말: '+HEARD.map(x=>'“'+x.replace(/[<&]/g,"")+'”').join(" · ")+'</p>':'');d.addEventListener("click",()=>d.remove());document.body.appendChild(d)});
  /* commands */
- const CMD=[["nb",/^(다음묶음|다음과|다음단원|다음레슨)$/],["pb",/^(이전묶음|앞묶음|전묶음|이전과|이전단원)$/],["next",/^(다음|다음거|다음문장|넘겨|넘어가|next)$/],["prev",/^(이전|이전거|이전문장|앞에|앞으로|뒤로|전)$/],
+ /* v1.117.8 RYU 2026-12-09: 다음 묶음 / 이전 묶음 → 건너 / 돌아 (two syllables of their own: "다음 묶음" ran 다음 at once, as words act while still
+    being said); 처음 = the first sentence of this 묶음, the way of listening kept (like 시작) */
+ const CMD=[["nb",/^(건너|건너가|건너뛰어|건너뛰기|건너요)$/],["pb",/^(돌아|돌아가|돌아가기|돌아와)$/],["first",/^(처음|처음부터|맨처음|첨)$/],["next",/^(다음|다음거|다음문장|넘겨|넘어가|next)$/],["prev",/^(이전|이전거|이전문장|앞에|앞으로|뒤로|전)$/],
   ["again",/^(다시|다시해|한번더|또|다시듣기|반복)$/],["stop",/^(멈춰|멈춤|그만|정지|스톱|stop|잠깐|잠깐만)$/],["start",/^(시작|시작해|여기부터|여기서부터)$/],["go",/^(계속|재생|플레이|play|계속해)$/]];
- const LAB={nb:"다음 묶음",pb:"이전 묶음",next:"다음",prev:"이전",again:"다시",stop:"멈춰",go:"계속",start:"시작"};
+ const LAB={nb:"건너",pb:"돌아",first:"처음",next:"다음",prev:"이전",again:"다시",stop:"멈춰",go:"계속",start:"시작"};
  /* v1.117.5 RYU 2026-12-09 ("PC에서 소음 없이 해도 들을 때도 있고 못 들을 때도 있네"): the name is found more loosely. The recogniser often writes
     a short unusual name a little wrong (마랑아, 발랑아, 말란 아, 말랑해 …), so the words are compared sound by sound (자모): any two syllables in a
     row that differ from 말·랑 in at most one sound count (two when a calling ending 아/야/이 follows); every alternative the recogniser offers is
@@ -2397,9 +2399,9 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   /* v1.117.2 RYU: "시작" = play the bundle from the word / sentence now at the top of the screen (not from its first line) */
   /* v1.117.3 RYU: 시작 keeps the way the user was listening: after a one-line repeat (or before anything played) = like tapping the line now on top
      of the screen (반복 setting, ∞ = endless); after 묶음 재생 = 묶음 from there; after 연속 재생 = 연속 from there */
-  else if(k==="start"){const md=P.active?(P.single?"one":P.chain?"chain":"bundle"):lastMd;if(P.active)stopPlay();let its=[];try{its=bundleItems(curBun())}catch(e){}
+  else if(k==="start"||k==="first"){const md=P.active?(P.single?"one":P.chain?"chain":"bundle"):lastMd;if(P.active)stopPlay();let its=[];try{its=bundleItems(curBun())}catch(e){}
    if(!its.length){const b=pbtn();if(b)b.click()}else{const st=document.getElementById("stick"),T=st&&!st.hidden?Math.max(0,st.getBoundingClientRect().bottom):0;
-    const R=it=>{const el=it.id&&document.getElementById(it.id);return el&&el.offsetParent?el.getBoundingClientRect():null};/* the first one that starts on screen; else one cut at the top */let j=its.findIndex(it=>{const r=R(it);return r&&r.top>=T-8&&r.top<innerHeight*.75});if(j<0)j=its.findIndex(it=>{const r=R(it);return r&&r.bottom>T+24&&r.top<innerHeight*.75});
+    const R=it=>{const el=it.id&&document.getElementById(it.id);return el&&el.offsetParent?el.getBoundingClientRect():null};/* the first one that starts on screen; else one cut at the top */let j=its.findIndex(it=>{const r=R(it);return r&&r.top>=T-8&&r.top<innerHeight*.75});if(j<0)j=its.findIndex(it=>{const r=R(it);return r&&r.bottom>T+24&&r.top<innerHeight*.75});if(k==="first")j=0;
     if(md==="one"){const it=its[Math.max(0,j)],el=it&&it.id&&document.getElementById(it.id);if(el&&el.classList.contains("entry-head")){const ab=el.querySelector("[data-sayall]");if(ab){tapHead(el,ab)}else play([it],true)}else{const sb=el&&el.querySelector("[data-say]");if(sb)sb.click();else if(it)play([it],true)}}
     else play(its.slice(Math.max(0,j)),true,2,md==="chain")}}
   else if(k==="nb"||k==="pb"){const was=P.active;key(k==="nb"?".":",");if(was)setTimeout(()=>{const b=pbtn();if(b)b.click()},700)}
@@ -2415,18 +2417,18 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   if(!mas){wasPlay=P.active&&!P.paused&&P.hold==null}if(P.active&&!P.paused)setPaused(true);
   if(!mas){mas=document.createElement("div");mas.id="vcmas";mas.innerHTML='<div class="bb"></div><img src="img/ele/main.webp" alt="">';document.body.appendChild(mas)}
   const im=mas.querySelector("img");im.classList.remove("elejump");void im.offsetWidth;im.classList.add("elejump");
-  if(cmd){mas.querySelector(".bb").textContent="네!";setTimeout(()=>{if(P.active&&P.paused&&wasPlay&&cmd!=="stop"&&cmd!=="next"&&cmd!=="prev"&&cmd!=="again"&&cmd!=="start"&&cmd!=="go")setPaused(false);run(cmd);setTimeout(masOff,900)},250);return}
+  if(cmd){mas.querySelector(".bb").textContent="네!";setTimeout(()=>{if(P.active&&P.paused&&wasPlay&&cmd!=="stop"&&cmd!=="next"&&cmd!=="prev"&&cmd!=="again"&&cmd!=="start"&&cmd!=="first"&&cmd!=="go")setPaused(false);run(cmd);setTimeout(masOff,900)},250);return}
   H.classList.add("vcwait");const c=ANS.filter(x=>x[0]!==ansLast);const a=c[Math.floor(Math.random()*c.length)];ansLast=a[0];mas.querySelector(".bb").textContent=a[0];say(a);
   pill.className="wait"+(live?" live":"");pill.innerHTML='<span class="vci">'+MIC+'</span><span class="vct"><b>말씀하세요</b><small>다음 · 이전 · 다시 · 멈춰 · 시작</small></span><button type="button" class="vcoff">끄기</button>';
   waitT=setTimeout(()=>{waitT=0;masOff();idle();if(wasPlay&&P.active&&P.paused)setPaused(false)},8000)}
  function heard(t){if(!t)return;
   const we=wk(t);if(we>=0){wake(find(t.slice(we),true));return}
-  if(waitT){const k=find(t,true);if(!k)return;clearTimeout(waitT);waitT=0;/* after 말랑아: 계속/다음… go on from the paused place */if(k!=="stop"&&wasPlay&&P.active&&P.paused&&k!=="next"&&k!=="prev"&&k!=="again"&&k!=="start"&&k!=="go")setPaused(false);run(k);setTimeout(masOff,700);return}
+  if(waitT){const k=find(t,true);if(!k)return;clearTimeout(waitT);waitT=0;/* after 말랑아: 계속/다음… go on from the paused place */if(k!=="stop"&&wasPlay&&P.active&&P.paused&&k!=="next"&&k!=="prev"&&k!=="again"&&k!=="start"&&k!=="first"&&k!=="go")setPaused(false);run(k);setTimeout(masOff,700);return}
   const k=find(t,false);if(k)run(k)}
  /* the recogniser */
  function start(){if(!on||!SR||rec||document.hidden)return;sess++;done=new Set();const my=sess;
   try{rec=new SR();rec.lang="ko-KR";rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=5}catch(e){rec=null;return}
-  if(!noPhr&&window.SpeechRecognitionPhrase){try{rec.phrases=[new SpeechRecognitionPhrase("말랑아",5),new SpeechRecognitionPhrase("말랑",4)].concat(["다음","이전","다시","멈춰","계속","시작","다음 묶음","이전 묶음"].map(x=>new SpeechRecognitionPhrase(x,2)))}catch(e){}}
+  if(!noPhr&&window.SpeechRecognitionPhrase){try{rec.phrases=[new SpeechRecognitionPhrase("말랑아",5),new SpeechRecognitionPhrase("말랑",4)].concat(["다음","이전","다시","멈춰","계속","시작","처음","건너","돌아"].map(x=>new SpeechRecognitionPhrase(x,2)))}catch(e){}}
   rec.onstart=()=>{live=true;recT=resT=Date.now();pill.classList.add("live")};
   /* v1.117.1 RYU 2026-12-09 (iPhone: answers came late): act on the words while they are still being said, not after the final result
      (iPhone gives the final result 1–2 s after the voice stops). The name acts at once; a command alone acts once it has stayed the
