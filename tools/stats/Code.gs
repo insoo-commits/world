@@ -21,6 +21,7 @@
  *   The password is never stored: only a salted SHA-256 hash ("비밀번호(암호)"), so nobody can read it back.
  * v1.121.0 (RYU 2026-12-09): GET ?mytime=1 = one device's own past study time for the PC side panel (see myTime_).
  * v1.122.0 (RYU 2026-12-09): 기기 연결 — sheet "sync" (made by itself), GET ?sync=1 / POST {sync} (see syncGet_ / syncPut_).
+ * v1.125.2 (RYU 2026-12-10): 나의 순위 starts with everyone's past study time from "events" (rankSeed_, once).
  * v1.125.0 (RYU 2026-12-10, 시안 A): 나의 순위 — sheet "rank" (made by itself), GET ?rank=1 (see rank_).
  * After changing this file: Deploy > Manage deployments > edit (pencil) > Version: New version > Deploy (the URL stays the same).
  */
@@ -188,6 +189,45 @@ function rkPut_(row, o, kc, key, sec) {
   if (o && ok > key) { row[kc] = "'" + ok; row[kc + 1] = Number(o[kc + 1]) || 0; }
   else { row[kc] = "'" + key; row[kc + 1] = o && ok === key ? Math.max(sec, Number(o[kc + 1]) || 0) : sec; }
 }
+/* v1.125.2 (RYU 2026-12-10 "기존에 접속한 기록을 가져올 수는 없니?"): once, on the first ranking request, every device's past study time
+   is worked out from "events" (same rule as myTime_: sittings = events under 10 min apart + 2 min) and written into "rank".
+   Devices linked by a record code (sheet "sync") become one learner under that code. A learner who already has a row keeps the bigger total
+   and their own today / week numbers. To run it again: delete the script property rankSeed (Project Settings > Script properties). */
+function rankSeed_(sh) {
+  var ev = sheet_(EVENTS), n = ev.getLastRow(), by = {}, now = Date.now();
+  var code = {}, sy = sheet_(SYNC), sn = sy.getLastRow();
+  if (sn >= 2) sy.getRange(2, 1, sn - 1, 3).getValues().forEach(function (r) { var c = syCode_(r[0]); if (c) code[String(r[1])] = c; });
+  if (n >= 2) ev.getRange(2, 1, n - 1, HEAD.length).getValues().forEach(function (r) {
+    var id = String(r[2]), tl = String(r[12]);
+    if (!id || !/^[a-z]{2,3}$/.test(tl) || r[3] === 'tr') return;
+    var m = /^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d):(\d\d)([+-])(\d\d):(\d\d)$/.exec(String(r[1])), t;
+    if (m) t = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]) - (m[7] === '-' ? -1 : 1) * (+m[8] * 60 + +m[9]) * 60000;
+    else t = (r[0] instanceof Date ? r[0] : new Date(r[0])).getTime();
+    if (isNaN(t) || t > now) return;
+    (by[id + '|' + tl] || (by[id + '|' + tl] = [])).push([t, m ? m[1] + '-' + m[2] + '-' + m[3] : '']);
+  });
+  var today = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd'), td = new Date(today + 'T12:00:00Z'), mon = new Date(td.getTime() - ((td.getUTCDay() + 6) % 7) * 86400000),
+    wk = Utilities.formatDate(mon, 'UTC', 'yyyy-MM-dd'), L = {};
+  Object.keys(by).forEach(function (key) {
+    var id = key.split('|')[0], tl = key.split('|')[1], ts = by[key].sort(function (a, b) { return a[0] - b[0]; });
+    var GAP = 10 * 60000, TAIL = 2 * 60000, sec = 0, d = {}, s0 = null, prev = null, day0 = '';
+    var close = function () { if (s0 === null) return; var add = Math.round((Math.min(prev + TAIL, now) - s0) / 1000); sec += add; d[day0] = (d[day0] || 0) + add; };
+    ts.forEach(function (x) { if (s0 === null || x[0] - prev > GAP) { close(); s0 = x[0]; day0 = x[1] || Utilities.formatDate(new Date(x[0]), 'Asia/Seoul', 'yyyy-MM-dd'); } prev = x[0]; });
+    close();
+    if (sec < 60) return;
+    var k = (code[id] || id) + '|' + tl, o = L[k] || (L[k] = {k: code[id] || id, tl: tl, t: 0, ds: 0, ws: 0, id: id});
+    o.t += sec; o.ds += d[today] || 0; for (var dd in d) if (dd >= wk && dd <= today) o.ws += d[dd];
+  });
+  var sn2 = sh.getLastRow(), rows = sn2 >= 2 ? sh.getRange(2, 1, sn2 - 1, RKHEAD.length).getValues() : [], at = {};
+  rows.forEach(function (r, i) { at[String(r[0]) + '|' + String(r[1])] = i; });
+  var add = [];
+  Object.keys(L).forEach(function (k) {
+    var o = L[k];
+    if (at[k] != null) { var r = rows[at[k]]; if (o.t > (Number(r[6]) || 0)) sh.getRange(at[k] + 2, 7).setValue(o.t); return; }
+    add.push([o.k, o.tl, "'" + today, Math.min(o.ds, 86400), "'" + wk, Math.min(o.ws, 7 * 86400), o.t, new Date(), o.id]);
+  });
+  if (add.length) sh.getRange(sh.getLastRow() + 1, 1, add.length, RKHEAD.length).setValues(add);
+}
 function rank_(p) {
   var re = /^\d{4}-\d\d-\d\d$/, tl = /^[a-z]{2,3}$/.test(p.tl || '') ? p.tl : '', k = syCode_(p.k) || clean_(p.k, 40), id = clean_(p.id, 40),
     dk = re.test(p.dk || '') ? p.dk : '', wk = re.test(p.wk || '') ? p.wk : '';
@@ -195,8 +235,9 @@ function rank_(p) {
   var sec = function (v, max) { return Math.max(0, Math.min(max, Math.round(Number(v) || 0))); };
   var ds = sec(p.ds, 86400), ws = sec(p.ws, 7 * 86400), t = sec(p.t, 20000 * 3600);
   var sh = rkSheet_(), lock = LockService.getScriptLock(), rows;
-  lock.waitLock(20000);
+  lock.waitLock(25000);
   try {
+    if (PropertiesService.getScriptProperties().getProperty('rankSeed') !== '1') { rankSeed_(sh); PropertiesService.getScriptProperties().setProperty('rankSeed', '1'); }
     var n = sh.getLastRow(); rows = n >= 2 ? sh.getRange(2, 1, n - 1, RKHEAD.length).getValues() : [];
     var mine = -1, drop = [];
     rows.forEach(function (r, i) { if (String(r[1]) !== tl) return; if (String(r[0]) === k) mine = i; else if (id && k !== id && String(r[0]) === id) drop.push(i); });
