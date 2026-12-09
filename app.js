@@ -2596,7 +2596,26 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  let SS=store.get(SK,{});
  function stamp(){const n=Date.now();let ch=0;for(const k in STAR)if(!(SS[k]>0)){SS[k]=n;ch=1}for(const k in SS)if(SS[k]>0&&!STAR[k]){SS[k]=-n;ch=1}
   const ks=Object.keys(SS).filter(k=>SS[k]<0);if(ks.length>1500){ks.sort((a,b)=>SS[b]-SS[a]).slice(1500).forEach(k=>delete SS[k]);ch=1}if(ch)store.set(SK,SS)}
- function mine(){stamp();const r=window.SIDEP?SIDEP.rec():{t:0,d:{},n:0};return {v:1,seen:SEEN,days:DAYS,done:DONE,star:SS,t:Math.round(r.t||0),td:r.d||{},n:r.n||0,r:(r.r||[]).slice(-1200)}}
+ /* v1.124.0 (RYU 2026-12-10 "진도나 설정 상황을 같이 맞출 수 있니?", 시안 A): the bundle being studied and the shared settings
+    (반복 · 배속 · 한국어 음성 · 단어 띄우기; screen, text size and volume stay per device) go with the record; the newest wins.
+    PS = {b: bundle, at: when this device moved to it}; SET = {rep, rate, ko, ws, at}. Another device's newer bundle is opened by itself,
+    but only on the first sync after the app opens or comes back on screen, and never while a sentence plays. */
+ const setNow=()=>({rep:REP,rate:RATE,ko:!!SAYKO,ws:!!store.get(LK+"ws",false)}),sj=o=>JSON.stringify([o.rep,o.rate,o.ko,o.ws]);
+ let SET=store.get(LK+"syset",null);if(!SET||!SET.at)SET=Object.assign(setNow(),{at:0});let setK=sj(setNow());
+ let PS=store.get(LK+"sypos",null);if(!PS||!PS.b)PS={b:curBun(),at:0};let lastB=curBun(),fresh=1;
+ setInterval(()=>{const k=sj(setNow());if(k!==setK){setK=k;SET=Object.assign(setNow(),{at:Date.now()});store.set(LK+"syset",SET)}
+  let b;try{b=curBun()}catch(e){return}if(b!==lastB){lastB=b;PS={b,at:Date.now()};store.set(LK+"sypos",PS)}},1500);
+ function applySet(x){const sel=(id,v)=>{const e=document.getElementById(id);if(e&&String(e.value)!==String(v)){e.value=String(v);e.dispatchEvent(new Event("change",{bubbles:true}))}};
+  if([0,1,2,3,4,5].includes(+x.rep))sel("repSel",+x.rep);if(+x.rate>=.7&&+x.rate<=2)sel("rateSel",+x.rate);if(typeof x.ko==="boolean"&&x.ko!==!!SAYKO)setSayKo(x.ko);
+  const w=document.getElementById("wsChk"),wl=document.getElementById("wsLbl");if(typeof x.ws==="boolean"&&w&&wl&&!wl.hidden&&x.ws!==!!store.get(LK+"ws",false))w.click();
+  SET=Object.assign(setNow(),{at:x.at});setK=sj(setNow());store.set(LK+"syset",SET)}
+ function follow(recs,devs){let best=null;(recs||[]).forEach(x=>{if(!x||x.id===G.id||!x.d)return;const p=x.d.pos,st=x.d.set;
+   if(st&&+st.at>SET.at)applySet(st);if(p&&B[p.b]&&+p.at>PS.at&&(!best||+p.at>+best.p.at))best={p,id:x.id}});
+  const go=fresh;fresh=0;if(!best||!go||best.p.b===curBun()||(P.active&&!P.paused))return;
+  PS={b:best.p.b,at:+best.p.at};lastB=best.p.b;store.set(LK+"sypos",PS);if(P.active)stopPlay();goto(best.p.b);
+  const d=(devs||[]).find(v=>v.id===best.id);tip((d?dname(d.dev,d.os):"다른 기기")+"에서 보던 묶음으로 왔어요")}
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)fresh=1});
+ function mine(){stamp();const r=window.SIDEP?SIDEP.rec():{t:0,d:{},n:0};return {v:1,seen:SEEN,days:DAYS,done:DONE,star:SS,t:Math.round(r.t||0),td:r.d||{},n:r.n||0,r:(r.r||[]).slice(-1200),pos:PS,set:SET}}
  /* join other devices' rows (same language) into this one; O = their own time / days / visits */
  function join(recs){let ch=0,sc=0;const O={t:0,n:0,d:{}},dd=new Set(DAYS);
   (recs||[]).forEach(x=>{if(!x||x.id===G.id||!x.d)return;const d=x.d;
@@ -2625,7 +2644,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  function sync(){if(cur)return cur.then(()=>sync());if(!okCode(G.code)||!navigator.onLine)return Promise.resolve();
   return cur=get(G.code).then(o=>{/* v1.123.3: this device was taken off the list on another device (빼기) → stop syncing here (its record stays) */
    if(G.ok&&!(o.devs||[]).some(d=>d.id===G.id)){G=Object.assign(gget(),{code:"",devs:[],at:0,ok:0});gput(G);store.set(OK,null);store.set(LK+"syov",{});if(window.SIDEP)SIDEP.others(null);if(box)draw();return}
-   join(o.recs);const dv=(o.devs||[]).filter(d=>d.id!==G.id).concat([{id:G.id,dev:M.dev,os:M.os,at:Date.now()}]);G=Object.assign(gget(),{devs:dv,at:Date.now()});gput(G);return push()}).then(r=>{if(r&&!G.ok){G=Object.assign(gget(),{ok:1});gput(G)}}).catch(()=>{}).then(()=>{cur=null;redraw()})}
+   join(o.recs);try{follow(o.recs,o.devs)}catch(e){}const dv=(o.devs||[]).filter(d=>d.id!==G.id).concat([{id:G.id,dev:M.dev,os:M.os,at:Date.now()}]);G=Object.assign(gget(),{devs:dv,at:Date.now()});gput(G);return push()}).then(r=>{if(r&&!G.ok){G=Object.assign(gget(),{ok:1});gput(G)}}).catch(()=>{}).then(()=>{cur=null;redraw()})}
  if(okCode(G.code)){const o=store.get(OK,null);if(o&&window.SIDEP)SIDEP.others(o);setTimeout(sync,7000)}
  setInterval(()=>{if(!document.hidden)sync()},EVERY);
  document.addEventListener("visibilitychange",()=>{if(document.hidden)push(true);else if(okCode(G.code)&&Date.now()-(G.at||0)>60e3)sync()});
