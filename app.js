@@ -2399,7 +2399,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   /* v1.117.2 RYU: "시작" = play the bundle from the word / sentence now at the top of the screen (not from its first line) */
   /* v1.117.3 RYU: 시작 keeps the way the user was listening: after a one-line repeat (or before anything played) = like tapping the line now on top
      of the screen (반복 setting, ∞ = endless); after 묶음 재생 = 묶음 from there; after 연속 재생 = 연속 from there */
-  else if(k==="start"||k==="first"){const md=P.active?(P.single?"one":P.chain?"chain":"bundle"):lastMd;if(P.active)stopPlay();let its=[];try{its=bundleItems(curBun())}catch(e){}
+  else if(k==="start"||k==="first"){/* v1.117.9 RYU: 처음 keeps 묶음/연속 only while one is playing; otherwise the first line alone, the 반복 count */const md=P.active?(P.single?"one":P.chain?"chain":"bundle"):k==="first"?"one":lastMd;if(P.active)stopPlay();let its=[];try{its=bundleItems(curBun())}catch(e){}
    if(!its.length){const b=pbtn();if(b)b.click()}else{const st=document.getElementById("stick"),T=st&&!st.hidden?Math.max(0,st.getBoundingClientRect().bottom):0;
     const R=it=>{const el=it.id&&document.getElementById(it.id);return el&&el.offsetParent?el.getBoundingClientRect():null};/* the first one that starts on screen; else one cut at the top */let j=its.findIndex(it=>{const r=R(it);return r&&r.top>=T-8&&r.top<innerHeight*.75});if(j<0)j=its.findIndex(it=>{const r=R(it);return r&&r.bottom>T+24&&r.top<innerHeight*.75});if(k==="first")j=0;
     if(md==="one"){const it=its[Math.max(0,j)],el=it&&it.id&&document.getElementById(it.id);if(el&&el.classList.contains("entry-head")){const ab=el.querySelector("[data-sayall]");if(ab){tapHead(el,ab)}else play([it],true)}else{const sb=el&&el.querySelector("[data-say]");if(sb)sb.click();else if(it)play([it],true)}}
@@ -2429,7 +2429,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  function start(){if(!on||!SR||rec||document.hidden)return;sess++;done=new Set();const my=sess;
   try{rec=new SR();rec.lang="ko-KR";rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=5}catch(e){rec=null;return}
   if(!noPhr&&window.SpeechRecognitionPhrase){try{rec.phrases=[new SpeechRecognitionPhrase("말랑아",5),new SpeechRecognitionPhrase("말랑",4)].concat(["다음","이전","다시","멈춰","계속","시작","처음","건너","돌아"].map(x=>new SpeechRecognitionPhrase(x,2)))}catch(e){}}
-  rec.onstart=()=>{live=true;recT=resT=Date.now();pill.classList.add("live")};
+  rec.onstart=()=>{live=true;stopAsk=0;recT=resT=Date.now();pill.classList.add("live")};
   /* v1.117.1 RYU 2026-12-09 (iPhone: answers came late): act on the words while they are still being said, not after the final result
      (iPhone gives the final result 1–2 s after the voice stops). The name acts at once; a command alone acts once it has stayed the
      same for 0.3 s (a lesson sentence that starts with 다시… grows past it and is dropped); "말랑아 다음" runs 다음 as soon as it is heard. */
@@ -2440,12 +2440,25 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
     if(waitT){const k=find(t,true);if(k){h.end=1;heard(t)}else if(r.isFinal)h.end=1;continue}
     /* v1.117.1 RYU: a command counts only after "말랑아" (the lesson's own Korean voice can no longer set one off) */if(r.isFinal)h.end=1}};
   rec.onerror=e=>{if(e.error==="phrases-not-supported"){noPhr=true;return}if(e.error==="not-allowed"||e.error==="service-not-allowed"){setOn(false);put(OK,null);alert0("마이크를 쓸 수 없어요. 브라우저 설정에서 이 사이트의 마이크를 허용해 주세요.")}};
-  rec.onend=()=>{live=false;pill.classList.remove("live");rec=null;if(!on)return;const n=Date.now();ends=ends.filter(x=>n-x<10000);ends.push(n);setTimeout(start,ends.length>6?3000:80)};
-  try{rec.start()}catch(e){rec=null}}
+  const me=rec;rec.onend=()=>{if(rec!==me)return;live=false;pill.classList.remove("live");rec=null;if(!on)return;const n=Date.now();ends=ends.filter(x=>n-x<10000);ends.push(n);setTimeout(start,ends.length>6?3000:80)};
+  recS=Date.now();try{rec.start()}catch(e){rec=null}}
  /* v1.117.5 RYU ("처음엔 잘 알아듣더니 시간이 갈수록 못 알아듣는다"): PC Chrome keeps one listening session going for minutes and writes down
     the lesson's own sound all the while, so it gets slower and less sure. A fresh session every ~25 s (only at a quiet moment: nothing heard
     for 1.2 s, not while 말랑이 waits for a command) keeps it like the first minute. */
- setInterval(()=>{if(!rec||!live||waitT||mas)return;const n=Date.now();if(n-recT>25000&&n-resT>1200){try{rec.stop()}catch(e){}}},1000);
+ /* v1.117.9 RYU 2026-12-09 ("5-07-05 끝부분까지 반복하다 보니 못 알아듣고, 껐다 켜니 다시 잘 알아들어"): while the lesson plays without a break the
+    recogniser hears speech all the time, so a "quiet moment" never came and the session was never renewed; it could also hang (no end, no
+    results) or fail to start again, and only off/on brought it back. Now a watchdog every second: renew at a quiet moment after 25 s, and in
+    any case after 40 s (not while 말랑이 waits for a command); a session that did not start in 6 s, or did not end 3 s after being asked, is
+    dropped and a new one started; nothing running while on = start one. iPhone / iPad are left alone (iOS ends each phrase itself, and every
+    restart shows the "마이크 허용됨" banner). */
+ const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);let recS=0,stopAsk=0;
+ const renew=hard=>{const r=rec;if(!r)return;if(hard){sess++;try{r.onend=null;r.abort()}catch(e){}rec=null;live=false;pill.classList.remove("live");stopAsk=0;setTimeout(start,120);return}stopAsk=Date.now();try{r.stop()}catch(e){renew(true)}};
+ setInterval(()=>{if(!on||document.hidden)return;const n=Date.now();
+  if(!rec){if(!ends.length||n-ends[ends.length-1]>3500)start();return}
+  if(!live){if(n-recS>6000)renew(true);return}
+  if(stopAsk){if(n-stopAsk>3000)renew(true);return}
+  if(IOS||waitT||mas)return;
+  if((n-recT>25000&&n-resT>1200)||n-recT>40000)renew(false)},1000);
  function stop(){sess++;if(rec){try{rec.abort()}catch(e){}rec=null}live=false}
  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start()});
  function alert0(t){const d=document.createElement("div");d.className="vcask";d.innerHTML='<div class="bg"></div><div class="bx"><div class="ic">'+MIC+'</div><p class="ld">'+t+'</p><div class="bt"><button type="button" class="yes">확인</button></div></div>';d.addEventListener("click",e=>{if(e.target.closest(".yes,.bg"))d.remove()});document.body.appendChild(d)}
