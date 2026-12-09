@@ -2608,9 +2608,10 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   if(beacon&&navigator.sendBeacon){navigator.sendBeacon(STATS_URL,new Blob([b],{type:"text/plain"}));return}
   return fetch(STATS_URL,{method:"POST",mode:"no-cors",body:b,keepalive:b.length<60000}).catch(()=>{})}
  const get=c=>fetch(STATS_URL+"?sync=1&code="+encodeURIComponent(c)+"&tl="+LANG.code,{cache:"no-store"}).then(r=>r.json()).then(o=>{if(!o||!o.ok)throw 0;return o});
- let busy=0;
- function sync(){if(busy||!okCode(G.code)||!navigator.onLine)return Promise.resolve();busy=1;
-  return get(G.code).then(o=>{join(o.recs);const dv=(o.devs||[]).filter(d=>d.id!==G.id).concat([{id:G.id,dev:M.dev,os:M.os,at:Date.now()}]);G=Object.assign(gget(),{devs:dv,at:Date.now()});gput(G);return push()}).catch(()=>{}).then(()=>{busy=0;redraw()})}
+ /* one at a time; a call while one runs waits for it and then runs again (v1.122.2: 연결하기 during the open-time sync did nothing for 3 min) */
+ let cur=null;
+ function sync(){if(cur)return cur.then(()=>sync());if(!okCode(G.code)||!navigator.onLine)return Promise.resolve();
+  return cur=get(G.code).then(o=>{join(o.recs);const dv=(o.devs||[]).filter(d=>d.id!==G.id).concat([{id:G.id,dev:M.dev,os:M.os,at:Date.now()}]);G=Object.assign(gget(),{devs:dv,at:Date.now()});gput(G);return push()}).catch(()=>{}).then(()=>{cur=null;redraw()})}
  if(okCode(G.code)){const o=store.get(OK,null);if(o&&window.SIDEP)SIDEP.others(o);setTimeout(sync,7000)}
  setInterval(()=>{if(!document.hidden)sync()},EVERY);
  document.addEventListener("visibilitychange",()=>{if(document.hidden)push(true);else if(okCode(G.code)&&Date.now()-(G.at||0)>60e3)sync()});
@@ -2633,6 +2634,8 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   (extra||[]).forEach(x=>{if(!x||x.id===G.id||!x.d)return;Object.keys(x.d.seen||{}).forEach(k=>{if(B[k])seen.add(k)});(x.d.days||[]).forEach(v=>dd.add(v));t+=Math.max(0,+x.d.t||0)});if(extra){const od={};extra.forEach(x=>{if(x&&x.id!==G.id&&x.d)for(const k in x.d.td||{})od[k]=(od[k]||0)+Math.max(0,+x.d.td[k]||0)});const ov=overlap(extra,od);for(const k in ov)t-=ov[k]}
   const L=new Set(LORDER());return {b:[...seen].filter(k=>L.has(k)).length,t,d:dd.size}}
  const sumH=s=>`<div class="sy-sum"><div><b>${s.b.toLocaleString()}</b><span>공부한 묶음</span></div><div><b>${hrs(s.t)}</b><span>공부 시간</span></div><div><b>${s.d.toLocaleString()}일</b><span>공부한 날</span></div></div>`;
+ /* RYU 2026-12-09 "PC에서는 폰이 나오는데, 폰에서는 연결안됨": an iPhone camera opens the QR link in Safari, and a home-screen app on iPhone/iPad keeps its own storage apart from Safari → say so there */
+ const IOSWEB=M.os==="iOS"&&!M.pwa;
  let box=null,view="";
  /* RYU 2026-12-09 "PC는 자동으로 연결되어서 폰의 학습정보를 가져오니": yes. While this sheet shows the QR / code (no other device yet),
     look every 5 s; as soon as the other device has joined, take its record and show the connected list (otherwise within 3 min anyway) */
@@ -2653,7 +2656,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
     `<p class="sy-note sy-n0">${o?`다른 기기 ${Math.max(1,(o.devs||[]).filter(d=>d.id!==G.id).length)}대의 기록과 합쳐져요. 이 기기의 기록도 그대로 남아요.`:"연결하면 두 기기의 기록이 합쳐져요."}</p>`+
     (o?`<div class="sy-h">합친 뒤 내 기록 · ${esc((window.SWL&&SWL.get(LANG.code)||{}).ko||LANG.name)}</div>`+sumH(sums(o.recs)):"")+
     (G.code&&G.code!==c&&on?`<p class="sy-note">지금 연결된 코드 ${esc(G.code)}에서는 빠져요.</p>`:"")+
-    `<button type="button" class="sy-main" data-syok="${esc(c)}">연결하기</button><div class="sy-c"><button type="button" class="sy-link" data-syx>나중에</button></div>`;return}
+    (IOSWEB?`<p class="sy-note sy-ios">홈 화면에 설치한 앱으로 공부한다면, 아이폰·아이패드는 설치한 앱과 사파리의 기록이 따로 있어요. 설치한 앱을 열고 ⚙ 학습 설정 › 기기 연결 칸에 이 코드를 넣어 주세요.</p>`:"")+`<button type="button" class="sy-main" data-syok="${esc(c)}">연결하기</button><div class="sy-c"><button type="button" class="sy-link" data-syx>나중에</button></div>`;return}
   if(!okCode(G.code)){G.code=mkCode();G.devs=[];gput(G);push()}
   const qr=window.qrcode?qrSvg(link(G.code)):'<i class="sy-qw"></i>';if(!window.qrcode)loadQR().then(()=>{if(box&&view===v0)draw()},()=>{});const v0=view;
   const qrH=`<div class="sy-qr"><div class="sy-qi">${qr}</div><div><div class="big">다른 기기의 카메라로 찍으세요</div><div class="sm">앱이 열리고 “이 기기를 연결할까요?”라고 물어요. 한 번만 하면 그 뒤로는 저절로 맞춰져요.</div></div></div>`;
@@ -2719,7 +2722,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   '#sysh .sy-dev .ic{flex:none;color:var(--accent);width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 9%,transparent)}#sysh.dk .sy-dev .ic{color:color-mix(in srgb,var(--accent) 55%,#fff)}'+
   '#sysh .sy-dev span{flex:1}#sysh .sy-dev small{display:block;color:var(--muted);font-size:13px}#sysh .sy-dev em{font-style:normal;font-size:12.5px;font-weight:600;color:#1E7F4F;border:1px solid color-mix(in srgb,#1E7F4F 35%,transparent);border-radius:9px;padding:1px 8px}#sysh.dk .sy-dev em{color:#6FD3A0}'+
   '#sysh .sy-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;background:color-mix(in srgb,var(--accent) 6%,transparent);border-radius:14px;padding:12px 6px}#sysh .sy-sum b{display:block;font-size:21px;white-space:nowrap}#sysh .sy-sum span{font-size:13px;color:var(--muted)}'+
-  '#sysh .sy-note{font-size:13.5px;color:var(--muted);line-height:1.55;margin:12px 0 0}#sysh .sy-n0{margin-top:8px}'+
+  '#sysh .sy-note.sy-ios{background:color-mix(in srgb,#F2B200 14%,transparent);border-radius:12px;padding:10px 12px;color:var(--ink)}#sysh .sy-note{font-size:13.5px;color:var(--muted);line-height:1.55;margin:12px 0 0}#sysh .sy-n0{margin-top:8px}'+
   '#sysh .sy-row2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}'+
   '#sysh .syf{position:sticky;bottom:0;margin:16px -20px 0;padding:10px 20px 14px;background:inherit;border-top:1px solid var(--line)}#sysh.dk .syf{background:color-mix(in srgb,var(--accent) 9%,#24262b)}'+
   '#sysh .sy-x{display:block;width:100%;height:46px;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font:inherit;font-weight:700;font-size:16px;cursor:pointer}#sysh.dk .sy-x{color:color-mix(in srgb,var(--accent) 55%,#fff)}'+
