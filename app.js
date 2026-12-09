@@ -2389,15 +2389,18 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   else if(k==="nb"||k==="pb"){const was=P.active;key(k==="nb"?".":",");if(was)setTimeout(()=>{const b=pbtn();if(b)b.click()},700)}
   flash(LAB[k])}
  /* 말랑아 */
- const ANS=["예!","부르셨어요?","안녕하세요!","네, 말씀하세요!","네에~"];let ansLast="";
- function say(t){try{if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices().find(x=>/^ko([-_]|$)/i.test(x.lang));u.lang="ko-KR";if(v)u.voice=v;u.pitch=1.7;u.rate=1.08;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+ /* v1.117.4 RYU 2026-12-09 "말랑이와 제이는 좀 귀여운 목소리로": the answers are short recordings in a cute child's voice (img/ele/ans/*.mp3 = JeyCampus'
+    own Korean clips (Edge TTS SunHi), silence cut, pitched up ×1.26 with ffmpeg, like the intro greeting); the device voice only if one fails */
+ const ANS=[["네!","ne"],["예!","ye"],["안녕하세요!","annyeong"],["말씀하세요!","malsseum"],["네, 말씀하세요!","ne-malsseum"]];let ansLast="",ansA=null;
+ function say(a){try{if(ansA)ansA.pause();ansA=new Audio("img/ele/ans/"+a[1]+".mp3");ansA.setAttribute("playsinline","");let fell=false;const fb=()=>{if(!fell){fell=true;tts(a[0])}};ansA.onerror=fb;const p=ansA.play();if(p&&p.catch)p.catch(fb)}catch(e){tts(a[0])}}
+ function tts(t){try{if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices().find(x=>/^ko([-_]|$)/i.test(x.lang));u.lang="ko-KR";if(v)u.voice=v;u.pitch=1.7;u.rate=1.08;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
  function masOff(){H.classList.remove("vcwait");if(!mas)return;const m=mas;mas=null;m.classList.add("out");setTimeout(()=>m.remove(),300)}
  function wake(cmd){clearTimeout(waitT);waitT=0;
   if(!mas){wasPlay=P.active&&!P.paused&&P.hold==null}if(P.active&&!P.paused)setPaused(true);
   if(!mas){mas=document.createElement("div");mas.id="vcmas";mas.innerHTML='<div class="bb"></div><img src="img/ele/main.webp" alt="">';document.body.appendChild(mas)}
   const im=mas.querySelector("img");im.classList.remove("elejump");void im.offsetWidth;im.classList.add("elejump");
   if(cmd){mas.querySelector(".bb").textContent="네!";setTimeout(()=>{if(P.active&&P.paused&&wasPlay&&cmd!=="stop"&&cmd!=="next"&&cmd!=="prev"&&cmd!=="again"&&cmd!=="start"&&cmd!=="go")setPaused(false);run(cmd);setTimeout(masOff,900)},250);return}
-  H.classList.add("vcwait");const c=ANS.filter(x=>x!==ansLast);const a=c[Math.floor(Math.random()*c.length)];ansLast=a;mas.querySelector(".bb").textContent=a;say(a);
+  H.classList.add("vcwait");const c=ANS.filter(x=>x[0]!==ansLast);const a=c[Math.floor(Math.random()*c.length)];ansLast=a[0];mas.querySelector(".bb").textContent=a[0];say(a);
   pill.className="wait"+(live?" live":"");pill.innerHTML='<span class="vci">'+MIC+'</span><span class="vct"><b>말씀하세요</b><small>다음 · 이전 · 다시 · 멈춰 · 시작</small></span><button type="button" class="vcoff">끄기</button>';
   waitT=setTimeout(()=>{waitT=0;masOff();idle();if(wasPlay&&P.active&&P.paused)setPaused(false)},8000)}
  function heard(t){if(!t)return;
