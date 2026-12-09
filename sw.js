@@ -10,7 +10,7 @@ const SHELL="speakworld-shell-v1.123.2";
 /* v1.122.1 (RYU 2026-12-09): 기기 연결 sheet open on the first device checks every 5 s and shows the newly joined device (and its record) at once */
 /* v1.122.2 (RYU 2026-12-09 "폰에서는 연결안됨… 시간이 좀 걸렸어"): 연결하기 while the open-time sync ran was skipped (now waits and runs); iPhone Safari note about the home-screen app's own record */
 /* v1.123.1 (RYU 2026-12-09 "아이패드 가로 화면에도"): side panels on touch tablets held sideways (≥1100 px), body 700–880 */
-/* v1.123.2 (RYU 2026-12-10): 기기 연결 in the iPhone/iPad home-screen app shows the code box first (the camera opens the QR in Safari, which keeps a separate record) */
+/* v1.123.2 (RYU 2026-12-10): 기기 연결 in the iPhone/iPad home-screen app shows the code box first (the camera opens the QR in Safari, which keeps a separate record); sideways iPad with side panels = page at 92% (html.tabz), panels narrower at 90% */
 const LANGS=["lo","th","rw","sw","km","bn","vi","ne","id","mn","en","es","el"];/* language codes; saved clips of each language: IndexedDB "audio-<code>" */
 const JS="speakworld-js",STC="speakworld-static";/* STC: pictures, fonts, CSS, kept across versions (refreshed in the background) *//* versioned scripts (app.js?v=…, lang/<code>/data.js?v=…) live here, kept across versions, only the newest of each file kept */
 /* RYU 2026-11-29: a language's audio/index.js is kept when that language is first used, not all of them at install (1 MB at the first start) */
