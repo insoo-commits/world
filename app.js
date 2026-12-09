@@ -2301,7 +2301,8 @@ var THRD = (function(){
   sync()})();
 /* v1.108.0 RYU 2026-12-08: the top search box is gone on PC/iPad too → "/" opens 🔍 찾기 · 번역 (like the dock button) */
 document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;const b=document.querySelector("#dock .dksrch");if(!b||document.documentElement.classList.contains("sqon"))return;e.preventDefault();b.click();setTimeout(()=>{const q=document.getElementById("q");if(q)q.focus()},120)});
-/* v1.117.0 RYU 2026-12-09 (시안 B, 시험판): 음성 명령. Off by default; turned on in ⚙ 나의 학습 설정 ("음성 명령 시험판" row). The first time,
+/* v1.117.7 RYU 2026-12-09: the name is shown as “말!랑!아!” everywhere (said syllable by syllable it is heard far better than in one smooth breath).
+   v1.117.0 RYU 2026-12-09 (시안 B, 시험판): 음성 명령. Off by default; turned on in ⚙ 나의 학습 설정 ("음성 명령 시험판" row). The first time,
    a notice (mic only while the app is open, speech goes to the browser maker (Chrome = Google), earphones help, iPhone may not work), then
    the browser's own mic question. Web Speech API, Korean (ko-KR), listening keeps going while it is on and the page is visible.
    Commands, said alone (a lesson sentence that only CONTAINS 다시 does not count): 다음 · 이전 · 다시 · 멈춰 · 계속 · 시작 · 다음 묶음 · 이전 묶음.
@@ -2353,14 +2354,14 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  let noPhr=false,recT=0,resT=0,on=false,rec=null,live=false,ends=[],waitT=0,wasPlay=false,mas=null,okT=0,done=new Set(),sess=0;
  /* the pill */
  const dim=document.createElement("div");dim.id="vcdim";document.body.appendChild(dim);const pill=document.createElement("div");pill.id="vcpill";pill.setAttribute("role","status");document.body.appendChild(pill);
- const IDLE='<b>“말랑아”</b><small>부른 뒤 다음 · 이전 · 다시 · 멈춰</small>';
+ const IDLE='<b>“말!랑!아!”</b><small>부른 뒤 다음 · 이전 · 다시 · 멈춰</small>';
  const pset=(cls,ico,html)=>{pill.className=(live?"live ":"")+cls;pill.innerHTML='<span class="vci">'+ico+'</span><span class="vct">'+html+'</span><button type="button" class="vcoff">끄기</button>'};
  const idle=()=>{if(waitT)return;pset("",MIC,IDLE)};
  const flash=t=>{clearTimeout(okT);pset("ok","✓",'<b>“'+t+'”</b>');okT=setTimeout(idle,1600)};
  pill.addEventListener("click",e=>{if(e.target.closest(".vcoff")){setOn(false);return}const h=document.getElementById("vchelp");if(h){h.remove();return}
   const d=document.createElement("div");d.id="vchelp";d.innerHTML='<div class="h">'+MIC+'이렇게 말하세요 <span class="vctag">시험판</span></div>'+
-   [["말랑아","먼저 불러요. 멈추고 대답한 뒤 기다려요"],["다음","다음 문장"],["이전","앞 문장"],["다시","지금 문장 한 번 더"],["멈춰","멈추기 (그만·정지)"],["시작","지금 화면에 보이는 곳부터 재생"],["계속","멈춘 곳부터 이어서"],["다음 묶음","다음 묶음으로"],["이전 묶음","앞 묶음으로"]].map(a=>'<div class="r"><b>“'+a[0]+'”</b><span>'+a[1]+'</span></div>').join("")+
-   '<p>“말랑아 다음”처럼 한 번에 말해도 돼요. 🎧 이어폰을 끼면 더 잘 알아들어요.</p>'+(HEARD.length?'<p class="hd">최근에 들린 말: '+HEARD.map(x=>'“'+x.replace(/[<&]/g,"")+'”').join(" · ")+'</p>':'');d.addEventListener("click",()=>d.remove());document.body.appendChild(d)});
+   [["말!랑!아!","또박또박 끊어서 먼저 불러요. 멈추고 대답한 뒤 기다려요"],["다음","다음 문장"],["이전","앞 문장"],["다시","지금 문장 한 번 더"],["멈춰","멈추기 (그만·정지)"],["시작","지금 화면에 보이는 곳부터 재생"],["계속","멈춘 곳부터 이어서"],["다음 묶음","다음 묶음으로"],["이전 묶음","앞 묶음으로"]].map(a=>'<div class="r"><b>“'+a[0]+'”</b><span>'+a[1]+'</span></div>').join("")+
+   '<p>“말!랑!아! 다음”처럼 한 번에 말해도 돼요. 🎧 이어폰을 끼면 더 잘 알아들어요.</p>'+(HEARD.length?'<p class="hd">최근에 들린 말: '+HEARD.map(x=>'“'+x.replace(/[<&]/g,"")+'”').join(" · ")+'</p>':'');d.addEventListener("click",()=>d.remove());document.body.appendChild(d)});
  /* commands */
  const CMD=[["nb",/^(다음묶음|다음과|다음단원|다음레슨)$/],["pb",/^(이전묶음|앞묶음|전묶음|이전과|이전단원)$/],["next",/^(다음|다음거|다음문장|넘겨|넘어가|next)$/],["prev",/^(이전|이전거|이전문장|앞에|앞으로|뒤로|전)$/],
   ["again",/^(다시|다시해|한번더|또|다시듣기|반복)$/],["stop",/^(멈춰|멈춤|그만|정지|스톱|stop|잠깐|잠깐만)$/],["start",/^(시작|시작해|여기부터|여기서부터)$/],["go",/^(계속|재생|플레이|play|계속해)$/]];
@@ -2450,14 +2451,14 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   if(on){idle();start()}else stop();
   document.querySelectorAll("#swsets [data-vc],#intro [data-vc]").forEach(b=>{b.classList.toggle("on",on);b.setAttribute("aria-checked",on)})}
  function ask(){const d=document.createElement("div");d.className="vcask";d.innerHTML='<div class="bg"></div><div class="bx" role="dialog" aria-modal="true"><div class="ic">'+MIC+'</div><h3>음성 명령을 켤까요? <span class="vctag">시험판</span></h3>'+
-   '<p class="ld">재생 중에 “말랑아” 하고 부르면 멈추고 대답해요. 이어서 “다음”, “이전”, “다시”, “멈춰”라고 말하면 손을 쓰지 않고 넘길 수 있어요.</p><ul>'+
+   '<p class="ld">재생 중에 “말!랑!아!” 하고 부르면 멈추고 대답해요. 이어서 “다음”, “이전”, “다시”, “멈춰”라고 말하면 손을 쓰지 않고 넘길 수 있어요.</p><ul>'+
    '<li>마이크는 <b>이 앱이 열려 있는 동안만</b> 들어요. 끄면 바로 멈춰요.</li><li>말소리는 글자로 바꾸려고 <b>브라우저 회사(크롬은 구글)</b>로 보내져요. 앱은 녹음을 저장하지 않아요.</li>'+
    '<li>앱 소리를 명령으로 잘못 들을 수 있어요. <b>이어폰</b>을 쓰면 정확해요.</li><li>아이폰·아이패드(사파리)에서는 아직 잘 안 될 수 있어요.</li></ul>'+
    '<p class="nx">다음 화면에서 브라우저가 마이크 허용을 물어요.</p><div class="bt"><button type="button" class="no">나중에</button><button type="button" class="yes">켜기</button></div></div>';
   d.addEventListener("click",e=>{if(e.target.closest(".no,.bg")){d.remove();return}if(e.target.closest(".yes")){d.remove();put(OK,"1");setOn(true)}});
   d.addEventListener("keydown",e=>e.stopPropagation(),true);document.body.appendChild(d);const y=d.querySelector(".yes");if(y)y.focus()}
  /* the ⚙ sheet row (the sheet redraws its card on each change, so it is put back each time) */
- const ROW=()=>'<div class="row vc vcrow"><div class="lab">음성 명령<span class="vctag">시험판</span>'+(SR?'<small>“말랑아” 부르고 다음 · 이전 · 다시 · 멈춰</small>':'<small class="vcno">이 브라우저에서는 쓸 수 없어요 (크롬·엣지·삼성 인터넷)</small>')+'</div><button type="button" class="sw'+(on?" on":"")+'" data-vc role="switch" aria-checked="'+on+'" aria-label="음성 명령"'+(SR?"":" disabled")+'></button></div>';
+ const ROW=()=>'<div class="row vc vcrow"><div class="lab">음성 명령<span class="vctag">시험판</span>'+(SR?'<small>“말!랑!아!” 부르고 다음 · 이전 · 다시 · 멈춰</small>':'<small class="vcno">이 브라우저에서는 쓸 수 없어요 (크롬·엣지·삼성 인터넷)</small>')+'</div><button type="button" class="sw'+(on?" on":"")+'" data-vc role="switch" aria-checked="'+on+'" aria-label="음성 명령"'+(SR?"":" disabled")+'></button></div>';
  /* RYU 2026-12-09: on the intro's 나의 학습 설정 card too */new MutationObserver(()=>{document.querySelectorAll("#swsets .passbody,#intro .pass .passbody").forEach(b=>{if(b.querySelector(".vcrow"))return;const vc=[...b.querySelectorAll(":scope>.row.vc")].pop();if(vc)vc.insertAdjacentHTML("afterend",ROW());else{const sm=b.querySelector(":scope>.sample");if(sm)sm.insertAdjacentHTML("beforebegin",ROW());else b.insertAdjacentHTML("beforeend",ROW())}})}).observe(document.body,{childList:true,subtree:true});
  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#swsets [data-vc],#intro [data-vc]");if(!b)return;e.preventDefault();e.stopPropagation();if(!SR)return;if(on)setOn(false);else if(get(OK))setOn(true);else ask()},true);
  window.SW_VC={on:()=>on,set:setOn,heard};
