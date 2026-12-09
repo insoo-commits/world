@@ -625,7 +625,7 @@ function nextPlay(tok){
   if(P.i>=P.queue.length){if(P.chain){chainNext();return}if(P.single){stopPlay();return}P.round++;P.i=0}
   const it=P.queue[P.i];if(it.ko&&!SAYKO){advQ();nextPlay(tok);return}cardSync(it);mark(it.id);showPlayer();
   if(AUD&&!it.noAud){const k=keyOf(it);if(k){const a=aud();let done=false;
-    const fin=()=>{if(done||tok!==P.token)return;done=true;a.onended=a.onerror=null;advQ();gapThen(tok,gapMs(it))};
+    const fin=()=>{if(done||tok!==P.token)return;done=true;a.onended=a.onerror=null;const ms=(a.duration||0)*1000/(RATE||1);advQ();const g=gapMs(it),q=P.queue,nx=q[P.i<q.length?P.i:0],x=!it.ko&&nx&&nx.text===it.text&&window.SW_XGAP?SW_XGAP(ms):0;if(x)setTimeout(()=>gapThen(tok,g),x);else gapThen(tok,g)};
     a.onended=fin;a.onerror=()=>{if(done||tok!==P.token)return;done=true;it.noAud=1;if(!ABLOB[k]){SNDBAD.add(it);sndNote()}nextPlay(tok)};
     const go=src=>{if(tok!==P.token)return;loadDone();try{a.src=src;a.playbackRate=RATE;a.defaultPlaybackRate=RATE;if(!it.ko)kara(it,a,k,src,tok);const pr=a.play();if(pr&&pr.catch)pr.catch(e=>{if(tok!==P.token)return;if(e&&e.name==="NotAllowedError"){stopPlay();ttsWarn();return}a.onerror()})}catch(e){a.onerror()}};
     msMeta(it);if(ABLOB[k])go(ABLOB[k]);else{loadStart();blobUrl(k).then(go,()=>go(aurl(k)))}
@@ -2460,7 +2460,11 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   if(!live){if(n-recS>6000)renew(true);return}
   if(stopAsk){if(n-stopAsk>3000)renew(true);return}
   if(IOS||waitT||mas)return;
-  if((n-recT>25000&&n-resT>1200)||n-recT>40000)renew(false)},1000);
+  if((n-recT>12000&&n-resT>900)||n-recT>25000)renew(false)},1000);
+ /* v1.118.2 RYU 2026-12-09 ("긴문장을 여러번 반복한 후에는 몇차례 불러야 듣는 경우", "40초 … 더 줄여보는 것", "긴문장은 반복시 약간 더 시간을"):
+    renew at a quiet moment after 12 s (was 25) or anyway after 25 s (was 40); while voice is on, a line longer than 2.5 s gets 0.4–1.2 s
+    more before it is said again (xGap in nextPlay) — room to call 말랑아 and a quiet moment for the renew */
+ window.SW_XGAP=ms=>on&&ms>2500?Math.min(1200,400+(ms-2500)*.3):0;
  function stop(){sess++;if(rec){try{rec.abort()}catch(e){}rec=null}live=false}
  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start()});
  function alert0(t){const d=document.createElement("div");d.className="vcask";d.innerHTML='<div class="bg"></div><div class="bx"><div class="ic">'+MIC+'</div><p class="ld">'+t+'</p><div class="bt"><button type="button" class="yes">확인</button></div></div>';d.addEventListener("click",e=>{if(e.target.closest(".yes,.bg"))d.remove()});document.body.appendChild(d)}
