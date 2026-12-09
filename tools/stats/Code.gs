@@ -21,6 +21,7 @@
  *   The password is never stored: only a salted SHA-256 hash ("비밀번호(암호)"), so nobody can read it back.
  * v1.121.0 (RYU 2026-12-09): GET ?mytime=1 = one device's own past study time for the PC side panel (see myTime_).
  * v1.122.0 (RYU 2026-12-09): 기기 연결 — sheet "sync" (made by itself), GET ?sync=1 / POST {sync} (see syncGet_ / syncPut_).
+ * v1.125.0 (RYU 2026-12-10, 시안 A): 나의 순위 — sheet "rank" (made by itself), GET ?rank=1 (see rank_).
  * After changing this file: Deploy > Manage deployments > edit (pencil) > Version: New version > Deploy (the URL stays the same).
  */
 var EVENTS = 'events', SUMMARY = 'summary';
@@ -90,6 +91,7 @@ function doGet(e) {
     return ContentService.createTextOutput(j0).setMimeType(ContentService.MimeType.JSON);
   }
   if (e && e.parameter && e.parameter.sync) return json_(syncGet_(e.parameter));     // app v1.122.0: 기기 연결 records of one code
+  if (e && e.parameter && e.parameter.rank) { try { return json_(rank_(e.parameter)); } catch (err) { return json_({ok: false}); } }   // app v1.125.0: 나의 순위
   if (e && e.parameter && e.parameter.mytime) return json_(myTime_(e.parameter));   // app v1.121.0: this device's past study time
   if (!e || !e.parameter || !e.parameter.stats) return ContentService.createTextOutput('SpeakWorld stats endpoint is working.');
   var tl = /^[a-z]{2,3}$/.test(e.parameter.tl || '') ? e.parameter.tl : '';
@@ -163,6 +165,59 @@ function syncPut_(b) {
     for (var j = 0; j < rows.length; j++) if (String(rows[j][0]) === code && String(rows[j][1]) === id && String(rows[j][2]) === tl) { sh.getRange(j + 2, 1, 1, SYHEAD.length).setValues([row]); return {ok: true}; }
     sh.appendRow(row); return {ok: true};
   } finally { lock.releaseLock(); }
+}
+
+/** 나의 순위 (app v1.125.0, RYU 2026-12-10 "내가 5등이면 4, 5, 6등 … 바로 위는 몇 시간", "등수는 매일 셀 수 없니"): study time ranking per study language.
+   GET ?rank=1&tl=<lang>&k=<record code, or this device's id>&id=<device id>&dk=<today yyyy-MM-dd>&ds=<seconds today>&wk=<this week's Monday>&ws=<seconds this week>&t=<seconds in all>
+   -> keeps one row per learner (k) and language: linked devices send the record code, so they are ONE learner; a device that joins a code
+   drops its own old row. Same day / week: the bigger number stays (a device that has not seen the others' time yet cannot lower it).
+   Answers {ok, d, w, a} (today, this week, all time), each {n, me, rows}; rows = [rank, nickname ('' = me), seconds, 1 if me] around me
+   (me ±1; 1st → 1·2·3; last → the two above; not ranked yet → top 3). Only 1 minute or more counts. Days and weeks are the device's own calendar.
+   Codes and ids never leave the sheet: others are shown by an animal nickname made from a hash. */
+var RANK = 'rank', RKHEAD = ['learner (code or device id)', 'study language', 'day', 'today (s)', 'week (Monday)', 'this week (s)', 'total (s)', 'updated', 'device id'];
+var RKAN = '고래 토끼 사슴 여우 참새 수달 펭귄 판다 거북 오리 나비 하마 기린 사자 곰 다람쥐 돌고래 부엉이 코끼리 고양이 강아지 햄스터 앵무새 두루미 반딧불 개구리 문어 해마 너구리 오소리 고슴도치 알파카'.split(' ');
+function rkSheet_() { var sh = sheet_(RANK); if (sh.getLastRow() === 0) sh.getRange(1, 1, 1, RKHEAD.length).setValues([RKHEAD]).setFontWeight('bold'); return sh; }
+function rkNick_(k, tl) {
+  var b = Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, 'swrank|' + tl + '|' + k), a = ((b[0] & 255) << 8) | (b[1] & 255), c = ((b[2] & 255) << 8) | (b[3] & 255);
+  return RKAN[a % RKAN.length] + ' ' + ('000' + (c % 10000)).slice(-4);
+}
+function rkDay_(v) { return v instanceof Date ? Utilities.formatDate(v, 'Asia/Seoul', 'yyyy-MM-dd') : String(v).replace(/^'/, ''); }
+/* one period (day or week) in a row: [key col, seconds col]; same key → bigger, newer key → new number, older key (slow device) → keep */
+function rkPut_(row, o, kc, key, sec) {
+  var ok = o ? rkDay_(o[kc]) : '';
+  if (o && ok > key) { row[kc] = "'" + ok; row[kc + 1] = Number(o[kc + 1]) || 0; }
+  else { row[kc] = "'" + key; row[kc + 1] = o && ok === key ? Math.max(sec, Number(o[kc + 1]) || 0) : sec; }
+}
+function rank_(p) {
+  var re = /^\d{4}-\d\d-\d\d$/, tl = /^[a-z]{2,3}$/.test(p.tl || '') ? p.tl : '', k = syCode_(p.k) || clean_(p.k, 40), id = clean_(p.id, 40),
+    dk = re.test(p.dk || '') ? p.dk : '', wk = re.test(p.wk || '') ? p.wk : '';
+  if (!tl || !k || !dk || !wk) return {ok: false, err: 'bad'};
+  var sec = function (v, max) { return Math.max(0, Math.min(max, Math.round(Number(v) || 0))); };
+  var ds = sec(p.ds, 86400), ws = sec(p.ws, 7 * 86400), t = sec(p.t, 20000 * 3600);
+  var sh = rkSheet_(), lock = LockService.getScriptLock(), rows;
+  lock.waitLock(20000);
+  try {
+    var n = sh.getLastRow(); rows = n >= 2 ? sh.getRange(2, 1, n - 1, RKHEAD.length).getValues() : [];
+    var mine = -1, drop = [];
+    rows.forEach(function (r, i) { if (String(r[1]) !== tl) return; if (String(r[0]) === k) mine = i; else if (id && k !== id && String(r[0]) === id) drop.push(i); });
+    var o = mine >= 0 ? rows[mine] : null, row = [k, tl, '', 0, '', 0, Math.max(t, o ? Number(o[6]) || 0 : 0), new Date(), id];
+    rkPut_(row, o, 2, dk, ds); rkPut_(row, o, 4, wk, ws);
+    if (o) sh.getRange(mine + 2, 1, 1, RKHEAD.length).setValues([row]); else sh.appendRow(row);
+    row = row.slice(); row[2] = rkDay_(row[2]); row[4] = rkDay_(row[4]);
+    if (o) rows[mine] = row; else rows.push(row);
+    for (var j = drop.length - 1; j >= 0; j--) { sh.deleteRow(drop[j] + 2); rows.splice(drop[j], 1); }
+  } finally { lock.releaseLock(); }
+  var list = function (col, kc, key) {
+    var L = [];
+    rows.forEach(function (r) { if (String(r[1]) !== tl) return; if (kc >= 0 && rkDay_(r[kc]) !== key) return; var v = Number(r[col]) || 0;
+      if (v >= 60) L.push({k: String(r[0]), v: v, at: r[7] instanceof Date ? r[7].getTime() : 0}); });
+    L.sort(function (a, b) { return b.v - a.v || a.at - b.at; });
+    var me = -1; for (var i = 0; i < L.length; i++) if (L[i].k === k) { me = i; break; }
+    var from = me < 0 ? 0 : Math.max(0, Math.min(me - 1, L.length - 3)), out = [];
+    for (var x = from; x < Math.min(L.length, from + 3); x++) out.push([x + 1, L[x].k === k ? '' : rkNick_(L[x].k, tl), L[x].v, L[x].k === k ? 1 : 0]);
+    return {n: L.length, me: me + 1, rows: out};
+  };
+  return {ok: true, d: list(3, 2, dk), w: list(5, 4, wk), a: list(6, -1, '')};
 }
 
 /** translated sentences (event tr): total and this month (Korea time), all languages */
