@@ -2518,6 +2518,8 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  const p2=n=>String(n).padStart(2,"0"),hm=s=>{const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return h?`${h}<em>시간</em> ${m}<em>분</em>`:`${m}<em>분</em>`};
  const MS=[1,10,100,1000],MSN={1000:"1천"},DN="일월화수목금토";
  const mq=matchMedia("(hover:hover) and (pointer:fine) and (min-width:900px)");
+ /* v1.123.0 (RYU 2026-12-09 "아이패드 가로 화면에도"): touch tablets held sideways (≥1100 px wide) get the panels too, a little narrower (body ≥680) */
+ const mqT=matchMedia("(hover:none) and (pointer:coarse) and (orientation:landscape) and (min-width:1100px)");
  let L=null,R=null,key="";
  function build(){if(L)return;L=document.createElement("aside");R=document.createElement("aside");L.className="sidep sidel";R.className="sidep sider";L.setAttribute("aria-label","나의 학습 통계");R.setAttribute("aria-label","지금 시각과 오늘 공부");document.body.append(L,R);
   L.addEventListener("click",e=>{const li=e.target.closest("[data-sgo]");if(!li)return;if(P.active)stopPlay();goto(li.dataset.sgo);window.scrollTo({top:0})})}
@@ -2540,11 +2542,11 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
    `<div class="sc"><div class="hd">오늘 공부<span class="live" data-slive></span></div><div class="tmr" data-stmr></div><div class="s">오늘 ${Object.keys(t.s).length}묶음${t.q?` · 퀴즈 ${t.q}번`:""}</div></div>`+
    `<div class="sc"><div class="hd">이번 주<small>분</small></div><div class="wk">${wk.map(w=>`<span class="${w[2]?"td":""}" title="${Math.round(w[1])}분"><i style="height:${Math.max(3,w[1]/mx*34).toFixed(1)}px"></i>${w[0]}</span>`).join("")}</div></div>`}
  const cls=v=>{if(H.classList.contains("hasside")!==v)H.classList.toggle("hasside",v)};
- function place(){if(!mq.matches||H.classList.contains("introon")){cls(false);if(L){L.hidden=R.hidden=true}return}
-  const z=parseFloat(getComputedStyle(H).zoom)||1,vw=(window.visualViewport&&visualViewport.width)||innerWidth,side=Math.max(226,vw*.16),appW=Math.min(880*z,vw-2*side);
-  if(appW<700*z){cls(false);if(L){L.hidden=R.hidden=true}return}
+ function place(){const tab=!mq.matches&&mqT.matches;if((!mq.matches&&!tab)||H.classList.contains("introon")){cls(false);if(L){L.hidden=R.hidden=true}return}
+  const z=parseFloat(getComputedStyle(H).zoom)||1,vw=(window.visualViewport&&visualViewport.width)||innerWidth,side=tab?Math.max(216,vw*.16):Math.max(226,vw*.16),appW=Math.min(880*z,vw-2*side);
+  if(appW<(tab?680:700)*z){cls(false);if(L){L.hidden=R.hidden=true}return}
   build();H.style.setProperty("--sidepw",(appW/z)+"px");cls(true);
-  const sd=(vw-appW)/2,w=Math.min(290,sd-36);[L,R].forEach(e=>{const was=e.hidden;e.hidden=false;if(was)key="";e.style.zoom=1/z;e.style.width=w+"px";e.classList.toggle("nar",w<240)});L.style.left=Math.max(12,sd-w-18)+"px";R.style.left=(vw-sd+18)+"px";pos()}
+  const sd=(vw-appW)/2,w=Math.min(290,sd-(tab?26:36));[L,R].forEach(e=>{const was=e.hidden;e.hidden=false;if(was)key="";e.style.zoom=1/z;e.style.width=w+"px";e.classList.toggle("nar",w<240)});L.style.left=Math.max(10,sd-w-(tab?13:18))+"px";R.style.left=(vw-sd+(tab?13:18))+"px";pos()}
  function draw(){if(!L||L.hidden)return;const k=[T.t>>6,O.t,VS.n,DAYS.length,Object.keys(today().s).length,today().q,LANG.code,(localStorage.getItem(LK+"statspage")||"").length].join();if(k===key)return;key=k;L.innerHTML=left();R.innerHTML=right();fit();tick(1)}
  /* RYU 2026-12-09: from the top down to half, at most 2/3 of the screen height — the popular list gives way first */
  function fit(){const lim=innerHeight*2/3-92,over=()=>L.getBoundingClientRect().height>lim;let li;while(over()&&(li=L.querySelector(".sct li:last-child"))){li.remove();if(!L.querySelector(".sct li"))L.querySelector(".sct").remove()}}
@@ -2558,7 +2560,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  /* RYU 2026-12-09: on the page top the panels start under the wide title band, then move up with the page and stay at the sticky-bar place */
  let pq=0;const pos=()=>{pq=0;if(!L||L.hidden)return;const h=document.querySelector("#app>header"),hb=h&&h.offsetParent?h.getBoundingClientRect().bottom:0,t=Math.max(92,Math.round(hb+16))+"px";if(L.style.top!==t){L.style.top=R.style.top=t}};
  addEventListener("scroll",()=>{if(!pq){pq=1;requestAnimationFrame(pos)}},{passive:true});
- place();pos();addEventListener("resize",()=>{place();key="";draw();pos()});mq.addEventListener&&mq.addEventListener("change",place);new MutationObserver(place).observe(H,{attributes:true,attributeFilter:["class"]});
+ place();pos();addEventListener("resize",()=>{place();key="";draw();pos()});mq.addEventListener&&mq.addEventListener("change",place);mqT.addEventListener&&mqT.addEventListener("change",()=>{place();key="";draw();pos()});new MutationObserver(place).observe(H,{attributes:true,attributeFilter:["class"]});
  setInterval(()=>{tick();if(s5++%5===0)draw()},1000);let s5=0;draw();
  window.SIDEP={time:()=>T,visits:()=>VS,redraw:()=>{key="";draw()},others:o=>{O=o||{t:0,n:0,d:{}};key="";draw()},rec:()=>({t:T.t,d:T.d,n:VS.n,r:T.r||[]})};
 })();
