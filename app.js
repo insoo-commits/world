@@ -2518,7 +2518,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  /* v1.125.0 (RYU 2026-12-10, 시안 A + "등수는 매일 셀 수 없니"): 나의 순위 — today / this week / all time, per study language (Code.gs rank_).
     Sends this learner's seconds (linked devices = one learner by the record code, the same merged numbers as the panels) and gets back
     the two neighbours: rank 1 → 1·2·3, last → the two above. Others are animal nicknames; no code or id comes back. Every 5 min while the panels show. */
- const RKK=LK+"rank",RMK=LK+"rkm",RKMS={d:"오늘",w:"이번 주",a:"전체"};let RK=store.get(RKK,null),RM=store.get(RMK,"d"),rkAt=0,rkBusy=0;const rk0=Date.now();if(!RKMS[RM])RM="d";
+ const RKK=LK+"rank",RMK=LK+"rkm",RKMS={d:"오늘",w:"이번 주",a:"전체"};let RK=store.get(RKK,null),RM=store.get(RMK,"w"),rkAt=0,rkBusy=0;const rk0=Date.now();if(!RKMS[RM])RM="w";
  const mon=()=>{const x=new Date();x.setDate(x.getDate()-(x.getDay()+6)%7);return MINE.day(x)};
  const mySec=()=>{const td=day(),wk=mon(),DD=Object.assign({},T.d);for(const k in O.d)DD[k]=(DD[k]||0)+O.d[k];let w=0;for(const k in DD)if(k>=wk&&k<=td)w+=DD[k];return {d:DD[td]||0,w,a:T.t+O.t}};
  function rank(){if(rkBusy||!STATS_URL||!navigator.onLine||/^(localhost|127\.)/.test(location.hostname)||!L||L.hidden)return;
