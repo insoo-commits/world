@@ -2350,7 +2350,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  /* v1.117.2 RYU (phone, intro → lesson: the pill sat on the dock, --dkh was measured while the dock was hidden): the pill, list and 말랑이 stand on the dock's real top edge */
  setInterval(()=>{if(!H.classList.contains("vcon"))return;const d=document.querySelector("#dock .dkbar");if(!d||!d.offsetParent)return;const k=parseFloat(getComputedStyle(H).zoom)||1,v=Math.max(0,Math.round(innerHeight-d.getBoundingClientRect().top/k))+"px";if(H.style.getPropertyValue("--vcb")!==v)H.style.setProperty("--vcb",v)},300);
  /* the last way of listening (one line / 묶음 / 연속), for 시작 */let lastMd="one";setInterval(()=>{if(P.active)lastMd=P.single?"one":P.chain?"chain":"bundle"},400);
- let on=false,rec=null,live=false,ends=[],waitT=0,wasPlay=false,mas=null,okT=0,done=new Set(),sess=0;
+ let noPhr=false,recT=0,resT=0,on=false,rec=null,live=false,ends=[],waitT=0,wasPlay=false,mas=null,okT=0,done=new Set(),sess=0;
  /* the pill */
  const dim=document.createElement("div");dim.id="vcdim";document.body.appendChild(dim);const pill=document.createElement("div");pill.id="vcpill";pill.setAttribute("role","status");document.body.appendChild(pill);
  const IDLE='<b>“말랑아”</b><small>부른 뒤 다음 · 이전 · 다시 · 멈춰</small>';
@@ -2360,12 +2360,25 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  pill.addEventListener("click",e=>{if(e.target.closest(".vcoff")){setOn(false);return}const h=document.getElementById("vchelp");if(h){h.remove();return}
   const d=document.createElement("div");d.id="vchelp";d.innerHTML='<div class="h">'+MIC+'이렇게 말하세요 <span class="vctag">시험판</span></div>'+
    [["말랑아","먼저 불러요. 멈추고 대답한 뒤 기다려요"],["다음","다음 문장"],["이전","앞 문장"],["다시","지금 문장 한 번 더"],["멈춰","멈추기 (그만·정지)"],["시작","지금 화면에 보이는 곳부터 재생"],["계속","멈춘 곳부터 이어서"],["다음 묶음","다음 묶음으로"],["이전 묶음","앞 묶음으로"]].map(a=>'<div class="r"><b>“'+a[0]+'”</b><span>'+a[1]+'</span></div>').join("")+
-   '<p>“말랑아 다음”처럼 한 번에 말해도 돼요. 🎧 이어폰을 끼면 더 잘 알아들어요.</p>';d.addEventListener("click",()=>d.remove());document.body.appendChild(d)});
+   '<p>“말랑아 다음”처럼 한 번에 말해도 돼요. 🎧 이어폰을 끼면 더 잘 알아들어요.</p>'+(HEARD.length?'<p class="hd">최근에 들린 말: '+HEARD.map(x=>'“'+x.replace(/[<&]/g,"")+'”').join(" · ")+'</p>':'');d.addEventListener("click",()=>d.remove());document.body.appendChild(d)});
  /* commands */
  const CMD=[["nb",/^(다음묶음|다음과|다음단원|다음레슨)$/],["pb",/^(이전묶음|앞묶음|전묶음|이전과|이전단원)$/],["next",/^(다음|다음거|다음문장|넘겨|넘어가|next)$/],["prev",/^(이전|이전거|이전문장|앞에|앞으로|뒤로|전)$/],
   ["again",/^(다시|다시해|한번더|또|다시듣기|반복)$/],["stop",/^(멈춰|멈춤|그만|정지|스톱|stop|잠깐|잠깐만)$/],["start",/^(시작|시작해|여기부터|여기서부터)$/],["go",/^(계속|재생|플레이|play|계속해)$/]];
  const LAB={nb:"다음 묶음",pb:"이전 묶음",next:"다음",prev:"이전",again:"다시",stop:"멈춰",go:"계속",start:"시작"};
- const WAKE=/(말랑|마랑|발랑|말랭|만랑)(아|이야|이|야)?/;
+ /* v1.117.5 RYU 2026-12-09 ("PC에서 소음 없이 해도 들을 때도 있고 못 들을 때도 있네"): the name is found more loosely. The recogniser often writes
+    a short unusual name a little wrong (마랑아, 발랑아, 말란 아, 말랑해 …), so the words are compared sound by sound (자모): any two syllables in a
+    row that differ from 말·랑 in at most one sound count (two when a calling ending 아/야/이 follows); every alternative the recogniser offers is
+    checked, and Chrome 140+ is told to expect the name (contextual biasing, SpeechRecognitionPhrase). Mallang / malang in Latin letters too. */
+ const WAKE=/(말랑|마랑|발랑|말랭|만랑)(아|이야|이|야)?|m[ae]l+[ae]ng?/i,WJ=[[6,0,8],[5,0,21]],VOC=/^[아야이]/;
+ const jm=c=>{const k=c.charCodeAt(0)-0xAC00;return k<0||k>11171?null:[Math.floor(k/588),Math.floor(k%588/28),k%28]};
+ const wk=t=>{const w=t.match(WAKE);if(w)return t.indexOf(w[0])+w[0].length;
+  const H=[];for(let i=0;i<t.length;i++){const j=jm(t[i]);if(j)H.push([j,i])}
+  for(let i=0;i+1<H.length;i++){let d=0;for(let q=0;q<2;q++)for(let r=0;r<3;r++)if(H[i+q][0][r]!==WJ[q][r])d++;
+   const nx=H[i+2]&&H[i+2][1]===H[i+1][1]+1?t[H[i+2][1]]:"",voc=VOC.test(nx);
+   const e=H[i+1][1]+1+(voc?1:0),tail=t.slice(e).trim(),cmd=!tail||!!find(tail.split(/\s+/).slice(0,2).join(""),false)||!!find(tail.split(/\s+/)[0],false);
+   if(d===0||(d===1&&(voc||cmd))||(d===2&&voc&&H[i][0][1]===0&&(H[i+1][0][2]===21||H[i+1][0][2]===4)))return e}
+  return -1};
+ /* what the recogniser wrote lately (for the 명령 list: so RYU can see what it heard) */const HEARD=[];
  const norm=s=>s.toLowerCase().replace(/[\s.,!?~·'"]/g,"").replace(/(요|해줘|해주세요|해요|주세요)$/,"");
  const find=(s,loose)=>{const n=norm(s);for(const [k,re] of CMD){if(re.test(n))return k}if(loose){for(const [k,re] of CMD){const w=re.source.slice(2,-2).split("|");if(w.some(x=>x.length>1&&n.includes(x)))return k}}return null};
  const key=k=>document.dispatchEvent(new KeyboardEvent("keydown",{key:k,bubbles:true,cancelable:true}));
@@ -2404,24 +2417,30 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   pill.className="wait"+(live?" live":"");pill.innerHTML='<span class="vci">'+MIC+'</span><span class="vct"><b>말씀하세요</b><small>다음 · 이전 · 다시 · 멈춰 · 시작</small></span><button type="button" class="vcoff">끄기</button>';
   waitT=setTimeout(()=>{waitT=0;masOff();idle();if(wasPlay&&P.active&&P.paused)setPaused(false)},8000)}
  function heard(t){if(!t)return;
-  const w=t.match(WAKE);if(w){const rest=t.slice(t.indexOf(w[0])+w[0].length);wake(find(rest,true));return}
+  const we=wk(t);if(we>=0){wake(find(t.slice(we),true));return}
   if(waitT){const k=find(t,true);if(!k)return;clearTimeout(waitT);waitT=0;/* after 말랑아: 계속/다음… go on from the paused place */if(k!=="stop"&&wasPlay&&P.active&&P.paused&&k!=="next"&&k!=="prev"&&k!=="again"&&k!=="start"&&k!=="go")setPaused(false);run(k);setTimeout(masOff,700);return}
   const k=find(t,false);if(k)run(k)}
  /* the recogniser */
  function start(){if(!on||!SR||rec||document.hidden)return;sess++;done=new Set();const my=sess;
-  try{rec=new SR();rec.lang="ko-KR";rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=2}catch(e){rec=null;return}
-  rec.onstart=()=>{live=true;pill.classList.add("live")};
+  try{rec=new SR();rec.lang="ko-KR";rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=5}catch(e){rec=null;return}
+  if(!noPhr&&window.SpeechRecognitionPhrase){try{rec.phrases=[new SpeechRecognitionPhrase("말랑아",5),new SpeechRecognitionPhrase("말랑",4)].concat(["다음","이전","다시","멈춰","계속","시작","다음 묶음","이전 묶음"].map(x=>new SpeechRecognitionPhrase(x,2)))}catch(e){}}
+  rec.onstart=()=>{live=true;recT=resT=Date.now();pill.classList.add("live")};
   /* v1.117.1 RYU 2026-12-09 (iPhone: answers came late): act on the words while they are still being said, not after the final result
      (iPhone gives the final result 1–2 s after the voice stops). The name acts at once; a command alone acts once it has stayed the
      same for 0.3 s (a lesson sentence that starts with 다시… grows past it and is dropped); "말랑아 다음" runs 다음 as soon as it is heard. */
-  const hs={};rec.onresult=e=>{if(my!==sess)return;for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i],t=r[0].transcript.trim(),h=hs[i]||(hs[i]={});if(h.end)continue;
-    const w=t.match(WAKE);
-    if(w){const rest=t.slice(t.indexOf(w[0])+w[0].length),k=find(rest,true);if(!h.w){h.w=1;if(k){h.end=1;wake(k)}else wake(null)}else if(k&&waitT){h.end=1;heard(rest)}if(r.isFinal)h.end=1;continue}
+  const hs={};rec.onresult=e=>{if(my!==sess)return;resT=Date.now();for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i],h=hs[i]||(hs[i]={});if(h.end)continue;let t=r[0].transcript.trim();for(let a=1;a<r.length;a++){const x=(r[a].transcript||"").trim();if(wk(t)<0&&wk(x)>=0)t=x}
+    if(r.isFinal&&t){HEARD.unshift(t);HEARD.length=Math.min(HEARD.length,5)}
+    const we=wk(t);
+    if(we>=0){const rest=t.slice(we),k=find(rest,true);if(!h.w){h.w=1;if(k){h.end=1;wake(k)}else wake(null)}else if(k&&waitT){h.end=1;heard(rest)}if(r.isFinal)h.end=1;continue}
     if(waitT){const k=find(t,true);if(k){h.end=1;heard(t)}else if(r.isFinal)h.end=1;continue}
     /* v1.117.1 RYU: a command counts only after "말랑아" (the lesson's own Korean voice can no longer set one off) */if(r.isFinal)h.end=1}};
-  rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){setOn(false);put(OK,null);alert0("마이크를 쓸 수 없어요. 브라우저 설정에서 이 사이트의 마이크를 허용해 주세요.")}};
+  rec.onerror=e=>{if(e.error==="phrases-not-supported"){noPhr=true;return}if(e.error==="not-allowed"||e.error==="service-not-allowed"){setOn(false);put(OK,null);alert0("마이크를 쓸 수 없어요. 브라우저 설정에서 이 사이트의 마이크를 허용해 주세요.")}};
   rec.onend=()=>{live=false;pill.classList.remove("live");rec=null;if(!on)return;const n=Date.now();ends=ends.filter(x=>n-x<10000);ends.push(n);setTimeout(start,ends.length>6?3000:80)};
   try{rec.start()}catch(e){rec=null}}
+ /* v1.117.5 RYU ("처음엔 잘 알아듣더니 시간이 갈수록 못 알아듣는다"): PC Chrome keeps one listening session going for minutes and writes down
+    the lesson's own sound all the while, so it gets slower and less sure. A fresh session every ~25 s (only at a quiet moment: nothing heard
+    for 1.2 s, not while 말랑이 waits for a command) keeps it like the first minute. */
+ setInterval(()=>{if(!rec||!live||waitT||mas)return;const n=Date.now();if(n-recT>25000&&n-resT>1200){try{rec.stop()}catch(e){}}},1000);
  function stop(){sess++;if(rec){try{rec.abort()}catch(e){}rec=null}live=false}
  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start()});
  function alert0(t){const d=document.createElement("div");d.className="vcask";d.innerHTML='<div class="bg"></div><div class="bx"><div class="ic">'+MIC+'</div><p class="ld">'+t+'</p><div class="bt"><button type="button" class="yes">확인</button></div></div>';d.addEventListener("click",e=>{if(e.target.closest(".yes,.bg"))d.remove()});document.body.appendChild(d)}
