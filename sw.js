@@ -1,6 +1,7 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.119.0";
+const SHELL="speakworld-shell-v1.119.1";
 /* v1.119.0 (RYU 2026-12-09): lo/km sentence clips remade with a 0.35 s pause at each written space (phrase break); AUDIO_INDEX versions bumped */
+/* v1.119.1 (RYU 2026-12-09): Lao headword ໄກ (q0dvfa, m_) cut from the ບໍ່ໄກ clip, ໄກບໍ? = that ໄກ + its own ບໍ (old ໄກ sounded like 케) */
 const LANGS=["lo","th","rw","sw","km","bn","vi","ne","id","mn","en","es","el"];/* language codes; saved clips of each language: IndexedDB "audio-<code>" */
 const JS="speakworld-js",STC="speakworld-static";/* STC: pictures, fonts, CSS, kept across versions (refreshed in the background) *//* versioned scripts (app.js?v=…, lang/<code>/data.js?v=…) live here, kept across versions, only the newest of each file kept */
 /* RYU 2026-11-29: a language's audio/index.js is kept when that language is first used, not all of them at install (1 MB at the first start) */
