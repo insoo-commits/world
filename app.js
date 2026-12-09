@@ -253,7 +253,11 @@ window.APPCFG = {
   var ctx = null, gain = null, routed = [], seen = [];
   /* SpeakWorld v1.11.3 (RYU 2026-11-30: intro sound plays, lesson/word/quiz silent on iPhone): Web Audio follows the ring/silent
      switch on iPhone, so routed clips (volume below 100%) went silent while the switch was on. "playback" = sound like a music app. */
-  function session(){ try { if (navigator.audioSession && navigator.audioSession.type !== "playback") navigator.audioSession.type = "playback"; } catch (e) {} }
+  /* v1.4 RYU 2026-12-09 (iPad, voice commands on: no reaction while a sentence played at full volume; after some repeats the volume halved and only
+     then it heard): "playback" set here on each play/tap took the mic away from the recogniser until iOS switched back. While the app's voice
+     commands are on (window.VC_REC) the session is "play-and-record" from the start (sound a little quieter on iPhone/iPad, but steady). */
+  function stype(){ return window.VC_REC ? "play-and-record" : "playback"; }
+  function session(){ try { var t = stype(); if (navigator.audioSession && navigator.audioSession.type !== t) navigator.audioSession.type = t; } catch (e) {} }
   session();
   function ensureCtx(){
     if (ctx) return ctx;
@@ -299,7 +303,7 @@ window.APPCFG = {
     ctx = null; gain = null; routed = []; seen = [];
   }
   document.addEventListener("visibilitychange", function(){ if (document.hidden){ away = true; hurt = true; return; }
-    if (away){ away = false; try { var as = navigator.audioSession; if (as){ as.type = "auto"; as.type = "playback"; } } catch (e) {} } wake(); });
+    if (away){ away = false; try { var as = navigator.audioSession; if (as){ as.type = "auto"; as.type = stype(); } } catch (e) {} } wake(); });
   window.AVOL = {
     get: function(){ return V; },
     /* v1.2: ok() = false while the routed sound (level below 100%) is stopped by the system; wake() tries to start it again */
@@ -2475,7 +2479,10 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  function stop(){sess++;if(rec){try{rec.abort()}catch(e){}rec=null}live=false}
  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start()});
  function alert0(t){const d=document.createElement("div");d.className="vcask";d.innerHTML='<div class="bg"></div><div class="bx"><div class="ic">'+MIC+'</div><p class="ld">'+t+'</p><div class="bt"><button type="button" class="yes">확인</button></div></div>';d.addEventListener("click",e=>{if(e.target.closest(".yes,.bg"))d.remove()});document.body.appendChild(d)}
- function setOn(v){on=!!v&&!!SR;if(on)prime();sput(KEY,on?"1":null);H.classList.toggle("vcon",on);clearTimeout(waitT);waitT=0;masOff();const h=document.getElementById("vchelp");if(h)h.remove();
+ /* v1.118.4 RYU 2026-12-09 (iPad: no reaction while a sentence played at full volume, heard only after the volume halved): the sound session is
+    "play-and-record" while voice is on (AVOL session() keeps it so), "playback" when off */
+ function asess(){window.VC_REC=on;try{const a=navigator.audioSession;if(a)a.type=on?"play-and-record":"playback"}catch(e){}}
+ function setOn(v){on=!!v&&!!SR;asess();if(on)prime();sput(KEY,on?"1":null);H.classList.toggle("vcon",on);clearTimeout(waitT);waitT=0;masOff();const h=document.getElementById("vchelp");if(h)h.remove();
   if(on){idle();start()}else stop();
   document.querySelectorAll("#swsets [data-vc],#intro [data-vc]").forEach(b=>{b.classList.toggle("on",on);b.setAttribute("aria-checked",on)})}
  function ask(){const d=document.createElement("div");d.className="vcask";d.innerHTML='<div class="bg"></div><div class="bx" role="dialog" aria-modal="true"><div class="ic">'+MIC+'</div><h3>음성 명령을 켤까요? <span class="vctag">시험판</span></h3>'+
@@ -2490,7 +2497,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  /* RYU 2026-12-09: on the intro's 나의 학습 설정 card too */new MutationObserver(()=>{document.querySelectorAll("#swsets .passbody,#intro .pass .passbody").forEach(b=>{if(b.querySelector(".vcrow"))return;const vc=[...b.querySelectorAll(":scope>.row.vc")].pop();if(vc)vc.insertAdjacentHTML("afterend",ROW());else{const sm=b.querySelector(":scope>.sample");if(sm)sm.insertAdjacentHTML("beforebegin",ROW());else b.insertAdjacentHTML("beforeend",ROW())}})}).observe(document.body,{childList:true,subtree:true});
  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#swsets [data-vc],#intro [data-vc]");if(!b)return;e.preventDefault();e.stopPropagation();if(!SR)return;if(on)setOn(false);else if(get(OK))setOn(true);else ask()},true);
  window.SW_VC={on:()=>on,set:setOn,heard};
- if(sget(KEY)&&get(OK)&&SR){on=true;H.classList.add("vcon");idle();/* the browser may want a tap first: start at once, and again on the first tap */start();document.addEventListener("pointerdown",()=>{if(on&&!rec)start()},{once:true})}else idle()})();
+ if(sget(KEY)&&get(OK)&&SR){on=true;asess();H.classList.add("vcon");idle();/* the browser may want a tap first: start at once, and again on the first tap */start();document.addEventListener("pointerdown",()=>{if(on&&!rec)start()},{once:true})}else idle()})();
 
 /* ---------- v1.120.0 (RYU 2026-12-09, 시안 A + 본문 폭 줄임 + 아래 막대와 같은 색): wide mouse PC — left = this language's numbers and mine, right = clock + today's study.
    Study time (for the 1,000-hour goal; RYU 2026-12-09 v1.120.1: 10,000 looked too far) counts a second only when the page is on screen (no intro over it) AND
