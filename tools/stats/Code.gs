@@ -20,6 +20,7 @@
  *   RYU: write an answer in "운영자 답변" and it shows under the post; tick "숨김" and the post disappears from the app.
  *   The password is never stored: only a salted SHA-256 hash ("비밀번호(암호)"), so nobody can read it back.
  * v1.121.0 (RYU 2026-12-09): GET ?mytime=1 = one device's own past study time for the PC side panel (see myTime_).
+ * v1.122.0 (RYU 2026-12-09): 기기 연결 — sheet "sync" (made by itself), GET ?sync=1 / POST {sync} (see syncGet_ / syncPut_).
  * After changing this file: Deploy > Manage deployments > edit (pencil) > Version: New version > Deploy (the URL stays the same).
  */
 var EVENTS = 'events', SUMMARY = 'summary';
@@ -39,7 +40,8 @@ var SV2_COL = {g: '성별', a: '연령대', p: '목적'}, SV2_MIN = 5;   // a qu
 var LKO = {lo: '라오스어', th: '태국어', km: '크메르어', vi: '베트남어', id: '인도네시아어', ne: '네팔어', bn: '벵골어', mn: '몽골어', sw: '스와힐리어', rw: '르완다어', en: '영어', es: '스페인어', el: '그리스어'};
 
 function doPost(e) {
-  var bd0 = null; try { bd0 = JSON.parse(e.postData.contents).board; } catch (err) {}
+  var bd0 = null, sy0 = null; try { var p0 = JSON.parse(e.postData.contents); bd0 = p0.board; sy0 = p0.sync; } catch (err) {}
+  if (sy0) { try { return json_(syncPut_(sy0)); } catch (err) { return json_({ok: false}); } }   // 기기 연결 (app v1.122.0): its own lock
   if (bd0) { try { return json_(board_(bd0)); } catch (err) { return json_({ok: false, err: 'bad'}); } }   // 제안 board: its own lock
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -87,6 +89,7 @@ function doGet(e) {
     if (!h0) c0.put('trc', j0, 300);
     return ContentService.createTextOutput(j0).setMimeType(ContentService.MimeType.JSON);
   }
+  if (e && e.parameter && e.parameter.sync) return json_(syncGet_(e.parameter));     // app v1.122.0: 기기 연결 records of one code
   if (e && e.parameter && e.parameter.mytime) return json_(myTime_(e.parameter));   // app v1.121.0: this device's past study time
   if (!e || !e.parameter || !e.parameter.stats) return ContentService.createTextOutput('SpeakWorld stats endpoint is working.');
   var tl = /^[a-z]{2,3}$/.test(e.parameter.tl || '') ? e.parameter.tl : '';
@@ -124,6 +127,42 @@ function myTime_(p) {
   var out = {ok: true, sec: sec, d: d, n: k};
   cache.put(key, JSON.stringify(out), 600);
   return out;
+}
+
+/* ===== 기기 연결 (app v1.122.0, RYU 2026-12-09 시안 B: QR + 코드) =====
+   One learner's devices share a record code (e.g. 사과-바다-123, made on the device). Each device keeps ONE row per study language
+   in sheet "sync" with its own record (bundles seen/done, study days, stars, its own study time and visits) as JSON. No names or e-mails.
+   GET  ?sync=1&code=&tl=  -> {ok, devs:[{id, dev, os, at}], recs:[{id, d}]}  (devs = every device on the code, recs = rows of this language)
+   POST {sync:{code, id, tl, dev, os, d}}  -> upsert this device's row;  {sync:{code, id, del:1}} -> remove this device from the code.
+   Only someone who knows the code can read its rows. */
+var SYNC = 'sync', SYHEAD = ['code', 'device id', 'study language', 'device', 'OS', 'updated', 'record (json)'];
+function syCode_(c) { c = String(c || '').replace(/\s+/g, '').slice(0, 30); return /^[가-힣]{1,4}-[가-힣]{1,4}-\d{3}$/.test(c) ? c : ''; }
+function sySheet_() { var sh = sheet_(SYNC); if (sh.getLastRow() === 0) sh.getRange(1, 1, 1, SYHEAD.length).setValues([SYHEAD]).setFontWeight('bold'); return sh; }
+function syncGet_(p) {
+  var code = syCode_(p.code), tl = /^[a-z]{2,3}$/.test(p.tl || '') ? p.tl : '';
+  if (!code) return {ok: false, err: 'code'};
+  var sh = sySheet_(), n = sh.getLastRow(), devs = {}, recs = [];
+  if (n >= 2) sh.getRange(2, 1, n - 1, SYHEAD.length).getValues().forEach(function (r) {
+    if (String(r[0]) !== code) return;
+    var id = String(r[1]), at = r[5] instanceof Date ? r[5].getTime() : Number(r[5]) || 0;
+    if (!devs[id] || devs[id].at < at) devs[id] = {id: id, dev: String(r[3]), os: String(r[4]), at: at};
+    if (tl && String(r[2]) === tl) { try { recs.push({id: id, d: JSON.parse(String(r[6]))}); } catch (err) {} }
+  });
+  return {ok: true, devs: Object.keys(devs).map(function (k) { return devs[k]; }), recs: recs};
+}
+function syncPut_(b) {
+  var code = syCode_(b.code), id = clean_(b.id, 40);
+  if (!code || !id) return {ok: false, err: 'code'};
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var sh = sySheet_(), n = sh.getLastRow(), rows = n >= 2 ? sh.getRange(2, 1, n - 1, 3).getValues() : [];
+    if (b.del) { for (var i = rows.length - 1; i >= 0; i--) if (String(rows[i][0]) === code && String(rows[i][1]) === id) sh.deleteRow(i + 2); return {ok: true}; }
+    var tl = /^[a-z]{2,3}$/.test(b.tl || '') ? b.tl : '', d = JSON.stringify(b.d || {});
+    if (!tl || d.length > 45000) return {ok: false, err: 'big'};
+    var row = [code, id, tl, clean_(b.dev, 12), clean_(b.os, 12), new Date(), d];
+    for (var j = 0; j < rows.length; j++) if (String(rows[j][0]) === code && String(rows[j][1]) === id && String(rows[j][2]) === tl) { sh.getRange(j + 2, 1, 1, SYHEAD.length).setValues([row]); return {ok: true}; }
+    sh.appendRow(row); return {ok: true};
+  } finally { lock.releaseLock(); }
 }
 
 /** translated sentences (event tr): total and this month (Korea time), all languages */
