@@ -2536,10 +2536,10 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   const z=parseFloat(getComputedStyle(H).zoom)||1,vw=(window.visualViewport&&visualViewport.width)||innerWidth,side=Math.max(226,vw*.16),appW=Math.min(880*z,vw-2*side);
   if(appW<700*z){cls(false);if(L){L.hidden=R.hidden=true}return}
   build();H.style.setProperty("--sidepw",(appW/z)+"px");cls(true);
-  const sd=(vw-appW)/2,w=Math.min(290,sd-36);[L,R].forEach(e=>{const was=e.hidden;e.hidden=false;if(was)key="";e.style.zoom=1/z;e.style.width=w+"px";e.classList.toggle("nar",w<240)});L.style.left=Math.max(12,sd-w-18)+"px";R.style.left=(vw-sd+18)+"px"}
+  const sd=(vw-appW)/2,w=Math.min(290,sd-36);[L,R].forEach(e=>{const was=e.hidden;e.hidden=false;if(was)key="";e.style.zoom=1/z;e.style.width=w+"px";e.classList.toggle("nar",w<240)});L.style.left=Math.max(12,sd-w-18)+"px";R.style.left=(vw-sd+18)+"px";pos()}
  function draw(){if(!L||L.hidden)return;const k=[T.t>>6,VS.n,DAYS.length,Object.keys(today().s).length,today().q,LANG.code,(localStorage.getItem(LK+"statspage")||"").length].join();if(k===key)return;key=k;L.innerHTML=left();R.innerHTML=right();fit();tick(1)}
  /* RYU 2026-12-09: from the top down to half, at most 2/3 of the screen height — the popular list gives way first */
- function fit(){const lim=innerHeight*2/3,over=()=>L.getBoundingClientRect().bottom>lim;let li;while(over()&&(li=L.querySelector(".sct li:last-child"))){li.remove();if(!L.querySelector(".sct li"))L.querySelector(".sct").remove()}}
+ function fit(){const lim=innerHeight*2/3-92,over=()=>L.getBoundingClientRect().height>lim;let li;while(over()&&(li=L.querySelector(".sct li:last-child"))){li.remove();if(!L.querySelector(".sct li"))L.querySelector(".sct").remove()}}
  function tick(only){const d=new Date(),h=d.getHours(),m=d.getMinutes(),s=d.getSeconds();
   if(!only){const a=active();if(a){const k=day();T.d[k]=(T.d[k]||0)+1;T.t++;dirty++;if(dirty>=15)save()}if(a!==on){on=a;if(R)R.classList.toggle("on",a)}}
   if(!R||R.hidden)return;const q=x=>R.querySelector(x);
@@ -2547,7 +2547,10 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   const dt=q("[data-sdate]");if(dt)dt.textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${DN[d.getDay()]}요일`;
   const tm=q("[data-stmr]"),ts=T.d[day()]||0;if(tm)tm.textContent=`${Math.floor(ts/3600)}:${p2(Math.floor(ts/60)%60)}:${p2(ts%60)}`;
   const lv=q("[data-slive]");if(lv)lv.innerHTML=on?"<i></i>공부 중":"쉬는 중"}
- place();addEventListener("resize",()=>{place();key="";draw()});mq.addEventListener&&mq.addEventListener("change",place);new MutationObserver(place).observe(H,{attributes:true,attributeFilter:["class"]});
+ /* RYU 2026-12-09: on the page top the panels start under the wide title band, then move up with the page and stay at the sticky-bar place */
+ let pq=0;const pos=()=>{pq=0;if(!L||L.hidden)return;const h=document.querySelector("#app>header"),hb=h&&h.offsetParent?h.getBoundingClientRect().bottom:0,t=Math.max(92,Math.round(hb+16))+"px";if(L.style.top!==t){L.style.top=R.style.top=t}};
+ addEventListener("scroll",()=>{if(!pq){pq=1;requestAnimationFrame(pos)}},{passive:true});
+ place();pos();addEventListener("resize",()=>{place();key="";draw();pos()});mq.addEventListener&&mq.addEventListener("change",place);new MutationObserver(place).observe(H,{attributes:true,attributeFilter:["class"]});
  setInterval(()=>{tick();if(s5++%5===0)draw()},1000);let s5=0;draw();
  window.SIDEP={time:()=>T,visits:()=>VS,redraw:()=>{key="";draw()}};
 })();
