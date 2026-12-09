@@ -214,6 +214,107 @@ function dock(dev){ const dot = `<span class="bp">${ICON.play}</span>`;
   const how = standalone ? "" : `<button type="button" class="btn dhow" data-act="how"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>${esc(x.how)}</button>`;
   return `<div class="dock"><div class="dk-in">${how}${go}</div></div>`; }
 
+/* ===== v1.120.0 (RYU 2026-12-09, mockup A+ "한 화면"): a chosen language's intro = ONE screen on PC/iPad (the phone scrolls a little):
+   left = the language title, 4 numbers, the most-opened lessons (anonymous stats; first lessons when there are none yet);
+   right = "나의 <language>" card: streak, progress ring + this week's days, the main settings drawn as pictures (tap = change),
+   the next lesson and the yellow start button. Everything else opens from the bottom band (like the lesson's dock) in a sheet above it:
+   언어 · 학습 설정 · 메뉴 · 공부 방법 · 통계 · 소개 영상 · 설치 방법 · 제안. The world screen (no language yet) keeps the old page. CSS end of intro.css. */
+let SH = "";   // the open sheet: lang set menu how video inst, "" = none
+const OI = {
+ gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>',
+ grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>',
+ video:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>',
+ dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+ chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+ up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7"/></svg>',
+ ar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'};
+const og = (f, d) => { try { return f(); } catch (e) { return d; } };   // app.js globals may be missing in a broken pack: the card still draws
+const subOfB = id => og(() => Object.values(SUBS).find(s => s.b.includes(id)), null);
+const bko = id => og(() => bname(id), id), blo = id => og(() => (BLAB[id] || [])[1] || "", "");
+const bpic = id => { const s = subOfB(id); return og(() => s && SUBPIC[s.id] || "", ""); };
+/* the most-opened lessons of this language (the saved anonymous stats, d.top); none yet -> the first lessons of the first menu */
+function oPop(){ let d = null; try { d = JSON.parse(localStorage.getItem(lkey(false)) || "null"); } catch (e) {}
+  const fix = c => { c = String(c || ""); const m = /^([a-z]{2,3}):(.*)$/.exec(c); if (m){ if (m[1] !== LANG.code) return ""; c = m[2]; } return c; };
+  const o = {}; if (mine(d, false) && Array.isArray(d.top)) d.top.forEach(r => { const k = fix(r && r[0]); if (og(() => B[k] && !B[k].info, false)) o[k] = (o[k] || 0) + (+r[1] || 0); });
+  const top = Object.keys(o).map(k => [k, o[k]]).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  if (top.length >= 3) return {t: "많이 연 묶음", s: "함께 배우는 사람들 기준", L: top};
+  return {t: "여기부터 시작해요", s: "첫 메뉴의 첫 묶음들", L: og(() => PARTS[0].subs.slice(0, 3).map(s => [s.b[0], 0]), [])}; }
+function oPopHtml(){ const p = oPop(); if (!p.L.length) return "";
+  return `<div class="opop"><h4>${esc(p.t)}<small>${esc(p.s)}</small></h4><div class="opcs">${p.L.map((r, i) => `<button type="button" class="opc" data-act="go:${esc(r[0])}"><span class="oart" aria-hidden="true">${bpic(r[0])}</span><span class="ork">${i + 1}</span>${r[1] ? `<span class="oct">${OI.up}${lfmt(r[1])}</span>` : ""}<span class="obt"><u>${esc(r[0])}</u><b>${esc(bko(r[0]))}</b>${blo(r[0]) ? `<small class="lo">${esc(blo(r[0]))}</small>` : ""}</span></button>`).join("")}</div></div>`; }
+/* my study (app.js: SEEN DAYS TD LORDER isSeen MINE) */
+function oMine(){ const L = og(() => LORDER(), []), pr = og(() => MINE.prog(L, isSeen), {n: 0, all: L.length, pct: 0}), stk = og(() => MINE.streak(DAYS), 0), t = og(() => today(), {s: {}, q: 0});
+  const at = og(() => L.indexOf(curBun()), -1), nx = pr.n ? og(() => MINE.next(L, at, isSeen), L[0]) : L[0];
+  const days = []; const per = {}; og(() => Object.values(SEEN).forEach(d => { per[d] = (per[d] || 0) + 1; }), 0);
+  const dset = new Set(og(() => DAYS, [])); const wk = ["일","월","화","수","목","금","토"];
+  for (let i = 6; i >= 0; i--){ const dt = new Date(); dt.setDate(dt.getDate() - i); const k = MINE.day(dt); const n = per[k] || 0, on = dset.has(k);
+    days.push([i ? wk[dt.getDay()] : "오늘", on ? Math.min(100, 28 + n * 18) : 0, !i]); }
+  return {L, pr, stk, t, nx, days, tl: Object.keys(t.s || {}).length, rv: og(() => revKeys().length, 0)}; }
+function oRing(p){ const R = 48, C = 2 * Math.PI * R, f = Math.max(p ? .012 : 0, Math.min(1, p / 100));
+  return `<span class="oring" aria-hidden="true"><svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="${R}" class="ort"/><circle cx="56" cy="56" r="${R}" class="orf" stroke-dasharray="${(C * f).toFixed(1)} ${C.toFixed(1)}"/></svg></span>`; }
+function oGauge(v){ const a = Math.PI * (1 - (v - .7) / 1.3), x = 42 + 28 * Math.cos(a), y = 42 - 28 * Math.sin(a);
+  return `<svg class="ogau" viewBox="0 0 84 46" aria-hidden="true"><path d="M8 42a34 34 0 0 1 68 0" class="ogt"/><path d="M8 42a34 34 0 0 1 ${(34 - 34 * Math.cos(a)).toFixed(1)} ${(-34 * Math.sin(a)).toFixed(1)}" class="ogf"/><line x1="42" y1="42" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="ogn"/><circle cx="42" cy="42" r="5" class="ogc"/></svg>`; }
+const RATES = [0.7, 0.8, 0.9, 1, 1.2, 1.5, 2], FZS = [0.9, 1, 1.15, 1.3];
+function oSets(){ const r = +rep(), v = +rate(), tile = og(() => SWL.get(LANG.code).tile, LANG.code.toUpperCase()), f = +fz();
+  const word = v < .95 ? "느리게" : v > 1.05 ? "빠르게" : "보통";
+  return `<div class="osets">
+  <button type="button" class="ost" data-act="t:rep" aria-label="반복 ${r ? r + "회" : "계속"}, 눌러서 바꾸기"><span class="olb"><b>${esc(x.rep)}</b><span class="otap">눌러서 바꾸기</span></span><span class="odots">${[1,2,3,4,5].map(i => `<i class="${!r || i <= r ? "on" : ""}"></i>`).join("")}<em>${r ? r + "회" : "∞"}</em></span></button>
+  <button type="button" class="ost" data-act="t:spd" aria-label="배속 ×${v.toFixed(1)}, 눌러서 바꾸기"><span class="olb"><b>${esc(x.spd)}</b></span><span class="ogw">${oGauge(v)}<em>×${v.toFixed(1)}<small>${word}</small></em></span></button>
+  <button type="button" class="ost" data-act="t:voice" role="switch" aria-checked="${voice()}" aria-label="${esc(x.voice)}"><span class="olb"><b>${esc(x.voice)}</b><span class="otg${voice() ? " on" : ""}"></span></span><span class="oflow${voice() ? "" : " off"}"><span class="ol" lang="${LANG.code}">${esc(tile)}</span><i>${OI.ar}</i><span class="ok">뜻</span><i>${OI.ar}</i><span class="ol" lang="${LANG.code}">${esc(tile)}</span></span></button>
+  <button type="button" class="ost" data-act="t:fz" aria-label="${esc(x.fz)}, 눌러서 바꾸기"><span class="olb"><b>${esc(x.fz)}</b></span><span class="osz">${FZS.map((z, i) => `<span class="${Math.abs(z - f) < .01 ? "on" : ""}" style="font-size:${15 + i * 5}px">가</span>`).join("")}</span></button>
+ </div>`; }
+function oCard(){ const m = oMine(), first = !m.pr.n, nx = m.nx;
+  const wk = `<div class="owk">${m.days.map(d => `<span class="${d[2] ? "td" : ""}"><i style="--h:${d[1]}%"></i>${d[0]}</span>`).join("")}</div>`;
+  return `<div class="ome"><img class="elep" src="img/ele/main.webp" alt="">
+  <div class="omh"><div><h3>나의 ${esc(LANG.name)}</h3><p>기록은 이 기기에만 저장돼요</p></div>${m.stk ? `<span class="ofire">🔥 <b>${m.stk}</b>일 <em>연속</em></span>` : ""}<button type="button" class="omore" data-act="sh:set">${OI.gear}모든 설정</button></div>
+  <div class="oprog"><span class="orw">${oRing(m.pr.pct)}<span class="opct"><b>${m.pr.pct}%</b><small>내 진도</small></span></span>
+   <div class="opi"><div class="obig"><b>${lfmt(m.pr.n)}</b> / ${lfmt(m.pr.all)} 묶음 ${first ? "· 아직 시작 전이에요" : "열어 봤어요"}</div>${wk}
+    <div class="omini"><span>오늘 <b>${m.tl}</b>묶음</span>${m.t.q ? `<span>퀴즈 <b>${m.t.q}</b>번</span>` : ""}${m.rv ? `<span>복습할 단어 <b>${m.rv}</b></span>` : ""}</div></div></div>
+  ${oSets()}
+  ${nx ? `<button type="button" class="onx" data-act="go:${esc(nx)}"><span class="oart" aria-hidden="true">${bpic(nx)}</span><span class="onxt"><small>${first ? "첫 묶음" : "다음 새 묶음"}</small><b><u>${esc(nx)}</u>${esc(bko(nx))}</b>${blo(nx) ? `<span class="lo">${esc(blo(nx))}</span>` : ""}</span></button>` : ""}
+  <button type="button" class="ogo" data-act="${nx ? "go:" + esc(nx) : "start"}"><span class="bp">${ICON.play}</span>${first ? esc(LANG.name) + " 공부 시작하기" : "이어서 공부하기"}</button>
+ </div>`; }
+function oDock(d){ const P = d === "phone", b = (k, ic, t, tp) => `<button type="button" class="odb${SH === k ? " on" : ""}" data-act="${k.indexOf(":") < 0 && k !== "stats" && k !== "board" ? "sh:" + k : k}"${SH === k ? ' aria-pressed="true"' : ""}>${ic}<span>${t}</span></button>`;
+  const n = og(() => SWL.list.filter(l => l.ready).length, 0);
+  const lang = `<button type="button" class="odb olang${SH === "lang" ? " on" : ""}" data-act="sh:lang" aria-label="배울 언어 바꾸기"><span class="ofl"><img src="img/flag/${LANG.code}.svg" alt="" onerror="this.remove()"></span><span class="olt"><b>${esc(LANG.name)}</b><small>${n ? n + "개 언어 중" : "언어 바꾸기"}</small></span></button>`;
+  const it = P ? [b("set", OI.gear, "설정"), b("menu", OI.grid, "메뉴"), b("stats", OI.chart, "통계"), VID ? b("video", OI.video, "영상") : "", b("inst", OI.dl, "설치")]
+    : [b("set", OI.gear, "학습 설정"), b("menu", OI.grid, "메뉴"), b("how", OI.book, "공부 방법"), b("stats", OI.chart, "통계"), VID ? b("video", OI.video, "소개 영상") : "", b("inst", OI.dl, "설치 방법"), b("board", BOARD_ICON, "제안·신청")];
+  return `<nav class="odock" aria-label="첫 화면 단추"><div class="odk">${lang}<i class="osep"></i>${it.join("")}</div></nav>`; }
+function oSheet(d){ if (!SH) return ""; let h = "";
+  if (SH === "lang") h = langCard(0);
+  else if (SH === "set") h = pass(false);
+  else if (SH === "menu") h = `<div class="sec">${step(0, "inside")}${menus()}</div>` + (d === "phone" ? `<div class="sec">${step(0, "s2", "s2n")}${how3()}</div><div class="sec">${heroBtns()}</div>` : "");
+  else if (SH === "how") h = `<div class="sec">${step(0, "s2", "s2n")}${how3()}</div>`;
+  else if (SH === "video") h = video("sec");
+  else if (SH === "inst") h = ihead() + instBox(d) + foot(false);
+  return `<div class="oshd" data-act="sh:"></div><div class="osh osh-${SH}" role="dialog" aria-modal="true"><button type="button" class="oshx" data-act="sh:" aria-label="닫기">${OI.x}</button><div class="oshb">${h}</div></div>`; }
+function one(d){ const c = counts(), ln = learners(); return `
+ <div class="one"><img class="obg" src="${d === "phone" ? PIC.phone : PIC.pc}" alt="">
+  <div class="otop">${brand()}<span class="ofree">무료 · 광고 없음 · 오프라인 사용</span></div>
+  <div class="omain">
+   <div class="ocopy">
+    <div class="hid"><div class="hidt"><h1 lang="${LANG.code}">${esc(LANG.title)}</h1><p class="losub">${esc(x.losub)}</p></div>${hIcon()}</div>
+    ${d === "pc" ? `<p class="olead">${esc(x.lead)}</p>` : ""}
+    <div class="onums">${c.slice(0, 3).map((n, i) => `<div><b>${esc(n)}</b><span>${x.st[i]}</span></div>`).join("")}<div class="olv"${ln ? "" : " hidden"}><b data-learners="l">${ln}</b><span>${x.st[3]}</span></div></div>
+    ${d === "phone" ? "" : oPopHtml()}
+   </div>
+   ${oCard()}
+   ${d === "phone" ? oPopHtml() : ""}
+  </div>
+  ${oDock(d)}
+ </div>
+ ${oSheet(d)}`; }
+function oAct(a){
+  if (a.startsWith("sh:")){ const k = a.slice(3); stopSample(); SH = SH === k ? "" : k; render(); return true; }
+  if (a.startsWith("go:")){ const id = a.slice(3); SH = ""; close(); setTimeout(() => { try { goto(id); } catch (e) {} top0(); }, 0); return true; }
+  if (a === "stats"){ SH = ""; close(); setTimeout(() => { try { goto(HP + "-03-01"); } catch (e) {} top0(); }, 0); return true; }
+  if (a === "t:rep"){ const r = +rep(), n = r === 0 ? 1 : r >= 5 ? 0 : r + 1; setRep(n); render(); return true; }
+  if (a === "t:spd"){ const v = +rate(), i = RATES.findIndex(z => z > v + .001); setRate(String(i < 0 ? RATES[0] : RATES[i]).replace(/\.0$/, "")); render(); return true; }
+  if (a === "t:voice"){ setSayKo(!voice()); render(); return true; }
+  if (a === "t:fz"){ const f = +fz(), i = FZS.findIndex(z => z > f + .001); setPref("fz", i < 0 ? FZS[0] : FZS[i]); render(); return true; }
+  return false; }
+
 /* v1.49.0 RYU 2026-12-03 (chose mockup C): the intro's top = one full-width band (.tband, white sheet like the main page top bar, 3px line in the
    language colour). PC: three balanced columns — logo | menus in the middle with thin dividers | language + start. Phone/iPad: logo | language. CSS intro.css end. */
 /* ---- the three layouts (RYU's own photos in img/intro/) ---- */
@@ -304,7 +405,7 @@ function wPc(){ return `
 let box = null, curDev = null;
 /* v1.50.3 RYU 2026-12-03: reading · meaning on one line when it fits, otherwise the meaning on its own line (no leading dot) */
 /* v1.97.0 (RYU 2026-12-07): the language title stays on one line on phones (shrunk only when needed) and takes at most 2 lines on iPad/PC, no word wider than the column */
-function titleFit(){ const f = () => { const h = box && box.querySelector(".hero h1:not(.wt)"); if (!h) return; h.style.removeProperty("font-size");
+function titleFit(){ const f = () => { const h = box && box.querySelector(".hero h1:not(.wt), .ocopy h1"); if (!h) return; h.style.removeProperty("font-size");
   if (!WORLD && h.textContent !== LANG.title) h.textContent = LANG.title;
   const fs = parseFloat(getComputedStyle(h).fontSize);
   if (box.classList.contains("P")){
@@ -330,10 +431,12 @@ function render(){
   setsDraw();   // v1.107.0: the lesson's settings sheet (phone) shows the same card
   if (!box) return;
   const d = devOf(), y = box.scrollTop;
-  box.className = "m " + (d === "phone" ? "P" : d === "pad" ? "T" : "D") + (isDark() ? " dk" : "") + (WORLD ? " w" : "");
+  box.className = "m " + (d === "phone" ? "P" : d === "pad" ? "T" : "D") + (isDark() ? " dk" : "") + (WORLD ? " w" : " o1") + (!WORLD && SH ? " shon" : "");
+  const sy = (box.querySelector(".oshb") || {}).scrollTop || 0;
   box.style.setProperty("--fz", fz());
   { let c = ""; try { c = !WORLD && window.SWL && SWL.get(SWL.cur) && SWL.get(SWL.cur).c || ""; } catch (e) {} if (c) box.style.setProperty("--tbc", c); else box.style.removeProperty("--tbc"); }   // band line colour (v1.49.0)
-  box.innerHTML = '<div class="wrapin">' + (WORLD ? (d === "phone" ? wPhone() : d === "pad" ? wPad() : wPc()) : (d === "phone" ? phone() : d === "pad" ? pad() : pc())) + "</div>";
+  box.innerHTML = '<div class="wrapin">' + (WORLD ? (d === "phone" ? wPhone() : d === "pad" ? wPad() : wPc()) : one(d)) + "</div>";
+  { const b = box.querySelector(".oshb"); if (b) b.scrollTop = sy; }
   box.scrollTop = d === curDev ? y : 0; curDev = d;
   mirrorDl(); titleFit(); sampleFit(); heroCut(); if (window.elePlace) requestAnimationFrame(() => window.elePlace());   /* v1.116.0 RYU: the mascot back where it was dragged to (app.js) */ if (document.fonts && document.fonts.ready) document.fonts.ready.then(heroCut);
 }
@@ -379,7 +482,7 @@ function open(where){ if (sbox) setsClose();
   try { sessionStorage.setItem("pl-intro", "open"); } catch (e) {}   // a refresh keeps the intro
 }
 function close(){
-  stopSample();
+  stopSample(); SH = "";
   try { sessionStorage.setItem("pl-intro", "closed"); } catch (e) {}   // a refresh keeps the main screen
   if (box && window.SWL && SWL.waitShow) SWL.waitShow(SWL.cur);   // RYU 2026-12-01: the wait screen also on the way into the lessons
   if (box){ box.remove(); box = null; } document.documentElement.classList.remove("introon");
@@ -451,6 +554,7 @@ document.addEventListener("click", ev => {
   if (b.dataset.area){ ev.preventDefault(); goArea(b.dataset.area); return; }
   const a = b.dataset.act; if (!a) return;
   ev.preventDefault();
+  if (oAct(a)) return;
   if (a === "start"){ close(); top0(); setTimeout(top0, 80); }   // RYU 2026-11-28: the main page always opens at its top (banner), not where the page was before the language change
   else if (a === "langs") toLangs();
   else if (a === "board") boardOpen();
@@ -465,7 +569,7 @@ document.addEventListener("input", ev => { if (box && ev.target.matches("#intro 
 document.addEventListener("input", ev => { if ((box || sbox) && ev.target.matches("#intro [data-rate],#swsets [data-rate]")){ const v = (+ev.target.value).toFixed(1).replace(/\.0$/, ""); setRate(v); const o = ev.target.closest(".rate").querySelector("output"); if (o) o.textContent = "×" + (+v).toFixed(1); } });
 document.addEventListener("change", ev => { if ((box || sbox) && ev.target.matches("#intro [data-rate],#swsets [data-rate]")) render(); });
 /* while the intro is open, the app's keys stay off; Esc closes it */
-document.addEventListener("keydown", ev => { if (!box) return; if (ev.key === "Escape"){ close(); } else if (!/^(Tab|Enter| )$/.test(ev.key) && !ev.target.closest("#intro input")) ev.stopImmediatePropagation(); }, true);
+document.addEventListener("keydown", ev => { if (!box) return; if (ev.key === "Escape"){ if (SH){ SH = ""; render(); } else close(); } else if (!/^(Tab|Enter| )$/.test(ev.key) && !ev.target.closest("#intro input")) ev.stopImmediatePropagation(); }, true);
 
 /* a way back: a button under the theme row (applyPrefs only refills #prefs, so the line after it stays) */
 { const pf = document.getElementById("prefs"); if (pf && !document.querySelector(".introline")){ const p = document.createElement("p"); p.className = "introline";

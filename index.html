@@ -2559,7 +2559,7 @@ html body #app#app #controls label.wsp:not([hidden])+label.kok{margin-right:auto
    unicode-range so other languages never download them). Body text stays as it was. */
 @font-face{font-family:"Lao Head";src:url(lang/lo/lao-head.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0E81-0EDF,U+200C-200D,U+25CC}
 @font-face{font-family:"Thai Head";src:url(lang/th/thai-head.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
-html body #app header h1.lotitle .lo,html body #intro .hero h1:not(.wt){font-family:"Lao Head","Thai Head",var(--lao)!important}
+html body #app header h1.lotitle .lo,html body #intro .hero h1:not(.wt),html body #intro .ocopy h1{font-family:"Lao Head","Thai Head",var(--lao)!important}
 </style><style>/* v1.103.0 (RYU 2026-12-07, 시안 B): one way to mark what is playing — the whole block (word head, example line, dialogue line, 짝 문장, 모아 읽기) gets the pale play-colour background, no border box.
    Word examples used a rounded box with a border (::before) and the headword an inner bordered box; both removed. Blue text + glow stay. */
 html body #app#app#app#app#app :is(.entry,.dlg,.pair,.pairs) .line.cl.playing{background:var(--play-soft)!important;box-shadow:none!important}
