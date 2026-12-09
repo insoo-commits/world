@@ -21,6 +21,7 @@
  *   The password is never stored: only a salted SHA-256 hash ("비밀번호(암호)"), so nobody can read it back.
  * v1.121.0 (RYU 2026-12-09): GET ?mytime=1 = one device's own past study time for the PC side panel (see myTime_).
  * v1.122.0 (RYU 2026-12-09): 기기 연결 — sheet "sync" (made by itself), GET ?sync=1 / POST {sync} (see syncGet_ / syncPut_).
+ * v1.125.3 (RYU 2026-12-10): rank learners = intro learners (no GHOST devices; seed runs again once, property rankSeed=2).
  * v1.125.2 (RYU 2026-12-10): 나의 순위 starts with everyone's past study time from "events" (rankSeed_, once).
  * v1.125.0 (RYU 2026-12-10, 시안 A): 나의 순위 — sheet "rank" (made by itself), GET ?rank=1 (see rank_).
  * After changing this file: Deploy > Manage deployments > edit (pencil) > Version: New version > Deploy (the URL stays the same).
@@ -197,9 +198,18 @@ function rankSeed_(sh) {
   var ev = sheet_(EVENTS), n = ev.getLastRow(), by = {}, now = Date.now();
   var code = {}, sy = sheet_(SYNC), sn = sy.getLastRow();
   if (sn >= 2) sy.getRange(2, 1, sn - 1, 3).getValues().forEach(function (r) { var c = syCode_(r[0]); if (c) code[String(r[1])] = c; });
-  if (n >= 2) ev.getRange(2, 1, n - 1, HEAD.length).getValues().forEach(function (r) {
-    var id = String(r[2]), tl = String(r[12]);
+  /* v1.125.3 (RYU 2026-12-10 "전체 학습자가 101명 … 인트로의 74명과 계산식이 다른 것 같다"): same learners as the intro count (stats_):
+     a row with no study language is Lao (PhasaLAO days), and GHOST devices (only "open" from the app versions that sent first visitors
+     as km / lo) are left out — and their rows taken out of "rank" if an earlier seed put them in. */
+  var GHOST = {km: 1088003, lo: 11002}, ghost = {}, ver_ = function (v) { var m = /v(\d+)\.(\d+)(?:\.(\d+))?/.exec(String(v || '')); return m ? (+m[1]) * 1e6 + (+m[2]) * 1e3 + (+(m[3] || 0)) : 0; };
+  var all = n >= 2 ? ev.getRange(2, 1, n - 1, HEAD.length).getValues() : [];
+  var tlOf = function (r) { var c = r[4] instanceof Date ? '' : String(r[4] || ''); return String(r[12] || (/^([a-z]{2,3}):/.exec(c) || [])[1] || 'lo'); };
+  all.forEach(function (r) { var gl = tlOf(r); if (!GHOST[gl]) return; var k = String(r[2]) + '|' + gl, g = ghost[k] || (ghost[k] = {only: true});
+    if (r[3] !== 'open' || ver_(r[9]) >= GHOST[gl]) g.only = false; });
+  all.forEach(function (r) {
+    var id = String(r[2]), tl = tlOf(r);
     if (!id || !/^[a-z]{2,3}$/.test(tl) || r[3] === 'tr') return;
+    if (ghost[id + '|' + tl] && ghost[id + '|' + tl].only) return;
     var m = /^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d):(\d\d)([+-])(\d\d):(\d\d)$/.exec(String(r[1])), t;
     if (m) t = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]) - (m[7] === '-' ? -1 : 1) * (+m[8] * 60 + +m[9]) * 60000;
     else t = (r[0] instanceof Date ? r[0] : new Date(r[0])).getTime();
@@ -219,6 +229,7 @@ function rankSeed_(sh) {
     o.t += sec; o.ds += d[today] || 0; for (var dd in d) if (dd >= wk && dd <= today) o.ws += d[dd];
   });
   var sn2 = sh.getLastRow(), rows = sn2 >= 2 ? sh.getRange(2, 1, sn2 - 1, RKHEAD.length).getValues() : [], at = {};
+  for (var gi = rows.length - 1; gi >= 0; gi--) { var gk = String(rows[gi][0]) + '|' + String(rows[gi][1]); if (ghost[gk] && ghost[gk].only) { sh.deleteRow(gi + 2); rows.splice(gi, 1); } }
   rows.forEach(function (r, i) { at[String(r[0]) + '|' + String(r[1])] = i; });
   var add = [];
   Object.keys(L).forEach(function (k) {
@@ -237,7 +248,7 @@ function rank_(p) {
   var sh = rkSheet_(), lock = LockService.getScriptLock(), rows;
   lock.waitLock(25000);
   try {
-    if (PropertiesService.getScriptProperties().getProperty('rankSeed') !== '1') { rankSeed_(sh); PropertiesService.getScriptProperties().setProperty('rankSeed', '1'); }
+    if (PropertiesService.getScriptProperties().getProperty('rankSeed') !== '2') { rankSeed_(sh); PropertiesService.getScriptProperties().setProperty('rankSeed', '2'); }
     var n = sh.getLastRow(); rows = n >= 2 ? sh.getRange(2, 1, n - 1, RKHEAD.length).getValues() : [];
     var mine = -1, drop = [];
     rows.forEach(function (r, i) { if (String(r[1]) !== tl) return; if (String(r[0]) === k) mine = i; else if (id && k !== id && String(r[0]) === id) drop.push(i); });
