@@ -2634,10 +2634,14 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   const L=new Set(LORDER());return {b:[...seen].filter(k=>L.has(k)).length,t,d:dd.size}}
  const sumH=s=>`<div class="sy-sum"><div><b>${s.b.toLocaleString()}</b><span>공부한 묶음</span></div><div><b>${hrs(s.t)}</b><span>공부 시간</span></div><div><b>${s.d.toLocaleString()}일</b><span>공부한 날</span></div></div>`;
  let box=null,view="";
- function close(){if(box){box.remove();box=null}document.documentElement.classList.remove("syon")}
+ /* RYU 2026-12-09 "PC는 자동으로 연결되어서 폰의 학습정보를 가져오니": yes. While this sheet shows the QR / code (no other device yet),
+    look every 5 s; as soon as the other device has joined, take its record and show the connected list (otherwise within 3 min anyway) */
+ let wT=0;const wait=()=>{clearInterval(wT);wT=setInterval(()=>{if(!box||!okCode(G.code)||(G.devs||[]).some(d=>d.id!==G.id)||document.hidden){if(!box)clearInterval(wT);return}
+   get(G.code).then(o=>{if((o.devs||[]).some(d=>d.id!==G.id)){clearInterval(wT);sync()}},()=>{})},5000)};
+ function close(){clearInterval(wT);if(box){box.remove();box=null}document.documentElement.classList.remove("syon")}
  function open(v,arg){if(window.SW_SETS)SW_SETS.close();if(!box){box=document.createElement("div");box.id="sysh";box.innerHTML='<div class="sybg" data-syx></div><div class="syp" role="dialog" aria-modal="true" aria-label="기기 연결"></div>';document.body.appendChild(box);
    box.addEventListener("click",click);box.addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Escape")close();if(e.key==="Enter"&&e.target.matches(".sy-in input"))enter()});box.addEventListener("keyup",e=>e.stopPropagation())}
-  document.documentElement.classList.add("syon");view=v;draw(arg)}
+  document.documentElement.classList.add("syon");view=v;draw(arg);if(v!=="ask")wait()}
  const head=(t,s)=>`<div class="syh"><span class="syi">${svg(LINK,26)}</span><div><b>${t}</b>${s?`<small>${s}</small>`:""}</div></div>`;
  const codeH=(c,cp)=>`<div class="sy-code"><b>${esc(c)}</b>${cp?'<button type="button" class="sy-btn" data-sycp>복사</button>':""}</div>`;
  const inH='<div class="sy-or">다른 기기에서 받은 코드가 있으면</div><div class="sy-in"><input type="text" inputmode="text" autocomplete="off" placeholder="예: 사과-고래-482" aria-label="기록 코드"><button type="button" class="sy-btn" data-syin>연결</button></div><p class="sy-err" hidden></p>';
