@@ -2675,6 +2675,12 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
     `<div class="sy-h">모두 합친 기록 · ${esc((window.SWL&&SWL.get(LANG.code)||{}).ko||LANG.name)}</div>`+sumH(sums())+
     `<div class="sy-h">기록 코드</div>`+codeH(G.code,true)+
     `<div class="sy-row2"><button type="button" class="sy-btn" data-syadd>다른 기기 더 연결</button><button type="button" class="sy-link" data-syoff>이 기기 연결 끊기</button></div>`+foot();return}
+  /* v1.123.2 (RYU 2026-12-10 "다른 기기에서는 이 폰이 연결돼 있는데 이 폰에서는 연결 안 됨"): on iPhone / iPad the camera opens the QR link in
+     Safari, and a home-screen app keeps its own record apart from Safari — so the installed app shows the code box FIRST with that reason */
+  if(M.os==="iOS"&&M.pwa&&view!=="add"){p.innerHTML=head("기기 연결","PC·패드·폰 기록을 하나로")+
+    `<div class="sy-h">다른 기기의 코드 넣기</div><div class="sy-in"><input type="text" inputmode="text" autocomplete="off" placeholder="예: 사과-고래-482" aria-label="기록 코드"><button type="button" class="sy-btn" data-syin>연결</button></div><p class="sy-err" hidden></p>`+
+    `<p class="sy-note sy-ios">홈 화면 앱은 카메라로 QR을 찍으면 사파리로 열려서 이 앱에는 연결되지 않아요. PC에서 ⚙ 학습 설정 › 기기 연결에 보이는 코드를 여기에 넣어 주세요.</p>`+
+    `<div class="sy-or">이 기기를 먼저 연결하려면</div>`+qrH+codeH(G.code,true)+NOTE+foot();return}
   p.innerHTML=head("기기 연결","PC·패드·폰 기록을 하나로")+qrH+`<div class="sy-h">또는 이 코드를 넣으세요</div>`+codeH(G.code,true)+
    `<p class="sy-note sy-n0">다른 기기에서 앱을 열고 ⚙ 학습 설정 › 기기 연결 아래 칸에 넣어요.</p>`+(view==="add"?"":inH)+NOTE+foot()}
  function err(t){const e=box&&box.querySelector(".sy-err");if(e){e.hidden=!t;e.textContent=t||""}}
