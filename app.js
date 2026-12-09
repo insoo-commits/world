@@ -2493,7 +2493,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  if(sget(KEY)&&get(OK)&&SR){on=true;H.classList.add("vcon");idle();/* the browser may want a tap first: start at once, and again on the first tap */start();document.addEventListener("pointerdown",()=>{if(on&&!rec)start()},{once:true})}else idle()})();
 
 /* ---------- v1.120.0 (RYU 2026-12-09, 시안 A + 본문 폭 줄임 + 아래 막대와 같은 색): wide mouse PC — left = this language's numbers and mine, right = clock + today's study.
-   Study time (for the 10,000-hour goal) counts a second only when the page is on screen (no intro over it) AND
+   Study time (for the 1,000-hour goal; RYU 2026-12-09 v1.120.1: 10,000 looked too far) counts a second only when the page is on screen (no intro over it) AND
    either a click / key / scroll / wheel / touch came in the last 60 s, or a sentence is playing (not paused) with the last touch under 30 min ago.
    Kept per language: LK+"time" {t: total seconds, d: {day: seconds} (last 60 days), s: first day}. Visits: LK+"visit" {n, at}: +1 when the app opens
    or comes back after 30 min away. Nothing here is sent anywhere. Panels only when there is room (≥ ~1360 px wide); the body then gets narrower. */
@@ -2508,7 +2508,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  document.addEventListener("visibilitychange",()=>{if(document.hidden)save();else{visit();lastIn=Date.now()}});addEventListener("pagehide",save);
  const active=()=>{if(document.hidden||H.classList.contains("introon"))return false;const n=Date.now();return n-lastIn<IDLE||(P.active&&!P.paused&&n-lastIn<PLAYMAX)};
  const p2=n=>String(n).padStart(2,"0"),hm=s=>{const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return h?`${h}<em>시간</em> ${m}<em>분</em>`:`${m}<em>분</em>`};
- const MS=[1,10,100,1000,1e4],MSN={1000:"1천",1e4:"1만"},DN="일월화수목금토";
+ const MS=[1,10,100,1000],MSN={1000:"1천"},DN="일월화수목금토";
  const mq=matchMedia("(hover:hover) and (pointer:fine) and (min-width:900px)");
  let L=null,R=null,key="";
  function build(){if(L)return;L=document.createElement("aside");R=document.createElement("aside");L.className="sidep sidel";R.className="sidep sider";L.setAttribute("aria-label","나의 학습 통계");R.setAttribute("aria-label","지금 시각과 오늘 공부");document.body.append(L,R);
@@ -2516,13 +2516,13 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  function stats(){let d=null;try{d=JSON.parse(localStorage.getItem(LK+"statspage")||"null")}catch(e){}return d&&d.tl===LANG.code&&d.totals?d:null}
  function left(){const d=stats(),t=d&&d.totals||{},Lo=LORDER(),pr=MINE.prog(Lo,isSeen),hrs=T.t/3600;
   const td=d&&d.daily&&d.daily.length?d.daily[d.daily.length-1]:null,tdn=td&&String(td[0]).slice(-5)===day().slice(-5)?td[1]:null;
-  const lp=Math.min(100,Math.max(0,Math.log10(Math.max(hrs,1))/4*100)),nx=MS.find(m=>m>hrs)||1e4;
+  const lp=Math.min(100,Math.max(0,Math.log10(Math.max(hrs,1))/3*100)),nx=MS.find(m=>m>hrs)||1000;
   const ds=Object.keys(T.d).sort().slice(-14),avg=ds.length?ds.reduce((a,k)=>a+T.d[k],0)/ds.length:0,eta=avg>60?Math.ceil((nx-hrs)*3600/avg):0;
   const inL=new Set(Lo),top=[];(d&&d.top||[]).forEach(r=>{let c=String(r[0]);const m=/^([a-z]{2,3}):(.*)$/.exec(c);if(m){if(m[1]!==LANG.code)return;c=m[2]}if(inL.has(c)&&!isSeen(c)&&!top.includes(c))top.push(c)});
   const lang=(window.SWL&&SWL.get(LANG.code)||{}).ko||LANG.name;
   const tile=(k,v,u,x)=>`<div${x?` class="${x}"`:""}><div class="k">${k}</div><div class="n sm">${v}<em>${u}</em></div></div>`;
-  return `<div class="sc"><div class="hd">나의 공부 시간<small>1만 시간까지</small></div><div class="n">${hm(T.t)}</div><div class="lad" style="--lp:${lp.toFixed(1)}%">${MS.map(m=>`<span class="${hrs>=m?"ok":""}"><i></i>${MSN[m]||m}</span>`).join("")}</div>`+
-   `<div class="s">1만 시간의 <b>${(hrs/100).toFixed(2)}%</b>${eta?` · ${MSN[nx]||nx}시간까지 약 ${eta.toLocaleString()}일`:""}</div></div>`+
+  return `<div class="sc"><div class="hd">나의 공부 시간<small>1천 시간까지</small></div><div class="n">${hm(T.t)}</div><div class="lad" style="--lp:${lp.toFixed(1)}%">${MS.map(m=>`<span class="${hrs>=m?"ok":""}"><i></i>${MSN[m]||m}</span>`).join("")}</div>`+
+   `<div class="s">1천 시간의 <b>${(hrs/10).toFixed(1)}%</b>${eta?` · ${MSN[nx]||nx}시간까지 약 ${eta.toLocaleString()}일`:""}</div></div>`+
    `<div class="sc g2">${t.devices?tile(`<span title="${esc(lang)}를 공부한 기기 수">학습자</span>`,Number(t.devices).toLocaleString(),"명"):""}${tile("접속",VS.n.toLocaleString(),"번")}${tile("공부한 날",DAYS.length,"일")}${tile("연속",streak(),"일")}`+
    `<div class="w"><div class="k">공부한 묶음</div><div class="n sm">${pr.n.toLocaleString()}<em>/ ${pr.all.toLocaleString()}</em></div><div class="bar"><i style="width:${pr.bar}%"></i></div></div>`+
    `<div class="s w">${tdn?`오늘 ${Number(tdn).toLocaleString()}명이 함께 공부했어요 · `:""}${esc(T.s.slice(5).replace("-","월 ").replace(/^0/,""))}일부터 센 기록</div></div>`+
