@@ -2349,6 +2349,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  document.head.appendChild(st);
  /* v1.117.2 RYU (phone, intro → lesson: the pill sat on the dock, --dkh was measured while the dock was hidden): the pill, list and 말랑이 stand on the dock's real top edge */
  setInterval(()=>{if(!H.classList.contains("vcon"))return;const d=document.querySelector("#dock .dkbar");if(!d||!d.offsetParent)return;const k=parseFloat(getComputedStyle(H).zoom)||1,v=Math.max(0,Math.round(innerHeight-d.getBoundingClientRect().top/k))+"px";if(H.style.getPropertyValue("--vcb")!==v)H.style.setProperty("--vcb",v)},300);
+ /* the last way of listening (one line / 묶음 / 연속), for 시작 */let lastMd="one";setInterval(()=>{if(P.active)lastMd=P.single?"one":P.chain?"chain":"bundle"},400);
  let on=false,rec=null,live=false,ends=[],waitT=0,wasPlay=false,mas=null,okT=0,done=new Set(),sess=0;
  /* the pill */
  const dim=document.createElement("div");dim.id="vcdim";document.body.appendChild(dim);const pill=document.createElement("div");pill.id="vcpill";pill.setAttribute("role","status");document.body.appendChild(pill);
@@ -2378,10 +2379,13 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   else if(k==="go"){const c=P.active&&P.queue[Math.min(P.i,P.queue.length-1)],el=c&&c.id&&document.getElementById(c.id),r=el&&el.offsetParent&&el.getBoundingClientRect(),seen=r&&r.bottom>40&&r.top<innerHeight-60;
    if(P.active&&seen){if(P.hold!=null)releaseHold();else if(P.paused)setPaused(false)}else{run("start");return}}
   /* v1.117.2 RYU: "시작" = play the bundle from the word / sentence now at the top of the screen (not from its first line) */
-  else if(k==="start"){if(P.active)stopPlay();let its=[];try{its=bundleItems(curBun())}catch(e){}
+  /* v1.117.3 RYU: 시작 keeps the way the user was listening: after a one-line repeat (or before anything played) = like tapping the line now on top
+     of the screen (반복 setting, ∞ = endless); after 묶음 재생 = 묶음 from there; after 연속 재생 = 연속 from there */
+  else if(k==="start"){const md=P.active?(P.single?"one":P.chain?"chain":"bundle"):lastMd;if(P.active)stopPlay();let its=[];try{its=bundleItems(curBun())}catch(e){}
    if(!its.length){const b=pbtn();if(b)b.click()}else{const st=document.getElementById("stick"),T=st&&!st.hidden?Math.max(0,st.getBoundingClientRect().bottom):0;
     const R=it=>{const el=it.id&&document.getElementById(it.id);return el&&el.offsetParent?el.getBoundingClientRect():null};/* the first one that starts on screen; else one cut at the top */let j=its.findIndex(it=>{const r=R(it);return r&&r.top>=T-8&&r.top<innerHeight*.75});if(j<0)j=its.findIndex(it=>{const r=R(it);return r&&r.bottom>T+24&&r.top<innerHeight*.75});
-    play(its.slice(Math.max(0,j)),true,2,false)}}
+    if(md==="one"){const it=its[Math.max(0,j)],el=it&&it.id&&document.getElementById(it.id);if(el&&el.classList.contains("entry-head")){const ab=el.querySelector("[data-sayall]");if(ab){tapHead(el,ab)}else play([it],true)}else{const sb=el&&el.querySelector("[data-say]");if(sb)sb.click();else if(it)play([it],true)}}
+    else play(its.slice(Math.max(0,j)),true,2,md==="chain")}}
   else if(k==="nb"||k==="pb"){const was=P.active;key(k==="nb"?".":",");if(was)setTimeout(()=>{const b=pbtn();if(b)b.click()},700)}
   flash(LAB[k])}
  /* 말랑아 */
