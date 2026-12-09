@@ -1,5 +1,5 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.123.3";
+const SHELL="speakworld-shell-v1.123.4";
 /* v1.119.0 (RYU 2026-12-09): lo/km sentence clips remade with a 0.35 s pause at each written space (phrase break); AUDIO_INDEX versions bumped */
 /* v1.119.1 (RYU 2026-12-09): Lao headword ໄກ (q0dvfa, m_) cut from the ບໍ່ໄກ clip, ໄກບໍ? = that ໄກ + its own ບໍ (old ໄກ sounded like 케) */
 /* v1.120.0 (RYU 2026-12-09): wide mouse PC lesson page = left (학습 시간·1만 시간, 학습자, 접속, 묶음, 안 본 인기 묶음) and right (시계, 오늘 공부, 이번 주) side panels; body narrower */
@@ -12,6 +12,7 @@ const SHELL="speakworld-shell-v1.123.3";
 /* v1.123.1 (RYU 2026-12-09 "아이패드 가로 화면에도"): side panels on touch tablets held sideways (≥1100 px), body 700–880 */
 /* v1.123.2 (RYU 2026-12-10): 기기 연결 in the iPhone/iPad home-screen app shows the code box first (the camera opens the QR in Safari, which keeps a separate record); sideways iPad with side panels = page at 92% (html.tabz), panels narrower at 90% */
 /* v1.123.3 (RYU 2026-12-10): 기기 연결 list — 빼기 on another device (e.g. the iPhone Safari copy); a device taken off stops syncing */
+/* v1.123.4 (RYU 2026-12-10): ⚙ sheet taps no longer open the 묶음 list hidden underneath (한국어 음성 would not switch on); dark sheet 닫기 bar has a background */
 const LANGS=["lo","th","rw","sw","km","bn","vi","ne","id","mn","en","es","el"];/* language codes; saved clips of each language: IndexedDB "audio-<code>" */
 const JS="speakworld-js",STC="speakworld-static";/* STC: pictures, fonts, CSS, kept across versions (refreshed in the background) *//* versioned scripts (app.js?v=…, lang/<code>/data.js?v=…) live here, kept across versions, only the newest of each file kept */
 /* RYU 2026-11-29: a language's audio/index.js is kept when that language is first used, not all of them at install (1 MB at the first start) */
