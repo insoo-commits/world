@@ -2534,7 +2534,9 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   const seg=`<span class="rkseg">${Object.keys(RKMS).map(m=>`<button type="button" data-rkm="${m}" class="${m===md?"on":""}" aria-pressed="${m===md}">${RKMS[m]}</button>`).join("")}</span>`;
   let body;
   if(!x)body=`<div class="s">${navigator.onLine?"순위를 불러오는 중이에요.":"인터넷에 연결되면 순위가 보여요."}</div>`;
-  else{const of=md==="a"?`${esc(lang)} 학습자 ${x.n.toLocaleString()}명 중`:`${RKMS[md]} 공부한 ${x.n.toLocaleString()}명 중`;
+  else{/* v1.125.3 (RYU 2026-12-10): 전체 = the intro's learner count for this language (same stats copy), never fewer than the ranked */
+   const st=stats(),ln=Math.max(x.n,st&&st.totals&&+st.totals.devices||0);
+   const of=md==="a"?`${esc(lang)} 학습자 ${ln.toLocaleString()}명 중`:`${RKMS[md]} 공부한 ${x.n.toLocaleString()}명 중`;
    const head=x.me?`<div class="rkh"><span class="big">${x.me}<em>위</em></span><span class="of">${of}</span></div>`:`<div class="rkh"><span class="of">아직 순위에 없어요 · 1분 이상 공부하면 들어가요</span></div>`;
    const li=[];x.rows.forEach((r,i)=>{const nx=x.rows[i+1];li.push(`<li class="${r.me?"me":""}"><span class="no">${r.no}</span><span class="nm">${esc(r.nm)}</span><span class="tm">${fmt(r.t)}</span></li>`);
     if(nx&&nx.me)li.push(`<li class="gap"><b>${fmt(r.t-nx.t+60)}</b> 더 하면 ${r.no}위</li>`);
