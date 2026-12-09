@@ -2618,12 +2618,14 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  const body=d=>JSON.stringify({sync:d});
  function push(beacon){if(!okCode(G.code)||!navigator.onLine)return;const b=body({code:G.code,id:G.id,tl:LANG.code,dev:M.dev,os:M.os,d:mine()});
   if(beacon&&navigator.sendBeacon){navigator.sendBeacon(STATS_URL,new Blob([b],{type:"text/plain"}));return}
-  return fetch(STATS_URL,{method:"POST",mode:"no-cors",body:b,keepalive:b.length<60000}).catch(()=>{})}
+  return fetch(STATS_URL,{method:"POST",mode:"no-cors",body:b,keepalive:b.length<60000}).then(()=>1,()=>0)}
  const get=c=>fetch(STATS_URL+"?sync=1&code="+encodeURIComponent(c)+"&tl="+LANG.code,{cache:"no-store"}).then(r=>r.json()).then(o=>{if(!o||!o.ok)throw 0;return o});
  /* one at a time; a call while one runs waits for it and then runs again (v1.122.2: 연결하기 during the open-time sync did nothing for 3 min) */
  let cur=null;
  function sync(){if(cur)return cur.then(()=>sync());if(!okCode(G.code)||!navigator.onLine)return Promise.resolve();
-  return cur=get(G.code).then(o=>{join(o.recs);const dv=(o.devs||[]).filter(d=>d.id!==G.id).concat([{id:G.id,dev:M.dev,os:M.os,at:Date.now()}]);G=Object.assign(gget(),{devs:dv,at:Date.now()});gput(G);return push()}).catch(()=>{}).then(()=>{cur=null;redraw()})}
+  return cur=get(G.code).then(o=>{/* v1.123.3: this device was taken off the list on another device (빼기) → stop syncing here (its record stays) */
+   if(G.ok&&!(o.devs||[]).some(d=>d.id===G.id)){G=Object.assign(gget(),{code:"",devs:[],at:0,ok:0});gput(G);store.set(OK,null);store.set(LK+"syov",{});if(window.SIDEP)SIDEP.others(null);if(box)draw();return}
+   join(o.recs);const dv=(o.devs||[]).filter(d=>d.id!==G.id).concat([{id:G.id,dev:M.dev,os:M.os,at:Date.now()}]);G=Object.assign(gget(),{devs:dv,at:Date.now()});gput(G);return push()}).then(r=>{if(r&&!G.ok){G=Object.assign(gget(),{ok:1});gput(G)}}).catch(()=>{}).then(()=>{cur=null;redraw()})}
  if(okCode(G.code)){const o=store.get(OK,null);if(o&&window.SIDEP)SIDEP.others(o);setTimeout(sync,7000)}
  setInterval(()=>{if(!document.hidden)sync()},EVERY);
  document.addEventListener("visibilitychange",()=>{if(document.hidden)push(true);else if(okCode(G.code)&&Date.now()-(G.at||0)>60e3)sync()});
@@ -2669,12 +2671,12 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
     (o?`<div class="sy-h">합친 뒤 내 기록 · ${esc((window.SWL&&SWL.get(LANG.code)||{}).ko||LANG.name)}</div>`+sumH(sums(o.recs)):"")+
     (G.code&&G.code!==c&&on?`<p class="sy-note">지금 연결된 코드 ${esc(G.code)}에서는 빠져요.</p>`:"")+
     (IOSWEB?`<p class="sy-note sy-ios">홈 화면에 설치한 앱으로 공부한다면, 아이폰·아이패드는 설치한 앱과 사파리의 기록이 따로 있어요. 설치한 앱을 열고 ⚙ 학습 설정 › 기기 연결 칸에 이 코드를 넣어 주세요.</p>`:"")+`<button type="button" class="sy-main" data-syok="${esc(c)}">연결하기</button><div class="sy-c"><button type="button" class="sy-link" data-syx>나중에</button></div>`;return}
-  if(!okCode(G.code)){G.code=mkCode();G.devs=[];gput(G);push()}
+  if(!okCode(G.code)){G.code=mkCode();G.devs=[];G.ok=0;gput(G);push()}
   const qr=window.qrcode?qrSvg(link(G.code)):'<i class="sy-qw"></i>';if(!window.qrcode)loadQR().then(()=>{if(box&&view===v0)draw()},()=>{});const v0=view;
   const qrH=`<div class="sy-qr"><div class="sy-qi">${qr}</div><div><div class="big">다른 기기의 카메라로 찍으세요</div><div class="sm">앱이 열리고 “이 기기를 연결할까요?”라고 물어요. 한 번만 하면 그 뒤로는 저절로 맞춰져요.</div></div></div>`;
   if(on&&view!=="add"){p.innerHTML=head("기기 연결","PC·패드·폰 기록을 하나로")+
     `<div class="sy-h">연결된 기기 ${devs.length}대${G.at?` <span class="sy-ok">· ${ago(G.at)} 맞춤</span>`:""}</div><ul class="sy-dev">`+
-    devs.map(d=>`<li><div class="ic">${svg(IC[d.dev]||IC.computer)}</div><span>${d.id===G.id?"이 "+(M.dev==="computer"?"컴퓨터":M.dev==="tablet"?"태블릿":"휴대폰"):esc(dname(d.dev,d.os))}<small>${d.id===G.id?esc(dname(M.dev,M.os))+" · 지금":esc(ago(d.at))}</small></span>${d.id===G.id?"<em>이 기기</em>":""}</li>`).join("")+"</ul>"+
+    devs.map(d=>`<li><div class="ic">${svg(IC[d.dev]||IC.computer)}</div><span>${d.id===G.id?"이 "+(M.dev==="computer"?"컴퓨터":M.dev==="tablet"?"태블릿":"휴대폰"):esc(dname(d.dev,d.os))}<small>${d.id===G.id?esc(dname(M.dev,M.os))+" · 지금":esc(ago(d.at))}</small></span>${d.id===G.id?"<em>이 기기</em>":`<button type="button" class="sy-rm" data-syrm="${esc(d.id)}" aria-label="목록에서 빼기">빼기</button>`}</li>`).join("")+"</ul>"+
     `<div class="sy-h">모두 합친 기록 · ${esc((window.SWL&&SWL.get(LANG.code)||{}).ko||LANG.name)}</div>`+sumH(sums())+
     `<div class="sy-h">기록 코드</div>`+codeH(G.code,true)+
     `<div class="sy-row2"><button type="button" class="sy-btn" data-syadd>다른 기기 더 연결</button><button type="button" class="sy-link" data-syoff>이 기기 연결 끊기</button></div>`+foot();return}
@@ -2692,16 +2694,20 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   get(c).then(o=>{if(!(o.devs||[]).some(d=>d.id!==G.id)){if(box&&view!=="ask"){err("이 코드로 연결된 기기가 없어요. 코드를 다시 확인해 주세요.");if(b){b.disabled=false;b.textContent="연결"}return}open("ask",{code:c,o:null});return}open("ask",{code:c,o})},
    ()=>{if(b){b.disabled=false;b.textContent="연결"}if(box&&view!=="ask")err("인터넷에 연결된 뒤 다시 해 주세요.");else open("ask",{code:c,o:null})})}
  function connect(c){const old=G.code;if(old&&old!==c)fetch(STATS_URL,{method:"POST",mode:"no-cors",body:body({code:old,id:G.id,del:1})}).catch(()=>{});
-  G=Object.assign(gget(),{code:c,devs:[],at:0});gput(G);view="";if(box)box.querySelector(".syp").innerHTML=head("연결하는 중…","잠시만 기다려 주세요");
+  G=Object.assign(gget(),{code:c,devs:[],at:0,ok:0});gput(G);view="";if(box)box.querySelector(".syp").innerHTML=head("연결하는 중…","잠시만 기다려 주세요");
   sync().then(()=>{if(!box)open("");else draw()})}
  function off(){if(!okCode(G.code))return;fetch(STATS_URL,{method:"POST",mode:"no-cors",body:body({code:G.code,id:G.id,del:1})}).catch(()=>{});
-  G=Object.assign(gget(),{code:"",devs:[],at:0});gput(G);store.set(OK,null);store.set(LK+"syov",{});if(window.SIDEP)SIDEP.others(null);close();tip("이 기기의 연결을 끊었어요. 지금까지 합친 기록은 이 기기에 남아요.")}
+  G=Object.assign(gget(),{code:"",devs:[],at:0,ok:0});gput(G);store.set(OK,null);store.set(LK+"syov",{});if(window.SIDEP)SIDEP.others(null);close();tip("이 기기의 연결을 끊었어요. 지금까지 합친 기록은 이 기기에 남아요.")}
  function click(e){const t=e.target.closest("button,[data-syx]");if(!t)return;
   if(t.hasAttribute("data-syx")){close();return}
   if(t.hasAttribute("data-sycp")){const c=G.code;(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>{t.textContent="복사됨"},()=>{const r=document.createRange(),b=box.querySelector(".sy-code b");r.selectNodeContents(b);const s=getSelection();s.removeAllRanges();s.addRange(r)});return}
   if(t.hasAttribute("data-syin")){enter();return}
   if(t.hasAttribute("data-syok")){connect(t.dataset.syok);return}
   if(t.hasAttribute("data-syadd")){view="add";draw();return}
+  /* v1.123.3 (RYU 2026-12-10 "기기 목록에 같이 뜬다 … 하나씩 어떻게 지울 수 있니?"): take another device off the code (e.g. the Safari copy on an iPhone) */
+  if(t.hasAttribute("data-syrm")){if(!t.dataset.sure){t.dataset.sure=1;t.textContent="한 번 더 누르면 빼요";return}const id=t.dataset.syrm;
+   fetch(STATS_URL,{method:"POST",mode:"no-cors",body:body({code:G.code,id,del:1})}).catch(()=>{}).then(()=>setTimeout(sync,1500));
+   G=Object.assign(gget(),{devs:(G.devs||[]).filter(d=>d.id!==id)});gput(G);draw();redraw();return}
   if(t.hasAttribute("data-syoff")){if(t.dataset.sure){off();return}t.dataset.sure=1;t.textContent="한 번 더 누르면 끊어요";return}}
  function tip(t){const d=document.createElement("div");d.className="sytip";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.classList.add("out"),2600);setTimeout(()=>d.remove(),3000)}
  function redraw(){document.querySelectorAll("[data-syst]").forEach(b=>b.innerHTML=stTxt());if(box&&view==="")draw()}
@@ -2738,6 +2744,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   '@media (max-width:600px){#sysh .sy-qr{grid-template-columns:120px 1fr;gap:12px}#sysh .sy-qi{width:120px;height:120px}}'+
   '#sysh .sy-dev{list-style:none;margin:0;padding:0}#sysh .sy-dev li{display:flex;align-items:center;gap:12px;padding:9px 2px;border-top:1px dashed var(--line);font-size:16px}#sysh .sy-dev li:first-child{border-top:0}'+
   '#sysh .sy-dev .ic{flex:none;color:var(--accent);width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 9%,transparent)}#sysh.dk .sy-dev .ic{color:color-mix(in srgb,var(--accent) 55%,#fff)}'+
+  '#sysh .sy-rm{font:inherit;font-size:13px;font-weight:600;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer;white-space:nowrap}#sysh .sy-rm[data-sure]{color:#C0392B;border-color:#C0392B}#sysh.dk .sy-rm[data-sure]{color:#FF8A7A;border-color:#FF8A7A}'+
   '#sysh .sy-dev span{flex:1}#sysh .sy-dev small{display:block;color:var(--muted);font-size:13px}#sysh .sy-dev em{font-style:normal;font-size:12.5px;font-weight:600;color:#1E7F4F;border:1px solid color-mix(in srgb,#1E7F4F 35%,transparent);border-radius:9px;padding:1px 8px}#sysh.dk .sy-dev em{color:#6FD3A0}'+
   '#sysh .sy-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;background:color-mix(in srgb,var(--accent) 6%,transparent);border-radius:14px;padding:12px 6px}#sysh .sy-sum b{display:block;font-size:21px;white-space:nowrap}#sysh .sy-sum span{font-size:13px;color:var(--muted)}'+
   '#sysh .sy-note.sy-ios{background:color-mix(in srgb,#F2B200 14%,transparent);border-radius:12px;padding:10px 12px;color:var(--ink)}#sysh .sy-note{font-size:13.5px;color:var(--muted);line-height:1.55;margin:12px 0 0}#sysh .sy-n0{margin-top:8px}'+
