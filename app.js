@@ -2386,7 +2386,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  const find=(s,loose)=>{const n=norm(s);for(const [k,re] of CMD){if(re.test(n))return k}if(loose){for(const [k,re] of CMD){const w=re.source.slice(2,-2).split("|");if(w.some(x=>x.length>1&&n.includes(x)))return k}}return null};
  const key=k=>document.dispatchEvent(new KeyboardEvent("keydown",{key:k,bubbles:true,cancelable:true}));
  const pbtn=()=>document.querySelector('#bact [data-playbundle]:not([data-chain])');
- function run(k){if(document.documentElement.classList.contains("swsetson"))return;
+ let fMd=null;function run(k){if(document.documentElement.classList.contains("swsetson"))return;
   /* v1.117.6 RYU 2026-12-09 ("묶음 재생이 아닌데도 무한반복에서 다음 줄로 간다"): with nothing playing, 다음 / 이전 / 다시 = 시작 (the line on top of the
      screen, the way of listening last used; one line by the 반복 setting at first). They used to start 묶음 재생 from the top, so a later 시작 kept 묶음. */
   if(k==="next"||k==="prev"){if(P.active){if(P.paused&&P.hold==null)setPaused(false);key(k==="next"?"ArrowRight":"ArrowLeft")}else{run("start");return}}
@@ -2399,12 +2399,14 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   /* v1.117.2 RYU: "시작" = play the bundle from the word / sentence now at the top of the screen (not from its first line) */
   /* v1.117.3 RYU: 시작 keeps the way the user was listening: after a one-line repeat (or before anything played) = like tapping the line now on top
      of the screen (반복 setting, ∞ = endless); after 묶음 재생 = 묶음 from there; after 연속 재생 = 연속 from there */
-  else if(k==="start"||k==="first"){/* v1.117.9 RYU: 처음 keeps 묶음/연속 only while one is playing; otherwise the first line alone, the 반복 count */const md=P.active?(P.single?"one":P.chain?"chain":"bundle"):k==="first"?"one":lastMd;if(P.active)stopPlay();let its=[];try{its=bundleItems(curBun())}catch(e){}
+  else if(k==="start"||k==="first"){/* v1.117.9 RYU: 처음 keeps 묶음/연속 only while one is playing; otherwise the first line alone, the 반복 count */const md=fMd||(P.active?(P.single?"one":P.chain?"chain":"bundle"):k==="first"?"one":lastMd);fMd=null;if(P.active)stopPlay();let its=[];try{its=bundleItems(curBun())}catch(e){}
    if(!its.length){const b=pbtn();if(b)b.click()}else{const st=document.getElementById("stick"),T=st&&!st.hidden?Math.max(0,st.getBoundingClientRect().bottom):0;
     const R=it=>{const el=it.id&&document.getElementById(it.id);return el&&el.offsetParent?el.getBoundingClientRect():null};/* the first one that starts on screen; else one cut at the top */let j=its.findIndex(it=>{const r=R(it);return r&&r.top>=T-8&&r.top<innerHeight*.75});if(j<0)j=its.findIndex(it=>{const r=R(it);return r&&r.bottom>T+24&&r.top<innerHeight*.75});if(k==="first")j=0;
     if(md==="one"){const it=its[Math.max(0,j)],el=it&&it.id&&document.getElementById(it.id);if(el&&el.classList.contains("entry-head")){const ab=el.querySelector("[data-sayall]");if(ab){tapHead(el,ab)}else play([it],true)}else{const sb=el&&el.querySelector("[data-say]");if(sb)sb.click();else if(it)play([it],true)}}
     else play(its.slice(Math.max(0,j)),true,2,md==="chain")}}
-  else if(k==="nb"||k==="pb"){const was=P.active;key(k==="nb"?".":",");if(was)setTimeout(()=>{const b=pbtn();if(b)b.click()},700)}
+  else if(k==="nb"||k==="pb"){/* v1.118.1 RYU 2026-12-09 ("개별문장으로 진행되다가 건너를 하면 다음묶음 연속재생이 됨"): 건너/돌아 keep the way of listening:
+    one line → the first line of the next/previous 묶음 alone (반복 count); 묶음/연속 → that from its first line */
+   const was=P.active,md=was?(P.single?"one":P.chain?"chain":"bundle"):null;key(k==="nb"?".":",");if(was)setTimeout(()=>{if(P.active)return;fMd=md;run("first")},700)}
   flash(LAB[k])}
  /* 말랑아 */
  /* v1.117.4 RYU 2026-12-09 "말랑이와 제이는 좀 귀여운 목소리로": the answers are short recordings in a cute child's voice (img/ele/ans/*.mp3 = JeyCampus'
