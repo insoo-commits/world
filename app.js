@@ -2384,8 +2384,10 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  const key=k=>document.dispatchEvent(new KeyboardEvent("keydown",{key:k,bubbles:true,cancelable:true}));
  const pbtn=()=>document.querySelector('#bact [data-playbundle]:not([data-chain])');
  function run(k){if(document.documentElement.classList.contains("swsetson"))return;
-  if(k==="next"||k==="prev"){if(P.active){if(P.paused&&P.hold==null)setPaused(false);key(k==="next"?"ArrowRight":"ArrowLeft")}else{const b=pbtn();if(b)b.click()}}
-  else if(k==="again"){if(!P.active){const b=pbtn();if(b)b.click()}else if(P.single){const q0=P.queue[0],el=q0&&q0.id&&document.getElementById(q0.id),b=el&&el.querySelector("[data-say]");if(b)b.click()}
+  /* v1.117.6 RYU 2026-12-09 ("묶음 재생이 아닌데도 무한반복에서 다음 줄로 간다"): with nothing playing, 다음 / 이전 / 다시 = 시작 (the line on top of the
+     screen, the way of listening last used; one line by the 반복 setting at first). They used to start 묶음 재생 from the top, so a later 시작 kept 묶음. */
+  if(k==="next"||k==="prev"){if(P.active){if(P.paused&&P.hold==null)setPaused(false);key(k==="next"?"ArrowRight":"ArrowLeft")}else{run("start");return}}
+  else if(k==="again"){if(!P.active){run("start");return}else if(P.single){/* v1.117.6: tapping the playing line would stop it; stop, then play it again */const q0=P.queue[0],el=q0&&q0.id&&document.getElementById(q0.id),b=el&&el.querySelector("[data-say]");if(b){stopPlay();if(el.classList.contains("entry-head")){const ab=el.querySelector("[data-sayall]");if(ab)tapHead(el,ab);else b.click()}else b.click()}}
    else if(P.hold!=null){try{holdAt(P.hold)}catch(e){}}else{const tok=P.token;try{aud().pause()}catch(e){}P.k=0;P.rel=0;const c=P.queue[Math.min(P.i,P.queue.length-1)];if(c&&c.gs!=null)P.i=c.gs;if(P.paused)setPaused(false);P.ctr=1;nextPlay(tok)}}
   else if(k==="stop"){if(P.active&&!P.paused)setPaused(true)}
   /* v1.117.2 RYU: "계속" goes on from the paused line only while that line is still on screen; after the page was moved away it plays from what is on screen now (= 시작) */
