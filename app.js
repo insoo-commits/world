@@ -2491,3 +2491,63 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#swsets [data-vc],#intro [data-vc]");if(!b)return;e.preventDefault();e.stopPropagation();if(!SR)return;if(on)setOn(false);else if(get(OK))setOn(true);else ask()},true);
  window.SW_VC={on:()=>on,set:setOn,heard};
  if(sget(KEY)&&get(OK)&&SR){on=true;H.classList.add("vcon");idle();/* the browser may want a tap first: start at once, and again on the first tap */start();document.addEventListener("pointerdown",()=>{if(on&&!rec)start()},{once:true})}else idle()})();
+
+/* ---------- v1.120.0 (RYU 2026-12-09, 시안 A + 본문 폭 줄임 + 아래 막대와 같은 색): wide mouse PC — left = this language's numbers and mine, right = clock + today's study.
+   Study time (for the 10,000-hour goal) counts a second only when the page is on screen (no intro over it) AND
+   either a click / key / scroll / wheel / touch came in the last 60 s, or a sentence is playing (not paused) with the last touch under 30 min ago.
+   Kept per language: LK+"time" {t: total seconds, d: {day: seconds} (last 60 days), s: first day}. Visits: LK+"visit" {n, at}: +1 when the app opens
+   or comes back after 30 min away. Nothing here is sent anywhere. Panels only when there is room (≥ ~1360 px wide); the body then gets narrower. */
+(()=>{const H=document.documentElement,TK=LK+"time",VK=LK+"visit",IDLE=60e3,PLAYMAX=30*60e3,AWAY=30*60e3;
+ const day=()=>MINE.day(new Date());
+ let T=store.get(TK,null);if(!T||typeof T.t!=="number")T={t:0,d:{},s:day()};
+ let VS=store.get(VK,null);if(!VS||typeof VS.n!=="number")VS={n:0,at:0};
+ let lastIn=Date.now(),dirty=0,on=false;
+ const visit=()=>{const n=Date.now();if(n-(VS.at||0)>AWAY)VS.n++;VS.at=n;store.set(VK,VS)};visit();
+ const save=()=>{if(!dirty)return;dirty=0;const ks=Object.keys(T.d).sort();while(ks.length>60)delete T.d[ks.shift()];store.set(TK,T);store.set(VK,VS)};
+ ["pointerdown","keydown","wheel","scroll","touchstart"].forEach(t=>addEventListener(t,()=>{lastIn=Date.now()},{passive:true,capture:true}));
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)save();else{visit();lastIn=Date.now()}});addEventListener("pagehide",save);
+ const active=()=>{if(document.hidden||H.classList.contains("introon"))return false;const n=Date.now();return n-lastIn<IDLE||(P.active&&!P.paused&&n-lastIn<PLAYMAX)};
+ const p2=n=>String(n).padStart(2,"0"),hm=s=>{const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return h?`${h}<em>시간</em> ${m}<em>분</em>`:`${m}<em>분</em>`};
+ const MS=[1,10,100,1000,1e4],MSN={1000:"1천",1e4:"1만"},DN="일월화수목금토";
+ const mq=matchMedia("(hover:hover) and (pointer:fine) and (min-width:900px)");
+ let L=null,R=null,key="";
+ function build(){if(L)return;L=document.createElement("aside");R=document.createElement("aside");L.className="sidep sidel";R.className="sidep sider";L.setAttribute("aria-label","나의 학습 통계");R.setAttribute("aria-label","지금 시각과 오늘 공부");document.body.append(L,R);
+  L.addEventListener("click",e=>{const li=e.target.closest("[data-sgo]");if(!li)return;if(P.active)stopPlay();goto(li.dataset.sgo);window.scrollTo({top:0})})}
+ function stats(){let d=null;try{d=JSON.parse(localStorage.getItem(LK+"statspage")||"null")}catch(e){}return d&&d.tl===LANG.code&&d.totals?d:null}
+ function left(){const d=stats(),t=d&&d.totals||{},Lo=LORDER(),pr=MINE.prog(Lo,isSeen),hrs=T.t/3600;
+  const td=d&&d.daily&&d.daily.length?d.daily[d.daily.length-1]:null,tdn=td&&String(td[0]).slice(-5)===day().slice(-5)?td[1]:null;
+  const lp=Math.min(100,Math.max(0,Math.log10(Math.max(hrs,1))/4*100)),nx=MS.find(m=>m>hrs)||1e4;
+  const ds=Object.keys(T.d).sort().slice(-14),avg=ds.length?ds.reduce((a,k)=>a+T.d[k],0)/ds.length:0,eta=avg>60?Math.ceil((nx-hrs)*3600/avg):0;
+  const inL=new Set(Lo),top=[];(d&&d.top||[]).forEach(r=>{let c=String(r[0]);const m=/^([a-z]{2,3}):(.*)$/.exec(c);if(m){if(m[1]!==LANG.code)return;c=m[2]}if(inL.has(c)&&!isSeen(c)&&!top.includes(c))top.push(c)});
+  const lang=(window.SWL&&SWL.get(LANG.code)||{}).ko||LANG.name;
+  const tile=(k,v,u,x)=>`<div${x?` class="${x}"`:""}><div class="k">${k}</div><div class="n sm">${v}<em>${u}</em></div></div>`;
+  return `<div class="sc"><div class="hd">나의 공부 시간<small>1만 시간까지</small></div><div class="n">${hm(T.t)}</div><div class="lad" style="--lp:${lp.toFixed(1)}%">${MS.map(m=>`<span class="${hrs>=m?"ok":""}"><i></i>${MSN[m]||m}</span>`).join("")}</div>`+
+   `<div class="s">1만 시간의 <b>${(hrs/100).toFixed(2)}%</b>${eta?` · ${MSN[nx]||nx}시간까지 약 ${eta.toLocaleString()}일`:""}</div></div>`+
+   `<div class="sc g2">${t.devices?tile(`<span title="${esc(lang)}를 공부한 기기 수">학습자</span>`,Number(t.devices).toLocaleString(),"명"):""}${tile("접속",VS.n.toLocaleString(),"번")}${tile("공부한 날",DAYS.length,"일")}${tile("연속",streak(),"일")}`+
+   `<div class="w"><div class="k">공부한 묶음</div><div class="n sm">${pr.n.toLocaleString()}<em>/ ${pr.all.toLocaleString()}</em></div><div class="bar"><i style="width:${pr.bar}%"></i></div></div>`+
+   `<div class="s w">${tdn?`오늘 ${Number(tdn).toLocaleString()}명이 함께 공부했어요 · `:""}${esc(T.s.slice(5).replace("-","월 ").replace(/^0/,""))}일부터 센 기록</div></div>`+
+   (top.length?`<div class="sc sct"><div class="hd">안 본 인기 묶음</div><ul class="ul">${top.slice(0,3).map((c,i)=>`<li data-sgo="${c}" title="${esc(c)}"><span>${esc(bname(c))}</span><b>${i+1}위</b></li>`).join("")}</ul></div>`:"")}
+ function right(){const t=today(),dd=new Date(),wk=[];for(let i=6;i>=0;i--){const x=new Date(dd);x.setDate(dd.getDate()-i);const k=MINE.day(x);wk.push([DN[x.getDay()],(T.d[k]||0)/60,!i])}const mx=Math.max(10,...wk.map(w=>w[1]));
+  return `<div class="sc"><div class="hd">지금 시각</div><div class="clk" data-sclk></div><div class="s" data-sdate></div></div>`+
+   `<div class="sc"><div class="hd">오늘 공부<span class="live" data-slive></span></div><div class="tmr" data-stmr></div><div class="s">오늘 ${Object.keys(t.s).length}묶음${t.q?` · 퀴즈 ${t.q}번`:""}</div></div>`+
+   `<div class="sc"><div class="hd">이번 주<small>분</small></div><div class="wk">${wk.map(w=>`<span class="${w[2]?"td":""}" title="${Math.round(w[1])}분"><i style="height:${Math.max(3,w[1]/mx*34).toFixed(1)}px"></i>${w[0]}</span>`).join("")}</div></div>`}
+ const cls=v=>{if(H.classList.contains("hasside")!==v)H.classList.toggle("hasside",v)};
+ function place(){if(!mq.matches||H.classList.contains("introon")){cls(false);if(L){L.hidden=R.hidden=true}return}
+  const z=parseFloat(getComputedStyle(H).zoom)||1,vw=(window.visualViewport&&visualViewport.width)||innerWidth,side=Math.max(226,vw*.16),appW=Math.min(880*z,vw-2*side);
+  if(appW<700*z){cls(false);if(L){L.hidden=R.hidden=true}return}
+  build();H.style.setProperty("--sidepw",(appW/z)+"px");cls(true);
+  const sd=(vw-appW)/2,w=Math.min(290,sd-36);[L,R].forEach(e=>{const was=e.hidden;e.hidden=false;if(was)key="";e.style.zoom=1/z;e.style.width=w+"px";e.classList.toggle("nar",w<240)});L.style.left=Math.max(12,sd-w-18)+"px";R.style.left=(vw-sd+18)+"px"}
+ function draw(){if(!L||L.hidden)return;const k=[T.t>>6,VS.n,DAYS.length,Object.keys(today().s).length,today().q,LANG.code,(localStorage.getItem(LK+"statspage")||"").length].join();if(k===key)return;key=k;L.innerHTML=left();R.innerHTML=right();fit();tick(1)}
+ /* RYU 2026-12-09: from the top down to half, at most 2/3 of the screen height — the popular list gives way first */
+ function fit(){const lim=innerHeight*2/3,over=()=>L.getBoundingClientRect().bottom>lim;let li;while(over()&&(li=L.querySelector(".sct li:last-child"))){li.remove();if(!L.querySelector(".sct li"))L.querySelector(".sct").remove()}}
+ function tick(only){const d=new Date(),h=d.getHours(),m=d.getMinutes(),s=d.getSeconds();
+  if(!only){const a=active();if(a){const k=day();T.d[k]=(T.d[k]||0)+1;T.t++;dirty++;if(dirty>=15)save()}if(a!==on){on=a;if(R)R.classList.toggle("on",a)}}
+  if(!R||R.hidden)return;const q=x=>R.querySelector(x);
+  const c=q("[data-sclk]");if(c)c.innerHTML=`${p2(h)}:${p2(m)}<small>:${p2(s)}</small>`;
+  const dt=q("[data-sdate]");if(dt)dt.textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${DN[d.getDay()]}요일`;
+  const tm=q("[data-stmr]"),ts=T.d[day()]||0;if(tm)tm.textContent=`${Math.floor(ts/3600)}:${p2(Math.floor(ts/60)%60)}:${p2(ts%60)}`;
+  const lv=q("[data-slive]");if(lv)lv.innerHTML=on?"<i></i>공부 중":"쉬는 중"}
+ place();addEventListener("resize",()=>{place();key="";draw()});mq.addEventListener&&mq.addEventListener("change",place);new MutationObserver(place).observe(H,{attributes:true,attributeFilter:["class"]});
+ setInterval(()=>{tick();if(s5++%5===0)draw()},1000);let s5=0;draw();
+ window.SIDEP={time:()=>T,visits:()=>VS,redraw:()=>{key="";draw()}};
+})();
