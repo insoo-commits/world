@@ -1,5 +1,5 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.117.9";
+const SHELL="speakworld-shell-v1.118.0";
 const LANGS=["lo","th","rw","sw","km","bn","vi","ne","id","mn","en","es","el"];/* language codes; saved clips of each language: IndexedDB "audio-<code>" */
 const JS="speakworld-js",STC="speakworld-static";/* STC: pictures, fonts, CSS, kept across versions (refreshed in the background) *//* versioned scripts (app.js?v=…, lang/<code>/data.js?v=…) live here, kept across versions, only the newest of each file kept */
 /* RYU 2026-11-29: a language's audio/index.js is kept when that language is first used, not all of them at install (1 MB at the first start) */
@@ -33,7 +33,10 @@ self.addEventListener("install",e=>{e.waitUntil(caches.open(SHELL).then(c=>Promi
   FILES.map(f=>fetch(new Request(f,{cache:"reload"})).then(clean).then(r=>{if(r.ok)return c.put(f,r)}).catch(()=>{}))
   .concat(LANGS.flatMap(c=>["_gap75","_gap225","_gap450"].map(k=>fetch("lang/"+c+"/audio/"+k+".mp3",{cache:"reload"}).then(r=>r.ok?r.arrayBuffer().then(b=>aput(c,k,b)):0).catch(()=>{}))))
 )).then(()=>self.skipWaiting()))});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("speakworld-shell-")&&k!==SHELL).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+/* v1.118.0 (RYU 2026-12-09, 말랑이 redrawn): pictures in STC are served from the saved copy first, so the old 말랑이 would stay until the
+   next open. A new version drops the saved img/ele/*.webp there; the new SHELL already holds the fresh ones from install. */
+const dropEle=()=>caches.open(STC).then(c=>c.keys().then(ks=>Promise.all(ks.filter(q=>/\/img\/ele\/[^/]+\.webp$/.test(new URL(q.url).pathname)).map(q=>c.delete(q))))).catch(()=>{});
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("speakworld-shell-")&&k!==SHELL).map(k=>caches.delete(k)))).then(dropEle).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET")return;
   if(u.pathname.includes("/audio/p/"))return;/* v3.44 bundle packs (Cloudflare copy): the app keeps them in IndexedDB itself */
   const am=/\/lang\/([a-z]+)\/audio\/[^/]+\.mp3$/.exec(u.pathname);
