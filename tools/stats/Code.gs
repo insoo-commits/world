@@ -19,6 +19,7 @@
  *   번호 | 올린 때 | 종류 | 제목 | 내용 | 별명 | 운영자 답변 | 숨김 | 고친 때 | 공부 언어 | 앱 버전 | 기기 id | 비밀번호(암호)
  *   RYU: write an answer in "운영자 답변" and it shows under the post; tick "숨김" and the post disappears from the app.
  *   The password is never stored: only a salted SHA-256 hash ("비밀번호(암호)"), so nobody can read it back.
+ * v1.121.0 (RYU 2026-12-09): GET ?mytime=1 = one device's own past study time for the PC side panel (see myTime_).
  * After changing this file: Deploy > Manage deployments > edit (pencil) > Version: New version > Deploy (the URL stays the same).
  */
 var EVENTS = 'events', SUMMARY = 'summary';
@@ -86,12 +87,43 @@ function doGet(e) {
     if (!h0) c0.put('trc', j0, 300);
     return ContentService.createTextOutput(j0).setMimeType(ContentService.MimeType.JSON);
   }
+  if (e && e.parameter && e.parameter.mytime) return json_(myTime_(e.parameter));   // app v1.121.0: this device's past study time
   if (!e || !e.parameter || !e.parameter.stats) return ContentService.createTextOutput('SpeakWorld stats endpoint is working.');
   var tl = /^[a-z]{2,3}$/.test(e.parameter.tl || '') ? e.parameter.tl : '';
   var cache = CacheService.getScriptCache(), key = 'stats' + (tl ? ':' + tl : ''), hit = cache.get(key);
   var json = hit || JSON.stringify(stats_(tl));
   if (!hit) cache.put(key, json, 60);
   return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
+}
+
+/** GET ?mytime=1&id=<device id>&tl=<study language>&before=<ms> (app v1.121.0, RYU 2026-12-09): the study time of ONE device before the app
+ *  started timing it itself, estimated from that device's own events (device time). Events less than 10 minutes apart are one sitting;
+ *  a sitting lasts from its first to its last event plus 2 minutes. Only the device that knows its random id asks for it; no other numbers go out.
+ *  Answer: {ok, sec, d: {day: seconds}, n: sittings}. Cached 10 minutes per device + language. */
+function myTime_(p) {
+  var id = clean_(p.id, 40), tl = /^[a-z]{2,3}$/.test(p.tl || '') ? p.tl : '', before = Number(p.before) || Date.now();
+  if (!id || !tl) return {ok: false};
+  var cache = CacheService.getScriptCache(), key = 'mt:' + id + ':' + tl, hit = cache.get(key);
+  if (hit) return JSON.parse(hit);
+  var sh = sheet_(EVENTS), n = sh.getLastRow(), ts = [];
+  if (n >= 2) sh.getRange(2, 1, n - 1, HEAD.length).getValues().forEach(function (r) {
+    if (String(r[2]) !== id || String(r[12]) !== tl || r[3] === 'tr') return;
+    var m = /^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d):(\d\d)([+-])(\d\d):(\d\d)$/.exec(String(r[1])), t;
+    if (m) { t = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]) - (m[7] === '-' ? -1 : 1) * (+m[8] * 60 + +m[9]) * 60000; }
+    else { t = (r[0] instanceof Date ? r[0] : new Date(r[0])).getTime(); }
+    if (!isNaN(t) && t < before) ts.push([t, m ? m[1] + '-' + m[2] + '-' + m[3] : '']);
+  });
+  ts.sort(function (a, b) { return a[0] - b[0]; });
+  var GAP = 10 * 60000, TAIL = 2 * 60000, sec = 0, d = {}, k = 0, s0 = null, prev = null, day0 = '';
+  var close = function () { if (s0 === null) return; var add = Math.round((Math.min(prev + TAIL, before) - s0) / 1000); sec += add; d[day0] = (d[day0] || 0) + add; k++; };
+  ts.forEach(function (x) {
+    if (s0 === null || x[0] - prev > GAP) { close(); s0 = x[0]; day0 = x[1] || Utilities.formatDate(new Date(x[0]), 'Asia/Seoul', 'yyyy-MM-dd'); }
+    prev = x[0];
+  });
+  close();
+  var out = {ok: true, sec: sec, d: d, n: k};
+  cache.put(key, JSON.stringify(out), 600);
+  return out;
 }
 
 /** translated sentences (event tr): total and this month (Korea time), all languages */

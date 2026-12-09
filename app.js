@@ -2499,7 +2499,15 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
    or comes back after 30 min away. Nothing here is sent anywhere. Panels only when there is room (≥ ~1360 px wide); the body then gets narrower. */
 (()=>{const H=document.documentElement,TK=LK+"time",VK=LK+"visit",IDLE=60e3,PLAYMAX=30*60e3,AWAY=30*60e3;
  const day=()=>MINE.day(new Date());
- let T=store.get(TK,null);if(!T||typeof T.t!=="number")T={t:0,d:{},s:day()};
+ let T=store.get(TK,null);if(!T||typeof T.t!=="number")T={t:0,d:{},s:day(),since:Date.now()};
+ /* v1.121.0 (RYU 2026-12-09 "기존에 공부한 시간은 합산되지 않니?"): the time before this device timed itself comes once from the stats sheet
+    (Code.gs ?mytime: this device's own events, sittings = events under 10 min apart + 2 min). T.since = when local timing began
+    (v1.120.x had no since: it went live 2026-12-09 ~13:00 UTC, so a record started that day began no earlier). T.past = seconds added, T.pd = done. */
+ if(!T.since)T.since=T.s==="2026-12-09"?Date.parse("2026-12-09T12:59:00Z"):Date.parse(T.s+"T00:00:00");
+ function past(){if(T.pd||!STATS_URL||!navigator.onLine||/^(localhost|127\.)/.test(location.hostname))return;const id=ST.meta().id;if(!id)return;
+  fetch(STATS_URL+"?mytime=1&id="+encodeURIComponent(id)+"&tl="+LANG.code+"&before="+T.since,{cache:"no-store"}).then(r=>r.json()).then(o=>{if(!o||!o.ok||T.pd)return;
+   const sec=Math.max(0,Math.round(+o.sec||0));T.past=sec;T.t+=sec;T.pd=1;Object.keys(o.d||{}).forEach(k=>{if(/^\d{4}-\d\d-\d\d$/.test(k)){T.d[k]=(T.d[k]||0)+(+o.d[k]||0);if(k<T.s)T.s=k}});dirty++;save();key="";draw()}).catch(()=>{})}
+ setTimeout(past,6000);
  let VS=store.get(VK,null);if(!VS||typeof VS.n!=="number")VS={n:0,at:0};
  let lastIn=Date.now(),dirty=0,on=false;
  const visit=()=>{const n=Date.now();if(n-(VS.at||0)>AWAY)VS.n++;VS.at=n;store.set(VK,VS)};visit();
@@ -2525,7 +2533,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
    `<div class="s">1천 시간의 <b>${(hrs/10).toFixed(1)}%</b>${eta?` · ${MSN[nx]||nx}시간까지 약 ${eta.toLocaleString()}일`:""}</div></div>`+
    `<div class="sc g2">${t.devices?tile(`<span title="${esc(lang)}를 공부한 기기 수">학습자</span>`,Number(t.devices).toLocaleString(),"명"):""}${tile("접속",VS.n.toLocaleString(),"번")}${tile("공부한 날",DAYS.length,"일")}${tile("연속",streak(),"일")}`+
    `<div class="w"><div class="k">공부한 묶음</div><div class="n sm">${pr.n.toLocaleString()}<em>/ ${pr.all.toLocaleString()}</em></div><div class="bar"><i style="width:${pr.bar}%"></i></div></div>`+
-   `<div class="s w">${tdn?`오늘 ${Number(tdn).toLocaleString()}명이 함께 공부했어요 · `:""}${esc(T.s.slice(5).replace("-","월 ").replace(/^0/,""))}일부터 센 기록</div></div>`+
+   `<div class="s w">${tdn?`오늘 ${Number(tdn).toLocaleString()}명이 함께 공부했어요 · `:""}${+T.s.slice(5,7)}월 ${+T.s.slice(8,10)}일부터 센 기록${T.past>=60?` (예전 ${Math.round(T.past/60).toLocaleString()}분은 사용 기록으로 계산)`:""}</div></div>`+
    (top.length?`<div class="sc sct"><div class="hd">안 본 인기 묶음</div><ul class="ul">${top.slice(0,3).map((c,i)=>`<li data-sgo="${c}" title="${esc(c)}"><span>${esc(bname(c))}</span><b>${i+1}위</b></li>`).join("")}</ul></div>`:"")}
  function right(){const t=today(),dd=new Date(),wk=[];for(let i=6;i>=0;i--){const x=new Date(dd);x.setDate(dd.getDate()-i);const k=MINE.day(x);wk.push([DN[x.getDay()],(T.d[k]||0)/60,!i])}const mx=Math.max(10,...wk.map(w=>w[1]));
   return `<div class="sc"><div class="hd">지금 시각</div><div class="clk" data-sclk></div><div class="s" data-sdate></div></div>`+
