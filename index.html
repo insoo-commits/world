@@ -3094,6 +3094,11 @@ html body #app#app#app#app#app#app#app#app .menubox #subs .sub[aria-selected="tr
 html body #app#app#app#app#app#app#app#app .mine .mn:not(.mn-nx){background:linear-gradient(155deg,Canvas 25%,color-mix(in srgb,var(--lc) 14%,Canvas))!important}
 
 html body #app#app#app#app#app#app#app#app .menubox .tabpanel>#subs{background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 9%,Canvas),color-mix(in srgb,var(--lc) 4%,Canvas))!important;border:1.5px solid var(--lw-bd)!important;border-radius:12px!important;padding:3px!important}
+/* v1.134.1 RYU 2026-12-10 ("주메뉴 아래 선 두께 정도면 좋겠음"): every family bar = 3px, the same as the line under the main menu */
+html body #app#app#app#app#app#app#app#app{--lw-bar:3px solid var(--lc)}
+html body #app#app#app#app#app#app#app#app .entry{border-left:3px solid var(--lc)!important}
+html body #app#app#app#app#app#app#app#app .lh{border-left:3px solid var(--lc)!important}
+html body #app#app#app#app#app#app#app#app .menubox{border-left:3px solid var(--lc)!important;border-right:3px solid var(--lc)!important}
 </style>
 </head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
