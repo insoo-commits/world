@@ -23,5 +23,8 @@ for f in sys.argv[1:]:
             if norm(e)!=norm(am): print('NOTSAME',i,am,'|',e); bad+=1
             if not (LAO.search(nl) and H.search(nr) and H.search(nk)): print('NONEW',i); bad+=1
         elif src!='새로 만듦': print('SRC',i,src); bad+=1
+        else:
+            for k,e in enumerate(r['ex'],1):
+                if norm(e[0])==norm(am): print('SAMEEX',i,k,am,'(새로 만듦인데 예문',k,'과 같음 → 기존 예문으로 바꿀 것)'); bad+=1
     miss=[x for x in ids if x not in seen]
     print(f,'rows',len(seen),'missing',len(miss),miss[:5],'bad',bad)
