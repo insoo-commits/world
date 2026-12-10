@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.140.4";
+const SHELL="speakworld-shell-v1.140.5";
+/* v1.140.5 (RYU 2026-12-10): playing = soft shading, no border */
 /* v1.140.4 (RYU 2026-12-10): mark word readable in dark */
 /* v1.140.3 (RYU 2026-12-10): playing line glow border (C) */
 /* v1.140.2 (RYU 2026-12-10): dark mode chosen tab/sub text white + tab flares */
