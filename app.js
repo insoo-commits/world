@@ -1344,7 +1344,7 @@ function drawMine(){const box=document.getElementById("mine");if(!box)return;
    `<div class="mn mn-pr"><span class="ml">내 진도</span><b>${pct}%<em>${n.toLocaleString()} / ${L.length.toLocaleString()} 묶음</em></b><div class="mbar"><i style="width:${bar}%"></i></div></div>`+
    `<div class="mn mn-td"><span class="ml">오늘 공부</span><b>${tl}<em>묶음${t.q?" · 퀴즈 "+t.q+"번":""}</em></b></div>`+
    (nx?`<button class="mn mn-nx" type="button" data-mine="next" data-id="${nx}"><small>NEXT</small><span>${esc(bname(nx))}</span><i aria-hidden="true">→</i>${ele("think","nxele")}</button>`:"")+
-   ""}
+   "";/* v1.143.0: NEXT also sits on the right side panel — redraw it now, not on the next 5 s tick */if(window.SIDEP)setTimeout(()=>SIDEP.redraw(),0)}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-mine]");if(!t)return;e.stopPropagation();if(P.active)stopPlay();
   if(t.dataset.mine==="next"){goto(t.dataset.id);window.scrollTo({top:0})}
   else{S.mode="quiz";S.qkind="rev";S.quiz=null;S.q="";$("#q").value="";save();render();const s=document.getElementById("sheet");if(s)s.scrollIntoView({block:"start"})}},true);
@@ -2611,7 +2611,9 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
    ""}
  /* v1.125.4 (RYU 2026-12-10): the last 7 days up to today (a Monday would show nothing for Mon–Sun), minutes written over each bar, total in the title */
  function right(){const t=today(),td=day(),wk=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const k=MINE.day(x);wk.push([DN[x.getDay()],((T.d[k]||0)+(O.d[k]||0))/60,k===td,false])}const mx=Math.max(10,...wk.map(w=>w[1])),wsum=wk.reduce((a,w)=>a+w[1],0)*60;
-  return `<div class="sc"><div class="hd">지금 시각</div><div class="clk" data-sclk></div><div class="s" data-sdate></div></div>`+
+  /* v1.143.0 (RYU 2026-12-10 시안 A): the 4 cards above the menu are gone where the side panels show; NEXT moves to the top of this panel */
+  const nb=document.querySelector("#mine .mn-nx"),nxc=nb?`<button class="sc snx" type="button" data-mine="next" data-id="${nb.dataset.id}"><small>NEXT</small><span>${esc((nb.querySelector("span")||{}).textContent||"")}</span><i aria-hidden="true">→</i></button>`:"";
+  return nxc+`<div class="sc"><div class="hd">지금 시각</div><div class="clk" data-sclk></div><div class="s" data-sdate></div></div>`+
    `<div class="sc"><div class="hd">오늘 공부<span class="live" data-slive></span></div><div class="tmr" data-stmr></div><div class="s">오늘 ${Object.keys(t.s).length}묶음${t.q?` · 퀴즈 ${t.q}번`:""}</div><div data-snxt>${rkNext()}</div></div>`+
    `<div class="sc"><div class="hd">최근 7일<small>${wsum>=60?"합계 "+fmt(wsum):"분"}</small></div><div class="wk">${wk.map(w=>`<span class="${w[2]?"td":""}${w[3]?" fu":""}" title="${Math.round(w[1])}분"><b>${w[3]||w[1]<1?"":Math.round(w[1])}</b><i style="height:${w[3]?0:Math.max(3,w[1]/mx*30).toFixed(1)}px"></i>${w[0]}</span>`).join("")}</div></div>`}
  const cls=v=>{if(H.classList.contains("hasside")!==v)H.classList.toggle("hasside",v)};
@@ -2623,7 +2625,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   if(appW<(tab?640:700)*z){off();return}
   build();H.style.setProperty("--sidepw",(appW/z)+"px");cls(true);
   PZ=tab?.9:1;const pz=PZ,sd=(vw-appW)/2,w=Math.min(290,sd-(tab?22:36));[L,R].forEach(e=>{const was=e.hidden;e.hidden=false;if(was)key="";e.style.zoom=pz/z;e.style.width=(w/pz)+"px";e.classList.toggle("nar",w/pz<240);e.classList.toggle("tb",tab)});L.style.left=Math.max(8,sd-w-(tab?11:18))/pz+"px";R.style.left=(vw-sd+(tab?11:18))/pz+"px";pos()}
- function draw(){if(!L||L.hidden)return;const k=[T.t>>6,O.t,VS.n,DAYS.length,Object.keys(today().s).length,today().q,LANG.code,(localStorage.getItem(LK+"statspage")||"").length,RK&&RK.at,RM,day()].join();if(k===key)return;key=k;L.innerHTML=left();R.innerHTML=right();fit();tick(1)}
+ function draw(){if(!L||L.hidden)return;const k=[T.t>>6,O.t,VS.n,DAYS.length,Object.keys(today().s).length,today().q,LANG.code,(localStorage.getItem(LK+"statspage")||"").length,RK&&RK.at,RM,day(),(document.querySelector("#mine .mn-nx")||{dataset:{}}).dataset.id].join();if(k===key)return;key=k;L.innerHTML=left();R.innerHTML=right();fit();tick(1)}
  /* RYU 2026-12-09: from the top down to half, at most 2/3 of the screen height — the popular list gives way first */
  function fit(){const lim=innerHeight*2/3-92,over=()=>L.getBoundingClientRect().height>lim;[".g2>.s.w",".rkc .note"].forEach(q=>{const e=L.querySelector(q);if(e&&over())e.remove()})}
  /* v1.135.0 (RYU 2026-12-10 시안 A "진짜 디지털 시계처럼"): the clock is drawn as 7-segment LCD digits (unlit segments faint) */
@@ -2639,7 +2641,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   const nx=q("[data-snxt]");if(nx&&on){const h=rkNext();if(nx.innerHTML!==h)nx.innerHTML=h}
   if(Date.now()-rkAt>(RK?5*60e3:30e3)&&Date.now()-rk0>8e3)rank()}
  /* RYU 2026-12-09: on the page top the panels start under the wide title band, then move up with the page and stay at the sticky-bar place */
- let pq=0;const pos=()=>{pq=0;if(!L||L.hidden)return;const h=document.querySelector("#app>header"),hb=h&&h.offsetParent?h.getBoundingClientRect().bottom:0,t=Math.round(Math.max(PZ<1?84:92,hb+16)/PZ)+"px";if(L.style.top!==t){L.style.top=R.style.top=t}};
+ let pq=0;const pos=()=>{pq=0;if(!L||L.hidden)return;const h=document.querySelector("#app>header"),hb=h&&h.offsetParent?h.getBoundingClientRect().bottom:0,mb=document.querySelector("#app .menubox"),/* v1.143.0: start level with the menu box (it moved up into the title band) */at=mb&&mb.offsetParent?mb.getBoundingClientRect().top:hb+16,t=Math.round(Math.max(PZ<1?84:92,at)/PZ)+"px";if(L.style.top!==t){L.style.top=R.style.top=t}};
  addEventListener("scroll",()=>{if(!pq){pq=1;requestAnimationFrame(pos)}},{passive:true});
  place();pos();addEventListener("resize",()=>{place();key="";draw();pos()});mq.addEventListener&&mq.addEventListener("change",place);mqT.addEventListener&&mqT.addEventListener("change",()=>{place();key="";draw();pos()});new MutationObserver(place).observe(H,{attributes:true,attributeFilter:["class"]});
  setInterval(()=>{tick();if(s5++%5===0)draw()},1000);let s5=0;draw();
