@@ -3256,6 +3256,10 @@ html body #app#app#app#app#app#app#app#app .box.rel li .rjump{padding-top:10px!i
 /* v1.139.1 (RYU 2026-12-10): iPad landscape with side panels — bundle intro, word/meaning, sentence/reading/translation, 확인 문제 one more step smaller */
 @media (orientation:landscape){html.tab.hasside #view .line .lm>.t1,html.tab.hasside #view .entry-head>.w,html.tab.hasside #view .face .fr>.big{zoom:.74}html.tab.hasside #view .line .lm>:is(.t2,.ko),html.tab.hasside #view .entry-head .ehs>:is(.r,.m),html.tab.hasside #view .face .bk>:is(.rd,.ko){zoom:.81}html.tab.hasside #band p.bintro,html.tab.hasside #band .bandtxt p,html.tab.hasside #view .qzb .qa .qq,html.tab.hasside #view .qzb .qa .qr button{zoom:.9}}
 
+
+/* v1.139.2 (RYU 2026-12-10): | lines between sub-menu chips like Jey (v1.134.0 dividers were hidden by an older display:none) */
+html body #app#app#app#app#app#app#app#app .menubox #subs .sub+.sub::before{display:block!important;content:""!important;position:absolute;left:0;top:28%;bottom:28%;width:1px;background:color-mix(in srgb,var(--lc) 22%,var(--line2))!important}
+
 </style>
 </head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
