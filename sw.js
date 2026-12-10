@@ -18,7 +18,7 @@ const SHELL="speakworld-shell-v1.125.4";
 /* v1.125.1 (RYU 2026-12-10): sideways iPad side panels smaller text and tighter lines so they end higher (.sidep.tb) */
 /* v1.125.2 (RYU 2026-12-10): 나의 순위 opens on 이번 주 (was 오늘); a learner's own pick is kept. Code.gs rankSeed_ fills past study time once */
 /* v1.125.3 (RYU 2026-12-10): 나의 순위 전체 learner count = the intro count (same stats copy); Code.gs seed drops GHOST devices like stats_ */
-/* v1.125.4 (RYU 2026-12-10): side panel 이번 주 = Mon–Sun with minutes over each bar; 공부한 날 · 연속 · 공부한 묶음 on one line; PC ⚙ 학습 설정 sheet at 76% so it fits one screen */
+/* v1.125.4 (RYU 2026-12-10): side panel 최근 7일 bars with minutes over each bar; 공부한 날 · 연속 · 공부한 묶음 on one line; PC ⚙ 학습 설정 sheet at 76% so it fits one screen */
 const LANGS=["lo","th","rw","sw","km","bn","vi","ne","id","mn","en","es","el"];/* language codes; saved clips of each language: IndexedDB "audio-<code>" */
 const JS="speakworld-js",STC="speakworld-static";/* STC: pictures, fonts, CSS, kept across versions (refreshed in the background) *//* versioned scripts (app.js?v=…, lang/<code>/data.js?v=…) live here, kept across versions, only the newest of each file kept */
 /* RYU 2026-11-29: a language's audio/index.js is kept when that language is first used, not all of them at install (1 MB at the first start) */
