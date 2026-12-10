@@ -2915,7 +2915,7 @@ html body #app#app#app#app#app#app#app#app .entry-head{position:relative;overflo
 html body #app#app#app#app#app#app#app#app .entry-head::after{content:attr(data-w);position:absolute;right:150px;top:-22px;font-size:150px;line-height:1;font-weight:700;font-family:var(--lao);color:var(--lc);opacity:.07;pointer-events:none;white-space:nowrap;letter-spacing:-.02em}
 html body #app#app#app#app#app#app#app#app .entry-head .ehs .r{font-weight:700!important;letter-spacing:.01em}
 html body #app#app#app#app#app#app#app#app .entry-head .ehs .m{font-weight:600!important;color:var(--ink)!important}
-html body #app#app#app#app#app#app#app#app .entry-head .speak.all{box-shadow:0 4px 14px -4px color-mix(in srgb,var(--lc) 40%,transparent)!important;background:color-mix(in srgb,var(--lc) 4%,Canvas)!important}
+html body #app#app#app#app#app#app#app#app .entry-head .speak.all{box-shadow:0 4px 14px -4px color-mix(in srgb,var(--lc) 40%,transparent)!important;background:color-mix(in srgb,var(--lc) 4%,var(--cvs,Canvas))!important}
 /* rows */
 html body #app#app#app#app#app#app#app#app .entry .line.cl{border-top:0!important;padding:16px 22px 14px!important;position:relative}
 html body #app#app#app#app#app#app#app#app .entry .line.cl+.line.cl::after{content:""!important;display:block!important;position:absolute;left:72px;right:22px;top:0;height:1px;background:linear-gradient(90deg,var(--line),transparent)!important;border:0!important}
@@ -2924,7 +2924,7 @@ html body #app#app#app#app#app#app#app#app .entry .line.cl .lm>.role{display:inl
 html body #app#app#app#app#app#app#app#app .entry .line.cl .lm>.role::before{content:"";display:inline-block;width:14px;height:1.5px;background:currentColor;vertical-align:middle;margin-right:6px;opacity:.6}
 html body #app#app#app#app#app#app#app#app .entry .line.r .ko::after{display:none!important}
 /* speaker */
-html body #app#app#app#app#app#app#app#app .entry .line .speak:not(.all){width:40px!important;height:40px!important;border:0!important;background:Canvas!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--lc) 16%,transparent),0 6px 14px -6px color-mix(in srgb,var(--lc) 55%,transparent)!important;color:var(--lc)!important;margin-top:18px!important}
+html body #app#app#app#app#app#app#app#app .entry .line .speak:not(.all){width:40px!important;height:40px!important;border:0!important;background:var(--cvs,Canvas)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--lc) 16%,transparent),0 6px 14px -6px color-mix(in srgb,var(--lc) 55%,transparent)!important;color:var(--lc)!important;margin-top:18px!important}
 /* playing row keeps its play ring on the speaker */
 html body #app#app#app#app#app#app#app#app .entry .line.playing .speak:not(.all){background:var(--accent)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent),0 6px 14px -6px color-mix(in srgb,var(--accent) 60%,transparent)!important}
 html body #app#app#app#app#app#app#app#app .entry .line.playing+.line.cl::after,html body #app#app#app#app#app#app#app#app .entry .line.cl.playing::after{opacity:0}
@@ -2972,7 +2972,7 @@ html body #app#app#app#app#app#app#app#app .box.rel li+li::after{content:"";disp
 html body #app#app#app#app#app#app#app#app .dlg .line.cl .lm>.role{display:inline-block!important;font-size:11px!important;letter-spacing:.08em;font-weight:600!important;color:color-mix(in srgb,var(--lc) 70%,var(--muted))!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 2px!important;width:auto!important;height:auto!important;line-height:1.4!important;border-radius:0!important}
 html body #app#app#app#app#app#app#app#app .dlg .line.cl .lm>.role::before{content:"";display:inline-block;width:14px;height:1.5px;background:currentColor;vertical-align:middle;margin-right:6px;opacity:.6}
 /* speakers */
-html body #app#app#app#app#app#app#app#app :is(.pairs,.dlg) .line .speak:not(.all){width:40px!important;height:40px!important;border:0!important;background:Canvas!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--lc) 16%,transparent),0 6px 14px -6px color-mix(in srgb,var(--lc) 55%,transparent)!important;color:var(--lc)!important}
+html body #app#app#app#app#app#app#app#app :is(.pairs,.dlg) .line .speak:not(.all){width:40px!important;height:40px!important;border:0!important;background:var(--cvs,Canvas)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--lc) 16%,transparent),0 6px 14px -6px color-mix(in srgb,var(--lc) 55%,transparent)!important;color:var(--lc)!important}
 html body #app#app#app#app#app#app#app#app :is(.pairs,.dlg) .line.playing .speak:not(.all){background:var(--accent)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent),0 6px 14px -6px color-mix(in srgb,var(--accent) 60%,transparent)!important}
 html body #app#app#app#app#app#app#app#app .pairs .vs{border-color:var(--lw-bd)!important;box-shadow:0 4px 10px -4px color-mix(in srgb,var(--lc) 40%,transparent)!important;color:var(--lc)!important}
 /* notes panel */
@@ -2982,13 +2982,13 @@ html body #app#app#app#app#app#app#app#app .dlg .line.cl .nt .ni::before{border-
 /* quiz */
 html body #app#app#app#app#app#app#app#app .qzb .qa{padding:12px 16px!important}
 html body #app#app#app#app#app#app#app#app .qzb .qn{background:transparent!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--lc) 35%,transparent)!important;color:var(--lc)!important}
-html body #app#app#app#app#app#app#app#app .qzb .qr .ghost{box-shadow:0 4px 12px -5px color-mix(in srgb,var(--lc) 45%,transparent)!important;background:color-mix(in srgb,var(--lc) 4%,Canvas)!important}
+html body #app#app#app#app#app#app#app#app .qzb .qr .ghost{box-shadow:0 4px 12px -5px color-mix(in srgb,var(--lc) 45%,transparent)!important;background:color-mix(in srgb,var(--lc) 4%,var(--cvs,Canvas))!important}
 /* related */
 html body #app#app#app#app#app#app#app#app .box.rel .rjump{padding:13px 18px!important}
 html body #app#app#app#app#app#app#app#app .box.rel .rn{color:color-mix(in srgb,var(--lc) 70%,var(--muted))!important}
 /* prev / next */
-html body #app#app#app#app#app#app#app#app .nextrow .nextbun{border-radius:var(--r-c)!important;border-color:var(--lw-bd)!important;box-shadow:var(--lw-sh)!important;background:linear-gradient(120deg,color-mix(in srgb,var(--lc) 9%,Canvas),color-mix(in srgb,var(--lc) 3%,Canvas))!important}
-html body #app#app#app#app#app#app#app#app .nextrow .nba{background:Canvas!important;border:0!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--lc) 25%,transparent),0 4px 10px -4px color-mix(in srgb,var(--lc) 55%,transparent)!important}
+html body #app#app#app#app#app#app#app#app .nextrow .nextbun{border-radius:var(--r-c)!important;border-color:var(--lw-bd)!important;box-shadow:var(--lw-sh)!important;background:linear-gradient(120deg,color-mix(in srgb,var(--lc) 9%,var(--cvs,Canvas)),color-mix(in srgb,var(--lc) 3%,var(--cvs,Canvas)))!important}
+html body #app#app#app#app#app#app#app#app .nextrow .nba{background:var(--cvs,Canvas)!important;border:0!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--lc) 25%,transparent),0 4px 10px -4px color-mix(in srgb,var(--lc) 55%,transparent)!important}
 @media (max-width:599px){
 html body #app#app#app#app#app#app#app#app :is(.pairs,.dlg) .line .speak:not(.all){width:34px!important;height:34px!important}
 html body #app#app#app#app#app#app#app#app .dlg:not(.smb)>.line.cl+.line.cl::after{left:14px;right:14px}
@@ -3004,7 +3004,7 @@ html body #app#app#app#app#app#app#app#app .box.rel li:first-child::before{top:1
 html body #app#app#app#app#app#app#app#app .box.rel li:nth-child(odd):nth-last-child(-n+2)::before{bottom:12px!important}
 /* v1.132.0 (RYU 2026-12-10): one corner radius for every rounded box (cards, notes panel, prev/next = --r-c 16px); 관련 묶음 number = outline pill; 이전/다음 number = pill with a gradient border */
 html body #app#app#app#app#app#app#app#app .box.rel .rn{display:inline-block!important;border:1px solid color-mix(in srgb,var(--lc) 40%,transparent)!important;border-radius:999px!important;padding:0 9px!important;line-height:1.6!important;font-size:.86em!important;color:var(--lc)!important;background:transparent!important;margin-right:6px!important;font-variant-numeric:tabular-nums}
-html body #app#app#app#app#app#app#app#app .nextrow .nbc{display:inline-block;flex:none;border:2px solid transparent;border-radius:999px;padding:0 10px;line-height:1.6;font-size:.86em;margin-right:6px;color:var(--lc);font-variant-numeric:tabular-nums;background:linear-gradient(Canvas,Canvas) padding-box,linear-gradient(120deg,var(--lc),color-mix(in srgb,var(--lc) 45%,#e0b23a) 55%,color-mix(in srgb,var(--lc) 25%,transparent)) border-box}
+html body #app#app#app#app#app#app#app#app .nextrow .nbc{display:inline-block;flex:none;border:2px solid transparent;border-radius:999px;padding:0 10px;line-height:1.6;font-size:.86em;margin-right:6px;color:var(--lc);font-variant-numeric:tabular-nums;background:linear-gradient(var(--cvs,Canvas),var(--cvs,Canvas)) padding-box,linear-gradient(120deg,var(--lc),color-mix(in srgb,var(--lc) 45%,#e0b23a) 55%,color-mix(in srgb,var(--lc) 25%,transparent)) border-box}
 /* 이전/다음 tiles: no arrow circles (RYU), small 이전 묶음 / 다음 묶음 label + gradient-border number pill + title, faint dotted world map of the language as the tile picture */
 html body #app#app#app#app#app#app#app#app .nextrow .nextbun{position:relative;overflow:hidden;display:flex!important;align-items:center;min-height:64px;padding:10px 20px!important}
 html body #app#app#app#app#app#app#app#app .nextrow .nextbun:not(.prevbun){justify-content:flex-end;text-align:right}
@@ -3038,14 +3038,14 @@ html body #app#app#app#app#app#app#app#app .box.rel li::before{display:none!impo
 
 html body #app#app#app#app#app#app#app#app .lh{border:1.5px solid var(--lw-bd)!important;border-radius:var(--r-c)!important;box-shadow:var(--lw-sh)!important;overflow:hidden}
 html body #app#app#app#app#app#app#app#app .lh #band .bandpic{border-radius:var(--r-c)!important;border:1.5px solid var(--lw-bd)!important;box-shadow:0 6px 14px -8px color-mix(in srgb,var(--lc) 45%,transparent)!important;overflow:hidden}
-html body #app#app#app#app#app#app#app#app .lh .bh-pick{box-shadow:0 4px 14px -4px color-mix(in srgb,var(--lc) 40%,transparent)!important;background:color-mix(in srgb,var(--lc) 4%,Canvas)!important}
+html body #app#app#app#app#app#app#app#app .lh .bh-pick{box-shadow:0 4px 14px -4px color-mix(in srgb,var(--lc) 40%,transparent)!important;background:color-mix(in srgb,var(--lc) 4%,var(--cvs,Canvas))!important}
 html body #app#app#app#app#app#app#app#app .lh .bh-tt b{letter-spacing:-.01em}
 /* tips: pale panel, outline numbers, fading middle line */
 html body #app#app#app#app#app#app#app#app .lh .box.bal{background:color-mix(in srgb,var(--lc) 4%,transparent)!important;border:0!important;border-radius:var(--r-c)!important;box-shadow:none!important;position:relative}
 html body #app#app#app#app#app#app#app#app .lh .box.bal .bl::before,html body #app#app#app#app#app#app#app#app .lh .box.bal .bl i{background:transparent!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--lc) 35%,transparent)!important;color:var(--lc)!important;border-radius:50%!important}
 html body #app#app#app#app#app#app#app#app .lh .box.bal .bl+.bl{border-left:0!important;border-image:none!important;background-image:linear-gradient(180deg,transparent,var(--lw-div) 25%,var(--lw-div) 75%,transparent)!important;background-size:1.5px 100%!important;background-repeat:no-repeat!important;background-position:0 0!important}
 /* controls bar */
-html body #app#app#app#app#app#app#app#app .lh #controls{border-top:0!important;background:color-mix(in srgb,var(--lc) 3%,Canvas)!important;position:relative}
+html body #app#app#app#app#app#app#app#app .lh #controls{border-top:0!important;background:color-mix(in srgb,var(--lc) 3%,var(--cvs,Canvas))!important;position:relative}
 html body #app#app#app#app#app#app#app#app .lh #controls::before{content:"";position:absolute;left:22px;right:22px;top:0;height:1.5px;background:linear-gradient(90deg,var(--lw-div),transparent)}
 
 html body #app#app#app#app#app#app#app#app .lh{border-left:5px solid var(--lc)!important}
@@ -3061,24 +3061,24 @@ html body #app#app#app#app#app#app#app#app.wrap,html body #app.wrap{padding-bott
 html body #app#app#app#app#app#app#app#app .mine .mn{border:1.5px solid var(--lw-bd)!important;border-radius:var(--r-c)!important;box-shadow:var(--lw-sh)!important}
 html body #app#app#app#app#app#app#app#app .mine .mn .ml::before{content:"";display:inline-block;width:12px;height:1.5px;background:currentColor;vertical-align:middle;margin-right:6px;opacity:.6}
 html body #app#app#app#app#app#app#app#app .mine .mn .ml{color:color-mix(in srgb,var(--lc) 70%,var(--muted))!important;font-weight:600!important;letter-spacing:.04em}
-html body #app#app#app#app#app#app#app#app .mine .mn-nx{background:linear-gradient(120deg,color-mix(in srgb,var(--lc) 9%,Canvas),color-mix(in srgb,var(--lc) 3%,Canvas))!important}
-html body #app#app#app#app#app#app#app#app .mine .mn-nx small{background:transparent!important;border:2px solid transparent!important;background:linear-gradient(Canvas,Canvas) padding-box,linear-gradient(120deg,var(--lc),color-mix(in srgb,var(--lc) 45%,#e0b23a) 55%,color-mix(in srgb,var(--lc) 25%,transparent)) border-box!important;color:var(--lc)!important}
-html body #app#app#app#app#app#app#app#app .mine .mn-nx>i{background:Canvas!important;border:0!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--lc) 25%,transparent),0 4px 10px -4px color-mix(in srgb,var(--lc) 55%,transparent)!important}
+html body #app#app#app#app#app#app#app#app .mine .mn-nx{background:linear-gradient(120deg,color-mix(in srgb,var(--lc) 9%,var(--cvs,Canvas)),color-mix(in srgb,var(--lc) 3%,var(--cvs,Canvas)))!important}
+html body #app#app#app#app#app#app#app#app .mine .mn-nx small{background:transparent!important;border:2px solid transparent!important;background:linear-gradient(var(--cvs,Canvas),var(--cvs,Canvas)) padding-box,linear-gradient(120deg,var(--lc),color-mix(in srgb,var(--lc) 45%,#e0b23a) 55%,color-mix(in srgb,var(--lc) 25%,transparent)) border-box!important;color:var(--lc)!important}
+html body #app#app#app#app#app#app#app#app .mine .mn-nx>i{background:var(--cvs,Canvas)!important;border:0!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--lc) 25%,transparent),0 4px 10px -4px color-mix(in srgb,var(--lc) 55%,transparent)!important}
 html body #app#app#app#app#app#app#app#app .menubox{border:1.5px solid var(--lw-bd)!important;border-radius:var(--r-c)!important;box-shadow:var(--lw-sh)!important;overflow:hidden}
-html body #app#app#app#app#app#app#app#app .menubox .sub:not([aria-selected="true"]){background:Canvas!important;border:1.5px solid var(--lw-bd)!important;box-shadow:0 3px 8px -5px color-mix(in srgb,var(--lc) 45%,transparent)!important}
+html body #app#app#app#app#app#app#app#app .menubox .sub:not([aria-selected="true"]){background:var(--cvs,Canvas)!important;border:1.5px solid var(--lw-bd)!important;box-shadow:0 3px 8px -5px color-mix(in srgb,var(--lc) 45%,transparent)!important}
 html body #app#app#app#app#app#app#app#app .menubox .sub:not([aria-selected="true"]) .code{color:color-mix(in srgb,var(--lc) 70%,var(--muted))!important}
 
-html body #app#app#app#app#app#app#app#app .mine .mn:not(.mn-nx){background:linear-gradient(155deg,Canvas 35%,color-mix(in srgb,var(--lc) 9%,Canvas))!important}
-html body #app#app#app#app#app#app#app#app .mine .mn-nx{background:linear-gradient(120deg,color-mix(in srgb,var(--lc) 12%,Canvas),color-mix(in srgb,var(--lc) 4%,Canvas))!important}
+html body #app#app#app#app#app#app#app#app .mine .mn:not(.mn-nx){background:linear-gradient(155deg,var(--cvs,Canvas) 35%,color-mix(in srgb,var(--lc) 9%,var(--cvs,Canvas)))!important}
+html body #app#app#app#app#app#app#app#app .mine .mn-nx{background:linear-gradient(120deg,color-mix(in srgb,var(--lc) 12%,var(--cvs,Canvas)),color-mix(in srgb,var(--lc) 4%,var(--cvs,Canvas)))!important}
 
 html body #app#app#app#app#app#app#app#app .menubox{border-left:5px solid var(--lc)!important;box-shadow:0 1px 2px rgba(16,24,40,.06),0 10px 22px -10px color-mix(in srgb,var(--lc) 55%,transparent)!important}
 /* main tabs: gradient bar + gradient chosen tab, line stays 3px solid */
 html body #app#app#app#app#app#app#app#app .menubox.tabbed{background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 15%,var(--bg)),color-mix(in srgb,var(--lc) 7%,var(--bg)))!important}
 html body #app#app#app#app#app#app#app#app .menubox.tabbed #groups .group[aria-pressed="true"]{background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 75%,#fff),var(--lc) 75%)!important;box-shadow:0 -6px 14px -6px color-mix(in srgb,var(--lc) 60%,transparent)!important}
-html body #app#app#app#app#app#app#app#app .menubox.tabbed .tabpanel{background:linear-gradient(180deg,Canvas,color-mix(in srgb,var(--lc) 4%,Canvas))!important;box-shadow:inset 0 3px 0 var(--lc)!important}
+html body #app#app#app#app#app#app#app#app .menubox.tabbed .tabpanel{background:linear-gradient(180deg,var(--cvs,Canvas),color-mix(in srgb,var(--lc) 4%,var(--cvs,Canvas)))!important;box-shadow:inset 0 3px 0 var(--lc)!important}
 html body #app#app#app#app#app#app#app#app .menubox.tabbed #groups .group:not([aria-pressed="true"]){color:color-mix(in srgb,var(--lc) 55%,var(--muted))!important}
 /* sub menu D: one joined strip with fading dividers; chosen = raised filled tile */
-html body #app#app#app#app#app#app#app#app .menubox .tabpanel>.hs:has(>#subs){background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 9%,Canvas),color-mix(in srgb,var(--lc) 4%,Canvas))!important;border:1.5px solid var(--lw-bd)!important;border-radius:12px!important;padding:3px!important}
+html body #app#app#app#app#app#app#app#app .menubox .tabpanel>.hs:has(>#subs){background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 9%,var(--cvs,Canvas)),color-mix(in srgb,var(--lc) 4%,var(--cvs,Canvas)))!important;border:1.5px solid var(--lw-bd)!important;border-radius:12px!important;padding:3px!important}
 html body #app#app#app#app#app#app#app#app .menubox #subs{gap:0!important;background:none!important}
 html body #app#app#app#app#app#app#app#app .menubox #subs .sub{border-radius:9px!important;background:transparent!important;border:0!important;box-shadow:none!important;position:relative;padding:7px 14px!important}
 html body #app#app#app#app#app#app#app#app .menubox #subs .sub .code{background:none!important;border:0!important;width:auto!important;height:auto!important;padding:0!important;margin-right:5px!important;font-size:12px!important;min-width:0!important}
@@ -3091,9 +3091,9 @@ html body #app#app#app#app#app#app#app#app .menubox #subs .sub[aria-selected="tr
 html body #app#app#app#app#app#app#app#app .menubox #subs .sub[aria-selected="true"] .code{background:#fff!important;color:var(--lc)!important;width:22px!important;height:20px!important;min-width:22px!important;border-radius:999px!important;display:inline-flex!important;align-items:center;justify-content:center;margin-right:7px!important;font-size:11.5px!important;padding:0 3px!important}html body #app#app#app#app#app#app#app#app .menubox{border-right:5px solid var(--lc)!important}
 /* hero text and flag line up with the menu box's outer edges (its left/right bars) */
 @media (min-width:601px){html body #app#app#app#app#app#app#app#app>header.hasflag{padding-left:0!important;padding-right:0!important}html body #app#app#app#app#app#app#app#app>header.hasflag .hflag{right:0!important}}
-html body #app#app#app#app#app#app#app#app .mine .mn:not(.mn-nx){background:linear-gradient(155deg,Canvas 25%,color-mix(in srgb,var(--lc) 14%,Canvas))!important}
+html body #app#app#app#app#app#app#app#app .mine .mn:not(.mn-nx){background:linear-gradient(155deg,var(--cvs,Canvas) 25%,color-mix(in srgb,var(--lc) 14%,var(--cvs,Canvas)))!important}
 
-html body #app#app#app#app#app#app#app#app .menubox .tabpanel>#subs{background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 9%,Canvas),color-mix(in srgb,var(--lc) 4%,Canvas))!important;border:1.5px solid var(--lw-bd)!important;border-radius:12px!important;padding:3px!important}
+html body #app#app#app#app#app#app#app#app .menubox .tabpanel>#subs{background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 9%,var(--cvs,Canvas)),color-mix(in srgb,var(--lc) 4%,var(--cvs,Canvas)))!important;border:1.5px solid var(--lw-bd)!important;border-radius:12px!important;padding:3px!important}
 /* v1.134.1 RYU 2026-12-10 ("주메뉴 아래 선 두께 정도면 좋겠음"): every family bar = 3px, the same as the line under the main menu */
 html body #app#app#app#app#app#app#app#app{--lw-bar:3px solid var(--lc)}
 html body #app#app#app#app#app#app#app#app .entry{border-left:3px solid var(--lc)!important}
@@ -3111,16 +3111,16 @@ html body #app#app#app#app#app#app#app#app .menubox.tabbed #groups .group[aria-p
 @media (orientation:landscape){html.tab #view .line .lm>.t1,html.tab #view .entry-head>.w,html.tab #view .face .fr>.big{zoom:.82}html.tab #view .line .lm>:is(.t2,.ko),html.tab #view .entry-head .ehs>:is(.r,.m),html.tab #view .face .bk>:is(.rd,.ko){zoom:.9}}
 /* v1.135.0 RYU 2026-12-10 (시안 A): side stat panels in the card family — family border/gradient/shadow, "— 제목" labels, gold/silver rank circles, gradient bars, light LCD 7-segment clock */
 html body .sidep.sidep.sidep{--lc:var(--accent);--lw-bd:color-mix(in srgb,var(--lc) 22%,transparent);--lw-sh:0 1px 2px rgba(16,24,40,.06),0 6px 14px -8px color-mix(in srgb,var(--lc) 40%,transparent)}
-html body .sidep.sidep.sidep .sc{background:linear-gradient(155deg,Canvas 35%,color-mix(in srgb,var(--lc) 8%,Canvas));border:1.5px solid var(--lw-bd);border-radius:16px;box-shadow:var(--lw-sh)}
+html body .sidep.sidep.sidep .sc{background:linear-gradient(155deg,var(--cvs,Canvas) 35%,color-mix(in srgb,var(--lc) 8%,var(--cvs,Canvas)));border:1.5px solid var(--lw-bd);border-radius:16px;box-shadow:var(--lw-sh)}
 html body .sidep.sidep.sidep .hd{border-left:0;padding-left:0;font-size:13px;color:color-mix(in srgb,var(--lc) 75%,var(--muted));letter-spacing:.03em}
 html body .sidep.sidep.sidep .hd::before{content:"";width:12px;height:1.5px;background:currentColor;opacity:.6;flex:none;margin-right:-2px}
 html body .sidep.sidep.sidep .n,html body .sidep.sidep.sidep .rkh .big{color:var(--ink)}
 html body .sidep.sidep.sidep .bar i,html body .sidep.sidep.sidep .pbar i,html body .sidep.sidep.sidep .lad::after{background:linear-gradient(90deg,color-mix(in srgb,var(--lc) 55%,#fff),var(--lc))}
-html body .sidep.sidep.sidep .wk span i{background:color-mix(in srgb,var(--lc) 22%,Canvas)}
+html body .sidep.sidep.sidep .wk span i{background:color-mix(in srgb,var(--lc) 22%,var(--cvs,Canvas))}
 html body .sidep.sidep.sidep .wk span.td i{background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 60%,#fff),var(--lc))}
-html body .sidep.sidep.sidep .rk li.me{background:linear-gradient(90deg,color-mix(in srgb,var(--lc) 12%,Canvas),Canvas);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--lc) 45%,transparent)}
+html body .sidep.sidep.sidep .rk li.me{background:linear-gradient(90deg,color-mix(in srgb,var(--lc) 12%,var(--cvs,Canvas)),var(--cvs,Canvas));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--lc) 45%,transparent)}
 html body .sidep.sidep.sidep .rk li.me .no{background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 70%,#fff),var(--lc));color:#fff;border:0}
-html body .sidep.sidep.sidep .rkseg button{border:1.5px solid var(--lw-bd);background:Canvas}
+html body .sidep.sidep.sidep .rkseg button{border:1.5px solid var(--lw-bd);background:var(--cvs,Canvas)}
 html body .sidep.sidep.sidep .rkseg button.on{background:linear-gradient(120deg,color-mix(in srgb,var(--lc) 72%,#fff),var(--lc) 70%);border-color:transparent}
 /* digital clock */
 html body .sidep.sidep.sidep .clk{display:block;line-height:1}
@@ -3149,30 +3149,30 @@ html body .sidep.sidep.sidep .rk li.r2 .no{background:linear-gradient(135deg,#ee
 html body .sidep.sidep.sidep .rk li.r3 .no{background:linear-gradient(135deg,#f1c7a1,#b87333);color:#4a2a10}
 /* v1.136.0 RYU 2026-12-10 (시안 B): 단어카드 in the card family — border/radius/shadow/3px bar, word head band (tinted, line under it) + white body like the word card, raised star/speaker, parts in a pale panel, starred = gold */
 /* word cards (단어카드) in the card family */
-html body #app#app#app#app#app#app#app#app #view .card{border:1.5px solid var(--lw-bd)!important;border-left:3px solid var(--lc)!important;border-radius:var(--r-c)!important;box-shadow:var(--lw-sh)!important;overflow:hidden;background:Canvas!important}
+html body #app#app#app#app#app#app#app#app #view .card{border:1.5px solid var(--lw-bd)!important;border-left:3px solid var(--lc)!important;border-radius:var(--r-c)!important;box-shadow:var(--lw-sh)!important;overflow:hidden;background:var(--cvs,Canvas)!important}
 html body #app#app#app#app#app#app#app#app #view .card .face{border:0!important;border-radius:0!important;box-shadow:none!important}
 html body #app#app#app#app#app#app#app#app #view .card .face .hint{font-weight:700!important;color:var(--ink)!important}
 html body #app#app#app#app#app#app#app#app #view .card .face .hn2{color:var(--muted)!important}
 html body #app#app#app#app#app#app#app#app #view .card .hcs{background:color-mix(in srgb,var(--lc) 4%,transparent);border-radius:12px;padding:8px 12px;border:0!important;margin-top:8px!important}
 html body #app#app#app#app#app#app#app#app #view .card .hcs .hc::before{background:color-mix(in srgb,var(--lc) 55%,transparent)!important}
-html body #app#app#app#app#app#app#app#app #view .card .card-foot :is(.speak,.star){background:Canvas!important;border:0!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--lc) 16%,transparent),0 6px 14px -6px color-mix(in srgb,var(--lc) 55%,transparent)!important;color:var(--lc)!important}
+html body #app#app#app#app#app#app#app#app #view .card .card-foot :is(.speak,.star){background:var(--cvs,Canvas)!important;border:0!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--lc) 16%,transparent),0 6px 14px -6px color-mix(in srgb,var(--lc) 55%,transparent)!important;color:var(--lc)!important}
 html body #app#app#app#app#app#app#app#app #view .card .card-foot .star[aria-pressed="true"]{background:linear-gradient(135deg,#f6d365,#e0a91a)!important;color:#fff!important}
-html body #app#app#app#app#app#app#app#app #view .card .face:hover{background-color:color-mix(in srgb,var(--accent) 7%,Canvas)!important;box-shadow:none!important}
+html body #app#app#app#app#app#app#app#app #view .card .face:hover{background-color:color-mix(in srgb,var(--accent) 7%,var(--cvs,Canvas))!important;box-shadow:none!important}
 html body #app#app#app#app#app#app#app#app #view .card .face .big{background:transparent!important}
 /* B: head band (word) + white body (meaning); band = a wide shadow of the word line, clipped by the card */
-html body #app#app#app#app#app#app#app#app #view .card .face{overflow:hidden;background:Canvas!important}
-html body #app#app#app#app#app#app#app#app #view .card .face .big{box-shadow:0 -591px 0 600px color-mix(in srgb,var(--lc) 7%,Canvas),0 -590px 0 600px color-mix(in srgb,var(--lc) 16%,Canvas)}
-html body #app#app#app#app#app#app#app#app #view .card .face:hover .big{box-shadow:0 -591px 0 600px color-mix(in srgb,var(--lc) 11%,Canvas),0 -590px 0 600px color-mix(in srgb,var(--lc) 16%,Canvas)}
+html body #app#app#app#app#app#app#app#app #view .card .face{overflow:hidden;background:var(--cvs,Canvas)!important}
+html body #app#app#app#app#app#app#app#app #view .card .face .big{box-shadow:0 -591px 0 600px color-mix(in srgb,var(--lc) 7%,var(--cvs,Canvas)),0 -590px 0 600px color-mix(in srgb,var(--lc) 16%,var(--cvs,Canvas))}
+html body #app#app#app#app#app#app#app#app #view .card .face:hover .big{box-shadow:0 -591px 0 600px color-mix(in srgb,var(--lc) 11%,var(--cvs,Canvas)),0 -590px 0 600px color-mix(in srgb,var(--lc) 16%,var(--cvs,Canvas))}
 html body #app#app#app#app#app#app#app#app #view .card .face .hint{margin-top:18px!important}
-html body #app#app#app#app#app#app#app#app #view .card .face .big{background:color-mix(in srgb,var(--lc) 7%,Canvas)!important}
-html body #app#app#app#app#app#app#app#app #view .card .face:hover .big{background:color-mix(in srgb,var(--lc) 11%,Canvas)!important}
+html body #app#app#app#app#app#app#app#app #view .card .face .big{background:color-mix(in srgb,var(--lc) 7%,var(--cvs,Canvas))!important}
+html body #app#app#app#app#app#app#app#app #view .card .face:hover .big{background:color-mix(in srgb,var(--lc) 11%,var(--cvs,Canvas))!important}
 html body #app#app#app#app#app#app#app#app #view .card.playing .card-foot .speak,html body #app#app#app#app#app#app#app#app #view .card .card-foot .speak:is(.on,.act,[aria-pressed="true"]){background:var(--accent)!important;color:#fff!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent),0 6px 14px -6px color-mix(in srgb,var(--accent) 60%,transparent)!important}
 /* v1.136.1 RYU 2026-12-10 ("가족선이 한 줄에 4개나 있으니 복잡하다"): word cards drop the left bar (the head band already marks them) */
 html body #app#app#app#app#app#app#app#app #view .card{border-left:1.5px solid var(--lw-bd)!important}
 
 /* v1.137.0 (RYU 2026-12-10): quiz in the card family, soft gradient card (A) */
 /* quiz in the card family */
-html body #app#app#app#app#app#app#app#app .qz-type{background:Canvas!important;border:1.5px solid var(--lw-bd)!important;color:var(--lc)!important}
+html body #app#app#app#app#app#app#app#app .qz-type{background:var(--cvs,Canvas)!important;border:1.5px solid var(--lw-bd)!important;color:var(--lc)!important}
 html body #app#app#app#app#app#app#app#app .qz-bar{gap:5px;height:8px}html body #app#app#app#app#app#app#app#app .qz-bar i{border-radius:9px!important;background:color-mix(in srgb,var(--lc) 12%,var(--line))}
 html body #app#app#app#app#app#app#app#app .qz-bar i.cur{background:linear-gradient(90deg,color-mix(in srgb,var(--lc) 55%,#fff),var(--lc))!important}
 html body #app#app#app#app#app#app#app#app .qz-bar i.ok{background:linear-gradient(90deg,color-mix(in srgb,var(--good) 60%,#fff),var(--good))!important}
@@ -3180,64 +3180,64 @@ html body #app#app#app#app#app#app#app#app .qz-bar i.no{background:linear-gradie
 html body #app#app#app#app#app#app#app#app .qz-card{border:1.5px solid var(--lw-bd)!important;border-left:3px solid var(--lc)!important;box-shadow:var(--lw-sh)!important;border-radius:var(--r-c)!important;overflow:hidden}
 html body #app#app#app#app#app#app#app#app .qz-ask{background:none!important;border:0!important;padding:0!important;font-weight:700!important;color:color-mix(in srgb,var(--lc) 75%,var(--muted))!important;letter-spacing:.03em;display:inline-flex;align-items:center;gap:6px}
 html body #app#app#app#app#app#app#app#app .qz-ask::before{content:"";width:12px;height:1.5px;background:currentColor;opacity:.6}
-html body #app#app#app#app#app#app#app#app .qz-card .qz-spk .speak,html body #app#app#app#app#app#app#app#app .qz-wd .speak{background:Canvas!important;border:0!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--lc) 16%,transparent),0 6px 14px -6px color-mix(in srgb,var(--lc) 55%,transparent)!important;color:var(--lc)!important}
-html body #app#app#app#app#app#app#app#app .qz2 .opt{border:1.5px solid var(--lw-bd)!important;border-radius:var(--r-c)!important;background:Canvas!important;box-shadow:0 1px 2px rgba(16,24,40,.05),0 4px 10px -8px color-mix(in srgb,var(--lc) 45%,transparent)!important}
-html body #app#app#app#app#app#app#app#app .qz2 .opt .on{background:Canvas!important;border:1.5px solid color-mix(in srgb,var(--lc) 40%,transparent)!important;color:var(--lc)!important}
-html body #app#app#app#app#app#app#app#app .qz2 .opt:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 7%,Canvas)!important;border-color:color-mix(in srgb,var(--lc) 45%,transparent)!important}
+html body #app#app#app#app#app#app#app#app .qz-card .qz-spk .speak,html body #app#app#app#app#app#app#app#app .qz-wd .speak{background:var(--cvs,Canvas)!important;border:0!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--lc) 16%,transparent),0 6px 14px -6px color-mix(in srgb,var(--lc) 55%,transparent)!important;color:var(--lc)!important}
+html body #app#app#app#app#app#app#app#app .qz2 .opt{border:1.5px solid var(--lw-bd)!important;border-radius:var(--r-c)!important;background:var(--cvs,Canvas)!important;box-shadow:0 1px 2px rgba(16,24,40,.05),0 4px 10px -8px color-mix(in srgb,var(--lc) 45%,transparent)!important}
+html body #app#app#app#app#app#app#app#app .qz2 .opt .on{background:var(--cvs,Canvas)!important;border:1.5px solid color-mix(in srgb,var(--lc) 40%,transparent)!important;color:var(--lc)!important}
+html body #app#app#app#app#app#app#app#app .qz2 .opt:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 7%,var(--cvs,Canvas))!important;border-color:color-mix(in srgb,var(--lc) 45%,transparent)!important}
 html body #app#app#app#app#app#app#app#app .qz2 .opt:hover:not(:disabled) .on{background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 70%,#fff),var(--lc))!important;color:#fff!important;border-color:transparent!important}
-html body #app#app#app#app#app#app#app#app .qz2 .opt.right{border-color:color-mix(in srgb,var(--good) 55%,transparent)!important;background:linear-gradient(100deg,color-mix(in srgb,var(--good) 13%,Canvas),Canvas)!important}
-html body #app#app#app#app#app#app#app#app .qz2 .opt.wrong{border-color:color-mix(in srgb,var(--bad) 50%,transparent)!important;background:linear-gradient(100deg,color-mix(in srgb,var(--bad) 11%,Canvas),Canvas)!important}
+html body #app#app#app#app#app#app#app#app .qz2 .opt.right{border-color:color-mix(in srgb,var(--good) 55%,transparent)!important;background:linear-gradient(100deg,color-mix(in srgb,var(--good) 13%,var(--cvs,Canvas)),var(--cvs,Canvas))!important}
+html body #app#app#app#app#app#app#app#app .qz2 .opt.wrong{border-color:color-mix(in srgb,var(--bad) 50%,transparent)!important;background:linear-gradient(100deg,color-mix(in srgb,var(--bad) 11%,var(--cvs,Canvas)),var(--cvs,Canvas))!important}
 html body #app#app#app#app#app#app#app#app .qz2 .opt.right .on,html body #app#app#app#app#app#app#app#app .qz2 .opt.right .oi{background:linear-gradient(135deg,color-mix(in srgb,var(--good) 70%,#fff),var(--good))!important;border-color:transparent!important;color:#fff!important}
 html body #app#app#app#app#app#app#app#app .qz2 .opt.wrong .on,html body #app#app#app#app#app#app#app#app .qz2 .opt.wrong .oi{background:linear-gradient(135deg,color-mix(in srgb,var(--bad) 70%,#fff),var(--bad))!important;border-color:transparent!important;color:#fff!important}
 html body #app#app#app#app#app#app#app#app .qz-fb{border-width:1.5px!important;border-radius:var(--r-c)!important;box-shadow:var(--lw-sh)}
-html body #app#app#app#app#app#app#app#app .qz-fb.no{background:linear-gradient(120deg,color-mix(in srgb,var(--bad) 8%,Canvas),Canvas 70%)!important}
-html body #app#app#app#app#app#app#app#app .qz-fb.ok{background:linear-gradient(120deg,color-mix(in srgb,var(--good) 10%,Canvas),Canvas 70%)!important}
-html body #app#app#app#app#app#app#app#app .qz-wd{border:1.5px solid var(--lw-bd)!important;border-radius:var(--r-c)!important;background:Canvas!important;box-shadow:0 4px 10px -8px color-mix(in srgb,var(--lc) 45%,transparent)}
+html body #app#app#app#app#app#app#app#app .qz-fb.no{background:linear-gradient(120deg,color-mix(in srgb,var(--bad) 8%,var(--cvs,Canvas)),var(--cvs,Canvas) 70%)!important}
+html body #app#app#app#app#app#app#app#app .qz-fb.ok{background:linear-gradient(120deg,color-mix(in srgb,var(--good) 10%,var(--cvs,Canvas)),var(--cvs,Canvas) 70%)!important}
+html body #app#app#app#app#app#app#app#app .qz-wd{border:1.5px solid var(--lw-bd)!important;border-radius:var(--r-c)!important;background:var(--cvs,Canvas)!important;box-shadow:0 4px 10px -8px color-mix(in srgb,var(--lc) 45%,transparent)}
 html body #app#app#app#app#app#app#app#app .qz-ex .qz-pill{background:none!important;border:0!important;padding:0!important;font-weight:700;color:color-mix(in srgb,var(--lc) 75%,var(--muted))!important;display:inline-flex;align-items:center;gap:6px}
 html body #app#app#app#app#app#app#app#app .qz-ex .qz-pill::before{content:"";width:12px;height:1.5px;background:currentColor;opacity:.6}
 html body #app#app#app#app#app#app#app#app .qz-next{background:linear-gradient(120deg,color-mix(in srgb,var(--lc) 72%,#fff),var(--lc) 70%)!important;box-shadow:0 6px 14px -6px color-mix(in srgb,var(--lc) 70%,transparent)!important}
 /* A: question card = soft gradient (like the word card head) */
-html body #app#app#app#app#app#app#app#app .qz-card{background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--lc) 16%,transparent) 0%,transparent 60%),linear-gradient(160deg,color-mix(in srgb,var(--lc) 9%,Canvas),Canvas 75%)!important}
+html body #app#app#app#app#app#app#app#app .qz-card{background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--lc) 16%,transparent) 0%,transparent 60%),linear-gradient(160deg,color-mix(in srgb,var(--lc) 9%,var(--cvs,Canvas)),var(--cvs,Canvas) 75%)!important}
 
 
 /* v1.138.0 (RYU 2026-12-10): country and help pages in the card family */
 /* country (.info) + help (.hdeco) pages in the card family */
 html body #app#app#app#app#app#app#app#app .info figure>svg.flag,html body #app#app#app#app#app#app#app#app .info figure.ph img,html body #app#app#app#app#app#app#app#app .info .rph img,html body #app#app#app#app#app#app#app#app .info figure.shot,html body #app#app#app#app#app#app#app#app .info figure.poster img{border-radius:var(--r-c)!important;border:1.5px solid var(--lw-bd)!important;box-shadow:var(--lw-sh)!important}
-html body #app#app#app#app#app#app#app#app .info figure.shot{overflow:hidden;background:Canvas!important;padding:0!important}
-html body #app#app#app#app#app#app#app#app .info table.facts{background:Canvas!important;border:1.5px solid var(--lw-bd)!important;border-radius:var(--r-c)!important;box-shadow:var(--lw-sh)!important;border-collapse:separate!important;border-spacing:0!important;overflow:hidden;padding:4px 0!important}
+html body #app#app#app#app#app#app#app#app .info figure.shot{overflow:hidden;background:var(--cvs,Canvas)!important;padding:0!important}
+html body #app#app#app#app#app#app#app#app .info table.facts{background:var(--cvs,Canvas)!important;border:1.5px solid var(--lw-bd)!important;border-radius:var(--r-c)!important;box-shadow:var(--lw-sh)!important;border-collapse:separate!important;border-spacing:0!important;overflow:hidden;padding:4px 0!important}
 html body #app#app#app#app#app#app#app#app .info table.facts tr td,html body #app#app#app#app#app#app#app#app .info table.facts tr th{background:none!important;border:0!important;border-radius:0!important}
 html body #app#app#app#app#app#app#app#app .info table.facts tr+tr th,html body #app#app#app#app#app#app#app#app .info table.facts tr+tr td{background-image:linear-gradient(90deg,color-mix(in srgb,var(--lc) 16%,var(--line)),color-mix(in srgb,var(--lc) 16%,var(--line)))!important;background-size:100% 1px!important;background-repeat:no-repeat!important}
 html body #app#app#app#app#app#app#app#app .info table.facts tr+tr th{background-image:linear-gradient(90deg,transparent,color-mix(in srgb,var(--lc) 16%,var(--line)) 40%)!important}
 html body #app#app#app#app#app#app#app#app .info table.facts tr+tr td{background-image:linear-gradient(90deg,color-mix(in srgb,var(--lc) 16%,var(--line)) 60%,transparent)!important}
 html body #app#app#app#app#app#app#app#app .info table.facts th{color:color-mix(in srgb,var(--lc) 75%,var(--muted))!important;font-weight:700!important}
-html body #app#app#app#app#app#app#app#app .info .two>div,html body #app#app#app#app#app#app#app#app .info.hdeco .hbox{background:Canvas!important;border:1.5px solid var(--lw-bd)!important;border-radius:var(--r-c)!important;box-shadow:var(--lw-sh)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 7%,Canvas),Canvas 70%)!important}
+html body #app#app#app#app#app#app#app#app .info .two>div,html body #app#app#app#app#app#app#app#app .info.hdeco .hbox{background:var(--cvs,Canvas)!important;border:1.5px solid var(--lw-bd)!important;border-radius:var(--r-c)!important;box-shadow:var(--lw-sh)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 7%,var(--cvs,Canvas)),var(--cvs,Canvas) 70%)!important}
 html body #app#app#app#app#app#app#app#app .info .two h3,html body #app#app#app#app#app#app#app#app .info.hdeco .hbox>h3{border:0!important;padding-bottom:9px!important;background:linear-gradient(90deg,color-mix(in srgb,var(--lc) 30%,transparent),transparent) left bottom/100% 1.5px no-repeat!important}
 html body #app#app#app#app#app#app#app#app .info .two h3::before{background:var(--lc)!important;width:3px!important;border-radius:2px!important}
-html body #app#app#app#app#app#app#app#app .info .clr i{border-radius:50%!important;box-shadow:0 0 0 2px Canvas,0 0 0 3.5px var(--lw-bd),0 2px 6px -2px rgba(0,0,0,.25)!important;border:0!important}
-html body #app#app#app#app#app#app#app#app .info .terms,html body #app#app#app#app#app#app#app#app .info p.hlead{background:color-mix(in srgb,var(--lc) 6%,Canvas)!important;border:0!important;border-radius:var(--r-c)!important;box-shadow:none!important}
+html body #app#app#app#app#app#app#app#app .info .clr i{border-radius:50%!important;box-shadow:0 0 0 2px var(--cvs,Canvas),0 0 0 3.5px var(--lw-bd),0 2px 6px -2px rgba(0,0,0,.25)!important;border:0!important}
+html body #app#app#app#app#app#app#app#app .info .terms,html body #app#app#app#app#app#app#app#app .info p.hlead{background:color-mix(in srgb,var(--lc) 6%,var(--cvs,Canvas))!important;border:0!important;border-radius:var(--r-c)!important;box-shadow:none!important}
 html body #app#app#app#app#app#app#app#app .info .terms>div{border-color:transparent!important;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--lc) 18%,var(--line)) 12%,color-mix(in srgb,var(--lc) 18%,var(--line)) 88%,transparent) left bottom/100% 1px no-repeat!important}
 html body #app#app#app#app#app#app#app#app .info .terms>div:last-child{background:none!important}
 html body #app#app#app#app#app#app#app#app .info h3.more{border:0!important;border-left:3px solid var(--lc)!important;padding:0 0 9px 10px!important;background:linear-gradient(90deg,color-mix(in srgb,var(--lc) 30%,transparent),transparent) left bottom/100% 1.5px no-repeat!important}
 html body #app#app#app#app#app#app#app#app .info h3.more::before{display:none!important}
-html body #app#app#app#app#app#app#app#app .info .cards .card{background:Canvas!important;border:1.5px solid var(--lw-bd)!important;border-radius:var(--r-c)!important;box-shadow:var(--lw-sh)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 7%,Canvas),Canvas 70%)!important}
+html body #app#app#app#app#app#app#app#app .info .cards .card{background:var(--cvs,Canvas)!important;border:1.5px solid var(--lw-bd)!important;border-radius:var(--r-c)!important;box-shadow:var(--lw-sh)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 7%,var(--cvs,Canvas)),var(--cvs,Canvas) 70%)!important}
 html body #app#app#app#app#app#app#app#app .info .cards .card h4{border:0!important;padding-bottom:9px!important;background:linear-gradient(90deg,color-mix(in srgb,var(--lc) 30%,transparent),transparent) left bottom/100% 1.5px no-repeat!important}
 html body #app#app#app#app#app#app#app#app .info .cards .card ul li::before{border-radius:50%!important;transform:none!important;width:6px!important;height:6px!important;background:var(--lc)!important;opacity:.7}
-html body #app#app#app#app#app#app#app#app .info ol.steps>li::before{background:Canvas!important;color:var(--lc)!important;border:1.5px solid var(--lw-bd)!important;box-shadow:none!important}
-html body #app#app#app#app#app#app#app#app .info .phr{background:Canvas!important;border:1.5px solid var(--lw-bd)!important;border-radius:var(--r-c)!important;box-shadow:var(--lw-sh)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 7%,Canvas),Canvas 70%)!important}
+html body #app#app#app#app#app#app#app#app .info ol.steps>li::before{background:var(--cvs,Canvas)!important;color:var(--lc)!important;border:1.5px solid var(--lw-bd)!important;box-shadow:none!important}
+html body #app#app#app#app#app#app#app#app .info .phr{background:var(--cvs,Canvas)!important;border:1.5px solid var(--lw-bd)!important;border-radius:var(--r-c)!important;box-shadow:var(--lw-sh)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 7%,var(--cvs,Canvas)),var(--cvs,Canvas) 70%)!important}
 html body #app#app#app#app#app#app#app#app .info .phr .ph-t{border:0!important;background:none!important;padding:0 0 4px!important;font-weight:700!important;color:color-mix(in srgb,var(--lc) 75%,var(--muted))!important;letter-spacing:.03em;display:flex!important;align-items:center;gap:6px}
 html body #app#app#app#app#app#app#app#app .info .phr .ph-t::before{content:"";width:12px;height:1.5px;background:currentColor;opacity:.6}
 html body #app#app#app#app#app#app#app#app .info .phr>div:not(.ph-t){border:0!important;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--lc) 18%,var(--line)) 12%,color-mix(in srgb,var(--lc) 18%,var(--line)) 88%,transparent) left top/100% 1px no-repeat!important}
 html body #app#app#app#app#app#app#app#app .info .phr>div:not(.ph-t)::before{display:none!important}
-html body #app#app#app#app#app#app#app#app .info.hdeco .hhd{background:Canvas!important;border:1.5px solid var(--lw-bd)!important;border-radius:var(--r-c)!important;box-shadow:var(--lw-sh)!important;background:linear-gradient(100deg,color-mix(in srgb,var(--lc) 10%,Canvas),Canvas 75%)!important;border-left:3px solid var(--lc)!important}
-html body #app#app#app#app#app#app#app#app .info.hdeco .hnum{background:Canvas!important;color:var(--lc)!important;border:1.5px solid color-mix(in srgb,var(--lc) 45%,transparent)!important}
+html body #app#app#app#app#app#app#app#app .info.hdeco .hhd{background:var(--cvs,Canvas)!important;border:1.5px solid var(--lw-bd)!important;border-radius:var(--r-c)!important;box-shadow:var(--lw-sh)!important;background:linear-gradient(100deg,color-mix(in srgb,var(--lc) 10%,var(--cvs,Canvas)),var(--cvs,Canvas) 75%)!important;border-left:3px solid var(--lc)!important}
+html body #app#app#app#app#app#app#app#app .info.hdeco .hnum{background:var(--cvs,Canvas)!important;color:var(--lc)!important;border:1.5px solid color-mix(in srgb,var(--lc) 45%,transparent)!important}
 html body #app#app#app#app#app#app#app#app .info.hdeco .hbb{border:0!important}
-html body #app#app#app#app#app#app#app#app .info.hdeco .hc{background:color-mix(in srgb,var(--lc) 6%,Canvas)!important;border:0!important;box-shadow:none!important;border-radius:var(--r-c)!important}
+html body #app#app#app#app#app#app#app#app .info.hdeco .hc{background:color-mix(in srgb,var(--lc) 6%,var(--cvs,Canvas))!important;border:0!important;box-shadow:none!important;border-radius:var(--r-c)!important}
 html body #app#app#app#app#app#app#app#app .info.hdeco .hc .hct{border:0!important;padding-bottom:7px!important;background:linear-gradient(90deg,color-mix(in srgb,var(--lc) 30%,transparent),transparent) left bottom/100% 1.5px no-repeat!important}
-html body #app#app#app#app#app#app#app#app .info.hdeco kbd.kc{background:linear-gradient(180deg,Canvas,color-mix(in srgb,var(--lc) 8%,Canvas))!important;border:1.5px solid var(--lw-bd)!important;border-bottom-width:3px!important;border-radius:7px!important;box-shadow:none!important}
+html body #app#app#app#app#app#app#app#app .info.hdeco kbd.kc{background:linear-gradient(180deg,var(--cvs,Canvas),color-mix(in srgb,var(--lc) 8%,var(--cvs,Canvas)))!important;border:1.5px solid var(--lw-bd)!important;border-bottom-width:3px!important;border-radius:7px!important;box-shadow:none!important}
 
 
 /* v1.138.1 (RYU 2026-12-10): help head card without left bar; country/help page header bar 3px like lessons */
-html body #app#app#app#app#app#app#app#app .info.hdeco .hhd{border-left:1.5px solid var(--lw-bd)!important;background:linear-gradient(100deg,color-mix(in srgb,var(--lc) 13%,Canvas),color-mix(in srgb,var(--lc) 4%,Canvas) 55%,Canvas)!important}
+html body #app#app#app#app#app#app#app#app .info.hdeco .hhd{border-left:1.5px solid var(--lw-bd)!important;background:linear-gradient(100deg,color-mix(in srgb,var(--lc) 13%,var(--cvs,Canvas)),color-mix(in srgb,var(--lc) 4%,var(--cvs,Canvas)) 55%,var(--cvs,Canvas))!important}
 html body #app#app#app#app#app#app#app#app #lhead:not(.lh) .brow.bh{box-shadow:inset 3px 0 0 var(--lc)!important}
 
 
@@ -3331,6 +3331,17 @@ html[data-theme="dark"] body #app#app#app#app#app#app#app#app#app#app .line.cl .
 html body #app#app#app#app#app#app#app#app#app#app{--lw-bar:2px solid var(--lc)!important}
 html body #app#app#app#app#app#app#app#app#app#app .menubox{border-left:1px solid color-mix(in srgb,var(--lc) 22%,transparent)!important;border-right:1px solid color-mix(in srgb,var(--lc) 22%,transparent)!important}
 html body #app#app#app#app#app#app#app#app#app#app .menubox .hs.mr,html body #app#app#app#app#app#app#app#app#app#app .menubox #subs,html body #app#app#app#app#app#app#app#app#app#app .menubox #subs.subs{background:none!important;border:0!important;box-shadow:none!important}
+
+/* v1.146.0 (RYU 2026-12-11): dark mode like JeyCampus — navy-tinted from the language colour instead of near-black; family cards (Canvas) use --sheet in dark */
+html.lc.lc.lc{--D-bg:color-mix(in srgb,var(--lc) 16%,#0a0e15);--D-sheet:color-mix(in srgb,var(--lc) 18%,#121923);--D-line:color-mix(in srgb,var(--lc) 26%,#232a35);--D-line2:color-mix(in srgb,var(--lc) 32%,#2d3542);--D-tint:color-mix(in srgb,var(--lc) 22%,#151c27)}
+@media (prefers-color-scheme: dark){
+html:not([data-theme="light"]) body{--cvs:var(--sheet)}
+html:not([data-theme="light"]) body .sidep .sc,html:not([data-theme="light"]) body #app#app#app#app#app#app #mine .mn{background:linear-gradient(155deg,var(--sheet) 35%,color-mix(in srgb,var(--lc) 10%,var(--sheet)))!important}
+html:not([data-theme="light"]) body #app#app#app#app#app#app#app#app#app#app #subs .sub[aria-selected="true"] .code{background:color-mix(in srgb,var(--lc) 60%,#0a0e15)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+html:not([data-theme="light"]) .bandpic{filter:brightness(.78) saturate(.9)}
+}
+
+html[data-theme="dark"] body{--cvs:var(--sheet)}
 </style>
 </head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
