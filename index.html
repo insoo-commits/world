@@ -2905,6 +2905,43 @@ html.tabz{zoom:.92}
 @media (hover:hover) and (pointer:fine) and (min-width:900px){#swsets .swsp{zoom:.76}}
 .sidep .g3 .n.sm{white-space:nowrap}.sidep.nar .g3{gap:3px 8px}.sidep.nar .g3 .n.sm{font-size:18px}.sidep.nar .g3 .k{font-size:11.5px}
 .sidep.nar .hd small{display:none}.sidep.nar .sc{padding:11px 12px}.sidep.nar .clk{font-size:36px}.sidep.nar .tmr{font-size:29px}.sidep .k{white-space:nowrap}
+/* v1.129.0 (RYU 2026-12-10, mockup A 소프트 프리미엄, for the JJ Univ AI contest): word card (.entry) = soft gradient head + faint big headword watermark (data-w from app.js), floating card shadow, eyebrow labels 예문 1/2/실생활 (outline text, not filled), highlighter under the target word, word notes in a pale rounded panel. Mockups speakworld/word-card-fancy-mockup/ */
+#app#app .entry{border-radius:22px!important;box-shadow:0 1px 2px rgba(16,24,40,.05),0 18px 40px -18px color-mix(in srgb,var(--lc) 45%,transparent)!important}
+#app#app .entry::after{border-radius:22px 23px 23px 22px!important;border-color:color-mix(in srgb,var(--lc) 22%,transparent)!important}
+#app#app .entry-head{position:relative;overflow:hidden;border-radius:18px 22px 0 0;
+ background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--lc) 20%,transparent) 0%,transparent 55%),
+ linear-gradient(120deg,color-mix(in srgb,var(--lc) 10%,transparent),color-mix(in srgb,var(--lc) 3%,transparent))!important;
+ padding-bottom:16px!important;padding-left:22px!important;border-bottom:1px solid color-mix(in srgb,var(--lc) 14%,transparent)!important}
+#app#app .entry-head::after{content:attr(data-w);position:absolute;right:150px;top:-22px;font-size:150px;line-height:1;font-weight:700;font-family:var(--lao);color:var(--lc);opacity:.07;pointer-events:none;white-space:nowrap;letter-spacing:-.02em}
+#app#app .entry-head .ehs .r{font-weight:700!important;letter-spacing:.01em}
+#app#app .entry-head .ehs .m{font-weight:600!important;color:var(--ink)!important}
+#app#app .entry-head .ehs .hint{border:1px solid color-mix(in srgb,var(--lc) 30%,transparent)!important;border-radius:999px!important;padding:0 10px!important;margin-left:8px!important;font-size:.85em!important;line-height:1.7!important;background:transparent!important}
+#app#app .entry-head .ehs .hint::before{display:none!important}
+#app#app .entry-head .speak.all{box-shadow:0 4px 14px -4px color-mix(in srgb,var(--lc) 40%,transparent)!important;background:color-mix(in srgb,var(--lc) 4%,Canvas)!important}
+/* rows */
+#app#app .entry .line.cl{border-top:0!important;padding:16px 22px 14px!important;position:relative}
+#app#app .entry .line.cl+.line.cl::after{content:""!important;display:block!important;position:absolute;left:72px;right:22px;top:0;height:1px;background:linear-gradient(90deg,var(--line),transparent)!important;border:0!important}
+/* eyebrow label: 예문 1 · 예문 2 · 실생활 (outline, not filled) */
+#app#app .entry .line.cl .lm>.role{display:inline-block!important;font-size:11px!important;letter-spacing:.08em;font-weight:600!important;color:color-mix(in srgb,var(--lc) 70%,var(--muted))!important;background:transparent!important;border:0!important;padding:0!important;margin:0 0 2px!important;text-transform:uppercase;width:auto!important;height:auto!important;line-height:1.4!important}
+#app#app .entry .line.cl .lm>.role::before{content:"";display:inline-block;width:14px;height:1.5px;background:currentColor;vertical-align:middle;margin-right:6px;opacity:.6}
+#app#app .entry .line.r .ko::after{display:none!important}
+/* speaker */
+#app#app .entry .line .speak:not(.all){width:40px!important;height:40px!important;border:0!important;background:Canvas!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--lc) 16%,transparent),0 6px 14px -6px color-mix(in srgb,var(--lc) 55%,transparent)!important;color:var(--lc)!important;margin-top:18px!important}
+/* playing row keeps its play ring on the speaker */
+#app#app .entry .line.playing .speak:not(.all){background:var(--accent)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent),0 6px 14px -6px color-mix(in srgb,var(--accent) 60%,transparent)!important}
+#app#app .entry .line.playing+.line.cl::after,#app#app .entry .line.cl.playing::after{opacity:0}
+/* target word: soft highlighter under the word */
+#app#app .entry .line .t1 mark{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--lc) 18%,transparent) 62%)!important;text-decoration:none!important;color:var(--lc)!important;border-radius:2px}
+/* notes panel */
+#app#app .entry .line.cl .nt.chips{background:color-mix(in srgb,var(--lc) 4%,transparent)!important;border-radius:14px!important;padding:10px 14px!important;margin:4px 0!important;align-self:start}
+#app#app .entry .line.cl .nt.chips::before{display:none!important}
+#app#app .entry .line.cl .nt .ni::before{border-radius:50%!important;width:5px!important;height:5px!important;background:color-mix(in srgb,var(--lc) 55%,transparent)!important}
+@media (max-width:599px){
+#app#app .entry .line .speak:not(.all){width:34px!important;height:34px!important;margin-top:16px!important}
+#app#app .entry-head::after{right:70px;font-size:110px;top:-10px;opacity:.055}
+#app#app .entry .line.cl{padding:14px 14px 12px!important}
+#app#app .entry .line.cl+.line.cl::after{left:14px;right:14px}
+}
 </style>
 </head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
