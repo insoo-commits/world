@@ -2949,9 +2949,9 @@ html body #app#app#app#app#app#app#app#app :is(.pairs,.dlg) .sechd,html body #ap
 html body #app#app#app#app#app#app#app#app .qzb>.qhd::after{display:none!important}
 html body #app#app#app#app#app#app#app#app :is(.pairs,.dlg) .sechd::before,html body #app#app#app#app#app#app#app#app .dlg>.sec::before,html body #app#app#app#app#app#app#app#app .qzb>.qhd::before,html body #app#app#app#app#app#app#app#app .box.rel>h4::before{content:""!important;display:block!important;position:absolute;left:0;top:1px;bottom:7px;width:4px;border-radius:4px;background:linear-gradient(180deg,var(--lc),color-mix(in srgb,var(--lc) 55%,transparent))!important}
 /* single cards: pair, 모아 읽기, 관련 묶음 */
-html body #app#app#app#app#app#app#app#app :is(.dlg.smb>.line.cl,.box.rel ul){border:1px solid var(--lw-bd)!important;border-left:var(--lw-bar)!important;border-radius:var(--r-c)!important;box-shadow:var(--lw-sh)!important}
+html body #app#app#app#app#app#app#app#app :is(.dlg.smb>.line.cl,.box.rel ul){border:1.5px solid var(--lw-bd)!important;border-left:var(--lw-bar)!important;border-radius:var(--r-c)!important;box-shadow:var(--lw-sh)!important}
 /* stacked rows = one card: 짧은 대화 / 듣기 본문, 확인 문제 */
-html body #app#app#app#app#app#app#app#app :is(.dlg:not(.smb)>.line.cl,.qzb>.qa,.pairs>.pair){border:1px solid var(--lw-bd)!important;border-left:var(--lw-bar)!important;border-radius:0!important;box-shadow:none!important;position:relative}
+html body #app#app#app#app#app#app#app#app :is(.dlg:not(.smb)>.line.cl,.qzb>.qa,.pairs>.pair){border:1.5px solid var(--lw-bd)!important;border-left:var(--lw-bar)!important;border-radius:0!important;box-shadow:none!important;position:relative}
 html body #app#app#app#app#app#app#app#app :is(.dlg:not(.smb)>.line.cl+.line.cl,.qzb>.qa+.qa,.pairs>.pair+.pair){border-top:0!important}
 html body #app#app#app#app#app#app#app#app :is(.dlg:not(.smb)>.sechd+.line.cl,.qzb>.qhd+.qa,.pairs>.sechd+.pair){border-radius:var(--r-c) var(--r-c) 0 0!important}
 html body #app#app#app#app#app#app#app#app :is(.dlg:not(.smb)>.line.cl:last-child,.qzb>.qa:last-child,.pairs>.pair:last-child){border-radius:0 0 var(--r-c) var(--r-c)!important;box-shadow:var(--lw-sh)!important}
@@ -3025,6 +3025,15 @@ html body #app#app#app#app#app#app#app#app .pairs>.sechd+.pair .line.cl:first-of
 html body #app#app#app#app#app#app#app#app .pairs>.sechd+.pair .line.cl:last-of-type{border-top-right-radius:calc(var(--r-c) - 1px)!important}
 html body #app#app#app#app#app#app#app#app .pairs>.pair:last-child .line.cl:first-of-type{border-bottom-left-radius:calc(var(--r-c) - 5px)!important}
 html body #app#app#app#app#app#app#app#app .pairs>.pair:last-child .line.cl:last-of-type{border-bottom-right-radius:calc(var(--r-c) - 1px)!important}
+/* v1.132.2 (RYU 2026-12-10): borders one step thicker (1.5px, same pale colour); word card outline drawn by the element itself so the line, background and shadow share one edge (old ::after outline sat 1px inside); 관련 묶음 middle line = one line fading out up and down */
+html body #app#app#app#app#app#app#app#app .entry{border:1.5px solid var(--lw-bd)!important;border-left:5px solid var(--lc)!important;border-radius:var(--r-c)!important}
+html body #app#app#app#app#app#app#app#app .entry::after{display:none!important}
+html body #app#app#app#app#app#app#app#app .entry-head{border-radius:calc(var(--r-c) - 5px) calc(var(--r-c) - 1.5px) 0 0!important}
+html body #app#app#app#app#app#app#app#app .entry>.line.cl:last-child{border-radius:0 0 calc(var(--r-c) - 1.5px) calc(var(--r-c) - 5px)!important}
+html body #app#app#app#app#app#app#app#app .nextrow .nextbun{border-width:1.5px!important}
+html body #app#app#app#app#app#app#app#app .box.rel ul{position:relative}
+html body #app#app#app#app#app#app#app#app .box.rel li::before{display:none!important}
+@media (min-width:900px){html body #app#app#app#app#app#app#app#app .box.rel ul::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1.5px;background:linear-gradient(180deg,transparent,var(--lw-div) 30%,var(--lw-div) 70%,transparent);pointer-events:none}}
 </style>
 </head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of

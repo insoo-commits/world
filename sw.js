@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.132.1";
+const SHELL="speakworld-shell-v1.132.2";
+/* v1.132.2 (RYU 2026-12-10): card borders 1.5px; word card outline on the element (line = shadow edge); 관련 묶음 middle line fades up and down */
 /* v1.132.1 (RYU 2026-12-10, chose: keep the thick left bar on every card): mouse-over = tint only (no 3px edge); tint back on 짝 문장 / 짧은 대화 rows */
 /* v1.132.0 (RYU 2026-12-10): one corner radius for rounded boxes (--r-c 16px), 관련 묶음 number = outline pill, 이전/다음 = label + gradient-border number pill + faint dotted map, no arrows */
 /* v1.131.1 (RYU 2026-12-10): word card hint (구어 etc.) back to "| text" without the pill, so the pill does not pull focus */
