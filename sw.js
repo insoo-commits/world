@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.135.1";
+const SHELL="speakworld-shell-v1.135.2";
+/* v1.135.2 (RYU 2026-12-10): chosen main tab / sub chip scrolled into view by on-screen rect (zoom-safe) */
 /* v1.135.1 (RYU 2026-12-10): rank medals by real rank (2위 number was white on nothing); sticky tab row lines up with the page tab row when side panels show */
 /* v1.135.0 (RYU 2026-12-10): side stat panels in the card family + LCD clock (A) */
 /* v1.134.4 (RYU 2026-12-10): landscape tablet word/sentence text smaller */

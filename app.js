@@ -53,7 +53,7 @@ window.APPCFG = {
     nav.addEventListener("wheel", function(e){ if (nav.scrollWidth - nav.clientWidth < 3 || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return; e.preventDefault(); nav.scrollLeft += e.deltaY; }, {passive: false});
     addEventListener("resize", upd);
     var show = !C.follow ? upd : function(){ var t = nav.querySelector('[aria-pressed="true"],[aria-selected="true"]');
-      if (t){ var a = t.offsetLeft - 40, z = t.offsetLeft + t.offsetWidth + 40 - nav.clientWidth; if (nav.scrollLeft > a) nav.scrollLeft = Math.max(0, a); else if (nav.scrollLeft < z) nav.scrollLeft = z; } upd(); };
+      if (t && typeof selX === "function"){ var x = selX(nav, t, 48); if (x !== null) nav.scrollLeft = x; } upd(); };
     new MutationObserver(function(){ requestAnimationFrame(show); }).observe(nav, {childList: true, subtree: true, attributes: true, attributeFilter: ["aria-pressed", "aria-selected"]});
     if (C.follow) requestAnimationFrame(show);
     if ("ResizeObserver" in window) new ResizeObserver(upd).observe(nav);
@@ -876,7 +876,11 @@ function snapLater(){clearTimeout(snapT);snapT=setTimeout(function(){try{
   a.querySelectorAll("select option").forEach(o=>o.toggleAttribute("selected",o.selected));
   localStorage.setItem(LK+"snap",JSON.stringify({v:sc.getAttribute("src"),sig:snapSig(),g:a.getAttribute("data-g"),c:a.className,h:["stats","groups","subs","sinfo","band","controls","view"].map(i=>[i,document.getElementById(i).innerHTML])}))}catch(e){try{localStorage.removeItem(LK+"snap")}catch(e2){}}},500)}
 /* v14.22: if the selected 대분류/소분류 chip is cut off or off-screen in its sideways-scrolling row, scroll the row just enough to show it (plus a peek of the neighbour) */
-let showSelN=0;function showSel(c,sel){const e=c&&c.querySelector(sel);if(!e)return;const l=e.offsetLeft-(e.offsetParent===c?0:c.offsetLeft),r=l+e.offsetWidth,pad=28;let x=null;if(l-pad<c.scrollLeft)x=Math.max(0,l-pad);else if(r+pad>c.scrollLeft+c.clientWidth)x=r+pad-c.clientWidth;if(x===null)return;if(showSelN++<2||!c.scrollTo)c.scrollLeft=x;else c.scrollTo({left:x,behavior:"smooth"})}
+/* v1.135.2 (RYU 2026-12-10 "본문에 들어가면 선택된 주메뉴와 보조메뉴가 보여야 함", "보조메뉴 좌측 스크롤이 필요할 때가 있음"): the chosen tab/chip place is read from
+   its on-screen rect (PC/iPad pages use CSS zoom, and offsetLeft counted from another parent), so the chosen chip is no longer left off-screen and the first chip is not cut on the left */
+let showSelN=0;const selX=(c,e,pad)=>{const q=c.getBoundingClientRect(),a=e.getBoundingClientRect();if(!q.width||!a.width)return null;const z=q.width/(c.offsetWidth||q.width)||1,l=(a.left-q.left)/z+c.scrollLeft,r=(a.right-q.left)/z+c.scrollLeft,m=c.scrollWidth-c.clientWidth;
+ if(e===c.firstElementChild||l-pad<=0)return c.scrollLeft>0?0:null;if(l-pad<c.scrollLeft)return Math.max(0,l-pad);if(r+pad>c.scrollLeft+c.clientWidth)return Math.min(m,r+pad-c.clientWidth);return null};
+function showSel(c,sel){const e=c&&c.querySelector(sel);if(!e)return;const x=selX(c,e,48);if(x===null)return;if(showSelN++<2||!c.scrollTo)c.scrollLeft=x;else c.scrollTo({left:x,behavior:"smooth"})}
 function goto(id){const s=Object.values(SUBS).find(s=>s.b.includes(id));S.part=s.part;S.sub=s.id;S.bun[s.id]=id;S.mode="dlg";S.q="";$("#q").value="";S.quiz=null;save();render();window.scrollTo({top:0})}
 
 /* v2.71 RYU: keyboard during playback: Space = pause/resume, ←/→ = previous/next item, Esc = stop */
@@ -2855,3 +2859,8 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  const go=()=>{if(!raf)raf=requestAnimationFrame(fit)};
  addEventListener("scroll",go,{passive:true});addEventListener("resize",()=>{const si=document.querySelector("#stick .stin");if(si){si.style.removeProperty("padding-left");si.style.removeProperty("padding-right")}go()});
  new MutationObserver(go).observe(H,{attributes:true,attributeFilter:["class"]})})();
+
+/* v1.135.2 (RYU 2026-12-10): the first showSel ran before the menu box got its final width (side panels, zoom, fonts), so the chosen chip
+   ended off-screen; when the tab row or chip row changes size, the chosen one is brought into view again */
+(()=>{if(!window.ResizeObserver)return;let t=0;const again=()=>{clearTimeout(t);t=setTimeout(()=>{try{const n=showSelN;showSelN=0;showSel(document.querySelector("#groups"),'[aria-pressed="true"]');showSel(document.querySelector("#subs"),'[aria-selected="true"]');showSelN=Math.max(n,2)}catch(e){}},60)};
+ const ro=new ResizeObserver(again);["#groups","#subs"].forEach(s=>{const e=document.querySelector(s);if(e)ro.observe(e)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(again)})();
