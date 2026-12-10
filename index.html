@@ -3240,6 +3240,18 @@ html body #app#app#app#app#app#app#app#app .info.hdeco kbd.kc{background:linear-
 html body #app#app#app#app#app#app#app#app .info.hdeco .hhd{border-left:1.5px solid var(--lw-bd)!important;background:linear-gradient(100deg,color-mix(in srgb,var(--lc) 13%,Canvas),color-mix(in srgb,var(--lc) 4%,Canvas) 55%,Canvas)!important}
 html body #app#app#app#app#app#app#app#app #lhead:not(.lh) .brow.bh{box-shadow:inset 3px 0 0 var(--lc)!important}
 
+
+/* v1.139.0 (RYU 2026-12-10): PC example/dialogue 60:40 + notes one step smaller, top aligned by app.js; pairs 60:40; 확인 문제 + 관련 묶음 compact rows */
+@media (min-width:900px){
+html body #app#app#app#app#app#app#app#app :is(.entry,.dlg) .line.cl{grid-template-columns:auto minmax(0,1fr) minmax(0,40%)!important}
+html body #app#app#app#app#app#app#app#app .pairs .pair{grid-template-columns:minmax(0,1fr) calc((100% - 36px) * .4 + 18px)!important}
+html body #app#app#app#app#app#app#app#app :is(.entry,.dlg) .line.cl>.nt.chips .ni,html body #app#app#app#app#app#app#app#app :is(.entry,.dlg) .line.cl>.nt.chips .ni b,html body #app#app#app#app#app#app#app#app :is(.entry,.dlg) .line.cl>.nt.chips .ni .nm{font-size:calc(var(--ts-cap) / var(--tzn))!important}
+html body #app#app#app#app#app#app#app#app :is(.entry,.dlg) .line.cl>.nt.chips .ni .lo{font-size:calc((var(--ts-cap) + 1px) / var(--tzn))!important}
+}
+html body #app#app#app#app#app#app#app#app .qzb .qa{padding-top:7px!important;padding-bottom:7px!important;min-height:0!important}
+html body #app#app#app#app#app#app#app#app .qzb .qa .qr button{padding:2px 11px!important;min-height:0!important}
+html body #app#app#app#app#app#app#app#app .box.rel li .rjump{padding-top:10px!important;padding-bottom:10px!important}
+
 </style>
 </head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
