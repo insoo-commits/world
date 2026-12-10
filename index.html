@@ -3313,6 +3313,13 @@ html body #app#app#app#app#app#app#app#app#app#app :is(.entry,.dlg,.pair,.pairs)
 html body #app#app#app#app#app#app#app#app#app#app .dlg:not(.smb) .line.cl.playing{border:0!important;border-left:var(--lw-bar)!important}
 html body #app#app#app#app#app#app#app#app#app#app :is(.entry,.dlg,.pair,.pairs) .line.cl.playing:last-child::before{bottom:10px!important}
 
+/* v1.141.0 (RYU 2026-12-10): 암기 line (memory phrase) on top of a word's examples, own colour; its words explained in a small list under it (lo 1-01-01 first) */
+html body #app#app#app#app#app#app#app#app#app#app .entry .line.am{--lc:#c2410c}
+html body #app#app#app#app#app#app#app#app#app#app .entry .line.am .lm>.role{color:#c2410c!important;font-weight:700!important}
+.entry .amx{display:flex;flex-wrap:wrap;gap:4px 6px;margin:-2px 12px 8px 14px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.entry .amx>span{padding:1px 8px;border-radius:999px;background:color-mix(in srgb,#c2410c 8%,var(--sheet));border:1px solid color-mix(in srgb,#c2410c 22%,transparent)}
+.entry .amx .lo{color:var(--ink,inherit);font-weight:600}
+
 </style>
 </head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
