@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.129.0";
+const SHELL="speakworld-shell-v1.130.0";
+/* v1.130.0 (RYU 2026-12-10): lesson lower sections (짝 문장, 대화, 모아 읽기, 확인 문제, 관련 묶음, 이전/다음) in the v1.129.0 word-card A look */
 /* v1.129.0 (RYU 2026-12-10, mockup A 소프트 프리미엄): word card (.entry) fancier look — gradient head + headword watermark (data-w), floating shadow, eyebrow labels, highlighter target word, notes panel */
 /* v1.125.4 (RYU 2026-12-10): Thai sentence clips remade with a 0.35 s pause at each written space (like lo/km in v1.119.0); AUDIO_INDEX +1 */
 /* v1.119.0 (RYU 2026-12-09): lo/km sentence clips remade with a 0.35 s pause at each written space (phrase break); AUDIO_INDEX versions bumped */
