@@ -3034,6 +3034,27 @@ html body #app#app#app#app#app#app#app#app .nextrow .nextbun{border-width:1.5px!
 html body #app#app#app#app#app#app#app#app .box.rel ul{position:relative}
 html body #app#app#app#app#app#app#app#app .box.rel li::before{display:none!important}
 @media (min-width:900px){html body #app#app#app#app#app#app#app#app .box.rel ul::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1.5px;background:linear-gradient(180deg,transparent,var(--lw-div) 30%,var(--lw-div) 70%,transparent);pointer-events:none}}
+/* v1.133.0 (RYU 2026-12-10, chose A 카드 가족): lesson header (#lhead) = same card family as the word card and lower sections: thick left bar, 1.5px pale border, short shadow, gradient head wash + faint dotted map of the language at the right, tips in a pale panel with outline numbers and a fading middle line, picture framed; phone code pill no longer squeezed into a circle. Also less empty space under the privacy note (RYU). */
+
+html body #app#app#app#app#app#app#app#app .lh{border:1.5px solid var(--lw-bd)!important;border-radius:var(--r-c)!important;box-shadow:var(--lw-sh)!important;overflow:hidden}
+html body #app#app#app#app#app#app#app#app .lh #band .bandpic{border-radius:var(--r-c)!important;border:1.5px solid var(--lw-bd)!important;box-shadow:0 6px 14px -8px color-mix(in srgb,var(--lc) 45%,transparent)!important;overflow:hidden}
+html body #app#app#app#app#app#app#app#app .lh .bh-pick{box-shadow:0 4px 14px -4px color-mix(in srgb,var(--lc) 40%,transparent)!important;background:color-mix(in srgb,var(--lc) 4%,Canvas)!important}
+html body #app#app#app#app#app#app#app#app .lh .bh-tt b{letter-spacing:-.01em}
+/* tips: pale panel, outline numbers, fading middle line */
+html body #app#app#app#app#app#app#app#app .lh .box.bal{background:color-mix(in srgb,var(--lc) 4%,transparent)!important;border:0!important;border-radius:var(--r-c)!important;box-shadow:none!important;position:relative}
+html body #app#app#app#app#app#app#app#app .lh .box.bal .bl::before,html body #app#app#app#app#app#app#app#app .lh .box.bal .bl i{background:transparent!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--lc) 35%,transparent)!important;color:var(--lc)!important;border-radius:50%!important}
+html body #app#app#app#app#app#app#app#app .lh .box.bal .bl+.bl{border-left:0!important;border-image:none!important;background-image:linear-gradient(180deg,transparent,var(--lw-div) 25%,var(--lw-div) 75%,transparent)!important;background-size:1.5px 100%!important;background-repeat:no-repeat!important;background-position:0 0!important}
+/* controls bar */
+html body #app#app#app#app#app#app#app#app .lh #controls{border-top:0!important;background:color-mix(in srgb,var(--lc) 3%,Canvas)!important;position:relative}
+html body #app#app#app#app#app#app#app#app .lh #controls::before{content:"";position:absolute;left:22px;right:22px;top:0;height:1.5px;background:linear-gradient(90deg,var(--lw-div),transparent)}
+
+html body #app#app#app#app#app#app#app#app .lh{border-left:5px solid var(--lc)!important}
+html body #app#app#app#app#app#app#app#app .lh #band{position:relative;background:radial-gradient(120% 160% at 100% 0%,color-mix(in srgb,var(--lc) 18%,transparent) 0%,transparent 55%),linear-gradient(120deg,color-mix(in srgb,var(--lc) 9%,transparent),color-mix(in srgb,var(--lc) 2%,transparent))!important}
+html body #app#app#app#app#app#app#app#app .lh #band::after{content:"";position:absolute;right:0;top:0;width:55%;height:100%;background:var(--lc);opacity:.55;pointer-events:none;-webkit-mask:var(--hmap) right center/cover no-repeat,linear-gradient(270deg,#000 20%,transparent 95%);-webkit-mask-composite:source-in;mask:var(--hmap) right center/cover no-repeat,linear-gradient(270deg,#000 20%,transparent 95%);mask-composite:intersect}
+html body #app#app#app#app#app#app#app#app .lh #band>*{position:relative;z-index:1}
+@media (max-width:599px){html body #app#app#app#app#app#app#app#app .lh .bh-no{white-space:nowrap!important;width:auto!important;min-width:0!important;height:auto!important;border-radius:999px!important;padding:2px 10px!important;font-size:13px!important;line-height:1.4!important;aspect-ratio:auto!important}}
+html body #app#app#app#app#app#app#app#app .fbox{padding-bottom:6px!important}
+html body #app#app#app#app#app#app#app#app.wrap,html body #app.wrap{padding-bottom:4px!important}
 </style>
 </head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
