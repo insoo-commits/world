@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.137.0";
+const SHELL="speakworld-shell-v1.138.0";
+/* v1.138.0 (RYU 2026-12-10): country and help pages in the card family */
 /* v1.137.0 (RYU 2026-12-10): quiz in the card family, soft gradient card (A) */
 /* v1.136.1 (RYU 2026-12-10): word cards without the left bar */
 /* v1.136.0 (RYU 2026-12-10): word cards (단어카드) in the card family, head band (B) */
