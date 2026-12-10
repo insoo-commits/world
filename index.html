@@ -3169,6 +3169,36 @@ html body #app#app#app#app#app#app#app#app #view .card .face:hover .big{backgrou
 html body #app#app#app#app#app#app#app#app #view .card.playing .card-foot .speak,html body #app#app#app#app#app#app#app#app #view .card .card-foot .speak:is(.on,.act,[aria-pressed="true"]){background:var(--accent)!important;color:#fff!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent),0 6px 14px -6px color-mix(in srgb,var(--accent) 60%,transparent)!important}
 /* v1.136.1 RYU 2026-12-10 ("가족선이 한 줄에 4개나 있으니 복잡하다"): word cards drop the left bar (the head band already marks them) */
 html body #app#app#app#app#app#app#app#app #view .card{border-left:1.5px solid var(--lw-bd)!important}
+
+/* v1.137.0 (RYU 2026-12-10): quiz in the card family, soft gradient card (A) */
+/* quiz in the card family */
+html body #app#app#app#app#app#app#app#app .qz-type{background:Canvas!important;border:1.5px solid var(--lw-bd)!important;color:var(--lc)!important}
+html body #app#app#app#app#app#app#app#app .qz-bar{gap:5px;height:8px}html body #app#app#app#app#app#app#app#app .qz-bar i{border-radius:9px!important;background:color-mix(in srgb,var(--lc) 12%,var(--line))}
+html body #app#app#app#app#app#app#app#app .qz-bar i.cur{background:linear-gradient(90deg,color-mix(in srgb,var(--lc) 55%,#fff),var(--lc))!important}
+html body #app#app#app#app#app#app#app#app .qz-bar i.ok{background:linear-gradient(90deg,color-mix(in srgb,var(--good) 60%,#fff),var(--good))!important}
+html body #app#app#app#app#app#app#app#app .qz-bar i.no{background:linear-gradient(90deg,color-mix(in srgb,var(--bad) 60%,#fff),var(--bad))!important}
+html body #app#app#app#app#app#app#app#app .qz-card{border:1.5px solid var(--lw-bd)!important;border-left:3px solid var(--lc)!important;box-shadow:var(--lw-sh)!important;border-radius:var(--r-c)!important;overflow:hidden}
+html body #app#app#app#app#app#app#app#app .qz-ask{background:none!important;border:0!important;padding:0!important;font-weight:700!important;color:color-mix(in srgb,var(--lc) 75%,var(--muted))!important;letter-spacing:.03em;display:inline-flex;align-items:center;gap:6px}
+html body #app#app#app#app#app#app#app#app .qz-ask::before{content:"";width:12px;height:1.5px;background:currentColor;opacity:.6}
+html body #app#app#app#app#app#app#app#app .qz-card .qz-spk .speak,html body #app#app#app#app#app#app#app#app .qz-wd .speak{background:Canvas!important;border:0!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--lc) 16%,transparent),0 6px 14px -6px color-mix(in srgb,var(--lc) 55%,transparent)!important;color:var(--lc)!important}
+html body #app#app#app#app#app#app#app#app .qz2 .opt{border:1.5px solid var(--lw-bd)!important;border-radius:var(--r-c)!important;background:Canvas!important;box-shadow:0 1px 2px rgba(16,24,40,.05),0 4px 10px -8px color-mix(in srgb,var(--lc) 45%,transparent)!important}
+html body #app#app#app#app#app#app#app#app .qz2 .opt .on{background:Canvas!important;border:1.5px solid color-mix(in srgb,var(--lc) 40%,transparent)!important;color:var(--lc)!important}
+html body #app#app#app#app#app#app#app#app .qz2 .opt:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 7%,Canvas)!important;border-color:color-mix(in srgb,var(--lc) 45%,transparent)!important}
+html body #app#app#app#app#app#app#app#app .qz2 .opt:hover:not(:disabled) .on{background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 70%,#fff),var(--lc))!important;color:#fff!important;border-color:transparent!important}
+html body #app#app#app#app#app#app#app#app .qz2 .opt.right{border-color:color-mix(in srgb,var(--good) 55%,transparent)!important;background:linear-gradient(100deg,color-mix(in srgb,var(--good) 13%,Canvas),Canvas)!important}
+html body #app#app#app#app#app#app#app#app .qz2 .opt.wrong{border-color:color-mix(in srgb,var(--bad) 50%,transparent)!important;background:linear-gradient(100deg,color-mix(in srgb,var(--bad) 11%,Canvas),Canvas)!important}
+html body #app#app#app#app#app#app#app#app .qz2 .opt.right .on,html body #app#app#app#app#app#app#app#app .qz2 .opt.right .oi{background:linear-gradient(135deg,color-mix(in srgb,var(--good) 70%,#fff),var(--good))!important;border-color:transparent!important;color:#fff!important}
+html body #app#app#app#app#app#app#app#app .qz2 .opt.wrong .on,html body #app#app#app#app#app#app#app#app .qz2 .opt.wrong .oi{background:linear-gradient(135deg,color-mix(in srgb,var(--bad) 70%,#fff),var(--bad))!important;border-color:transparent!important;color:#fff!important}
+html body #app#app#app#app#app#app#app#app .qz-fb{border-width:1.5px!important;border-radius:var(--r-c)!important;box-shadow:var(--lw-sh)}
+html body #app#app#app#app#app#app#app#app .qz-fb.no{background:linear-gradient(120deg,color-mix(in srgb,var(--bad) 8%,Canvas),Canvas 70%)!important}
+html body #app#app#app#app#app#app#app#app .qz-fb.ok{background:linear-gradient(120deg,color-mix(in srgb,var(--good) 10%,Canvas),Canvas 70%)!important}
+html body #app#app#app#app#app#app#app#app .qz-wd{border:1.5px solid var(--lw-bd)!important;border-radius:var(--r-c)!important;background:Canvas!important;box-shadow:0 4px 10px -8px color-mix(in srgb,var(--lc) 45%,transparent)}
+html body #app#app#app#app#app#app#app#app .qz-ex .qz-pill{background:none!important;border:0!important;padding:0!important;font-weight:700;color:color-mix(in srgb,var(--lc) 75%,var(--muted))!important;display:inline-flex;align-items:center;gap:6px}
+html body #app#app#app#app#app#app#app#app .qz-ex .qz-pill::before{content:"";width:12px;height:1.5px;background:currentColor;opacity:.6}
+html body #app#app#app#app#app#app#app#app .qz-next{background:linear-gradient(120deg,color-mix(in srgb,var(--lc) 72%,#fff),var(--lc) 70%)!important;box-shadow:0 6px 14px -6px color-mix(in srgb,var(--lc) 70%,transparent)!important}
+/* A: question card = soft gradient (like the word card head) */
+html body #app#app#app#app#app#app#app#app .qz-card{background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--lc) 16%,transparent) 0%,transparent 60%),linear-gradient(160deg,color-mix(in srgb,var(--lc) 9%,Canvas),Canvas 75%)!important}
+
 </style>
 </head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
