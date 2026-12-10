@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.140.6";
+const SHELL="speakworld-shell-v1.140.7";
+/* v1.140.7 (RYU 2026-12-10): dialogue playing bar kept, last row shade gap */
 /* v1.140.6 (RYU 2026-12-10): playing shade inset + sky tint */
 /* v1.140.5 (RYU 2026-12-10): playing = soft shading, no border */
 /* v1.140.4 (RYU 2026-12-10): mark word readable in dark */
