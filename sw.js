@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.139.2";
+const SHELL="speakworld-shell-v1.139.3";
+/* v1.139.3 (RYU 2026-12-10): sticky band end | lines even */
 /* v1.139.2 (RYU 2026-12-10): sub-menu | lines */
 /* v1.139.1 (RYU 2026-12-10): iPad landscape with side panels text one step smaller */
 /* v1.139.0 (RYU 2026-12-10): example 60:40, notes top aligned, compact 확인 문제/관련 묶음 */
