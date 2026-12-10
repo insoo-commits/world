@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.139.0";
+const SHELL="speakworld-shell-v1.139.1";
+/* v1.139.1 (RYU 2026-12-10): iPad landscape with side panels text one step smaller */
 /* v1.139.0 (RYU 2026-12-10): example 60:40, notes top aligned, compact 확인 문제/관련 묶음 */
 /* v1.138.1 (RYU 2026-12-10): help head no bar, page header bar 3px */
 /* v1.138.0 (RYU 2026-12-10): country and help pages in the card family */
