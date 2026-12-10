@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.131.1";
+const SHELL="speakworld-shell-v1.132.0";
+/* v1.132.0 (RYU 2026-12-10): one corner radius for rounded boxes (--r-c 16px), 관련 묶음 number = outline pill, 이전/다음 = label + gradient-border number pill + faint dotted map, no arrows */
 /* v1.131.1 (RYU 2026-12-10): word card hint (구어 etc.) back to "| text" without the pill, so the pill does not pull focus */
 /* v1.131.0 (RYU 2026-12-10): word card + lower sections one look: same left/right corner radius, thick left bar on every card, short soft shadow everywhere, partial row lines (대화·확인 문제·관련 묶음·짝 문장), no 2nd-speaker tint, section bar vs pale colour underline */
 /* v1.130.0 (RYU 2026-12-10): lesson lower sections (짝 문장, 대화, 모아 읽기, 확인 문제, 관련 묶음, 이전/다음) in the v1.129.0 word-card A look */
