@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.134.1";
+const SHELL="speakworld-shell-v1.134.2";
+/* v1.134.2 (RYU 2026-12-10): lower sub menu strip; phone word card head gap */
 /* v1.134.1 (RYU 2026-12-10): family bars 3px like the main menu line */
 /* v1.134.0 (RYU 2026-12-10): main top (stat cards, NEXT, menu tabs, sub strip) in the card family (F) */
 /* v1.133.0 (RYU 2026-12-10): lesson header in the card family (A) + less empty space under the privacy note */
