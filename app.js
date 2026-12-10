@@ -2518,17 +2518,19 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  /* v1.125.0 (RYU 2026-12-10, 시안 A + "등수는 매일 셀 수 없니"): 나의 순위 — today / this week / all time, per study language (Code.gs rank_).
     Sends this learner's seconds (linked devices = one learner by the record code, the same merged numbers as the panels) and gets back
     the two neighbours: rank 1 → 1·2·3, last → the two above. Others are animal nicknames; no code or id comes back. Every 5 min while the panels show. */
- const RKK=LK+"rank",RMK=LK+"rkm",RKMS={d:"오늘",w:"이번 주",a:"전체"};let RK=store.get(RKK,null),RM=store.get(RMK,"w"),rkAt=0,rkBusy=0;const rk0=Date.now();if(!RKMS[RM])RM="w";
+ const RKK=LK+"rank",RMK=LK+"rkm",RKMS={d:"오늘",w:"최근 7일",a:"전체"};let RK=store.get(RKK,null),RM=store.get(RMK,"w"),rkAt=0,rkBusy=0;const rk0=Date.now();if(!RKMS[RM])RM="w";
  const mon=()=>{const x=new Date();x.setDate(x.getDate()-(x.getDay()+6)%7);return MINE.day(x)};
- const mySec=()=>{const td=day(),wk=mon(),DD=Object.assign({},T.d);for(const k in O.d)DD[k]=(DD[k]||0)+O.d[k];let w=0;for(const k in DD)if(k>=wk&&k<=td)w+=DD[k];return {d:DD[td]||0,w,a:T.t+O.t}};
+ /* v1.126.0 (RYU 2026-12-10, 둘 다 최근 7일): the week = the last 7 days up to today, the same days as the right panel bars */
+ const last7=()=>{const o=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);o.push(MINE.day(x))}return o};
+ const mySec=()=>{const td=day(),DD=Object.assign({},T.d);for(const k in O.d)DD[k]=(DD[k]||0)+O.d[k];const dd={};let w=0;last7().forEach(k=>{if(DD[k]){dd[k]=Math.round(DD[k]);w+=DD[k]}});return {d:DD[td]||0,w,a:T.t+O.t,dd}};
  function rank(){if(rkBusy||!STATS_URL||!navigator.onLine||/^(localhost|127\.)/.test(location.hostname)||!L||L.hidden)return;
   const id=ST.meta().id;let g={};try{g=JSON.parse(localStorage.getItem("speakworld-sync")||"null")||{}}catch(e){}
   const k=/^[가-힣]{1,4}-[가-힣]{1,4}-\d{3}$/.test(g.code||"")?g.code:id;if(!k)return;const m=mySec();rkBusy=1;rkAt=Date.now();
-  fetch(STATS_URL+"?rank=1&tl="+LANG.code+"&k="+encodeURIComponent(k)+"&id="+encodeURIComponent(id||"")+"&dk="+day()+"&ds="+Math.round(m.d)+"&wk="+mon()+"&ws="+Math.round(m.w)+"&t="+Math.round(m.a),{cache:"no-store"})
-   .then(r=>r.json()).then(o=>{rkBusy=0;if(!o||!o.ok)return;RK={at:Date.now(),dk:day(),wk:mon(),d:o.d,w:o.w,a:o.a};store.set(RKK,RK);key="";draw()}).catch(()=>{rkBusy=0})}
+  fetch(STATS_URL+"?rank=1&tl="+LANG.code+"&k="+encodeURIComponent(k)+"&id="+encodeURIComponent(id||"")+"&dk="+day()+"&ds="+Math.round(m.d)+"&dd="+encodeURIComponent(JSON.stringify(m.dd))+"&t="+Math.round(m.a),{cache:"no-store"})
+   .then(r=>r.json()).then(o=>{rkBusy=0;if(!o||!o.ok)return;RK={at:Date.now(),dk:day(),v:2,d:o.d,w:o.w,a:o.a};store.set(RKK,RK);key="";draw()}).catch(()=>{rkBusy=0})}
  const fmt=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return h?(m?`${h}시간 ${m}분`:`${h}시간`):`${Math.max(m,s>0?1:0)}분`};
  /* the list for a mode, with my own number taken live from this device (the sheet's copy is up to 5 min old) */
- function rkList(md){if(!RK||!RK[md])return null;if(md==="d"&&RK.dk!==day())return null;if(md==="w"&&RK.wk!==mon())return null;
+ function rkList(md){if(!RK||!RK[md])return null;if(md==="d"&&RK.dk!==day())return null;if(md==="w"&&(RK.dk!==day()||RK.v!==2))return null;
   const me=mySec()[md],o=RK[md];return {n:o.n,me:o.me,rows:(o.rows||[]).map(r=>({no:r[0],nm:r[3]?"나":r[1],t:r[3]?Math.max(me,r[2]):r[2],me:!!r[3]}))}}
  function rkCard(){const md=RM,x=rkList(md),lang=(window.SWL&&SWL.get(LANG.code)||{}).ko||LANG.name;
   const seg=`<span class="rkseg">${Object.keys(RKMS).map(m=>`<button type="button" data-rkm="${m}" class="${m===md?"on":""}" aria-pressed="${m===md}">${RKMS[m]}</button>`).join("")}</span>`;
@@ -2536,12 +2538,12 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   if(!x)body=`<div class="s">${navigator.onLine?"순위를 불러오는 중이에요.":"인터넷에 연결되면 순위가 보여요."}</div>`;
   else{/* v1.125.3 (RYU 2026-12-10): 전체 = the intro's learner count for this language (same stats copy), never fewer than the ranked */
    const st=stats(),ln=Math.max(x.n,st&&st.totals&&+st.totals.devices||0);
-   const of=md==="a"?`${esc(lang)} 학습자 ${ln.toLocaleString()}명 중`:`${RKMS[md]} 공부한 ${x.n.toLocaleString()}명 중`;
+   const of=md==="a"?`${esc(lang)} 학습자 ${ln.toLocaleString()}명 중`:`${md==="w"?"최근 7일 동안":"오늘"} 공부한 ${x.n.toLocaleString()}명 중`;
    const head=x.me?`<div class="rkh"><span class="big">${x.me}<em>위</em></span><span class="of">${of}</span></div>`:`<div class="rkh"><span class="of">아직 순위에 없어요 · 1분 이상 공부하면 들어가요</span></div>`;
    const li=[];x.rows.forEach((r,i)=>{const nx=x.rows[i+1];li.push(`<li class="${r.me?"me":""}"><span class="no">${r.no}</span><span class="nm">${esc(r.nm)}</span><span class="tm">${fmt(r.t)}</span></li>`);
     if(nx&&nx.me)li.push(`<li class="gap"><b>${fmt(r.t-nx.t+60)}</b> 더 하면 ${r.no}위</li>`);
     else if(r.me&&nx)li.push(`<li class="gap">${nx.no}위와 <b>${fmt(r.t-nx.t)}</b> 차이</li>`)});
-   body=head+(li.length?`<ul class="rk">${li.join("")}</ul>`:"")+`<div class="note">이름 대신 동물 별명만 보여요.${md==="d"?" 매일 0시에 새로 세요.":md==="w"?" 매주 월요일에 새로 세요.":""}</div>`}
+   body=head+(li.length?`<ul class="rk">${li.join("")}</ul>`:"")+`<div class="note">이름 대신 동물 별명만 보여요.${md==="d"?" 매일 0시에 새로 세요.":md==="w"?" 오른쪽 최근 7일과 같은 기간이에요.":""}</div>`}
   return `<div class="sc rkc"><div class="hd">나의 순위${seg}</div>${body}</div>`}
  /* right panel: time left to pass the learner just above today (or the lead over 2nd when 1st) */
  function rkNext(){const x=rkList("d");if(!x||!x.me)return "";const i=x.rows.findIndex(r=>r.me);if(i<0)return "";const me=mySec().d,up=x.rows[i-1],dn=x.rows[i+1];

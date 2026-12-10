@@ -21,6 +21,7 @@
  *   The password is never stored: only a salted SHA-256 hash ("비밀번호(암호)"), so nobody can read it back.
  * v1.121.0 (RYU 2026-12-09): GET ?mytime=1 = one device's own past study time for the PC side panel (see myTime_).
  * v1.122.0 (RYU 2026-12-09): 기기 연결 — sheet "sync" (made by itself), GET ?sync=1 / POST {sync} (see syncGet_ / syncPut_).
+ * v1.126.0 (RYU 2026-12-10): 나의 순위 week = the last 7 days (day map per learner, seed again with rankSeed=3).
  * v1.125.3 (RYU 2026-12-10): rank learners = intro learners (no GHOST devices; seed runs again once, property rankSeed=2).
  * v1.125.2 (RYU 2026-12-10): 나의 순위 starts with everyone's past study time from "events" (rankSeed_, once).
  * v1.125.0 (RYU 2026-12-10, 시안 A): 나의 순위 — sheet "rank" (made by itself), GET ?rank=1 (see rank_).
@@ -170,13 +171,14 @@ function syncPut_(b) {
 }
 
 /** 나의 순위 (app v1.125.0, RYU 2026-12-10 "내가 5등이면 4, 5, 6등 … 바로 위는 몇 시간", "등수는 매일 셀 수 없니"): study time ranking per study language.
-   GET ?rank=1&tl=<lang>&k=<record code, or this device's id>&id=<device id>&dk=<today yyyy-MM-dd>&ds=<seconds today>&wk=<this week's Monday>&ws=<seconds this week>&t=<seconds in all>
+   v1.126.0 (RYU 2026-12-10 "좌측은 이번주 우측은 최근 7일이라서 숫자가 다른 것이 바람직하지 않다" → 둘 다 최근 7일): the week ranking is now the last 7 days.
+   GET ?rank=1&tl=<lang>&k=<record code, or this device's id>&id=<device id>&dk=<today yyyy-MM-dd>&dd=<json {day: seconds} of the last 7 days>&t=<seconds in all>
    -> keeps one row per learner (k) and language: linked devices send the record code, so they are ONE learner; a device that joins a code
-   drops its own old row. Same day / week: the bigger number stays (a device that has not seen the others' time yet cannot lower it).
-   Answers {ok, d, w, a} (today, this week, all time), each {n, me, rows}; rows = [rank, nickname ('' = me), seconds, 1 if me] around me
-   (me ±1; 1st → 1·2·3; last → the two above; not ranked yet → top 3). Only 1 minute or more counts. Days and weeks are the device's own calendar.
+   drops its own old row. Per day the bigger number stays (a device that has not seen the others' time yet cannot lower it); days older than 8 are dropped.
+   Answers {ok, d, w, a} (today, the last 7 days up to today, all time), each {n, me, rows}; rows = [rank, nickname ('' = me), seconds, 1 if me] around me
+   (me ±1; 1st → 1·2·3; last → the two above; not ranked yet → top 3). Only 1 minute or more counts. Days are the device's own calendar.
    Codes and ids never leave the sheet: others are shown by an animal nickname made from a hash. */
-var RANK = 'rank', RKHEAD = ['learner (code or device id)', 'study language', 'day', 'today (s)', 'week (Monday)', 'this week (s)', 'total (s)', 'updated', 'device id'];
+var RANK = 'rank', RKHEAD = ['learner (code or device id)', 'study language', 'last day', 'that day (s)', 'days (json)', '7 days (s)', 'total (s)', 'updated', 'device id'];
 var RKAN = '고래 토끼 사슴 여우 참새 수달 펭귄 판다 거북 오리 나비 하마 기린 사자 곰 다람쥐 돌고래 부엉이 코끼리 고양이 강아지 햄스터 앵무새 두루미 반딧불 개구리 문어 해마 너구리 오소리 고슴도치 알파카'.split(' ');
 function rkSheet_() { var sh = sheet_(RANK); if (sh.getLastRow() === 0) sh.getRange(1, 1, 1, RKHEAD.length).setValues([RKHEAD]).setFontWeight('bold'); return sh; }
 function rkNick_(k, tl) {
@@ -184,13 +186,49 @@ function rkNick_(k, tl) {
   return RKAN[a % RKAN.length] + ' ' + ('000' + (c % 10000)).slice(-4);
 }
 function rkDay_(v) { return v instanceof Date ? Utilities.formatDate(v, 'Asia/Seoul', 'yyyy-MM-dd') : String(v).replace(/^'/, ''); }
-/* one period (day or week) in a row: [key col, seconds col]; same key → bigger, newer key → new number, older key (slow device) → keep */
-function rkPut_(row, o, kc, key, sec) {
-  var ok = o ? rkDay_(o[kc]) : '';
-  if (o && ok > key) { row[kc] = "'" + ok; row[kc + 1] = Number(o[kc + 1]) || 0; }
-  else { row[kc] = "'" + key; row[kc + 1] = o && ok === key ? Math.max(sec, Number(o[kc + 1]) || 0) : sec; }
+/* the 7 dates ending with dk, oldest first */
+function rkWin_(dk) { var t = Date.UTC(+dk.slice(0, 4), +dk.slice(5, 7) - 1, +dk.slice(8, 10)), out = []; for (var i = 6; i >= 0; i--) out.push(new Date(t - i * 86400000).toISOString().slice(0, 10)); return out; }
+function rkDays_(v) { var s = String(v || ''); if (s.charAt(0) !== '{') return {}; try { var o = JSON.parse(s); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+/* merge two {day: seconds} maps (bigger wins per day), keep only days from `from` on */
+function rkMerge_(a, b, from) { var o = {}; [a, b].forEach(function (m) { for (var k in m) if (/^\d{4}-\d\d-\d\d$/.test(k) && k >= from) o[k] = Math.max(o[k] || 0, Math.max(0, Math.min(86400, Math.round(Number(m[k]) || 0)))); }); return o; }
+function rkRow_(k, tl, days, t, id, dk) {
+  var last = Object.keys(days).sort().pop() || dk, sum = 0, w = rkWin_(dk); w.forEach(function (d) { sum += days[d] || 0; });
+  return [k, tl, "'" + last, days[last] || 0, JSON.stringify(days), sum, t, new Date(), id];
 }
-/* v1.125.2 (RYU 2026-12-10 "기존에 접속한 기록을 가져올 수는 없니?"): once, on the first ranking request, every device's past study time
+function rank_(p) {
+  var re = /^\d{4}-\d\d-\d\d$/, tl = /^[a-z]{2,3}$/.test(p.tl || '') ? p.tl : '', k = syCode_(p.k) || clean_(p.k, 40), id = clean_(p.id, 40),
+    dk = re.test(p.dk || '') ? p.dk : '';
+  if (!tl || !k || !dk) return {ok: false, err: 'bad'};
+  var dd = {}; try { dd = JSON.parse(String(p.dd || '{}').slice(0, 2000)) || {}; } catch (e) { dd = {}; }
+  if (p.ds && !dd[dk]) dd[dk] = Number(p.ds) || 0;   // an app from before v1.126.0 sends only today's seconds
+  var t = Math.max(0, Math.min(20000 * 3600, Math.round(Number(p.t) || 0))), win = rkWin_(dk), from = rkWin_(win[0])[0];
+  var sh = rkSheet_(), lock = LockService.getScriptLock(), rows;
+  lock.waitLock(25000);
+  try {
+    if (PropertiesService.getScriptProperties().getProperty('rankSeed') !== '3') { rankSeed_(sh); PropertiesService.getScriptProperties().setProperty('rankSeed', '3'); }
+    var n = sh.getLastRow(); rows = n >= 2 ? sh.getRange(2, 1, n - 1, RKHEAD.length).getValues() : [];
+    var mine = -1, drop = [];
+    rows.forEach(function (r, i) { if (String(r[1]) !== tl) return; if (String(r[0]) === k) mine = i; else if (id && k !== id && String(r[0]) === id) drop.push(i); });
+    var o = mine >= 0 ? rows[mine] : null, row = rkRow_(k, tl, rkMerge_(o ? rkDays_(o[4]) : {}, dd, from), Math.max(t, o ? Number(o[6]) || 0 : 0), id, dk);
+    if (o) sh.getRange(mine + 2, 1, 1, RKHEAD.length).setValues([row]); else sh.appendRow(row);
+    if (o) rows[mine] = row; else rows.push(row);
+    for (var j = drop.length - 1; j >= 0; j--) { sh.deleteRow(drop[j] + 2); rows.splice(drop[j], 1); }
+  } finally { lock.releaseLock(); }
+  var list = function (val) {
+    var L = [];
+    rows.forEach(function (r) { if (String(r[1]) !== tl) return; var v = val(r); if (v >= 60) L.push({k: String(r[0]), v: v, at: r[7] instanceof Date ? r[7].getTime() : 0}); });
+    L.sort(function (a, b) { return b.v - a.v || a.at - b.at; });
+    var me = -1; for (var i = 0; i < L.length; i++) if (L[i].k === k) { me = i; break; }
+    var from = me < 0 ? 0 : Math.max(0, Math.min(me - 1, L.length - 3)), out = [];
+    for (var x = from; x < Math.min(L.length, from + 3); x++) out.push([x + 1, L[x].k === k ? '' : rkNick_(L[x].k, tl), L[x].v, L[x].k === k ? 1 : 0]);
+    return {n: L.length, me: me + 1, rows: out};
+  };
+  return {ok: true, d: list(function (r) { return rkDays_(r[4])[dk] || 0; }), w: list(function (r) { var m = rkDays_(r[4]), s = 0; win.forEach(function (d) { s += m[d] || 0; }); return s; }),
+    a: list(function (r) { return Number(r[6]) || 0; })};
+}
+
+/* v1.126.0: the seed runs once more (rankSeed=3) and turns every row into a day map for the last-7-days ranking.
+   v1.125.2 (RYU 2026-12-10 "기존에 접속한 기록을 가져올 수는 없니?"): once, on the first ranking request, every device's past study time
    is worked out from "events" (same rule as myTime_: sittings = events under 10 min apart + 2 min) and written into "rank".
    Devices linked by a record code (sheet "sync") become one learner under that code. A learner who already has a row keeps the bigger total
    and their own today / week numbers. To run it again: delete the script property rankSeed (Project Settings > Script properties). */
@@ -216,8 +254,7 @@ function rankSeed_(sh) {
     if (isNaN(t) || t > now) return;
     (by[id + '|' + tl] || (by[id + '|' + tl] = [])).push([t, m ? m[1] + '-' + m[2] + '-' + m[3] : '']);
   });
-  var today = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd'), td = new Date(today + 'T12:00:00Z'), mon = new Date(td.getTime() - ((td.getUTCDay() + 6) % 7) * 86400000),
-    wk = Utilities.formatDate(mon, 'UTC', 'yyyy-MM-dd'), L = {};
+  var today = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd'), from = rkWin_(rkWin_(today)[0])[0], L = {};
   Object.keys(by).forEach(function (key) {
     var id = key.split('|')[0], tl = key.split('|')[1], ts = by[key].sort(function (a, b) { return a[0] - b[0]; });
     var GAP = 10 * 60000, TAIL = 2 * 60000, sec = 0, d = {}, s0 = null, prev = null, day0 = '';
@@ -225,51 +262,19 @@ function rankSeed_(sh) {
     ts.forEach(function (x) { if (s0 === null || x[0] - prev > GAP) { close(); s0 = x[0]; day0 = x[1] || Utilities.formatDate(new Date(x[0]), 'Asia/Seoul', 'yyyy-MM-dd'); } prev = x[0]; });
     close();
     if (sec < 60) return;
-    var k = (code[id] || id) + '|' + tl, o = L[k] || (L[k] = {k: code[id] || id, tl: tl, t: 0, ds: 0, ws: 0, id: id});
-    o.t += sec; o.ds += d[today] || 0; for (var dd in d) if (dd >= wk && dd <= today) o.ws += d[dd];
+    var k = (code[id] || id) + '|' + tl, o = L[k] || (L[k] = {k: code[id] || id, tl: tl, t: 0, days: {}, id: id});
+    o.t += sec; for (var dd in d) if (dd >= from) o.days[dd] = (o.days[dd] || 0) + d[dd];
   });
   var sn2 = sh.getLastRow(), rows = sn2 >= 2 ? sh.getRange(2, 1, sn2 - 1, RKHEAD.length).getValues() : [], at = {};
   for (var gi = rows.length - 1; gi >= 0; gi--) { var gk = String(rows[gi][0]) + '|' + String(rows[gi][1]); if (ghost[gk] && ghost[gk].only) { sh.deleteRow(gi + 2); rows.splice(gi, 1); } }
   rows.forEach(function (r, i) { at[String(r[0]) + '|' + String(r[1])] = i; });
-  var add = [];
-  Object.keys(L).forEach(function (k) {
-    var o = L[k];
-    if (at[k] != null) { var r = rows[at[k]]; if (o.t > (Number(r[6]) || 0)) sh.getRange(at[k] + 2, 7).setValue(o.t); return; }
-    add.push([o.k, o.tl, "'" + today, Math.min(o.ds, 86400), "'" + wk, Math.min(o.ws, 7 * 86400), o.t, new Date(), o.id]);
-  });
-  if (add.length) sh.getRange(sh.getLastRow() + 1, 1, add.length, RKHEAD.length).setValues(add);
-}
-function rank_(p) {
-  var re = /^\d{4}-\d\d-\d\d$/, tl = /^[a-z]{2,3}$/.test(p.tl || '') ? p.tl : '', k = syCode_(p.k) || clean_(p.k, 40), id = clean_(p.id, 40),
-    dk = re.test(p.dk || '') ? p.dk : '', wk = re.test(p.wk || '') ? p.wk : '';
-  if (!tl || !k || !dk || !wk) return {ok: false, err: 'bad'};
-  var sec = function (v, max) { return Math.max(0, Math.min(max, Math.round(Number(v) || 0))); };
-  var ds = sec(p.ds, 86400), ws = sec(p.ws, 7 * 86400), t = sec(p.t, 20000 * 3600);
-  var sh = rkSheet_(), lock = LockService.getScriptLock(), rows;
-  lock.waitLock(25000);
-  try {
-    if (PropertiesService.getScriptProperties().getProperty('rankSeed') !== '2') { rankSeed_(sh); PropertiesService.getScriptProperties().setProperty('rankSeed', '2'); }
-    var n = sh.getLastRow(); rows = n >= 2 ? sh.getRange(2, 1, n - 1, RKHEAD.length).getValues() : [];
-    var mine = -1, drop = [];
-    rows.forEach(function (r, i) { if (String(r[1]) !== tl) return; if (String(r[0]) === k) mine = i; else if (id && k !== id && String(r[0]) === id) drop.push(i); });
-    var o = mine >= 0 ? rows[mine] : null, row = [k, tl, '', 0, '', 0, Math.max(t, o ? Number(o[6]) || 0 : 0), new Date(), id];
-    rkPut_(row, o, 2, dk, ds); rkPut_(row, o, 4, wk, ws);
-    if (o) sh.getRange(mine + 2, 1, 1, RKHEAD.length).setValues([row]); else sh.appendRow(row);
-    row = row.slice(); row[2] = rkDay_(row[2]); row[4] = rkDay_(row[4]);
-    if (o) rows[mine] = row; else rows.push(row);
-    for (var j = drop.length - 1; j >= 0; j--) { sh.deleteRow(drop[j] + 2); rows.splice(drop[j], 1); }
-  } finally { lock.releaseLock(); }
-  var list = function (col, kc, key) {
-    var L = [];
-    rows.forEach(function (r) { if (String(r[1]) !== tl) return; if (kc >= 0 && rkDay_(r[kc]) !== key) return; var v = Number(r[col]) || 0;
-      if (v >= 60) L.push({k: String(r[0]), v: v, at: r[7] instanceof Date ? r[7].getTime() : 0}); });
-    L.sort(function (a, b) { return b.v - a.v || a.at - b.at; });
-    var me = -1; for (var i = 0; i < L.length; i++) if (L[i].k === k) { me = i; break; }
-    var from = me < 0 ? 0 : Math.max(0, Math.min(me - 1, L.length - 3)), out = [];
-    for (var x = from; x < Math.min(L.length, from + 3); x++) out.push([x + 1, L[x].k === k ? '' : rkNick_(L[x].k, tl), L[x].v, L[x].k === k ? 1 : 0]);
-    return {n: L.length, me: me + 1, rows: out};
-  };
-  return {ok: true, d: list(3, 2, dk), w: list(5, 4, wk), a: list(6, -1, '')};
+  /* v1.126.0: rows from before (week columns) become day maps: the events' days, merged with what the row already had (bigger wins) */
+  var out = rows.map(function (r) { var k = String(r[0]) + '|' + String(r[1]), o = L[k], m = rkDays_(r[4]);
+    if (!String(r[4] || '').match(/^\{/) && rkDay_(r[2]) >= from) m[rkDay_(r[2])] = Number(r[3]) || 0;
+    return rkRow_(String(r[0]), String(r[1]), rkMerge_(m, o ? o.days : {}, from), Math.max(Number(r[6]) || 0, o ? o.t : 0), String(r[8] || ''), today); });
+  Object.keys(L).forEach(function (k) { if (at[k] == null) { var o = L[k]; out.push(rkRow_(o.k, o.tl, rkMerge_({}, o.days, from), o.t, o.id, today)); } });
+  if (out.length) sh.getRange(2, 1, out.length, RKHEAD.length).setValues(out);
+  sh.getRange(1, 1, 1, RKHEAD.length).setValues([RKHEAD]);
 }
 
 /** translated sentences (event tr): total and this month (Korea time), all languages */
