@@ -3317,6 +3317,14 @@ html body #app#app#app#app#app#app#app#app#app#app .line.cl .nt.chips::before{bo
 /* 짝 문장 middle line fades at top and bottom like 관련 묶음's (RYU 2026-12-10) */
 @media (min-width:900px){html body #app#app#app#app#app#app#app#app#app .pairs .pair .line.cl:last-of-type:not(.playing){background-image:linear-gradient(180deg,transparent,var(--lw-div) 30%,var(--lw-div) 70%,transparent)!important;background-size:1.5px 100%!important;background-position:0 0!important}}
 @media (min-width:900px){html body #app#app#app#app#app#app#app#app#app .pairs .pair .vs{left:calc(100% - (100% - 36px) * .45 - 18px)!important}}
+
+/* v1.142.1 (RYU 2026-12-10): word-note lines a little tighter (line-height 1.45 → 1.32, gap between notes 4–5 → 2–3px); light mode box lighter (lc 14→9%, 5→3%; dark kept, RYU) so it does not stand out */
+html body #app#app#app#app#app#app#app#app#app#app .line.cl .nt.chips{row-gap:2px!important}
+html body #app#app#app#app#app#app#app#app#app#app .line.cl .nt.chips>.ni{line-height:1.32!important}
+@media (max-width:899px){html body #app#app#app#app#app#app#app#app#app#app .line.cl .nt.chips{row-gap:3px!important}}
+html body #app#app#app#app#app#app#app#app#app#app .line.cl .nt.chips{background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 9%,var(--sheet)) 0%,color-mix(in srgb,var(--lc) 3%,var(--sheet)) 55%,var(--sheet) 100%)!important}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) body #app#app#app#app#app#app#app#app#app#app .line.cl .nt.chips{background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 14%,var(--sheet)) 0%,color-mix(in srgb,var(--lc) 5%,var(--sheet)) 55%,var(--sheet) 100%)!important}}
+html[data-theme="dark"] body #app#app#app#app#app#app#app#app#app#app .line.cl .nt.chips{background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 14%,var(--sheet)) 0%,color-mix(in srgb,var(--lc) 5%,var(--sheet)) 55%,var(--sheet) 100%)!important}
 </style>
 </head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
