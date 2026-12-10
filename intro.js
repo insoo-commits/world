@@ -535,5 +535,7 @@ document.addEventListener("keydown", ev => { if (!sbox) return;
   ev.stopImmediatePropagation(); }, true);
 window.SW_SETS = {open: setsOpen, close: setsClose};
 window.PL_INTRO = open;
+/* v1.128.0 RYU 2026-12-10: voice 크게 / 작게 = one text-size step (A− A A+ A++) */
+window.SW_FZ = d => { const L = [0.9, 1, 1.15, 1.3]; let i = L.indexOf(fz()); if (i < 0) i = 1; const j = Math.max(0, Math.min(L.length - 1, i + d)); if (j !== i){ setPref("fz", L[j]); if (sbox) setsDraw(); if (box) render(); } return ["A−", "A", "A+", "A++"][j]; };
 window.PL_INTRO_CLOSE = () => { if (box){ close(); top0(); } };   // v1.127.0: voice command 문장/단어/퀴즈/찾기 from the intro
 })();

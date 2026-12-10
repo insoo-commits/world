@@ -2369,7 +2369,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   const d=document.createElement("div");d.id="vchelp";d.innerHTML='<div class="h">'+MIC+'이렇게 말하세요 <span class="vctag">시험판</span></div>'+
    rw([["말!랑!아!","또박또박 끊어서 먼저 불러요. 멈추고 대답한 뒤 기다려요"]])+
    /* v1.127.0: two groups (재생 · 화면), side by side where there is room */'<div class="cols"><div><div class="g">재생</div>'+rw([["다음","다음 문장"],["이전","앞 문장"],["다시","지금 문장 한 번 더"],["멈춰","잠깐 멈추기 (그만·정지)"],["계속","멈춘 곳부터 이어서"],["중지","재생을 완전히 끝내기"],["시작","지금 화면에 보이는 곳부터 재생"],["처음","이 묶음 첫 문장부터"],["건너","다음 묶음으로"],["돌아","앞 묶음으로"]])+'</div>'+
-   '<div><div class="g">화면</div>'+rw([["문장","문장연습"],["단어","단어카드"],["퀴즈","확인퀴즈"],["홈","처음 화면 (인트로)"],["설정","학습 설정 열기·닫기"],["찾기","찾기 · 번역"]])+'</div></div>'+
+   '<div><div class="g">화면</div>'+rw([["문장","문장연습"],["단어","단어카드"],["퀴즈","확인퀴즈"],["홈","처음 화면 (인트로)"],["설정","학습 설정 열기·닫기"],["찾기","찾기 · 번역"]])+'<div class="g">설정</div>'+rw([["빠르게 · 느리게","배속 한 단계"],["한 번 … 다섯 번","반복 횟수 (“무한” = ∞)"],["뜻","지금 문장의 뜻 한 번"],["크게 · 작게","글자 크기 한 단계"]])+'</div></div>'+
    '<p>“말!랑!아! 다음”처럼 한 번에 말해도 돼요. 🎧 이어폰을 끼면 더 잘 알아들어요.</p>'+(HEARD.length?'<p class="hd">최근에 들린 말: '+HEARD.map(x=>'“'+x.replace(/[<&]/g,"")+'”').join(" · ")+'</p>':'');d.addEventListener("click",()=>d.remove());document.body.appendChild(d)});
  /* commands */
  /* v1.117.8 RYU 2026-12-09: 다음 묶음 / 이전 묶음 → 건너 / 돌아 (two syllables of their own: "다음 묶음" ran 다음 at once, as words act while still
@@ -2377,9 +2377,12 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  const CMD=[["nb",/^(건너|건너가|건너뛰어|건너뛰기|건너요)$/],["pb",/^(돌아|돌아가|돌아가기|돌아와)$/],["first",/^(처음|처음부터|맨처음|첨)$/],["next",/^(다음|다음거|다음문장|넘겨|넘어가|next)$/],["prev",/^(이전|이전거|이전문장|앞에|앞으로|뒤로|전)$/],
   ["again",/^(다시|다시해|한번더|또|다시듣기|반복)$/],["stop",/^(멈춰|멈춤|그만|정지|스톱|stop|잠깐|잠깐만)$/],["start",/^(시작|시작해|여기부터|여기서부터)$/],["go",/^(계속|재생|플레이|play|계속해)$/],
   /* v1.127.0 RYU 2026-12-10: screen commands + 중지 (full stop, 멈춰 only pauses) */
-  ["halt",/^(중지|중지해|완전정지|끝|끝내|끝내기|종료)$/],["m_dlg",/^(문장|문장연습|문장으로|문장연습으로|문장화면)$/],["m_cards",/^(단어|단어카드|단어로|단어카드로|단어화면|카드)$/],["m_quiz",/^(퀴즈|확인퀴즈|퀴즈로|퀴즈화면|문제)$/],["home",/^(홈|홈으로|홈화면|인트로|처음화면|첫화면)$/],["sets",/^(설정|학습설정|설정화면|세팅|옵션)$/],["srch",/^(찾기|번역|검색|찾기화면|번역화면|찾아|찾아줘)$/]];
- const LAB={nb:"건너",pb:"돌아",first:"처음",next:"다음",prev:"이전",again:"다시",stop:"멈춰",go:"계속",start:"시작",halt:"중지",m_dlg:"문장",m_cards:"단어",m_quiz:"퀴즈",home:"홈",sets:"설정",srch:"찾기"};
- /* commands after which a paused lesson must not be resumed first */const NORES=new Set(["stop","next","prev","again","start","first","go","halt","m_dlg","m_cards","m_quiz","home","sets","srch"]);
+  ["halt",/^(중지|중지해|완전정지|끝|끝내|끝내기|종료)$/],["m_dlg",/^(문장|문장연습|문장으로|문장연습으로|문장화면)$/],["m_cards",/^(단어|단어카드|단어로|단어카드로|단어화면|카드)$/],["m_quiz",/^(퀴즈|확인퀴즈|퀴즈로|퀴즈화면|문제)$/],["home",/^(홈|홈으로|홈화면|인트로|처음화면|첫화면)$/],["sets",/^(설정|학습설정|설정화면|세팅|옵션)$/],["srch",/^(찾기|번역|검색|찾기화면|번역화면|찾아|찾아줘)$/],
+  /* v1.128.0 RYU 2026-12-10 ("모두 넣어줘"): 빠르게/느리게 (배속 one step), 한 번…다섯 번/무한 (반복), 뜻 (the line's Korean meaning once), 크게/작게 (text size) */
+  ["fast",/^(빠르게|빨리|더빨리|더빠르게|빠르게해)$/],["slow",/^(느리게|천천히|더천천히|더느리게|느리게해)$/],["mean",/^(뜻|뜻은|뜻이뭐야|무슨뜻|무슨뜻이야|뜻알려)$/],["big",/^(크게|더크게|글자크게|글씨크게)$/],["small",/^(작게|더작게|글자작게|글씨작게)$/],
+  ["r1",/^(한번|1번|일번|한번만|1회|일회)$/],["r2",/^(두번|2번|2회|이회)$/],["r3",/^(세번|3번|삼번|3회|삼회)$/],["r4",/^(네번|4번|사번|4회|사회)$/],["r5",/^(다섯번|5번|오번|5회|오회)$/],["r0",/^(무한|무한반복|무한대|끝없이|계속반복)$/]];
+ const LAB={nb:"건너",pb:"돌아",first:"처음",next:"다음",prev:"이전",again:"다시",stop:"멈춰",go:"계속",start:"시작",halt:"중지",m_dlg:"문장",m_cards:"단어",m_quiz:"퀴즈",home:"홈",sets:"설정",srch:"찾기",fast:"빠르게",slow:"느리게",mean:"뜻",big:"크게",small:"작게",r1:"한 번",r2:"두 번",r3:"세 번",r4:"네 번",r5:"다섯 번",r0:"무한"};
+ /* commands after which a paused lesson must not be resumed first */const NORES=new Set(["mean","next","prev","again","start","first","go","halt","m_dlg","m_cards","m_quiz","home","sets","srch"]);
  /* v1.117.5 RYU 2026-12-09 ("PC에서 소음 없이 해도 들을 때도 있고 못 들을 때도 있네"): the name is found more loosely. The recogniser often writes
     a short unusual name a little wrong (마랑아, 발랑아, 말란 아, 말랑해 …), so the words are compared sound by sound (자모): any two syllables in a
     row that differ from 말·랑 in at most one sound count (two when a calling ending 아/야/이 follows); every alternative the recogniser offers is
@@ -2406,7 +2409,16 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
    else if(k==="srch"){if(R.classList.contains("introon")&&window.PL_INTRO_CLOSE)PL_INTRO_CLOSE();setTimeout(()=>{if(R.classList.contains("xlon"))return;if(window.XLATE&&XLATE.open)XLATE.open();else{const b=document.querySelector("#dock .dksrch");if(b)b.click()}},R.classList.contains("introon")?900:0)}
    else if(k!=="halt"){const m=k.slice(2),go=()=>{if(R.classList.contains("xlon")&&window.SW_LEAVE)SW_LEAVE();const b=document.querySelector('[data-mode="'+m+'"]');if(b){if(S.mode!==m)b.click()}else if(!B[curBun()].info&&S.mode!==m){S.mode=m;S.quiz=null;save();render()}};if(R.classList.contains("introon")&&window.PL_INTRO_CLOSE){PL_INTRO_CLOSE();setTimeout(go,400)}else go()}
    flash(LAB[k]);return}
+  /* v1.128.0: settings by voice (playback goes on): 배속 one step, 반복 count, text size; the flash shows the new value */
+  if(k==="fast"||k==="slow"){const r=document.getElementById("rateSel");if(r){const j=Math.max(0,Math.min(r.options.length-1,r.selectedIndex+(k==="fast"?1:-1)));if(j!==r.selectedIndex){r.selectedIndex=j;r.dispatchEvent(new Event("change",{bubbles:true}))}flash(LAB[k]+" "+r.options[r.selectedIndex].text.replace(/\s/g,""))}return}
+  if(/^r[0-5]$/.test(k)){const r=document.getElementById("repSel");if(r){r.value=k.slice(1);r.dispatchEvent(new Event("change",{bubbles:true}))}flash(LAB[k]+" 반복");return}
+  if(k==="big"||k==="small"){const v=window.SW_FZ?SW_FZ(k==="big"?1:-1):"";flash(LAB[k]+(v?" "+v:""));return}
   if(R.classList.contains("swsetson"))return;
+  /* 뜻: the Korean meaning of the line playing now (else the line on top of the screen), said once; the lesson stops (계속 / 시작 go on) */
+  if(k==="mean"){let id=null;if(P.active){const c=P.queue[Math.min(P.i,P.queue.length-1)];id=c&&c.id}
+   if(!id){let its=[];try{its=bundleItems(curBun())}catch(e){}const st=document.getElementById("stick"),T=st&&!st.hidden?Math.max(0,st.getBoundingClientRect().bottom):0,R2=it=>{const el=it.id&&document.getElementById(it.id);return el&&el.offsetParent?el.getBoundingClientRect():null};
+    let j=its.findIndex(it=>{const r=R2(it);return r&&r.top>=T-8&&r.top<innerHeight*.75});if(j<0)j=its.findIndex(it=>{const r=R2(it);return r&&r.bottom>T+24&&r.top<innerHeight*.75});const it=its[Math.max(0,j)];id=it&&it.id}
+   const ko=id&&koOf(id);if(ko){if(P.active)stopPlay();play([{text:ko,ko:1,id}],true);P.eff=1}flash(LAB[k]);return}
   /* v1.117.6 RYU 2026-12-09 ("묶음 재생이 아닌데도 무한반복에서 다음 줄로 간다"): with nothing playing, 다음 / 이전 / 다시 = 시작 (the line on top of the
      screen, the way of listening last used; one line by the 반복 setting at first). They used to start 묶음 재생 from the top, so a later 시작 kept 묶음. */
   if(k==="next"||k==="prev"){if(P.active){if(P.paused&&P.hold==null)setPaused(false);key(k==="next"?"ArrowRight":"ArrowLeft")}else{run("start");return}}
@@ -2457,7 +2469,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  /* the recogniser */
  function start(){if(!on||!SR||rec||document.hidden)return;sess++;done=new Set();const my=sess;
   try{rec=new SR();rec.lang="ko-KR";rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=5}catch(e){rec=null;return}
-  if(!noPhr&&window.SpeechRecognitionPhrase){try{rec.phrases=[new SpeechRecognitionPhrase("말랑아",5),new SpeechRecognitionPhrase("말랑",4)].concat(["다음","이전","다시","멈춰","계속","시작","처음","건너","돌아","중지","문장","단어","퀴즈","홈","설정","찾기"].map(x=>new SpeechRecognitionPhrase(x,2)))}catch(e){}}
+  if(!noPhr&&window.SpeechRecognitionPhrase){try{rec.phrases=[new SpeechRecognitionPhrase("말랑아",5),new SpeechRecognitionPhrase("말랑",4)].concat(["다음","이전","다시","멈춰","계속","시작","처음","건너","돌아","중지","문장","단어","퀴즈","홈","설정","찾기","빠르게","느리게","뜻","크게","작게","한 번","세 번","무한"].map(x=>new SpeechRecognitionPhrase(x,2)))}catch(e){}}
   rec.onstart=()=>{live=true;stopAsk=0;recT=resT=Date.now();pill.classList.add("live")};
   /* v1.117.1 RYU 2026-12-09 (iPhone: answers came late): act on the words while they are still being said, not after the final result
      (iPhone gives the final result 1–2 s after the voice stops). The name acts at once; a command alone acts once it has stayed the
