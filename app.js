@@ -2570,14 +2570,16 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   const tile=(k,v,u,x)=>`<div${x?` class="${x}"`:""}><div class="k">${k}</div><div class="n sm">${v}<em>${u}</em></div></div>`;
   return rkCard()+`<div class="sc"><div class="hd">나의 공부 시간<small>1천 시간까지</small></div><div class="n">${hm(TT)}</div><div class="lad" style="--lp:${lp.toFixed(1)}%">${MS.map(m=>`<span class="${hrs>=m?"ok":""}"><i></i>${MSN[m]||m}</span>`).join("")}</div>`+
    `<div class="s">1천 시간의 <b>${(hrs/10).toFixed(1)}%</b>${eta?` · ${MSN[nx]||nx}시간까지 약 ${eta.toLocaleString()}일`:""}</div></div>`+
-   `<div class="sc g2">${tile("공부한 날",DAYS.length,"일")}${tile("연속",streak(),"일")}`+
-   `<div class="w"><div class="k">공부한 묶음</div><div class="n sm">${pr.n.toLocaleString()}<em>/ ${pr.all.toLocaleString()}</em></div><div class="bar"><i style="width:${pr.bar}%"></i></div></div>`+
+   /* v1.125.4 (RYU 2026-12-10 "공부한 날 .. 이 부분은 한줄로"): 공부한 날 · 연속 · 공부한 묶음 side by side, the bundle bar under them */
+   `<div class="sc g2 g3">${tile("공부한 날",DAYS.length,"일")}${tile("연속",streak(),"일")}${tile("공부한 묶음",pr.n.toLocaleString(),"/ "+pr.all.toLocaleString())}`+
+   `<div class="w"><div class="bar"><i style="width:${pr.bar}%"></i></div></div>`+
    `<div class="s w">${tdn?`오늘 ${Number(tdn).toLocaleString()}명이 함께 공부했어요 · `:""}${+T.s.slice(5,7)}월 ${+T.s.slice(8,10)}일부터 센 기록${T.past>=60?` (예전 ${Math.round(T.past/60).toLocaleString()}분은 사용 기록으로 계산)`:""}</div></div>`+
    ""}
- function right(){const t=today(),dd=new Date(),wk=[];for(let i=6;i>=0;i--){const x=new Date(dd);x.setDate(dd.getDate()-i);const k=MINE.day(x);wk.push([DN[x.getDay()],((T.d[k]||0)+(O.d[k]||0))/60,!i])}const mx=Math.max(10,...wk.map(w=>w[1]));
+ /* v1.125.4 (RYU 2026-12-10 "요일별 분이 이번주가 아니라 …"): this week = Monday to Sunday (days still to come stay empty), minutes written over each bar */
+ function right(){const t=today(),td=day(),m0=new Date(),wk=[];m0.setDate(m0.getDate()-(m0.getDay()+6)%7);for(let i=0;i<7;i++){const x=new Date(m0);x.setDate(m0.getDate()+i);const k=MINE.day(x);wk.push([DN[x.getDay()],((T.d[k]||0)+(O.d[k]||0))/60,k===td,k>td])}const mx=Math.max(10,...wk.map(w=>w[1])),wsum=wk.reduce((a,w)=>a+w[1],0)*60;
   return `<div class="sc"><div class="hd">지금 시각</div><div class="clk" data-sclk></div><div class="s" data-sdate></div></div>`+
    `<div class="sc"><div class="hd">오늘 공부<span class="live" data-slive></span></div><div class="tmr" data-stmr></div><div class="s">오늘 ${Object.keys(t.s).length}묶음${t.q?` · 퀴즈 ${t.q}번`:""}</div><div data-snxt>${rkNext()}</div></div>`+
-   `<div class="sc"><div class="hd">이번 주<small>분</small></div><div class="wk">${wk.map(w=>`<span class="${w[2]?"td":""}" title="${Math.round(w[1])}분"><i style="height:${Math.max(3,w[1]/mx*34).toFixed(1)}px"></i>${w[0]}</span>`).join("")}</div></div>`}
+   `<div class="sc"><div class="hd">이번 주<small>${wsum>=60?fmt(wsum):"분"}</small></div><div class="wk">${wk.map(w=>`<span class="${w[2]?"td":""}${w[3]?" fu":""}" title="${Math.round(w[1])}분"><b>${w[3]||w[1]<1?"":Math.round(w[1])}</b><i style="height:${w[3]?0:Math.max(3,w[1]/mx*30).toFixed(1)}px"></i>${w[0]}</span>`).join("")}</div></div>`}
  const cls=v=>{if(H.classList.contains("hasside")!==v)H.classList.toggle("hasside",v)};
  /* v1.123.2 (RYU 2026-12-10 "가운데가 너무 많이 줄어들지 않도록 … 아이패드에서는 글씨가 조금 커 보인다"): on the sideways iPad the whole page
     is drawn at 92% (html.tabz, like the PC's zoom) so the body keeps more width and its text is a little smaller; the panels are narrower (≥190 px a side) and at 90% */
