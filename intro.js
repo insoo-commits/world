@@ -535,4 +535,5 @@ document.addEventListener("keydown", ev => { if (!sbox) return;
   ev.stopImmediatePropagation(); }, true);
 window.SW_SETS = {open: setsOpen, close: setsClose};
 window.PL_INTRO = open;
+window.PL_INTRO_CLOSE = () => { if (box){ close(); top0(); } };   // v1.127.0: voice command 문장/단어/퀴즈/찾기 from the intro
 })();
