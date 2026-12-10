@@ -2942,6 +2942,43 @@ html.tabz{zoom:.92}
 #app#app .entry .line.cl{padding:14px 14px 12px!important}
 #app#app .entry .line.cl+.line.cl::after{left:14px;right:14px}
 }
+/* v1.130.0 (RYU 2026-12-10 "이 아래 부분도 위와 어울리게"): lesson lower sections (짝 문장 비교, 짧은 대화, 한 문장에 모아 읽기, 확인 문제, 관련 묶음, 이전/다음) in the word-card A look: rounder cards, soft lang-colour border, floating shadow under each card, eyebrow role labels, raised speakers, notes in a pale panel, section heads with a soft bar + fading line */
+#app#app{--lw-bd:color-mix(in srgb,var(--lc) 22%,transparent);--lw-sh:0 1px 2px rgba(16,24,40,.05),0 18px 40px -18px color-mix(in srgb,var(--lc) 45%,transparent)}
+/* section heads */
+#app#app :is(.pairs,.dlg) .sechd,#app#app .smb>.sec,#app#app .qzb>.qhd,#app#app .box.rel>h4{border-left:0!important;position:relative;padding-left:16px!important;border-image:none!important}
+#app#app :is(.pairs,.dlg) .sechd::before,#app#app .smb>.sec::before,#app#app .qzb>.qhd::before,#app#app .box.rel>h4::before{content:""!important;display:block!important;position:absolute;left:0;top:1px;bottom:7px;width:4px;border-radius:4px;background:linear-gradient(180deg,var(--lc),color-mix(in srgb,var(--lc) 35%,transparent))!important}
+/* cards: border, radius, shadow under the last row */
+#app#app .pairs .pair,#app#app .box.rel ul{border-color:var(--lw-bd)!important;border-radius:22px!important;box-shadow:var(--lw-sh)!important}
+#app#app .pairs .pair .line.cl:first-child{border-radius:22px 0 0 22px!important}
+#app#app .dlg .line.cl,#app#app .qzb .qa{border-color:var(--lw-bd)!important}
+#app#app .dlg .sechd+.line.cl,#app#app .qzb .qhd+.qa{border-radius:22px 22px 0 0!important}
+#app#app .dlg .line.cl:last-child,#app#app .qzb .qa:last-child{border-radius:0 0 22px 22px!important;box-shadow:var(--lw-sh)!important}
+#app#app .dlg .sechd+.line.cl:last-child,#app#app .smb .line.cl,#app#app .qzb .qhd+.qa:last-child{border-radius:22px!important;box-shadow:var(--lw-sh)!important}
+#app#app .dlg .line.cl{padding-top:16px!important;padding-bottom:14px!important}
+/* eyebrow role label (손님 / 상인): outline text like 예문 1 */
+#app#app .dlg .line.cl .lm>.role{display:inline-block!important;font-size:11px!important;letter-spacing:.08em;font-weight:600!important;color:color-mix(in srgb,var(--lc) 70%,var(--muted))!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 2px!important;width:auto!important;height:auto!important;line-height:1.4!important;border-radius:0!important}
+#app#app .dlg .line.cl .lm>.role::before{content:"";display:inline-block;width:14px;height:1.5px;background:currentColor;vertical-align:middle;margin-right:6px;opacity:.6}
+/* speakers */
+#app#app :is(.pairs,.dlg) .line .speak:not(.all){width:40px!important;height:40px!important;border:0!important;background:Canvas!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--lc) 16%,transparent),0 6px 14px -6px color-mix(in srgb,var(--lc) 55%,transparent)!important;color:var(--lc)!important}
+#app#app :is(.pairs,.dlg) .line.playing .speak:not(.all){background:var(--accent)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent),0 6px 14px -6px color-mix(in srgb,var(--accent) 60%,transparent)!important}
+#app#app .pairs .vs{border-color:var(--lw-bd)!important;box-shadow:0 4px 10px -4px color-mix(in srgb,var(--lc) 40%,transparent)!important;color:var(--lc)!important}
+/* notes panel */
+#app#app .dlg .line.cl .nt.chips{background:color-mix(in srgb,var(--lc) 4%,transparent)!important;border-radius:14px!important;padding:10px 14px!important;margin:4px 0!important;align-self:start}
+#app#app .dlg .line.cl .nt.chips::before{display:none!important}
+#app#app .dlg .line.cl .nt .ni::before{border-radius:50%!important;width:5px!important;height:5px!important;background:color-mix(in srgb,var(--lc) 55%,transparent)!important}
+/* quiz */
+#app#app .qzb .qa{padding:12px 16px!important}
+#app#app .qzb .qn{background:transparent!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--lc) 35%,transparent)!important;color:var(--lc)!important}
+#app#app .qzb .qr .ghost{box-shadow:0 4px 12px -5px color-mix(in srgb,var(--lc) 45%,transparent)!important;background:color-mix(in srgb,var(--lc) 4%,Canvas)!important}
+/* related */
+#app#app .box.rel .rjump{padding:13px 18px!important}
+#app#app .box.rel .rn{color:color-mix(in srgb,var(--lc) 70%,var(--muted))!important}
+/* prev / next */
+#app#app .nextrow .nextbun{border-radius:22px!important;border-color:var(--lw-bd)!important;box-shadow:var(--lw-sh)!important;background:linear-gradient(120deg,color-mix(in srgb,var(--lc) 9%,Canvas),color-mix(in srgb,var(--lc) 3%,Canvas))!important}
+#app#app .nextrow .nba{background:Canvas!important;border:0!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--lc) 25%,transparent),0 4px 10px -4px color-mix(in srgb,var(--lc) 55%,transparent)!important}
+@media (max-width:599px){
+#app#app :is(.pairs,.dlg) .line .speak:not(.all){width:34px!important;height:34px!important}
+}
 </style>
 </head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
