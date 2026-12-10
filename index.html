@@ -3345,6 +3345,33 @@ html[data-theme="dark"] body{--cvs:var(--sheet)}
 /* v1.146.1 RYU: chosen sub pill = same colour as chosen main tab */
 html body #app#app#app#app#app#app#app#app#app#app .sub[aria-selected="true"],html body #stick#stick#stick#stick #groups .group[aria-pressed="true"],html body #stick#stick#stick#stick .group[aria-pressed="true"]{background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 90%,#fff),var(--lc) 60%)!important;box-shadow:none!important}
 html body #stick#stick#stick#stick.stick::after{background:var(--lc)!important}
+/* v1.147.0 RYU: word card left space = 짧은 대화, note box square no line, menu line 2px, one chosen colour, family bars 2px */
+/* 1 word card left space = 짧은 대화 */
+html body #app#app#app#app#app#app#app#app#app#app .entry .entry-head,html body #app#app#app#app#app#app#app#app#app#app .entry .line.cl{padding-left:17px!important}
+@media (max-width:600px){html body #app#app#app#app#app#app#app#app#app#app .entry .line.cl{padding-left:9px!important}html body #app#app#app#app#app#app#app#app#app#app .entry .entry-head{padding-left:17px!important}}
+/* 2 word-note box: square corners, no line */
+html body #app#app#app#app#app#app#app#app#app#app .nt.chips{border-radius:0!important}
+html body #app#app#app#app#app#app#app#app#app#app#app .line.cl .nt.chips.chips::before{display:none!important;border:0!important}
+html body #app#app#app#app#app#app#app#app#app#app#app .line.cl .nt.chips.chips{border-radius:0!important}
+/* 3 menu line 2px */
+html body #app#app#app#app#app#app#app#app#app#app .menubox .tabpanel{box-shadow:inset 0 2px 0 var(--lc)!important}
+html body #stick#stick#stick#stick.stick::after{height:2px!important}
+html body #stick#stick#stick#stick .stin{padding-bottom:2px!important}
+/* 4 every chosen menu/button = chosen tab colour (one value from html, so panels outside #app match) */
+html.lc{--selg:linear-gradient(180deg,color-mix(in srgb,var(--lc) 90%,#fff),var(--lc) 60%);--selc:var(--lc)}
+html body #app#app#app#app#app#app#app#app#app#app .menubox .group[aria-pressed="true"],html body #app#app#app#app#app#app#app#app#app#app .sub[aria-selected="true"],html body #stick#stick#stick#stick .group[aria-pressed="true"],html body #app#app#app#app#app#app#app#app#app#app .seg button[aria-pressed="true"],html body #app#app#app#app#app#app#app#app#app#app .seg button.on,html body #swsets#swsets#swsets .seg button.on,html body #swsets#swsets#swsets .seg button[aria-pressed="true"],html body .seg.seg.seg.seg button.on,html body .seg.seg.seg.seg button[aria-pressed="true"],html body .sidep.sidep .rkseg.rkseg button.on{background:var(--selg)!important;color:#fff!important;box-shadow:none!important;border-color:transparent!important}
+html body .sw.sw.sw.on,html body #swsets#swsets#swsets .sw.on{background:var(--selc)!important}
+html body #app#app#app#app#app#app#app#app#app#app .seg button[aria-pressed="true"] :is(.sl,.ll,kbd),html body #app#app#app#app#app#app#app#app#app#app .seg button.on :is(.sl,.ll,kbd){color:#fff!important}
+/* 5 family left bars = 2px everywhere (word card + lesson head were still 3px) */
+html body #app#app#app#app#app#app#app#app#app#app .entry,html body #app#app#app#app#app#app#app#app#app#app #lhead{border-left-width:2px!important}
+/* 6 chosen bundle number pill (1-01-01) = chosen colour */
+html body #app#app#app#app#app#app#app#app#app#app .bh-no{background:var(--selg)!important;color:#fff!important;border-color:transparent!important;box-shadow:none!important}
+/* 7 RYU: phone/pad touch scroll leaves a :hover tint on the touched block; no tint unless it is playing */
+@media (hover:none){
+html body #app#app#app#app#app#app#app#app#app#app :is(.entry,.dlg:not(.smb),.pairs) .line.cl:not(.playing):not(.now):hover,html body #app#app#app#app#app#app#app#app#app#app .box.rel .rjump:hover,html body #app#app#app#app#app#app#app#app#app#app .entry-head:not(.playing):not(.now):hover{background-color:transparent!important;box-shadow:none!important;outline:0!important}
+html body #app#app#app#app#app#app#app#app#app#app .dlg.smb>.line.cl:not(.playing):not(.now):hover,html body #app#app#app#app#app#app#app#app#app#app .bundle>.qzb>.qa:hover{background-color:var(--sheet)!important;outline:0!important}
+html body #app#app#app#app#app#app#app#app#app#app .line.cl,html body #app#app#app#app#app#app#app#app#app#app .entry-head,html body #app#app#app#app#app#app#app#app#app#app .qa{-webkit-tap-highlight-color:transparent}
+}
 </style>
 </head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
