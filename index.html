@@ -3118,9 +3118,6 @@ html body .sidep.sidep.sidep .n,html body .sidep.sidep.sidep .rkh .big{color:var
 html body .sidep.sidep.sidep .bar i,html body .sidep.sidep.sidep .pbar i,html body .sidep.sidep.sidep .lad::after{background:linear-gradient(90deg,color-mix(in srgb,var(--lc) 55%,#fff),var(--lc))}
 html body .sidep.sidep.sidep .wk span i{background:color-mix(in srgb,var(--lc) 22%,Canvas)}
 html body .sidep.sidep.sidep .wk span.td i{background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 60%,#fff),var(--lc))}
-html body .sidep.sidep.sidep .rk li:nth-child(-n+3):not(.gap):not(.me) .no{border:0;color:#fff}
-html body .sidep.sidep.sidep .rk li:nth-child(1) .no{background:linear-gradient(135deg,#f6d365,#d4a017);color:#5a3d00!important}
-html body .sidep.sidep.sidep .rk li:nth-child(2) .no{background:linear-gradient(135deg,#e6e9ef,#a9b1bd);color:#38404c!important}
 html body .sidep.sidep.sidep .rk li.me{background:linear-gradient(90deg,color-mix(in srgb,var(--lc) 12%,Canvas),Canvas);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--lc) 45%,transparent)}
 html body .sidep.sidep.sidep .rk li.me .no{background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 70%,#fff),var(--lc));color:#fff;border:0}
 html body .sidep.sidep.sidep .rkseg button{border:1.5px solid var(--lw-bd);background:Canvas}
@@ -3145,6 +3142,11 @@ html body .sidep.sidep.sidep.nar .lcd{padding:8px 9px 7px;gap:4px}html body .sid
 html body .sidep.sidep.sidep.tb .lcd{padding:6px 8px 5px;gap:4px}html body .sidep.sidep.sidep.tb .lcd .sg{height:30px;width:17px}html body .sidep.sidep.sidep.tb .lcd .sgc{height:30px;width:6px}html body .sidep.sidep.sidep.tb .lcd .ss .sg{height:15px;width:8.5px}html body .sidep.sidep.sidep.tb .lcd .hm,html body .sidep.sidep.sidep.tb .lcd .ss{gap:2px}
 /* v1.135.0 RYU 2026-12-10: sub menu hover tint is a pill (same shape as the chosen one) */
 html body #app#app#app#app#app#app#app#app .menubox #subs .sub{border-radius:999px!important}
+/* v1.135.1 RYU 2026-12-10 ("2등 글자가 안 보임"): medal circles keyed on the real rank (li.r1/r2/r3 from app.js), not the list position — a "gap" row or my row no longer shifts them */
+html body .sidep.sidep.sidep .rk li:is(.r1,.r2,.r3) .no{border:0}
+html body .sidep.sidep.sidep .rk li.r1 .no{background:linear-gradient(135deg,#f6d365,#d4a017);color:#5a3d00}
+html body .sidep.sidep.sidep .rk li.r2 .no{background:linear-gradient(135deg,#eef0f4,#a9b1bd);color:#38404c}
+html body .sidep.sidep.sidep .rk li.r3 .no{background:linear-gradient(135deg,#f1c7a1,#b87333);color:#4a2a10}
 </style>
 </head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of

@@ -2568,7 +2568,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
    const st=stats(),ln=Math.max(x.n,st&&st.totals&&+st.totals.devices||0);
    const of=md==="a"?`${esc(lang)} 학습자 ${ln.toLocaleString()}명 중`:`${md==="w"?"최근 7일 동안":"오늘"} 공부한 ${x.n.toLocaleString()}명 중`;
    const head=x.me?`<div class="rkh"><span class="big">${x.me}<em>위</em></span><span class="of">${of}</span></div>`:`<div class="rkh"><span class="of">아직 순위에 없어요 · 1분 이상 공부하면 들어가요</span></div>`;
-   const li=[];x.rows.forEach((r,i)=>{const nx=x.rows[i+1];li.push(`<li class="${r.me?"me":""}"><span class="no">${r.no}</span><span class="nm">${esc(r.nm)}</span><span class="tm">${fmt(r.t)}</span></li>`);
+   const li=[];x.rows.forEach((r,i)=>{const nx=x.rows[i+1];li.push(`<li class="${r.me?"me ":""}r${r.no}"><span class="no">${r.no}</span><span class="nm">${esc(r.nm)}</span><span class="tm">${fmt(r.t)}</span></li>`);
     if(nx&&nx.me)li.push(`<li class="gap"><b>${fmt(r.t-nx.t+60)}</b> 더 하면 ${r.no}위</li>`);
     else if(r.me&&nx)li.push(`<li class="gap">${nx.no}위와 <b>${fmt(r.t-nx.t)}</b> 차이</li>`)});
    body=head+(li.length?`<ul class="rk">${li.join("")}</ul>`:"")+`<div class="note">이름 대신 동물 별명만 보여요.${md==="d"?" 매일 0시에 새로 세요.":md==="w"?" 오른쪽 최근 7일과 같은 기간이에요.":""}</div>`}
@@ -2843,3 +2843,15 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  document.head.appendChild(st);
  window.SW_SYNC={open:()=>open(""),sync,state:()=>G,join,mine};
 })();
+
+/* v1.135.1 (RYU 2026-12-10 "상단 고정띠가 나타날 때 원래의 위치와 맞지 않게 커지니까"): with the PC side panels the page menu box is narrower than the
+   sticky bar's inner box, so the sticky tabs came out wider than the page tabs. The sticky tab row now takes the page tab row's left and right edges. */
+(()=>{const H=document.documentElement;let raf=0;
+ const fit=()=>{raf=0;const si=document.querySelector("#stick .stin"),g=document.querySelector("#stickG"),mb=document.querySelector("#app .menubox #groups");if(!si||!g||!mb)return;
+  if(!H.classList.contains("hasside")){if(si.style.paddingLeft){si.style.removeProperty("padding-left");si.style.removeProperty("padding-right")}return}
+  for(let i=0;i<3;i++){const a=mb.getBoundingClientRect(),b=g.getBoundingClientRect();if(!a.width||!b.width)return;const dl=a.left-b.left,dr=b.right-a.right;if(Math.abs(dl)<.6&&Math.abs(dr)<.6)return;
+   const cs=getComputedStyle(si),pl=parseFloat(cs.paddingLeft),pr=parseFloat(cs.paddingRight),z=(si.getBoundingClientRect().width/(parseFloat(cs.width)||1))||1;
+   si.style.setProperty("padding-left",Math.max(0,pl+dl/z)+"px","important");si.style.setProperty("padding-right",Math.max(0,pr+dr/z)+"px","important")}};
+ const go=()=>{if(!raf)raf=requestAnimationFrame(fit)};
+ addEventListener("scroll",go,{passive:true});addEventListener("resize",()=>{const si=document.querySelector("#stick .stin");if(si){si.style.removeProperty("padding-left");si.style.removeProperty("padding-right")}go()});
+ new MutationObserver(go).observe(H,{attributes:true,attributeFilter:["class"]})})();
