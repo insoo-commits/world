@@ -3243,8 +3243,8 @@ html body #app#app#app#app#app#app#app#app #lhead:not(.lh) .brow.bh{box-shadow:i
 
 /* v1.139.0 (RYU 2026-12-10): PC example/dialogue 60:40 + notes one step smaller, top aligned by app.js; pairs 60:40; 확인 문제 + 관련 묶음 compact rows */
 @media (min-width:900px){
-html body #app#app#app#app#app#app#app#app :is(.entry,.dlg) .line.cl{grid-template-columns:auto minmax(0,1fr) minmax(0,40%)!important}
-html body #app#app#app#app#app#app#app#app .pairs .pair{grid-template-columns:minmax(0,1fr) calc((100% - 36px) * .4 + 18px)!important}
+html body #app#app#app#app#app#app#app#app :is(.entry,.dlg) .line.cl{grid-template-columns:auto minmax(0,1fr) minmax(0,45%)!important}
+html body #app#app#app#app#app#app#app#app .pairs .pair{grid-template-columns:minmax(0,1fr) calc((100% - 36px) * .45 + 18px)!important}
 html body #app#app#app#app#app#app#app#app :is(.entry,.dlg) .line.cl>.nt.chips .ni,html body #app#app#app#app#app#app#app#app :is(.entry,.dlg) .line.cl>.nt.chips .ni b,html body #app#app#app#app#app#app#app#app :is(.entry,.dlg) .line.cl>.nt.chips .ni .nm{font-size:calc(var(--ts-cap) / var(--tzn))!important}
 html body #app#app#app#app#app#app#app#app :is(.entry,.dlg) .line.cl>.nt.chips .ni .lo{font-size:calc((var(--ts-cap) + 1px) / var(--tzn))!important}
 }
@@ -3304,6 +3304,19 @@ html body #app#app#app#app#app#app#app#app#app :is(.entry,.dlg,.pair,.pairs) .li
 
 /* v1.141.3 (RYU 2026-12-10): stat cards line up with the menu box left and right edges (no 28px / 12px side inset) */
 html body #app#app#app#app#app#app#app#app #mine.mine{padding-left:0!important;padding-right:0!important}
+
+/* v1.142.0 (RYU 2026-12-10, 시안 A): word-note box = top-left → bottom-right lc gradient + 2px lc line from the top-left corner fading down;
+   PC box runs the full row height so the line always reaches down (short notes too). Sentence:notes now 55:45 (pairs too). Mockups speakworld/word-note-box-mockup/. */
+html body #app#app#app#app#app#app#app#app#app#app .line.cl .nt.chips{position:relative!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+html body #app#app#app#app#app#app#app#app#app#app .line.cl .nt.chips>*{position:relative;z-index:1}
+html body #app#app#app#app#app#app#app#app#app#app .line.cl .nt.chips::before{content:""!important;display:block!important;position:absolute!important;inset:0;border-radius:inherit;pointer-events:none;z-index:0;background:none!important}
+html body #app#app#app#app#app#app#app#app#app#app .line.cl .nt.chips{background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 14%,var(--sheet)) 0%,color-mix(in srgb,var(--lc) 5%,var(--sheet)) 55%,var(--sheet) 100%)!important}
+html body #app#app#app#app#app#app#app#app#app#app .line.cl .nt.chips::before{border-left:1.5px solid var(--lc)!important;-webkit-mask:linear-gradient(180deg,#000 0%,rgba(0,0,0,.45) 40%,color-mix(in srgb,#000 22%,transparent) 100%);mask:linear-gradient(180deg,#000 0%,rgba(0,0,0,.45) 40%,color-mix(in srgb,#000 22%,transparent) 100%)}
+@media (min-width:900px){html body #app#app#app#app#app#app#app#app#app#app :is(.entry,.dlg) .line.cl{align-items:stretch!important}html body #app#app#app#app#app#app#app#app#app#app :is(.entry,.dlg) .line.cl>.nt.chips{align-self:stretch!important;margin-bottom:0!important}}
+
+/* 짝 문장 middle line fades at top and bottom like 관련 묶음's (RYU 2026-12-10) */
+@media (min-width:900px){html body #app#app#app#app#app#app#app#app#app .pairs .pair .line.cl:last-of-type:not(.playing){background-image:linear-gradient(180deg,transparent,var(--lw-div) 30%,var(--lw-div) 70%,transparent)!important;background-size:1.5px 100%!important;background-position:0 0!important}}
+@media (min-width:900px){html body #app#app#app#app#app#app#app#app#app .pairs .pair .vs{left:calc(100% - (100% - 36px) * .45 - 18px)!important}}
 </style>
 </head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
