@@ -3055,6 +3055,45 @@ html body #app#app#app#app#app#app#app#app .lh #band>*{position:relative;z-index
 @media (max-width:599px){html body #app#app#app#app#app#app#app#app .lh .bh-no{white-space:nowrap!important;width:auto!important;min-width:0!important;height:auto!important;border-radius:999px!important;padding:2px 10px!important;font-size:13px!important;line-height:1.4!important;aspect-ratio:auto!important}}
 html body #app#app#app#app#app#app#app#app .fbox{padding-bottom:6px!important}
 html body #app#app#app#app#app#app#app#app.wrap,html body #app.wrap{padding-bottom:4px!important}
+/* v1.134.0 RYU 2026-12-10 (시안 F): main top in the card family. Stat cards = no bars, light gradient; NEXT gradient + gradient-border pill; menu box = bars left AND right + deeper shadow; tab bar + chosen tab gradients (3px line kept, no white line); sub menu = one joined strip with fading dividers, chosen = gradient pill with number circle; hero text/flag line up with the menu box outer edges (PC/iPad) */
+/* mockup A: top = card family with thick left bars */
+
+html body #app#app#app#app#app#app#app#app .mine .mn{border:1.5px solid var(--lw-bd)!important;border-radius:var(--r-c)!important;box-shadow:var(--lw-sh)!important}
+html body #app#app#app#app#app#app#app#app .mine .mn .ml::before{content:"";display:inline-block;width:12px;height:1.5px;background:currentColor;vertical-align:middle;margin-right:6px;opacity:.6}
+html body #app#app#app#app#app#app#app#app .mine .mn .ml{color:color-mix(in srgb,var(--lc) 70%,var(--muted))!important;font-weight:600!important;letter-spacing:.04em}
+html body #app#app#app#app#app#app#app#app .mine .mn-nx{background:linear-gradient(120deg,color-mix(in srgb,var(--lc) 9%,Canvas),color-mix(in srgb,var(--lc) 3%,Canvas))!important}
+html body #app#app#app#app#app#app#app#app .mine .mn-nx small{background:transparent!important;border:2px solid transparent!important;background:linear-gradient(Canvas,Canvas) padding-box,linear-gradient(120deg,var(--lc),color-mix(in srgb,var(--lc) 45%,#e0b23a) 55%,color-mix(in srgb,var(--lc) 25%,transparent)) border-box!important;color:var(--lc)!important}
+html body #app#app#app#app#app#app#app#app .mine .mn-nx>i{background:Canvas!important;border:0!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--lc) 25%,transparent),0 4px 10px -4px color-mix(in srgb,var(--lc) 55%,transparent)!important}
+html body #app#app#app#app#app#app#app#app .menubox{border:1.5px solid var(--lw-bd)!important;border-radius:var(--r-c)!important;box-shadow:var(--lw-sh)!important;overflow:hidden}
+html body #app#app#app#app#app#app#app#app .menubox .sub:not([aria-selected="true"]){background:Canvas!important;border:1.5px solid var(--lw-bd)!important;box-shadow:0 3px 8px -5px color-mix(in srgb,var(--lc) 45%,transparent)!important}
+html body #app#app#app#app#app#app#app#app .menubox .sub:not([aria-selected="true"]) .code{color:color-mix(in srgb,var(--lc) 70%,var(--muted))!important}
+
+html body #app#app#app#app#app#app#app#app .mine .mn:not(.mn-nx){background:linear-gradient(155deg,Canvas 35%,color-mix(in srgb,var(--lc) 9%,Canvas))!important}
+html body #app#app#app#app#app#app#app#app .mine .mn-nx{background:linear-gradient(120deg,color-mix(in srgb,var(--lc) 12%,Canvas),color-mix(in srgb,var(--lc) 4%,Canvas))!important}
+
+html body #app#app#app#app#app#app#app#app .menubox{border-left:5px solid var(--lc)!important;box-shadow:0 1px 2px rgba(16,24,40,.06),0 10px 22px -10px color-mix(in srgb,var(--lc) 55%,transparent)!important}
+/* main tabs: gradient bar + gradient chosen tab, line stays 3px solid */
+html body #app#app#app#app#app#app#app#app .menubox.tabbed{background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 15%,var(--bg)),color-mix(in srgb,var(--lc) 7%,var(--bg)))!important}
+html body #app#app#app#app#app#app#app#app .menubox.tabbed #groups .group[aria-pressed="true"]{background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 75%,#fff),var(--lc) 75%)!important;box-shadow:0 -6px 14px -6px color-mix(in srgb,var(--lc) 60%,transparent)!important}
+html body #app#app#app#app#app#app#app#app .menubox.tabbed .tabpanel{background:linear-gradient(180deg,Canvas,color-mix(in srgb,var(--lc) 4%,Canvas))!important;box-shadow:inset 0 3px 0 var(--lc)!important}
+html body #app#app#app#app#app#app#app#app .menubox.tabbed #groups .group:not([aria-pressed="true"]){color:color-mix(in srgb,var(--lc) 55%,var(--muted))!important}
+/* sub menu D: one joined strip with fading dividers; chosen = raised filled tile */
+html body #app#app#app#app#app#app#app#app .menubox .tabpanel>.hs:has(>#subs){background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 9%,Canvas),color-mix(in srgb,var(--lc) 4%,Canvas))!important;border:1.5px solid var(--lw-bd)!important;border-radius:12px!important;padding:3px!important}
+html body #app#app#app#app#app#app#app#app .menubox #subs{gap:0!important;background:none!important}
+html body #app#app#app#app#app#app#app#app .menubox #subs .sub{border-radius:9px!important;background:transparent!important;border:0!important;box-shadow:none!important;position:relative;padding:7px 14px!important}
+html body #app#app#app#app#app#app#app#app .menubox #subs .sub .code{background:none!important;border:0!important;width:auto!important;height:auto!important;padding:0!important;margin-right:5px!important;font-size:12px!important;min-width:0!important}
+html body #app#app#app#app#app#app#app#app .menubox #subs .sub:not([aria-selected="true"]) .code{color:color-mix(in srgb,var(--lc) 70%,var(--muted))!important}
+html body #app#app#app#app#app#app#app#app .menubox #subs .sub+.sub::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:1.5px;background:linear-gradient(180deg,transparent,var(--lw-div) 30%,var(--lw-div) 70%,transparent)}
+html body #app#app#app#app#app#app#app#app .menubox #subs .sub[aria-selected="true"]::before,html body #app#app#app#app#app#app#app#app .menubox #subs .sub[aria-selected="true"]+.sub::before{opacity:0}
+@media (hover:hover){html body #app#app#app#app#app#app#app#app .menubox #subs .sub:not([aria-selected="true"]):hover{background:color-mix(in srgb,var(--lc) 10%,transparent)!important}}
+
+html body #app#app#app#app#app#app#app#app .menubox #subs .sub[aria-selected="true"]{border-radius:999px!important;padding:5px 14px 5px 6px!important;background:linear-gradient(120deg,color-mix(in srgb,var(--lc) 72%,#fff),var(--lc) 70%)!important;color:#fff!important;box-shadow:0 4px 10px -4px color-mix(in srgb,var(--lc) 75%,transparent)!important}
+html body #app#app#app#app#app#app#app#app .menubox #subs .sub[aria-selected="true"] .code{background:#fff!important;color:var(--lc)!important;width:22px!important;height:20px!important;min-width:22px!important;border-radius:999px!important;display:inline-flex!important;align-items:center;justify-content:center;margin-right:7px!important;font-size:11.5px!important;padding:0 3px!important}html body #app#app#app#app#app#app#app#app .menubox{border-right:5px solid var(--lc)!important}
+/* hero text and flag line up with the menu box's outer edges (its left/right bars) */
+@media (min-width:601px){html body #app#app#app#app#app#app#app#app>header.hasflag{padding-left:0!important;padding-right:0!important}html body #app#app#app#app#app#app#app#app>header.hasflag .hflag{right:0!important}}
+html body #app#app#app#app#app#app#app#app .mine .mn:not(.mn-nx){background:linear-gradient(155deg,Canvas 25%,color-mix(in srgb,var(--lc) 14%,Canvas))!important}
+
+html body #app#app#app#app#app#app#app#app .menubox .tabpanel>#subs{background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 9%,Canvas),color-mix(in srgb,var(--lc) 4%,Canvas))!important;border:1.5px solid var(--lw-bd)!important;border-radius:12px!important;padding:3px!important}
 </style>
 </head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
