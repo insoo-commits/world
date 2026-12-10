@@ -3107,6 +3107,44 @@ html body #app#app#app#app#app#app#app#app .menubox.tabbed .tabpanel{padding-top
 @media (max-width:600px){html body #app#app#app#app#app#app#app#app .entry>.entry-head{margin-left:-8px!important;padding-left:30px!important}}
 /* v1.134.3 RYU 2026-12-10 ("주메뉴 윗부분이 흐리게"): chosen main tab top crisp: no glow above it, gradient barely lighter at the top */
 html body #app#app#app#app#app#app#app#app .menubox.tabbed #groups .group[aria-pressed="true"]{background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 90%,#fff),var(--lc) 60%)!important;box-shadow:none!important}
+/* v1.134.4 RYU 2026-12-10 ("태블릿 가로화면에서 단어와 예문 문장이 커 보이니 20%쯤"): landscape tablet — headword and the example sentence line ×.82, Hangul reading/meaning lines ×.9 (close to the phone sizes) */
+@media (orientation:landscape){html.tab #view .line .lm>.t1,html.tab #view .entry-head>.w,html.tab #view .face .fr>.big{zoom:.82}html.tab #view .line .lm>:is(.t2,.ko),html.tab #view .entry-head .ehs>:is(.r,.m),html.tab #view .face .bk>:is(.rd,.ko){zoom:.9}}
+/* v1.135.0 RYU 2026-12-10 (시안 A): side stat panels in the card family — family border/gradient/shadow, "— 제목" labels, gold/silver rank circles, gradient bars, light LCD 7-segment clock */
+html body .sidep.sidep.sidep{--lc:var(--accent);--lw-bd:color-mix(in srgb,var(--lc) 22%,transparent);--lw-sh:0 1px 2px rgba(16,24,40,.06),0 6px 14px -8px color-mix(in srgb,var(--lc) 40%,transparent)}
+html body .sidep.sidep.sidep .sc{background:linear-gradient(155deg,Canvas 35%,color-mix(in srgb,var(--lc) 8%,Canvas));border:1.5px solid var(--lw-bd);border-radius:16px;box-shadow:var(--lw-sh)}
+html body .sidep.sidep.sidep .hd{border-left:0;padding-left:0;font-size:13px;color:color-mix(in srgb,var(--lc) 75%,var(--muted));letter-spacing:.03em}
+html body .sidep.sidep.sidep .hd::before{content:"";width:12px;height:1.5px;background:currentColor;opacity:.6;flex:none;margin-right:-2px}
+html body .sidep.sidep.sidep .n,html body .sidep.sidep.sidep .rkh .big{color:var(--ink)}
+html body .sidep.sidep.sidep .bar i,html body .sidep.sidep.sidep .pbar i,html body .sidep.sidep.sidep .lad::after{background:linear-gradient(90deg,color-mix(in srgb,var(--lc) 55%,#fff),var(--lc))}
+html body .sidep.sidep.sidep .wk span i{background:color-mix(in srgb,var(--lc) 22%,Canvas)}
+html body .sidep.sidep.sidep .wk span.td i{background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 60%,#fff),var(--lc))}
+html body .sidep.sidep.sidep .rk li:nth-child(-n+3):not(.gap):not(.me) .no{border:0;color:#fff}
+html body .sidep.sidep.sidep .rk li:nth-child(1) .no{background:linear-gradient(135deg,#f6d365,#d4a017);color:#5a3d00!important}
+html body .sidep.sidep.sidep .rk li:nth-child(2) .no{background:linear-gradient(135deg,#e6e9ef,#a9b1bd);color:#38404c!important}
+html body .sidep.sidep.sidep .rk li.me{background:linear-gradient(90deg,color-mix(in srgb,var(--lc) 12%,Canvas),Canvas);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--lc) 45%,transparent)}
+html body .sidep.sidep.sidep .rk li.me .no{background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 70%,#fff),var(--lc));color:#fff;border:0}
+html body .sidep.sidep.sidep .rkseg button{border:1.5px solid var(--lw-bd);background:Canvas}
+html body .sidep.sidep.sidep .rkseg button.on{background:linear-gradient(120deg,color-mix(in srgb,var(--lc) 72%,#fff),var(--lc) 70%);border-color:transparent}
+/* digital clock */
+html body .sidep.sidep.sidep .clk{display:block;line-height:1}
+html body .sidep.sidep.sidep .lcd{display:flex;align-items:flex-end;gap:6px;padding:10px 12px 9px;border-radius:12px;transform:none}
+html body .sidep.sidep.sidep .lcd .hm,html body .sidep.sidep.sidep .lcd .ss{display:flex;align-items:flex-end;gap:3px;transform:skewX(-7deg)}
+html body .sidep.sidep.sidep .lcd .sg{height:46px;width:26px}
+html body .sidep.sidep.sidep .lcd .sgc{height:46px;width:9px}
+html body .sidep.sidep.sidep .lcd .ss .sg{height:22px;width:12.5px}
+html body .sidep.sidep.sidep .lcd path,html body .sidep.sidep.sidep .lcd circle{fill:currentColor;opacity:.09}
+html body .sidep.sidep.sidep .lcd path.on,html body .sidep.sidep.sidep .lcd circle.on{opacity:1}
+html body .sidep.sidep.sidep.sider .lcd .sgc circle{animation:sgblink 1s steps(1) infinite}@keyframes sgblink{50%{opacity:.15}}
+html body .sidep.sidep.sidep .clk+.s{margin-top:8px}
+/* A: light LCD */
+html body .sidep.sidep.sidep .lcd{background:linear-gradient(180deg,#e3e9dc,#d3dccb);color:#1f2a1c;box-shadow:inset 0 2px 5px rgba(0,0,0,.18),inset 0 0 0 1px rgba(0,0,0,.08)}
+html body .sidep.sidep.sidep .tmr{color:var(--lc)}
+html body .sidep.sidep.sidep.sider .lcd .sgc circle{animation:sgblink 1s steps(1) infinite}@keyframes sgblink{50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){html body .sidep.sidep.sidep.sider .lcd .sgc circle{animation:none}}
+html body .sidep.sidep.sidep.nar .lcd{padding:8px 9px 7px;gap:4px}html body .sidep.sidep.sidep.nar .lcd .sg{height:38px;width:21px}html body .sidep.sidep.sidep.nar .lcd .sgc{height:38px;width:7px}html body .sidep.sidep.sidep.nar .lcd .ss .sg{height:18px;width:10px}
+html body .sidep.sidep.sidep.tb .lcd{padding:6px 8px 5px;gap:4px}html body .sidep.sidep.sidep.tb .lcd .sg{height:30px;width:17px}html body .sidep.sidep.sidep.tb .lcd .sgc{height:30px;width:6px}html body .sidep.sidep.sidep.tb .lcd .ss .sg{height:15px;width:8.5px}html body .sidep.sidep.sidep.tb .lcd .hm,html body .sidep.sidep.sidep.tb .lcd .ss{gap:2px}
+/* v1.135.0 RYU 2026-12-10: sub menu hover tint is a pill (same shape as the chosen one) */
+html body #app#app#app#app#app#app#app#app .menubox #subs .sub{border-radius:999px!important}
 </style>
 </head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of

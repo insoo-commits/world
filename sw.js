@@ -1,5 +1,7 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.134.3";
+const SHELL="speakworld-shell-v1.135.0";
+/* v1.135.0 (RYU 2026-12-10): side stat panels in the card family + LCD clock (A) */
+/* v1.134.4 (RYU 2026-12-10): landscape tablet word/sentence text smaller */
 /* v1.134.3 (RYU 2026-12-10): chosen main tab top crisp */
 /* v1.134.2 (RYU 2026-12-10): lower sub menu strip; phone word card head gap */
 /* v1.134.1 (RYU 2026-12-10): family bars 3px like the main menu line */
