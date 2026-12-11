@@ -270,7 +270,7 @@ html[data-fz="3"] #view .entry>.entry-head .ehs>*{line-height:1.3!important}
 html[data-fz="3"] #view .entry>.entry-head{padding-top:6px!important;padding-bottom:7px!important}
 html[data-fz="3"] #view .line.cl>.nt.chips{row-gap:2px!important}
 html[data-fz="3"] #view .line.cl>.nt.chips .ni{line-height:1.3!important}
-</style><link rel="stylesheet" href="intro.css?v=1.157.0"><script>document.documentElement.classList.add("pre")</script><script>/* RYU 2026-11-28: the intro opens after the pack and app.js load; until then show only its colour (no flash of the app page underneath). intro.js removes introwait. */(function(){try{var st=sessionStorage.getItem("pl-intro"),d=document.documentElement;if(st==="open"||(location.hash.length<=1&&st!=="closed")){d.classList.add("introwait");/* RYU 2026-12-01: after a language change the wait screen (langs.js waitHTML) in its own background, light or dark */var wb=sessionStorage.getItem("sw-fade")&&sessionStorage.getItem("sw-wbg");if(wb)d.classList.add("swwait");d.style.setProperty("--introwait",wb||(localStorage.getItem("speakworld-lang")?(localStorage.getItem("speakworld-lang-wait")||"#3A1C08"):"#0A1F33"));setTimeout(function(){d.classList.remove("introwait")},12000)}}catch(e){}})()</script><style>html.introwait,html.introwait body{background:var(--introwait,#0A1F33)!important}html.introwait body>*:not(#intro):not(#boot):not(#swlaunch){visibility:hidden!important}html.swwait #boot:not(.sww){visibility:hidden}
+</style><link rel="stylesheet" href="intro.css?v=1.157.1"><script>document.documentElement.classList.add("pre")</script><script>/* RYU 2026-11-28: the intro opens after the pack and app.js load; until then show only its colour (no flash of the app page underneath). intro.js removes introwait. */(function(){try{var st=sessionStorage.getItem("pl-intro"),d=document.documentElement;if(st==="open"||(location.hash.length<=1&&st!=="closed")){d.classList.add("introwait");/* RYU 2026-12-01: after a language change the wait screen (langs.js waitHTML) in its own background, light or dark */var wb=sessionStorage.getItem("sw-fade")&&sessionStorage.getItem("sw-wbg");if(wb)d.classList.add("swwait");d.style.setProperty("--introwait",wb||(localStorage.getItem("speakworld-lang")?(localStorage.getItem("speakworld-lang-wait")||"#3A1C08"):"#0A1F33"));setTimeout(function(){d.classList.remove("introwait")},12000)}}catch(e){}})()</script><style>html.introwait,html.introwait body{background:var(--introwait,#0A1F33)!important}html.introwait body>*:not(#intro):not(#boot):not(#swlaunch){visibility:hidden!important}html.swwait #boot:not(.sww){visibility:hidden}
 /* RYU 2026-12-01: the language-change wait screen (langs.js waitHTML; #boot after the restart, a cover on the old page before it) */
 .sww{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;color:#fff;font:500 15px "IBM Plex Sans KR",-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
   background:radial-gradient(60% 45% at 50% 40%,color-mix(in srgb,var(--wc) 75%,transparent),transparent 72%),radial-gradient(55% 35% at 90% 100%,color-mix(in srgb,var(--wc) 50%,transparent),transparent 70%),radial-gradient(45% 30% at 0% 0%,color-mix(in srgb,var(--wc) 40%,transparent),transparent 70%),var(--wd)}
@@ -3900,7 +3900,7 @@ html.gdon.gdnew #mine{display:none!important}
 #guide .gchs{display:flex;flex-wrap:wrap;gap:7px}
 #guide .gch{font-size:15px;font-weight:600;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--sheet);cursor:pointer;line-height:1.2}
 #guide .wzq .gch{font-size:16.5px;padding:10px 18px}
-#guide :is(.tile,.gch,.gbtn,.gbr,.sth,.gbl):not(.on):hover{background:var(--hvb);box-shadow:inset 0 0 0 1px var(--hve);color:var(--hvt)}
+#guide :is(.tile,.gch,.gbtn,.gbgo,.sth,.gbl):not(.on):hover{background:var(--hvb);box-shadow:inset 0 0 0 1px var(--hve);color:var(--hvt)}
 #guide :is(.tile,.gch).on{background:var(--selg);color:#fff;border-color:transparent;box-shadow:var(--litf)}
 #guide .tile.on small{color:rgba(255,255,255,.85)}
 #guide .wzf{display:flex;align-items:center;gap:12px;margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);flex-wrap:wrap}
@@ -3921,7 +3921,13 @@ html.gdon.gdnew #mine{display:none!important}
 #guide .wzgo{margin-top:10px;text-align:right}
 /* today + path */
 #guide .gcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
-#guide .gbr{width:100%;text-align:left;display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 18px;border:0;border-top:1px solid var(--line2,var(--line));background:none;cursor:pointer;border-radius:0}
+#guide .gbr{display:flex;align-items:stretch;border-top:1px solid var(--line2,var(--line))}
+#guide .gck{flex:none;width:50px;border:0;background:none;display:grid;place-items:center;cursor:pointer;padding:0 0 0 10px;border-radius:0}
+#guide .gck i{width:24px;height:24px;border-radius:7px;border:2px solid color-mix(in srgb,var(--lc) 45%,var(--line));color:transparent;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:14px;line-height:1}
+#guide .gck:hover i{border-color:var(--gac);color:color-mix(in srgb,var(--lc) 45%,transparent)}
+#guide .gck[aria-pressed="true"] i{background:var(--selg);border-color:transparent;color:#fff;box-shadow:var(--litf)}
+#guide .gbgo{flex:1;min-width:0;width:100%;text-align:left;display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 16px 10px 8px;border:0;background:none;cursor:pointer;border-radius:0}
+#guide .gckh{margin:0;padding:8px 18px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line2,var(--line));line-height:1.5}
 #guide .gbr:first-child{border-top:0}
 #guide .gbr .no{font-variant-numeric:tabular-nums;font-weight:700;color:var(--gac);font-size:14.5px}
 #guide .gbr .tx{min-width:0;display:flex;flex-direction:column}
@@ -4001,7 +4007,7 @@ html.gdon.gdnew #mine{display:none!important}
  #guide :is(.gcols,.g2c,.gcs){grid-template-columns:1fr;gap:14px}
  #guide .startbar{flex-direction:column;align-items:stretch;padding:12px 14px 14px}#guide .gstart{width:100%}
  #guide .sth{padding:9px 14px}
- #guide .gbr{grid-template-columns:minmax(0,1fr) auto;padding:9px 14px;gap:2px 10px}
+ #guide .gck{width:44px;padding-left:8px}#guide .gbgo{grid-template-columns:minmax(0,1fr) auto;padding:9px 14px 9px 4px;gap:2px 10px}#guide .gckh{padding:8px 14px}
  #guide .gbr .no{grid-column:1;font-size:13px}#guide .gbr .tx{grid-column:1}#guide .gbr .st{grid-column:2;grid-row:1/3}
  #guide .gbr .tx b{font-size:15.5px}
  #guide .gsent{padding:12px 14px}#guide .gsent .sp{font-size:16.5px;line-height:2.15}
