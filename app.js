@@ -2875,3 +2875,15 @@ const v=document.getElementById("view");if(v)new MutationObserver(sched).observe
 (function(){let q=0;function txt(b){for(const n of b.childNodes){if(n.nodeType===3&&n.textContent.trim()){const r=document.createRange();r.selectNodeContents(n);const R=r.getBoundingClientRect();if(R.width)return R}}return b.getBoundingClientRect()}
 function run(){q=0;const hs=document.querySelector("#stick .hs"),g=[...document.querySelectorAll("#stickG .group")];if(!hs||g.length<2)return;const R=hs.getBoundingClientRect();if(!R.width||!hs.offsetWidth)return;const z=R.width/hs.offsetWidth,a=txt(g[0]),b=txt(g[g.length-1]),d=g[1].getBoundingClientRect().left-a.right;if(!(d>0))return;hs.style.setProperty("--hsl",((a.left-d-R.left)/z).toFixed(1)+"px");hs.style.setProperty("--hsr",((R.right-b.right-d)/z).toFixed(1)+"px")}
 function sched(){if(!q)q=requestAnimationFrame(()=>{run();setTimeout(run,400)})}addEventListener("scroll",sched,{passive:true});addEventListener("resize",sched);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sched)})();
+/* v1.151.4 RYU 2026-12-11: page-bottom room fits the bottom dock — at the end of the scroll the privacy note sits 14 px above the dock
+   (PC scrolled several lines too far; phone/pad note went under the dock). Measured, so safe-area, zoom and dock size all count. */
+(function(){const GAP=14;let t=0;
+function fit(){t=0;const d=document.querySelector(".dkbar"),n=[...document.querySelectorAll(".fbox")].filter(x=>x.offsetParent).pop(),b=document.body;
+ if(!d||!n||!d.getClientRects().length||getComputedStyle(d).visibility==="hidden"){b.style.removeProperty("padding-bottom");return}
+ const ratio=(n.getBoundingClientRect().height/n.offsetHeight)||1,dr=d.getBoundingClientRect(),vb=window.innerHeight;
+ if(dr.top<vb*.5)return;/* dock not at the bottom (hidden/moved) */
+ const want=(vb-dr.top)+GAP,now=b.getBoundingClientRect().bottom-n.getBoundingClientRect().bottom,cur=parseFloat(getComputedStyle(b).paddingBottom)||0;
+ const np=Math.max(0,Math.round(cur+(want-now)/ratio));if(Math.abs(np-cur)>1)b.style.setProperty("padding-bottom",np+"px","important")}
+const go=()=>{if(!t)t=setTimeout(fit,120)};
+addEventListener("resize",go);addEventListener("load",go);if(window.visualViewport)visualViewport.addEventListener("resize",go);
+try{new MutationObserver(go).observe(document.body,{childList:true,subtree:true})}catch(e){}go()})();
