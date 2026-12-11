@@ -2946,3 +2946,24 @@ function fit(){t=0;const d=document.querySelector(".dkbar"),n=[...document.query
 const go=()=>{if(!t)t=setTimeout(fit,120)};
 addEventListener("resize",go);addEventListener("load",go);if(window.visualViewport)visualViewport.addEventListener("resize",go);
 try{new MutationObserver(go).observe(document.body,{childList:true,subtree:true})}catch(e){}go()})();
+
+/* v1.154.0 RYU 2026-12-11 (chose A, "좌측의 가족선은 없음"): 찾기 · 번역 page = two lit cards like the lesson section heads.
+   찾기 card = #sqhost search box, 번역 card = the core xlate page (#view .xl). Head: learned-language title big (lc) + Korean small + faint watermark.
+   Language pair moves into the 번역 head; translation count into the 번역 card lead. The core page re-renders on swap → re-wrapped by the observer. */
+(function(){if(!window.XLATE)return;
+ const ST={lo:["ຊອກຫາ","ແປພາສາ"],th:["ค้นหา","แปลภาษา"],km:["ស្វែងរក","បកប្រែ"],en:["Search","Translate"],es:["Buscar","Traducir"],sw:["Tafuta","Tafsiri"],rw:["Shakisha","Hindura"],
+  id:["Cari","Terjemahkan"],vi:["Tìm kiếm","Dịch"],bn:["খুঁজুন","অনুবাদ"],ne:["खोज्नुहोस्","अनुवाद"],mn:["Хайх","Орчуулах"],el:["Αναζήτηση","Μετάφραση"]};
+ const t=(ST[LANG.code]||[])[0]?ST[LANG.code]:["",""],N=LANG.short||LANG.name||"현지어";
+ const hd=(lt,ko)=>'<div class="sxh">'+(lt?'<span class="mgl" lang="'+LANG.code+'">'+lt+'</span>':'')+'<span class="mgk">'+ko+'</span>'+(lt?'<span class="mgw" aria-hidden="true">'+lt+'</span>':'')+'</div>';
+ function wrapS(){const h=document.getElementById("sqhost");if(!h||h.querySelector(".sxc"))return;const box=h.querySelector(".sqbox");if(!box)return;
+  const c=document.createElement("div");c.className="sxc sxs";let nm=N;try{const g=window.SWL&&SWL.get(LANG.code);if(g&&g.ko)nm=g.ko}catch(e){}
+  c.innerHTML=hd(t[0],"찾기")+'<div class="sxb"><p class="sxp">배운 단어와 문장을 찾아요. '+esc(nm)+', 독음, 뜻 무엇으로나 찾을 수 있어요.</p></div>';
+  box.parentNode.insertBefore(c,box);c.querySelector(".sxb").appendChild(box)}
+ function wrapT(){const x=document.querySelector("#view .xl");if(!x)return;let c=x.querySelector(".sxt");
+  if(!c){const pair=x.querySelector(".xl-head .xl-pair");if(!pair)return;c=document.createElement("div");c.className="sxc sxt";
+   c.innerHTML=hd(t[1],"번역")+'<div class="sxb"><p class="sxp">앱에 없는 말은 기계 번역으로 바꿔 드려요.<span class="sxn"></span></p></div>';
+   c.querySelector(".sxh").appendChild(pair);const b=c.querySelector(".sxb");[...x.children].forEach(e=>{if(!e.classList.contains("xl-head"))b.appendChild(e)});x.appendChild(c)}
+  const n=x.querySelector(".xl-head .xl-cnt");if(n){const s=c.querySelector(".sxn");s.innerHTML=" "+n.innerHTML;n.remove()}}
+ const go=()=>{wrapS();wrapT()};
+ try{new MutationObserver(go).observe(document.getElementById("view"),{childList:true,subtree:true})}catch(e){}
+ try{new MutationObserver(go).observe(document.getElementById("sheet")||document.body,{childList:true})}catch(e){}go()})();
