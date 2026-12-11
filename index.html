@@ -270,7 +270,7 @@ html[data-fz="3"] #view .entry>.entry-head .ehs>*{line-height:1.3!important}
 html[data-fz="3"] #view .entry>.entry-head{padding-top:6px!important;padding-bottom:7px!important}
 html[data-fz="3"] #view .line.cl>.nt.chips{row-gap:2px!important}
 html[data-fz="3"] #view .line.cl>.nt.chips .ni{line-height:1.3!important}
-</style><link rel="stylesheet" href="intro.css?v=1.156.4"><script>document.documentElement.classList.add("pre")</script><script>/* RYU 2026-11-28: the intro opens after the pack and app.js load; until then show only its colour (no flash of the app page underneath). intro.js removes introwait. */(function(){try{var st=sessionStorage.getItem("pl-intro"),d=document.documentElement;if(st==="open"||(location.hash.length<=1&&st!=="closed")){d.classList.add("introwait");/* RYU 2026-12-01: after a language change the wait screen (langs.js waitHTML) in its own background, light or dark */var wb=sessionStorage.getItem("sw-fade")&&sessionStorage.getItem("sw-wbg");if(wb)d.classList.add("swwait");d.style.setProperty("--introwait",wb||(localStorage.getItem("speakworld-lang")?(localStorage.getItem("speakworld-lang-wait")||"#3A1C08"):"#0A1F33"));setTimeout(function(){d.classList.remove("introwait")},12000)}}catch(e){}})()</script><style>html.introwait,html.introwait body{background:var(--introwait,#0A1F33)!important}html.introwait body>*:not(#intro):not(#boot):not(#swlaunch){visibility:hidden!important}html.swwait #boot:not(.sww){visibility:hidden}
+</style><link rel="stylesheet" href="intro.css?v=1.157.0"><script>document.documentElement.classList.add("pre")</script><script>/* RYU 2026-11-28: the intro opens after the pack and app.js load; until then show only its colour (no flash of the app page underneath). intro.js removes introwait. */(function(){try{var st=sessionStorage.getItem("pl-intro"),d=document.documentElement;if(st==="open"||(location.hash.length<=1&&st!=="closed")){d.classList.add("introwait");/* RYU 2026-12-01: after a language change the wait screen (langs.js waitHTML) in its own background, light or dark */var wb=sessionStorage.getItem("sw-fade")&&sessionStorage.getItem("sw-wbg");if(wb)d.classList.add("swwait");d.style.setProperty("--introwait",wb||(localStorage.getItem("speakworld-lang")?(localStorage.getItem("speakworld-lang-wait")||"#3A1C08"):"#0A1F33"));setTimeout(function(){d.classList.remove("introwait")},12000)}}catch(e){}})()</script><style>html.introwait,html.introwait body{background:var(--introwait,#0A1F33)!important}html.introwait body>*:not(#intro):not(#boot):not(#swlaunch){visibility:hidden!important}html.swwait #boot:not(.sww){visibility:hidden}
 /* RYU 2026-12-01: the language-change wait screen (langs.js waitHTML; #boot after the restart, a cover on the old page before it) */
 .sww{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;color:#fff;font:500 15px "IBM Plex Sans KR",-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
   background:radial-gradient(60% 45% at 50% 40%,color-mix(in srgb,var(--wc) 75%,transparent),transparent 72%),radial-gradient(55% 35% at 90% 100%,color-mix(in srgb,var(--wc) 50%,transparent),transparent 70%),radial-gradient(45% 30% at 0% 0%,color-mix(in srgb,var(--wc) 40%,transparent),transparent 70%),var(--wd)}
@@ -3858,6 +3858,156 @@ html.tab body #app .rvw{zoom:1.43}
 html[data-theme="dark"] body:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15) #dock .dkbar{background:color-mix(in srgb,var(--lc) 26%,#131a26)!important;border-color:color-mix(in srgb,var(--lc) 42%,#232a35)!important}html[data-theme="dark"] body:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15) #dock .dkbar>button:not(.dkgo):not(.dkpa):not(.dkmin),html[data-theme="dark"] body:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15) #dock .dkpair .dkgo1,html[data-theme="dark"] body:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15) #dock .dkpair .dkch{--dkpb:var(--D-sheet);background-color:var(--D-sheet)!important;border-color:color-mix(in srgb,var(--lc) 40%,#232a35)!important}html[data-theme="dark"] body:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15) #dock .dkbar>.dksep{background:color-mix(in srgb,var(--lc) 42%,#232a35)!important}
 /* v1.156.4 RYU 2026-12-11 ("일부 메뉴는 보조메뉴에 묶음선이 남아있음"): v1.145.0 removed the sub-menu box only on .hs.mr (subs that scroll); menus whose subs fit (문자학습, 문장규칙, 도움말) still had it — now every sub strip, any width */
 html body #app#app#app#app#app#app#app#app#app#app .menubox .tabpanel>.hs{background:none!important;border:0!important;box-shadow:none!important}
+</style>
+<style>/* v1.157.0 (RYU 2026-12-11 시안 D + C) 학습안내: first main tab. Everything is inside #guide (drawn into #view by app.js end block). */
+html.gdon #lhead,html.gdon #player,html.gdon #sqhost{display:none!important}
+html.gdon.gdnew #mine{display:none!important}
+#groups .gdtab>i,#stickG .gdtab>i{display:none}
+#guide{--gr:16px;--hd:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--lc) 18%,transparent) 0%,transparent 55%),linear-gradient(120deg,color-mix(in srgb,var(--lc) 9%,var(--sheet)),color-mix(in srgb,var(--lc) 2.5%,var(--sheet)));
+ --cs:0 1px 2px rgba(16,24,40,.06),0 6px 14px -8px color-mix(in srgb,var(--lc) 40%,transparent);--gl:color-mix(in srgb,var(--lc) 22%,transparent);--gac:var(--lc);
+ display:flex;flex-direction:column;gap:18px;padding:6px 0 30px;font-size:16px;text-align:left}
+#guide *{box-sizing:border-box}
+#guide button{font:inherit;color:inherit}
+#guide .gcard{background:var(--sheet);border:1px solid var(--gl);border-radius:var(--gr);box-shadow:var(--lit),var(--cs);overflow:hidden;position:relative}
+#guide .ghd{background:var(--hd);box-shadow:var(--litT);padding:13px 16px 11px 18px;display:flex;align-items:center;gap:10px;position:relative;overflow:hidden;border-bottom:1px solid var(--line2,var(--line))}
+#guide .ghd .tt{display:flex;flex-direction:column;min-width:0;position:relative;z-index:1}
+#guide .ghd .tt.row{flex-direction:row;align-items:baseline;gap:10px;flex-wrap:wrap}
+#guide .ghd .mgl{font-weight:700;font-size:25px;line-height:1.25;color:var(--gac)}
+#guide .ghd .mgk{font-size:16px;font-weight:600;color:var(--muted)}
+#guide .ghd .gct{font-size:19px;color:var(--gac)}
+#guide .ghd .mgw{position:absolute;right:14px;top:-14px;font-size:84px;font-weight:700;line-height:1;color:var(--lc);opacity:.06;white-space:nowrap;pointer-events:none}
+#guide .ghd .side{margin-left:auto;position:relative;z-index:1;color:var(--muted);font-size:14px;font-weight:600;white-space:nowrap}
+#guide .gbody{padding:14px 18px 16px}
+/* welcome + wizard */
+#guide .gcard.wz{overflow:visible;padding:20px 22px 18px;background:radial-gradient(90% 120% at 100% 0%,color-mix(in srgb,var(--lc) 10%,transparent),transparent 60%),var(--sheet)}
+#guide .wzh{display:flex;gap:16px;align-items:center}
+#guide .wzh img{width:96px;height:auto;flex:none;filter:drop-shadow(0 6px 8px color-mix(in srgb,var(--lc) 25%,transparent))}
+#guide .bub2{position:relative;background:color-mix(in srgb,var(--lc) 6%,var(--sheet));border:1px solid var(--gl);border-radius:16px;padding:13px 16px;line-height:1.6;font-size:17px;flex:1}
+#guide .bub2::before{content:"";position:absolute;left:-8px;top:50%;margin-top:-7px;width:14px;height:14px;background:inherit;border-left:1px solid var(--gl);border-bottom:1px solid var(--gl);transform:rotate(45deg)}
+#guide .bub2 b{color:var(--gac)}
+#guide .gdn{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 0 112px}
+#guide .gtag{font-size:13.5px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--gl);color:var(--gac)}
+#guide .wzq{margin-top:18px}
+#guide .gqn{font-size:14px;font-weight:700;color:var(--gac);letter-spacing:.02em}
+#guide .gqn small{font-weight:500;color:var(--muted);margin-left:6px}
+#guide .wzq h3{font-size:24px;margin:4px 0 14px;line-height:1.35}
+#guide .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#guide .tile{text-align:left;display:grid;grid-template-columns:40px 1fr;gap:0 8px;align-items:center;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--sheet);cursor:pointer;box-shadow:var(--lit),0 1px 2px rgba(16,24,40,.05)}
+#guide .tile .em{grid-row:1/3;font-size:28px;line-height:1;text-align:center}
+#guide .tile b{font-size:17px}#guide .tile small{font-size:13.5px;color:var(--muted)}
+#guide .gsub2{font-size:14.5px;font-weight:700;color:var(--muted);margin:4px 0 8px}
+#guide .gsub2+.gchs{margin-bottom:14px}
+#guide .gchs{display:flex;flex-wrap:wrap;gap:7px}
+#guide .gch{font-size:15px;font-weight:600;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--sheet);cursor:pointer;line-height:1.2}
+#guide .wzq .gch{font-size:16.5px;padding:10px 18px}
+#guide :is(.tile,.gch,.gbtn,.gbr,.sth,.gbl):not(.on):hover{background:var(--hvb);box-shadow:inset 0 0 0 1px var(--hve);color:var(--hvt)}
+#guide :is(.tile,.gch).on{background:var(--selg);color:#fff;border-color:transparent;box-shadow:var(--litf)}
+#guide .tile.on small{color:rgba(255,255,255,.85)}
+#guide .wzf{display:flex;align-items:center;gap:12px;margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);flex-wrap:wrap}
+#guide .gdots{display:flex;gap:6px;margin-right:auto}
+#guide .gdots i{width:9px;height:9px;border-radius:50%;background:color-mix(in srgb,var(--lc) 20%,transparent)}
+#guide .gdots i.d{background:color-mix(in srgb,var(--lc) 55%,transparent)}#guide .gdots i.n{width:24px;border-radius:9px;background:var(--gac)}
+#guide .glink{font-size:15px;font-weight:600;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#guide .glink:hover{color:var(--gac)}
+#guide .gbtn{font-weight:700;font-size:15px;padding:9px 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--lc) 55%,var(--line));background:var(--sheet);color:var(--gac);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+#guide .gbtn.ghost{padding:7px 14px}
+#guide .gbtn.ok{border-color:#2E8B57;color:#2E8B57}
+#guide .gsent{margin:18px 0 0;padding:14px 18px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--lc) 40%,var(--line));position:relative}
+#guide .gsent .sp{margin:8px 0 0;font-size:19px;line-height:2.1}
+#guide .gbl{display:inline-flex;align-items:center;gap:3px;font-weight:700;color:var(--gac);background:none;border:0;border-bottom:2px dotted var(--gac);border-radius:0;padding:0 3px;cursor:pointer;line-height:1.4}
+#guide .gbl i{font-style:normal;font-size:.7em;opacity:.7}
+#guide .gbl.open{background:var(--hvb);border-bottom-style:solid}
+#guide .gpop{position:absolute;left:12px;right:12px;top:calc(100% - 6px);z-index:20;background:var(--sheet);border:1px solid var(--gl);border-radius:14px;padding:10px;box-shadow:var(--lit),0 12px 30px -8px rgba(16,24,40,.3)}
+#guide .wzgo{margin-top:10px;text-align:right}
+/* today + path */
+#guide .gcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+#guide .gbr{width:100%;text-align:left;display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 18px;border:0;border-top:1px solid var(--line2,var(--line));background:none;cursor:pointer;border-radius:0}
+#guide .gbr:first-child{border-top:0}
+#guide .gbr .no{font-variant-numeric:tabular-nums;font-weight:700;color:var(--gac);font-size:14.5px}
+#guide .gbr .tx{min-width:0;display:flex;flex-direction:column}
+#guide .gbr .tx b{font-size:16.5px;line-height:1.35}
+#guide .gbr .tx small{font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+#guide .gbr .st{font-size:13.5px;font-weight:700;white-space:nowrap;color:var(--muted)}
+#guide .gbr.done .tx b{color:var(--muted)}#guide .gbr.done .st{color:#2E8B57}
+#guide .gbr.rv{background:repeating-linear-gradient(135deg,transparent 0 9px,color-mix(in srgb,var(--lc) 4%,transparent) 9px 18px)}
+#guide .gbr.rv .no{color:#C98A00}
+#guide .tlist{padding:4px 0}
+#guide .startbar{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:12px 18px 16px;border-top:1px solid var(--line2,var(--line));font-size:14.5px;color:var(--muted)}
+#guide .startbar span{flex:1;line-height:1.5}
+#guide .gstart{font-weight:800;font-size:16.5px;padding:13px 22px;width:100%;border:0;border-radius:999px;background:#F2B200;color:#1A1400;box-shadow:0 6px 18px rgba(242,178,0,.35);cursor:pointer;white-space:nowrap}
+#guide .gstart:hover{background:#FFC21A}
+#guide .gdone{padding:16px 18px;line-height:1.6}
+#guide .stl{list-style:none;margin:0;padding:4px 0}
+#guide .stl li{border-top:1px solid var(--line2,var(--line))}
+#guide .stl li:first-child{border-top:0}
+#guide .sth{width:100%;text-align:left;display:grid;grid-template-columns:30px minmax(0,1fr) 64px 16px;gap:10px;align-items:center;padding:10px 18px;border:0;background:none;cursor:pointer;border-radius:0}
+#guide .sth>i{font-style:normal;width:28px;height:28px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--lc) 50%,var(--line));color:var(--gac);display:grid;place-items:center;font-weight:800;font-size:14px}
+#guide li.fin .sth>i{border-color:#2E8B57;color:#2E8B57}
+#guide .sth b{display:block;font-size:16px}#guide .sth small{color:var(--muted);font-size:13.5px}
+#guide .sth em{font-style:normal;color:var(--muted);transition:transform .2s}
+#guide li.op .sth em{transform:rotate(180deg)}
+#guide .gpb{width:64px;height:6px;border-radius:9px;background:color-mix(in srgb,var(--lc) 14%,transparent);overflow:hidden}
+#guide .gpb i{display:block;height:100%;background:var(--gac);border-radius:9px}
+#guide .gstb{border-top:1px dashed var(--line);background:color-mix(in srgb,var(--lc) 2.5%,transparent)}
+#guide .snote{margin:0;padding:9px 18px;font-size:14px;color:var(--muted);border-top:1px solid var(--line2,var(--line));line-height:1.55}
+#guide .snote.prep .glink{font-size:14px}
+/* tips + settings */
+#guide .g2c{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#guide .tips{list-style:none;margin:0;padding:14px 18px 16px;display:flex;flex-direction:column;gap:11px}
+#guide .tips li{display:grid;grid-template-columns:26px 1fr;gap:4px 8px;line-height:1.5}
+#guide .tips li i{grid-row:1/3;font-style:normal;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--gac);color:var(--gac);display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:1px}
+#guide .tips li b{font-size:15.5px}#guide .tips li span{color:var(--muted);font-size:14.5px}
+#guide .sets{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:15px;margin:0 0 12px}
+#guide .sets dt{color:var(--muted)}#guide .sets dd{margin:0;font-weight:700}
+#guide .later{margin:12px 0 0;padding-top:11px;border-top:1px dashed var(--line);font-size:14px;color:var(--muted);line-height:1.55}
+#guide .later b{color:inherit}
+/* courses + how-to */
+#guide .gcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#guide .gcl{margin:0;padding:12px 18px 6px 38px;line-height:1.5}
+#guide .gcl li{padding:3px 0}#guide .gcl small{color:var(--muted);margin-left:8px}
+#guide .gcf{display:flex;align-items:center;gap:10px;padding:10px 18px 14px;color:var(--muted);font-size:14px}
+#guide .gcf .gbtn{margin-left:auto}
+#guide .gtip{padding:16px 18px}
+#guide .gtip .em{font-size:26px;display:block;margin-bottom:4px}
+#guide .gtip b{font-size:17px;color:var(--gac)}
+#guide .gtip p{margin:6px 0 0;color:var(--muted);line-height:1.6;font-size:15px}
+/* side panels of a new learner */
+.sidep .gsd .gtop{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+.sidep .gsd .gtop li{display:flex;gap:8px;align-items:center;padding:5px 6px;border-radius:8px;cursor:pointer;font-size:14px}
+.sidep .gsd .gtop li:hover{background:var(--hvb);color:var(--hvt)}
+.sidep .gsd .gtop .no{flex:none;width:20px;height:20px;border-radius:50%;border:1px solid color-mix(in srgb,var(--lc) 45%,var(--line));color:var(--lc);display:grid;place-items:center;font-size:11.5px;font-weight:700}
+.sidep .gsd .gtop .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sidep .gsd .gmy{list-style:none;margin:6px 0 4px;padding:0;display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600}
+.sidep.sidep .gsd .gmy em{font-style:normal;color:var(--muted);font-weight:500;display:inline-block;width:38px;font-size:13px}
+.sidep .gsd .glink{font:inherit;font-size:13.5px;font-weight:600;color:var(--lc);background:none;border:0;padding:0;margin-top:6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme="light"]) #guide{--hd:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--lc) 26%,transparent) 0%,transparent 55%),linear-gradient(120deg,color-mix(in srgb,var(--lc) 20%,var(--sheet)),var(--sheet));--gl:color-mix(in srgb,var(--lc) 35%,transparent);--gac:color-mix(in srgb,var(--lc) 50%,#fff)}
+ :root:not([data-theme="light"]) #guide .ghd .mgw{color:#fff;opacity:.05}
+ :root:not([data-theme="light"]) #guide :is(.tile,.gch).on{color:rgba(255,255,255,.94)}
+ :root:not([data-theme="light"]) #guide .gbr.done .st,:root:not([data-theme="light"]) #guide li.fin .sth>i,:root:not([data-theme="light"]) #guide .gbtn.ok{color:#6FCF97;border-color:#6FCF97}
+ :root:not([data-theme="light"]) #guide .gbr.rv .no{color:#F0C36A}
+ :root:not([data-theme="light"]) #guide .gpop{box-shadow:0 12px 30px -8px rgba(0,0,0,.6)}
+ :root:not([data-theme="light"]) #guide .gstart{box-shadow:0 6px 18px rgba(0,0,0,.35)}
+ :root:not([data-theme="light"]) .sidep .gsd :is(.gtop .no,.glink){color:color-mix(in srgb,var(--lc) 50%,#fff)}
+}
+@media (max-width:760px){
+ #guide{gap:14px;font-size:15px}
+ #guide .ghd{padding:11px 14px 9px}#guide .ghd .mgl{font-size:21px}#guide .ghd .mgk{font-size:14.5px}#guide .ghd .mgw{font-size:60px}
+ #guide .gcard.wz{padding:16px 14px 14px}
+ #guide .wzh{gap:10px;align-items:flex-start}#guide .wzh img{width:64px}#guide .bub2{font-size:15.5px;padding:11px 13px}#guide .bub2::before{top:26px}
+ #guide .gdn{margin-left:0}
+ #guide .tiles{grid-template-columns:1fr 1fr;gap:8px}#guide .tile{grid-template-columns:1fr;align-content:start;padding:11px 12px;gap:2px}#guide .tile .em{grid-row:auto;text-align:left;font-size:24px;margin-bottom:4px}#guide .tile b{font-size:15px}#guide .tile small{font-size:12.5px;line-height:1.4}
+ #guide .wzq h3{font-size:20px}#guide .wzq .gch{font-size:15.5px;padding:9px 15px}
+ #guide :is(.gcols,.g2c,.gcs){grid-template-columns:1fr;gap:14px}
+ #guide .startbar{flex-direction:column;align-items:stretch;padding:12px 14px 14px}#guide .gstart{width:100%}
+ #guide .sth{padding:9px 14px}
+ #guide .gbr{grid-template-columns:minmax(0,1fr) auto;padding:9px 14px;gap:2px 10px}
+ #guide .gbr .no{grid-column:1;font-size:13px}#guide .gbr .tx{grid-column:1}#guide .gbr .st{grid-column:2;grid-row:1/3}
+ #guide .gbr .tx b{font-size:15.5px}
+ #guide .gsent{padding:12px 14px}#guide .gsent .sp{font-size:16.5px;line-height:2.15}
+ #guide .gpop{left:6px;right:6px}
+ #guide .gcl{padding-left:32px}
+}
 </style>
 </head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
