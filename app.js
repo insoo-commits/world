@@ -3168,13 +3168,14 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
   const B0=bx.getBoundingClientRect(),r=bl.getBoundingClientRect(),z=B0.width/(bx.offsetWidth||1)||1;/* the page may be drawn with CSS zoom: rects are zoomed, top/left are not */
   pp.style.top=Math.round((r.bottom-B0.top)/z+4)+"px";const w=pp.offsetWidth,room=bx.clientWidth-8;pp.style.left=Math.round(Math.max(8,Math.min((r.left-B0.left)/z,room-w)))+"px"}
  /* ---- menu tab + sub tabs ---- */
- const _rt=renderTop;renderTop=function(){_rt();const g=$("#groups");if(!g)return;
-  if(!g.querySelector(".gdtab"))g.insertAdjacentHTML("afterbegin",`<button class="group gdtab" type="button" data-gd="1" aria-pressed="${GO}"><i></i>학습안내</button>`);
+ /* v1.157.3 (RYU "두번째 들어가면 메뉴가 안나오네"): the first screen is drawn before this block runs, so the tab is also put in here at the end and after every render */
+ const addTab=()=>{const g=$("#groups");if(g&&!g.querySelector(".gdtab"))g.insertAdjacentHTML("afterbegin",`<button class="group gdtab" type="button" data-gd="1" aria-pressed="${GO}"><i></i>학습안내</button>`)};
+ const _rt=renderTop;renderTop=function(){_rt();const g=$("#groups");if(!g)return;addTab();
   if(GO){g.querySelectorAll(".group").forEach(b=>b.setAttribute("aria-pressed",b.classList.contains("gdtab")?"true":"false"));
    $("#subs").innerHTML=[["01","내 공부 길"],["02","추천 코스"],["03","공부 요령"]].map((x,i)=>`<button class="sub" role="tab" type="button" data-gsub="${i}" aria-selected="${i===GSUB}"><span class="code">${x[0]}</span><span class="name">${x[1]}</span></button>`).join("");
    const si=$("#sinfo");if(si)si.innerHTML="";$("#app").dataset.g=S.part}};
  const _sl=snapLater;snapLater=function(){if(!GO)_sl()};
- const _r=render;render=function(){if(!GO){_r();try{drawMine()}catch(e){}return}try{rvOff()}catch(e){}H.classList.remove("sron");renderTop();showSel($("#groups"),'[aria-pressed="true"]');showSel($("#subs"),'[aria-selected="true"]');$("#controls").hidden=true;view()};
+ const _r=render;render=function(){if(!GO){_r();addTab();try{drawMine()}catch(e){}return}try{rvOff()}catch(e){}H.classList.remove("sron");renderTop();showSel($("#groups"),'[aria-pressed="true"]');showSel($("#subs"),'[aria-selected="true"]');$("#controls").hidden=true;view()};
  function open(push,sub){if(P.active)stopPlay();if(H.classList.contains("xlon")&&window.SW_LEAVE)window.SW_LEAVE();S.q="";const q=$("#q");if(q)q.value="";
   GO=true;if(sub!=null)GSUB=sub;POP="";try{clearTimeout(snapT)}catch(e){}H.classList.add("gdon");H.classList.toggle("gdnew",isNew());render();
   if(push)try{history.pushState(null,"","#"+LANG.code+"/guide")}catch(e){}
@@ -3227,5 +3228,5 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  if(isNew()&&STATS_URL&&navigator.onLine&&!/^(localhost|127\.)/.test(location.hostname)){let c=null;try{c=JSON.parse(localStorage.getItem(LK+"statspage")||"null")}catch(e){}
   if(!c||c.tl!==LANG.code)setTimeout(()=>fetch(STATS_URL+"?stats=1&tl="+LANG.code,{cache:"no-store"}).then(r=>r.json()).then(d=>{if(d&&d.totals&&d.tl===LANG.code){try{localStorage.setItem(LK+"statspage",JSON.stringify(d))}catch(e){}try{SIDEP.redraw()}catch(e){}}}).catch(()=>{}),3000)}
  window.SW_GUIDE={open:()=>open(true,0),plan:o=>GE.plan(Object.assign({},DEF,o))};
- try{drawMine()}catch(e){}try{SIDEP.redraw()}catch(e){}
+ addTab();try{drawMine()}catch(e){}try{SIDEP.redraw()}catch(e){}
 })();
