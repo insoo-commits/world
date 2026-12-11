@@ -270,7 +270,7 @@ html[data-fz="3"] #view .entry>.entry-head .ehs>*{line-height:1.3!important}
 html[data-fz="3"] #view .entry>.entry-head{padding-top:6px!important;padding-bottom:7px!important}
 html[data-fz="3"] #view .line.cl>.nt.chips{row-gap:2px!important}
 html[data-fz="3"] #view .line.cl>.nt.chips .ni{line-height:1.3!important}
-</style><link rel="stylesheet" href="intro.css?v=1.151.5"><script>document.documentElement.classList.add("pre")</script><script>/* RYU 2026-11-28: the intro opens after the pack and app.js load; until then show only its colour (no flash of the app page underneath). intro.js removes introwait. */(function(){try{var st=sessionStorage.getItem("pl-intro"),d=document.documentElement;if(st==="open"||(location.hash.length<=1&&st!=="closed")){d.classList.add("introwait");/* RYU 2026-12-01: after a language change the wait screen (langs.js waitHTML) in its own background, light or dark */var wb=sessionStorage.getItem("sw-fade")&&sessionStorage.getItem("sw-wbg");if(wb)d.classList.add("swwait");d.style.setProperty("--introwait",wb||(localStorage.getItem("speakworld-lang")?(localStorage.getItem("speakworld-lang-wait")||"#3A1C08"):"#0A1F33"));setTimeout(function(){d.classList.remove("introwait")},12000)}}catch(e){}})()</script><style>html.introwait,html.introwait body{background:var(--introwait,#0A1F33)!important}html.introwait body>*:not(#intro):not(#boot):not(#swlaunch){visibility:hidden!important}html.swwait #boot:not(.sww){visibility:hidden}
+</style><link rel="stylesheet" href="intro.css?v=1.152.0"><script>document.documentElement.classList.add("pre")</script><script>/* RYU 2026-11-28: the intro opens after the pack and app.js load; until then show only its colour (no flash of the app page underneath). intro.js removes introwait. */(function(){try{var st=sessionStorage.getItem("pl-intro"),d=document.documentElement;if(st==="open"||(location.hash.length<=1&&st!=="closed")){d.classList.add("introwait");/* RYU 2026-12-01: after a language change the wait screen (langs.js waitHTML) in its own background, light or dark */var wb=sessionStorage.getItem("sw-fade")&&sessionStorage.getItem("sw-wbg");if(wb)d.classList.add("swwait");d.style.setProperty("--introwait",wb||(localStorage.getItem("speakworld-lang")?(localStorage.getItem("speakworld-lang-wait")||"#3A1C08"):"#0A1F33"));setTimeout(function(){d.classList.remove("introwait")},12000)}}catch(e){}})()</script><style>html.introwait,html.introwait body{background:var(--introwait,#0A1F33)!important}html.introwait body>*:not(#intro):not(#boot):not(#swlaunch){visibility:hidden!important}html.swwait #boot:not(.sww){visibility:hidden}
 /* RYU 2026-12-01: the language-change wait screen (langs.js waitHTML; #boot after the restart, a cover on the old page before it) */
 .sww{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;color:#fff;font:500 15px "IBM Plex Sans KR",-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
   background:radial-gradient(60% 45% at 50% 40%,color-mix(in srgb,var(--wc) 75%,transparent),transparent 72%),radial-gradient(55% 35% at 90% 100%,color-mix(in srgb,var(--wc) 50%,transparent),transparent 70%),radial-gradient(45% 30% at 0% 0%,color-mix(in srgb,var(--wc) 40%,transparent),transparent 70%),var(--wd)}
@@ -3567,6 +3567,122 @@ html body:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7
 }
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) body:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15) #view :is(.pairs>.sechd,.dlg>.sechd,.dlg.smb>.sec,.qzb>.qhd,.box.rel>h4) .mgw{opacity:.1}}
 html[data-theme="dark"] body:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15) #view :is(.pairs>.sechd,.dlg>.sechd,.dlg.smb>.sec,.qzb>.qhd,.box.rel>h4) .mgw{opacity:.1}
+
+/* v1.152.0 (RYU 2026-12-11 "빛을 넣은 지금 가족선이 더 필요할까?" → 빼기): the coloured left family bar on every card goes; the left edge = the same thin pale line as the right edge.
+   State marks stay (chosen tab underline, playing row tint). */
+html body #app#app#app#app#app#app#app#app#app#app#app{--lw-bar:1px solid color-mix(in srgb,var(--lc) 22%,transparent)!important}
+html body:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16) #app :is(#lhead,.entry,.qz-card,.more,.pair,.line,.sec,.sechd,.qhd,.qa,.box.rel>h4,.box.rel>ul,.pairs>.sechd,.dlg>.sechd,.dlg.smb>.sec,.qzb>.qhd){border-left-width:.77px!important;border-left-color:color-mix(in srgb,var(--lc) 22%,transparent)!important}
+
+/* v1.152.0 (RYU 2026-12-11) 종합정리 (review bundle, app.js renderReview): counts in the lesson head, level pill + 아는 낱말 숨기기 in the controls row, table card = lit head row + rows with fading lines */
+#controls.rvon>.seg:not(.rvseg),#controls.rvon #bact,#controls.rvon #kbinfo{display:none!important}
+#controls .rvctl{order:99;margin-left:auto;display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:600;padding:6px 14px;border-radius:999px;cursor:pointer;color:inherit;background:var(--sheet);border:1px solid color-mix(in srgb,var(--lc) 25%,var(--line))}
+#controls .rvctl:hover{background:var(--hvb);box-shadow:inset 0 0 0 1px var(--hve);color:var(--hvt,var(--lc))}
+#controls .rvctl .sw{width:30px;height:18px;border-radius:999px;background:color-mix(in srgb,var(--muted) 30%,transparent);position:relative;flex:none;transition:background .15s}
+#controls .rvctl .sw::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:left .15s}
+#controls .rvctl[aria-pressed="true"] .sw{background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 85%,#fff),var(--lc));box-shadow:var(--litf,none)}
+#controls .rvctl[aria-pressed="true"] .sw::after{left:14px}
+.rvsum{display:flex;gap:12px;box-sizing:border-box;width:100%;padding:0 22px;margin:2px 0 16px}
+.rvsum .st{flex:1 1 0;min-width:0;border-radius:12px;padding:10px 14px;background:color-mix(in srgb,var(--lc) 6%,var(--sheet));border:1px solid color-mix(in srgb,var(--lc) 14%,var(--line))}
+.rvsum .st em{font-style:normal}
+.rvsum .st .lb,.rvsum .st .kn{display:block;font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+.rvsum .st b{display:block;font-size:24px;line-height:1.15;color:var(--lc)}
+.rvsum .st b small{font-size:13px;color:var(--muted);font-weight:600}
+.rvsum .st i{display:block;height:5px;border-radius:3px;margin-top:8px;background:color-mix(in srgb,var(--lc) 14%,transparent);overflow:hidden}
+.rvsum .st i::before{content:"";display:block;height:100%;width:var(--p);background:var(--lc);border-radius:3px}
+.rvw{margin-top:22px;--rvcols:40px minmax(0,1.05fr) minmax(0,.95fr) minmax(0,1.45fr) minmax(0,2.4fr) 52px}
+.rvhead{border-radius:16px 16px 0 0;border:.77px solid color-mix(in srgb,var(--lc) 22%,transparent);border-bottom:.77px solid color-mix(in srgb,var(--lc) 14%,transparent);background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--lc) 18%,transparent) 0%,transparent 55%),linear-gradient(120deg,color-mix(in srgb,var(--lc) 10%,var(--sheet)),color-mix(in srgb,var(--lc) 3%,var(--sheet)));box-shadow:var(--litT)}
+.rvbody{border-radius:0 0 16px 16px;border:.77px solid color-mix(in srgb,var(--lc) 22%,transparent);border-top:0;background:var(--sheet);box-shadow:var(--lit,none),0 1px 2px rgba(16,24,40,.06),0 6px 14px -8px color-mix(in srgb,var(--lc) 40%,transparent)}
+.rvw .rr{display:grid;grid-template-columns:var(--rvcols);column-gap:14px;align-items:start;padding:11px 18px 11px 10px;position:relative}
+.rvw .rr.rh{padding-top:14px;padding-bottom:12px;font-size:13.5px;font-weight:700;color:var(--lc);letter-spacing:.02em}
+.rvbody .rr::after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--lc) 26%,var(--line)),transparent)}
+.rvw .rr .no{text-align:center;font-size:13px;font-weight:700;color:var(--muted);padding-top:5px}
+.rvw .rr.rh .no{padding-top:0}
+.rvw .rr .ck{text-align:center}
+.rvw .rr .phh,.rvw .rr .cv,.rvw .rr .mm{display:none}
+.rvw .rr .w{all:unset;cursor:pointer;font-family:var(--flang),sans-serif;font-weight:700;font-size:21px;color:var(--lc);line-height:1.3;border-radius:6px;white-space:nowrap}
+.rvw .rr .w:hover{background:var(--hvb);box-shadow:0 0 0 3px var(--hvb)}
+.rvw .rr .rd{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.rvw .rr .m{font-weight:600;padding-top:3px}
+.rvw .rr .rl{display:flex;flex-wrap:wrap;gap:2px 12px;padding-top:3px;line-height:1.5}
+.rvw .ri{white-space:normal;min-width:0}.rvw .rr>*{min-width:0}
+.rvw .ri s{text-decoration:none;color:var(--muted);font-weight:800;margin-right:3px}
+.rvw .ri .l{font-family:var(--flang),sans-serif;font-weight:700;font-size:16px}
+.rvw .ri .k{color:var(--muted);font-size:13.5px;margin-left:5px}
+.rvw .rr .s{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.rvw .rvsp{flex:none;width:34px!important;height:34px!important;min-width:0!important;margin:0!important;position:static!important;padding:0!important;display:inline-grid!important;place-items:center}
+.rvw .rvsp svg{width:17px;height:17px}
+.rvw .rr .sl{display:block;font-family:var(--flang),sans-serif;font-size:17px;line-height:1.45}
+.rvw .rr .sl mark{background:none;color:var(--lc);font-weight:700}
+.rvw .rr .sk{display:block;font-size:13.5px;color:var(--muted)}
+.rvw .rvck{width:18px;height:18px;border-radius:4px;border:1.5px solid color-mix(in srgb,var(--lc) 45%,var(--line));background:var(--sheet);cursor:pointer;display:inline-grid;place-items:center;color:transparent;padding:0;margin-top:6px}
+.rvw .rvck svg{width:12px;height:12px}
+.rvw .rvck:hover{background:var(--hvb);border-color:var(--hve);color:color-mix(in srgb,var(--lc) 45%,transparent)}
+.rvw .rvck.on{background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 88%,#fff),var(--lc));border-color:var(--lc);color:#fff;box-shadow:var(--litf,none)}
+.rvw .rr.known>:not(.ck){opacity:.5}
+.rvw .rvleg{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);padding:12px 18px 14px}
+.rvw .rvleg s{text-decoration:none;font-weight:800;margin-right:3px}
+.rvw .rvnone{padding:22px 18px;color:var(--muted);margin:0}
+.rvw+.next,.rvw+*{margin-top:22px}
+@media (max-width:600px){
+ .rvsum{gap:6px;padding:0 14px;margin:0 0 12px}.rvsum .st{padding:7px 8px}.rvsum .st em,.rvsum .st b small{display:none}.rvsum .st .kn{font-size:11.5px}.rvsum .st b{font-size:20px}
+ #controls.rvon{flex-wrap:wrap!important}#controls .rvctl{margin:8px 0 0 auto}
+ .rvw .rr{grid-template-columns:26px 1fr 16px 24px;column-gap:8px;row-gap:6px;padding:9px 8px 9px 4px;align-items:center}
+ .rvw .rr.rh>span{display:none}.rvw .rr.rh>.no,.rvw .rr.rh>.phh{display:block}.rvw .rr.rh .phh{grid-column:2/4;grid-row:1}.rvw .rr.rh>.ck{display:block;grid-column:3/5;grid-row:1;white-space:nowrap;text-align:right}
+ .rvbody .rr::after{left:12px;right:12px}
+ .rvw .rr .no{grid-row:1;padding-top:0}
+ .rvw .rr .wd{grid-column:2;grid-row:1;display:flex;align-items:baseline;gap:8px;min-width:0;overflow:hidden;white-space:nowrap}
+ .rvw .rr .w{font-size:19px}.rvw .rr .rd{display:inline;font-size:12.5px}
+ .rvw .rr .mm{display:inline;font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis}
+ .rvw .rr .m{display:none}
+ .rvw .rr .cv{display:block;grid-column:3;grid-row:1;color:var(--muted);font-size:13px;text-align:center;transition:transform .2s}
+ .rvw .rr .ck{grid-column:4;grid-row:1}.rvw .rvck{margin-top:0}
+ .rvw .rr .rl,.rvw .rr .s{display:none}
+ .rvw .rr:not(.rh){cursor:pointer}
+ .rvw .rr.open{background:color-mix(in srgb,var(--lc) 4%,transparent)}
+ .rvw .rr.open .cv{transform:rotate(180deg);color:var(--lc)}
+ .rvw .rr.open .rl{display:flex;grid-column:2/5;grid-row:2;padding:0}
+ .rvw .rr.open .s{display:flex;grid-column:2/5;grid-row:3;padding-bottom:2px;justify-content:space-between}
+ .rvw .rr.open .s .rvsp{order:2;width:24px!important;height:24px!important;box-shadow:none!important;border:1px solid color-mix(in srgb,var(--lc) 25%,var(--line))!important;margin-top:2px!important}
+ .rvw .rr.open .s .rvsp svg{width:12px;height:12px}
+ .rvw .ri .l{font-size:15px}.rvw .ri .k{font-size:13px}
+ .rvw .rr .sl{font-size:16px}
+}
+#controls.rvon .kbbtn{display:none!important}
+.rvw .rr .sr{text-align:center}.rvw .rr.rh>.sr{white-space:nowrap;font-size:12px;justify-self:end}
+.rvw .rvstar{all:unset;cursor:pointer;font-size:19px;line-height:1;color:color-mix(in srgb,var(--muted) 70%,transparent);border-radius:6px;padding:2px 3px;margin-top:2px;display:inline-block}
+.rvw .rvstar:hover{background:var(--hvb);color:var(--lc)}
+.rvw .rvstar.on{color:#E0A100}
+.rvw .rr.known>.sr{opacity:1}
+@media (max-width:600px){
+ .rvw .rr{grid-template-columns:26px 1fr 16px 26px}
+ .rvw .rr .sr{grid-column:4;grid-row:1}.rvw .rr.rh>.sr{display:block;grid-column:3/5;text-align:right;white-space:nowrap}
+ .rvw .rr.open .rl,.rvw .rr.open .s{grid-column:2/5}
+ .rvw .rvstar{font-size:17px;margin-top:0}
+}
+@media (prefers-color-scheme: dark){
+html:not([data-theme="light"]) body .rvsum .st{background:color-mix(in srgb,var(--lc) 10%,transparent)}
+html:not([data-theme="light"]) body .rvsum .st b,html:not([data-theme="light"]) body .rvw .rr .w,html:not([data-theme="light"]) body .rvw .rr .sl mark,html:not([data-theme="light"]) body .rvw .rr.rh{color:color-mix(in srgb,var(--lc) 40%,#fff)}
+html:not([data-theme="light"]) body .rvsum .st i::before{background:color-mix(in srgb,var(--lc) 60%,#fff)}
+html:not([data-theme="light"]) body .rvhead{background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--lc) 20%,transparent) 0%,transparent 55%),linear-gradient(120deg,color-mix(in srgb,var(--lc) 10%,var(--sheet)),color-mix(in srgb,var(--lc) 3%,var(--sheet)))}
+html:not([data-theme="light"]) body .rvw .ri .l{color:color-mix(in srgb,var(--lc) 25%,#eef)}
+html:not([data-theme="light"]) body .rvw .rvck{border-color:color-mix(in srgb,var(--lc) 50%,#889);background:transparent}
+html:not([data-theme="light"]) body .rvw .rvck.on{background:color-mix(in srgb,var(--lc) 80%,#fff);border-color:transparent}
+html:not([data-theme="light"]) body .rvw .rr .m,html:not([data-theme="light"]) body .rvw .rr .sl{color:color-mix(in srgb,var(--lc) 8%,#e9ecf5)}
+html:not([data-theme="light"]) body .rvbody .rr::after{background:linear-gradient(90deg,color-mix(in srgb,var(--lc) 45%,#334),transparent)}
+html:not([data-theme="light"]) body #controls .rvctl{background:color-mix(in srgb,var(--lc) 10%,transparent)}
+html:not([data-theme="light"]) body #controls .rvctl[aria-pressed="true"] .sw{background:color-mix(in srgb,var(--lc) 70%,#fff)}
+}
+html[data-theme="dark"] body .rvsum .st{background:color-mix(in srgb,var(--lc) 10%,transparent)}
+html[data-theme="dark"] body .rvsum .st b,html[data-theme="dark"] body .rvw .rr .w,html[data-theme="dark"] body .rvw .rr .sl mark,html[data-theme="dark"] body .rvw .rr.rh{color:color-mix(in srgb,var(--lc) 40%,#fff)}
+html[data-theme="dark"] body .rvsum .st i::before{background:color-mix(in srgb,var(--lc) 60%,#fff)}
+html[data-theme="dark"] body .rvhead{background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--lc) 20%,transparent) 0%,transparent 55%),linear-gradient(120deg,color-mix(in srgb,var(--lc) 10%,var(--sheet)),color-mix(in srgb,var(--lc) 3%,var(--sheet)))}
+html[data-theme="dark"] body .rvw .ri .l{color:color-mix(in srgb,var(--lc) 25%,#eef)}
+html[data-theme="dark"] body .rvw .rvck{border-color:color-mix(in srgb,var(--lc) 50%,#889);background:transparent}
+html[data-theme="dark"] body .rvw .rvck.on{background:color-mix(in srgb,var(--lc) 80%,#fff);border-color:transparent}
+html[data-theme="dark"] body .rvw .rr .m,html[data-theme="dark"] body .rvw .rr .sl{color:color-mix(in srgb,var(--lc) 8%,#e9ecf5)}
+html[data-theme="dark"] body .rvbody .rr::after{background:linear-gradient(90deg,color-mix(in srgb,var(--lc) 45%,#334),transparent)}
+html[data-theme="dark"] body #controls .rvctl{background:color-mix(in srgb,var(--lc) 10%,transparent)}
+html[data-theme="dark"] body #controls .rvctl[aria-pressed="true"] .sw{background:color-mix(in srgb,var(--lc) 70%,#fff)}
 </style>
 </head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
