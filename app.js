@@ -3059,16 +3059,16 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
   function recipe(o){const S=[],lat=LANG.wrap===false||/^(sw|rw|en|es|id|vi)$/.test(LANG.code),has9=!!G("P9"),base=o.lv>=3?null:["basics"];
    if(o.lv>=3)S.push(ST("아는 말 빠르게 확인",["@인사","@숫자"],"종합정리에서 아는 낱말은 ★, 모르는 것만 다시 봐요"));
    const W={
-    trip:()=>{if(base)S.push(ST("도착 첫날 꼭 쓰는 말",base));S.push(ST("먹고 · 사고 · 타기",["eat","move"]));S.push(ST("숙소와 아플 때",["stay","sick"]));if(has9)S.push(ST("귀 열기",["L1"],"짧은 대화를 끝까지 듣고, 막힌 문장만 다시 들어요"));S.push(ST("시간이 남으면",["intro","tripx"]))},
-    vol:()=>{if(base)S.push(ST("첫 만남 · 인사",["intro"].concat(base)));S.push(ST("봉사 현장에서",["vol"]));S.push(ST("함께 먹고 지내기",["live"]));S.push(ST("아플 때 · 안전",["sick"]));if(has9)S.push(ST("귀 열기",["L1"]))},
-    long:()=>{if(base)S.push(ST("기본 인사 · 숫자",base.concat(["intro"])));S.push(ST("집 구하고 살기",["home","stay"]));S.push(ST("은행 · 통신 · 관공서",["bank"]));S.push(ST("일터에서",["work"]));S.push(ST("문장의 뼈대",["gram"],"낱말을 늘리기 전에 어순과 말끝을 한 번 정리해요"));if(has9)S.push(ST("귀 열기",["L1","L3"]))},
-    teach:()=>{if(base)S.push(ST("첫 만남 · 인사",["intro"].concat(base)));S.push(ST("교실에서",["klass"]));S.push(ST("수업 꾸리기",["lesson"]));if(has9)S.push(ST("귀 열기",["L2"]))},
+    trip:()=>{if(base)S.push(ST("도착 첫날 꼭 쓰는 말",base));S.push(ST("먹고·사고·타기",["eat","move"]));S.push(ST("숙소와 아플 때",["stay","sick"]));if(has9)S.push(ST("귀 열기",["L1"],"짧은 대화를 끝까지 듣고, 막힌 문장만 다시 들어요"));S.push(ST("추가 학습",["intro","tripx"]))},
+    vol:()=>{if(base)S.push(ST("첫 만남·인사",["intro"].concat(base)));S.push(ST("봉사 현장에서",["vol"]));S.push(ST("함께 먹고 지내기",["live"]));S.push(ST("아플 때·안전",["sick"]));if(has9)S.push(ST("귀 열기",["L1"]))},
+    long:()=>{if(base)S.push(ST("기본 인사·숫자",base.concat(["intro"])));S.push(ST("집 구하고 살기",["home","stay"]));S.push(ST("은행·통신·관공서",["bank"]));S.push(ST("일터에서",["work"]));S.push(ST("문장의 뼈대",["gram"],"낱말을 늘리기 전에 어순과 말끝을 한 번 정리해요"));if(has9)S.push(ST("귀 열기",["L1","L3"]))},
+    teach:()=>{if(base)S.push(ST("첫 만남·인사",["intro"].concat(base)));S.push(ST("교실에서",["klass"]));S.push(ST("수업 꾸리기",["lesson"]));if(has9)S.push(ST("귀 열기",["L2"]))},
     free:()=>{if(base)S.push(ST("기본 인사",base));if(!lat)S.push(ST("글자 첫걸음",["abc"]));S.push(ST("생활 장면",["eat","move","stay"]));S.push(ST("문장의 뼈대",["gram"]));if(has9)S.push(ST("이야기 듣기",["L0","L1"]))}};
    (W[o.who]||W.trip)();
-   if((o.lv===2||o.lv===4)&&!lat)S.splice(Math.min(2,S.length),0,ST("간판 · 메뉴판 읽기",["sign"],"글자를 읽으니 독음을 끄고 글자로 읽어 봐요"));
+   if((o.lv===2||o.lv===4)&&!lat)S.splice(Math.min(2,S.length),0,ST("간판·메뉴판 읽기",["sign"],"글자를 읽으니 독음을 끄고 글자로 읽어 봐요"));
    if(o.lv>=3&&o.who!=="long")S.push(ST("문장 넓히기",["gram2","polite"]));
-   if(o.lv===4&&has9)S.push(ST("뉴스 · 라디오",["L3"]));
-   if(o.lv<=1&&!lat&&o.who!=="free"&&o.time!=="w1")S.push(ST("글자 맛보기 (골라서)",["abc"],"소리에 익숙해진 뒤에 해도 돼요"));
+   if(o.lv===4&&has9)S.push(ST("뉴스·라디오",["L3"]));
+   if(o.lv<=1&&!lat&&o.who!=="free"&&o.time!=="w1")S.push(ST("글자 맛보기 (선택)",["abc"],"소리에 익숙해진 뒤에 해도 돼요"));
    return S}
   const DAYS={w1:7,m1:30,m3:90,here:30};
   function plan(o){const used=new Set(),S=[];
@@ -3122,7 +3122,7 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  const brow=(b,i)=>{const sn=pSeen(b),rv=B[b]&&B[b].rv;return `<div class="gbr${sn?" done":""}${rv?" rv":""}"><button type="button" class="gck" data-gck="${esc(b)}" aria-pressed="${sn}" aria-label="${sn?"다 했어요 (누르면 취소)":"다 했으면 체크"}" title="${sn?"체크 풀기":"다 했으면 체크"}"><i aria-hidden="true">✓</i></button><button type="button" class="gbgo" data-gst="${esc(b)}"><span class="no">${esc(no(b))}</span><span class="tx"><b>${esc(bname(b))}</b></span><span class="st">${sn?"완료":rv?"단계 점검":"10분"}</span></button></div>`};
  function pathCard(o,R,q){const L=R.S;let n0=0;
   return `<div class="gcard gpath">${hd(lt("path"),`내 공부 길 · ${L.length}단계 ${q.length}묶음`)}<ol class="stl">${L.map((s,i)=>{const all=s.b.concat(s.rv?[s.rv]:[]),d=all.filter(pSeen).length,op=OPEN.has(i);n0+=all.length;
-   return `<li class="${op?"op":""}${d===all.length?" fin":""}"><button type="button" class="sth" data-gstg="${i}" aria-expanded="${op}"><i>${d===all.length?"✓":i+1}</i><span class="stt"><b>${esc(s.t)}</b><small> · ${all.length}묶음${s.in?"":" · 시간이 남으면"}</small></span><span class="gpb"><i style="width:${Math.round(d/all.length*100)}%"></i></span><em aria-hidden="true">▾</em></button>${op?`<div class="gstb">${all.map(brow).join("")}${s.note?`<p class="snote"><span class="se" aria-hidden="true">💡</span><span>${esc(s.note)}</span></p>`:""}</div>`:""}</li>`}).join("")}</ol>
+   return `<li class="${op?"op":""}${d===all.length?" fin":""}"><button type="button" class="sth" data-gstg="${i}" aria-expanded="${op}"><i>${d===all.length?"✓":i+1}</i><span class="stt"><b>${esc(s.t)}</b><small> · ${all.length}묶음${s.in||s.t==="추가 학습"?"":" · 추가"}</small></span><span class="gpb"><i style="width:${Math.round(d/all.length*100)}%"></i></span><em aria-hidden="true">▾</em></button>${op?`<div class="gstb">${all.map(brow).join("")}${s.note?`<p class="snote"><span class="se" aria-hidden="true">💡</span><span>${esc(s.note)}</span></p>`:""}</div>`:""}</li>`}).join("")}</ol>
    ${R.prep.length?`<p class="snote prep"><span class="se" aria-hidden="true">🧳</span><span>떠나기 전에 <b>${esc(CTRY)}</b> 메뉴의 ${R.prep.slice(0,3).map(b=>`<button type="button" class="glink" data-gst="${esc(b)}">${esc(bname(b))}</button>`).join(" · ")}도 읽어 두세요.</span></p>`:""}</div>`}
  /* v1.157.7 (RYU "오늘 할일은 체크하자마자 사라지는데 무엇을 체크했는지는 오늘 동안은 남아 있어야"): bundles ticked today stay on the list (ticked) for the rest of the day */
  function todayCard(o,q){const per=o.daily/10,td=MINE.day(new Date()),done=q.filter(b=>GCK[b]===td),todo=q.filter(b=>!pSeen(b)).slice(0,Math.max(0,per-done.length)||(done.length?1:per)),nx=done.concat(todo),started=q.some(pSeen);
