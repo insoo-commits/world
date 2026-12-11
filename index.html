@@ -3703,6 +3703,9 @@ html body #dock.nochain .dkch{display:none!important}
 /* v1.153.4 (RYU 2026-12-11): 종합정리 PC/pad — the three columns share one line rhythm (1st line 28px, then 24px; related words 25px each ≈ same 3-line height), and the key sentence Korean (독음/뜻) = the word column Korean sizes */
 @media (min-width:601px){.rvw .rr .w{line-height:28px;display:block}.rvw .rr .rd,.rvw .rr .srd{line-height:24px;font-size:13px}.rvw .rr .mm,.rvw .rr .sk{line-height:24px;font-size:14px;margin-top:0}
 .rvw .rr .rl{line-height:25.3px;padding-top:1px}.rvw .rr .sl{line-height:28px}}
+/* v1.153.5 (RYU 2026-12-11): 종합정리 one step bigger on phone and pad (PC unchanged) */
+@media (max-width:600px){html body #app .rvw{zoom:1.1}}
+html.tab body #app .rvw{zoom:1.1}
 /* v1.154.0 RYU 2026-12-11 (chose A; "좌측의 가족선은 없음"): 찾기 · 번역 = 찾기 card + 번역 card with lit section heads (no left accent line). app.js sxc glue */
 #sqhost .sqp,#sqhost .sqdiv,html.xlon #sqhost .sqdiv,#view .xl>.xl-head{display:none!important}
 html body #sqhost{padding:18px 16px 0}
