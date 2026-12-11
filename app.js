@@ -3098,9 +3098,12 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  const saveGD=(o,cust)=>{GD={o:Object.assign({},DEF,o),cust:cust!=null?cust:!!(GD&&GD.cust),at:Date.now()};store.set(GK,GD);try{drawMine()}catch(e){}try{window.SIDEP&&SIDEP.redraw()}catch(e){}};
  let GO=false,GSUB=0,WZ=0,WA={},POP="",OPEN=new Set(innerWidth>760?[0]:[]);
  const isNew=()=>!Object.keys(SEEN).length&&!Object.keys(DONE).length;
+ /* v1.157.1 (RYU: "들어갔다가만 나와도 봤어요가 뜨는데, 본인이 체크 박스로 체크하는 방식이 더 좋을 듯"): a path bundle is done only when the learner ticks it
+    (also fixes NEXT stuck on 종합정리, which 내 진도 never counts). Saved per language in LK+"guideck" {bundle: date}. */
+ let GCK=store.get(LK+"guideck",{});const pSeen=b=>!!GCK[b];
  const MODE={listen:"dlg",words:"cards",quiz:"quiz",read:"dlg",story:"dlg",auto:"dlg"};
  function seqOf(R){const q=[];R.S.forEach(s=>{s.b.forEach(b=>q.push(b));if(s.rv)q.push(s.rv)});return q}
- const cur=()=>{const R=GE.plan(O()),q=seqOf(R);return {R,q,nx:q.find(b=>!isSeen(b))||null}};
+ const cur=()=>{const R=GE.plan(O()),q=seqOf(R);return {R,q,nx:q.find(b=>!pSeen(b))||null}};
  function wordsOf(o,R){const inn=R.S.filter(s=>s.in).reduce((a,s)=>a+s.b.length+(s.rv?1:0),0);
   const d={w1:"출발까지 1주",m1:"출발까지 한 달",m3:"출발까지 석 달",here:"현지에서 한 달 동안"}[o.time];
   const lv=["처음이니 글자는 미루고 소리부터 익혀요","아는 말은 빨리 넘기고 모르는 말에 시간을 써요","글자를 읽으니 독음을 끄고 글자로 보는 연습을 섞어요","인사·숫자는 확인만 하고, 생활 장면과 문장 넓히기에 시간을 써요","생활 장면은 확인만 하고 듣기로 귀를 넓혀요"][o.lv];
@@ -3116,15 +3119,15 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  const hd=(lo,ko,side)=>`<div class="ghd"><div class="tt row"><span class="mgl" lang="${LANG.code}">${esc(lo)}</span><span class="mgk">${ko}</span></div><span class="mgw" lang="${LANG.code}" aria-hidden="true">${esc(lo)}</span>${side?`<span class="side">${side}</span>`:""}</div>`;
  const GDT={lo:["ເສັ້ນທາງຮຽນ","ມື້ນີ້","ຈຸດສຳຄັນ","ການຕັ້ງຄ່າ"],th:["เส้นทางการเรียน","วันนี้","จุดสำคัญ","การตั้งค่า"],km:["ផ្លូវសិក្សា","ថ្ងៃនេះ","ចំណុចសំខាន់","ការកំណត់"],en:["Study path","Today","Key points","Settings"],es:["Ruta de estudio","Hoy","Puntos clave","Ajustes"],sw:["Njia ya kujifunza","Leo","Mambo muhimu","Mipangilio"],rw:["Inzira yo kwiga","Uyu munsi","Ibyingenzi","Igenamiterere"],id:["Jalur belajar","Hari ini","Poin penting","Pengaturan"],vi:["Lộ trình học","Hôm nay","Điểm chính","Cài đặt"],bn:["শেখার পথ","আজ","মূল কথা","সেটিংস"],ne:["सिकाइको बाटो","आज","मुख्य कुरा","सेटिङ"],mn:["Сурах зам","Өнөөдөр","Гол санаа","Тохиргоо"],el:["Πορεία μελέτης","Σήμερα","Βασικά σημεία","Ρυθμίσεις"]};
  const lt=k=>(GDT[LANG.code]||GDT.en)[{path:0,today:1,tips:2,set:3}[k]];
- const brow=(b,i)=>{const sn=isSeen(b),rv=B[b]&&B[b].rv;return `<button type="button" class="gbr${sn?" done":""}${rv?" rv":""}" data-gst="${esc(b)}"><span class="no">${esc(no(b))}</span><span class="tx"><b>${esc(bname(b))}</b><small${rv?"":` lang="${LANG.code}"`}>${rv?"★ 안 된 낱말만 다시 · 끝나면 다음 단계":hw(b)}</small></span><span class="st">${sn?"✓ 봤어요":rv?"단계 점검":"10분"}</span></button>`};
+ const brow=(b,i)=>{const sn=pSeen(b),rv=B[b]&&B[b].rv;return `<div class="gbr${sn?" done":""}${rv?" rv":""}"><button type="button" class="gck" data-gck="${esc(b)}" aria-pressed="${sn}" aria-label="${sn?"다 했어요 (누르면 취소)":"다 했으면 체크"}" title="${sn?"체크 풀기":"다 했으면 체크"}"><i aria-hidden="true">✓</i></button><button type="button" class="gbgo" data-gst="${esc(b)}"><span class="no">${esc(no(b))}</span><span class="tx"><b>${esc(bname(b))}</b><small${rv?"":` lang="${LANG.code}"`}>${rv?"★ 안 된 낱말만 다시 · 끝나면 다음 단계":hw(b)}</small></span><span class="st">${sn?"완료":rv?"단계 점검":"10분"}</span></button></div>`};
  function pathCard(o,R,q){const L=R.S;let n0=0;
-  return `<div class="gcard gpath">${hd(lt("path"),`내 공부 길 · ${L.length}단계 ${q.length}묶음`)}<ol class="stl">${L.map((s,i)=>{const all=s.b.concat(s.rv?[s.rv]:[]),d=all.filter(isSeen).length,op=OPEN.has(i);n0+=all.length;
+  return `<div class="gcard gpath">${hd(lt("path"),`내 공부 길 · ${L.length}단계 ${q.length}묶음`)}<ol class="stl">${L.map((s,i)=>{const all=s.b.concat(s.rv?[s.rv]:[]),d=all.filter(pSeen).length,op=OPEN.has(i);n0+=all.length;
    return `<li class="${op?"op":""}${d===all.length?" fin":""}"><button type="button" class="sth" data-gstg="${i}" aria-expanded="${op}"><i>${d===all.length?"✓":i+1}</i><span><b>${esc(s.t)}</b><small>${all.length}묶음${s.rv?" · 끝에 종합정리":""}${s.in?"":" · 시간이 남으면"}</small></span><span class="gpb"><i style="width:${Math.round(d/all.length*100)}%"></i></span><em aria-hidden="true">▾</em></button>${op?`<div class="gstb">${all.map(brow).join("")}${s.note?`<p class="snote">💡 ${esc(s.note)}</p>`:""}</div>`:""}</li>`}).join("")}</ol>
    ${R.prep.length?`<p class="snote prep">🧳 떠나기 전에 <b>${esc(CTRY)}</b> 메뉴의 ${R.prep.slice(0,3).map(b=>`<button type="button" class="glink" data-gst="${esc(b)}">${esc(bname(b))}</button>`).join(" · ")}도 읽어 두세요.</p>`:""}</div>`}
- function todayCard(o,q){const per=o.daily/10,nx=q.filter(b=>!isSeen(b)).slice(0,per),started=q.some(isSeen);
-  if(!nx.length)return `<div class="gcard gtoday">${hd(lt("today"),"다 봤어요!")}<p class="gdone">🎉 이 길의 묶음을 모두 봤어요. 다른 목적이나 수준으로 새 길을 만들어 보세요.</p></div>`;
+ function todayCard(o,q){const per=o.daily/10,nx=q.filter(b=>!pSeen(b)).slice(0,per),started=q.some(pSeen);
+  if(!nx.length)return `<div class="gcard gtoday">${hd(lt("today"),"다 했어요!")}<p class="gdone">🎉 이 길의 묶음을 모두 체크했어요. 다른 목적이나 수준으로 새 길을 만들어 보세요.</p></div>`;
   const how={listen:"한 문장을 3번씩 듣고 따라 말해요",words:"단어카드로 보고 아는 낱말은 ★",quiz:"확인퀴즈 먼저, 틀린 문장만 다시",read:"짝 문장과 대화를 소리 내어 읽어요",story:"대화를 끝까지 듣고 막힌 문장만 다시",auto:"한 문장을 3번씩 듣고 따라 말해요"}[o.how];
-  return `<div class="gcard gtoday">${hd(lt("today"),started?"오늘 할 일":"오늘은 이것부터",`약 ${o.daily}분`)}<div class="tlist">${nx.map(brow).join("")}</div>
+  return `<div class="gcard gtoday">${hd(lt("today"),started?"오늘 할 일":"오늘은 이것부터",`약 ${o.daily}분`)}<div class="tlist">${nx.map(brow).join("")}</div><p class="gckh">☑ 묶음을 다 했으면 왼쪽 칸을 눌러 체크하세요. 체크한 만큼 길이 앞으로 가요.</p>
    <div class="startbar"><span>💡 ${how}</span><button type="button" class="gstart" data-gst="${esc(nx[0])}" data-gfirst="1">▶ ${started?"이어서 공부하기":"첫 묶음 시작하기"}</button></div></div>`}
  function tipsCard(o){const st=SETS[o.how];
   return `<div class="g2c"><div class="gcard">${hd(lt("tips"),"핵심 3가지")}<ul class="tips">${TIPS(o).map((x,i)=>`<li><i>${i+1}</i><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ul></div>
@@ -3133,7 +3136,7 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  const blank=(k,txt)=>`<button type="button" class="gbl${POP===k?" open":""}" data-gbl="${k}" aria-expanded="${POP===k}">${esc(txt)}<i aria-hidden="true">▾</i></button>`;
  function popHTML(o){const ch=(A,k,v)=>`<div class="gchs">${A.map(r=>`<button type="button" class="gch${r[0]===v?" on":""}" data-gpick="${k}:${r[0]}" aria-pressed="${r[0]===v}">${r.length>3?r[1]+" "+r[2]:r[1]}</button>`).join("")}</div>`;
   return {who:ch(WHO,"who",o.who),time:ch(TIME,"time",o.time),lv:ch(LVL,"lv",o.lv),d:ch(DAILY,"daily",o.daily),how:ch(HOWS.filter(h=>h[0]!=="auto"),"how",o.how)}[POP]||""}
- function welcome(o,R,q){const W=wordsOf(o,R),st=q.some(isSeen),wl=WHOS[o.who],tl=TIMES[o.time];
+ function welcome(o,R,q){const W=wordsOf(o,R),st=q.some(pSeen),wl=WHOS[o.who],tl=TIMES[o.time];
   const msg=!GD||!GD.cust?(st?`<b>다시 왔네요!</b><br>${esc(W.lead)}`:`<b>처음 오셨군요, 반가워요!</b><br>가장 많이 쓰는 <b>기본 길</b>을 골라 두었어요. 그대로 시작하거나, 밑줄을 눌러 나에게 맞게 바꿔 보세요.`)
    :`<b>${esc(lab(WHO,o.who))} 길이에요!</b><br>${esc(W.lead)} ${esc(W.body)}`;
   return `<div class="gcard wz welcome"><div class="wzh"><img src="img/ele/${GD&&GD.cust?"happy":"main"}.webp" alt=""><div class="bub2">${msg}</div></div>
@@ -3167,7 +3170,7 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
    $("#subs").innerHTML=[["01","내 공부 길"],["02","추천 코스"],["03","공부 요령"]].map((x,i)=>`<button class="sub" role="tab" type="button" data-gsub="${i}" aria-selected="${i===GSUB}"><span class="code">${x[0]}</span><span class="name">${x[1]}</span></button>`).join("");
    const si=$("#sinfo");if(si)si.innerHTML="";$("#app").dataset.g=S.part}};
  const _sl=snapLater;snapLater=function(){if(!GO)_sl()};
- const _r=render;render=function(){if(!GO)return _r();try{rvOff()}catch(e){}H.classList.remove("sron");renderTop();showSel($("#groups"),'[aria-pressed="true"]');showSel($("#subs"),'[aria-selected="true"]');$("#controls").hidden=true;view()};
+ const _r=render;render=function(){if(!GO){_r();try{drawMine()}catch(e){}return}try{rvOff()}catch(e){}H.classList.remove("sron");renderTop();showSel($("#groups"),'[aria-pressed="true"]');showSel($("#subs"),'[aria-selected="true"]');$("#controls").hidden=true;view()};
  function open(push,sub){if(P.active)stopPlay();if(H.classList.contains("xlon")&&window.SW_LEAVE)window.SW_LEAVE();S.q="";const q=$("#q");if(q)q.value="";
   GO=true;if(sub!=null)GSUB=sub;POP="";try{clearTimeout(snapT)}catch(e){}H.classList.add("gdon");H.classList.toggle("gdnew",isNew());render();
   if(push)try{history.pushState(null,"","#"+LANG.code+"/guide")}catch(e){}
@@ -3175,11 +3178,12 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  function close(){if(!GO)return;GO=false;WZ=0;POP="";H.classList.remove("gdon","gdnew");try{history.replaceState(null,"","#"+LANG.code+"/"+curBun())}catch(e){}}
  function start(id){const o=O();if(!GD)saveGD(o,false);close();goto(id);const m=MODE[o.how];if(m&&m!=="dlg"&&!(B[id]&&(B[id].rv||B[id].info))){S.mode=m;S.quiz=null;save();render()}}
  function setTo(o,cust){saveGD(o,cust);OPEN=new Set(innerWidth>760?[0]:[]);render()}
- document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-gd],[data-gsub],[data-gst],[data-gstg],[data-gbl],[data-gpick],[data-gw],[data-gwn],[data-gwz],[data-gset],[data-gcourse],[data-sgo]");
+ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-gd],[data-gsub],[data-gst],[data-gstg],[data-gbl],[data-gpick],[data-gw],[data-gwn],[data-gwz],[data-gset],[data-gcourse],[data-sgo],[data-gck]");
   if(!t){if(GO){const c=e.target.closest&&e.target.closest("[data-part],[data-sub],[data-goto],[data-mode],[data-mine],.dkhome,#dock .dkgo,#dock .dkgo1,#dock .dkch,#dock .dkmp");if(c){close();if(c.closest("#dock"))render()}else if(POP&&!e.target.closest(".gpop")){POP="";view()}}return}
   e.preventDefault();e.stopPropagation();const d=t.dataset;
   if(d.gd){if(GO&&GSUB===0&&!WZ)return;WZ=0;open(!GO,0);return}
   if(d.gsub!=null){GSUB=+d.gsub;WZ=0;POP="";render();return}
+  if(d.gck){const b=d.gck;if(GCK[b])delete GCK[b];else GCK[b]=MINE.day(new Date());store.set(LK+"guideck",GCK);if(!GD)saveGD(O(),false);view();try{SIDEP.redraw()}catch(e){}return}
   if(d.gst){start(d.gst);return}
   if(d.sgo){if(GO)close();goto(d.sgo);scrollTo({top:0});return}
   if(d.gstg!=null){const i=+d.gstg;OPEN.has(i)?OPEN.delete(i):OPEN.add(i);view();return}
@@ -3198,14 +3202,18 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  document.addEventListener("keydown",e=>{if(GO&&e.key==="Escape"&&POP){POP="";view()}});
  addEventListener("hashchange",()=>{const g=/\/guide$/.test(location.hash);if(g&&!GO)open(false);else if(!g&&GO){GO=false;WZ=0;H.classList.remove("gdon","gdnew");render()}});
  /* NEXT on the top row follows the saved path */
- const _dm=drawMine;drawMine=function(){_dm();if(!GD)return;const b=document.querySelector("#mine .mn-nx");let nx;try{nx=cur().nx}catch(e){}if(!b||!nx)return;b.dataset.id=nx;const s=b.querySelector("span");if(s)s.textContent=bname(nx);const sm=b.querySelector("small");if(sm)sm.textContent="NEXT · 내 길"};
+ /* NEXT on the top row follows the path only while the open bundle is one of the path's (v1.157.1, RYU: elsewhere it kept pointing back to the path):
+    then it names the next unseen bundle after this one in path order, with "내 길 3/38"; on any other bundle it is the usual NEXT */
+ const _dm=drawMine;drawMine=function(){_dm();if(!GD||GO)return;const b=document.querySelector("#mine .mn-nx");if(!b)return;let q;try{q=seqOf(GE.plan(O()))}catch(e){return}
+  const i=q.indexOf(curBun());if(i<0)return;const nx=q.slice(i+1).find(x=>!pSeen(x));if(!nx)return;
+  b.dataset.id=nx;const s=b.querySelector("span");if(s)s.textContent=bname(nx);const sm=b.querySelector("small");if(sm)sm.textContent=`NEXT · 내 길 ${q.indexOf(nx)+1}/${q.length}`};
  /* the side panels show other things to a learner who has not opened any bundle of this language yet (RYU 2026-12-11) */
- window.GDSIDE={on:()=>isNew(),k:()=>(isNew()?"n":"o")+(GD?GD.at:0),
+ window.GDSIDE={on:()=>isNew(),k:()=>(isNew()?"n":"o")+(GD?GD.at:0)+":"+Object.keys(GCK).length,
   left:d=>{const t=d&&d.totals||{},top=(d&&d.top||[]).map(r=>[String(r[0]).replace(/^[a-z]+:/,""),r[1]]).filter(r=>B[r[0]]&&!B[r[0]].info).slice(0,5);
    const td=d&&d.daily&&d.daily.length?d.daily[d.daily.length-1]:null;const f=n=>Number(n||0).toLocaleString();
    return `<div class="sc gsd"><div class="hd">함께 배우는 사람들</div>${d?`<div class="n">${f(t.devices)}<em>명</em></div><div class="s">${esc(LN)}를 배운 사람${td?` · 최근 하루 ${f(td[1])}명`:""}</div><div class="s">묶음 ${f(t.lessons)}번 공부 · 음성 ${f(t.plays)}번 재생</div>`:`<div class="s">${navigator.onLine?"통계를 불러오는 중이에요.":"인터넷에 연결되면 보여요."}</div>`}</div>`+
     (top.length?`<div class="sc gsd"><div class="hd">많이 본 묶음</div><ol class="gtop">${top.map((r,i)=>`<li data-sgo="${esc(r[0])}"><span class="no">${i+1}</span><span class="nm">${esc(bname(r[0]))}</span></li>`).join("")}</ol></div>`:"")},
-  right:()=>{const o=O(),R=GE.plan(o),q=seqOf(R),nx=q.filter(b=>!isSeen(b)).slice(0,o.daily/10);
+  right:()=>{const o=O(),R=GE.plan(o),q=seqOf(R),nx=q.filter(b=>!pSeen(b)).slice(0,o.daily/10);
    return `<div class="sc gsd"><div class="hd">내가 고른 길</div><ul class="gmy"><li><em>목적</em>${esc(lab(WHO,o.who))}</li><li><em>지금</em>${esc(lab(LVL,o.lv))}</li><li><em>출발</em>${esc(TIMES[o.time])} · 하루 ${o.daily}분</li><li><em>방법</em>${esc(lab(HOWS,o.how))}</li></ul><div class="s">${R.S.length}단계 ${q.length}묶음${GD&&GD.cust?"":" · 기본 길"}</div><button type="button" class="glink" data-gd="1">✎ 바꾸기</button></div>`+
     `<div class="sc gsd"><div class="hd">오늘은 이것부터</div><ol class="gtop">${nx.map((b,i)=>`<li data-sgo="${esc(b)}"><span class="no">${i+1}</span><span class="nm">${esc(bname(b))}</span></li>`).join("")}</ol></div>`}};
  /* first time in this language: open here (not when the address names a bundle) */
@@ -3215,5 +3223,5 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  if(isNew()&&STATS_URL&&navigator.onLine&&!/^(localhost|127\.)/.test(location.hostname)){let c=null;try{c=JSON.parse(localStorage.getItem(LK+"statspage")||"null")}catch(e){}
   if(!c||c.tl!==LANG.code)setTimeout(()=>fetch(STATS_URL+"?stats=1&tl="+LANG.code,{cache:"no-store"}).then(r=>r.json()).then(d=>{if(d&&d.totals&&d.tl===LANG.code){try{localStorage.setItem(LK+"statspage",JSON.stringify(d))}catch(e){}try{SIDEP.redraw()}catch(e){}}}).catch(()=>{}),3000)}
  window.SW_GUIDE={open:()=>open(true,0),plan:o=>GE.plan(Object.assign({},DEF,o))};
- try{SIDEP.redraw()}catch(e){}
+ try{drawMine()}catch(e){}try{SIDEP.redraw()}catch(e){}
 })();
