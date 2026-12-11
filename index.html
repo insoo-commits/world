@@ -3429,6 +3429,18 @@ html body #app#app#app#app#app#app#app#app#app#app#app :is(.entry,.dlg,.pairs) .
 @media (min-width:900px){
 html body #app#app#app#app#app#app#app#app#app#app#app .line.cl .nt.chips.chips{align-self:start!important;height:auto!important;min-height:0!important}
 }
+/* v1.149.2 hover: row = speaker only, missing button hovers */
+@media (hover:hover) and (pointer:fine){
+html body #app#app#app#app#app#app#app#app#app#app#app :is(.entry,.dlg,.pairs) .line.cl:not(.playing):not(.now):hover,html body #app#app#app#app#app#app#app#app#app#app#app .bundle>.qzb>.qa:hover,html body #app#app#app#app#app#app#app#app#app#app#app .entry-head:not(.playing):not(.now):hover{background-color:transparent!important;box-shadow:none!important;outline:0!important;cursor:pointer}
+html body #app#app#app#app#app#app#app#app#app#app#app .dlg.smb>.line.cl:not(.playing):not(.now):hover,html body #app#app#app#app#app#app#app#app#app#app#app .bundle>.qzb>.qa:hover{background-color:var(--sheet)!important}
+html body #app#app#app#app#app#app#app#app#app#app#app :is(.entry,.dlg,.pairs) .line.cl:not(.playing):not(.now):hover .speak,html body #app#app#app#app#app#app#app#app#app#app#app .entry-head:not(.playing):not(.now):hover .speak{background-color:color-mix(in srgb,var(--lc) 14%,var(--sheet))!important;border-color:color-mix(in srgb,var(--lc) 70%,var(--line))!important;color:var(--lc)!important}
+}
+@media (hover:hover) and (pointer:fine){
+html body #dock#dock#dock .dkpair>:is(.dkgo1,.dkch):not(.on):not([aria-pressed="true"]):hover{background-color:color-mix(in srgb,var(--lc,var(--accent)) 13%,var(--sheet))!important;border-color:color-mix(in srgb,var(--lc,var(--accent)) 70%,var(--line))!important;cursor:pointer}
+html body #app#app#app#app#app#app#app#app#app#app#app .cards .speak:not(.on):not(.playing):hover{background-color:color-mix(in srgb,var(--lc) 14%,var(--sheet))!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--lc) 70%,var(--line))!important}
+html body #app#app#app#app#app#app#app#app#app#app#app .nextbun:hover{background-image:linear-gradient(120deg,color-mix(in srgb,var(--lc) 16%,var(--sheet)),color-mix(in srgb,var(--lc) 7%,var(--sheet)))!important;border-color:color-mix(in srgb,var(--lc) 60%,var(--line))!important}
+html body #app#app#app#app#app#app#app#app#app#app#app .bundle>.qzb>.qa:hover .qr>.ghost:not([aria-expanded="true"]){background-color:color-mix(in srgb,var(--lc) 14%,var(--sheet))!important;border-color:color-mix(in srgb,var(--lc) 70%,var(--line))!important}
+}
 </style>
 </head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
