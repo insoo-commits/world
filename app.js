@@ -871,7 +871,7 @@ function renderSearch(){
     h+=`<div class="sxc srcard srg"><button type="button" class="sxh srgh" data-g="${sb.part}" data-goto="${g.id}">${pill(g.id)}${t&&t!==sb.name?`<span class="srsub">${esc(sb.name)}</span>`:""}<span class="srcnt">단어 ${g.w.length} · 문장 ${g.s.length}</span><span class="srgo">이 묶음으로 ›</span></button><div class="srl">${g.w.map(x=>row(g.id,x)).join("")}${g.s.slice(0,SM).map(x=>row(g.id,x,1)).join("")}${g.s.length>SM?`<button type="button" class="srmore" data-g="${sb.part}" data-goto="${g.id}">문장 ${g.s.length-SM}개 더 · 이 묶음에서 보기 ›</button>`:""}</div></div>`}
   if(etc.length){const ET={lo:"ອື່ນໆ",th:"อื่นๆ",km:"ផ្សេងៗ",en:"Others",es:"Otros",sw:"Mengineyo",rw:"Ibindi",id:"Lainnya",vi:"Khác",bn:"অন্যান্য",ne:"अन्य",mn:"Бусад",el:"Άλλα"}[LANG.code]||"";
     const rs=etc.sort((x,y)=>x.id.localeCompare(y.id,undefined,{numeric:true})).flatMap(g=>[...g.w.map(x=>row(g.id,x,0,1)),...g.s.map(x=>row(g.id,x,1,1))]);
-    h+=`<div class="sxc srcard sretc"><div class="sxh">${ET?`<span class="mgl" ${ll}>${ET}</span>`:""}<span class="mgk">기타</span><span class="srcnt">${etc.length}묶음 · ${rs.length}개</span>${ET?`<span class="mgw" aria-hidden="true">${ET}</span>`:""}</div><div class="srl">${rs.join("")}</div></div>`}
+    h+=`<div class="sxc srcard sretc"><div class="sxh">${ET?`<span class="mgl" ${ll}>${ET}</span>`:""}<span class="mgk">기타</span><span class="srcnt">${etc.length}묶음 · ${rs.length}개</span>${ET?`<span class="mgw" aria-hidden="true">${ET}</span>`:""}</div><div class="srl">${rs.slice(0,10).join("")}${rs.length>10?`<div class="srx" hidden>${rs.slice(10).join("")}</div><button type="button" class="srmore srall">${rs.length-10}개 더 보기 ▾</button>`:""}</div></div>`}
   $("#view").innerHTML=`<section class="srw0">${h}</section>`;
 }
 /* v1.152.0 (RYU 2026-12-11) 종합정리: every word of the 소분류 once, split 하/중/상 (thirds of a score: 50% how rarely the word appears in the pack's example sentences,
@@ -2981,3 +2981,6 @@ try{new MutationObserver(go).observe(document.body,{childList:true,subtree:true}
  const go=()=>{wrapS();wrapT()};
  try{new MutationObserver(go).observe(document.getElementById("view"),{childList:true,subtree:true})}catch(e){}
  try{new MutationObserver(go).observe(document.getElementById("sheet")||document.body,{childList:true})}catch(e){}go()})();
+
+/* v1.155.1 RYU 2026-12-11: 기타 search card shows 10 rows, "N개 더 보기 ▾" opens the rest */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".srall");if(!b)return;e.preventDefault();e.stopPropagation();const x=b.previousElementSibling;if(x)x.hidden=false;b.remove()},true);
