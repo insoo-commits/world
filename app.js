@@ -3193,9 +3193,9 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-gd],[data-gsub],[data-gst],[data-gstg],[data-gbl],[data-gpick],[data-gw],[data-gwn],[data-gwz],[data-gset],[data-gcourse],[data-sgo],[data-gck],[data-gsets]");
   if(!t){if(GO){const c=e.target.closest&&e.target.closest("[data-part],[data-sub],[data-goto],[data-mode],[data-mine],.dkhome,#dock .dkgo,#dock .dkgo1,#dock .dkch,#dock .dkmp");if(c){close();if(c.closest("#dock"))render()}else if(POP&&!e.target.closest(".gpop")){POP="";view()}}return}
   e.preventDefault();e.stopPropagation();const d=t.dataset;
-  if(d.gd){if(GO&&GSUB===0&&!WZ)return;WZ=0;open(!GO,0);return}
+  if(d.gd){if(GO&&GSUB===0&&!WZ)return;WZ=0;open(!GO,0);try{drawMine()}catch(e){}return}
   if(d.gsub!=null){GSUB=+d.gsub;WZ=0;POP="";render();return}
-  if(d.gck){const b=d.gck;if(GCK[b])delete GCK[b];else GCK[b]=MINE.day(new Date());store.set(LK+"guideck",GCK);if(!GD)saveGD(O(),false);view();try{SIDEP.redraw()}catch(e){}return}
+  if(d.gck){const b=d.gck;if(GCK[b])delete GCK[b];else GCK[b]=MINE.day(new Date());store.set(LK+"guideck",GCK);if(!GD)saveGD(O(),false);view();try{drawMine()}catch(e){}try{SIDEP.redraw()}catch(e){}return}
   if(d.gst){start(d.gst);return}
   if(d.sgo){if(GO)close();goto(d.sgo);scrollTo({top:0});return}
   if(d.gstg!=null){const i=+d.gstg;OPEN.has(i)?OPEN.delete(i):OPEN.add(i);view();return}
@@ -3218,8 +3218,9 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  /* NEXT on the top row follows the saved path */
  /* NEXT on the top row follows the path only while the open bundle is one of the path's (v1.157.1, RYU: elsewhere it kept pointing back to the path):
     then it names the next unseen bundle after this one in path order, with "내 길 3/38"; on any other bundle it is the usual NEXT */
- const _dm=drawMine;drawMine=function(){_dm();if(!GD||GO)return;const b=document.querySelector("#mine .mn-nx");if(!b)return;let q;try{q=seqOf(GE.plan(O()))}catch(e){return}
-  const i=q.indexOf(curBun());if(i<0)return;const nx=q.slice(i+1).find(x=>!pSeen(x));if(!nx)return;
+ const _dm=drawMine;drawMine=function(){_dm();if(!GD)return;const b=document.querySelector("#mine .mn-nx");if(!b)return;let q;try{q=seqOf(GE.plan(O()))}catch(e){return}
+  /* v1.157.8 (RYU): on the 학습안내 page NEXT = the first unticked bundle of the path (the top of 오늘 할 일) */
+  let nx;if(GO)nx=q.find(x=>!pSeen(x));else{const i=q.indexOf(curBun());if(i<0)return;nx=q.slice(i+1).find(x=>!pSeen(x))}if(!nx)return;
   b.dataset.id=nx;const s=b.querySelector("span");if(s)s.textContent=bname(nx);const sm=b.querySelector("small");if(sm)sm.textContent=`NEXT · 내 길 ${q.indexOf(nx)+1}/${q.length}`};
  /* the side panels show other things to a learner who has not opened any bundle of this language yet (RYU 2026-12-11) */
  window.GDSIDE={on:()=>isNew(),k:()=>(isNew()?"n":"o")+(GD?GD.at:0)+":"+Object.keys(GCK).length,
