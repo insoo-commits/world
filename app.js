@@ -1323,21 +1323,18 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
   /* v1.156.0: 학습 시간 순위 카드. 1·2·3위 + 내 등수(앞뒤 한 명). 오늘·최근 7일·전체는 옆 패널과 같은 선택(LK+"rkm")을 씀 */
   const RKN={d:"오늘",w:"최근 7일",a:"전체"};let RKM="w";try{RKM=JSON.parse(localStorage.getItem(LK+"rkm")||'"w"')}catch(e){}if(!RKN[RKM])RKM="w";
   const hm=s=>{s=Math.max(0,Math.round(s||0));const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return h?(m?`${h}시간 ${m}분`:`${h}시간`):`${Math.max(m,s>0?1:0)}분`};
-  function rankData(){if(window.__RANK_DEMO)return window.__RANK_DEMO;let o=null;try{o=JSON.parse(localStorage.getItem(LK+"rank")||"null")}catch(e){}return o}
-  function rankHTML(d){const R=rankData(),V=window.__STV||"A";
+  function rankData(){if(window.__RANK_DEMO)return window.__RANK_DEMO;let o=null;try{o=JSON.parse(localStorage.getItem(LK+"rank")||"null")}catch(e){}if(!o)return null;const td=window.SIDEP&&SIDEP.day?SIDEP.day():"";if(o.dk!==td){o=Object.assign({},o);delete o.d;delete o.w}return o}
+  function rankHTML(d){const R=rankData();
     const seg=`<span class="strkseg" role="group" aria-label="순위 기간">${Object.keys(RKN).map(m=>`<button type="button" data-strk="${m}" class="${m===RKM?"on":""}" aria-pressed="${m===RKM}">${RKN[m]}</button>`).join("")}</span>`;
-    const mine=window.__MINE_DEMO||(window.SIDEP&&SIDEP.rec?(()=>{const r=SIDEP.rec();return {t:r.t,n:r.n}})():null);
+    const mine=window.__MINE_DEMO||(window.SIDEP&&SIDEP.my?SIDEP.my():null);
     let body;
     if(!d.tl){body=`<p class="stnote">순위는 언어마다 따로 세요. 위에서 ${esc(LANG.name)}를 고르면 보여요.</p>`}
-    else if(!R||!R[RKM]){body=`<p class="stnote">공부 시간이 1분을 넘으면 순위에 들어가요. 수업 화면을 조금 공부한 뒤 다시 열어 보세요.</p>`}
-    else{const o=R[RKM],top=o.top||(o.rows||[]).filter(r=>r[0]<=3),near=o.rows||[],meRow=near.find(r=>r[3]);
+    else if(!R||!R[RKM]){body=`<p class="stnote">${navigator.onLine?"순위를 불러오는 중이에요. 공부 시간이 1분을 넘으면 순위에 들어가요.":"인터넷이 연결되면 순위를 보여 줘요."}</p>`}
+    else{const o=R[RKM],near=o.rows||[],top=o.top||near.filter(r=>r[0]<=3),meRow=near.find(r=>r[3]),by=n=>top.find(r=>r[0]===n);
       const nm=r=>r[3]?"나":esc(r[1]),med=n=>`<i class="stmd m${n}">${n}</i>`;
       const gap=(()=>{if(!meRow||o.me<=1)return "";const up=near.find(r=>r[0]===o.me-1);return up?`<span class="stgap">${o.me-1}위까지 <b>${hm(up[2]-meRow[2]+60)}</b></span>`:""})();
-      const meLine=meRow?`<div class="strkme"><span class="no"><b>${o.me}</b>위</span><span class="of">${fmt(o.n)}명 가운데</span><span class="tm">${hm(meRow[2])}</span>${gap}</div>`:"";
-      if(V==="B"){const all=[...top];near.forEach(r=>{if(!all.some(x=>x[0]===r[0]))all.push(r)});all.sort((a,b)=>a[0]-b[0]);const mx=Math.max(1,...all.map(r=>r[2]));let prev=0;
-        body=`<ol class="strkl">${all.map(r=>{const dots=r[0]>prev+1?`<li class="dots" aria-hidden="true">⋮</li>`:"";prev=r[0];return dots+`<li class="${r[3]?"me":""}"><span class="n">${r[0]<=3?med(r[0]):r[0]}</span><span class="nm">${nm(r)}</span><span class="bar"><i style="width:${(100*r[2]/mx).toFixed(1)}%"></i></span><span class="t">${hm(r[2])}</span></li>`}).join("")}</ol>`+(meRow?`<p class="strkmeb">${fmt(o.n)}명 가운데 <b>${o.me}위</b>${gap?" · "+gap:""}</p>`:"")}
-      else{const by=n=>top.find(r=>r[0]===n);
-        body=`<div class="stpod">${[2,1,3].map(n=>{const r=by(n);return r?`<div class="pd p${n}${r[3]?" me":""}">${med(n)}<span class="nm">${nm(r)}</span><span class="t">${hm(r[2])}</span><span class="st"></span></div>`:`<div class="pd p${n} empty"><span class="st"></span></div>`}).join("")}</div>`+meLine}}
+      const meLine=meRow?`<div class="strkme"><span class="no"><b>${o.me}</b>위</span><span class="of">${fmt(o.n)}명 가운데</span><span class="tm">${hm(meRow[2])}</span>${gap}</div>`:`<p class="stnote">이 기간에 공부한 시간이 1분을 넘으면 내 등수가 나와요.</p>`;
+      body=(top.length?`<div class="stpod">${[2,1,3].map(n=>{const r=by(n);return r?`<div class="pd p${n}${r[3]?" me":""}">${med(n)}<span class="nm">${nm(r)}</span><span class="t">${hm(r[2])}</span><span class="st"></span></div>`:`<div class="pd p${n} empty"><span class="st"></span></div>`}).join("")}</div>`:"")+meLine}
     const my=mine&&d.tl?`<div class="sttiles stmy">${tile(mine.t>=36000?Math.floor(mine.t/3600)+"시간":hm(mine.t),"내 공부 시간","전체")}${tile(fmt((window.__MINE_DEMO||{}).days??DAYS.length),"공부한 날")}${tile(fmt(mine.n),"접속 횟수")}</div>`:"";
     return grp("rank","학습 시간 순위",`${d.tl?esc(LANG.name)+" 학습자끼리, ":""}이름 대신 동물 별명`,`<div class="strkhd">${d.tl?seg:""}</div>`+body+my)}
   /* v1.92.0 RYU 2026-12-06 (A안 알약 스위치): 위쪽 단추로 "이 언어만 / 모든 언어" 골라 보기 (Code.gs: &tl= 이 언어, 없으면 모든 언어). 고른 쪽은 기기에 저장 */
@@ -1352,7 +1349,7 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
     if(window.__STATS_DEMO){draw(box,window.__STATS_DEMO[m]);return}
     if(old)draw(box,old);else box.innerHTML=`<p class="empty">통계를 불러오는 중…</p>`;
     fetch(STATS_URL+"?stats=1"+(m==="one"?"&tl="+LANG.code:""),{cache:"no-store"}).then(r=>r.json()).then(d=>{if(!d||!d.totals)throw 0;if(m==="one"?d.tl!==LANG.code:d.tl)throw 0;try{localStorage.setItem(ckOf(m),JSON.stringify(d))}catch(e){}if(box.isConnected&&MODE===m){draw(box,d);sw(box)}}).catch(()=>{if(!old&&box.isConnected&&MODE===m)box.innerHTML=`<p class="empty">통계를 불러오지 못했어요. 인터넷이 연결되면 다시 열어 보세요.</p>`})}
-  function page(box){if(!box.dataset.rk){box.dataset.rk=1;box.addEventListener("click",e=>{const b=e.target.closest("[data-strk]");if(!b||b.dataset.strk===RKM)return;RKM=b.dataset.strk;try{localStorage.setItem(LK+"rkm",JSON.stringify(RKM))}catch(_){}load(box)})}requestAnimationFrame(()=>load(box))}
+  function page(box){if(!box.dataset.rk){box.dataset.rk=1;const re=()=>{const c=window.__STATS_DEMO?window.__STATS_DEMO[MODE]:cached(MODE);if(c&&box.isConnected)draw(box,c)};document.addEventListener("swrank",()=>{if(MODE==="one")re()});box.addEventListener("click",e=>{const b=e.target.closest("[data-strk]");if(!b||b.dataset.strk===RKM)return;RKM=b.dataset.strk;try{localStorage.setItem(LK+"rkm",JSON.stringify(RKM))}catch(_){}re()})}requestAnimationFrame(()=>load(box));if(window.SIDEP&&SIDEP.rank)SIDEP.rank()}
   return {page};
 })();
 
@@ -2660,11 +2657,11 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  /* v1.126.0 (RYU 2026-12-10, 둘 다 최근 7일): the week = the last 7 days up to today, the same days as the right panel bars */
  const last7=()=>{const o=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);o.push(MINE.day(x))}return o};
  const mySec=()=>{const td=day(),DD=Object.assign({},T.d);for(const k in O.d)DD[k]=(DD[k]||0)+O.d[k];const dd={};let w=0;last7().forEach(k=>{if(DD[k]){dd[k]=Math.round(DD[k]);w+=DD[k]}});return {d:DD[td]||0,w,a:T.t+O.t,dd}};
- function rank(){if(rkBusy||!STATS_URL||!navigator.onLine||/^(localhost|127\.)/.test(location.hostname)||!L||L.hidden)return;
+ function rank(f){if(rkBusy||!STATS_URL||!navigator.onLine||/^(localhost|127\.)/.test(location.hostname)||(!f&&(!L||L.hidden)))return;
   const id=ST.meta().id;let g={};try{g=JSON.parse(localStorage.getItem("speakworld-sync")||"null")||{}}catch(e){}
   const k=/^[가-힣]{1,4}-[가-힣]{1,4}-\d{3}$/.test(g.code||"")?g.code:id;if(!k)return;const m=mySec();rkBusy=1;rkAt=Date.now();
   fetch(STATS_URL+"?rank=1&tl="+LANG.code+"&k="+encodeURIComponent(k)+"&id="+encodeURIComponent(id||"")+"&dk="+day()+"&ds="+Math.round(m.d)+"&dd="+encodeURIComponent(JSON.stringify(m.dd))+"&t="+Math.round(m.a),{cache:"no-store"})
-   .then(r=>r.json()).then(o=>{rkBusy=0;if(!o||!o.ok)return;RK={at:Date.now(),dk:day(),v:2,d:o.d,w:o.w,a:o.a};store.set(RKK,RK);key="";draw()}).catch(()=>{rkBusy=0})}
+   .then(r=>r.json()).then(o=>{rkBusy=0;if(!o||!o.ok)return;RK={at:Date.now(),dk:day(),v:2,d:o.d,w:o.w,a:o.a};store.set(RKK,RK);key="";draw();document.dispatchEvent(new Event("swrank"))}).catch(()=>{rkBusy=0})}
  const fmt=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return h?(m?`${h}시간 ${m}분`:`${h}시간`):`${Math.max(m,s>0?1:0)}분`};
  /* the list for a mode, with my own number taken live from this device (the sheet's copy is up to 5 min old) */
  function rkList(md){if(!RK||!RK[md])return null;if(md==="d"&&RK.dk!==day())return null;if(md==="w"&&(RK.dk!==day()||RK.v!==2))return null;
@@ -2748,7 +2745,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  addEventListener("scroll",()=>{if(!pq){pq=1;requestAnimationFrame(pos)}},{passive:true});
  place();pos();addEventListener("resize",()=>{place();key="";draw();pos()});mq.addEventListener&&mq.addEventListener("change",place);mqT.addEventListener&&mqT.addEventListener("change",()=>{place();key="";draw();pos()});new MutationObserver(place).observe(H,{attributes:true,attributeFilter:["class"]});
  setInterval(()=>{tick();if(s5++%5===0)draw()},1000);let s5=0;draw();
- window.SIDEP={time:()=>T,visits:()=>VS,redraw:()=>{key="";draw()},others:o=>{O=o||{t:0,n:0,d:{}};key="";draw()},rec:()=>({t:T.t,d:T.d,n:VS.n,r:T.r||[]})};
+ window.SIDEP={time:()=>T,visits:()=>VS,redraw:()=>{key="";draw()},others:o=>{O=o||{t:0,n:0,d:{}};key="";draw()},rec:()=>({t:T.t,d:T.d,n:VS.n,r:T.r||[]}),/* v1.156.0: 사용 통계 page asks for the ranking itself (phones have no side panel) */rank:()=>{if(Date.now()-rkAt>60e3)rank(1)},my:()=>({t:mySec().a,n:VS.n}),day};
 })();
 /* ---------- v1.122.0 (RYU 2026-12-09, 시안 B: QR + 코드): 기기 연결 — one learner's PC, pad and phone share one record.
    A device makes a record code (예: 사과-고래-482) on ⚙ 학습 설정 › 기기 연결; the other device scans its QR (the app opens with ?sync=<code>
