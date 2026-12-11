@@ -3162,7 +3162,11 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
   if(GSUB===1)h=courses();else if(GSUB===2)h=howto();
   else if(WZ)h=wizard();
   else{const R=GE.plan(o),q=seqOf(R);h=welcome(o,R,q)+`<div class="gcols">${todayCard(o,q)}${pathCard(o,R,q)}</div>`+tipsCard(o)}
-  v.innerHTML=`<div id="guide" class="g2v">${h}</div>`}
+  v.innerHTML=`<div id="guide" class="g2v">${h}</div>`;if(POP)placePop()}
+ /* v1.157.2 (RYU "옵션은 바로 아래 뜨도록"): the choice pills open right under the tapped blank, kept inside the sentence box */
+ function placePop(){const g=$("#guide"),bl=g&&g.querySelector(`[data-gbl="${POP}"]`),pp=g&&g.querySelector(".gpop"),bx=g&&g.querySelector(".gsent");if(!bl||!pp||!bx)return;
+  const B0=bx.getBoundingClientRect(),r=bl.getBoundingClientRect(),z=B0.width/(bx.offsetWidth||1)||1;/* the page may be drawn with CSS zoom: rects are zoomed, top/left are not */
+  pp.style.top=Math.round((r.bottom-B0.top)/z+4)+"px";const w=pp.offsetWidth,room=bx.clientWidth-8;pp.style.left=Math.round(Math.max(8,Math.min((r.left-B0.left)/z,room-w)))+"px"}
  /* ---- menu tab + sub tabs ---- */
  const _rt=renderTop;renderTop=function(){_rt();const g=$("#groups");if(!g)return;
   if(!g.querySelector(".gdtab"))g.insertAdjacentHTML("afterbegin",`<button class="group gdtab" type="button" data-gd="1" aria-pressed="${GO}"><i></i>학습안내</button>`);
