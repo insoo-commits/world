@@ -1109,3 +1109,8 @@ html body #intro#intro#intro#intro :is(.ytv,.gal img,.strip img){box-shadow:0 1p
 #intro .ytv.on::after{display:none}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) body #intro#intro#intro#intro :is(.ytv,.gal img,.strip img){box-shadow:0 0 0 1px rgba(255,255,255,.06),0 4px 10px -4px rgba(0,0,0,.5),0 18px 34px -12px rgba(0,0,0,.75)!important}}
 html[data-theme="dark"] body #intro#intro#intro#intro :is(.ytv,.gal img,.strip img){box-shadow:0 0 0 1px rgba(255,255,255,.06),0 4px 10px -4px rgba(0,0,0,.5),0 18px 34px -12px rgba(0,0,0,.75)!important}
+/* v1.154.2 RYU 2026-12-11 ("인트로 어두운 색이 검은 계열 → Jey 참고, 본문과 맞추기"): dark intro = the body's navy dark (v1.146.0 --D-*, like JeyCampus)
+   instead of the v1.67.0 neutral black (language) / brown (world screen); text tinted like the body (v1.149.0) */
+html body #intro#intro.m.dk:not(.w){--mb:var(--D-bg);--on:var(--D-bg);--ms:var(--D-sheet);--ml:var(--D-line);--tint:var(--D-tint);--mi:color-mix(in srgb,var(--lc,#4A7BB7) 8%,#E4E9F0);--mm:color-mix(in srgb,var(--lc,#4A7BB7) 14%,#8E98AB)}
+html body #intro#intro.m.w.dk{--mb:#0A111B;--on:#0A111B;--ms:#111B28;--ml:#22324A;--tint:#14233A;--mi:#E2E8F0;--mm:#8C99AD}
+html body #intro#intro.m.dk .dock .dk-in{background:color-mix(in srgb,var(--ms) 88%,transparent)}
