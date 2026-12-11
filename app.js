@@ -2700,7 +2700,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  function build(){if(L)return;L=document.createElement("aside");R=document.createElement("aside");L.className="sidep sidel";R.className="sidep sider";L.setAttribute("aria-label","나의 학습 통계");R.setAttribute("aria-label","지금 시각과 오늘 공부");document.body.append(L,R);
   L.addEventListener("click",e=>{const rb=e.target.closest("[data-rkm]");if(rb){RM=rb.dataset.rkm;store.set(RMK,RM);key="";draw();if(Date.now()-rkAt>60e3)rank();return}const li=e.target.closest("[data-sgo]");if(!li)return;if(P.active)stopPlay();goto(li.dataset.sgo);window.scrollTo({top:0})})}
  function stats(){let d=null;try{d=JSON.parse(localStorage.getItem(LK+"statspage")||"null")}catch(e){}return d&&d.tl===LANG.code&&d.totals?d:null}
- function left(){const d=stats(),Lo=LORDER(),pr=MINE.prog(Lo,isSeen),TT=T.t+O.t,hrs=TT/3600;
+ function left(){if(window.GDSIDE&&GDSIDE.on())return GDSIDE.left(stats());/* v1.157.0: a learner new to this language sees everyone's numbers */const d=stats(),Lo=LORDER(),pr=MINE.prog(Lo,isSeen),TT=T.t+O.t,hrs=TT/3600;
   const td=d&&d.daily&&d.daily.length?d.daily[d.daily.length-1]:null,tdn=td&&String(td[0]).slice(-5)===day().slice(-5)?td[1]:null;
   const lp=Math.min(100,Math.max(0,Math.log10(Math.max(hrs,1))/3*100)),nx=MS.find(m=>m>hrs)||1000;
   const DD=Object.assign({},T.d);for(const k in O.d)DD[k]=(DD[k]||0)+O.d[k];const ds=Object.keys(DD).sort().slice(-14),avg=ds.length?ds.reduce((a,k)=>a+DD[k],0)/ds.length:0,eta=avg>60?Math.ceil((nx-hrs)*3600/avg):0;
@@ -2713,7 +2713,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
    `<div class="s w">${tdn?`오늘 ${Number(tdn).toLocaleString()}명이 함께 공부했어요 · `:""}${+T.s.slice(5,7)}월 ${+T.s.slice(8,10)}일부터 센 기록${T.past>=60?` (예전 ${Math.round(T.past/60).toLocaleString()}분은 사용 기록으로 계산)`:""}</div></div>`+
    ""}
  /* v1.125.4 (RYU 2026-12-10): the last 7 days up to today (a Monday would show nothing for Mon–Sun), minutes written over each bar, total in the title */
- function right(){const t=today(),td=day(),wk=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const k=MINE.day(x);wk.push([DN[x.getDay()],((T.d[k]||0)+(O.d[k]||0))/60,k===td,false])}const mx=Math.max(10,...wk.map(w=>w[1])),wsum=wk.reduce((a,w)=>a+w[1],0)*60;
+ function right(){if(window.GDSIDE&&GDSIDE.on())return `<div class="sc"><div class="hd">지금 시각<span class="sdt" data-sdate></span></div><div class="clk" data-sclk></div></div>`+GDSIDE.right();/* v1.157.0: … and the path they chose */const t=today(),td=day(),wk=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const k=MINE.day(x);wk.push([DN[x.getDay()],((T.d[k]||0)+(O.d[k]||0))/60,k===td,false])}const mx=Math.max(10,...wk.map(w=>w[1])),wsum=wk.reduce((a,w)=>a+w[1],0)*60;
   return `<div class="sc"><div class="hd">지금 시각<span class="sdt" data-sdate></span></div><div class="clk" data-sclk></div></div>`+
    `<div class="sc"><div class="hd">오늘 공부<span class="live" data-slive></span></div><div class="tmr" data-stmr></div><div class="s">오늘 ${Object.keys(t.s).length}묶음${t.q?` · 퀴즈 ${t.q}번`:""}</div><div data-snxt>${rkNext()}</div></div>`+
    `<div class="sc"><div class="hd">최근 7일<small>${wsum>=60?"합계 "+fmt(wsum):"분"}</small></div><div class="wk">${wk.map(w=>`<span class="${w[2]?"td":""}${w[3]?" fu":""}" title="${Math.round(w[1])}분"><b>${w[3]||w[1]<1?"":Math.round(w[1])}</b><i style="height:${w[3]?0:Math.max(3,w[1]/mx*30).toFixed(1)}px"></i>${w[0]}</span>`).join("")}</div></div>`}
@@ -2726,7 +2726,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   if(appW<(tab?640:700)*z){off();return}
   build();H.style.setProperty("--sidepw",(appW/z)+"px");cls(true);
   PZ=tab?.9:1;const pz=PZ,sd=(vw-appW)/2,w=Math.min(290,sd-(tab?22:36));[L,R].forEach(e=>{const was=e.hidden;e.hidden=false;if(was)key="";e.style.zoom=pz/z;e.style.width=(w/pz)+"px";e.classList.toggle("nar",w/pz<240);e.classList.toggle("tb",tab)});L.style.left=Math.max(8,sd-w-(tab?11:18))/pz+"px";R.style.left=(vw-sd+(tab?11:18))/pz+"px";pos()}
- function draw(){if(!L||L.hidden)return;const k=[T.t>>6,O.t,VS.n,DAYS.length,Object.keys(today().s).length,today().q,LANG.code,(localStorage.getItem(LK+"statspage")||"").length,RK&&RK.at,RM,day()].join();if(k===key)return;key=k;L.innerHTML=left();R.innerHTML=right();fit();tick(1)}
+ function draw(){if(!L||L.hidden)return;const k=[window.GDSIDE?GDSIDE.k():"",T.t>>6,O.t,VS.n,DAYS.length,Object.keys(today().s).length,today().q,LANG.code,(localStorage.getItem(LK+"statspage")||"").length,RK&&RK.at,RM,day()].join();if(k===key)return;key=k;L.innerHTML=left();R.innerHTML=right();fit();tick(1)}
  /* RYU 2026-12-09: from the top down to half, at most 2/3 of the screen height — the popular list gives way first */
  function fit(){const lim=innerHeight*2/3-92,over=()=>L.getBoundingClientRect().height>lim;[".g2>.s.w",".rkc .note"].forEach(q=>{const e=L.querySelector(q);if(e&&over())e.remove()})}
  /* v1.135.0 (RYU 2026-12-10 시안 A "진짜 디지털 시계처럼"): the clock is drawn as 7-segment LCD digits (unlit segments faint) */
@@ -3018,3 +3018,202 @@ addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".srall"
 ["pointerdown","touchstart","click"].forEach(n=>addEventListener(n,e=>{if(e.target.closest&&e.target.closest("#view .srw0"))window.SR_TAP=Date.now()},{capture:true,passive:true}));
 document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#view .srw0 [data-goto]")))return;setTimeout(()=>{const q=document.getElementById("q");if(q&&document.activeElement===q&&!q.value)try{q.blur()}catch(_){}document.documentElement.classList.remove("sqon")},0)});
 (function(){const L=window.SW_LEAVE;if(!L)return;window.SW_LEAVE=function(){if(Date.now()-(window.SR_TAP||0)<900)return;return L.apply(this,arguments)}})();
+
+/* ---------- v1.157.0 (RYU 2026-12-11, 시안 D + C): 학습안내 — the first main tab. A new learner of this language lands here after the intro.
+   D: a ready 기본 길 (default path) is shown at once with a big start button; one sentence "저는 [여행]으로 [한 달 뒤]에 가요 …" has tappable blanks
+   that open small choice pills. C: "말랑이와 하나씩 맞추기" asks the same 4 questions one per screen (big tiles, skip any time).
+   The path is made on the device from this pack's own menus (no server): GE below picks bundles by Korean sub names and titles, stage by stage,
+   each stage closing with its 종합정리 99 where the pack has one. Saved per language in LK+"guide" {o:{who,lv,time,daily,how}, cust, at}.
+   NEXT on the top row follows the path once a path is saved. Sub tabs: 내 공부 길 · 추천 코스 · 공부 요령. */
+(()=>{const H=document.documentElement,GK=LK+"guide",DEF={who:"trip",lv:0,time:"m1",daily:20,how:"listen"};
+ const GE=(function(){
+  const P=DATA.P,BB=DATA.B,G=id=>P.find(p=>p.id===id);
+  const ok=(b,inf)=>BB[b]&&!BB[b].rv&&(inf||!BB[b].info);
+  function scene(sc,used){const[sre,wre,n,strict,gid]=sc,g=G(gid||"P5");if(!g)return[];
+   const subs=g.subs.filter(s=>sre.test(s.name));if(!subs.length)return[];
+   const all=subs.flatMap(s=>s.b).filter(b=>ok(b,gid==="P8")&&!used.has(b));
+   const want=wre?all.filter(b=>wre.test(BB[b].t)):[];
+   const out=strict?want:want.concat(all.filter(b=>!want.includes(b)));
+   return out.slice(0,n)}
+  const rvOf=b=>{const g=P.find(p=>p.subs.some(s=>s.b.includes(b)));const s=g&&g.subs.find(s=>s.b.includes(b));return s?s.b.find(x=>BB[x]&&BB[x].rv):null};
+  const K={
+   basics:[[/인사/,/첫인사|인사·|대답|네·아니요|모를 때|되묻|다시 말|부탁|감사/,4],[/숫자/,/숫자 ?[01]|1[–~-]10|11|큰 수|큰 숫자/,2]],
+   intro:[[/인사/,/자기소개/,1,1]],
+   eat:[[/음식|식당/,/주문|맵기|알레르기|맛|계산|식사 중/,2],[/시장|쇼핑/,/흥정|가격|계산|결제/,2]],
+   move:[[/교통|길/,/길 묻기|요금|택시|탈것|교통수단|그랩|빌리기|타기/,3]],
+   stay:[[/숙소|숙박/,/체크인|예약|방 문제|객실|체크아웃|이용/,2]],
+   sick:[[/건강|병원|의료/,/아플|증상|약국|응급|다쳤|진료/,3],[/안전|도움/,/잃|도난|경찰|도움|위험/,2,1],[/금융|통신|관공서/,/분실|소지품/,1,1]],
+   tripx:[[/숫자/,/시간 말하기|시각/,1,1],[/금융|통신|돈/,/환전|휴대|유심|전화/,2,1],[/날씨/,/^날씨/,1,1],[/공항|여행/,/입국|공항|여행/,2,1]],
+   vol:[[/봉사/,null,4],[/학교/,/칭찬|격려|교실/,2,1],[/예체능|수업|여가/,/체육|놀이|운동/,1,1]],
+   live:[[/음식|식당/,/주문|맵기|식사/,2],[/숙소|숙박|생활/,/홈스테이|생활|하루/,1,1],[/축제|경조사|예절|명절|약속/,/축제|바시|결혼식|축하|위로|초대|손님|식사/,2,1]],
+   home:[[/숙소|숙박|집|생활/,/집 구하기|임대|청소|빨래|집안일|요리|부엌|생활|집 안/,4]],
+   bank:[[/금융|통신|관공서|돈/,/은행|환전|휴대|인터넷|비자|서류|경찰|우체국|송금/,5]],
+   work:[[/직장|직업|일터/,null,5]],
+   klass:[[/학교/,/교실|칭찬|격려|관리|학용품|수업/,3],[/봉사/,/학교|아이/,2,1],[/수업/,/지시|수업 중|말하기 연습|한글/,3,1]],
+   lesson:[[/문화|수업|예체능|여가/,/한국 소개|문화|체육|음악|미술|노래/,4,1],[/학교|봉사/,/수료|작별/,1,1]],
+   gram:[[/./,null,3,0,"P7"]],gram2:[[/시제|때|말끝|호칭|문장의 기본|기본/,null,3,0,"P7"]],
+   abc:[[/./,null,4,0,"P6"]],sign:[[/간판|표지|읽기/,null,3,1,"P6"]],polite:[[/공손|높임|예절/,null,3,0,"P4"]],
+   L1:[[/일상 대화/,null,4,0,"P9"]],L2:[[/안내 방송|학교·교실 듣기/,null,3,0,"P9"]],L3:[[/라디오|뉴스/,null,4,0,"P9"]],L0:[[/동화|노래·말놀이/,null,3,0,"P9"]],
+   prep:[[/준비|생활과 예절|예절|생활/,/떠나기 전|입국|비자|돈|환전|건강|안전|하면 안|금기|예의|인사|봉사|학교·마을|준비/,5,1,"P8"]]};
+  const ST=(t,keys,note)=>({t,keys,note});
+  function recipe(o){const S=[],lat=LANG.wrap===false||/^(sw|rw|en|es|id|vi)$/.test(LANG.code),has9=!!G("P9"),base=o.lv>=3?null:["basics"];
+   if(o.lv>=3)S.push(ST("아는 말 빠르게 확인",["@인사","@숫자"],"종합정리에서 아는 낱말은 ★, 모르는 것만 다시 봐요"));
+   const W={
+    trip:()=>{if(base)S.push(ST("도착 첫날 꼭 쓰는 말",base));S.push(ST("먹고 · 사고 · 타기",["eat","move"]));S.push(ST("숙소와 아플 때",["stay","sick"]));if(has9)S.push(ST("귀 열기",["L1"],"짧은 대화를 끝까지 듣고, 막힌 문장만 다시 들어요"));S.push(ST("시간이 남으면",["intro","tripx"]))},
+    vol:()=>{if(base)S.push(ST("첫 만남 · 인사",["intro"].concat(base)));S.push(ST("봉사 현장에서",["vol"]));S.push(ST("함께 먹고 지내기",["live"]));S.push(ST("아플 때 · 안전",["sick"]));if(has9)S.push(ST("귀 열기",["L1"]))},
+    long:()=>{if(base)S.push(ST("기본 인사 · 숫자",base.concat(["intro"])));S.push(ST("집 구하고 살기",["home","stay"]));S.push(ST("은행 · 통신 · 관공서",["bank"]));S.push(ST("일터에서",["work"]));S.push(ST("문장의 뼈대",["gram"],"낱말을 늘리기 전에 어순과 말끝을 한 번 정리해요"));if(has9)S.push(ST("귀 열기",["L1","L3"]))},
+    teach:()=>{if(base)S.push(ST("첫 만남 · 인사",["intro"].concat(base)));S.push(ST("교실에서",["klass"]));S.push(ST("수업 꾸리기",["lesson"]));if(has9)S.push(ST("귀 열기",["L2"]))},
+    free:()=>{if(base)S.push(ST("기본 인사",base));if(!lat)S.push(ST("글자 첫걸음",["abc"]));S.push(ST("생활 장면",["eat","move","stay"]));S.push(ST("문장의 뼈대",["gram"]));if(has9)S.push(ST("이야기 듣기",["L0","L1"]))}};
+   (W[o.who]||W.trip)();
+   if((o.lv===2||o.lv===4)&&!lat)S.splice(Math.min(2,S.length),0,ST("간판 · 메뉴판 읽기",["sign"],"글자를 읽으니 독음을 끄고 글자로 읽어 봐요"));
+   if(o.lv>=3&&o.who!=="long")S.push(ST("문장 넓히기",["gram2","polite"]));
+   if(o.lv===4&&has9)S.push(ST("뉴스 · 라디오",["L3"]));
+   if(o.lv<=1&&!lat&&o.who!=="free"&&o.time!=="w1")S.push(ST("글자 맛보기 (골라서)",["abc"],"소리에 익숙해진 뒤에 해도 돼요"));
+   return S}
+  const DAYS={w1:7,m1:30,m3:90,here:30};
+  function plan(o){const used=new Set(),S=[];
+   recipe(o).forEach(s=>{let b=[];
+    s.keys.forEach(k=>{if(k[0]==="@"){const g=G("P5"),sb=g&&g.subs.find(x=>new RegExp(k.slice(1)).test(x.name)),r=sb&&sb.b.find(x=>BB[x]&&BB[x].rv);if(r&&!used.has(r)){used.add(r);b.push(r)}return}
+     (K[k]||[]).forEach(sc=>scene(sc,used).forEach(x=>{used.add(x);b.push(x)}))});
+    if(!b.length&&s.keys[0][0]==="@")K.basics.forEach(sc=>scene([sc[0],sc[1],2,sc[3]],used).forEach(x=>{used.add(x);b.push(x)}));
+    if(!b.length)return;
+    const cnt={};b.forEach(x=>{if(!BB[x].rv){const r=rvOf(x);if(r)cnt[r]=(cnt[r]||0)+1}});
+    const rv=s.keys[0][0]==="@"?null:Object.keys(cnt).sort((a,c)=>cnt[c]-cnt[a])[0]||null;
+    if(rv)used.add(rv);
+    S.push({t:s.t,note:s.note||"",b,rv:rv&&!b.includes(rv)?rv:null})});
+   const budget=Math.round(DAYS[o.time]*o.daily/10);let c=0;S.forEach(s=>{s.in=c<budget;c+=s.b.length+(s.rv?1:0)});
+   return {S,prep:scene(K.prep[0],new Set()),n:c,budget}}
+  return {plan}})();
+ /* ---- choices ---- */
+ const CTRY=((DATA.P.find(x=>x.id==="P8")||{}).ko)||"현지",LN=LANG.name||"현지어";
+ const josa=(w,a,b)=>{const c=String(w).charCodeAt(String(w).length-1);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28?a:b};
+ const WHO=[["trip","✈️","여행","며칠~몇 주 둘러봐요"],["vol","🤝","단기 봉사","몇 주 현장 봉사"],["long","🏠","장기 파견·체류","몇 달 이상 지내요"],["teach","🧑‍🏫","수업·가르치기","학생·아이들을 만나요"],["free","🌱","그냥 배워 볼래요","갈 계획은 아직이에요"]];
+ const LVL=[[0,"🐣","처음이에요","글자도 몰라요"],[1,"👋","몇 마디 알아요","인사 정도"],[2,"📖","글자를 읽어요","천천히라도"],[3,"💬","간단한 대화는 돼요","물건 사기·길 묻기"],[4,"🎧","중급 이상","뉴스도 조금"]];
+ const HOWS=[["listen","🔁","듣고 따라 하기","귀로 먼저 익혀요"],["words","🃏","단어부터","낱말을 먼저 봐요"],["quiz","✅","문제 풀면서","풀면서 외워요"],["read","📝","글로 읽으며","보고 읽어요"],["story","📻","이야기 듣기","대화를 통째로 들어요"],["auto","✨","잘 모르겠어요","말랑이가 정할게요"]];
+ const TIME=[["w1","1주 안"],["m1","한 달쯤"],["m3","석 달 이상"],["here","이미 현지예요"]],DAILY=[[10,"10분"],[20,"20분"],[40,"40분 이상"]];
+ const lab=(A,k)=>{const r=A.find(x=>x[0]===k);return r?r[2]||r[1]:""};
+ const WHOS={trip:"여행",vol:"단기 봉사",long:"장기 파견·체류",teach:"수업·가르치기",free:"재미"};
+ const TIMES={w1:"1주 안",m1:"한 달 뒤",m3:"석 달 뒤",here:"이미 현지"};
+ let GD=store.get(GK,null);const O=()=>Object.assign({},DEF,GD&&GD.o||{});
+ const saveGD=(o,cust)=>{GD={o:Object.assign({},DEF,o),cust:cust!=null?cust:!!(GD&&GD.cust),at:Date.now()};store.set(GK,GD);try{drawMine()}catch(e){}try{window.SIDEP&&SIDEP.redraw()}catch(e){}};
+ let GO=false,GSUB=0,WZ=0,WA={},POP="",OPEN=new Set(innerWidth>760?[0]:[]);
+ const isNew=()=>!Object.keys(SEEN).length&&!Object.keys(DONE).length;
+ const MODE={listen:"dlg",words:"cards",quiz:"quiz",read:"dlg",story:"dlg",auto:"dlg"};
+ function seqOf(R){const q=[];R.S.forEach(s=>{s.b.forEach(b=>q.push(b));if(s.rv)q.push(s.rv)});return q}
+ const cur=()=>{const R=GE.plan(O()),q=seqOf(R);return {R,q,nx:q.find(b=>!isSeen(b))||null}};
+ function wordsOf(o,R){const inn=R.S.filter(s=>s.in).reduce((a,s)=>a+s.b.length+(s.rv?1:0),0);
+  const d={w1:"출발까지 1주",m1:"출발까지 한 달",m3:"출발까지 석 달",here:"현지에서 한 달 동안"}[o.time];
+  const lv=["처음이니 글자는 미루고 소리부터 익혀요","아는 말은 빨리 넘기고 모르는 말에 시간을 써요","글자를 읽으니 독음을 끄고 글자로 보는 연습을 섞어요","인사·숫자는 확인만 하고, 생활 장면과 문장 넓히기에 시간을 써요","생활 장면은 확인만 하고 듣기로 귀를 넓혀요"][o.lv];
+  const how={listen:"한 문장을 3번씩 듣고 따라 말해요",words:"단어카드로 먼저 보고, 아는 낱말은 ★로 지워 가요",quiz:"확인퀴즈를 먼저 풀고, 틀린 문장만 다시 봐요",read:"짝 문장과 대화를 소리 내어 읽어요",story:"대화를 끝까지 듣고, 막힌 문장만 다시 들어요",auto:"한 문장을 3번씩 듣고 따라 말해요"}[o.how];
+  return {lead:`${d}, 하루 ${o.daily}분이면 약 ${Math.min(inn,R.budget)}묶음을 볼 수 있어요.`,body:`${lv}. ${how}.`}}
+ const TIPS=o=>[o.lv<=1?["소리가 먼저","독음과 함께 듣고 바로 따라 말해 보세요. 발음구별 메뉴는 나중에 해도 돼요."]:["글자로 확인","독음을 가끔 끄고 글자만 보고 읽어 보세요."],
+  o.time==="w1"?["꼭 쓰는 말만","1주면 인사·숫자·주문·길 묻기면 충분해요. 나머지는 현지에서 배워요."]:["단계 끝엔 종합정리","단계마다 종합정리에서 ★ 안 된 낱말만 다시 보면 돼요."],
+  ({trip:["하루 한 번은 소리 내어","식당·시장에서 쓸 문장 하나를 정해 실제로 말해 보세요."],vol:["이름 부르기부터","아이들·동료 이름과 칭찬 한마디가 가장 큰 힘이에요."],long:["생활 문제부터","집·은행·휴대폰처럼 바로 부딪히는 일부터 익혀요."],teach:["교실 말 10개","수업 지시·칭찬 표현 10개를 먼저 외워 두세요."],free:["매일 조금씩","하루 10분이라도 같은 시간에 하는 게 좋아요."]})[o.who]];
+ const SETS={listen:[3,0.8],words:[2,1],quiz:[2,1],read:[1,1],story:[1,1],auto:[3,0.9]};
+ /* ---- drawing ---- */
+ const no=b=>{try{return bNo(b,matchMedia("(min-width:761px)").matches)}catch(e){return b}};
+ const hw=b=>{const h=(B[b]&&B[b].h)||"";return esc(h.split(" · ").slice(0,3).join(" · "))};
+ const hd=(lo,ko,side)=>`<div class="ghd"><div class="tt row"><span class="mgl" lang="${LANG.code}">${esc(lo)}</span><span class="mgk">${ko}</span></div><span class="mgw" lang="${LANG.code}" aria-hidden="true">${esc(lo)}</span>${side?`<span class="side">${side}</span>`:""}</div>`;
+ const GDT={lo:["ເສັ້ນທາງຮຽນ","ມື້ນີ້","ຈຸດສຳຄັນ","ການຕັ້ງຄ່າ"],th:["เส้นทางการเรียน","วันนี้","จุดสำคัญ","การตั้งค่า"],km:["ផ្លូវសិក្សា","ថ្ងៃនេះ","ចំណុចសំខាន់","ការកំណត់"],en:["Study path","Today","Key points","Settings"],es:["Ruta de estudio","Hoy","Puntos clave","Ajustes"],sw:["Njia ya kujifunza","Leo","Mambo muhimu","Mipangilio"],rw:["Inzira yo kwiga","Uyu munsi","Ibyingenzi","Igenamiterere"],id:["Jalur belajar","Hari ini","Poin penting","Pengaturan"],vi:["Lộ trình học","Hôm nay","Điểm chính","Cài đặt"],bn:["শেখার পথ","আজ","মূল কথা","সেটিংস"],ne:["सिकाइको बाटो","आज","मुख्य कुरा","सेटिङ"],mn:["Сурах зам","Өнөөдөр","Гол санаа","Тохиргоо"],el:["Πορεία μελέτης","Σήμερα","Βασικά σημεία","Ρυθμίσεις"]};
+ const lt=k=>(GDT[LANG.code]||GDT.en)[{path:0,today:1,tips:2,set:3}[k]];
+ const brow=(b,i)=>{const sn=isSeen(b),rv=B[b]&&B[b].rv;return `<button type="button" class="gbr${sn?" done":""}${rv?" rv":""}" data-gst="${esc(b)}"><span class="no">${esc(no(b))}</span><span class="tx"><b>${esc(bname(b))}</b><small${rv?"":` lang="${LANG.code}"`}>${rv?"★ 안 된 낱말만 다시 · 끝나면 다음 단계":hw(b)}</small></span><span class="st">${sn?"✓ 봤어요":rv?"단계 점검":"10분"}</span></button>`};
+ function pathCard(o,R,q){const L=R.S;let n0=0;
+  return `<div class="gcard gpath">${hd(lt("path"),`내 공부 길 · ${L.length}단계 ${q.length}묶음`)}<ol class="stl">${L.map((s,i)=>{const all=s.b.concat(s.rv?[s.rv]:[]),d=all.filter(isSeen).length,op=OPEN.has(i);n0+=all.length;
+   return `<li class="${op?"op":""}${d===all.length?" fin":""}"><button type="button" class="sth" data-gstg="${i}" aria-expanded="${op}"><i>${d===all.length?"✓":i+1}</i><span><b>${esc(s.t)}</b><small>${all.length}묶음${s.rv?" · 끝에 종합정리":""}${s.in?"":" · 시간이 남으면"}</small></span><span class="gpb"><i style="width:${Math.round(d/all.length*100)}%"></i></span><em aria-hidden="true">▾</em></button>${op?`<div class="gstb">${all.map(brow).join("")}${s.note?`<p class="snote">💡 ${esc(s.note)}</p>`:""}</div>`:""}</li>`}).join("")}</ol>
+   ${R.prep.length?`<p class="snote prep">🧳 떠나기 전에 <b>${esc(CTRY)}</b> 메뉴의 ${R.prep.slice(0,3).map(b=>`<button type="button" class="glink" data-gst="${esc(b)}">${esc(bname(b))}</button>`).join(" · ")}도 읽어 두세요.</p>`:""}</div>`}
+ function todayCard(o,q){const per=o.daily/10,nx=q.filter(b=>!isSeen(b)).slice(0,per),started=q.some(isSeen);
+  if(!nx.length)return `<div class="gcard gtoday">${hd(lt("today"),"다 봤어요!")}<p class="gdone">🎉 이 길의 묶음을 모두 봤어요. 다른 목적이나 수준으로 새 길을 만들어 보세요.</p></div>`;
+  const how={listen:"한 문장을 3번씩 듣고 따라 말해요",words:"단어카드로 보고 아는 낱말은 ★",quiz:"확인퀴즈 먼저, 틀린 문장만 다시",read:"짝 문장과 대화를 소리 내어 읽어요",story:"대화를 끝까지 듣고 막힌 문장만 다시",auto:"한 문장을 3번씩 듣고 따라 말해요"}[o.how];
+  return `<div class="gcard gtoday">${hd(lt("today"),started?"오늘 할 일":"오늘은 이것부터",`약 ${o.daily}분`)}<div class="tlist">${nx.map(brow).join("")}</div>
+   <div class="startbar"><span>💡 ${how}</span><button type="button" class="gstart" data-gst="${esc(nx[0])}" data-gfirst="1">▶ ${started?"이어서 공부하기":"첫 묶음 시작하기"}</button></div></div>`}
+ function tipsCard(o){const st=SETS[o.how];
+  return `<div class="g2c"><div class="gcard">${hd(lt("tips"),"핵심 3가지")}<ul class="tips">${TIPS(o).map((x,i)=>`<li><i>${i+1}</i><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ul></div>
+   <div class="gcard">${hd(lt("set"),"추천 설정")}<div class="gbody"><dl class="sets"><dt>반복</dt><dd>${st[0]}회</dd><dt>속도</dt><dd>x ${st[1].toFixed(1)}</dd><dt>시작 화면</dt><dd>${{dlg:"문장연습",cards:"단어카드",quiz:"확인퀴즈"}[MODE[o.how]]}</dd></dl>
+   <button type="button" class="gbtn" data-gset="1">⚙ 이 설정으로 바꾸기</button>${o.lv<=1?`<p class="later"><b>지금은 미뤄도 돼요:</b> ${["P1","P2","P3"].map(id=>(DATA.P.find(p=>p.id===id)||{}).ko).filter(Boolean).join(" · ")}. 길을 다 돈 뒤에 해도 늦지 않아요.</p>`:""}</div></div></div>`}
+ const blank=(k,txt)=>`<button type="button" class="gbl${POP===k?" open":""}" data-gbl="${k}" aria-expanded="${POP===k}">${esc(txt)}<i aria-hidden="true">▾</i></button>`;
+ function popHTML(o){const ch=(A,k,v)=>`<div class="gchs">${A.map(r=>`<button type="button" class="gch${r[0]===v?" on":""}" data-gpick="${k}:${r[0]}" aria-pressed="${r[0]===v}">${r.length>3?r[1]+" "+r[2]:r[1]}</button>`).join("")}</div>`;
+  return {who:ch(WHO,"who",o.who),time:ch(TIME,"time",o.time),lv:ch(LVL,"lv",o.lv),d:ch(DAILY,"daily",o.daily),how:ch(HOWS.filter(h=>h[0]!=="auto"),"how",o.how)}[POP]||""}
+ function welcome(o,R,q){const W=wordsOf(o,R),st=q.some(isSeen),wl=WHOS[o.who],tl=TIMES[o.time];
+  const msg=!GD||!GD.cust?(st?`<b>다시 왔네요!</b><br>${esc(W.lead)}`:`<b>처음 오셨군요, 반가워요!</b><br>가장 많이 쓰는 <b>기본 길</b>을 골라 두었어요. 그대로 시작하거나, 밑줄을 눌러 나에게 맞게 바꿔 보세요.`)
+   :`<b>${esc(lab(WHO,o.who))} 길이에요!</b><br>${esc(W.lead)} ${esc(W.body)}`;
+  return `<div class="gcard wz welcome"><div class="wzh"><img src="img/ele/${GD&&GD.cust?"happy":"main"}.webp" alt=""><div class="bub2">${msg}</div></div>
+   <div class="gsent"><div class="gqn">✎ 나에게 맞추기 <small>밑줄을 눌러 바꿔요</small></div>
+   <div class="sp">저는 ${blank("who",wl)}${josa(wl,"으로","로")} ${blank("time",tl)}${o.time==="here"?"에 있어요":"에 가요"}.<br>${esc(LN)}${josa(LN,"는","는")} ${blank("lv",lab(LVL,o.lv))}, 하루 ${blank("d",o.daily+"분")}씩 ${blank("how",{listen:"듣고 따라 하며",words:"단어부터 보며",quiz:"문제 풀면서",read:"글로 읽으며",story:"이야기 들으며",auto:"듣고 따라 하며"}[o.how])} 공부할래요.</div>
+   ${POP?`<div class="gpop" role="dialog">${popHTML(o)}</div>`:""}
+   <div class="wzgo"><button type="button" class="glink" data-gwz="1">말랑이와 하나씩 맞추기 →</button></div></div></div>`}
+ function wizard(){const o=Object.assign({},O(),WA),tiles=(A,k)=>`<div class="tiles">${A.map(r=>`<button type="button" class="tile${WA[k]===r[0]?" on":""}" data-gw="${k}:${r[0]}" aria-pressed="${WA[k]===r[0]}"><span class="em" aria-hidden="true">${r[1]}</span><b>${r[2]}</b><small>${r[3]}</small></button>`).join("")}</div>`,
+   chips=(A,k)=>`<div class="gchs">${A.map(r=>`<button type="button" class="gch${WA[k]===r[0]?" on":""}" data-gw="${k}:${r[0]}" aria-pressed="${WA[k]===r[0]}">${r[1]}</button>`).join("")}</div>`;
+  const Q={1:[`어떤 일로 ${CTRY}에 가세요?`,tiles(WHO,"who")],2:[`${LN}${josa(LN,"는","는")} 어느 정도 아세요?`,tiles(LVL,"lv")],3:["언제 가세요? 하루에 얼마나 할까요?",`<div class="gsub2">출발까지</div>${chips(TIME,"time")}<div class="gsub2">하루에</div>${chips(DAILY,"daily")}`],4:["어떻게 공부하는 게 좋아요?",tiles(HOWS,"how")]}[WZ];
+  const bub={1:`안녕하세요! 저는 말랑이예요.<br>네 가지만 물어보고 <b>나에게 맞는 공부 길</b>을 만들어 드릴게요. 30초면 돼요.`,2:`${esc(lab(WHO,WA.who))}! 좋아요.`,3:WA.lv<=1?"처음이어도 괜찮아요. 소리부터 천천히 가요.":"좋아요, 아는 말은 빨리 넘어갈게요.",4:"마지막 질문이에요!"}[WZ];
+  const done=[["who",WHO],["lv",LVL],["time",TIME],["daily",DAILY]].filter(([k])=>WA[k]!=null).map(([k,A])=>`<span class="gtag">✓ ${esc(lab(A,WA[k]))}</span>`).join("");
+  return `<div class="gcard wz"><div class="wzh"><img src="img/ele/${WZ===1?"main":"happy"}.webp" alt=""><div class="bub2">${bub}</div></div>${done?`<div class="gdn">${done}</div>`:""}
+   <div class="wzq"><div class="gqn">질문 ${WZ} / 4</div><h3>${Q[0]}</h3>${Q[1]}</div>
+   <div class="wzf"><span class="gdots" aria-hidden="true">${[1,2,3,4].map(i=>`<i class="${i<WZ?"d":i===WZ?"n":""}"></i>`).join("")}</span>${WZ>1?`<button type="button" class="gbtn ghost" data-gwn="prev">← 이전</button>`:""}${WZ===3&&WA.time!=null&&WA.daily!=null?`<button type="button" class="gbtn" data-gwn="next">다음 →</button>`:""}<button type="button" class="glink" data-gwn="skip">${WZ===1?"건너뛰고 기본 길로":"여기까지로 길 만들기"} →</button></div></div>`}
+ function courses(){const C=[["✈️ 여행 첫 주","출발이 코앞일 때 꼭 쓰는 말만",{who:"trip",lv:0,time:"w1",daily:20,how:"listen"}],["🤝 봉사 한 달 준비","현장 인사·아이들·식사·아플 때",{who:"vol",lv:0,time:"m1",daily:20,how:"listen"}],["🧑‍🏫 수업 준비","교실 말·칭찬·수업 꾸리기",{who:"teach",lv:1,time:"m1",daily:20,how:"words"}],["🏠 현지에서 살기","집·은행·휴대폰·일터",{who:"long",lv:1,time:"here",daily:40,how:"listen"}],["💬 한 단계 더","인사는 되는 분: 문장 넓히기와 듣기",{who:"trip",lv:3,time:"m3",daily:20,how:"story"}],["🌱 천천히 처음부터","글자와 생활 장면을 고르게",{who:"free",lv:0,time:"m3",daily:10,how:"read"}]];
+  return `<div class="gcard wz"><div class="wzh"><img src="img/ele/think.webp" alt=""><div class="bub2"><b>추천 코스</b><br>많이 고르는 길을 모아 두었어요. 마음에 드는 코스를 누르면 내 공부 길이 그 코스로 바뀌어요.</div></div></div>
+   <div class="gcs">${C.map(([t,d,o],i)=>{const R=GE.plan(o),q=seqOf(R);return `<div class="gcard gc"><div class="ghd"><div class="tt"><b class="gct">${esc(t)}</b><span class="mgk">${esc(d)}</span></div></div><ol class="gcl">${R.S.slice(0,4).map(s=>`<li><b>${esc(s.t)}</b><small>${s.b.length+(s.rv?1:0)}묶음</small></li>`).join("")}</ol><div class="gcf"><span>${R.S.length}단계 · ${q.length}묶음</span><button type="button" class="gbtn" data-gcourse="${i}">이 코스로 바꾸기</button></div></div>`}).join("")}</div>`}
+ const COURSE=[{who:"trip",lv:0,time:"w1",daily:20,how:"listen"},{who:"vol",lv:0,time:"m1",daily:20,how:"listen"},{who:"teach",lv:1,time:"m1",daily:20,how:"words"},{who:"long",lv:1,time:"here",daily:40,how:"listen"},{who:"trip",lv:3,time:"m3",daily:20,how:"story"},{who:"free",lv:0,time:"m3",daily:10,how:"read"}];
+ function howto(){const T=[["🔁","문장연습","문장을 눌러 듣고 따라 말해요. 반복 횟수(1~5회, ∞)와 속도는 아래 막대 ⚙에서 바꿔요."],["🃏","단어카드","낱말을 넘겨 보며 외워요. 아는 낱말은 ★를 눌러 두면 종합정리와 복습에서 빠져요."],["✅","확인퀴즈","묶음을 본 뒤 풀어 봐요. 틀린 낱말은 복습 목록에 모여요."],["🧾","종합정리 99","소분류 끝 묶음이에요. 배운 낱말을 쉬움·보통·어려움으로 다시 보고, ★ 안 된 것만 골라 봐요."],["▶▶","연속 재생","묶음 하나를 다 들으면 다음 묶음으로 이어 가요. 이동할 때 귀로만 들어도 좋아요."],["🔍","찾기 · 번역","궁금한 낱말·문장을 찾고, 앱에 없는 말은 번역해서 들어 봐요."]];
+  return `<div class="gcard wz"><div class="wzh"><img src="img/ele/happy.webp" alt=""><div class="bub2"><b>공부 요령</b><br>${esc(LN)}를 빨리 익히는 데 도움이 되는 앱 기능이에요.</div></div></div><div class="gcs">${T.map(t=>`<div class="gcard gtip"><span class="em" aria-hidden="true">${t[0]}</span><b>${t[1]}</b><p>${t[2]}</p></div>`).join("")}</div>`}
+ function view(){const v=$("#view");if(!v)return;const o=O();let h;
+  if(GSUB===1)h=courses();else if(GSUB===2)h=howto();
+  else if(WZ)h=wizard();
+  else{const R=GE.plan(o),q=seqOf(R);h=welcome(o,R,q)+`<div class="gcols">${todayCard(o,q)}${pathCard(o,R,q)}</div>`+tipsCard(o)}
+  v.innerHTML=`<div id="guide" class="g2v">${h}</div>`}
+ /* ---- menu tab + sub tabs ---- */
+ const _rt=renderTop;renderTop=function(){_rt();const g=$("#groups");if(!g)return;
+  if(!g.querySelector(".gdtab"))g.insertAdjacentHTML("afterbegin",`<button class="group gdtab" type="button" data-gd="1" aria-pressed="${GO}"><i></i>학습안내</button>`);
+  if(GO){g.querySelectorAll(".group").forEach(b=>b.setAttribute("aria-pressed",b.classList.contains("gdtab")?"true":"false"));
+   $("#subs").innerHTML=[["01","내 공부 길"],["02","추천 코스"],["03","공부 요령"]].map((x,i)=>`<button class="sub" role="tab" type="button" data-gsub="${i}" aria-selected="${i===GSUB}"><span class="code">${x[0]}</span><span class="name">${x[1]}</span></button>`).join("");
+   const si=$("#sinfo");if(si)si.innerHTML="";$("#app").dataset.g=S.part}};
+ const _sl=snapLater;snapLater=function(){if(!GO)_sl()};
+ const _r=render;render=function(){if(!GO)return _r();try{rvOff()}catch(e){}H.classList.remove("sron");renderTop();showSel($("#groups"),'[aria-pressed="true"]');showSel($("#subs"),'[aria-selected="true"]');$("#controls").hidden=true;view()};
+ function open(push,sub){if(P.active)stopPlay();if(H.classList.contains("xlon")&&window.SW_LEAVE)window.SW_LEAVE();S.q="";const q=$("#q");if(q)q.value="";
+  GO=true;if(sub!=null)GSUB=sub;POP="";try{clearTimeout(snapT)}catch(e){}H.classList.add("gdon");H.classList.toggle("gdnew",isNew());render();
+  if(push)try{history.pushState(null,"","#"+LANG.code+"/guide")}catch(e){}
+  const mb=$("#app .menubox");if(mb&&push){const y=mb.getBoundingClientRect().top+scrollY-8;if(scrollY>y+40)scrollTo({top:Math.max(0,y)})}}
+ function close(){if(!GO)return;GO=false;WZ=0;POP="";H.classList.remove("gdon","gdnew");try{history.replaceState(null,"","#"+LANG.code+"/"+curBun())}catch(e){}}
+ function start(id){const o=O();if(!GD)saveGD(o,false);close();goto(id);const m=MODE[o.how];if(m&&m!=="dlg"&&!(B[id]&&(B[id].rv||B[id].info))){S.mode=m;S.quiz=null;save();render()}}
+ function setTo(o,cust){saveGD(o,cust);OPEN=new Set(innerWidth>760?[0]:[]);render()}
+ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-gd],[data-gsub],[data-gst],[data-gstg],[data-gbl],[data-gpick],[data-gw],[data-gwn],[data-gwz],[data-gset],[data-gcourse],[data-sgo]");
+  if(!t){if(GO){const c=e.target.closest&&e.target.closest("[data-part],[data-sub],[data-goto],[data-mode],[data-mine],.dkhome,#dock .dkgo,#dock .dkgo1,#dock .dkch,#dock .dkmp");if(c){close();if(c.closest("#dock"))render()}else if(POP&&!e.target.closest(".gpop")){POP="";view()}}return}
+  e.preventDefault();e.stopPropagation();const d=t.dataset;
+  if(d.gd){if(GO&&GSUB===0&&!WZ)return;WZ=0;open(!GO,0);return}
+  if(d.gsub!=null){GSUB=+d.gsub;WZ=0;POP="";render();return}
+  if(d.gst){start(d.gst);return}
+  if(d.sgo){if(GO)close();goto(d.sgo);scrollTo({top:0});return}
+  if(d.gstg!=null){const i=+d.gstg;OPEN.has(i)?OPEN.delete(i):OPEN.add(i);view();return}
+  if(d.gbl){POP=POP===d.gbl?"":d.gbl;view();return}
+  if(d.gpick){const[k,v]=d.gpick.split(":"),o=O();o[k]=k==="lv"||k==="daily"?+v:v;POP="";setTo(o,true);return}
+  if(d.gwz){WZ=1;WA={};view();const g=$("#guide");if(g){const y=g.getBoundingClientRect().top+scrollY-90;if(scrollY>y)scrollTo({top:Math.max(0,y)})}return}
+  if(d.gw){const[k,v]=d.gw.split(":");WA[k]=k==="lv"||k==="daily"?+v:v;if(WZ===3){if(WA.time==null||WA.daily==null){view();return}}WZ++;if(WZ>4)finish();else view();return}
+  if(d.gwn==="prev"){WZ=Math.max(1,WZ-1);view();return}
+  if(d.gwn==="next"){WZ=4;view();return}
+  if(d.gwn==="skip"){finish();return}
+  if(d.gset){const s=SETS[O().how],rs=$("#repSel"),ra=$("#rateSel");if(rs){rs.value=String(s[0]);rs.dispatchEvent(new Event("change",{bubbles:true}))}if(ra){ra.value=String(s[1]);ra.dispatchEvent(new Event("change",{bubbles:true}))}
+   t.textContent="✓ 바꿨어요";t.classList.add("ok");return}
+  if(d.gcourse!=null){GSUB=0;setTo(Object.assign({},COURSE[+d.gcourse]),true);scrollTo({top:Math.max(0,($("#app .menubox")||document.body).getBoundingClientRect().top+scrollY-8)});return}
+ },true);
+ function finish(){const o=Object.assign({},O(),WA);if(o.how==="auto")o.how="listen";const any=Object.keys(WA).length;WZ=0;WA={};if(any)setTo(o,true);else render()}
+ document.addEventListener("keydown",e=>{if(GO&&e.key==="Escape"&&POP){POP="";view()}});
+ addEventListener("hashchange",()=>{const g=/\/guide$/.test(location.hash);if(g&&!GO)open(false);else if(!g&&GO){GO=false;WZ=0;H.classList.remove("gdon","gdnew");render()}});
+ /* NEXT on the top row follows the saved path */
+ const _dm=drawMine;drawMine=function(){_dm();if(!GD)return;const b=document.querySelector("#mine .mn-nx");let nx;try{nx=cur().nx}catch(e){}if(!b||!nx)return;b.dataset.id=nx;const s=b.querySelector("span");if(s)s.textContent=bname(nx);const sm=b.querySelector("small");if(sm)sm.textContent="NEXT · 내 길"};
+ /* the side panels show other things to a learner who has not opened any bundle of this language yet (RYU 2026-12-11) */
+ window.GDSIDE={on:()=>isNew(),k:()=>(isNew()?"n":"o")+(GD?GD.at:0),
+  left:d=>{const t=d&&d.totals||{},top=(d&&d.top||[]).map(r=>[String(r[0]).replace(/^[a-z]+:/,""),r[1]]).filter(r=>B[r[0]]&&!B[r[0]].info).slice(0,5);
+   const td=d&&d.daily&&d.daily.length?d.daily[d.daily.length-1]:null;const f=n=>Number(n||0).toLocaleString();
+   return `<div class="sc gsd"><div class="hd">함께 배우는 사람들</div>${d?`<div class="n">${f(t.devices)}<em>명</em></div><div class="s">${esc(LN)}를 배운 사람${td?` · 최근 하루 ${f(td[1])}명`:""}</div><div class="s">묶음 ${f(t.lessons)}번 공부 · 음성 ${f(t.plays)}번 재생</div>`:`<div class="s">${navigator.onLine?"통계를 불러오는 중이에요.":"인터넷에 연결되면 보여요."}</div>`}</div>`+
+    (top.length?`<div class="sc gsd"><div class="hd">많이 본 묶음</div><ol class="gtop">${top.map((r,i)=>`<li data-sgo="${esc(r[0])}"><span class="no">${i+1}</span><span class="nm">${esc(bname(r[0]))}</span></li>`).join("")}</ol></div>`:"")},
+  right:()=>{const o=O(),R=GE.plan(o),q=seqOf(R),nx=q.filter(b=>!isSeen(b)).slice(0,o.daily/10);
+   return `<div class="sc gsd"><div class="hd">내가 고른 길</div><ul class="gmy"><li><em>목적</em>${esc(lab(WHO,o.who))}</li><li><em>지금</em>${esc(lab(LVL,o.lv))}</li><li><em>출발</em>${esc(TIMES[o.time])} · 하루 ${o.daily}분</li><li><em>방법</em>${esc(lab(HOWS,o.how))}</li></ul><div class="s">${R.S.length}단계 ${q.length}묶음${GD&&GD.cust?"":" · 기본 길"}</div><button type="button" class="glink" data-gd="1">✎ 바꾸기</button></div>`+
+    `<div class="sc gsd"><div class="hd">오늘은 이것부터</div><ol class="gtop">${nx.map((b,i)=>`<li data-sgo="${esc(b)}"><span class="no">${i+1}</span><span class="nm">${esc(bname(b))}</span></li>`).join("")}</ol></div>`}};
+ /* first time in this language: open here (not when the address names a bundle) */
+ const fromLink=/^#[a-z]{2,3}\/\d/.test(location.hash);
+ if(/\/guide$/.test(location.hash)||(isNew()&&!fromLink))open(false,0);
+ /* the stats for the side panels of a new learner: fetched once, same copy as 사용 통계 */
+ if(isNew()&&STATS_URL&&navigator.onLine&&!/^(localhost|127\.)/.test(location.hostname)){let c=null;try{c=JSON.parse(localStorage.getItem(LK+"statspage")||"null")}catch(e){}
+  if(!c||c.tl!==LANG.code)setTimeout(()=>fetch(STATS_URL+"?stats=1&tl="+LANG.code,{cache:"no-store"}).then(r=>r.json()).then(d=>{if(d&&d.totals&&d.tl===LANG.code){try{localStorage.setItem(LK+"statspage",JSON.stringify(d))}catch(e){}try{SIDEP.redraw()}catch(e){}}}).catch(()=>{}),3000)}
+ window.SW_GUIDE={open:()=>open(true,0),plan:o=>GE.plan(Object.assign({},DEF,o))};
+ try{SIDEP.redraw()}catch(e){}
+})();
