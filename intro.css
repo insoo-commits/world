@@ -1114,3 +1114,8 @@ html[data-theme="dark"] body #intro#intro#intro#intro :is(.ytv,.gal img,.strip i
 html body #intro#intro.m.dk:not(.w){--mb:var(--D-bg);--on:var(--D-bg);--ms:var(--D-sheet);--ml:var(--D-line);--tint:var(--D-tint);--mi:color-mix(in srgb,var(--lc,#4A7BB7) 8%,#E4E9F0);--mm:color-mix(in srgb,var(--lc,#4A7BB7) 14%,#8E98AB)}
 html body #intro#intro.m.w.dk{--mb:#0A111B;--on:#0A111B;--ms:#111B28;--ml:#22324A;--tint:#14233A;--mi:#E2E8F0;--mm:#8C99AD}
 html body #intro#intro.m.dk .dock .dk-in{background:color-mix(in srgb,var(--ms) 88%,transparent)}
+/* v1.154.4 RYU 2026-12-11 ("인트로 이 색도 빛 주고 색 맞춰"): hero 제안·신청하기 pill = glass in the app/language colour, lit from above like the stats glass
+   (was a flat dark see-through pill); icon in the same colour. World screen = navy. */
+html body #intro#intro#intro .hero .vbtn{--vc:var(--lc,#1C3A5E);background:linear-gradient(180deg,color-mix(in srgb,var(--vc) 55%,rgba(255,255,255,.30)),color-mix(in srgb,var(--vc) 62%,rgba(8,12,20,.45)));border-color:rgba(255,255,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 14px 14px -12px rgba(255,255,255,.22),inset 0 -10px 12px -10px rgba(0,0,0,.3),0 4px 14px -6px rgba(0,0,0,.45)}
+html body #intro#intro#intro.w .hero .vbtn{--vc:#1C3A5E}
+html body #intro#intro#intro .hero .vbtn .vp{color:var(--vc);box-shadow:inset 0 -2px 3px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.2)}
