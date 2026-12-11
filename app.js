@@ -2614,7 +2614,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
    ""}
  /* v1.125.4 (RYU 2026-12-10): the last 7 days up to today (a Monday would show nothing for Mon–Sun), minutes written over each bar, total in the title */
  function right(){const t=today(),td=day(),wk=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const k=MINE.day(x);wk.push([DN[x.getDay()],((T.d[k]||0)+(O.d[k]||0))/60,k===td,false])}const mx=Math.max(10,...wk.map(w=>w[1])),wsum=wk.reduce((a,w)=>a+w[1],0)*60;
-  return `<div class="sc"><div class="hd">지금 시각</div><div class="clk" data-sclk></div><div class="s" data-sdate></div></div>`+
+  return `<div class="sc"><div class="hd">지금 시각<span class="sdt" data-sdate></span></div><div class="clk" data-sclk></div></div>`+
    `<div class="sc"><div class="hd">오늘 공부<span class="live" data-slive></span></div><div class="tmr" data-stmr></div><div class="s">오늘 ${Object.keys(t.s).length}묶음${t.q?` · 퀴즈 ${t.q}번`:""}</div><div data-snxt>${rkNext()}</div></div>`+
    `<div class="sc"><div class="hd">최근 7일<small>${wsum>=60?"합계 "+fmt(wsum):"분"}</small></div><div class="wk">${wk.map(w=>`<span class="${w[2]?"td":""}${w[3]?" fu":""}" title="${Math.round(w[1])}분"><b>${w[3]||w[1]<1?"":Math.round(w[1])}</b><i style="height:${w[3]?0:Math.max(3,w[1]/mx*30).toFixed(1)}px"></i>${w[0]}</span>`).join("")}</div></div>`}
  const cls=v=>{if(H.classList.contains("hasside")!==v)H.classList.toggle("hasside",v)};
@@ -2635,8 +2635,8 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  function tick(only){const d=new Date(),h=d.getHours(),m=d.getMinutes(),s=d.getSeconds();
   if(!only){const a=active();if(a){const k=day();T.d[k]=(T.d[k]||0)+1;T.t++;dirty++;/* v1.122.0: active minutes as ranges T.r [[from,to]] (minute numbers), so linked devices open at the same time count once */const mi=Math.floor(Date.now()/60e3),rr=T.r||(T.r=[]),l=rr[rr.length-1];if(l&&mi-l[1]<=1&&mi>=l[0])l[1]=mi;else rr.push([mi,mi]);if(dirty>=15)save()}if(a!==on){on=a;if(R)R.classList.toggle("on",a)}}
   if(!R||R.hidden)return;const q=x=>R.querySelector(x);
-  const c=q("[data-sclk]");if(c){const v=p2(h)+p2(m)+p2(s);if(c.dataset.v!==v){c.dataset.v=v;c.setAttribute("aria-label",`${p2(h)}:${p2(m)}:${p2(s)}`);c.innerHTML=`<span class="lcd" aria-hidden="true"><span class="hm">${SEG(v[0])}${SEG(v[1])}<svg class="sgc" viewBox="0 0 6 32"><circle cx="3" cy="10" r="1.8" class="on"/><circle cx="3" cy="22" r="1.8" class="on"/></svg>${SEG(v[2])}${SEG(v[3])}</span><span class="ss">${SEG(v[4])}${SEG(v[5])}</span></span>`}}
-  const dt=q("[data-sdate]");if(dt)dt.textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${DN[d.getDay()]}요일`;
+  const c=q("[data-sclk]");if(c){const dw=["SUN","MON","TUE","WED","THU","FRI","SAT"][d.getDay()],v=p2(h)+p2(m)+p2(s)+dw;if(c.dataset.v!==v){c.dataset.v=v;c.setAttribute("aria-label",`${p2(h)}:${p2(m)}:${p2(s)}`);c.innerHTML=`<span class="lcd" aria-hidden="true"><span class="hm">${SEG(v[0])}${SEG(v[1])}<svg class="sgc" viewBox="0 0 6 32"><circle cx="3" cy="10" r="1.8" class="on"/><circle cx="3" cy="22" r="1.8" class="on"/></svg>${SEG(v[2])}${SEG(v[3])}</span><span class="sw"><span class="ss">${SEG(v[4])}${SEG(v[5])}</span><i class="dw">${dw}</i></span></span>`}}
+  const dt=q("[data-sdate]");if(dt)dt.textContent=`${d.getMonth()+1}월 ${d.getDate()}일`;
   const tm=q("[data-stmr]"),ts=(T.d[day()]||0)+(O.d[day()]||0);if(tm)tm.textContent=`${Math.floor(ts/3600)}:${p2(Math.floor(ts/60)%60)}:${p2(ts%60)}`;
   const lv=q("[data-slive]");if(lv)lv.innerHTML=on?"<i></i>공부 중":"쉬는 중";
   const nx=q("[data-snxt]");if(nx&&on){const h=rkNext();if(nx.innerHTML!==h)nx.innerHTML=h}
