@@ -3235,7 +3235,7 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  const _dm=drawMine;drawMine=function(){_dm();if(!GD)return;const b=document.querySelector("#mine .mn-nx");if(!b)return;let q;try{q=seqOf(GE.plan(O()))}catch(e){return}
   /* v1.157.8 (RYU): on the 학습안내 page NEXT = the first unticked bundle of the path (the top of 오늘 할 일) */
   let nx;if(GO)nx=q.find(x=>!pSeen(x));else{const i=q.indexOf(curBun());if(i<0)return;nx=q.slice(i+1).find(x=>!pSeen(x))}if(!nx)return;
-  b.dataset.id=nx;const s=b.querySelector("span");if(s)s.textContent=bname(nx);const sm=b.querySelector("small");if(sm)sm.textContent=`NEXT · 내 길 ${q.indexOf(nx)+1}/${q.length}`};
+  b.dataset.id=nx;const s=b.querySelector("span");if(s)s.textContent=bname(nx);const sm=b.querySelector("small");if(sm){sm.classList.add("gdnx");sm.innerHTML=`NEXT<span>내 길 ${q.indexOf(nx)+1}/${q.length}</span>`}};/* v1.157.14 (RYU "두줄로 내리는 것 검토"): "NEXT" on top, "내 길 3/38" small under it, so the pill keeps its size */
  /* the side panels show other things to a learner who has not opened any bundle of this language yet (RYU 2026-12-11) */
  window.GDSIDE={on:()=>isNew(),k:()=>(isNew()?"n":"o")+(GD?GD.at:0)+":"+Object.keys(GCK).length,
   left:d=>{const t=d&&d.totals||{},top=(d&&d.top||[]).map(r=>[String(r[0]).replace(/^[a-z]+:/,""),r[1]]).filter(r=>B[r[0]]&&!B[r[0]].info).slice(0,5);
