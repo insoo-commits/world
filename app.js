@@ -3129,10 +3129,16 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
   const how={listen:"한 문장을 3번씩 듣고 따라 말해요",words:"단어카드로 보고 아는 낱말은 ★",quiz:"확인퀴즈 먼저, 틀린 문장만 다시",read:"짝 문장과 대화를 소리 내어 읽어요",story:"대화를 끝까지 듣고 막힌 문장만 다시",auto:"한 문장을 3번씩 듣고 따라 말해요"}[o.how];
   return `<div class="gcard gtoday">${hd(lt("today"),started?"오늘 할 일":"오늘은 이것부터",`약 ${o.daily}분`)}<div class="tlist">${nx.map(brow).join("")}</div><p class="gckh">☑ 묶음을 다 했으면 왼쪽 칸을 눌러 체크하세요. 체크한 만큼 길이 앞으로 가요.</p>
    <div class="startbar"><span>💡 ${how}</span><button type="button" class="gstart" data-gst="${esc(nx[0])}" data-gfirst="1">▶ ${started?"이어서 공부하기":"첫 묶음 시작하기"}</button></div></div>`}
- function tipsCard(o){const st=SETS[o.how];
+ /* v1.157.5 (RYU "추천설정도 우측 하단에 … 직접 설정하기 … 거기서 바뀌면 화면에도 바뀌도록"): the card shows the learner's own repeat/speed now,
+    the recommended value beside it when different, and "직접 설정하기" opens ⚙ 학습 설정; a change there redraws this card */
+ const curSet=()=>{const r=$("#repSel"),a=$("#rateSel");return [r?+r.value:REP,a?+a.value:RATE]};
+ const repT=v=>v===0?"∞":v+"회";
+ function tipsCard(o){const st=SETS[o.how],[cr,ca]=curSet(),same=cr===st[0]&&Math.abs(ca-st[1])<.01;
+  const row=(k,cur,rec,eq)=>`<dt>${k}</dt><dd>${cur}${eq?"":`<small class="rec">추천 ${rec}</small>`}</dd>`;
   return `<div class="g2c"><div class="gcard">${hd(lt("tips"),"핵심 3가지")}<ul class="tips">${TIPS(o).map((x,i)=>`<li><i>${i+1}</i><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ul></div>
-   <div class="gcard">${hd(lt("set"),"추천 설정")}<div class="gbody"><dl class="sets"><dt>반복</dt><dd>${st[0]}회</dd><dt>속도</dt><dd>x ${st[1].toFixed(1)}</dd><dt>시작 화면</dt><dd>${{dlg:"문장연습",cards:"단어카드",quiz:"확인퀴즈"}[MODE[o.how]]}</dd></dl>
-   <button type="button" class="gbtn" data-gset="1">⚙ 이 설정으로 바꾸기</button>${o.lv<=1?`<p class="later"><b>지금은 미뤄도 돼요:</b> ${["P1","P2","P3"].map(id=>(DATA.P.find(p=>p.id===id)||{}).ko).filter(Boolean).join(" · ")}. 길을 다 돈 뒤에 해도 늦지 않아요.</p>`:""}</div></div></div>`}
+   <div class="gcard gsetc">${hd(lt("set"),"추천 설정")}<div class="gbody"><dl class="sets">${row("반복",repT(cr),repT(st[0]),cr===st[0])}${row("속도","x "+ca.toFixed(1),"x "+st[1].toFixed(1),Math.abs(ca-st[1])<.01)}<dt>시작 화면</dt><dd>${{dlg:"문장연습",cards:"단어카드",quiz:"확인퀴즈"}[MODE[o.how]]}</dd></dl>
+   ${same?`<p class="gsame">✓ 추천 설정대로예요</p>`:`<button type="button" class="gbtn" data-gset="1">⚙ 추천 설정으로 바꾸기</button>`}${o.lv<=1?`<p class="later"><b>지금은 미뤄도 돼요:</b> ${["P1","P2","P3"].map(id=>(DATA.P.find(p=>p.id===id)||{}).ko).filter(Boolean).join(" · ")}. 길을 다 돈 뒤에 해도 늦지 않아요.</p>`:""}
+   <div class="gsetf"><button type="button" class="glink" data-gsets="1">⚙ 직접 설정하기 →</button></div></div></div></div>`}
  const blank=(k,txt)=>`<button type="button" class="gbl${POP===k?" open":""}" data-gbl="${k}" aria-expanded="${POP===k}">${esc(txt)}<i aria-hidden="true">▾</i></button>`;
  function popHTML(o){const ch=(A,k,v)=>`<div class="gchs">${A.map(r=>`<button type="button" class="gch${r[0]===v?" on":""}" data-gpick="${k}:${r[0]}" aria-pressed="${r[0]===v}">${r.length>3?r[1]+" "+r[2]:r[1]}</button>`).join("")}</div>`;
   return {who:ch(WHO,"who",o.who),time:ch(TIME,"time",o.time),lv:ch(LVL,"lv",o.lv),d:ch(DAILY,"daily",o.daily),how:ch(HOWS.filter(h=>h[0]!=="auto"),"how",o.how)}[POP]||""}
@@ -3183,7 +3189,7 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  function close(){if(!GO)return;GO=false;WZ=0;POP="";H.classList.remove("gdon","gdnew");try{history.replaceState(null,"","#"+LANG.code+"/"+curBun())}catch(e){}}
  function start(id){const o=O();if(!GD)saveGD(o,false);close();goto(id);const m=MODE[o.how];if(m&&m!=="dlg"&&!(B[id]&&(B[id].rv||B[id].info))){S.mode=m;S.quiz=null;save();render()}}
  function setTo(o,cust){saveGD(o,cust);OPEN=new Set(innerWidth>760?[0]:[]);render()}
- document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-gd],[data-gsub],[data-gst],[data-gstg],[data-gbl],[data-gpick],[data-gw],[data-gwn],[data-gwz],[data-gset],[data-gcourse],[data-sgo],[data-gck]");
+ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-gd],[data-gsub],[data-gst],[data-gstg],[data-gbl],[data-gpick],[data-gw],[data-gwn],[data-gwz],[data-gset],[data-gcourse],[data-sgo],[data-gck],[data-gsets]");
   if(!t){if(GO){const c=e.target.closest&&e.target.closest("[data-part],[data-sub],[data-goto],[data-mode],[data-mine],.dkhome,#dock .dkgo,#dock .dkgo1,#dock .dkch,#dock .dkmp");if(c){close();if(c.closest("#dock"))render()}else if(POP&&!e.target.closest(".gpop")){POP="";view()}}return}
   e.preventDefault();e.stopPropagation();const d=t.dataset;
   if(d.gd){if(GO&&GSUB===0&&!WZ)return;WZ=0;open(!GO,0);return}
@@ -3200,11 +3206,13 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
   if(d.gwn==="next"){WZ=4;view();return}
   if(d.gwn==="skip"){finish();return}
   if(d.gset){const s=SETS[O().how],rs=$("#repSel"),ra=$("#rateSel");if(rs){rs.value=String(s[0]);rs.dispatchEvent(new Event("change",{bubbles:true}))}if(ra){ra.value=String(s[1]);ra.dispatchEvent(new Event("change",{bubbles:true}))}
-   t.textContent="✓ 바꿨어요";t.classList.add("ok");return}
+   view();return}
+  if(d.gsets){if(window.SW_SETS)SW_SETS.open();return}
   if(d.gcourse!=null){GSUB=0;setTo(Object.assign({},COURSE[+d.gcourse]),true);scrollTo({top:Math.max(0,($("#app .menubox")||document.body).getBoundingClientRect().top+scrollY-8)});return}
  },true);
  function finish(){const o=Object.assign({},O(),WA);if(o.how==="auto")o.how="listen";const any=Object.keys(WA).length;WZ=0;WA={};if(any)setTo(o,true);else render()}
  document.addEventListener("keydown",e=>{if(GO&&e.key==="Escape"&&POP){POP="";view()}});
+ document.addEventListener("change",e=>{if(GO&&!GSUB&&!WZ&&e.target&&/^(repSel|rateSel)$/.test(e.target.id))setTimeout(view,0)});
  addEventListener("hashchange",()=>{const g=/\/guide$/.test(location.hash);if(g&&!GO)open(false);else if(!g&&GO){GO=false;WZ=0;H.classList.remove("gdon","gdnew");render()}});
  /* NEXT on the top row follows the saved path */
  /* NEXT on the top row follows the path only while the open bundle is one of the path's (v1.157.1, RYU: elsewhere it kept pointing back to the path):
