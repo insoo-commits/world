@@ -2789,7 +2789,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   PS={b:best.p.b,at:+best.p.at};lastB=best.p.b;store.set(LK+"sypos",PS);if(P.active)stopPlay();goto(best.p.b);
   const d=(devs||[]).find(v=>v.id===best.id);tip((d?dname(d.dev,d.os):"다른 기기")+"에서 보던 묶음으로 왔어요")}
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)fresh=1});
- function mine(){stamp();const r=window.SIDEP?SIDEP.rec():{t:0,d:{},n:0};return {v:1,seen:SEEN,days:DAYS,done:DONE,star:SS,t:Math.round(r.t||0),td:r.d||{},n:r.n||0,r:(r.r||[]).slice(-1200),pos:PS,set:SET}}
+ function mine(){stamp();const r=window.SIDEP?SIDEP.rec():{t:0,d:{},n:0};return {v:1,seen:SEEN,days:DAYS,done:DONE,star:SS,t:Math.round(r.t||0),td:r.d||{},n:r.n||0,r:(r.r||[]).slice(-1200),pos:PS,set:SET,gd:store.get(LK+"guide",null),gk:store.get(LK+"guideck",{}),gt:store.get(LK+"guidet",{})}}/* v1.157.13 (RYU "여기 설정과 수강 정보도 연결기기간 연동"): 학습안내 choices + path ticks travel too */
  /* join other devices' rows (same language) into this one; O = their own time / days / visits */
  function join(recs){let ch=0,sc=0;const O={t:0,n:0,d:{}},dd=new Set(DAYS);
   (recs||[]).forEach(x=>{if(!x||x.id===G.id||!x.d)return;const d=x.d;
@@ -2803,6 +2803,13 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   {const OV=Object.assign(store.get(LK+"syov",{}),overlap(recs,O.d));store.set(LK+"syov",OV);let tot=0;for(const k in OV){tot+=OV[k];if(O.d[k])O.d[k]=Math.max(0,O.d[k]-OV[k])}O.t=Math.max(0,O.t-tot)}
   if(ch){store.set(LK+"seen",SEEN);store.set(LK+"done",DONE);DAYS=[...dd].sort().slice(-400);store.set(LK+"days",DAYS)}
   if(sc){store.set(SK,SS);store.set(LK+"star",STAR)}
+  /* 학습안내 (v1.157.13): the newer choices win; each tick / untick carries its time (LK+"guidet"), the newer one wins per bundle */
+  {let gc=0;const GD=store.get(LK+"guide",null),GK=store.get(LK+"guideck",{}),GT=store.get(LK+"guidet",{});
+   (recs||[]).forEach(x=>{if(!x||x.id===G.id||!x.d)return;const d=x.d;
+    if(d.gd&&d.gd.o&&(!GD||+d.gd.at>+GD.at)){store.set(LK+"guide",d.gd);gc=1}
+    const rk=d.gk||{},rt=d.gt||{};new Set(Object.keys(rk).concat(Object.keys(rt))).forEach(b=>{if(!B[b])return;const r=+rt[b]||0,l=+GT[b]||0;
+     if(r>l){if(rk[b])GK[b]=rk[b];else delete GK[b];GT[b]=r;gc=1}else if(!r&&!l&&rk[b]&&!GK[b]){GK[b]=rk[b];gc=1}})});
+   if(gc){store.set(LK+"guideck",GK);store.set(LK+"guidet",GT);try{window.GDSYNC&&GDSYNC()}catch(e){}}}
   store.set(OK,O);if(window.SIDEP)SIDEP.others(O);if(ch||sc){try{drawMine()}catch(e){}}return O}
  /* seconds per day that 2+ devices were studying in the same minute (counted once): {day: seconds}, at most the others' time that day */
  function overlap(recs,od){const per={},self=window.SIDEP?SIDEP.rec().r:[],out={},add=(rs,i)=>(Array.isArray(rs)?rs:[]).slice(-3000).forEach(x=>{const a=Math.floor(+x[0]),b=Math.min(Math.floor(+x[1]),a+1440);if(!(a>0)||!(b>=a))return;for(let m=a;m<=b;m++){const k=MINE.day(new Date(m*60e3)),o=per[k]||(per[k]=new Map());o.set(m,(o.get(m)||0)|(1<<i))}});
@@ -3081,7 +3088,14 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
     const rv=s.keys[0][0]==="@"?null:Object.keys(cnt).sort((a,c)=>cnt[c]-cnt[a])[0]||null;
     if(rv)used.add(rv);
     S.push({t:s.t,note:s.note||"",b,rv:rv&&!b.includes(rv)?rv:null})});
-   const budget=Math.round(DAYS[o.time]*o.daily/10);let c=0;S.forEach(s=>{s.in=c<budget;c+=s.b.length+(s.rv?1:0)});
+   const budget=Math.round(DAYS[o.time]*o.daily/10);
+   /* v1.157.13 (RYU "하루 20분과 40분이 38묶음으로 동일하게 나오는데 묶음수 잘 계산해줘"): when the time (days × minutes a day ÷ 10 min a bundle) holds more than the purpose's stages,
+      the path goes on, one stage per sub-group not used yet (기초회화 first, then 듣기·문장규칙·짝말·비슷한말·단어가족·글자·발음), until it fills the time */
+   {let n=S.reduce((a,s)=>a+s.b.length+(s.rv?1:0),0);
+    for(const gid of ["P5","P9","P7","P4","P3","P2","P6","P1"]){const g=G(gid);if(!g||n>=budget)continue;
+     for(const sb of g.subs){if(n>=budget)break;const b=sb.b.filter(x=>ok(x)&&!used.has(x));if(!b.length)continue;b.forEach(x=>used.add(x));
+      const r=sb.b.find(x=>BB[x]&&BB[x].rv&&!used.has(x));if(r)used.add(r);S.push({t:sb.name.replace(/\s*[ㄱ-ㅎㅏ-ㅣ][ㄱ-ㅎㅏ-ㅣ·\s]*$/,"")||sb.name,note:"",b,rv:r||null,more:1});n+=b.length+(r?1:0)}}}
+   let c=0;S.forEach(s=>{s.in=c<budget;c+=s.b.length+(s.rv?1:0)});
    return {S,prep:scene(K.prep[0],new Set()),n:c,budget}}
   return {plan}})();
  /* ---- choices ---- */
@@ -3195,7 +3209,7 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
   e.preventDefault();e.stopPropagation();const d=t.dataset;
   if(d.gd){if(GO&&GSUB===0&&!WZ)return;WZ=0;open(!GO,0);try{drawMine()}catch(e){}return}
   if(d.gsub!=null){GSUB=+d.gsub;WZ=0;POP="";render();return}
-  if(d.gck){const b=d.gck;if(GCK[b])delete GCK[b];else GCK[b]=MINE.day(new Date());store.set(LK+"guideck",GCK);if(!GD)saveGD(O(),false);view();try{drawMine()}catch(e){}try{SIDEP.redraw()}catch(e){}return}
+  if(d.gck){const b=d.gck;if(GCK[b])delete GCK[b];else GCK[b]=MINE.day(new Date());store.set(LK+"guideck",GCK);{const t=store.get(LK+"guidet",{});t[b]=Date.now();store.set(LK+"guidet",t)}if(!GD)saveGD(O(),false);view();try{drawMine()}catch(e){}try{SIDEP.redraw()}catch(e){}return}
   if(d.gst){start(d.gst);return}
   if(d.sgo){if(GO)close();goto(d.sgo);scrollTo({top:0});return}
   if(d.gstg!=null){const i=+d.gstg,y0=t.getBoundingClientRect().top;OPEN=new Set(OPEN.has(i)?[]:[i]);view();const h=document.querySelector(`#guide [data-gstg="${i}"]`);if(h){const dy=h.getBoundingClientRect().top-y0;if(Math.abs(dy)>1)scrollBy(0,dy)}return}/* v1.157.9 (RYU "한개 열리면 다른 것은 닫히도록"): one stage open at a time, the tapped header stays where it was */
@@ -3237,6 +3251,7 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  /* the stats for the side panels of a new learner: fetched once, same copy as 사용 통계 */
  if(isNew()&&STATS_URL&&navigator.onLine&&!/^(localhost|127\.)/.test(location.hostname)){let c=null;try{c=JSON.parse(localStorage.getItem(LK+"statspage")||"null")}catch(e){}
   if(!c||c.tl!==LANG.code)setTimeout(()=>fetch(STATS_URL+"?stats=1&tl="+LANG.code,{cache:"no-store"}).then(r=>r.json()).then(d=>{if(d&&d.totals&&d.tl===LANG.code){try{localStorage.setItem(LK+"statspage",JSON.stringify(d))}catch(e){}try{SIDEP.redraw()}catch(e){}}}).catch(()=>{}),3000)}
+ window.GDSYNC=()=>{GCK=store.get(LK+"guideck",{});GD=store.get(GK,null);if(GO)view();try{drawMine()}catch(e){}try{SIDEP.redraw()}catch(e){}};/* v1.157.13: another linked device changed the choices or ticks */
  window.SW_GUIDE={open:()=>open(true,0),plan:o=>GE.plan(Object.assign({},DEF,o))};
  addTab();try{drawMine()}catch(e){}try{SIDEP.redraw()}catch(e){}
 })();
