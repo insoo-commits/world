@@ -889,7 +889,7 @@ function renderReview(ib){const sid=ib.rv,rows=rvRows(sid),c=$("#controls"),lv=(
 <span class="m">${esc(r.ko)}</span><span class="rl">${r.rl.map(x=>`<span class="ri"><s>${esc(x[0])}</s><span class="l" ${ll}>${esc(x[1])}</span><span class="k">${esc(x[2])}</span></span>`).join("")}</span>
 <span class="s rvs" id="rvs-${i}"><button type="button" class="speak rvsp" data-say="${esc(r.s)}" data-rd="${esc(r.srd||"")}" aria-label="문장 듣기">${SP}</button><span class="sx"><span class="sl" ${ll}>${hl(r.s,r.lo)}</span><span class="sk">${esc(r.sk)}</span></span></span>
 <span class="cv" aria-hidden="true">▾</span><span class="sr">${(on=>`<button type="button" class="star rvstar${on?" on":""}" data-star="${esc(r.bids.map(b=>kk(b,r.lo)).join("\n"))}" aria-pressed="${on}" aria-label="별표">${on?"★":"☆"}</button>`)(st(r))}</span></div>`;
-  $("#view").innerHTML=`<section class="rvw"><div class="rvhead"><div class="rr rh"><span class="no">번호</span><span>낱말</span><span>뜻</span><span>관련 낱말</span><span>핵심 문장</span><span class="sr">아는 낱말</span><span class="phh">낱말 · 뜻</span></div></div>
+  $("#view").innerHTML=`<section class="rvw"><div class="rvhead"><div class="rr rh"><span class="no">번호</span><span>낱말</span><span class="hm">뜻</span><span>관련 낱말</span><span>핵심 문장</span><span class="sr">아는 낱말</span><span class="phh">낱말 · 뜻</span></div></div>
 <div class="rvbody">${list.map(row).join("")||`<p class="rvnone">${RVST.hide?"이 난이도의 낱말은 모두 ★ 아는 낱말이에요.":"낱말이 없어요."}</p>`}
 <div class="rvleg"><span><s>↔</s>반대말</span><span><s>≈</s>비슷한 말</span><span><s>+</s>짝말·함께 쓰는 말</span><span><s>≠</s>헷갈리는 말</span><span>관련 낱말은 중요한 것부터</span><span>★ = 알게 된 낱말 (단어카드 별표와 같아요)</span></div></div></section>`+nextRow(curBun());
 }
