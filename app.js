@@ -1265,6 +1265,8 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
   const svg=(w,h,kids)=>{const s=sv("svg",{viewBox:`0 0 ${w} ${h}`,class:"stsvg",role:"img"});kids.flat().forEach(k=>k&&s.appendChild(k));return s.outerHTML};
   /* v1.3.6 RYU 2026-11-30: every card says it is this language's learners only */let CTAG=0;const card=(t,body,wide)=>`<section class="stcard${wide?" wide":""}"><h3>${t}${CTAG?`<small class="sttag" style="margin-left:6px;padding:1px 8px;border-radius:9px;font-size:11.5px;font-weight:600;vertical-align:1px;white-space:nowrap;background:color-mix(in srgb,var(--accent,#2E6BC4) 14%,transparent);color:var(--accent,#2E6BC4)">${esc(LANG.name)}</small>`:""}</h3>${body}</section>`;
   let CW=640;
+  const tile=(v,ko,sub)=>`<div class="sttile"><b>${v}</b><span>${ko}</span>${sub?`<small>${sub}</small>`:""}</div>`;
+  const grp=(id,ttl,desc,body)=>body?`<section class="stgrp" data-g="${id}"><div class="stgh"><b>${ttl}</b><span>${desc}</span></div><div class="stgb">${body}</div></section>`:"";
   function timeChart(rows){const W=CW,H=Math.round(Math.min(240,Math.max(180,CW*.3))),L=34,Bm=26,T=12,n=rows.length||1,bw=(W-L-8)/n,mA=Math.max(1,...rows.map(r=>r[1])),mB=Math.max(1,...rows.map(r=>r[2])),y=(v,m)=>T+(H-T-Bm)*(1-v/m),k=[];
     for(let g=0;g<=4;g++){const v=Math.round(mA*g/4),yy=y(v,mA);k.push(sv("line",{x1:L,x2:W-4,y1:yy,y2:yy,class:"stgrid"}),sv("text",{x:L-6,y:yy+4,class:"stax","text-anchor":"end"},fmt(v)))}
     const step=Math.ceil(n/Math.max(3,Math.floor(CW/70)));rows.forEach((r,i)=>{const x=L+i*bw;const rw=Math.max(1,Math.min(44,bw*.7));k.push(sv("rect",{x:x+(bw-rw)/2,y:y(r[1],mA),width:rw,height:Math.max(0,H-Bm-y(r[1],mA)),rx:2,style:"fill:"+PAL[0]}));if(i%step===0||i===n-1)k.push(sv("text",{x:x+bw/2,y:H-8,class:"stax","text-anchor":"middle"},r[0].length>7?r[0].slice(5):r[0]))});
@@ -1299,18 +1301,45 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
     const merge=(rows,f)=>{const o={};(rows||[]).forEach(r=>{const k=f(r[0]);o[k]=(o[k]||0)+r[1]});return Object.keys(o).map(k=>[k,o[k]]).sort((a,b)=>b[1]-a[1])};
     const top=merge(d.top,fixCode).filter(r=>B[r[0]]),areas=merge(d.areas,c=>{const f=fixCode(c);return B[f]||/^\d+-/.test(f)?f.split("-")[0]:f}).filter(r=>pname[r[0]]);
     const subName=id=>{const s=Object.values(SUBS).find(x=>x.b.includes(id));return s?s.name:""};
-    const tile=(v,ko,sub)=>`<div class="sttile"><b>${v}</b><span>${ko}</span>${sub?`<small>${sub}</small>`:""}</div>`;
-    box.innerHTML=`<div class="stwrap"><div class="sttiles">${tile(fmt(t.devices),"학습자","기기 수")}${tile(fmt(t.returning),"다시 온 학습자","이틀 이상")}${tile(fmt(t.lessons),"묶음 열람")}${tile(t.perLearner==null?"–":t.perLearner,"1인당 묶음")}${tile(fmt(t.quizzes),"퀴즈 완료")}${tile(t.quizAvg==null?"–":t.quizAvg+"%","퀴즈 평균")}${tile(fmt(t.plays),"음성 재생")}${t.translations?tile(fmt(t.translations),"번역","문장 수"):""}</div>`+
-      (!d.tl&&d.langs&&d.langs.length?card("언어별 학습자",hbars(d.langs.slice().sort((a,b)=>b[1]-a[1]).map(r=>{const l=window.SWL&&SWL.get(r[0]);return [l?l.ko:r[0],r[1],"묶음 열람 "+fmt(r[2]),l&&l.c]})),1):"")+
-      (d.daily&&d.daily.length?card("날마다",timeChart(d.daily),1):"")+(d.monthly&&d.monthly.length>1?card("달마다",timeChart(d.monthly),1):"")+(d.daily&&d.daily.some(r=>r[3])?card("날마다 번역한 문장",vbars(d.daily.slice(-14).map(r=>[r[0].slice(5),r[3]||0]),"#2E6BC4"),1):"")+
-      (d.tl&&top.length?card("많이 본 묶음",hbars(top.slice(0,10).map(r=>[bname(r[0]),r[1],r[0]+" · "+subName(r[0])])),1):"")+
-      (d.tl&&areas.length?card("메뉴별 열람",hbars(areas.map(r=>[pname[r[0]],r[1]]))):"")+
-      (d.devices&&d.devices.length?card("기기",donut(d.devices.map(r=>[{phone:"휴대폰",tablet:"태블릿",computer:"컴퓨터"}[r[0]]||r[0],r[1]]))):"")+
-      (d.os&&d.os.length?card("운영체제",hbars(d.os)):"")+
-      (d.survey&&d.survey.n&&d.survey.v2?sv2(d,tile):"")+(d.survey&&d.survey.n&&!d.survey.v2?card("만족도 설문",`<div class="sttiles">${tile(fmt(d.survey.n),"응답")}${tile(d.survey.avg==null?"–":d.survey.avg+" ★","평균 별점")}${tile(d.survey.recPct==null?"–":d.survey.recPct+"%","추천 의향")}</div>`+vbars(["1★","2★","3★","4★","5★"].map((l,i)=>[l,(d.survey.dist||[])[i]||0]),"#C0801F")):"")+
-      (d.quizHist&&d.quizHist.some(Boolean)?card("퀴즈 점수 분포",vbars(["0–19%","20–39%","40–59%","60–79%","80–100%"].map((l,i)=>[l,d.quizHist[i]||0]),"#1E7F4F")):"")+
-      (d.hours&&d.hours.some(Boolean)?card("공부하는 시간 (한국 시간)",vbars(d.hours.map((v,i)=>[String(i),v]),"#0F8A8A"),1):"")+
-      `<p class="stnote">${d.updated?"업데이트 "+esc(d.updated):""}${d.first?" · "+esc(d.first)+"부터":""}. ${d.tl===LANG.code?esc(LANG.name)+"를 공부한 기기만 센 합계예요":"모든 언어를 합친 합계예요"}. 이름 없이 모아요. 기기 번호나 한 사람의 점수는 보여 주지 않아요. 2026-11-28부터 묶음 열람은 10초 넘게 본 묶음만 셉니다(그 전보다 적게 나와요).</p></div>`}
+    /* v1.156.0 RYU 2026-12-11: 통계를 종류별 묶음 카드로 (빛 받은 카드 머리 + 제목 + 한 줄 설명), 맨 위에 학습 시간 순위 1·2·3위와 내 등수 */
+    const sub=(h,body,wide)=>`<div class="stsub${wide?" wide":""}">${h?`<h4>${h}</h4>`:""}${body}</div>`;
+    const tiles=a=>`<div class="sttiles">${a.join("")}</div>`;
+    const rk=rankHTML(d);
+    const sv=d.survey&&d.survey.n?(d.survey.v2?sv2(d,tile):card("만족도 설문",`<div class="sttiles">${tile(fmt(d.survey.n),"응답")}${tile(d.survey.avg==null?"–":d.survey.avg+" ★","평균 별점")}${tile(d.survey.recPct==null?"–":d.survey.recPct+"%","추천 의향")}</div>`+vbars(["1★","2★","3★","4★","5★"].map((l,i)=>[l,(d.survey.dist||[])[i]||0]),"#C0801F"))):"";
+    box.innerHTML=`<div class="stwrap stg">`+rk+
+      grp("who","학습자","몇 명이 얼마나 자주 오는지",tiles([tile(fmt(t.devices),"학습자","기기 수"),tile(fmt(t.returning),"다시 온 학습자","이틀 이상"),tile(t.devices?Math.round(100*t.returning/t.devices)+"%":"–","다시 온 비율")])+
+        (!d.tl&&d.langs&&d.langs.length?sub("언어별 학습자",hbars(d.langs.slice().sort((a,b)=>b[1]-a[1]).map(r=>{const l=window.SWL&&SWL.get(r[0]);return [l?l.ko:r[0],r[1],"묶음 열람 "+fmt(r[2]),l&&l.c]})),1):"")+
+        (d.daily&&d.daily.length?sub("날마다",timeChart(d.daily),1):"")+(d.monthly&&d.monthly.length>1?sub("달마다",timeChart(d.monthly),1):"")+
+        (d.hours&&d.hours.some(Boolean)?sub("공부하는 시간 (한국 시간)",vbars(d.hours.map((v,i)=>[String(i),v]),"#0F8A8A"),1):""))+
+      grp("what","무엇을 공부하나","많이 연 묶음과 메뉴",tiles([tile(fmt(t.lessons),"묶음 열람"),tile(t.perLearner==null?"–":t.perLearner,"1인당 묶음"),tile(fmt(t.plays),"음성 재생")])+
+        (d.tl&&top.length?sub("많이 본 묶음",hbars(top.slice(0,10).map(r=>[bname(r[0]),r[1],r[0]+" · "+subName(r[0])])),1):"")+
+        (d.tl&&areas.length?sub("메뉴별 열람",hbars(areas.map(r=>[pname[r[0]],r[1]])),1):""))+
+      grp("quiz","퀴즈","확인퀴즈를 끝낸 횟수와 점수",tiles([tile(fmt(t.quizzes),"퀴즈 완료"),tile(t.quizAvg==null?"–":t.quizAvg+"%","퀴즈 평균")])+
+        (d.quizHist&&d.quizHist.some(Boolean)?sub("점수 분포",vbars(["0–19%","20–39%","40–59%","60–79%","80–100%"].map((l,i)=>[l,d.quizHist[i]||0]),"#1E7F4F"),1):""))+
+      (t.translations?grp("tr","번역","찾기·번역에서 번역한 문장",tiles([tile(fmt(t.translations),"번역","문장 수")])+(d.daily&&d.daily.some(r=>r[3])?sub("날마다 번역한 문장 (최근 14일)",vbars(d.daily.slice(-14).map(r=>[r[0].slice(5),r[3]||0]),"#2E6BC4"),1):"")):"")+
+      grp("dev","기기","어떤 기기로 공부하나",(d.devices&&d.devices.length?sub("기기 종류",donut(d.devices.map(r=>[{phone:"휴대폰",tablet:"태블릿",computer:"컴퓨터"}[r[0]]||r[0],r[1]]))):"")+(d.os&&d.os.length?sub("운영체제",hbars(d.os)):""))+
+      (sv?grp("sv","만족도 설문","학습자가 남긴 평가",sv.replace(/<section class="stcard( wide)?"><h3>([^<]*)(?:<small[^>]*>[^<]*<\/small>)?<\/h3>/g,(m,w,h)=>`<div class="stsub${w?" wide":""}"><h4>${h}</h4>`).replace(/<\/section>/g,"</div>")):"")+
+      `<p class="stnote">${d.updated?"업데이트 "+esc(d.updated):""}${d.first?" · "+esc(d.first)+"부터":""}. ${d.tl===LANG.code?esc(LANG.name)+"를 공부한 기기만 센 합계예요":"모든 언어를 합친 합계예요"}. 이름 없이 모아요. 순위는 동물 별명으로만 보여 줘요. 2026-11-28부터 묶음 열람은 10초 넘게 본 묶음만 셉니다(그 전보다 적게 나와요).</p></div>`}
+  /* v1.156.0: 학습 시간 순위 카드. 1·2·3위 + 내 등수(앞뒤 한 명). 오늘·최근 7일·전체는 옆 패널과 같은 선택(LK+"rkm")을 씀 */
+  const RKN={d:"오늘",w:"최근 7일",a:"전체"};let RKM="w";try{RKM=JSON.parse(localStorage.getItem(LK+"rkm")||'"w"')}catch(e){}if(!RKN[RKM])RKM="w";
+  const hm=s=>{s=Math.max(0,Math.round(s||0));const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return h?(m?`${h}시간 ${m}분`:`${h}시간`):`${Math.max(m,s>0?1:0)}분`};
+  function rankData(){if(window.__RANK_DEMO)return window.__RANK_DEMO;let o=null;try{o=JSON.parse(localStorage.getItem(LK+"rank")||"null")}catch(e){}return o}
+  function rankHTML(d){const R=rankData(),V=window.__STV||"A";
+    const seg=`<span class="strkseg" role="group" aria-label="순위 기간">${Object.keys(RKN).map(m=>`<button type="button" data-strk="${m}" class="${m===RKM?"on":""}" aria-pressed="${m===RKM}">${RKN[m]}</button>`).join("")}</span>`;
+    const mine=window.__MINE_DEMO||(window.SIDEP&&SIDEP.rec?(()=>{const r=SIDEP.rec();return {t:r.t,n:r.n}})():null);
+    let body;
+    if(!d.tl){body=`<p class="stnote">순위는 언어마다 따로 세요. 위에서 ${esc(LANG.name)}를 고르면 보여요.</p>`}
+    else if(!R||!R[RKM]){body=`<p class="stnote">공부 시간이 1분을 넘으면 순위에 들어가요. 수업 화면을 조금 공부한 뒤 다시 열어 보세요.</p>`}
+    else{const o=R[RKM],top=o.top||(o.rows||[]).filter(r=>r[0]<=3),near=o.rows||[],meRow=near.find(r=>r[3]);
+      const nm=r=>r[3]?"나":esc(r[1]),med=n=>`<i class="stmd m${n}">${n}</i>`;
+      const gap=(()=>{if(!meRow||o.me<=1)return "";const up=near.find(r=>r[0]===o.me-1);return up?`<span class="stgap">${o.me-1}위까지 <b>${hm(up[2]-meRow[2]+60)}</b></span>`:""})();
+      const meLine=meRow?`<div class="strkme"><span class="no"><b>${o.me}</b>위</span><span class="of">${fmt(o.n)}명 가운데</span><span class="tm">${hm(meRow[2])}</span>${gap}</div>`:"";
+      if(V==="B"){const all=[...top];near.forEach(r=>{if(!all.some(x=>x[0]===r[0]))all.push(r)});all.sort((a,b)=>a[0]-b[0]);const mx=Math.max(1,...all.map(r=>r[2]));let prev=0;
+        body=`<ol class="strkl">${all.map(r=>{const dots=r[0]>prev+1?`<li class="dots" aria-hidden="true">⋮</li>`:"";prev=r[0];return dots+`<li class="${r[3]?"me":""}"><span class="n">${r[0]<=3?med(r[0]):r[0]}</span><span class="nm">${nm(r)}</span><span class="bar"><i style="width:${(100*r[2]/mx).toFixed(1)}%"></i></span><span class="t">${hm(r[2])}</span></li>`}).join("")}</ol>`+(meRow?`<p class="strkmeb">${fmt(o.n)}명 가운데 <b>${o.me}위</b>${gap?" · "+gap:""}</p>`:"")}
+      else{const by=n=>top.find(r=>r[0]===n);
+        body=`<div class="stpod">${[2,1,3].map(n=>{const r=by(n);return r?`<div class="pd p${n}${r[3]?" me":""}">${med(n)}<span class="nm">${nm(r)}</span><span class="t">${hm(r[2])}</span><span class="st"></span></div>`:`<div class="pd p${n} empty"><span class="st"></span></div>`}).join("")}</div>`+meLine}}
+    const my=mine&&d.tl?`<div class="sttiles stmy">${tile(mine.t>=36000?Math.floor(mine.t/3600)+"시간":hm(mine.t),"내 공부 시간","전체")}${tile(fmt((window.__MINE_DEMO||{}).days??DAYS.length),"공부한 날")}${tile(fmt(mine.n),"접속 횟수")}</div>`:"";
+    return grp("rank","학습 시간 순위",`${d.tl?esc(LANG.name)+" 학습자끼리, ":""}이름 대신 동물 별명`,`<div class="strkhd">${d.tl?seg:""}</div>`+body+my)}
   /* v1.92.0 RYU 2026-12-06 (A안 알약 스위치): 위쪽 단추로 "이 언어만 / 모든 언어" 골라 보기 (Code.gs: &tl= 이 언어, 없으면 모든 언어). 고른 쪽은 기기에 저장 */
   let MODE="one";try{MODE=localStorage.getItem(CK+"-m")==="all"?"all":"one"}catch(e){}
   const ckOf=m=>m==="all"?CK+"-all":CK,cached=m=>{let o=null;try{o=JSON.parse(localStorage.getItem(ckOf(m))||"null")}catch(e){}/* v1.3.1: a copy saved before v1.2.6 holds all languages */if(o&&(m==="all"?o.tl:o.tl!==LANG.code))o=null;return o};
@@ -1323,7 +1352,7 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
     if(window.__STATS_DEMO){draw(box,window.__STATS_DEMO[m]);return}
     if(old)draw(box,old);else box.innerHTML=`<p class="empty">통계를 불러오는 중…</p>`;
     fetch(STATS_URL+"?stats=1"+(m==="one"?"&tl="+LANG.code:""),{cache:"no-store"}).then(r=>r.json()).then(d=>{if(!d||!d.totals)throw 0;if(m==="one"?d.tl!==LANG.code:d.tl)throw 0;try{localStorage.setItem(ckOf(m),JSON.stringify(d))}catch(e){}if(box.isConnected&&MODE===m){draw(box,d);sw(box)}}).catch(()=>{if(!old&&box.isConnected&&MODE===m)box.innerHTML=`<p class="empty">통계를 불러오지 못했어요. 인터넷이 연결되면 다시 열어 보세요.</p>`})}
-  function page(box){requestAnimationFrame(()=>load(box))}
+  function page(box){if(!box.dataset.rk){box.dataset.rk=1;box.addEventListener("click",e=>{const b=e.target.closest("[data-strk]");if(!b||b.dataset.strk===RKM)return;RKM=b.dataset.strk;try{localStorage.setItem(LK+"rkm",JSON.stringify(RKM))}catch(_){}load(box)})}requestAnimationFrame(()=>load(box))}
   return {page};
 })();
 
