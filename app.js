@@ -383,7 +383,9 @@ function noteMark(html,ws){if(!ws.length)return html;const parts=html.split(/(<m
 const B=DATA.B, PARTS=DATA.P;
 const SUBS={};PARTS.forEach(p=>p.subs.forEach((s,i)=>{s.part=p.id;s.code=(p.id==="PH"?HP:PARTS.indexOf(p)+1)/* 도움말 sub codes follow its bundle numbers (Swahili: 10- with 9 tabs) */+"-"+String(i+1).padStart(2,"0");SUBS[s.id]=s}));
 /* v1.98.0 RYU 2026-12-06: 묶음 번호 표시 = 소분류 안의 자리 (기초회화 재배치 뒤에도 01, 02…; 큰 화면은 소분류 번호-자리). 묶음 id는 그대로라 기록·링크·통계 유지 */
-function bNo(id,big){const s=Object.values(SUBS).find(x=>x.b.includes(id));if(!s)return big?String(id):String(id).split("-").pop();const n=String(s.b.indexOf(id)+1).padStart(2,"0");return big?s.code+"-"+n:n}
+/* v1.152.0 (RYU 2026-12-11): 종합정리 = a review bundle at the end of a 소분류 (lang.js RVW). It is an "info" bundle for the rest of the app (no words, no audio, skipped by lists that skip info pages); render() draws it with renderReview(). */
+if(typeof RVW!=="undefined")for(const sid in RVW){const s=SUBS[sid];if(!s||!s.b.length)continue;const id=s.b[0].replace(/-\d+$/,"-R");if(B[id])continue;B[id]={t:s.name+" 종합정리",h:RVW[sid],i:"",w:[],tp:[],pr:[],dl:[],qz:[],info:" ",rv:sid};s.b.push(id);if(typeof BLAB!=="undefined")BLAB[id]=[B[id].t,RVW[sid]]}
+function bNo(id,big){if(B[id]&&B[id].rv){const r=SUBS[B[id].rv];return r.code}const s=Object.values(SUBS).find(x=>x.b.includes(id));if(!s)return big?String(id):String(id).split("-").pop();const n=String(s.b.indexOf(id)+1).padStart(2,"0");return big?s.code+"-"+n:n}
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const MIG=typeof LMIGRATE==="function"?LMIGRATE(store):null;/* language pack: old renumbering moves (lang/lo/lang.js) */let known=MIG?MIG.known:store.get(LK+"known",{});const saved=MIG?MIG.saved:store.get(LK+"sel",{});
 let S={part:saved.part||"P5",sub:saved.sub||"P5-K",mode:saved.mode||"dlg",bun:saved.bun||{},lastSub:saved.lastSub||{},flipped:{},quiz:null,qkind:"auto",reveal:{},q:""};
@@ -399,7 +401,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const kk=(bid,lo)=>bid+"::"+lo;
 /* v3.02 RYU: 학습 기록 = 묶음 완료(lao-done), 틀린 단어(lao-wrong), 별표 단어(lao-star) */let DONE=store.get(LK+"done",{}),WRONG=store.get(LK+"wrong",{}),STAR=store.get(LK+"star",{});
-const revKeys=()=>[...new Set([...Object.keys(WRONG),...Object.keys(STAR)])].filter(k=>{const i=k.indexOf("::");const b=B[k.slice(0,i)];return b&&b.w.some(w=>w[0]===k.slice(i+2))});
+/* v1.152.0 RYU 2026-12-11: ★ = 아는 낱말 (종합정리, 단어카드, 복습퀴즈 the same) → the review list = wrong words that are not ★ */const revKeys=()=>Object.keys(WRONG).filter(k=>!STAR[k]).filter(k=>{const i=k.indexOf("::");const b=B[k.slice(0,i)];return b&&b.w.some(w=>w[0]===k.slice(i+2))});
 const shuffle=arr=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const uniq=a=>[...new Set(a)];
 const subWords=s=>s.b.flatMap(bid=>B[bid].w.map(w=>({bid,w})));
@@ -737,7 +739,7 @@ function renderCards(){
   return `${ids.some(id=>TONE_IDS.has(id))?toneLegend():""}${ids.map(id=>`${ids.length>1?bhead(id,false):""}<div class="cardsw"><div class="cards">${B[id].w.map((w,wi)=>{const [lo,hint,rd,ko,ex]=w,key=kk(id,lo),f=S.flipped[key],k=known[key];
     return `<div class="card${f?" flipped":""}${k?" known":""}" id="cd-${id}-${wi}">
       <button class="face" data-flip="${esc(key)}" aria-label="${esc(lo)} 카드 뒤집기"><span class="fr"${f?' aria-hidden="true"':""}><span class="big${TONE_IDS.has(id)?" tn":""}">${TONE_IDS.has(id)?toneHtml(lo):esc(lo)}</span>${LANG.frontRd?`<span class="rd frd">${esc(rd)}</span>`:""}${cardHint(hint)}</span><span class="bk"${f?"":' aria-hidden="true"'}><span class="rd">${esc(rd)}</span><span class="ko">${esc(ko)}</span>${ex[0]?`<span class="ex"><span class="lo">${hl(ex[0][0],lo)}</span><br>${esc(ex[0][2])}</span>`:""}</span></button>
-      <div class="card-foot">${spkBtn(lo,rd,lo+" 발음 듣기")}<button class="star${STAR[key]?" on":""}" data-star="${esc(key)}" aria-pressed="${!!STAR[key]}" aria-label="별표">${STAR[key]?"★":"☆"}</button></div>${(!LANG.swatchB||LANG.swatchB.includes(id))&&SWATCH[lo]?`<span class="swatch" style="background:${SWATCH[lo]}" aria-hidden="true"></span>`:""}</div>`}).join("")}</div></div>`).join("")}`;
+      <div class="card-foot">${spkBtn(lo,rd,lo+" 발음 듣기")}<button class="star${STAR[key]?" on":""}" data-star="${esc(key)}" aria-pressed="${!!STAR[key]}" aria-label="알게 된 낱말 (★)">${STAR[key]?"★":"☆"}</button></div>${(!LANG.swatchB||LANG.swatchB.includes(id))&&SWATCH[lo]?`<span class="swatch" style="background:${SWATCH[lo]}" aria-hidden="true"></span>`:""}</div>`}).join("")}</div></div>`).join("")}`;
 }
 /* v1.6.0 RYU 2026-11-30: word-study card lines (card=1): speaker first, sentence block .lm, word notes as chips (.nt.chips) */
 /* v1.6.1 RYU 2026-11-30: topic chip drops the parts the meaning already says (기온, 온도 | 기온 · 온도 → no chip; 햇볕 | 햇볕 · 해 → 해) */
@@ -803,7 +805,7 @@ function makeQuiz(rev){
   return {qs:qs.filter(Boolean),i:0,score:0,picked:null,rev:!!rev};
 }
 function renderAutoQuiz(){
-  if(S.qkind==="rev"&&!revKeys().length)return `<p class="empty">아직 복습할 단어가 없어요. 4지선다 퀴즈에서 틀린 단어와, 단어카드에서 ☆를 누른 단어가 여기에 모여요.</p>`;
+  if(S.qkind==="rev"&&!revKeys().length)return `<p class="empty">아직 복습할 단어가 없어요. 4지선다 퀴즈에서 틀린 단어가 여기에 모여요. ★(알게 된 낱말)를 한 단어는 빠져요.</p>`;
   const Q=S.quiz&&!!S.quiz.rev===(S.qkind==="rev")?S.quiz:(S.quiz=makeQuiz(S.qkind==="rev"));
   if(!Q.qs.length)return `<p class="empty">문제를 만들 단어가 부족해요.</p>`;
   if(Q.i>=Q.qs.length){const r=Q.score/Q.qs.length;
@@ -814,7 +816,7 @@ function renderAutoQuiz(){
    <div class="q-top q-under"><span>${q.type} · ${Q.i+1} / ${Q.qs.length} · 맞힌 개수 ${Q.score}</span></div>
    ${q.type==="뜻 고르기"||done?`<div class="row q-spk">${spkBtn(q.say,q.rd,"듣기")}</div>`:""}
    <div class="opts">${q.opts.map((o,j)=>{let c="";if(done){if(o===q.answer)c=" right";else if(j===Q.picked)c=" wrong"}return `<button class="opt${q.lo?" lo":""}${c}" data-opt="${j}" ${done?"disabled":""}>${esc(o)}</button>`}).join("")}</div>
-   ${done&&ok&&Q.rev&&q.key?`<div class="rvkeep"><span class="rvok">정답이에요!</span><div class="rvseg" role="group" aria-label="복습 목록"><button type="button" data-rvrm="1" class="${Q.rm?"on":""}" aria-pressed="${!!Q.rm}">목록에서 빼기</button><button type="button" data-rvrm="0" class="${Q.rm?"":"on"}" aria-pressed="${!Q.rm}">목록에 남기기</button></div></div>`:""}
+   ${done&&ok&&Q.rev&&q.key?`<div class="rvkeep"><span class="rvok">정답이에요!</span><div class="rvseg" role="group" aria-label="복습 목록"><button type="button" data-rvrm="1" class="${Q.rm?"on":""}" aria-pressed="${!!Q.rm}">★ 알게 됐어요</button><button type="button" data-rvrm="0" class="${Q.rm?"":"on"}" aria-pressed="${!Q.rm}">목록에 남기기</button></div></div>`:""}
    <p class="feedback ${done?(ok?"ok":"no"):""}${done&&ok&&Q.rev&&q.key?" rvhide":""}">${done?(ok?"정답이에요!":`정답은 '${esc(q.answer)}'입니다.`):""}${done&&q.listen?` <span class="sub-ko">(독음: ${esc(q.rd)})</span>`:""}</p>
    ${done?`<div class="row"><button class="primary" id="next">${Q.i+1<Q.qs.length?"다음 문제":"결과 보기"}</button></div>`:""}</div>`;
 }
@@ -858,10 +860,43 @@ function renderSearch(){
   const hs=sh.length?`<h3 class="s-h">문장</h3><div class="results sents">${sh.map(([id,lo,rd,ko])=>{const s=subOf(id);return s?`<button class="hit" data-g="${s.part}" data-goto="${id}"><span class="w">${esc(lo)}</span><span class="m">${esc(rd||"")} · ${esc(ko||"")}</span><span class="where">${id} · ${esc(s.name)}</span></button>`:""}).join("")}</div>`:"";
   $("#view").innerHTML=hits.length||sh.length?(hits.length?`<h3 class="s-h">단어</h3>`:"")+hw+hs:`<p class="empty">찾는 단어나 문장이 없어요. 한국어 뜻이나 독음으로도 검색해 보세요.</p>`;
 }
+/* v1.152.0 (RYU 2026-12-11) 종합정리: every word of the 소분류 once, split 하/중/상 (thirds of a score: 50% how rarely the word appears in the pack's example sentences,
+   30% its length in syllables (독음), 20% how late its bundle comes). Table: 번호 · 낱말(독음) · 뜻 · 관련 낱말 (lang.js RVREL, meaning only) · 핵심 문장 (shortest example with the word, meaning only, 🔊) · ★ 별표 (단어카드와 같은 기록). RYU: 별표 하나만, ★ = 아는 낱말, 스위치 = 아는 낱말 숨기기.
+   Level pill + 아는 낱말 숨기기 sit in the controls row (where 문장·단어·퀴즈 are); phone rows fold to one line and open on tap. */
+let RVST=store.get(LK+"rv",{lv:"하",hide:0}),RVK=store.get(LK+"rvk",{}),RVS=null;const RVC={},RVOPEN=new Set(),RVLV={"하":"쉬움","중":"보통","상":"어려움"};
+function rvRows(sid){if(RVC[sid])return RVC[sid];const s=SUBS[sid],seen=new Set(),rows=[];
+  if(!RVS)RVS=Object.values(B).flatMap(b=>b.info?[]:b.w.flatMap(w=>(w[4]||[]).map(e=>e[0])));
+  const bl=s.b.filter(x=>!B[x].info);bl.forEach((bid,bi)=>B[bid].w.forEach(w=>{const lo=w[0];if(!lo)return;if(seen.has(lo)){const o=rows.find(r=>r.lo===lo);if(o&&!o.bids.includes(bid))o.bids.push(bid);return}seen.add(lo);let f=0;for(const t of RVS)if(t.includes(lo))f++;
+    const ex=(w[4]||[]).filter(e=>e[0].includes(lo)),k=(ex.length?ex:(w[4]||[])).slice().sort((a,c)=>a[0].length-c[0].length)[0]||["","",""];
+    rows.push({lo,bid,bids:[bid],rd:w[2]||"",ko:String(w[3]||"").replace(/;\s*/g,", "),f,syl:(w[2]||"").replace(/[^가-힣]/g,"").length,pos:bi,s:k[0],srd:k[1],sk:k[2],rl:(typeof RVREL!=="undefined"&&RVREL[lo])||[]})}));
+  const pr=(k,inv)=>{const v=rows.map(r=>r[k]).sort((a,c)=>a-c);rows.forEach(r=>{const i=v.indexOf(r[k]),j=v.lastIndexOf(r[k]),p=v.length>1?((i+j)/2)/(v.length-1):0;r[k+"P"]=inv?1-p:p})};
+  pr("f",1);pr("syl");pr("pos");rows.forEach(r=>r.sc=.5*r.fP+.3*r.sylP+.2*r.posP);rows.sort((a,c)=>a.sc-c.sc);const N=rows.length;rows.forEach((r,i)=>r.lv=i<N/3?"하":i<2*N/3?"중":"상");return RVC[sid]=rows}
+function rvOff(){{const o=document.getElementById("rvsum");if(o)o.remove()}const c=document.getElementById("controls");if(!c)return;c.classList.remove("rvon");c.querySelectorAll(".rvseg,.rvctl").forEach(x=>x.remove())}
+function renderReview(ib){const sid=ib.rv,rows=rvRows(sid),c=$("#controls"),lv=(RVST.lv in RVLV||RVST.lv==="전체")?RVST.lv:"하",nb=SUBS[sid].b.filter(x=>!B[x].info).length;
+  ib.i=`이 분류 ${nb}묶음에서 배운 낱말 ${rows.length}개를 난이도별로 다시 봐요. 공부하다 알게 된 낱말에 ★ 하면 숨기고, 아직 모르는 낱말만 볼 수 있어요.`;const st=r=>r.bids.some(b=>STAR[kk(b,r.lo)]);
+  c.hidden=false;renderBand();$("#bact").innerHTML="";c.classList.add("rvon");{const kb=document.getElementById("kbinfo");if(kb)kb.style.setProperty("display","none","important")}
+  const cnt=l=>l==="전체"?rows.length:rows.filter(r=>r.lv===l).length,kn=l=>rows.filter(r=>(l==="전체"||r.lv===l)&&st(r)).length,L4=["하","중","상","전체"];
+  const sum=`<div class="rvsum">${L4.map(l=>{const n=cnt(l),k=kn(l);return `<div class="st"><span class="lb">${l}${l==="전체"?"":`<em> · ${RVLV[l]}</em>`}</span><b>${n}<small> 낱말</small></b><span class="kn"><em>아는 낱말 </em>★ ${k}</span><i style="--p:${n?Math.round(k/n*100):0}%"></i></div>`}).join("")}</div>`;
+  {const o=document.getElementById("rvsum");if(o)o.remove();c.insertAdjacentHTML("beforebegin",sum.replace('<div class="rvsum">','<div class="rvsum" id="rvsum">'))}
+  const sg=c.querySelector(".seg");if(sg)sg.insertAdjacentHTML("afterend",`<div class="seg rvseg" role="group" aria-label="난이도">${L4.map(l=>`<button type="button" data-rvlv="${l}" aria-pressed="${l===lv}"><span class="sl">${l}</span><span class="ll">${l==="전체"?"전체":l+" · "+RVLV[l]}</span></button>`).join("")}</div>`);
+  c.insertAdjacentHTML("beforeend",`<button type="button" class="rvctl" data-rvhide="1" aria-pressed="${!!RVST.hide}"><span class="sw" aria-hidden="true"></span>아는 낱말 숨기기</button>`);
+  let list=lv==="전체"?rows:rows.filter(r=>r.lv===lv);if(RVST.hide)list=list.filter(r=>!st(r));
+  const SP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path></svg>';
+  const CK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const hl=(t,w)=>esc(t).split(esc(w)).join("<mark>"+esc(w)+"</mark>"),ll=`lang="${LANG.code}"`;
+  const row=(r,i)=>`<div class="rr${st(r)?" known":""}${RVOPEN.has(r.lo)?" open":""}" data-rvw="${esc(r.lo)}"><span class="no">${i+1}</span>
+<span class="wd"><button type="button" class="w" ${ll} data-say="${esc(r.lo)}" data-rd="${esc(r.rd)}" aria-label="${esc(r.lo)} 듣기">${esc(r.lo)}</button><span class="rd">${esc(r.rd)}</span><span class="mm">${esc(r.ko)}</span></span>
+<span class="m">${esc(r.ko)}</span><span class="rl">${r.rl.map(x=>`<span class="ri"><s>${esc(x[0])}</s><span class="l" ${ll}>${esc(x[1])}</span><span class="k">${esc(x[2])}</span></span>`).join("")}</span>
+<span class="s rvs" id="rvs-${i}"><button type="button" class="speak rvsp" data-say="${esc(r.s)}" data-rd="${esc(r.srd||"")}" aria-label="문장 듣기">${SP}</button><span class="sx"><span class="sl" ${ll}>${hl(r.s,r.lo)}</span><span class="sk">${esc(r.sk)}</span></span></span>
+<span class="cv" aria-hidden="true">▾</span><span class="sr">${(on=>`<button type="button" class="star rvstar${on?" on":""}" data-star="${esc(r.bids.map(b=>kk(b,r.lo)).join("\n"))}" aria-pressed="${on}" aria-label="별표">${on?"★":"☆"}</button>`)(st(r))}</span></div>`;
+  $("#view").innerHTML=`<section class="rvw"><div class="rvhead"><div class="rr rh"><span class="no">번호</span><span>낱말</span><span>뜻</span><span>관련 낱말</span><span>핵심 문장</span><span class="sr">아는 낱말</span><span class="phh">낱말 · 뜻</span></div></div>
+<div class="rvbody">${list.map(row).join("")||`<p class="rvnone">${RVST.hide?"이 난이도의 낱말은 모두 ★ 아는 낱말이에요.":"낱말이 없어요."}</p>`}
+<div class="rvleg"><span><s>↔</s>반대말</span><span><s>≈</s>비슷한 말</span><span><s>+</s>짝말·함께 쓰는 말</span><span><s>≠</s>헷갈리는 말</span><span>관련 낱말은 중요한 것부터</span><span>★ = 알게 된 낱말 (단어카드 별표와 같아요)</span></div></div></section>`+nextRow(curBun());
+}
 function render(){
   renderTop();if(APK)try{APK.warm(curBun())}catch(e){}showSel($("#groups"),'[aria-pressed="true"]');showSel($("#subs"),'[aria-selected="true"]');
   if(S.q.trim()){renderSearch();return}
-  /* v2.63 라오스 탭: info page, no controls */if(typeof LAOINFO!=="undefined"&&!BLAB["9-01-01"])Object.assign(BLAB,LAOINFO.blab);if(typeof HELPINFO!=="undefined"&&!BLAB["10-01-01"])Object.assign(BLAB,HELPINFO.blab);{const ib=B[curBun()];if(ib&&ib.info){$("#controls").hidden=true;renderBand();$("#view").innerHTML=`<article class="info">${ib.info}</article>`+nextRow(curBun());snapLater();return}}
+  /* v2.63 라오스 탭: info page, no controls */if(typeof LAOINFO!=="undefined"&&!BLAB["9-01-01"])Object.assign(BLAB,LAOINFO.blab);if(typeof HELPINFO!=="undefined"&&!BLAB["10-01-01"])Object.assign(BLAB,HELPINFO.blab);rvOff();{const ib=B[curBun()];if(ib&&ib.rv){renderReview(ib);snapLater();return}if(ib&&ib.info){$("#controls").hidden=true;renderBand();$("#view").innerHTML=`<article class="info">${ib.info}</article>`+nextRow(curBun());snapLater();return}}
   $("#controls").hidden=false;renderBand();
   /* RYU 2026-11-29: no key line on the quiz tab (its keys are for playback), like JeyCampus */{const kb=document.getElementById("kbinfo");if(kb)kb.style.display=S.mode==="quiz"?"none":""}
   NXSEEN=new Set();$("#view").innerHTML=(S.mode==="cards"?renderCards():S.mode==="dlg"?renderDlg():renderQuiz())+(S.mode!=="dlg"?nextRow(S.bun[S.sub]||(SUBS[S.sub]||{b:[]}).b[0]):"");if(S.mode==="cards")fitBig();else if(S.mode==="dlg"){fitNotes();placeTones()}
@@ -911,6 +946,10 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   /* v1.3.7 RYU (2026-11-30): Enter (this line without end) removed; the 반복 ∞ setting does it now */
   if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();/* v1.112.0 RYU 2026-12-08: a line tapped during 묶음/연속 (hold): ← → move the hold to the line before / after; 묶음/연속 stays alive */if(P.hold!=null){const q=P.queue,c=q[P.hold]||{},g=c.gi+(e.key==="ArrowRight"?1:-1),j=q.findIndex(x=>x&&!x.rv&&!x.ko&&x.gi===g);if(j>=0){holdAt(j);const el=q[j].id&&document.getElementById(q[j].id);if(el)ctrSoon(el)}return}/* v4.22 RYU: while one sentence repeats, ← → go to the sentence before / after and repeat that one */if(P.single){const q0=P.queue&&P.queue[0],cur=q0&&q0.id&&document.getElementById(q0.id);if(!cur)return;/* v1.63.0 RYU 2026-12-04: words (.entry-head) are steps too: word → its example sentences → next word; a word plays alone (not 단어 반복) */const hs=[...document.querySelectorAll(".line[id],.card[id],.entry-head[id]")].filter(x=>x.offsetParent!==null&&x.querySelector("[data-say]")),i=hs.indexOf(cur),nx=hs[i+(e.key==="ArrowRight"?1:-1)];if(i>=0&&nx){if(nx.classList.contains("entry-head")){const b=nx.querySelector("[data-say]");play([{text:b.dataset.say,rd:b.dataset.rd,id:nx.id,head:1}],true)}else nx.querySelector("[data-say]").click()}return}const tok=P.token;try{aud().pause()}catch(_){}P.k=0;P.rel=0;{const q=P.queue,c=q[Math.min(P.i,q.length-1)]||{},R=e.key==="ArrowRight";let j=-1;if(c.gi!=null&&!c.rv){const g=c.gi+(R?1:-1);j=q.findIndex(x=>x&&!x.rv&&x.gi===g);if(j<0&&R){j=q.findIndex((x,ix)=>ix>P.i&&x&&x.gi!==c.gi);if(j<0)j=q.length}if(j<0&&!R)j=q.findIndex(x=>x&&x.gi===c.gi)}if(j<0)j=R?P.i+1:Math.max(0,P.i-1);P.i=j}if(P.paused)setPaused(false);P.ctr=1;nextPlay(tok)}});
 document.addEventListener("click",e=>{
+  /* v1.152.0 종합정리: level pill, 아는 낱말 숨기기, ★ (= 단어카드 별표, same STAR key), sentence tap = its 🔊 (repeat count), phone row fold */
+  {const sx=e.target.closest(".rvw .rvstar");if(sx){const ks=sx.dataset.star.split("\n"),on=ks.some(k=>STAR[k]);ks.forEach(k=>{if(on)delete STAR[k];else STAR[k]=1});store.set(LK+"star",STAR);render();return}}
+  {const t=e.target.closest("[data-rvlv],[data-rvhide],[data-rvk]");if(t){if(P.active)stopPlay();if(t.dataset.rvlv){RVST.lv=t.dataset.rvlv;store.set(LK+"rv",RVST)}else if(t.dataset.rvhide){RVST.hide=RVST.hide?0:1;store.set(LK+"rv",RVST)}else{const w=t.dataset.rvk;if(RVK[w])delete RVK[w];else RVK[w]=1;store.set(LK+"rvk",RVK)}render();return}
+   if(!e.target.closest("button,a")){const rs=e.target.closest(".rvw .rvs");if(rs){const b=rs.querySelector("[data-say]");if(b)b.click();return}const rr=e.target.closest(".rvw .rr:not(.rh)");if(rr&&matchMedia("(max-width:600px)").matches){const w=rr.dataset.rvw;if(RVOPEN.has(w))RVOPEN.delete(w);else RVOPEN.add(w);rr.classList.toggle("open");return}}}
   {const hx=e.target.closest(".dlg.h-lo .line .t1,.dlg.h-rd .line .t2,.dlg.h-ko .line .ko");if(hx){hx.classList.toggle("show");return}}
   /* v1.104.1 RYU: a 확인 문제 row is one block — a click anywhere on it shows/hides its answer */{const qa=!e.target.closest("button,a")&&e.target.closest(".bundle>.qzb>.qa");if(qa){const b=qa.querySelector("[data-reveal]");if(b){b.click();return}}}
   if(document.documentElement.classList.contains("audwait")&&e.target.closest(".speak,.line,.card .face,[data-playbundle],[data-sayall],[data-playsec]")){e.preventDefault();return}
@@ -943,11 +982,11 @@ document.addEventListener("click",e=>{
   if(t.dataset.reveal){S.reveal[t.dataset.reveal]=!S.reveal[t.dataset.reveal];render();return}
   /* v4.34 RYU: tapping a word card plays it like JeyCampus (Lao → Korean meaning with the card turning → Lao, again until tapped again); during bundle play it repeats that card */if(t.dataset.flip!==undefined&&hasTTS){const sb=t.closest(".card")&&t.closest(".card").querySelector(".card-foot [data-say]");if(sb){sb.click();return}}
   if(t.dataset.flip!==undefined){const k=t.dataset.flip;S.flipped[k]=!S.flipped[k];render();document.querySelector(`[data-flip="${CSS.escape(k)}"]`)?.focus();return}
-  if(t.dataset.opt!==undefined&&S.quiz){const Q=S.quiz;if(Q.picked!==null)return;Q.picked=+t.dataset.opt;const q=Q.qs[Q.i];if(q.opts[Q.picked]===q.answer){Q.score++;if(Q.rev&&q.key)Q.rm=!!WRONG[q.key]&&!STAR[q.key]}render();return}
+  if(t.dataset.opt!==undefined&&S.quiz){const Q=S.quiz;if(Q.picked!==null)return;Q.picked=+t.dataset.opt;const q=Q.qs[Q.i];if(q.opts[Q.picked]===q.answer){Q.score++;if(Q.rev&&q.key)Q.rm=true}render();return}
   /* v3.02 RYU: 별표 */  if(t.dataset.star){const k=t.dataset.star;if(STAR[k])delete STAR[k];else STAR[k]=1;store.set(LK+"star",STAR);t.classList.toggle("on",!!STAR[k]);t.textContent=STAR[k]?"★":"☆";t.setAttribute("aria-pressed",!!STAR[k]);return}
   /* v1.1.0 (RYU 2026-11-29, as JeyCampus v1.36): after a right answer in the review the learner chooses to take the word off the list or keep it; preselected = remove a wrong word, keep a ☆ word (as before); applied on Next */
   if(t.dataset.rvrm!==undefined&&S.quiz){S.quiz.rm=t.dataset.rvrm==="1";render();return}
-  if(t.id==="next"){/* v2.92 RYU: stop the sound when the question changes */if(P.active)stopPlay();{const Q=S.quiz,q=Q.qs[Q.i];if(Q.rev&&q&&q.key&&Q.picked!==null&&q.opts[Q.picked]===q.answer&&Q.rm){delete WRONG[q.key];delete STAR[q.key];store.set(LK+"wrong",WRONG);store.set(LK+"star",STAR)}S.quiz.rm=false}S.quiz.i++;S.quiz.picked=null;render();return}
+  if(t.id==="next"){/* v2.92 RYU: stop the sound when the question changes */if(P.active)stopPlay();{const Q=S.quiz,q=Q.qs[Q.i];if(Q.rev&&q&&q.key&&Q.picked!==null&&q.opts[Q.picked]===q.answer&&Q.rm){delete WRONG[q.key];STAR[q.key]=1;store.set(LK+"wrong",WRONG);store.set(LK+"star",STAR)}S.quiz.rm=false}S.quiz.i++;S.quiz.picked=null;render();return}
   if(t.id==="retry"){if(P.active)stopPlay();S.quiz=null;render();return}
 });
 document.addEventListener("change",e=>{
@@ -1409,16 +1448,16 @@ const _renderAutoQuiz=renderAutoQuiz;renderAutoQuiz=function(){const Q=S.quiz;
   if(!Q.logged){Q.logged=1;TD=MINE.quiz(TD,t=>({d:t,s:{},q:0}));store.set(LK+"td",TD);/* 오늘 퀴즈 수 = 끝낸 퀴즈 모두, 복습도 (JeyCampus 방식, RYU 2026-11-28 v4.50) */if(!Q.rev&&!Q.again)ST.log("quiz",curBun(),R,N);setTimeout(drawMine,0)}
   const C=2*Math.PI*52,msg=pct===100?"완벽해요!":pct>=80?"잘했어요!":pct>=50?"좋아요, 조금만 더!":"다시 해 봐요.";
   const wq=q=>{const i=(q.key||"").indexOf("::"),bid=i>0?q.key.slice(0,i):"",w=bid&&B[bid]?B[bid].w.find(w=>w[0]===q.key.slice(i+2)):null;return w?[w[0],w[2],w[3]]:[q.answer,"",""]};
-  return `${Q.rev?`<p class="qrev">오답·별표 복습 · 남은 단어 ${revKeys().length}개</p>`:""}<div class="qend"><div class="qringw"><svg viewBox="0 0 120 120" class="qring"><circle cx="60" cy="60" r="52" class="qr0"/><circle cx="60" cy="60" r="52" class="qr1${pct>=80?" hi":pct<50?" lo":""}" stroke-dasharray="${C*pct/100} ${C}" transform="rotate(-90 60 60)"/></svg><div class="qrt"><b>${pct}%</b><span>${R} / ${N}</span></div></div><p class="qmsg">${msg}</p>${ele(pct>=80?"happy":pct>=50?"think":"try","qele")}</div>`+
+  return `${Q.rev?`<p class="qrev">오답 복습 · 남은 단어 ${revKeys().length}개</p>`:""}<div class="qend"><div class="qringw"><svg viewBox="0 0 120 120" class="qring"><circle cx="60" cy="60" r="52" class="qr0"/><circle cx="60" cy="60" r="52" class="qr1${pct>=80?" hi":pct<50?" lo":""}" stroke-dasharray="${C*pct/100} ${C}" transform="rotate(-90 60 60)"/></svg><div class="qrt"><b>${pct}%</b><span>${R} / ${N}</span></div></div><p class="qmsg">${msg}</p>${ele(pct>=80?"happy":pct>=50?"think":"try","qele")}</div>`+
    (wrong.length?`<div class="qwrong"><h3>다시 볼 단어</h3>${wrong.map(q=>{const w=wq(q);return `<div class="qw"><span class="lo">${esc(w[0])}</span><span class="r">${esc(w[1])}</span><b>${esc(w[2])}</b></div>`}).join("")}</div>`:"")+
    `<div class="row qbtns"><button class="primary" id="retry" type="button">새 문제 풀기</button></div>`};/* v1.17.1 RYU 2026-12-01: 틀린 것만 다시 removed */
 /* 오답 노트: 복습 탭 위에 단어 목록 (틀린 단어 + ☆), 하나씩 지울 수 있음 */
 const _renderQuiz=renderQuiz;renderQuiz=function(){const html=_renderQuiz();if(S.qkind!=="rev")return html;const ks=revKeys();if(!ks.length)return html;
-  const rows=ks.map(k=>{const i=k.indexOf("::"),bid=k.slice(0,i),w=B[bid].w.find(w=>w[0]===k.slice(i+2));return `<li><span class="lo">${esc(w[0])}</span><span class="r">${esc(w[2])}</span><span class="m">${esc(w[3])}</span><span class="src">${WRONG[k]?"틀림":""}${WRONG[k]&&STAR[k]?" · ":""}${STAR[k]?"★":""}</span><button type="button" class="wbgo" data-goto="${bid}" title="${esc(bname(bid))}">${bid}</button><button type="button" class="wbdel" data-wbdel="${esc(k)}" aria-label="목록에서 빼기">✕</button></li>`}).join("");
-  const nb=`<details class="wbook"${S.wbOpen?" open":""}><summary>오답 노트 · ${ks.length}단어</summary><ul>${rows}</ul><p class="wbhint">퀴즈에서 틀린 단어와 단어카드에서 ☆를 누른 단어예요. 복습 퀴즈에서 맞히면 목록에서 뺄지 남길지 고를 수 있어요.</p></details>`;
+  const rows=ks.map(k=>{const i=k.indexOf("::"),bid=k.slice(0,i),w=B[bid].w.find(w=>w[0]===k.slice(i+2));return `<li><span class="lo">${esc(w[0])}</span><span class="r">${esc(w[2])}</span><span class="m">${esc(w[3])}</span><span class="src">틀림</span><button type="button" class="wbgo" data-goto="${bid}" title="${esc(bname(bid))}">${bid}</button><button type="button" class="wbdel" data-wbdel="${esc(k)}" aria-label="목록에서 빼기">✕</button></li>`}).join("");
+  const nb=`<details class="wbook"${S.wbOpen?" open":""}><summary>오답 노트 · ${ks.length}단어</summary><ul>${rows}</ul><p class="wbhint">퀴즈에서 틀린 단어예요. 복습 퀴즈에서 맞히면 ★(알게 된 낱말)로 빼거나 목록에 남길 수 있어요. 단어카드나 종합정리에서 ★ 한 단어도 빠져요.</p></details>`;
   const j=html.indexOf('<div class="quiz');return j<0?nb+html:html.slice(0,j)+nb+html.slice(j)};
 document.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("wbook"))S.wbOpen=e.target.open},true);
-document.addEventListener("click",e=>{const t=e.target.closest("[data-wbdel]");if(!t)return;e.stopPropagation();const k=t.dataset.wbdel;delete WRONG[k];delete STAR[k];store.set(LK+"wrong",WRONG);store.set(LK+"star",STAR);S.quiz=null;render()},true);
+document.addEventListener("click",e=>{const t=e.target.closest("[data-wbdel]");if(!t)return;e.stopPropagation();const k=t.dataset.wbdel;delete WRONG[k];store.set(LK+"wrong",WRONG);S.quiz=null;render()},true);
 /* v1.11.0 RYU 2026-11-30: 확인퀴즈 redesign — head row (type pill + progress bar + n/N + ✓ score), question card (tint + left bar + ask pill),
    numbered choices with ✓/✕, feedback panel (word box + example + 다음 문제), PC card left | choices right; 받아쓰기 and 결과 match.
    v1.3.3 speaker rule kept: 뜻 고르기 from the start, other types after the answer. */
@@ -1444,7 +1483,7 @@ renderAutoQuiz=function(){const html=prev();const Q=S.quiz;if(!Q||!Q.qs||!Q.qs.l
  const opts=`<div class="opts qz-opts">${q.opts.map((o,j)=>{let c="";if(done){if(o===q.answer)c=" right";else if(j===Q.picked)c=" wrong";else c=" dim"}return `<button class="opt${q.lo?" lo":""}${c}" data-opt="${j}" ${done?"disabled":""}><span class="on">${j+1}</span><span class="ot">${esc(o)}</span>${c===" right"?`<span class="oi">${OK}</span>`:c===" wrong"?`<span class="oi">${NO}</span>`:""}</button>`}).join("")}</div>`;
  let fb="";
  if(done){const ex=w&&w[4]&&w[4][0],sent=k==="blank"?[q.say,q.rd,(q.html.match(/<span class="sub-ko">(.*?)<\/span>/)||[])[1]||""]:ex?[ex[0],ex[1],ex[2]]:null;
-  const rv=ok&&Q.rev&&q.key?`<div class="rvseg" role="group" aria-label="복습 목록"><button type="button" data-rvrm="1" class="${Q.rm?"on":""}">목록에서 빼기</button><button type="button" data-rvrm="0" class="${Q.rm?"":"on"}">목록에 남기기</button></div>`:"";
+  const rv=ok&&Q.rev&&q.key?`<div class="rvseg" role="group" aria-label="복습 목록"><button type="button" data-rvrm="1" class="${Q.rm?"on":""}">★ 알게 됐어요</button><button type="button" data-rvrm="0" class="${Q.rm?"":"on"}">목록에 남기기</button></div>`:"";
   fb=`<div class="qz-fb ${ok?"ok":"no"}" role="status"><div class="qz-st"><span class="qz-ic">${ok?OK:NO}</span><b>${ok?"정답이에요!":"아쉬워요, 정답은"}</b>${ok||w?"":`<span class="qz-ans">정답 <b class="${q.lo?"lo":""}">${esc(q.answer)}</b></span>`}</div>
    ${w?`<div class="qz-wd">${spkBtn(w[0],w[2],"단어 듣기")}<span class="lo">${esc(w[0])}</span><span class="r">${esc(w[2])}</span><span class="m">${esc(w[3])}</span></div>`:""}
    ${sent&&k!=="blank"?`<div class="qz-ex"><span class="qz-pill">예문</span><span class="lo">${hl(sent[0],w?w[0]:"")}</span><span class="ko">${esc(sent[2])}</span></div>`:""}
