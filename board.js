@@ -81,7 +81,22 @@ html.lc #swboard.dk{--ac:color-mix(in srgb,var(--lc) 50%,#fff);--acs:color-mix(i
 #swboard.dk .xbh{background:var(--card)}
 #swboard .xbh h2{color:var(--tx)}#swboard .xbh p{color:var(--mm);opacity:1}
 #swboard .xbi{background:var(--acs);color:var(--ac)}
-#swboard.dk .xchips button.on,#swboard.dk .xpri{color:#0E161F}`;
+#swboard.dk .xchips button.on,#swboard.dk .xpri{color:#0E161F}
+/* v1.155.3 RYU 2026-12-11 ("이것도 빛처리 필요"): the board gets the body light (world-lit): head = lit card head (no left colour bar),
+   post cards + popups lit from above (--lit) with the soft card shade, chosen filter chip and 글쓰기 = chosen colour (--selg) + --litf, white text;
+   dark = the body's navy (--D-*) on a language's screens */
+html.lc #swboard.dk{--bg:var(--D-bg);--card:var(--D-sheet);--ln:var(--D-line);--acs:var(--D-tint)}
+#swboard .xbh{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.15) 40%,rgba(255,255,255,0) 70%),linear-gradient(180deg,transparent 35%,color-mix(in srgb,var(--ac) 9%,transparent)),var(--card);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 color-mix(in srgb,var(--ac) 16%,transparent)}
+#swboard.dk .xbh{background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.03) 40%,rgba(255,255,255,0) 70%),linear-gradient(180deg,transparent 35%,rgba(0,0,0,.18)),var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.35)}
+#swboard .xbc,#swboard .xbqb{box-shadow:var(--lit,inset 0 1px 0 #fff),0 1px 2px rgba(16,24,40,.06),0 10px 22px -12px color-mix(in srgb,var(--ac) 40%,transparent)}
+#swboard.dk .xbc,#swboard.dk .xbqb{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 26px 26px -24px rgba(255,255,255,.07),inset 0 -22px 24px -22px rgba(0,0,0,.35),0 10px 22px -12px rgba(0,0,0,.6)}
+#swboard .xchips button.on,#swboard .xpri{background:var(--selg,var(--ac));border-color:transparent;color:#fff;box-shadow:var(--litf,inset 0 1px 0 rgba(255,255,255,.45))}
+#swboard.dk .xchips button.on,#swboard.dk .xpri{color:#F2F4F8}
+#swboard .xpri{box-shadow:var(--litf,inset 0 1px 0 rgba(255,255,255,.45)),0 8px 20px -10px color-mix(in srgb,var(--ac) 70%,transparent)}
+#swboard .xbi{box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}#swboard.dk .xbi{box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+html:has(#intro.w) #swboard{--ac:#1F5F8F;--acs:#E3EEF7;--selg:linear-gradient(180deg,color-mix(in srgb,#1F5F8F 90%,#fff),#1F5F8F 60%)}
+html:has(#intro.w) #swboard.dk{--ac:#78B4E6;--acs:#14233A;--bg:#0A111B;--card:#111B28;--ln:#22324A;--selg:linear-gradient(180deg,#3A7FB5,#28608F 60%)}
+#swboard .xans{box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}#swboard.dk .xans{box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}`;
 { const st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st); }
 
 let el = null, posts = null, filt = "all", view = "list", edit = null, busy = false, loadErr = "";
