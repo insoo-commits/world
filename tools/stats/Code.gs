@@ -22,6 +22,7 @@
  * v1.121.0 (RYU 2026-12-09): GET ?mytime=1 = one device's own past study time for the PC side panel (see myTime_).
  * v1.122.0 (RYU 2026-12-09): 기기 연결 — sheet "sync" (made by itself), GET ?sync=1 / POST {sync} (see syncGet_ / syncPut_).
  * v1.126.0 (RYU 2026-12-10): 나의 순위 week = the last 7 days (day map per learner, seed again with rankSeed=3).
+ * v1.156.0 (RYU 2026-12-11): rank lists also return top (1·2·3 with nicknames) for the 사용 통계 page.
  * v1.125.3 (RYU 2026-12-10): rank learners = intro learners (no GHOST devices; seed runs again once, property rankSeed=2).
  * v1.125.2 (RYU 2026-12-10): 나의 순위 starts with everyone's past study time from "events" (rankSeed_, once).
  * v1.125.0 (RYU 2026-12-10, 시안 A): 나의 순위 — sheet "rank" (made by itself), GET ?rank=1 (see rank_).
@@ -221,7 +222,9 @@ function rank_(p) {
     var me = -1; for (var i = 0; i < L.length; i++) if (L[i].k === k) { me = i; break; }
     var from = me < 0 ? 0 : Math.max(0, Math.min(me - 1, L.length - 3)), out = [];
     for (var x = from; x < Math.min(L.length, from + 3); x++) out.push([x + 1, L[x].k === k ? '' : rkNick_(L[x].k, tl), L[x].v, L[x].k === k ? 1 : 0]);
-    return {n: L.length, me: me + 1, rows: out};
+    /* v1.156.0 (RYU 2026-12-11): the 사용 통계 page shows the top 3 too (nicknames only) */
+    var top = []; for (var y = 0; y < Math.min(3, L.length); y++) top.push([y + 1, L[y].k === k ? '' : rkNick_(L[y].k, tl), L[y].v, L[y].k === k ? 1 : 0]);
+    return {n: L.length, me: me + 1, rows: out, top: top};
   };
   return {ok: true, d: list(function (r) { return rkDays_(r[4])[dk] || 0; }), w: list(function (r) { var m = rkDays_(r[4]), s = 0; win.forEach(function (d) { s += m[d] || 0; }); return s; }),
     a: list(function (r) { return Number(r[6]) || 0; })};
