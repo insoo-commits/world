@@ -384,7 +384,7 @@ const B=DATA.B, PARTS=DATA.P;
 const SUBS={};PARTS.forEach(p=>p.subs.forEach((s,i)=>{s.part=p.id;s.code=(p.id==="PH"?HP:PARTS.indexOf(p)+1)/* 도움말 sub codes follow its bundle numbers (Swahili: 10- with 9 tabs) */+"-"+String(i+1).padStart(2,"0");SUBS[s.id]=s}));
 /* v1.98.0 RYU 2026-12-06: 묶음 번호 표시 = 소분류 안의 자리 (기초회화 재배치 뒤에도 01, 02…; 큰 화면은 소분류 번호-자리). 묶음 id는 그대로라 기록·링크·통계 유지 */
 /* v1.152.0 (RYU 2026-12-11): 종합정리 = a review bundle at the end of a 소분류 (lang.js RVW). It is an "info" bundle for the rest of the app (no words, no audio, skipped by lists that skip info pages); render() draws it with renderReview(). */
-if(typeof RVW!=="undefined")for(const sid in RVW){const s=SUBS[sid];if(!s||!s.b.length)continue;const id=s.b[0].replace(/-\d+$/,"-R");if(B[id])continue;B[id]={t:s.name+" 종합정리",h:RVW[sid],i:"",w:[],tp:[],pr:[],dl:[],qz:[],info:" ",rv:sid};s.b.push(id);if(typeof BLAB!=="undefined")BLAB[id]=[B[id].t,RVW[sid]]}
+if(typeof RVW!=="undefined")for(const sid of (RVW["*"]?Object.keys(SUBS):Object.keys(RVW))){const s=SUBS[sid];if(!s||!s.b.length||!s.b.some(x=>B[x]&&!B[x].info&&B[x].w.length>=1))continue;const id=s.code+"-R";if(B[id])continue;B[id]={t:s.name+" 종합정리",h:RVW[sid]||RVW["*"],i:"",w:[],tp:[],pr:[],dl:[],qz:[],info:" ",rv:sid};s.b.push(id);if(typeof BLAB!=="undefined")BLAB[id]=[B[id].t,RVW[sid]]}
 function bNo(id,big){if(B[id]&&B[id].rv){const r=SUBS[B[id].rv];return big?r.code+"-99":"99"}/* RYU 2026-12-11: 종합정리 = last bundle, number 99 in every group */const s=Object.values(SUBS).find(x=>x.b.includes(id));if(!s)return big?String(id):String(id).split("-").pop();const n=String(s.b.indexOf(id)+1).padStart(2,"0");return big?s.code+"-"+n:n}
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const MIG=typeof LMIGRATE==="function"?LMIGRATE(store):null;/* language pack: old renumbering moves (lang/lo/lang.js) */let known=MIG?MIG.known:store.get(LK+"known",{});const saved=MIG?MIG.saved:store.get(LK+"sel",{});
@@ -864,11 +864,31 @@ function renderSearch(){
    30% its length in syllables (독음), 20% how late its bundle comes). Table: 번호 · 낱말(독음) · 뜻 · 관련 낱말 (lang.js RVREL, meaning only) · 핵심 문장 (shortest example with the word, meaning only, 🔊) · ★ 별표 (단어카드와 같은 기록). RYU: 별표 하나만, ★ = 아는 낱말, 스위치 = 아는 낱말 숨기기.
    Level pill + 아는 낱말 숨기기 sit in the controls row (where 문장·단어·퀴즈 are); phone rows fold to one line and open on tap. */
 let RVST=store.get(LK+"rv",{lv:"하",hide:0}),RVK=store.get(LK+"rvk",{}),RVS=null;const RVC={},RVOPEN=new Set(),RVLV={"하":"쉬움","중":"보통","상":"어려움"};
+/* v1.153.0 RYU 2026-12-11 "모든 소분류에 종합정리": related words made from the pack itself when RVREL (hand-made) has none —
+   1) NREF/HREF ↔ ≈ ≠ for that sense, 2) 짝 문장 pairs (pr) of the same group: 반대말 groups ↔, 발음구별 ≠, other P3/P4 ≈, 3) same-bundle words in 발음구별 (≠) / 비슷한말 (≈),
+   4) compounds: a pack word that starts/ends with this word and whose rest is pack words, or the words this one is built from (+). At most 3. */
+let RVV=null;const rvK=x=>String(x||"").split(/[;,]/)[0].trim(),rvSy=x=>String(x||"").replace(/[^가-힣]/g,""),
+  RVSTOP=new Set("다하기는을를이가의에요서고한적게지된되들것수어아해했"),rvCh=m=>new Set([...rvSy(String(m).replace(/\([^)]*\)/g,""))].filter(c=>!RVSTOP.has(c))),
+  /* the sense of part p that shares a Hangul letter with the compound's meaning (null = no link → not shown) */
+  rvLink=(cm,pm)=>{const C=rvCh(cm);for(const sn of String(pm||"").split(/[;,]/)){const t=sn.trim();if(t&&[...rvCh(t)].some(c=>C.has(c)))return t}return null};
+function rvAuto(lo,w,s){if(!RVV){RVV=new Map();for(const id in B){const bb=B[id];if(bb.info||bb.rv)continue;for(const x of bb.w)if(x[0]&&!RVV.has(x[0]))RVV.set(x[0],[x[2]||"",rvK(x[3]),String(x[3]||"")])}}
+  const o=[],add=(k,l,m)=>{if(o.length<3&&l&&l!==lo&&!o.some(e=>e[1]===l))o.push([k,l,m])};
+  const tabs=[typeof HREF!=="undefined"?HREF:null,typeof NREF!=="undefined"?NREF:null];for(const T of tabs){if(!T)continue;const r=T[lo+"|"+w[3]]||T[lo];if(r&&(!r[3]||r[3].test(w[3])))add(r[0],r[1],r[2])}
+  const pt=s.part,sym=pt==="P1"?"≠":/반대말/.test(s.name)?"↔":(pt==="P3"||pt==="P4")?"≈":null;
+  if(sym){const bl=s.b.filter(x=>!B[x].info&&!B[x].rv);for(const id of bl)for(const pr of B[id].pr||[]){const i=pr.findIndex(e=>e&&e[0]===lo);if(i>=0)pr.forEach((e,j)=>{if(j!==i&&e)add(sym,e[0],rvK(e[2]))})}
+    if(pt==="P1"||pt==="P3")for(const id of bl)if(B[id].w.some(x=>x[0]===lo))B[id].w.forEach(x=>{if(x[0]&&!x[0].includes(lo)&&!lo.includes(x[0]))add(sym,x[0],rvK(x[3]))})}
+  /* compound = this word at the start or end, and the rest is one or two pack words (stops ຕາ→ຕາຍ, ຂາ→ຂາຍ) */
+  const kw=x=>RVV.has(x)&&x.length>1,rest=x=>!!x&&(kw(x)||[...Array(x.length).keys()].slice(2).some(i=>kw(x.slice(0,i))&&kw(x.slice(i)))),
+    holds=(c,p)=>c!==p&&((c.startsWith(p)&&rest(c.slice(p.length)))||(c.endsWith(p)&&rest(c.slice(0,c.length-p.length))));
+  if(lo.length>1){const ws=[...RVV.keys()];
+    /* meanings must share a Hangul letter (stops 아잔 선생님 → 쨘 접시); a part shows the sense that links */ws.filter(c=>holds(c,lo)&&rvLink(RVV.get(c)[2],w[3])).sort((a,c)=>a.length-c.length).slice(0,2).forEach(c=>add("+",c,RVV.get(c)[1]));
+    ws.filter(c=>c.length>1&&holds(lo,c)).map(c=>[c,rvLink(w[3],RVV.get(c)[2])]).filter(x=>x[1]).sort((a,c)=>c[0].length-a[0].length).slice(0,2).forEach(x=>add("+",x[0],x[1]))}
+  return o}
 function rvRows(sid){if(RVC[sid])return RVC[sid];const s=SUBS[sid],seen=new Set(),rows=[];
   if(!RVS)RVS=Object.values(B).flatMap(b=>b.info?[]:b.w.flatMap(w=>(w[4]||[]).map(e=>e[0])));
   const bl=s.b.filter(x=>!B[x].info);bl.forEach((bid,bi)=>B[bid].w.forEach(w=>{const lo=w[0];if(!lo)return;if(seen.has(lo)){const o=rows.find(r=>r.lo===lo);if(o&&!o.bids.includes(bid))o.bids.push(bid);return}seen.add(lo);let f=0;for(const t of RVS)if(t.includes(lo))f++;
     const ex=(w[4]||[]).filter(e=>e[0].includes(lo)),k=(ex.length?ex:(w[4]||[])).slice().sort((a,c)=>a[0].length-c[0].length)[0]||["","",""];
-    rows.push({lo,bid,bids:[bid],rd:w[2]||"",ko:String(w[3]||"").replace(/;\s*/g,", "),f,syl:(w[2]||"").replace(/[^가-힣]/g,"").length,pos:bi,s:k[0],srd:k[1],sk:k[2],rl:(typeof RVREL!=="undefined"&&RVREL[lo])||[]})}));
+    rows.push({lo,bid,bids:[bid],rd:w[2]||"",ko:String(w[3]||"").replace(/;\s*/g,", "),f,syl:(w[2]||"").replace(/[^가-힣]/g,"").length,pos:bi,s:k[0],srd:k[1],sk:k[2],rl:(typeof RVREL!=="undefined"&&RVREL[lo])||rvAuto(lo,w,s)})}));
   const pr=(k,inv)=>{const v=rows.map(r=>r[k]).sort((a,c)=>a-c);rows.forEach(r=>{const i=v.indexOf(r[k]),j=v.lastIndexOf(r[k]),p=v.length>1?((i+j)/2)/(v.length-1):0;r[k+"P"]=inv?1-p:p})};
   pr("f",1);pr("syl");pr("pos");rows.forEach(r=>r.sc=.5*r.fP+.3*r.sylP+.2*r.posP);rows.sort((a,c)=>a.sc-c.sc);const N=rows.length;rows.forEach((r,i)=>r.lv=i<N/3?"하":i<2*N/3?"중":"상");return RVC[sid]=rows}
 function rvOff(){{const o=document.getElementById("rvsum");if(o)o.remove()}const c=document.getElementById("controls");if(!c)return;c.classList.remove("rvon");c.querySelectorAll(".rvseg,.rvctl").forEach(x=>x.remove())}
