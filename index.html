@@ -270,7 +270,7 @@ html[data-fz="3"] #view .entry>.entry-head .ehs>*{line-height:1.3!important}
 html[data-fz="3"] #view .entry>.entry-head{padding-top:6px!important;padding-bottom:7px!important}
 html[data-fz="3"] #view .line.cl>.nt.chips{row-gap:2px!important}
 html[data-fz="3"] #view .line.cl>.nt.chips .ni{line-height:1.3!important}
-</style><link rel="stylesheet" href="intro.css?v=1.154.4"><script>document.documentElement.classList.add("pre")</script><script>/* RYU 2026-11-28: the intro opens after the pack and app.js load; until then show only its colour (no flash of the app page underneath). intro.js removes introwait. */(function(){try{var st=sessionStorage.getItem("pl-intro"),d=document.documentElement;if(st==="open"||(location.hash.length<=1&&st!=="closed")){d.classList.add("introwait");/* RYU 2026-12-01: after a language change the wait screen (langs.js waitHTML) in its own background, light or dark */var wb=sessionStorage.getItem("sw-fade")&&sessionStorage.getItem("sw-wbg");if(wb)d.classList.add("swwait");d.style.setProperty("--introwait",wb||(localStorage.getItem("speakworld-lang")?(localStorage.getItem("speakworld-lang-wait")||"#3A1C08"):"#0A1F33"));setTimeout(function(){d.classList.remove("introwait")},12000)}}catch(e){}})()</script><style>html.introwait,html.introwait body{background:var(--introwait,#0A1F33)!important}html.introwait body>*:not(#intro):not(#boot):not(#swlaunch){visibility:hidden!important}html.swwait #boot:not(.sww){visibility:hidden}
+</style><link rel="stylesheet" href="intro.css?v=1.155.0"><script>document.documentElement.classList.add("pre")</script><script>/* RYU 2026-11-28: the intro opens after the pack and app.js load; until then show only its colour (no flash of the app page underneath). intro.js removes introwait. */(function(){try{var st=sessionStorage.getItem("pl-intro"),d=document.documentElement;if(st==="open"||(location.hash.length<=1&&st!=="closed")){d.classList.add("introwait");/* RYU 2026-12-01: after a language change the wait screen (langs.js waitHTML) in its own background, light or dark */var wb=sessionStorage.getItem("sw-fade")&&sessionStorage.getItem("sw-wbg");if(wb)d.classList.add("swwait");d.style.setProperty("--introwait",wb||(localStorage.getItem("speakworld-lang")?(localStorage.getItem("speakworld-lang-wait")||"#3A1C08"):"#0A1F33"));setTimeout(function(){d.classList.remove("introwait")},12000)}}catch(e){}})()</script><style>html.introwait,html.introwait body{background:var(--introwait,#0A1F33)!important}html.introwait body>*:not(#intro):not(#boot):not(#swlaunch){visibility:hidden!important}html.swwait #boot:not(.sww){visibility:hidden}
 /* RYU 2026-12-01: the language-change wait screen (langs.js waitHTML; #boot after the restart, a cover on the old page before it) */
 .sww{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;color:#fff;font:500 15px "IBM Plex Sans KR",-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
   background:radial-gradient(60% 45% at 50% 40%,color-mix(in srgb,var(--wc) 75%,transparent),transparent 72%),radial-gradient(55% 35% at 90% 100%,color-mix(in srgb,var(--wc) 50%,transparent),transparent 70%),radial-gradient(45% 30% at 0% 0%,color-mix(in srgb,var(--wc) 40%,transparent),transparent 70%),var(--wd)}
@@ -3737,6 +3737,35 @@ html[data-theme="dark"] .sxh .mgl{color:color-mix(in srgb,var(--lc) 45%,#fff)}
    phone key sentence + its 독음/뜻 one step up (opened row). */
 @media (orientation:portrait){html.tab body #app .rvw{zoom:1.25}}
 @media (max-width:600px){.rvw .rr .sl{font-size:17.5px}.rvw .rr .srd{font-size:13.6px}.rvw .rr .sk{font-size:14.4px}}
+/* v1.155.0 RYU 2026-12-11 (chose B + 기타): search results = one lit card per 묶음 + one 기타 card (1–2 hits each). app.js renderSearch */
+html.sron #lhead{display:none!important}
+#view .srw0{padding:6px 0 10px;margin:0 -4.6px;display:flex;flex-direction:column;gap:16px}
+.srsum{margin:4px 2px 0;color:var(--muted);font-size:var(--ts-sm,15px)}.srsum b{color:var(--ink);font-weight:800;font-size:1.12em}
+.srcnt{margin-left:auto;color:var(--muted);font-size:var(--ts-cap,13px);font-weight:700;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--sheet);white-space:nowrap}
+.srl{display:flex;flex-direction:column}
+#view .srr,#view .srmore{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 18px;margin:0;cursor:pointer;box-shadow:none}
+.srl>.srr:first-child{border-top:0}
+.srw{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.srw .l{font-family:var(--flang),sans-serif;font-size:calc(var(--ts-sen,24px)*.92);font-weight:600;line-height:1.35;color:var(--ink)}
+.srr.sent .srw .l{font-size:calc(var(--ts-sen,24px)*.8)}
+.srw .sm{color:var(--muted);font-size:var(--ts-sm,15px)}.srw .rd{color:var(--lc);font-weight:600}
+#view .srmore{color:var(--lc);font-weight:700;font-size:var(--ts-sm,15px);justify-content:flex-end}
+.srp{display:inline-flex;align-items:center;gap:8px;flex:none;max-width:46%;min-width:0}
+.srn{font-variant-numeric:tabular-nums;font-weight:700;font-size:var(--ts-cap,13px);color:var(--lc);border:1px solid color-mix(in srgb,var(--lc) 45%,var(--line));background:color-mix(in srgb,var(--lc) 7%,var(--sheet));border-radius:999px;padding:3px 10px;white-space:nowrap}
+.srt{color:var(--ink);font-size:var(--ts-sm,15px);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#view .srgh{width:100%;border:0;border-bottom:.77px solid color-mix(in srgb,var(--lc) 14%,transparent);border-radius:0;margin:0;cursor:pointer;font:inherit;text-align:left;color:inherit}
+.srgh .srp{max-width:none;flex:0 1 auto}.srgh .srn{font-size:var(--ts-sm,15px);padding:4px 12px}.srgh .srt{font-size:calc(var(--ts-ttl,21px)*.95);font-weight:800}
+.srsub{color:var(--muted);font-size:var(--ts-cap,13px);font-weight:600;white-space:nowrap}
+.srgo{flex:none;color:var(--lc);font-weight:700;font-size:var(--ts-cap,13px);border:1px solid color-mix(in srgb,var(--lc) 45%,var(--line));border-radius:999px;padding:4px 11px;background:var(--sheet);white-space:nowrap}
+.srcnt+.srgo{margin-left:0}
+@media (hover:hover) and (pointer:fine){.srr:hover .srn,.srgh:hover .srgo{background:var(--hvb,color-mix(in srgb,var(--lc) 14%,var(--sheet)));border-color:color-mix(in srgb,var(--lc) 70%,transparent)}
+ .srgh:hover .srt,.srr:hover .srw .l{color:var(--lc)}#view .srmore:hover{text-decoration:underline}}
+@media (max-width:760px){#view .srw0{padding:4px 2px 8px;margin:0;gap:12px}
+ #view .srr{flex-direction:column;align-items:flex-start;gap:6px;padding:11px 14px}#view .srmore{padding:10px 14px}.srp{max-width:100%}
+ .srw .l{font-size:calc(var(--ts-sen,24px)*.85)}.srsum span{display:block}
+ #view .srgh{flex-wrap:nowrap;gap:8px}.srgh .srcnt,.srgh .srsub{display:none}.srgh .srt{font-size:calc(var(--ts-ttl,21px)*.85)}.srgh .srgo{margin-left:auto;padding:4px 9px}}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) :is(.srw .rd,.srn,.srgo,#view .srmore){color:color-mix(in srgb,var(--lc) 45%,#fff)}}
+html[data-theme="dark"] :is(.srw .rd,.srn,.srgo,#view .srmore){color:color-mix(in srgb,var(--lc) 45%,#fff)}
 </style>
 </head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of

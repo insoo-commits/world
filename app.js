@@ -854,11 +854,25 @@ function renderSearch(){
   for(const [id,b] of Object.entries(B))for(const w of b.w)if(fold(w[0]).includes(q)||w[2].replace(/\s/g,"").includes(q.replace(/\s/g,""))||w[3].includes(q))hits.push([id,w]);
   /* v2.98 RYU: 예문도 찾기 */const sh=[],sk=new Set(),qn=q.replace(/\s/g,"");if(q.length>=2||new RegExp("["+FLC+"]").test(q)){const ad=(id,lo,rd,ko)=>{if(sh.length>=100||sk.has(lo))return;if(fold(lo).includes(q)||(rd||"").replace(/\s/g,"").includes(qn)||(ko||"").includes(q)){sk.add(lo);sh.push([id,lo,rd,ko])}};for(const [id,b] of Object.entries(B)){if(b.info)continue;for(const w of b.w)for(const e of w[4]||[])ad(id,e[0],e[1],e[2]);for(const d of b.dl||[])ad(id,d[1],d[2],d[3])}}
   const subOf=id=>Object.values(SUBS).find(s=>s.b.includes(id));
-  $("#band").innerHTML=`<div><span class="gname">SEARCH</span><h2>“${esc(S.q.trim())}” 검색 결과<small>${hits.length}개 단어 · ${sh.length>=100?"100개 이상":sh.length+"개"} 문장 · 누르면 해당 묶음으로 이동</small></h2></div>`;
+  /* v1.155.0 RYU 2026-12-11 (chose B + 기타): results = one lit card per 묶음 (head: number pill + bundle title + 단어·문장 count + 이 묶음으로 ›);
+     묶음 with only 1–2 hits go together in one 기타 card whose rows carry their own number pill + title (A style). Grey SEARCH band → one summary line. */
+  document.documentElement.classList.add("sron");$("#band").innerHTML="";
   $("#controls").hidden=true;$("#app").dataset.g=S.part;
-  const hw=hits.length?`<div class="results">${hits.slice(0,100).map(([id,w])=>{const s=subOf(id);return `<button class="hit" data-g="${s.part}" data-goto="${id}"><span class="w">${esc(w[0])}</span><span class="m">${esc(w[2])} · ${esc(w[3])}</span><span class="where">${id} · ${esc(s.name)}</span></button>`}).join("")}</div>`:"";
-  const hs=sh.length?`<h3 class="s-h">문장</h3><div class="results sents">${sh.map(([id,lo,rd,ko])=>{const s=subOf(id);return s?`<button class="hit" data-g="${s.part}" data-goto="${id}"><span class="w">${esc(lo)}</span><span class="m">${esc(rd||"")} · ${esc(ko||"")}</span><span class="where">${id} · ${esc(s.name)}</span></button>`:""}).join("")}</div>`:"";
-  $("#view").innerHTML=hits.length||sh.length?(hits.length?`<h3 class="s-h">단어</h3>`:"")+hw+hs:`<p class="empty">찾는 단어나 문장이 없어요. 한국어 뜻이나 독음으로도 검색해 보세요.</p>`;
+  if(!hits.length&&!sh.length){$("#view").innerHTML=`<p class="empty">찾는 단어나 문장이 없어요. 한국어 뜻이나 독음으로도 검색해 보세요.</p>`;return}
+  const by=new Map(),put=(id,k,x)=>{if(!by.has(id))by.set(id,{id,w:[],s:[]});by.get(id)[k].push(x)};
+  hits.slice(0,100).forEach(([id,w])=>put(id,"w",{t:w[0],rd:w[2],ko:w[3]}));sh.forEach(([id,lo,rd,ko])=>{if(subOf(id))put(id,"s",{t:lo,rd:rd||"",ko:ko||""})});
+  const gs=[...by.values()],big=gs.filter(g=>g.w.length+g.s.length>2).sort((x,y)=>(y.w.length+y.s.length)-(x.w.length+x.s.length)),etc=gs.filter(g=>g.w.length+g.s.length<=2);
+  const ttl=id=>(BLAB[id]||[])[0]||(B[id]&&B[id].t)||"",ll=`lang="${LANG.code}"`;
+  const pill=id=>`<span class="srp"><span class="srn">${id}</span><span class="srt">${esc(ttl(id))}</span></span>`;
+  const row=(id,x,sent,p)=>`<button type="button" class="srr${sent?" sent":""}" data-g="${subOf(id).part}" data-goto="${id}"><span class="srw"><span class="l" ${ll}>${esc(x.t)}</span><span class="sm"><span class="rd">${esc(x.rd)}</span>${x.ko?` · <span class="ko">${esc(x.ko)}</span>`:""}</span></span>${p?pill(id):""}</button>`;
+  const SM=5;
+  let h=`<p class="srsum"><b>“${esc(S.q.trim())}”</b> 찾은 결과 · 단어 ${hits.length}개 · 문장 ${sh.length>=100?"100개 이상":sh.length+"개"}<span> · 누르면 그 묶음으로 가요</span></p>`;
+  for(const g of big){const sb=subOf(g.id),t=ttl(g.id);
+    h+=`<div class="sxc srcard srg"><button type="button" class="sxh srgh" data-g="${sb.part}" data-goto="${g.id}">${pill(g.id)}${t&&t!==sb.name?`<span class="srsub">${esc(sb.name)}</span>`:""}<span class="srcnt">단어 ${g.w.length} · 문장 ${g.s.length}</span><span class="srgo">이 묶음으로 ›</span></button><div class="srl">${g.w.map(x=>row(g.id,x)).join("")}${g.s.slice(0,SM).map(x=>row(g.id,x,1)).join("")}${g.s.length>SM?`<button type="button" class="srmore" data-g="${sb.part}" data-goto="${g.id}">문장 ${g.s.length-SM}개 더 · 이 묶음에서 보기 ›</button>`:""}</div></div>`}
+  if(etc.length){const ET={lo:"ອື່ນໆ",th:"อื่นๆ",km:"ផ្សេងៗ",en:"Others",es:"Otros",sw:"Mengineyo",rw:"Ibindi",id:"Lainnya",vi:"Khác",bn:"অন্যান্য",ne:"अन्य",mn:"Бусад",el:"Άλλα"}[LANG.code]||"";
+    const rs=etc.sort((x,y)=>x.id.localeCompare(y.id,undefined,{numeric:true})).flatMap(g=>[...g.w.map(x=>row(g.id,x,0,1)),...g.s.map(x=>row(g.id,x,1,1))]);
+    h+=`<div class="sxc srcard sretc"><div class="sxh">${ET?`<span class="mgl" ${ll}>${ET}</span>`:""}<span class="mgk">기타</span><span class="srcnt">${etc.length}묶음 · ${rs.length}개</span>${ET?`<span class="mgw" aria-hidden="true">${ET}</span>`:""}</div><div class="srl">${rs.join("")}</div></div>`}
+  $("#view").innerHTML=`<section class="srw0">${h}</section>`;
 }
 /* v1.152.0 (RYU 2026-12-11) 종합정리: every word of the 소분류 once, split 하/중/상 (thirds of a score: 50% how rarely the word appears in the pack's example sentences,
    30% its length in syllables (독음), 20% how late its bundle comes). Table: 번호 · 낱말(독음) · 뜻 · 관련 낱말 (lang.js RVREL, meaning only) · 핵심 문장 (shortest example with the word, meaning only, 🔊) · ★ 별표 (단어카드와 같은 기록). RYU: 별표 하나만, ★ = 아는 낱말, 스위치 = 아는 낱말 숨기기.
@@ -914,7 +928,7 @@ function renderReview(ib){const sid=ib.rv,rows=rvRows(sid),c=$("#controls"),lv=(
 <div class="rvleg"><span><s>↔</s>반대말</span><span><s>≈</s>비슷한 말</span><span><s>+</s>짝말·함께 쓰는 말</span><span><s>≠</s>헷갈리는 말</span><span>관련 낱말은 중요한 것부터</span><span>★ = 알게 된 낱말 (단어카드 별표와 같아요)</span></div></div></section>`+nextRow(curBun());
 }
 function render(){
-  renderTop();if(APK)try{APK.warm(curBun())}catch(e){}showSel($("#groups"),'[aria-pressed="true"]');showSel($("#subs"),'[aria-selected="true"]');
+  document.documentElement.classList.remove("sron");renderTop();if(APK)try{APK.warm(curBun())}catch(e){}showSel($("#groups"),'[aria-pressed="true"]');showSel($("#subs"),'[aria-selected="true"]');
   if(S.q.trim()){rvOff();renderSearch();return}/* v1.154.3 RYU: 종합정리 하·중·상·전체 cards (#rvsum, outside #view) stayed above search results */
   /* v2.63 라오스 탭: info page, no controls */if(typeof LAOINFO!=="undefined"&&!BLAB["9-01-01"])Object.assign(BLAB,LAOINFO.blab);if(typeof HELPINFO!=="undefined"&&!BLAB["10-01-01"])Object.assign(BLAB,HELPINFO.blab);rvOff();{const ib=B[curBun()];if(ib&&ib.rv){renderReview(ib);snapLater();return}if(ib&&ib.info){$("#controls").hidden=true;renderBand();$("#view").innerHTML=`<article class="info">${ib.info}</article>`+nextRow(curBun());snapLater();return}}
   $("#controls").hidden=false;renderBand();
@@ -2272,7 +2286,7 @@ var THRD = (function(){
       e.innerHTML=`지금까지 번역 <b>${fmt(d.total)}</b>문장 · 이번 달 <b>${fmt(d.month)}</b>문장`};
     let old=null;try{old=JSON.parse(localStorage.getItem(CK)||"null")}catch(e){}if(old)put(old);
     fetch(STATS_URL+"?tr=1",{cache:"no-store"}).then(r=>r.json()).then(d=>{if(d&&d.total!=null){try{localStorage.setItem(CK,JSON.stringify(d))}catch(e){}put(d)}}).catch(()=>{})}
-  const _r=render;render=function(){if(!XO)return _r();rvOff();renderTop();showSel($("#groups"),'[aria-pressed="true"]');$("#controls").hidden=true;$("#app").dataset.g=S.part;const v=$("#view");if(!v.querySelector(".xl")){XLATE.mount(v);trCount(v)}};
+  const _r=render;render=function(){if(!XO)return _r();rvOff();R.classList.remove("sron");renderTop();showSel($("#groups"),'[aria-pressed="true"]');$("#controls").hidden=true;$("#app").dataset.g=S.part;const v=$("#view");if(!v.querySelector(".xl")){XLATE.mount(v);trCount(v)}};
   document.addEventListener("click",e=>{if(!XO)return;const t=e.target.closest&&e.target.closest("[data-part],[data-sub],[data-goto],[data-mode],.dkhome,#stickG .group");if(t&&!t.closest(".xl-big"))close()},true);
   document.addEventListener("input",e=>{if(XO&&e.target&&e.target.id==="q")close()},true);
   document.addEventListener("keydown",e=>{const t=e.target,tn=t&&t.tagName;if(!XO||tn==="INPUT"||tn==="TEXTAREA")return;if(e.key===","||e.key==="."||e.key==="<"||e.key===">")close();if(e.key==="Escape"){const b=document.querySelector(".xl-big");if(b)b.remove()}},true);
