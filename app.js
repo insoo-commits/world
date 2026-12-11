@@ -907,7 +907,7 @@ function renderReview(ib){const sid=ib.rv,rows=rvRows(sid),c=$("#controls"),lv=(
   const row=(r,i)=>`<div class="rr${st(r)?" known":""}${RVOPEN.has(r.lo)?" open":""}" data-rvw="${esc(r.lo)}"><span class="no">${i+1}</span>
 <span class="wd"><button type="button" class="w" ${ll} data-say="${esc(r.lo)}" data-rd="${esc(r.rd)}" aria-label="${esc(r.lo)} 듣기">${esc(r.lo)}</button><span class="rd">${esc(r.rd)}</span><span class="mm">${esc(r.ko)}</span></span>
 <span class="m">${esc(r.ko)}</span><span class="rl">${r.rl.map(x=>`<span class="ri"><s>${esc(x[0])}</s><span class="l" ${ll}>${esc(x[1])}</span><span class="k">${esc(x[2])}</span></span>`).join("")}</span>
-<span class="s rvs" id="rvs-${i}"><button type="button" class="speak rvsp" data-say="${esc(r.s)}" data-rd="${esc(r.srd||"")}" aria-label="문장 듣기">${SP}</button><span class="sx"><span class="sl" ${ll}>${hl(r.s,r.lo)}</span><span class="sk">${esc(r.sk)}</span></span></span>
+<span class="s rvs" id="rvs-${i}"><button type="button" class="speak rvsp" data-say="${esc(r.s)}" data-rd="${esc(r.srd||"")}" aria-label="문장 듣기">${SP}</button><span class="sx"><span class="sl" ${ll}>${hl(r.s,r.lo)}</span>${r.srd?`<span class="srd">${esc(r.srd)}</span>`:""}<span class="sk">${esc(r.sk)}</span></span></span>
 <span class="cv" aria-hidden="true">▾</span><span class="sr">${(on=>`<button type="button" class="star rvstar${on?" on":""}" data-star="${esc(r.bids.map(b=>kk(b,r.lo)).join("\n"))}" aria-pressed="${on}" aria-label="별표">${on?"★":"☆"}</button>`)(st(r))}</span></div>`;
   $("#view").innerHTML=`<section class="rvw"><div class="rvhead"><div class="rr rh"><span class="no">번호</span><span>낱말</span><span class="hm">뜻</span><span>관련 낱말</span><span>핵심 문장</span><span class="sr">아는 낱말</span><span class="phh">낱말 · 뜻</span></div></div>
 <div class="rvbody">${list.map(row).join("")||`<p class="rvnone">${RVST.hide?"이 난이도의 낱말은 모두 ★ 아는 낱말이에요.":"낱말이 없어요."}</p>`}
@@ -2318,7 +2318,7 @@ var THRD = (function(){
    for(const c of g){let a=0;for(let i=0;i<nodes.length;i++){const n=nodes[i],L=n.nodeValue.length;if(c>a&&c<a+L){const r=n.splitText(c-a);nodes.splice(i+1,0,r);r.before(Object.assign(document.createElement("span"),{className:"wg"}));break}
      if(c===a+L&&nodes[i+1]){let e=nodes[i+1];while(e.parentNode!==t)e=e.parentNode;e.before(Object.assign(document.createElement("span"),{className:"wg"}));break}a+=L}}
    delete t._km};
- const SEL="#view .line .t1, #view .xl-row .t1, #intro .sample .s1";/* v1.95.3: the intro sample sentence too */
+ const SEL="#view .line .t1, #view .xl-row .t1, #view .rvw .rvs .sl, #intro .sample .s1";/* v1.153.1 RYU: 종합정리 key sentences too (B key) *//* v1.95.3: the intro sample sentence too */
  const apply=()=>{if(busy)return;busy=true;try{if(on&&V)document.querySelectorAll(SEL).forEach(one);else document.querySelectorAll(SEL).forEach(t=>{if(!t.dataset.ws)return;t.querySelectorAll(".wg").forEach(e=>e.remove());t.normalize();delete t.dataset.ws;delete t._km})}finally{busy=false}};
  const load=()=>{if(V){apply();return}const s=document.createElement("script");s.src="lang/"+C+"/ws.js"+((window.SWH&&SWH[C+"/ws.js"])?"?v="+SWH[C+"/ws.js"]:"?v=1.95.0");
    s.onload=()=>{V=new Set((window.WSV||"").split("|"));X=window.WSX||{};MX=0;for(const v of V)MX=Math.max(MX,v.length);apply();try{if(S.mode==="dlg")fitNotes()}catch(_){}};document.head.appendChild(s)};
