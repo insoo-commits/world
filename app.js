@@ -915,7 +915,7 @@ function renderReview(ib){const sid=ib.rv,rows=rvRows(sid),c=$("#controls"),lv=(
 }
 function render(){
   renderTop();if(APK)try{APK.warm(curBun())}catch(e){}showSel($("#groups"),'[aria-pressed="true"]');showSel($("#subs"),'[aria-selected="true"]');
-  if(S.q.trim()){renderSearch();return}
+  if(S.q.trim()){rvOff();renderSearch();return}/* v1.154.3 RYU: 종합정리 하·중·상·전체 cards (#rvsum, outside #view) stayed above search results */
   /* v2.63 라오스 탭: info page, no controls */if(typeof LAOINFO!=="undefined"&&!BLAB["9-01-01"])Object.assign(BLAB,LAOINFO.blab);if(typeof HELPINFO!=="undefined"&&!BLAB["10-01-01"])Object.assign(BLAB,HELPINFO.blab);rvOff();{const ib=B[curBun()];if(ib&&ib.rv){renderReview(ib);snapLater();return}if(ib&&ib.info){$("#controls").hidden=true;renderBand();$("#view").innerHTML=`<article class="info">${ib.info}</article>`+nextRow(curBun());snapLater();return}}
   $("#controls").hidden=false;renderBand();
   /* RYU 2026-11-29: no key line on the quiz tab (its keys are for playback), like JeyCampus */{const kb=document.getElementById("kbinfo");if(kb)kb.style.display=S.mode==="quiz"?"none":""}
@@ -2259,10 +2259,10 @@ var THRD = (function(){
     return n&&known/n>=.6?out:""}
   XLATE.init({a:{code:"ko",name:"한국어",tag:"KO",tts:"ko-KR"},b:{code:LANG.code,name:LANG.native||LANG.name,tag:LANG.code.toUpperCase(),tts:LANG.tts},
     find,spk:(t,rd)=>spkBtn(t,rd),go:id=>'data-goto="'+esc(id)+'"',api:location.protocol==="https:"||window.XL_API?"/api/tr":"",voice:location.protocol==="https:"||window.XL_API?"/api/tts":"",read:readOf,say:sayX,log:o=>{/* v1.79.0 RYU: 번역 수 통계 */try{ST.log("tr",o.from+">"+o.to,o.n,o.via)}catch(e){}},open:()=>open(true)});
-  function open(push){if(P.active)stopPlay();const was=XO;XO=true;S.q="";$("#q").value="";R.classList.add("xlon");if(!was)$("#view").innerHTML="";render();
+  function open(push){if(P.active)stopPlay();/* v1.154.3 RYU: emptying the 찾기 box goes back here but the cursor stays in 찾기 (was jumping to the 번역 box) */const kq=window.XL_KEEPQ;window.XL_KEEPQ=0;const was=XO;XO=true;S.q="";$("#q").value="";R.classList.add("xlon");if(!was)$("#view").innerHTML="";render();
     if(push)try{history.pushState(null,"","#"+LANG.code+"/tr")}catch(e){}
-    const sh=$("#app .menubox")||$("#sheet");if(sh){const y=sh.getBoundingClientRect().top+scrollY-8;/* v1.91.0: from the dock 🔍 deep in a lesson, land on the menu row so the sticky band does not cover the 번역 title */if(Math.abs(scrollY-y)>40)scrollTo({top:Math.max(0,y)})}
-    if(matchMedia("(hover:hover) and (pointer:fine)").matches)setTimeout(()=>XLATE.focus(),60)}
+    const sh=$("#app .menubox")||$("#sheet");if(sh&&!kq){const y=sh.getBoundingClientRect().top+scrollY-8;/* v1.91.0: from the dock 🔍 deep in a lesson, land on the menu row so the sticky band does not cover the 번역 title */if(Math.abs(scrollY-y)>40)scrollTo({top:Math.max(0,y)})}
+    if(kq){const q=$("#q");if(q&&document.activeElement!==q)q.focus()}else if(matchMedia("(hover:hover) and (pointer:fine)").matches)setTimeout(()=>XLATE.focus(),60)}
   function close(){if(!XO)return;XO=false;R.classList.remove("xlon");try{history.replaceState(null,"","#"+LANG.code+"/"+curBun())}catch(e){}}
   /* v1.107.10 (RYU 2026-12-08 "검색에 들어갔다가 다시 공부로"): 🔍 again or the ✕ beside 찾기 · 번역 leaves 번역 and the search and goes back to the lesson */
   window.SW_LEAVE=function(){close();S.q="";const q=$("#q");if(q){q.value="";try{q.blur()}catch(e){}}render();requestAnimationFrame(()=>{const h=$("#lhead")||$("#sheet");if(h){const y=h.getBoundingClientRect().top+scrollY-70;scrollTo({top:Math.max(0,y)})}})};
@@ -2272,7 +2272,7 @@ var THRD = (function(){
       e.innerHTML=`지금까지 번역 <b>${fmt(d.total)}</b>문장 · 이번 달 <b>${fmt(d.month)}</b>문장`};
     let old=null;try{old=JSON.parse(localStorage.getItem(CK)||"null")}catch(e){}if(old)put(old);
     fetch(STATS_URL+"?tr=1",{cache:"no-store"}).then(r=>r.json()).then(d=>{if(d&&d.total!=null){try{localStorage.setItem(CK,JSON.stringify(d))}catch(e){}put(d)}}).catch(()=>{})}
-  const _r=render;render=function(){if(!XO)return _r();renderTop();showSel($("#groups"),'[aria-pressed="true"]');$("#controls").hidden=true;$("#app").dataset.g=S.part;const v=$("#view");if(!v.querySelector(".xl")){XLATE.mount(v);trCount(v)}};
+  const _r=render;render=function(){if(!XO)return _r();rvOff();renderTop();showSel($("#groups"),'[aria-pressed="true"]');$("#controls").hidden=true;$("#app").dataset.g=S.part;const v=$("#view");if(!v.querySelector(".xl")){XLATE.mount(v);trCount(v)}};
   document.addEventListener("click",e=>{if(!XO)return;const t=e.target.closest&&e.target.closest("[data-part],[data-sub],[data-goto],[data-mode],.dkhome,#stickG .group");if(t&&!t.closest(".xl-big"))close()},true);
   document.addEventListener("input",e=>{if(XO&&e.target&&e.target.id==="q")close()},true);
   document.addEventListener("keydown",e=>{const t=e.target,tn=t&&t.tagName;if(!XO||tn==="INPUT"||tn==="TEXTAREA")return;if(e.key===","||e.key==="."||e.key==="<"||e.key===">")close();if(e.key==="Escape"){const b=document.querySelector(".xl-big");if(b)b.remove()}},true);
@@ -2364,7 +2364,7 @@ var THRD = (function(){
      still empty after the composition is over and a short wait. */
   if(q0){q0.addEventListener("compositionstart",()=>{comp=true});q0.addEventListener("compositionend",()=>{comp=false})}
   document.addEventListener("input",e=>{if(!(e.target&&e.target.id==="q"&&PH.matches&&window.XLATE))return;clearTimeout(ct);if(e.isComposing||comp||e.target.value.trim())return;
-    ct=setTimeout(()=>{const q=document.getElementById("q");if(!comp&&q&&!q.value.trim()&&!S.q.trim())XLATE.open()},400)});
+    ct=setTimeout(()=>{const q=document.getElementById("q");if(!comp&&q&&!q.value.trim()&&!S.q.trim()){window.XL_KEEPQ=document.activeElement===q?1:0;XLATE.open()}},400)});
   host.querySelector(".sqx").addEventListener("click",e=>{e.preventDefault();clearTimeout(ct);if(window.SW_LEAVE)SW_LEAVE()});
   document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#sqhost .xl-hbtn");if(!b)return;const t=$("#q").value.trim();if(!t)return;
     setTimeout(()=>{const i=document.querySelector("#view .xl .xl-in");if(i){i.value=t;i.dispatchEvent(new Event("input",{bubbles:true}))}},60)},true);
