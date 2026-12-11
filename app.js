@@ -1150,7 +1150,7 @@ function open(sel){close();if(sel.classList.contains("osel")&&!PCF.matches){var 
   /* v2.43 RYU: the open list moves with its box when the page scrolls (phone) */
   var t0=parseFloat(l.style.top),y0=r0.top;l._follow=function(){if(!l.parentNode)return;var el=(sel.id&&document.getElementById(sel.id))||sel,nr=el.getBoundingClientRect();if(!nr.height||nr.bottom<0||nr.top>innerHeight){close();return}l.style.top=(t0+(nr.top-y0)/k)+"px";if(l._tab)l._tab.style.top=(l._tt+(nr.top-y0)/k)+"px"}}
 addEventListener("scroll",function(){var l=document.querySelector(".ddl");if(l&&l._follow)l._follow()},{passive:true,capture:true});
-document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".ddl,.ddbg,.ddtab,#intro,#swboard,#dock,.tiptog,#swsets,#sysh,.vcask"))return;/* v1.123.4 RYU 2026-12-10 ("한국어 음성 ON이 안 된다"): a tap on the ⚙ sheet over a hidden 묶음 select opened that list instead *//* v1.107.9 RYU: tapping the 묶음 button again closes the list (the button copy on top had been reopening it) *//* v1.107.5: the phone 💡 tips button sits inside the 묶음 head; v1.0.9: a click on the intro page (it covers the app) is not a click on a bundle box hidden underneath */
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".ddl,.ddbg,.ddtab,#intro,#swboard,#dock,.tiptog,#swsets,#sysh,.vcask,#sqhost,#view .srw0,#view .xl"))return;/* v1.155.2 RYU 2026-12-11: "66개 더 보기" jumped to the current 묶음 — the click point fell inside a hidden 묶음 select, so search/번역 clicks are never select clicks */if(document.documentElement.classList.contains("sron")||document.documentElement.classList.contains("xlon"))return;/* v1.123.4 RYU 2026-12-10 ("한국어 음성 ON이 안 된다"): a tap on the ⚙ sheet over a hidden 묶음 select opened that list instead *//* v1.107.9 RYU: tapping the 묶음 button again closes the list (the button copy on top had been reopening it) *//* v1.107.5: the phone 💡 tips button sits inside the 묶음 head; v1.0.9: a click on the intro page (it covers the app) is not a click on a bundle box hidden underneath */
   var x=e.clientX,y=e.clientY,ss=document.querySelectorAll("select.bsel");
   for(var i=0;i<ss.length;i++){var r=ss[i].getBoundingClientRect();if(r.width&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom){e.preventDefault();e.stopPropagation();open(ss[i]);return}}},true);
 addEventListener("resize",close);
@@ -1633,7 +1633,7 @@ function helpDeco(art,bid){if(!art||art.dataset.deco)return;art.dataset.deco="1"
 render();
 /* v4.48 bundle address: a new bundle on screen adds "#id" to the address (a history step, so ← back returns to the bundle before); the first visit without an address keeps it clean. ← back to that first step reopens the bundle it showed */
 {let HB=curBun();const HB0=HB;const _r48=render;render=function(){_r48();if(S.q.trim())return;const b=curBun();if(b===HB)return;HB=b;try{history.pushState(null,"","#"+LANG.code+"/"+b)}catch(e){location.hash=LANG.code+"/"+b}};
-addEventListener("hashchange",()=>{const r=hashBun(),id=r?r[0]:location.hash.length<2?HB0:null;if(!id||(id===curBun()&&!S.q.trim()))return;if(P.active)stopPlay();const s=Object.values(SUBS).find(x=>x.b.includes(id));S.part=s.part;S.sub=s.id;S.bun[s.id]=id;S.q="";$("#q").value="";S.quiz=null;HB=id;save();render();window.scrollTo({top:0})})}
+addEventListener("hashchange",()=>{if(S.q.trim()&&Date.now()-(window.SR_TAP||0)<900)return;/* v1.155.2: not right after a tap in the search results */const r=hashBun(),id=r?r[0]:location.hash.length<2?HB0:null;if(!id||(id===curBun()&&!S.q.trim()))return;if(P.active)stopPlay();const s=Object.values(SUBS).find(x=>x.b.includes(id));S.part=s.part;S.sub=s.id;S.bun[s.id]=id;S.q="";$("#q").value="";S.quiz=null;HB=id;save();render();window.scrollTo({top:0})})}
 
 // 당겨서 새로고침 (RYU 2026-11-27): the shared part core/ptr.js
 /* v1.2.4 RYU 2026-11-29 (A안, as JeyCampus): on PC and iPad the key list is one ⌨ button in the play row; it opens the key list (same as ?) */
@@ -2983,4 +2983,11 @@ try{new MutationObserver(go).observe(document.body,{childList:true,subtree:true}
  try{new MutationObserver(go).observe(document.getElementById("sheet")||document.body,{childList:true})}catch(e){}go()})();
 
 /* v1.155.1 RYU 2026-12-11: 기타 search card shows 10 rows, "N개 더 보기 ▾" opens the rest */
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".srall");if(!b)return;e.preventDefault();e.stopPropagation();const x=b.previousElementSibling;if(x)x.hidden=false;b.remove()},true);
+/* v1.155.2 RYU 2026-12-11 ("66개 더 보기를 누르면 1-12-06으로 가버린다" — the search was cancelled right after the tap and the page went back to the
+   묶음 open before the search): a tap in the search results never also counts as a 찾기 cancel. The "N개 더 보기" tap is handled first of all
+   (window, capture) and no other click code sees it; for a short while after any tap in the results, the 찾기 cancel (SW_LEAVE) is ignored, and a
+   result that opens a 묶음 leaves the 찾기 box (no focus, no 찾기 highlight on the dock). */
+addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".srall");if(!b)return;window.SR_TAP=Date.now();e.preventDefault();e.stopImmediatePropagation();const x=b.previousElementSibling;if(x)x.hidden=false;b.remove()},true);
+["pointerdown","touchstart","click"].forEach(n=>addEventListener(n,e=>{if(e.target.closest&&e.target.closest("#view .srw0"))window.SR_TAP=Date.now()},{capture:true,passive:true}));
+document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#view .srw0 [data-goto]")))return;setTimeout(()=>{const q=document.getElementById("q");if(q&&document.activeElement===q&&!q.value)try{q.blur()}catch(_){}document.documentElement.classList.remove("sqon")},0)});
+(function(){const L=window.SW_LEAVE;if(!L)return;window.SW_LEAVE=function(){if(Date.now()-(window.SR_TAP||0)<900)return;return L.apply(this,arguments)}})();
