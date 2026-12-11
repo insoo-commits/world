@@ -3413,6 +3413,15 @@ html.tab body #app#app#app#app#app#app#app#app#app#app #lhead .bhtop{align-items
 html.tab body #app#app#app#app#app#app#app#app#app#app #lhead .bhtop .bh-no{margin-top:5px!important}
 /* v1.148.4 RYU: PC — page scrolls a bit further so the dock never covers the privacy note */
 @media (hover:hover) and (pointer:fine) and (min-width:900px){html body{padding-bottom:130px!important}}
+/* v1.149.0 RYU chose C (dark text):  two-level: key words stay bright ~92%, body ~80%, muted low */
+@media (prefers-color-scheme:dark){
+html:not([data-theme="light"]) body,html:not([data-theme="light"]) body #app,html:not([data-theme="light"]) body .sidep{--ink:color-mix(in srgb,var(--lc) 10%,#C4CAD7)!important;--muted:color-mix(in srgb,var(--lc) 14%,#8892A6)!important}
+html:not([data-theme="light"]) body #app#app#app#app#app#app#app#app#app#app#app :is(.entry-head .w,.line.cl .t1,.card .big,.qz-card .qw,.lh .bh-tt,#lhead .bh-tt){color:color-mix(in srgb,var(--lc) 5%,#E6E9F0)!important}
+html:not([data-theme="light"]) body [aria-pressed="true"],html:not([data-theme="light"]) body [aria-pressed="true"] *,html:not([data-theme="light"]) body [aria-selected="true"],html:not([data-theme="light"]) body [aria-selected="true"] *,html:not([data-theme="light"]) body .on,html:not([data-theme="light"]) body .on *,html:not([data-theme="light"]) body .bh-no,html:not([data-theme="light"]) body .dno{color:color-mix(in srgb,var(--lc) 8%,#E8EBF2)!important}
+}
+/* v1.149.0 RYU: no light/glow behind the playing letters (blurred the text) — moving highlighter glow (.kara) and mark text-shadow off; play colour of the text stays */
+html body #app#app#app#app#app#app#app#app#app#app#app .kara,html:root body #app#app#app#app#app#app#app#app#app#app#app .kara{background-image:none!important}
+html body #app#app#app#app#app#app#app#app#app#app#app mark,html body #app#app#app#app#app#app#app#app#app#app#app .playing *{text-shadow:none!important}
 </style>
 </head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
