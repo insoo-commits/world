@@ -2676,6 +2676,21 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  /* the list for a mode, with my own number taken live from this device (the sheet's copy is up to 5 min old) */
  function rkList(md){if(!RK||!RK[md])return null;if(md==="d"&&RK.dk!==day())return null;if(md==="w"&&(RK.dk!==day()||RK.v!==2))return null;
   const me=mySec()[md],o=RK[md];return {n:o.n,me:o.me,rows:(o.rows||[]).map(r=>({no:r[0],nm:r[3]?"나":r[1],t:r[3]?Math.max(me,r[2]):r[2],me:!!r[3]}))}}
+ /* v1.166.0 (RYU 2026-12-12 시안 A "링": 통계 패널을 그래픽으로): podium with animal faces, my spot between neighbours on a track,
+    rings for study time (1·10·100·1천 on a log ring), days / streak (7 parts) / bundles, and today's ring toward a 1-hour day goal.
+    Data marks only use the language colour; nothing filled means "selected" except the rank buttons. */
+ const GOAL=3600,AN={고래:"🐳",토끼:"🐰",사슴:"🦌",여우:"🦊",참새:"🐦",수달:"🦦",펭귄:"🐧",판다:"🐼",거북:"🐢",오리:"🦆",나비:"🦋",하마:"🦛",기린:"🦒",사자:"🦁",곰:"🐻",다람쥐:"🐿️",돌고래:"🐬",부엉이:"🦉",코끼리:"🐘",고양이:"🐱",강아지:"🐶",햄스터:"🐹",앵무새:"🦜",두루미:"🕊️",반딧불:"✨",개구리:"🐸",문어:"🐙",해마:"🐠",너구리:"🦝",오소리:"🦡",고슴도치:"🦔",알파카:"🦙"};
+ const anm=n=>String(n||"").split(" ")[0],av=(nm,me,c)=>me?`<span class="sk-av me ${c||""}">나</span>`:`<span class="sk-av ${c||""}" title="${esc(nm)}">${AN[anm(nm)]||esc(anm(nm).slice(0,1))}</span>`;
+ const SKI={book:'<path d="M3 5.5h6a2.5 2.5 0 0 1 2.5 2.5v11a2 2 0 0 0-2-2H3z"/><path d="M21 5.5h-6a2.5 2.5 0 0 0-2.5 2.5v11a2 2 0 0 1 2-2H21z"/>',quiz:'<circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.7 2.7L16.2 9.5"/>',
+  flame:'<path d="M12 3c.6 3.6 5.5 5.6 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.6 1.4-4 2.3-5.4.7 1.3 1.3 2.2 2.4 2.7.3-2.6.2-5.3.8-7.8z"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'};
+ const ski=(k,c)=>`<svg class="sk-ic ${c||""}" viewBox="0 0 24 24" aria-hidden="true">${SKI[k]}</svg>`;
+ /* ring: p 0..1, o.segs = parts (o.on[i]), o.ticks = [{a,ok}] marks on the ring, o.id = gradient id, o.live = data attribute on the arc */
+ function ring(p,sz,sw,inner,o){o=o||{};const h=sz/2,r=h-sw/2,c=2*Math.PI*r,id="skg"+(o.id||"x");p=Math.max(0,Math.min(1,p||0));
+  const arc=o.segs?Array.from({length:o.segs},(_,i)=>{const a=c/o.segs;return o.on[i]?`<circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke-width="${sw}" stroke="url(#${id})" stroke-dasharray="${(a-3).toFixed(2)} ${(c-a+3).toFixed(2)}" stroke-dashoffset="${(-i*a).toFixed(2)}" transform="rotate(-90 ${h} ${h})"/>`:""}).join("")
+   :`<circle${o.live?` ${o.live} data-c="${c.toFixed(2)}"`:""} cx="${h}" cy="${h}" r="${r}" fill="none" stroke="url(#${id})" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${(c*p).toFixed(2)} ${c.toFixed(2)}" transform="rotate(-90 ${h} ${h})"${p?"":' opacity="0"'}/>`;
+  const tk=(o.ticks||[]).map(t=>{const a=t.a*2*Math.PI-Math.PI/2;return `<circle class="tk${t.ok?" ok":""}" cx="${(h+r*Math.cos(a)).toFixed(1)}" cy="${(h+r*Math.sin(a)).toFixed(1)}" r="${sw/2+1.5}"/>`}).join("");
+  return `<span class="sk-ring" style="width:${sz}px;height:${sz}px"><svg viewBox="0 0 ${sz} ${sz}" width="${sz}" height="${sz}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="s0"/><stop offset="1" class="s1"/></linearGradient></defs><circle class="trk" cx="${h}" cy="${h}" r="${r}" stroke-width="${sw}" fill="none"/>${arc}${tk}</svg><span class="in">${inner||""}</span></span>`}
+ const fmS=s=>{const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return h?`${h}:${p2(m)}`:`${Math.max(m,s>0?1:0)}분`};
  function rkCard(){const md=RM,x=rkList(md),lang=(window.SWL&&SWL.get(LANG.code)||{}).ko||LANG.name;
   const seg=`<span class="rkseg">${Object.keys(RKMS).map(m=>`<button type="button" data-rkm="${m}" class="${m===md?"on":""}" aria-pressed="${m===md}">${RKMS[m]}</button>`).join("")}</span>`;
   let body;
@@ -2684,10 +2699,14 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
    const st=stats(),ln=Math.max(x.n,st&&st.totals&&+st.totals.devices||0);
    const of=md==="a"?`${esc(lang)} 학습자 ${ln.toLocaleString()}명 중`:`${md==="w"?"최근 7일 동안":"오늘"} 공부한 ${x.n.toLocaleString()}명 중`;
    const head=x.me?`<div class="rkh"><span class="big">${x.me}<em>위</em></span><span class="of">${of}</span></div>`:`<div class="rkh"><span class="of">아직 순위에 없어요 · 1분 이상 공부하면 들어가요</span></div>`;
-   const li=[];x.rows.forEach((r,i)=>{const nx=x.rows[i+1];li.push(`<li class="${r.me?"me ":""}r${r.no}"><span class="no">${r.no}</span><span class="nm">${esc(r.nm)}</span><span class="tm">${fmt(r.t)}</span></li>`);
-    if(nx&&nx.me)li.push(`<li class="gap"><b>${fmt(r.t-nx.t+60)}</b> 더 하면 ${r.no}위</li>`);
-    else if(r.me&&nx)li.push(`<li class="gap">${nx.no}위와 <b>${fmt(r.t-nx.t)}</b> 차이</li>`)});
-   body=head+(li.length?`<ul class="rk">${li.join("")}</ul>`:"")+`<div class="note">이름 대신 동물 별명만 보여요.${md==="d"?" 매일 0시에 새로 세요.":md==="w"?" 오른쪽 최근 7일과 같은 기간이에요.":""}</div>`}
+   /* v1.166.0: podium 2·1·3 (Code.gs top; before its redeploy only the neighbour rows) + my place on a track between the one below and the one above */
+   const tp=((RK[md]&&RK[md].top)||[]).map(r=>({no:r[0],nm:r[3]?"나":r[1],t:r[3]?Math.max(mySec()[md],r[2]):r[2],me:!!r[3]})),src=tp.length?tp:x.rows.filter(r=>r.no<=3),by=n=>src.find(r=>r.no===n);
+   const pod=src.length?`<div class="sk-pod">${[2,1,3].map(n=>{const r=by(n);return r?`<div class="pd p${n}${r.me?" me":""}">${av(r.nm,r.me,"m"+n)}<span class="pn">${r.me?"나":esc(anm(r.nm))}</span><span class="pt">${fmS(r.t)}</span><div class="pl"><b>${n}</b></div></div>`:`<div class="pd p${n} empty"><div class="pl"><b>${n}</b></div></div>`}).join("")}</div>`:"";
+   const mi=x.rows.findIndex(r=>r.me),me=x.rows[mi],up=mi>0?x.rows[mi-1]:null,dn=me?x.rows[mi+1]:null;
+   let trk="";if(me){const lo=dn?dn.t:0,hi=up?up.t:me.t,mp=hi>lo?Math.max(0,Math.min(100,(me.t-lo)/(hi-lo)*100)):100;
+    trk=`<div class="sk-trk"><div class="ln"><i style="width:${mp.toFixed(1)}%"></i></div>${dn?`<span class="pt" style="left:0">${av(dn.nm,0,"s")}<small>${dn.no}위</small></span>`:""}<span class="pt me" style="left:${mp.toFixed(1)}%">${av("",1,"s")}</span>${up?`<span class="pt" style="left:100%">${av(up.nm,0,"s")}<small>${up.no}위</small></span>`:""}</div>`+
+     `<div class="s c">${up?`<b>${fmt(up.t-me.t+60)}</b> 더 하면 ${up.no}위`:dn?`1위예요 · 2위와 <b>${fmt(me.t-dn.t)}</b> 차이`:"1위예요"}</div>`}
+   body=pod+`<div class="sk-me">${head}${trk}</div><div class="note">이름 대신 동물 별명만 보여요.${md==="d"?" 매일 0시에 새로 세요.":md==="w"?" 오른쪽 최근 7일과 같은 기간이에요.":""}</div>`}
   return `<div class="sc rkc"><div class="hd">나의 순위${seg}</div>${body}</div>`}
  /* right panel: time left to pass the learner just above today (or the lead over 2nd when 1st) */
  function rkNext(){const x=rkList("d");if(!x||!x.me)return "";const i=x.rows.findIndex(r=>r.me);if(i<0)return "";const me=mySec().d,up=x.rows[i-1],dn=x.rows[i+1];
@@ -2714,17 +2733,22 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   const lp=Math.min(100,Math.max(0,Math.log10(Math.max(hrs,1))/3*100)),nx=MS.find(m=>m>hrs)||1000;
   const DD=Object.assign({},T.d);for(const k in O.d)DD[k]=(DD[k]||0)+O.d[k];const ds=Object.keys(DD).sort().slice(-14),avg=ds.length?ds.reduce((a,k)=>a+DD[k],0)/ds.length:0,eta=avg>60?Math.ceil((nx-hrs)*3600/avg):0;
   const tile=(k,v,u,x)=>`<div${x?` class="${x}"`:""}><div class="k">${k}</div><div class="n sm">${v}<em>${u}</em></div></div>`;
-  return rkCard()+`<div class="sc"><div class="hd">나의 공부 시간<small>1천 시간까지</small></div><div class="n">${hm(TT)}</div><div class="lad" style="--lp:${lp.toFixed(1)}%">${MS.map(m=>`<span class="${hrs>=m?"ok":""}"><i></i>${MSN[m]||m}</span>`).join("")}</div>`+
-   `<div class="s">1천 시간의 <b>${(hrs/10).toFixed(1)}%</b>${eta?` · ${MSN[nx]||nx}시간까지 약 ${eta.toLocaleString()}일`:""}</div></div>`+
-   /* v1.125.4 (RYU 2026-12-10 "공부한 날 .. 이 부분은 한줄로"): 공부한 날 · 연속 · 공부한 묶음 side by side, the bundle bar under them */
-   `<div class="sc g2 g3">${tile("공부한 날",DAYS.length,"일")}${tile("연속",streak(),"일")}${tile("공부한 묶음",pr.n.toLocaleString(),"/ "+pr.all.toLocaleString())}`+
-   `<div class="w"><div class="bar"><i style="width:${pr.bar}%"></i></div></div>`+
-   `<div class="s w">${tdn?`오늘 ${Number(tdn).toLocaleString()}명이 함께 공부했어요 · `:""}${+T.s.slice(5,7)}월 ${+T.s.slice(8,10)}일부터 센 기록${T.past>=60?` (예전 ${Math.round(T.past/60).toLocaleString()}분은 사용 기록으로 계산)`:""}</div></div>`+
-   ""}
+  /* v1.166.0 (시안 A): study time on a log ring (ticks 1·10·100·1천), then three small rings: days since the record began, the last 7 days (7 parts), bundles */
+  const d0=[T.s,DAYS[0]].filter(Boolean).sort()[0]||day(),span=Math.max(1,Math.round((Date.parse(day())-Date.parse(d0))/864e5)+1),nd=Math.min(DAYS.length,span);
+  const w7=[6,5,4,3,2,1,0].map(i=>{const x=new Date();x.setDate(x.getDate()-i);return DAYS.includes(MINE.day(x))}),w7n=w7.filter(Boolean).length,st=streak();
+  return rkCard()+`<div class="sc"><div class="hd">나의 공부 시간<small>1천 시간까지</small></div><div class="sk-tw">${ring(lp/100,116,11,`<b>${Math.floor(hrs).toLocaleString()}</b><span>시간 ${Math.floor(TT/60)%60}분</span>`,{id:"h",ticks:MS.map((m,i)=>({a:Math.min(.999,i/3),ok:hrs>=m}))})}`+
+   `<div class="sk-tl"><div class="k">다음 목표</div><div class="n sm">${MSN[nx]||nx}<em>시간</em></div><div class="s">1천 시간의 <b>${(hrs/10).toFixed(1)}%</b></div>${eta?`<div class="s">약 ${eta.toLocaleString()}일 남았어요</div>`:""}`+
+   `<div class="sk-mil">${MS.map(m=>`<span class="${hrs>=m?"ok":""}">${MSN[m]||m}</span>`).join("")}</div></div></div></div>`+
+   `<div class="sc"><div class="sk-r3"><div>${ring(nd/span,64,6,`<b>${DAYS.length}</b>`,{id:"d"})}<div class="k">공부한 날</div><small>${span.toLocaleString()}일 중</small></div>`+
+   `<div>${ring(1,64,6,`${ski("flame","fl")}<b>${st}</b>`,{id:"s",segs:7,on:w7})}<div class="k">연속</div><small>최근 7일 ${w7n}/7</small></div>`+
+   `<div>${ring(pr.all?pr.n/pr.all:0,64,6,`<b>${pr.n.toLocaleString()}</b>`,{id:"b"})}<div class="k">공부한 묶음</div><small>/ ${pr.all.toLocaleString()}</small></div></div>`+
+   `<div class="s w">${tdn?`오늘 ${Number(tdn).toLocaleString()}명이 함께 공부했어요 · `:""}${+T.s.slice(5,7)}월 ${+T.s.slice(8,10)}일부터 센 기록${T.past>=60?` (예전 ${Math.round(T.past/60).toLocaleString()}분은 사용 기록으로 계산)`:""}</div></div>`}
  /* v1.125.4 (RYU 2026-12-10): the last 7 days up to today (a Monday would show nothing for Mon–Sun), minutes written over each bar, total in the title */
- function right(){if(window.GDSIDE&&GDSIDE.on())return `<div class="sc"><div class="hd">지금 시각<span class="sdt" data-sdate></span></div>${CK2.html()}</div>`+GDSIDE.right();/* v1.157.0: … and the path they chose */const t=today(),td=day(),wk=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const k=MINE.day(x);wk.push([DN[x.getDay()],((T.d[k]||0)+(O.d[k]||0))/60,k===td,false])}const mx=Math.max(10,...wk.map(w=>w[1])),wsum=wk.reduce((a,w)=>a+w[1],0)*60;
+ function right(){const ts0=(T.d[day()]||0)+(O.d[day()]||0);if(window.GDSIDE&&GDSIDE.on())return `<div class="sc"><div class="hd">지금 시각<span class="sdt" data-sdate></span></div>${CK2.html()}</div>`+GDSIDE.right();/* v1.157.0: … and the path they chose */const t=today(),td=day(),wk=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const k=MINE.day(x);wk.push([DN[x.getDay()],((T.d[k]||0)+(O.d[k]||0))/60,k===td,false])}const mx=Math.max(10,...wk.map(w=>w[1])),wsum=wk.reduce((a,w)=>a+w[1],0)*60;
   return `<div class="sc"><div class="hd">지금 시각<span class="sdt" data-sdate></span></div>${CK2.html()}</div>`+
-   `<div class="sc"><div class="hd">오늘 공부<span class="live" data-slive></span></div><div class="tmr" data-stmr></div><div class="s">오늘 ${Object.keys(t.s).length}묶음${t.q?` · 퀴즈 ${t.q}번`:""}</div><div data-snxt>${rkNext()}</div></div>`+
+   /* v1.166.0 (시안 A): today's ring toward a 1-hour day goal (tick() moves the arc and the minutes left) */
+   `<div class="sc sk-today"><div class="hd">오늘 공부<span class="live" data-slive></span></div><div class="sk-tw">${ring(ts0/GOAL,120,12,`<b class="tmr" data-stmr></b><span data-sgoal>목표 1시간</span>`,{id:"t",live:"data-sring"})}`+
+   `<div class="sk-tl sk-ul"><div>${ski("book")}<span>묶음</span><b>${Object.keys(t.s).length}</b></div><div>${ski("quiz")}<span>퀴즈</span><b>${t.q||0}</b></div><div>${ski("clock")}<span>목표까지</span><b data-sleft></b></div></div></div><div data-snxt>${rkNext()}</div></div>`+
    `<div class="sc"><div class="hd">최근 7일<small>${wsum>=60?"합계 "+fmt(wsum):"분"}</small></div><div class="wk">${wk.map(w=>`<span class="${w[2]?"td":""}${w[3]?" fu":""}" title="${Math.round(w[1])}분"><b>${w[3]||w[1]<1?"":Math.round(w[1])}</b><i style="height:${w[3]?0:Math.max(3,w[1]/mx*30).toFixed(1)}px"></i>${w[0]}</span>`).join("")}</div></div>`}
  const cls=v=>{if(H.classList.contains("hasside")!==v)H.classList.toggle("hasside",v)};
  /* v1.123.2 (RYU 2026-12-10 "가운데가 너무 많이 줄어들지 않도록 … 아이패드에서는 글씨가 조금 커 보인다"): on the sideways iPad the whole page
@@ -2737,7 +2761,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   PZ=tab?.9:1;const pz=PZ,sd=(vw-appW)/2,w=Math.min(290,sd-(tab?22:36));[L,R].forEach(e=>{const was=e.hidden;e.hidden=false;if(was)key="";e.style.zoom=pz/z;e.style.width=(w/pz)+"px";e.classList.toggle("nar",w/pz<240);e.classList.toggle("tb",tab)});L.style.left=Math.max(8,sd-w-(tab?11:18))/pz+"px";R.style.left=(vw-sd+(tab?11:18))/pz+"px";pos()}
  function draw(){if(!L||L.hidden)return;const k=[window.GDSIDE?GDSIDE.k():"",T.t>>6,O.t,VS.n,DAYS.length,Object.keys(today().s).length,today().q,LANG.code,(localStorage.getItem(LK+"statspage")||"").length,RK&&RK.at,RM,day()].join();if(k===key)return;key=k;L.innerHTML=left();R.innerHTML=right();fit();tick(1)}
  /* RYU 2026-12-09: from the top down to half, at most 2/3 of the screen height — the popular list gives way first */
- function fit(){const lim=innerHeight*2/3-92,over=()=>L.getBoundingClientRect().height>lim;[".g2>.s.w",".rkc .note"].forEach(q=>{const e=L.querySelector(q);if(e&&over())e.remove()})}
+ function fit(){const lim=innerHeight*2/3-92,over=()=>L.getBoundingClientRect().height>lim;[".sc>.s.w",".rkc .note",".sk-mil",".sk-r3 small"].forEach(q=>{const e=L.querySelector(q);if(e&&over())e.remove()})}
  /* v1.135.0 (RYU 2026-12-10 시안 A "진짜 디지털 시계처럼"): the clock is drawn as 7-segment LCD digits (unlit segments faint) */
  const SEGS={0:"abcdef",1:"bc",2:"abged",3:"abgcd",4:"fgbc",5:"afgcd",6:"afgedc",7:"abc",8:"abcdefg",9:"abcdfg"},SEGP={a:"M3 1h12l-2 3H5z",b:"M16 2v13l-2.5-2V5z",c:"M16 17v13l-2.5-2v-8z",d:"M3 31h12l-2-3H5z",e:"M2 17v13l2.5-2v-8z",f:"M2 2v13l2.5-2V5z",g:"M3.5 16l2-1.8h7l2 1.8-2 1.8h-7z"};
  const SEG=n=>`<svg class="sg" viewBox="0 0 18 32">${Object.keys(SEGP).map(k=>`<path d="${SEGP[k]}"${SEGS[n].includes(k)?' class="on"':""}/>`).join("")}</svg>`;
@@ -2773,6 +2797,8 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   const c=q("[data-sclk]");if(c)CK2.draw(c,d);
   const dt=q("[data-sdate]");if(dt)dt.textContent=`${d.getMonth()+1}월 ${d.getDate()}일`;
   const tm=q("[data-stmr]"),ts=(T.d[day()]||0)+(O.d[day()]||0);if(tm)tm.textContent=`${Math.floor(ts/3600)}:${p2(Math.floor(ts/60)%60)}:${p2(ts%60)}`;
+  {const rg=q("[data-sring]");if(rg){const c=+rg.dataset.c,p=Math.min(1,ts/GOAL);rg.setAttribute("stroke-dasharray",`${(c*p).toFixed(2)} ${c}`);rg.setAttribute("opacity",p>0?"1":"0")}
+   const lf=q("[data-sleft]");if(lf){const m=Math.ceil((GOAL-ts)/60);lf.textContent=m>0?m+"분":"달성";lf.classList.toggle("ok",m<=0)}const gl=q("[data-sgoal]");if(gl)gl.textContent=ts>=GOAL?"목표 달성!":"목표 1시간"}
   const lv=q("[data-slive]");if(lv)lv.innerHTML=on?"<i></i>공부 중":"쉬는 중";
   const nx=q("[data-snxt]");if(nx&&on){const h=rkNext();if(nx.innerHTML!==h)nx.innerHTML=h}
   if(Date.now()-rkAt>(RK?5*60e3:30e3)&&Date.now()-rk0>8e3)rank()}
