@@ -2679,7 +2679,9 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  /* v1.166.0 (RYU 2026-12-12 시안 A "링": 통계 패널을 그래픽으로): podium with animal faces, my spot between neighbours on a track,
     rings for study time (1·10·100·1천 on a log ring), days / streak (7 parts) / bundles, and today's ring toward a 1-hour day goal.
     Data marks only use the language colour; nothing filled means "selected" except the rank buttons. */
- const GOAL=3600,AN={고래:"🐳",토끼:"🐰",사슴:"🦌",여우:"🦊",참새:"🐦",수달:"🦦",펭귄:"🐧",판다:"🐼",거북:"🐢",오리:"🦆",나비:"🦋",하마:"🦛",기린:"🦒",사자:"🦁",곰:"🐻",다람쥐:"🐿️",돌고래:"🐬",부엉이:"🦉",코끼리:"🐘",고양이:"🐱",강아지:"🐶",햄스터:"🐹",앵무새:"🦜",두루미:"🕊️",반딧불:"✨",개구리:"🐸",문어:"🐙",해마:"🐠",너구리:"🦝",오소리:"🦡",고슴도치:"🦔",알파카:"🦙"};
+ /* v1.166.1 (RYU 2026-12-12 시안 OK "목표를 1시간으로 확정하지 말고"): today's goal grows — 30분, then 1시간, then +1시간 each time it is reached; reached goals = dots on the ring + chips */
+ const goalOf=ts=>ts<1800?1800:ts<3600?3600:(Math.floor(ts/3600)+1)*3600,goalsDone=ts=>{const o=[];if(ts>=1800)o.push(1800);for(let h=3600;h<=ts;h+=3600)o.push(h);return o},gName=g=>g<3600?(g/60)+"분":(g/3600)+"시간";
+ const AN={고래:"🐳",토끼:"🐰",사슴:"🦌",여우:"🦊",참새:"🐦",수달:"🦦",펭귄:"🐧",판다:"🐼",거북:"🐢",오리:"🦆",나비:"🦋",하마:"🦛",기린:"🦒",사자:"🦁",곰:"🐻",다람쥐:"🐿️",돌고래:"🐬",부엉이:"🦉",코끼리:"🐘",고양이:"🐱",강아지:"🐶",햄스터:"🐹",앵무새:"🦜",두루미:"🕊️",반딧불:"✨",개구리:"🐸",문어:"🐙",해마:"🐠",너구리:"🦝",오소리:"🦡",고슴도치:"🦔",알파카:"🦙"};
  const anm=n=>String(n||"").split(" ")[0],av=(nm,me,c)=>me?`<span class="sk-av me ${c||""}">나</span>`:`<span class="sk-av ${c||""}" title="${esc(nm)}">${AN[anm(nm)]||esc(anm(nm).slice(0,1))}</span>`;
  const SKI={book:'<path d="M3 5.5h6a2.5 2.5 0 0 1 2.5 2.5v11a2 2 0 0 0-2-2H3z"/><path d="M21 5.5h-6a2.5 2.5 0 0 0-2.5 2.5v11a2 2 0 0 1 2-2H21z"/>',quiz:'<circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.7 2.7L16.2 9.5"/>',
   flame:'<path d="M12 3c.6 3.6 5.5 5.6 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.6 1.4-4 2.3-5.4.7 1.3 1.3 2.2 2.4 2.7.3-2.6.2-5.3.8-7.8z"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'};
@@ -2747,8 +2749,8 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  function right(){const ts0=(T.d[day()]||0)+(O.d[day()]||0);if(window.GDSIDE&&GDSIDE.on())return `<div class="sc"><div class="hd">지금 시각<span class="sdt" data-sdate></span></div>${CK2.html()}</div>`+GDSIDE.right();/* v1.157.0: … and the path they chose */const t=today(),td=day(),wk=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const k=MINE.day(x);wk.push([DN[x.getDay()],((T.d[k]||0)+(O.d[k]||0))/60,k===td,false])}const mx=Math.max(10,...wk.map(w=>w[1])),wsum=wk.reduce((a,w)=>a+w[1],0)*60;
   return `<div class="sc"><div class="hd">지금 시각<span class="sdt" data-sdate></span></div>${CK2.html()}</div>`+
    /* v1.166.0 (시안 A): today's ring toward a 1-hour day goal (tick() moves the arc and the minutes left) */
-   `<div class="sc sk-today"><div class="hd">오늘 공부<span class="live" data-slive></span></div><div class="sk-tw">${ring(ts0/GOAL,120,12,`<b class="tmr" data-stmr></b><span data-sgoal>목표 1시간</span>`,{id:"t",live:"data-sring"})}`+
-   `<div class="sk-tl sk-ul"><div>${ski("book")}<span>묶음</span><b>${Object.keys(t.s).length}</b></div><div>${ski("quiz")}<span>퀴즈</span><b>${t.q||0}</b></div><div>${ski("clock")}<span>목표까지</span><b data-sleft></b></div></div></div><div data-snxt>${rkNext()}</div></div>`+
+   `<div class="sc sk-today"><div class="hd">오늘 공부<span class="live" data-slive></span></div><div class="sk-tw">${ring(ts0/goalOf(ts0),120,12,`<b class="tmr" data-stmr></b><span data-sgoal>목표 ${gName(goalOf(ts0))}</span>`,{id:"t",live:"data-sring",ticks:goalsDone(ts0).filter(x=>x<goalOf(ts0)).map(x=>({a:x/goalOf(ts0),ok:1}))})}`+
+   `<div class="sk-tl sk-ul"><div>${ski("book")}<span>묶음</span><b>${Object.keys(t.s).length}</b></div><div>${ski("quiz")}<span>퀴즈</span><b>${t.q||0}</b></div><div>${ski("clock")}<span>목표까지</span><b data-sleft></b></div>${goalsDone(ts0).length?`<div class="sk-gd">${goalsDone(ts0).map(x=>`<i>${gName(x)} ✓</i>`).join("")}</div>`:""}</div></div><div data-snxt>${rkNext()}</div></div>`+
    `<div class="sc"><div class="hd">최근 7일<small>${wsum>=60?"합계 "+fmt(wsum):"분"}</small></div><div class="wk">${wk.map(w=>`<span class="${w[2]?"td":""}${w[3]?" fu":""}" title="${Math.round(w[1])}분"><b>${w[3]||w[1]<1?"":Math.round(w[1])}</b><i style="height:${w[3]?0:Math.max(3,w[1]/mx*30).toFixed(1)}px"></i>${w[0]}</span>`).join("")}</div></div>`}
  const cls=v=>{if(H.classList.contains("hasside")!==v)H.classList.toggle("hasside",v)};
  /* v1.123.2 (RYU 2026-12-10 "가운데가 너무 많이 줄어들지 않도록 … 아이패드에서는 글씨가 조금 커 보인다"): on the sideways iPad the whole page
@@ -2759,7 +2761,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   if(appW<(tab?640:700)*z){off();return}
   build();H.style.setProperty("--sidepw",(appW/z)+"px");cls(true);
   PZ=tab?.9:1;const pz=PZ,sd=(vw-appW)/2,w=Math.min(290,sd-(tab?22:36));[L,R].forEach(e=>{const was=e.hidden;e.hidden=false;if(was)key="";e.style.zoom=pz/z;e.style.width=(w/pz)+"px";e.classList.toggle("nar",w/pz<240);e.classList.toggle("tb",tab)});L.style.left=Math.max(8,sd-w-(tab?11:18))/pz+"px";R.style.left=(vw-sd+(tab?11:18))/pz+"px";pos()}
- function draw(){if(!L||L.hidden)return;const k=[window.GDSIDE?GDSIDE.k():"",T.t>>6,O.t,VS.n,DAYS.length,Object.keys(today().s).length,today().q,LANG.code,(localStorage.getItem(LK+"statspage")||"").length,RK&&RK.at,RM,day()].join();if(k===key)return;key=k;L.innerHTML=left();R.innerHTML=right();fit();tick(1)}
+ function draw(){if(!L||L.hidden)return;const k=[window.GDSIDE?GDSIDE.k():"",T.t>>6,O.t,VS.n,DAYS.length,Object.keys(today().s).length,today().q,LANG.code,(localStorage.getItem(LK+"statspage")||"").length,RK&&RK.at,RM,day(),goalOf((T.d[day()]||0)+(O.d[day()]||0))].join();if(k===key)return;key=k;L.innerHTML=left();R.innerHTML=right();fit();tick(1)}
  /* RYU 2026-12-09: from the top down to half, at most 2/3 of the screen height — the popular list gives way first */
  function fit(){const lim=innerHeight*2/3-92,over=()=>L.getBoundingClientRect().height>lim;[".sc>.s.w",".rkc .note",".sk-mil",".sk-r3 small"].forEach(q=>{const e=L.querySelector(q);if(e&&over())e.remove()})}
  /* v1.135.0 (RYU 2026-12-10 시안 A "진짜 디지털 시계처럼"): the clock is drawn as 7-segment LCD digits (unlit segments faint) */
@@ -2797,8 +2799,8 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   const c=q("[data-sclk]");if(c)CK2.draw(c,d);
   const dt=q("[data-sdate]");if(dt)dt.textContent=`${d.getMonth()+1}월 ${d.getDate()}일`;
   const tm=q("[data-stmr]"),ts=(T.d[day()]||0)+(O.d[day()]||0);if(tm)tm.textContent=`${Math.floor(ts/3600)}:${p2(Math.floor(ts/60)%60)}:${p2(ts%60)}`;
-  {const rg=q("[data-sring]");if(rg){const c=+rg.dataset.c,p=Math.min(1,ts/GOAL);rg.setAttribute("stroke-dasharray",`${(c*p).toFixed(2)} ${c}`);rg.setAttribute("opacity",p>0?"1":"0")}
-   const lf=q("[data-sleft]");if(lf){const m=Math.ceil((GOAL-ts)/60);lf.textContent=m>0?m+"분":"달성";lf.classList.toggle("ok",m<=0)}const gl=q("[data-sgoal]");if(gl)gl.textContent=ts>=GOAL?"목표 달성!":"목표 1시간"}
+  {const rg=q("[data-sring]");if(rg){const c=+rg.dataset.c,p=Math.min(1,ts/goalOf(ts));rg.setAttribute("stroke-dasharray",`${(c*p).toFixed(2)} ${c}`);rg.setAttribute("opacity",p>0?"1":"0")}
+   const lf=q("[data-sleft]");if(lf){const m=Math.ceil((goalOf(ts)-ts)/60);lf.textContent=m+"분"}const gl=q("[data-sgoal]");if(gl)gl.textContent="목표 "+gName(goalOf(ts))}
   const lv=q("[data-slive]");if(lv)lv.innerHTML=on?"<i></i>공부 중":"쉬는 중";
   const nx=q("[data-snxt]");if(nx&&on){const h=rkNext();if(nx.innerHTML!==h)nx.innerHTML=h}
   if(Date.now()-rkAt>(RK?5*60e3:30e3)&&Date.now()-rk0>8e3)rank()}
