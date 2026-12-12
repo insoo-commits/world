@@ -1119,3 +1119,9 @@ html body #intro#intro.m.dk .dock .dk-in{background:color-mix(in srgb,var(--ms) 
 html body #intro#intro#intro .hero .vbtn{--vc:var(--lc,#1C3A5E);background:linear-gradient(180deg,color-mix(in srgb,var(--vc) 55%,rgba(255,255,255,.30)),color-mix(in srgb,var(--vc) 62%,rgba(8,12,20,.45)));border-color:rgba(255,255,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 14px 14px -12px rgba(255,255,255,.22),inset 0 -10px 12px -10px rgba(0,0,0,.3),0 4px 14px -6px rgba(0,0,0,.45)}
 html body #intro#intro#intro.w .hero .vbtn{--vc:#1C3A5E}
 html body #intro#intro#intro .hero .vbtn .vp{color:var(--vc);box-shadow:inset 0 -2px 3px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.2)}
+
+/* v1.166.3 RYU: language card bottom shadow was cut by the hero's overflow:hidden (PC) — give the hero room below the card */
+#intro.D:not(.w) .hero.cut{padding-bottom:28px;margin-bottom:-28px}
+/* v1.166.3 RYU: 휴대폰으로 열기 QR in the middle of its card */
+#intro .igq .qrbox{justify-self:center;align-self:center;margin-inline:auto}
+#intro.D.w .inst>div:nth-child(3)>.qrbox{justify-self:center}

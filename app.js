@@ -2680,7 +2680,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
     rings for study time (1·10·100·1천 on a log ring), days / streak (7 parts) / bundles, and today's ring toward a 1-hour day goal.
     Data marks only use the language colour; nothing filled means "selected" except the rank buttons. */
  /* v1.166.1 (RYU 2026-12-12 시안 OK "목표를 1시간으로 확정하지 말고"): today's goal grows — 30분, then 1시간, then +1시간 each time it is reached; reached goals = dots on the ring + chips */
- const goalOf=ts=>ts<1800?1800:ts<3600?3600:(Math.floor(ts/3600)+1)*3600,goalsDone=ts=>{const o=[];if(ts>=1800)o.push(1800);for(let h=3600;h<=ts;h+=3600)o.push(h);return o},gName=g=>g<3600?(g/60)+"분":(g/3600)+"시간";
+ const goalOf=ts=>ts<1800?1800:ts<3600?3600:(Math.floor(ts/3600)+1)*3600,goalsDone=ts=>{const o=[];if(ts>=1800)o.push(1800);for(let h=3600;h<=ts;h+=3600)o.push(h);return o},gName=g=>g<3600?(g/60)+"분":(g/3600)+"시간";const gChips=ts=>{const d=goalsDone(ts).slice(-1);return d.map(x=>`<i>${gName(x)} ✓</i>`).join("")+`<i class="nx">${gName(goalOf(ts))}</i>`};
  const AN={고래:"🐳",토끼:"🐰",사슴:"🦌",여우:"🦊",참새:"🐦",수달:"🦦",펭귄:"🐧",판다:"🐼",거북:"🐢",오리:"🦆",나비:"🦋",하마:"🦛",기린:"🦒",사자:"🦁",곰:"🐻",다람쥐:"🐿️",돌고래:"🐬",부엉이:"🦉",코끼리:"🐘",고양이:"🐱",강아지:"🐶",햄스터:"🐹",앵무새:"🦜",두루미:"🕊️",반딧불:"✨",개구리:"🐸",문어:"🐙",해마:"🐠",너구리:"🦝",오소리:"🦡",고슴도치:"🦔",알파카:"🦙"};
  const anm=n=>String(n||"").split(" ")[0],av=(nm,me,c)=>me?`<span class="sk-av me ${c||""}">나</span>`:`<span class="sk-av ${c||""}" title="${esc(nm)}">${AN[anm(nm)]||esc(anm(nm).slice(0,1))}</span>`;
  const SKI={book:'<path d="M3 5.5h6a2.5 2.5 0 0 1 2.5 2.5v11a2 2 0 0 0-2-2H3z"/><path d="M21 5.5h-6a2.5 2.5 0 0 0-2.5 2.5v11a2 2 0 0 1 2-2H21z"/>',quiz:'<circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.7 2.7L16.2 9.5"/>',
@@ -2733,7 +2733,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  /* v1.166.2 (RYU 2026-12-12 배치 B): 오늘 공부 card leads the LEFT panel (my record: today → study time → small rings); right = clock → ranking → 최근 7일.
     Reached-goal chips show only the last two so the card keeps its height. */
  function todayCard(){const ts0=(T.d[day()]||0)+(O.d[day()]||0),t=today();return `<div class="sc sk-today"><div class="hd">오늘 공부<span class="live" data-slive></span></div><div class="sk-tw">${ring(ts0/goalOf(ts0),120,12,`<b class="tmr" data-stmr></b><span data-sgoal>목표 ${gName(goalOf(ts0))}</span>`,{id:"t",live:"data-sring",ticks:goalsDone(ts0).filter(x=>x<goalOf(ts0)).map(x=>({a:x/goalOf(ts0),ok:1}))})}`+
-   `<div class="sk-tl sk-ul"><div>${ski("book")}<span>묶음</span><b>${Object.keys(t.s).length}</b></div><div>${ski("quiz")}<span>퀴즈</span><b>${t.q||0}</b></div><div>${ski("clock")}<span>목표까지</span><b data-sleft></b></div>${goalsDone(ts0).length?`<div class="sk-gd">${goalsDone(ts0).slice(-2).map(x=>`<i>${gName(x)} ✓</i>`).join("")}</div>`:""}</div></div><div data-snxt>${rkNext()}</div></div>`}
+   `<div class="sk-tl sk-ul"><div>${ski("book")}<span>묶음</span><b>${Object.keys(t.s).length}</b></div><div>${ski("quiz")}<span>퀴즈</span><b>${t.q||0}</b></div><div>${ski("clock")}<span>목표까지</span><b data-sleft></b></div><div class="sk-gd" data-sgd>${gChips(ts0)}</div></div></div><div data-snxt>${rkNext()}</div></div>`}
  function left(){if(window.GDSIDE&&GDSIDE.on())return GDSIDE.left(stats());/* v1.157.0: a learner new to this language sees everyone's numbers */const d=stats(),Lo=LORDER(),pr=MINE.prog(Lo,isSeen),TT=T.t+O.t,hrs=TT/3600;
   const td=d&&d.daily&&d.daily.length?d.daily[d.daily.length-1]:null,tdn=td&&String(td[0]).slice(-5)===day().slice(-5)?td[1]:null;
   const lp=Math.min(100,Math.max(0,Math.log10(Math.max(hrs,1))/3*100)),nx=MS.find(m=>m>hrs)||1000;
@@ -2805,7 +2805,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   const dt=q("[data-sdate]");if(dt)dt.textContent=`${d.getMonth()+1}월 ${d.getDate()}일`;
   const tm=q("[data-stmr]"),ts=(T.d[day()]||0)+(O.d[day()]||0);if(tm)tm.textContent=`${Math.floor(ts/3600)}:${p2(Math.floor(ts/60)%60)}:${p2(ts%60)}`;
   {const rg=q("[data-sring]");if(rg){const c=+rg.dataset.c,p=Math.min(1,ts/goalOf(ts));rg.setAttribute("stroke-dasharray",`${(c*p).toFixed(2)} ${c}`);rg.setAttribute("opacity",p>0?"1":"0")}
-   const lf=q("[data-sleft]");if(lf){const m=Math.ceil((goalOf(ts)-ts)/60);lf.textContent=m+"분"}const gl=q("[data-sgoal]");if(gl)gl.textContent="목표 "+gName(goalOf(ts))}
+   const lf=q("[data-sleft]");if(lf){const m=Math.ceil((goalOf(ts)-ts)/60);lf.textContent=m+"분"}const gl=q("[data-sgoal]");if(gl)gl.textContent="목표 "+gName(goalOf(ts));const gd=q("[data-sgd]");if(gd){const h=gChips(ts);if(gd.innerHTML!==h)gd.innerHTML=h}}
   const lv=q("[data-slive]");if(lv)lv.innerHTML=on?"<i></i>공부 중":"쉬는 중";
   const nx=q("[data-snxt]");if(nx&&on){const h=rkNext();if(nx.innerHTML!==h)nx.innerHTML=h}
   if(Date.now()-rkAt>(RK?5*60e3:30e3)&&Date.now()-rk0>8e3)rank()}
