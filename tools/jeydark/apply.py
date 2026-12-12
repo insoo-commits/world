@@ -16,6 +16,7 @@ s=re.sub(r'<style id="jeydark">.*?</style>\n','',s,flags=re.S)
 # system-dark lines need the media query: wrap them
 sysd=[l for l in css.split('\n') if 'not([data-theme="light"])' in l]
 rest=[l for l in css.split('\n') if 'not([data-theme="light"])' not in l]
+rest=[l.replace('@PHONE ','') for l in rest]
 block='\n'.join(rest)+'\n@media (prefers-color-scheme:dark){\n'+'\n'.join(sysd)+'\n}\n'
 i=s.find('</head>')
 s=s[:i]+'<style id="jeydark">'+block+'</style>\n'+s[i:]
