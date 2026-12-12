@@ -34,3 +34,7 @@ DK.iph.iph-up #ipedge{background-color:var(--tint);background-image:none}
 html.iph body #stick{top:12px!important}
 html.iph:not(.vcwait) #vcdim{visibility:hidden}
 @media (min-width:601px){html.iph #ipedge{display:none}html.iph body #stick{top:0!important}}
+/* v1.165.0 (RYU "어두운화면 인트로 버튼 글자색 반전 확인"): dark intro chosen language row = the same pastel selected colour as every other selected item (from that row's own --c), text = selected text; the code badge (SW) and the check dot inside it keep the inverse look: pale badge + row colour text (the global [aria-pressed] * text rule had made the badge text pale on white) */
+html body #intro#intro#intro.dk .lrow.on{--selb:color-mix(in srgb,var(--c) 35%,#0a0d16);--selp:color-mix(in srgb,var(--c) 70%,#fff);background:linear-gradient(180deg,color-mix(in srgb,var(--selp) 95%,var(--selb)),color-mix(in srgb,var(--selp) 78%,var(--selb)) 60%)!important;border-color:color-mix(in srgb,var(--selp) 85%,var(--selb))!important}
+html body #intro#intro#intro.dk .lrow.on,html body #intro#intro#intro.dk .lrow.on :is(.lnm,.lnat,small){color:color-mix(in srgb,var(--c) 8%,#E8EBF2)!important}
+html body #intro#intro#intro.dk .lrow.on :is(.lcc,.ldot){background:color-mix(in srgb,var(--c) 6%,#E8EBF2)!important;border-color:transparent!important;color:var(--c)!important}
