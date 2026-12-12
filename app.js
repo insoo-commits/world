@@ -3290,3 +3290,11 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  window.SW_GUIDE={open:()=>open(true,0),plan:o=>GE.plan(Object.assign({},DEF,o))};
  addTab();try{drawMine()}catch(e){}try{SIDEP.redraw()}catch(e){}
 })();
+/* v1.165.0 (RYU 2026-12-12 "윗쪽 흐림", iPhone test OK): iPhone top edge bar, see html.iph in index.html head + tools/jeydark/rules.css.
+   iph-up while the title band is under the bar (bar shows the band); after that the bar takes the sticky band's colour (solid). */
+(function(){const H=document.documentElement;if(!H.classList.contains("iph"))return;const e=document.createElement("div");e.id="ipedge";document.body.insertBefore(e,document.body.firstChild);
+ const hd=document.querySelector("#app>header");let up=null;
+ const f=()=>{const r=hd&&hd.offsetParent!==null?hd.getBoundingClientRect():null,u=!!r&&r.bottom>12;if(r){e.style.setProperty("--iphh",Math.round(r.height)+"px");e.style.backgroundPosition="0 "+Math.round(r.top)+"px"}
+  if(u!==up){up=u;H.classList.toggle("iph-up",u)}
+  if(!u){const st=document.getElementById("stick"),c=st?getComputedStyle(st).backgroundColor:"";e.style.setProperty("--iped",c&&c!=="rgba(0, 0, 0, 0)"?c:getComputedStyle(document.body).backgroundColor)}};
+ addEventListener("scroll",f,{passive:true});addEventListener("resize",f);new MutationObserver(f).observe(H,{attributes:true,attributeFilter:["class","data-theme","style"]});f();setTimeout(f,800)})();
