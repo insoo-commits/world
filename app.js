@@ -2728,7 +2728,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  const mqT=matchMedia("(hover:none) and (pointer:coarse) and (orientation:landscape) and (min-width:1100px)");
  let L=null,R=null,key="";
  function build(){if(L)return;L=document.createElement("aside");R=document.createElement("aside");L.className="sidep sidel";R.className="sidep sider";L.setAttribute("aria-label","나의 학습 통계");R.setAttribute("aria-label","지금 시각과 오늘 공부");document.body.append(L,R);
-  L.addEventListener("click",e=>{const rb=e.target.closest("[data-rkm]");if(rb){RM=rb.dataset.rkm;store.set(RMK,RM);key="";draw();if(Date.now()-rkAt>60e3)rank();return}const li=e.target.closest("[data-sgo]");if(!li)return;if(P.active)stopPlay();goto(li.dataset.sgo);window.scrollTo({top:0})})}
+  /* v1.166.4 (RYU "오늘·7일 버튼 클릭이 안 돼"): since layout B (v1.166.2) the ranking card sits in the RIGHT panel, so both panels listen */const sclk=e=>{const rb=e.target.closest("[data-rkm]");if(rb){RM=rb.dataset.rkm;store.set(RMK,RM);key="";draw();if(Date.now()-rkAt>60e3)rank();return}const li=e.target.closest("[data-sgo]");if(!li)return;if(P.active)stopPlay();goto(li.dataset.sgo);window.scrollTo({top:0})};L.addEventListener("click",sclk);R.addEventListener("click",sclk)}
  function stats(){let d=null;try{d=JSON.parse(localStorage.getItem(LK+"statspage")||"null")}catch(e){}return d&&d.tl===LANG.code&&d.totals?d:null}
  /* v1.166.2 (RYU 2026-12-12 배치 B): 오늘 공부 card leads the LEFT panel (my record: today → study time → small rings); right = clock → ranking → 최근 7일.
     Reached-goal chips show only the last two so the card keeps its height. */
