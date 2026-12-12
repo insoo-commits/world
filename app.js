@@ -3290,7 +3290,7 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  window.SW_GUIDE={open:()=>open(true,0),plan:o=>GE.plan(Object.assign({},DEF,o))};
  addTab();try{drawMine()}catch(e){}try{SIDEP.redraw()}catch(e){}
 })();
-/* v1.165.0 preview (RYU 2026-12-12 "윗쪽 흐림"): iPhone top edge bar, see html.iph in index.html head + tools/jeydark/rules.css.
+/* v1.165.0 (RYU 2026-12-12 "윗쪽 흐림", iPhone test OK): iPhone top edge bar, see html.iph in index.html head + tools/jeydark/rules.css.
    iph-up while the title band is under the bar (bar shows the band); after that the bar takes the sticky band's colour (solid). */
 (function(){const H=document.documentElement;if(!H.classList.contains("iph"))return;const e=document.createElement("div");e.id="ipedge";document.body.insertBefore(e,document.body.firstChild);
  const hd=document.querySelector("#app>header");let up=null;
