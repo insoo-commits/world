@@ -946,7 +946,7 @@ function snapLater(){clearTimeout(snapT);snapT=setTimeout(function(){try{
   if(P.active||S.q.trim()||S.mode==="quiz"||Object.keys(S.flipped||{}).length||document.documentElement.classList.contains("pre"))return;
   const a=$("#app"),sc=document.querySelector('script[src^="app.js"]');if(!a||!sc)return;
   a.querySelectorAll("select option").forEach(o=>o.toggleAttribute("selected",o.selected));
-  localStorage.setItem(LK+"snap",JSON.stringify({v:sc.getAttribute("src"),sig:snapSig(),g:a.getAttribute("data-g"),c:a.className,h:["stats","groups","subs","sinfo","band","controls","view"].map(i=>[i,document.getElementById(i).innerHTML])}))}catch(e){try{localStorage.removeItem(LK+"snap")}catch(e2){}}},500)}
+  localStorage.setItem(LK+"snap",JSON.stringify({v:sc.getAttribute("src"),sig:snapSig(),g:a.getAttribute("data-g"),c:a.className,x:["lhead","sheet","controls","band","view"].map(i=>{const e=document.getElementById(i);return [i,e.className,e.hidden]}),r:[...document.documentElement.classList].filter(k=>/^(cdd|dkon|wsl|wson|hband|hbw|hasside|tabz)$/.test(k)),rs:["--dkh","--dkp","--sidepw"].map(k=>[k,document.documentElement.style.getPropertyValue(k)]).filter(x=>x[1]),hs:(a.querySelector("header")||{getAttribute(){return ""}}).getAttribute("style")||"",hf:(a.querySelector("header .hflag")||{}).outerHTML||"",mi:document.getElementById("mine")?document.getElementById("mine").innerHTML:null,h:["stats","groups","subs","sinfo","band","controls","view"].map(i=>[i,document.getElementById(i).innerHTML])}))}catch(e){try{localStorage.removeItem(LK+"snap")}catch(e2){}}},500)}
 /* v14.22: if the selected 대분류/소분류 chip is cut off or off-screen in its sideways-scrolling row, scroll the row just enough to show it (plus a peek of the neighbour) */
 /* v1.135.2 (RYU 2026-12-10 "본문에 들어가면 선택된 주메뉴와 보조메뉴가 보여야 함", "보조메뉴 좌측 스크롤이 필요할 때가 있음"): the chosen tab/chip place is read from
    its on-screen rect (PC/iPad pages use CSS zoom, and offsetLeft counted from another parent), so the chosen chip is no longer left off-screen and the first chip is not cut on the left */
@@ -1576,12 +1576,14 @@ document.addEventListener("keydown",e=>{if(S.mode!=="quiz"||e.ctrlKey||e.metaKey
 {/* 어두운 화면 규칙은 대부분 OS 설정(@media)에만 있어서, 같은 규칙을 [data-theme="dark"]용으로 한 번 복사 */
  const out=[];for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}
   for(const r of rs)if(r.media&&/prefers-color-scheme:\s*dark/.test(r.media.mediaText))for(const x of r.cssRules){if(!x.selectorText)continue;const sel=x.selectorText.split(",").map(s=>s.trim()).filter(s=>s.includes(':root:not([data-theme="light"])')).map(s=>s.replace(/:root:not\(\[data-theme="light"\]\)/g,':root[data-theme="dark"]'));if(sel.length)out.push(sel.join(",")+"{"+x.style.cssText+"}")}}
- const st=document.createElement("style");st.id="v40dark";st.textContent=out.join("\n");document.head.appendChild(st)}
+ {const o=document.getElementById("v40dark");if(o)o.remove()}/* v1.162.0: index.html may have made it early; made again here with every style sheet */const st=document.createElement("style");st.id="v40dark";st.textContent=out.join("\n");document.head.appendChild(st)}
 /* 화면·글자 크기 단추: 공용 부품 core prefs (tools/core/prefs.js, 위 core 블록, 2026-11-28). 값은 lao-pref에 그대로 저장 */
-function applyPrefs(){PREFS.apply()}
-PREFS.init({get:()=>PREF,set:(k,v)=>{PREF[k]=v;store.set(LK+"pref",PREF)},
+/* v1.162.0 (RYU 2026-12-12 "새로고침하면 밝은 화면·다른 크기가 떴다가 바뀜"): a copy of this language's theme + text size under sw-pref-now, so index.html sets them before the first paint */
+function prefNow(){try{localStorage.setItem("sw-pref-now",JSON.stringify({theme:PREF.theme||"auto",fz:PREF.fz||1}))}catch(e){}}
+function applyPrefs(){PREFS.apply();prefNow()}
+PREFS.init({get:()=>PREF,set:(k,v)=>{PREF[k]=v;store.set(LK+"pref",PREF);prefNow()},
   box:()=>{let box=document.getElementById("prefs");if(!box){const v=document.querySelector(".ver");if(!v)return null;v.insertAdjacentHTML("beforebegin",`<div class="prefs" id="prefs"></div>`);box=document.getElementById("prefs")}return box},
-  after:()=>{if(S.mode==="cards")try{fitBig()}catch(_){}else try{fitNotes();placeTones()}catch(_){}}});
+  after:()=>{if(S.mode==="cards")try{fitBig()}catch(_){}else try{fitNotes();placeTones()}catch(_){}}});prefNow();
 
 /* ---------- 제목(또는 위 고정 줄의 SpeakWorld)을 누르면 첫 메뉴 첫 묶음, 맨 위로 ---------- */
 for(const el of [document.querySelector("#app header .brand"),document.querySelector("#stick .strow > b")])if(el){el.style.cursor="pointer";el.setAttribute("role","link");el.setAttribute("tabindex","0");el.title="처음으로";
