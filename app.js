@@ -1372,7 +1372,7 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
 /* v1.21.0 RYU 2026-12-01: the 말풍선 친구 (top-right of the hero, 다음 새 묶음 card, help heads) blinks now and then, curious and waiting: a quick close-open every 2.5–6.5 s, sometimes twice in a row, and now and then a small head tilt. The closed-eye picture is a second webp swapped in for ~0.13 s; off with reduced motion and while the tab is hidden */
 /* v1.21.2 RYU: blink kept with reduced motion (only the tilt stops); the closed eyes are a twin picture laid over the mascot */
 (function(){const RM=matchMedia("(prefers-reduced-motion: reduce)");
- const Q="img.elehd,img.nxele,img.hhele,img.elep",RE=/img\/ele\/(main|think)\.webp$/,L=new WeakMap();
+ const Q="img.elehd,img.nxele,img.hhele,img.elep,#guide .wzh img",RE=/img\/ele\/(main|think)\.webp$/,L=new WeakMap();
  /* each mascot gets a twin <img> with the closed eyes, laid exactly over it and kept painted at opacity .001, so showing it is instant (swapping src waited for the decode and the eyes often never closed on screen) */
  const twin=e=>{let t=L.get(e);if(t&&t.parentNode!==e.parentNode){t.remove();t=null}
   if(!t){t=document.createElement("img");t.className="eleb";t.alt="";t.setAttribute("aria-hidden","true");t.src=e.getAttribute("src").replace(/\.webp$/,"-b.webp");e.after(t);L.set(e,t)}
@@ -1384,15 +1384,18 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
   els.forEach(twin);/* first round only makes the twins (they load and decode), later rounds blink */
   if(n<2)return;
   if(n%4===0&&!RM.matches)els.forEach(e=>{tilt(e);tilt(L.get(e))});
-  shut(els,140+Math.random()*40);if(Math.random()<.25)setTimeout(()=>shut(vis(),120),300)};
+  shut(els,140+Math.random()*40);if(Math.random()<.25)setTimeout(()=>shut(vis(),120),300);
+  /* v1.159.0 RYU 2026-12-12 "학습안내의 말랑이도 움직이고": the 학습안내 말랑이 (main or happy) also tilts every 4th round and does a small bounce every 3rd */
+  if(!RM.matches)document.querySelectorAll("#guide .wzh img:not(.eleb)").forEach(e=>{if(!e.offsetParent||e.classList.contains("elejump"))return;const t=L.get(e),ok=t&&t.parentNode===e.parentNode?t:null;
+   if(n%3===0)[e,ok].forEach(x=>{if(!x)return;x.classList.remove("eletilt","elebob");void x.offsetWidth;x.classList.add("elebob")});else if(n%4===0&&!RE.test(e.getAttribute("src")||""))tilt(e)})};
  setTimeout(tick,600);
  /* v1.114.0 RYU 2026-12-08: on the intro, a mouse over a mascot (v1.115.0: or a tap) makes it blink and hop (깡총) twice; mouse only (touch taps don't), no hop with reduced motion (the blink stays, same rule as the tilt) */
  const IQ=/img\/ele\/[a-z]+\.webp$/;
- const hop=ev=>{if(ev.type==="pointerover"&&ev.pointerType!=="mouse")return;const e=ev.target;if(!(e instanceof HTMLImageElement)||!e.closest("#intro")||!IQ.test(e.getAttribute("src")||"")||e.classList.contains("elejump"))return;
+ const hop=ev=>{if(ev.type==="pointerover"&&ev.pointerType!=="mouse")return;const e=ev.target;if(!(e instanceof HTMLImageElement)||!e.closest("#intro,#guide .wzh")||e.classList.contains("eleb")||!IQ.test(e.getAttribute("src")||"")||e.classList.contains("elejump"))return;
   const t=RE.test(e.getAttribute("src"))?twin(e):null;
   if(t&&t.complete&&t.naturalWidth){t.classList.add("on");setTimeout(()=>t.classList.remove("on"),150);setTimeout(()=>{t.classList.add("on");setTimeout(()=>t.classList.remove("on"),120)},330)}
   /* v1.115.0: the hop plays even with "reduce motion" on (RYU's PC has it on and saw only the blink): it is short and only comes when the user points or taps */
-  [e,t].forEach(x=>{if(!x)return;x.classList.remove("eletilt","elejump");void x.offsetWidth;x.classList.add("elejump")});
+  [e,t].forEach(x=>{if(!x)return;x.classList.remove("eletilt","elebob","elejump");void x.offsetWidth;x.classList.add("elejump")});
   setTimeout(()=>[e,t].forEach(x=>x&&x.classList.remove("elejump")),1020)};
  /* v1.115.0 RYU: a finger tap on the pad/phone does the same (mouse = hover, touch = tap) */
  document.addEventListener("pointerover",hop);
@@ -1423,6 +1426,10 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
     The world screen (no language yet) says it in a different language each time */
  const HI={lo:["ສະບາຍດີ!","싸바이디!"],th:["สวัสดีค่ะ!","싸왓디 카!"],km:["សួស្តី!","쑤어쓰다이!"],vi:["Xin chào!","씬 짜오!"],id:["Halo!","할로!"],ne:["नमस्ते!","너머스떼!"],bn:["আসসালামু আলাইকুম!","앗살라무 알라이꿈!"],mn:["Сайн уу!","샌 오!"],sw:["Jambo!","잠보!"],rw:["Muraho!","무라호!"],en:["Hello!","헬로!"],es:["¡Hola!","올라!"],el:["Γεια σου!","야 수!"]};
  let hiA=null,hiLast="";
+ /* v1.159.0 RYU 2026-12-12 "학습안내의 말랑이도 … 터치하면 깡총": a tap or click on the 학습안내 말랑이 = hop + the same hello voice (its own speech bubble is already beside it, so no extra bubble) */
+ document.addEventListener("click",ev=>{const e=ev.target;if(!(e instanceof HTMLImageElement)||e.classList.contains("eleb")||!e.closest("#guide .wzh")||!IQ.test(e.getAttribute("src")||""))return;
+  const c=window.LANG&&HI[LANG.code]?LANG.code:"en";e.classList.remove("elejump");hop({type:"click",target:e});
+  try{if(hiA)hiA.pause();hiA=new Audio("img/ele/hi/"+c+".mp3");hiA.setAttribute("playsinline","");const p=hiA.play();if(p&&p.catch)p.catch(()=>{})}catch(_){}});
  document.addEventListener("click",ev=>{const e=ev.target;if(!(e instanceof HTMLImageElement)||!e.closest("#intro")||!IQ.test(e.getAttribute("src")||""))return;
   if(Date.now()-dragged<400)return;
   const w=!!e.closest("#intro.w"),cs=Object.keys(HI).filter(c=>c!==hiLast);let c=!w&&window.LANG&&HI[LANG.code]?LANG.code:cs[Math.floor(Math.random()*cs.length)];hiLast=c;
