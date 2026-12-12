@@ -2722,8 +2722,8 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
    `<div class="s w">${tdn?`오늘 ${Number(tdn).toLocaleString()}명이 함께 공부했어요 · `:""}${+T.s.slice(5,7)}월 ${+T.s.slice(8,10)}일부터 센 기록${T.past>=60?` (예전 ${Math.round(T.past/60).toLocaleString()}분은 사용 기록으로 계산)`:""}</div></div>`+
    ""}
  /* v1.125.4 (RYU 2026-12-10): the last 7 days up to today (a Monday would show nothing for Mon–Sun), minutes written over each bar, total in the title */
- function right(){if(window.GDSIDE&&GDSIDE.on())return `<div class="sc"><div class="hd">지금 시각<span class="sdt" data-sdate></span></div><div class="clk" data-sclk></div></div>`+GDSIDE.right();/* v1.157.0: … and the path they chose */const t=today(),td=day(),wk=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const k=MINE.day(x);wk.push([DN[x.getDay()],((T.d[k]||0)+(O.d[k]||0))/60,k===td,false])}const mx=Math.max(10,...wk.map(w=>w[1])),wsum=wk.reduce((a,w)=>a+w[1],0)*60;
-  return `<div class="sc"><div class="hd">지금 시각<span class="sdt" data-sdate></span></div><div class="clk" data-sclk></div></div>`+
+ function right(){if(window.GDSIDE&&GDSIDE.on())return `<div class="sc"><div class="hd">지금 시각<span class="sdt" data-sdate></span></div>${CK2.html()}</div>`+GDSIDE.right();/* v1.157.0: … and the path they chose */const t=today(),td=day(),wk=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const k=MINE.day(x);wk.push([DN[x.getDay()],((T.d[k]||0)+(O.d[k]||0))/60,k===td,false])}const mx=Math.max(10,...wk.map(w=>w[1])),wsum=wk.reduce((a,w)=>a+w[1],0)*60;
+  return `<div class="sc"><div class="hd">지금 시각<span class="sdt" data-sdate></span></div>${CK2.html()}</div>`+
    `<div class="sc"><div class="hd">오늘 공부<span class="live" data-slive></span></div><div class="tmr" data-stmr></div><div class="s">오늘 ${Object.keys(t.s).length}묶음${t.q?` · 퀴즈 ${t.q}번`:""}</div><div data-snxt>${rkNext()}</div></div>`+
    `<div class="sc"><div class="hd">최근 7일<small>${wsum>=60?"합계 "+fmt(wsum):"분"}</small></div><div class="wk">${wk.map(w=>`<span class="${w[2]?"td":""}${w[3]?" fu":""}" title="${Math.round(w[1])}분"><b>${w[3]||w[1]<1?"":Math.round(w[1])}</b><i style="height:${w[3]?0:Math.max(3,w[1]/mx*30).toFixed(1)}px"></i>${w[0]}</span>`).join("")}</div></div>`}
  const cls=v=>{if(H.classList.contains("hasside")!==v)H.classList.toggle("hasside",v)};
@@ -2741,10 +2741,36 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  /* v1.135.0 (RYU 2026-12-10 시안 A "진짜 디지털 시계처럼"): the clock is drawn as 7-segment LCD digits (unlit segments faint) */
  const SEGS={0:"abcdef",1:"bc",2:"abged",3:"abgcd",4:"fgbc",5:"afgcd",6:"afgedc",7:"abc",8:"abcdefg",9:"abcdfg"},SEGP={a:"M3 1h12l-2 3H5z",b:"M16 2v13l-2.5-2V5z",c:"M16 17v13l-2.5-2v-8z",d:"M3 31h12l-2-3H5z",e:"M2 17v13l2.5-2v-8z",f:"M2 2v13l2.5-2V5z",g:"M3.5 16l2-1.8h7l2 1.8-2 1.8h-7z"};
  const SEG=n=>`<svg class="sg" viewBox="0 0 18 32">${Object.keys(SEGP).map(k=>`<path d="${SEGP[k]}"${SEGS[n].includes(k)?' class="on"':""}/>`).join("")}</svg>`;
+ /* v1.163.0 (RYU 2026-12-12 시안 B "도시명, 두 시계 나란히"): where I am + the studied language's city, side by side (HH:MM + weekday).
+    Languages spoken in several countries go round them every 8 s (dots). My place = the device time zone (Intl) → Korean city name; unknown zone → "내 위치". Flags = img/flag/c/<cc>.svg (flag-icons, MIT). */
+ const CK2=(()=>{const TG={lo:[["루앙프라방","la","Asia/Vientiane","라오스"]],th:[["방콕","th","Asia/Bangkok","태국"]],km:[["프놈펜","kh","Asia/Phnom_Penh","캄보디아"]],vi:[["하노이","vn","Asia/Ho_Chi_Minh","베트남"]],
+   id:[["자카르타","id","Asia/Jakarta","인도네시아"],["발리","id","Asia/Makassar","인도네시아"]],ne:[["카트만두","np","Asia/Kathmandu","네팔"]],bn:[["다카","bd","Asia/Dhaka","방글라데시"]],mn:[["울란바토르","mn","Asia/Ulaanbaatar","몽골"]],
+   sw:[["다르에스살람","tz","Africa/Dar_es_Salaam","탄자니아"],["나이로비","ke","Africa/Nairobi","케냐"]],rw:[["키갈리","rw","Africa/Kigali","르완다"]],
+   en:[["마닐라","ph","Asia/Manila","필리핀"],["나이로비","ke","Africa/Nairobi","케냐"],["뉴델리","in","Asia/Kolkata","인도"],["수바","fj","Pacific/Fiji","피지"]],
+   es:[["과테말라시티","gt","America/Guatemala","과테말라"],["산살바도르","sv","America/El_Salvador","엘살바도르"],["마나과","ni","America/Managua","니카라과"]],el:[["아테네","gr","Europe/Athens","그리스"]]};
+  const HM={"Asia/Seoul":["서울","kr"],"Asia/Tokyo":["도쿄","jp"],"Asia/Shanghai":["베이징","cn"],"Asia/Hong_Kong":["홍콩","hk"],"Asia/Taipei":["타이베이","tw"],"Asia/Vientiane":["비엔티안","la"],"Asia/Bangkok":["방콕","th"],"Asia/Phnom_Penh":["프놈펜","kh"],"Asia/Ho_Chi_Minh":["호찌민","vn"],"Asia/Saigon":["호찌민","vn"],"Asia/Jakarta":["자카르타","id"],"Asia/Makassar":["발리","id"],"Asia/Manila":["마닐라","ph"],"Asia/Singapore":["싱가포르","sg"],"Asia/Kuala_Lumpur":["쿠알라룸푸르","my"],"Asia/Yangon":["양곤","mm"],"Asia/Rangoon":["양곤","mm"],"Asia/Dhaka":["다카","bd"],"Asia/Kathmandu":["카트만두","np"],"Asia/Katmandu":["카트만두","np"],"Asia/Kolkata":["뉴델리","in"],"Asia/Calcutta":["뉴델리","in"],"Asia/Ulaanbaatar":["울란바토르","mn"],"Asia/Dubai":["두바이","ae"],
+   "Africa/Nairobi":["나이로비","ke"],"Africa/Dar_es_Salaam":["다르에스살람","tz"],"Africa/Kigali":["키갈리","rw"],"Africa/Kampala":["캄팔라","ug"],"Africa/Addis_Ababa":["아디스아바바","et"],"Europe/Athens":["아테네","gr"],"Europe/London":["런던","gb"],"Europe/Paris":["파리","fr"],"Europe/Berlin":["베를린","de"],
+   "America/New_York":["뉴욕","us"],"America/Chicago":["시카고","us"],"America/Denver":["덴버","us"],"America/Los_Angeles":["로스앤젤레스","us"],"America/Toronto":["토론토","ca"],"America/Vancouver":["밴쿠버","ca"],"America/Guatemala":["과테말라시티","gt"],"America/El_Salvador":["산살바도르","sv"],"America/Managua":["마나과","ni"],"America/Mexico_City":["멕시코시티","mx"],"Pacific/Honolulu":["호놀룰루","us"],"Pacific/Fiji":["수바","fj"],"Australia/Sydney":["시드니","au"],"Pacific/Auckland":["오클랜드","nz"]};
+  let tz0="";try{tz0=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+  const me=HM[tz0]||["내 위치",""];let ri=0,rAt=Date.now();
+  const P=(tz,d)=>{const o={};try{new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",weekday:"short"}).formatToParts(d).forEach(x=>o[x.type]=x.value)}catch(e){return null}if(o.hour==="24")o.hour="00";return o},
+   U=o=>Date.UTC(+o.year,o.month-1,+o.day,+o.hour,+o.minute);
+  const fl=c=>c?`<img class="cfl" src="img/flag/c/${c}.svg" alt="" width="16" height="16">`:"",
+   lcd=(v,dw)=>`<span class="lcd ck2l" aria-hidden="true"><span class="hm">${SEG(v[0])}${SEG(v[1])}<svg class="sgc" viewBox="0 0 6 32"><circle cx="3" cy="10" r="1.8" class="on"/><circle cx="3" cy="22" r="1.8" class="on"/></svg>${SEG(v[2])}${SEG(v[3])}</span><i class="dw">${dw}</i></span>`;
+  const list=()=>TG[LANG.code]||[];
+  function gap(t,d){const a=P(t,d),b=P(tz0||"UTC",d);if(!a||!b)return"";const m=Math.round((U(a)-U(b))/60e3);if(!m)return"같은 시각";const x=Math.abs(m),h=Math.floor(x/60),mm=x%60;
+   return `${h?h+"시간":""}${mm?(h?" ":"")+mm+"분":""} ${m<0?"느림":"빠름"}${a.day!==b.day?` <em class="xd">${m>0?"내일":"어제"}</em>`:""}`}
+  return {html:()=>`<div class="ck2" data-sclk></div>`,
+   draw(c,d){const L=list();if(L.length>1&&Date.now()-rAt>=8e3){ri=(ri+1)%L.length;rAt=Date.now()}if(ri>=L.length)ri=0;const t=L[ri];
+    const col=(nm,cc,tz,sub,tip,dots)=>{const o=tz?P(tz,d):{hour:p2(d.getHours()),minute:p2(d.getMinutes()),weekday:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()]};if(!o)return"";
+     return `<div class="ck2c"${tip?` title="${tip}"`:""}><div class="ck2n">${fl(cc)}<b>${nm}</b></div>${lcd(o.hour+o.minute,o.weekday.toUpperCase())}<small>${sub}</small>${dots||""}</div>`};
+    const dots=L.length>1?`<span class="rdots">${L.map((_,i)=>`<i class="${i===ri?"on":""}"></i>`).join("")}</span>`:"";
+    const h=col(me[0],me[1],"",  "내가 있는 곳","")+(t?col(t[0],t[1],t[2],gap(t[2],d),`${t[3]} · ${t[0]}`,dots):"");
+    if(c.dataset.v!==h){c.dataset.v=h;c.innerHTML=h;const o=t&&P(t[2],d);c.setAttribute("aria-label",`${me[0]} ${p2(d.getHours())}:${p2(d.getMinutes())}`+(o?`, ${t[0]} ${o.hour}:${o.minute}`:""))}}}})();
  function tick(only){const d=new Date(),h=d.getHours(),m=d.getMinutes(),s=d.getSeconds();
   if(!only){const a=active();if(a){const k=day();T.d[k]=(T.d[k]||0)+1;T.t++;dirty++;/* v1.122.0: active minutes as ranges T.r [[from,to]] (minute numbers), so linked devices open at the same time count once */const mi=Math.floor(Date.now()/60e3),rr=T.r||(T.r=[]),l=rr[rr.length-1];if(l&&mi-l[1]<=1&&mi>=l[0])l[1]=mi;else rr.push([mi,mi]);if(dirty>=15)save()}if(a!==on){on=a;if(R)R.classList.toggle("on",a)}}
   if(!R||R.hidden)return;const q=x=>R.querySelector(x);
-  const c=q("[data-sclk]");if(c){const dw=["SUN","MON","TUE","WED","THU","FRI","SAT"][d.getDay()],v=p2(h)+p2(m)+p2(s)+dw;if(c.dataset.v!==v){c.dataset.v=v;c.setAttribute("aria-label",`${p2(h)}:${p2(m)}:${p2(s)}`);c.innerHTML=`<span class="lcd" aria-hidden="true"><span class="hm">${SEG(v[0])}${SEG(v[1])}<svg class="sgc" viewBox="0 0 6 32"><circle cx="3" cy="10" r="1.8" class="on"/><circle cx="3" cy="22" r="1.8" class="on"/></svg>${SEG(v[2])}${SEG(v[3])}</span><span class="sw"><span class="ss">${SEG(v[4])}${SEG(v[5])}</span><i class="dw">${dw}</i></span></span>`}}
+  const c=q("[data-sclk]");if(c)CK2.draw(c,d);
   const dt=q("[data-sdate]");if(dt)dt.textContent=`${d.getMonth()+1}월 ${d.getDate()}일`;
   const tm=q("[data-stmr]"),ts=(T.d[day()]||0)+(O.d[day()]||0);if(tm)tm.textContent=`${Math.floor(ts/3600)}:${p2(Math.floor(ts/60)%60)}:${p2(ts%60)}`;
   const lv=q("[data-slive]");if(lv)lv.innerHTML=on?"<i></i>공부 중":"쉬는 중";

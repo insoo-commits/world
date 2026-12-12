@@ -3555,6 +3555,23 @@ html body .sidep.sidep.sidep.sidep .lcd .dw{all:unset;display:block;font:800 13p
 html body .sidep.sidep.sidep.sidep.tb .lcd .dw{font-size:9.5px}
 html body .sidep.sidep.sidep.sidep.nar .lcd .dw{font-size:11px}
 html body .sidep.sidep.sidep.sidep .hd .sdt{margin-left:auto;font-weight:700;color:var(--muted);font-size:.92em;letter-spacing:0}
+/* v1.163.0 (RYU 2026-12-12 시안 B): two clocks side by side — where I am + the studied language's city */
+html body .sidep.sidep.sidep.sidep .ck2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html body .sidep.sidep.sidep.sidep .ck2c{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+html body .sidep.sidep.sidep.sidep .ck2n{display:flex;align-items:center;gap:5px;font-size:14px;white-space:nowrap;max-width:100%}
+html body .sidep.sidep.sidep.sidep .ck2n b{font-weight:800;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
+html body .sidep.sidep.sidep.sidep .cfl{width:16px;height:16px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+html body .sidep.sidep.sidep.sidep .ck2c small{color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap}
+html body .sidep.sidep.sidep.sidep .ck2 .xd{font-style:normal;font-size:11px;font-weight:800;color:var(--lc);border:1px solid color-mix(in srgb,var(--lc) 45%,transparent);border-radius:6px;padding:0 4px;margin-left:3px}
+html body .sidep.sidep.sidep.sidep .ck2 .rdots{display:inline-flex;gap:4px}html body .sidep.sidep.sidep.sidep .ck2 .rdots i{width:6px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--lc) 25%,transparent)}html body .sidep.sidep.sidep.sidep .ck2 .rdots i.on{background:var(--lc)}
+html body .sidep.sidep.sidep.sidep .lcd.ck2l{width:100%;box-sizing:border-box;justify-content:center;align-items:flex-end;padding:7px 6px 6px;gap:4px}
+html body .sidep.sidep.sidep.sidep .lcd.ck2l .hm{gap:2px}
+html body .sidep.sidep.sidep.sidep .lcd.ck2l .sg{height:28px;width:15.5px}html body .sidep.sidep.sidep.sidep .lcd.ck2l .sgc{height:28px;width:6px}
+html body .sidep.sidep.sidep.sidep .lcd.ck2l .dw{font-size:9.5px;transform:skewX(-7deg)}
+html body .sidep.sidep.sidep.sidep.nar .ck2,html body .sidep.sidep.sidep.sidep.tb .ck2{gap:6px}
+html body .sidep.sidep.sidep.sidep.nar .lcd.ck2l .sg,html body .sidep.sidep.sidep.sidep.tb .lcd.ck2l .sg{height:22px;width:12px}html body .sidep.sidep.sidep.sidep.nar .lcd.ck2l .sgc,html body .sidep.sidep.sidep.sidep.tb .lcd.ck2l .sgc{height:22px;width:5px}
+html body .sidep.sidep.sidep.sidep.nar .lcd.ck2l .dw,html body .sidep.sidep.sidep.sidep.tb .lcd.ck2l .dw{display:none}
+html body .sidep.sidep.sidep.sidep.nar .ck2n,html body .sidep.sidep.sidep.sidep.tb .ck2n{font-size:12.5px}html body .sidep.sidep.sidep.sidep.nar .ck2c small,html body .sidep.sidep.sidep.sidep.tb .ck2c small{font-size:11px}
 /* v1.151.3 RYU: 모아 읽기 + 관련 묶음 card head stood apart from its rows (wrapper flex gap 6px / 4px) — no gap, head joins the rows */
 html body:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15) #view :is(.dlg.smb,.box.rel){gap:0!important;row-gap:0!important}
 /* v1.151.5 RYU: section card head gets the faint big title watermark in the learned script (like the word-card head); phone = Korean on its own line under the title, repeat button on that Korean line at the right; PC/pad keep one line (room enough, head stays slim) */
