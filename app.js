@@ -3335,3 +3335,10 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
 (function(){const S=".lo,.t1,.w,.big,.mgl,.mgw,.xl-o .t,.xl-row .t1,.xl-big .t";let q=0;
  const run=()=>{q=0;try{const c=typeof LANG!=="undefined"&&LANG&&LANG.code;if(!c||c==="ko")return;document.querySelectorAll(S).forEach(e=>{if(e.hasAttribute("lang")||e.closest("[lang]:not(html)"))return;if(!/[ㄱ-ㆎ가-힣]/.test(e.textContent))e.setAttribute("lang",c)})}catch(e){}};
  new MutationObserver(()=>{if(!q)q=requestAnimationFrame(run)}).observe(document.body,{childList:true,subtree:true});run()})();
+
+/* v1.170.0 RYU 2026-12-13: menu row edge fade — mark which side of the main tabs / sub chips / sticky tabs still has more to scroll (.fl left, .fr right); CSS index.html "v1.170.0". Rows are re-rendered, so listen on the document (scroll doesn't bubble: capture) and re-check after DOM / size changes. */
+(function(){const S=["#groups","#subs","#stickG"];let q=0;
+ const f=e=>{if(!e)return;const m=e.scrollWidth-e.clientWidth;const l=e.scrollLeft>2,r=m>2&&e.scrollLeft<m-2;if(e.classList.contains("fl")!==l)e.classList.toggle("fl",l);if(e.classList.contains("fr")!==r)e.classList.toggle("fr",r)};
+ const all=()=>{q=0;S.forEach(s=>f(document.querySelector(s)))};const later=()=>{if(!q)q=requestAnimationFrame(all)};
+ document.addEventListener("scroll",e=>{const t=e.target;if(t&&t.id&&S.indexOf("#"+t.id)>=0)f(t);else if(t===document)later()},{capture:true,passive:true});
+ addEventListener("resize",later);new MutationObserver(later).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","class","aria-pressed"]});all()})();
