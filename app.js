@@ -118,6 +118,8 @@ window.APPCFG = {
     var p = O.get() || {}, th = p.theme || "auto", fz = p.fz || 1, r = document.documentElement;
     if (th === "light" || th === "dark") r.setAttribute("data-theme", th); else r.removeAttribute("data-theme");
     r.style.setProperty("--fz", String(fz));
+    /* v1.174.2 (RYU 2026-12-14 "설정창 글자는 바뀌는데 본문은 안 바뀜", iPad Safari): Safari did not re-apply #view/#band{zoom:var(--fz)} when --fz changed, so the zoom is also set on them directly */
+    ["view", "band"].forEach(function(id){ var e = document.getElementById(id); if (e) e.style.zoom = String(fz); });
     /* v1.52.0 RYU 2026-12-04: bigger text = a little less line spacing (data-fz 2 = A+, 3 = A++), so more lines fit on a screen */
     r.setAttribute("data-fz", fz > 1.2 ? "3" : fz > 1.05 ? "2" : "1");
     var box = O.box && O.box(); if (!box) return;
