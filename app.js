@@ -3331,3 +3331,7 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
   if(u!==up){up=u;H.classList.toggle("iph-up",u)}
   if(!u){const st=document.getElementById("stick"),c=st?getComputedStyle(st).backgroundColor:"";e.style.setProperty("--iped",c&&c!=="rgba(0, 0, 0, 0)"?c:getComputedStyle(document.body).backgroundColor)}};
  addEventListener("scroll",f,{passive:true});addEventListener("resize",f);new MutationObserver(f).observe(H,{attributes:true,attributeFilter:["class","data-theme","style"]});f();setTimeout(f,800)})();
+/* v1.168.0 (RYU 2026-12-13 "영어는 필요시 - 을 넣어서 줄바꿈"): hyphens:auto needs the text's own language. Target-language text (class lo, word heads, sentence lines, quiz/flash faces) gets lang=<pack code> when it holds no Hangul; Korean text keeps lang=ko from <html>. */
+(function(){const S=".lo,.t1,.w,.big,.mgl,.mgw,.xl-o .t,.xl-row .t1,.xl-big .t";let q=0;
+ const run=()=>{q=0;try{const c=typeof LANG!=="undefined"&&LANG&&LANG.code;if(!c||c==="ko")return;document.querySelectorAll(S).forEach(e=>{if(e.hasAttribute("lang")||e.closest("[lang]:not(html)"))return;if(!/[ㄱ-ㆎ가-힣]/.test(e.textContent))e.setAttribute("lang",c)})}catch(e){}};
+ new MutationObserver(()=>{if(!q)q=requestAnimationFrame(run)}).observe(document.body,{childList:true,subtree:true});run()})();

@@ -44,7 +44,7 @@ const CSS = `html.swbon #intro{pointer-events:none}#swboard{position:fixed;inset
 #swboard .xt-lang{background:#E4F1E8;color:#3B7650}#swboard .xt-bug{background:#F8E6EB;color:#A23B57}#swboard .xt-etc{background:#EEE8F6;color:#6A4C9C}
 #swboard.dk .xt-lang{background:#1C3024;color:#7CC795}#swboard.dk .xt-bug{background:#3A1E27;color:#EE8AA5}#swboard.dk .xt-etc{background:#2A2238;color:#B79CEB}
 #swboard .xdone{color:var(--ansb);font-weight:600}
-#swboard .xbc h3{margin:8px 0 3px;font-size:1.02em;line-height:1.4;color:var(--tx);word-break:keep-all;overflow-wrap:anywhere}
+#swboard .xbc h3{margin:8px 0 3px;font-size:1.02em;line-height:1.4;color:var(--tx);word-break:normal;overflow-wrap:anywhere}
 #swboard .xwho{font-size:.78em;color:var(--mm)}
 #swboard .xbc .xbd{margin:8px 0 0;font-size:.93em;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
 #swboard .xans{background:var(--ans);border-radius:10px;padding:9px 12px;margin-top:10px;font-size:.88em;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}

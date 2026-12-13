@@ -185,8 +185,8 @@ html.introon,html.introon body{overflow:hidden}
 #intro.D .passcta .btn{width:100%;padding:15px}
 #intro.D .band{padding:52px 64px 10px;display:grid;grid-template-columns:300px 1fr;gap:48px}
 #intro.D.w .band{grid-template-columns:1fr 1fr}   /* RYU 2026-11-28: world first screen: 공부 방법 and 이럴 때 써요 get equal halves (captions no longer wrap) */
-#intro.D.w .band{grid-template-rows:auto auto 1fr}#intro.D.w .band>div{grid-row:span 3;grid-template-rows:subgrid}#intro.D.w .band p{word-break:keep-all}#intro.D.w .band .uses{align-items:stretch}#intro.D.w .band .use{align-content:center}
-#intro .use small{word-break:keep-all}
+#intro.D.w .band{grid-template-rows:auto auto 1fr}#intro.D.w .band>div{grid-row:span 3;grid-template-rows:subgrid}#intro.D.w .band p{word-break:normal}#intro.D.w .band .uses{align-items:stretch}#intro.D.w .band .use{align-content:center}
+#intro .use small{word-break:normal}
 #intro.D .menus{grid-template-columns:repeat(3,1fr)}
 #intro.D .how3 .hstep img{width:76px}
 #intro.D .gal{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;margin-top:18px}
@@ -343,7 +343,7 @@ html.lc #intro.m:not(.w) .hero h1,html.lc #intro.m:not(.w) .hero .losub,html.lc 
 #intro .passbody .row:not(.full):not(.vc){grid-template-columns:calc(5.6em * .92) minmax(0,1fr);column-gap:10px}
 #intro .passbody .row .seg{display:flex;width:100%;box-sizing:border-box}
 #intro .passbody .row .seg button{flex:1 1 0;min-width:0;padding-inline:4px}
-#intro .passbody .row .lab{min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+#intro .passbody .row .lab{min-width:0;word-break:normal;overflow-wrap:anywhere}
 #intro .passbody .sample{margin:6px 0 4px}
 /* RYU 2026-11-29: phone hero top: the greeting badge no longer touches the SpeakWorld name (space under the top bar), no second
    app icon in it and no repeated language name (the pill and the line under the title already say it); the small name under
@@ -367,7 +367,7 @@ html.lc #intro.m:not(.w) .hero h1,html.lc #intro.m:not(.w) .hero .losub,html.lc 
 /* the intro's top-edge strip (see #edge in index.html), in the hero's dark colour */
 #intro .edge{display:none}   /* v1.19.4: removed with #edge */
 /* RYU 2026-11-29: the 공부 방법 card notes break between words, never inside one ("말하/기") */
-#intro .hstep b,#intro .hstep small{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+#intro .hstep b,#intro .hstep small{word-break:normal;overflow-wrap:anywhere;text-wrap:balance}
 #intro .hstep small .hnw{white-space:nowrap}
 
 /* RYU 2026-11-30: after a language change the intro fades in out of the language colour (intro.js introfade) */
@@ -748,7 +748,7 @@ html.lc #intro.m.dk:not(.w){--ml:color-mix(in srgb,var(--lc) 10%,#2E2F32);--tint
 #intro .steps li::before{font-size:var(--f-cap)}
 #intro .dl .go,#intro .addr button{font-size:var(--f-ui)}
 #intro .dl .tx small{line-height:1.45}
-#intro .mt .t small,#intro .dl .tx small,#intro .steps li>span{word-break:keep-all;overflow-wrap:anywhere}
+#intro .mt .t small,#intro .dl .tx small,#intro .steps li>span{word-break:normal;overflow-wrap:anywhere}
 /* iPad (T): the setup card is the narrow one of the pair, so its controls sit one step lower (the iPad steps are 20% larger) */
 #intro.T .pass .row .lab,#intro.T .pass .seg button{font-size:var(--f-sm)}
 #intro.T .pass .row .lab small,#intro.T .pass .sample .s2{font-size:var(--f-cap)}
@@ -1041,7 +1041,7 @@ html body #intro.P#intro.P .menus .mt{padding:9px 12px}
 #intro .iptip{display:flex;gap:6px;align-items:flex-start}
 #intro .iptip>i{flex:none;display:grid;width:1.15em;height:1.5em;place-items:center}
 #intro .iptip>i svg{width:1.15em;height:1.15em}
-#intro .iptip>span{word-break:keep-all;overflow-wrap:anywhere}
+#intro .iptip>span{word-break:normal;overflow-wrap:anywhere}
 
 /* v1.105.0 (RYU 2026-12-07, chose G3 + 사진·국기): country icon at the right of the title (under the language pill): the phone hero photo in a
    rounded square + the round flag at its bottom-right. Phone: one small "무료 · 광고 없음 · 오프라인 사용" line (.htag); PC/iPad have none.

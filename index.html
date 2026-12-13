@@ -68,7 +68,7 @@ html.introon{scrollbar-gutter:auto}
 .fbox>.voice,.fbox>.dlp,.fbox>.ver{display:none!important}
 .fbox>.prefs{order:1;margin:0!important;flex-wrap:wrap}
 .fbox>.introline{order:1}
-.fbox>.note.foot{order:2;flex-basis:100%;font-size:12.5px;color:var(--muted);line-height:1.55;word-break:keep-all}
+.fbox>.note.foot{order:2;flex-basis:100%;font-size:12.5px;color:var(--muted);line-height:1.55;word-break:normal}
 .fbox>.introline{margin:0!important}.fbox>.introline .pb{border:1px solid var(--line);border-radius:999px;background:var(--sheet);padding:5px 14px;display:inline-flex;align-items:center;gap:6px}
 .entry-head{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #bsel{text-align:center;text-align-last:center}
@@ -270,7 +270,7 @@ html[data-fz="3"] #view .entry>.entry-head .ehs>*{line-height:1.3!important}
 html[data-fz="3"] #view .entry>.entry-head{padding-top:6px!important;padding-bottom:7px!important}
 html[data-fz="3"] #view .line.cl>.nt.chips{row-gap:2px!important}
 html[data-fz="3"] #view .line.cl>.nt.chips .ni{line-height:1.3!important}
-</style><link rel="stylesheet" href="intro.css?v=1.166.3"><script>document.documentElement.classList.add("pre")</script><script>/* RYU 2026-11-28: the intro opens after the pack and app.js load; until then show only its colour (no flash of the app page underneath). intro.js removes introwait. */(function(){try{var st=sessionStorage.getItem("pl-intro"),d=document.documentElement;if(st==="open"||(location.hash.length<=1&&st!=="closed")){d.classList.add("introwait");/* RYU 2026-12-01: after a language change the wait screen (langs.js waitHTML) in its own background, light or dark */var wb=sessionStorage.getItem("sw-fade")&&sessionStorage.getItem("sw-wbg");if(wb)d.classList.add("swwait");d.style.setProperty("--introwait",wb||(localStorage.getItem("speakworld-lang")?(localStorage.getItem("speakworld-lang-wait")||"#3A1C08"):"#0A1F33"));setTimeout(function(){d.classList.remove("introwait")},12000)}}catch(e){}})()</script><style>html.introwait,html.introwait body{background:var(--introwait,#0A1F33)!important}html.introwait body>*:not(#intro):not(#boot):not(#swlaunch){visibility:hidden!important}html.swwait #boot:not(.sww){visibility:hidden}
+</style><link rel="stylesheet" href="intro.css?v=1.168.0"><script>document.documentElement.classList.add("pre")</script><script>/* RYU 2026-11-28: the intro opens after the pack and app.js load; until then show only its colour (no flash of the app page underneath). intro.js removes introwait. */(function(){try{var st=sessionStorage.getItem("pl-intro"),d=document.documentElement;if(st==="open"||(location.hash.length<=1&&st!=="closed")){d.classList.add("introwait");/* RYU 2026-12-01: after a language change the wait screen (langs.js waitHTML) in its own background, light or dark */var wb=sessionStorage.getItem("sw-fade")&&sessionStorage.getItem("sw-wbg");if(wb)d.classList.add("swwait");d.style.setProperty("--introwait",wb||(localStorage.getItem("speakworld-lang")?(localStorage.getItem("speakworld-lang-wait")||"#3A1C08"):"#0A1F33"));setTimeout(function(){d.classList.remove("introwait")},12000)}}catch(e){}})()</script><style>html.introwait,html.introwait body{background:var(--introwait,#0A1F33)!important}html.introwait body>*:not(#intro):not(#boot):not(#swlaunch){visibility:hidden!important}html.swwait #boot:not(.sww){visibility:hidden}
 /* RYU 2026-12-01: the language-change wait screen (langs.js waitHTML; #boot after the restart, a cover on the old page before it) */
 .sww{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;color:#fff;font:500 15px "IBM Plex Sans KR",-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
   background:radial-gradient(60% 45% at 50% 40%,color-mix(in srgb,var(--wc) 75%,transparent),transparent 72%),radial-gradient(55% 35% at 90% 100%,color-mix(in srgb,var(--wc) 50%,transparent),transparent 70%),radial-gradient(45% 30% at 0% 0%,color-mix(in srgb,var(--wc) 40%,transparent),transparent 70%),var(--wd)}
@@ -289,7 +289,7 @@ html[data-fz="3"] #view .line.cl>.nt.chips .ni{line-height:1.3!important}
 .sww-bar i{display:block;width:38%;height:100%;border-radius:4px;background:#fff;animation:swwbar 1.15s ease-in-out infinite}
 .sww:not(.dk) .sww-bar i{background:var(--wc)}
 .sww-msg{font-size:14px;opacity:.78}
-.sww-tip{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(420px,calc(100% - 40px));box-sizing:border-box;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.1);font-size:14px;line-height:1.5;text-align:center;word-break:keep-all;animation:swwup .5s ease-out .3s both}
+.sww-tip{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(420px,calc(100% - 40px));box-sizing:border-box;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.1);font-size:14px;line-height:1.5;text-align:center;word-break:normal;animation:swwup .5s ease-out .3s both}
 .sww:not(.dk) .sww-tip{background:rgba(255,255,255,.75);box-shadow:0 2px 12px rgba(0,0,0,.05)}
 .sww-tip b{display:block;margin-bottom:2px;font-size:12px;font-weight:700;opacity:.7}
 .sww:not(.dk) .sww-tip b{color:var(--wc);opacity:1}
@@ -1065,7 +1065,7 @@ html.tab .qzb .qa{font-size:21px}html.tab .qzb .qhd{font-size:18px}html.tab .qzb
 @media (max-width:599px){#app .entry>.entry-head{padding-right:0!important}
  #app .entry>.entry-head .speak.all{grid-column:2!important;grid-row:1/3;align-self:center;flex-direction:column;height:auto;width:auto;gap:3px!important;line-height:1.15!important;margin:0!important;border-radius:14px 0 0 14px!important;border-right:0!important;padding:12px 9px 12px 10px}
  #app .entry>.entry-head .speak.all>svg{width:20px;height:20px}
- #app .entry>.entry-head .speak.all>span{display:block;max-width:2.3em;text-align:center;font-size:12.5px;line-height:1.2;word-break:keep-all}
+ #app .entry>.entry-head .speak.all>span{display:block;max-width:2.3em;text-align:center;font-size:12.5px;line-height:1.2;word-break:normal}
  /* v1.52.3 (RYU 2026-12-04): the tab's top and bottom lines run on as a right edge line up to the head's top and down to its bottom; the tab's own spot stays open (ㄷ, not ㅁ) */
  #app .entry>.entry-head{overflow:clip}
  #app .entry>.entry-head .speak.all{position:relative!important;overflow:visible!important}
@@ -1114,12 +1114,12 @@ html.tab #app .line.cl .t2,html.tab #app .line.cl .ko{font-size:19px}
 #band .brow.bh #bsel{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
 #band .brow.bh:has(#bsel:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
 #band .bh-no{flex:none;font:600 12px/1 var(--display);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:999px;padding:4px 9px;letter-spacing:.02em}
-#band .bh-tt{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;word-break:keep-all}
+#band .bh-tt{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;word-break:normal}
 #band .bh-tt b{font-size:17px;font-weight:700;color:var(--ink)}
 #band .bh-tt .lo{font-size:16px;font-weight:600;color:var(--accent)}
 #band .bh-pick{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:999px;padding:5px 10px 5px 12px;white-space:nowrap}
 #band .bh-pick i{font-style:normal;font-size:10px;color:var(--accent)}
-#band .bintro{word-break:keep-all}
+#band .bintro{word-break:normal}
 #band .sx{display:inline-flex;gap:4px;align-items:center;vertical-align:1px;margin:0 2px}
 #band .sx span{font-size:12.5px;font-weight:700;line-height:1.5;padding:0 8px;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 13%,var(--sheet));border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
 #band .sx em{font-style:normal;color:var(--muted);font-size:12px}
@@ -1131,7 +1131,7 @@ html.tab #app .line.cl .t2,html.tab #app .line.cl .ko{font-size:19px}
 #band .bch{display:flex;flex-wrap:wrap;gap:5px}
 #band .bch .ni{display:inline-flex;align-items:baseline;padding:2px 9px;border-radius:9px;background:var(--sheet);border:1px solid var(--line);color:var(--muted)}
 #band .bch .ni .lo{font-weight:600;color:var(--ink);white-space:nowrap}
-#band .bch .ni{max-width:100%;flex-wrap:wrap;column-gap:5px;row-gap:0;word-break:keep-all}
+#band .bch .ni{max-width:100%;flex-wrap:wrap;column-gap:5px;row-gap:0;word-break:normal}
 #band .bandpic{box-shadow:none!important;border:0!important}
 #band .bandpic svg{border-radius:12px;box-shadow:none}
 html.tab #band .bh-tt b{font-size:22px}html.tab #band .bh-tt .lo{font-size:21px}html.tab #band .bh-no,html.tab #band .bh-pick{font-size:16px}
@@ -4018,7 +4018,7 @@ html body #app#app#app#app#app#app#app#app#app#app .mine .mn-nx small.gdnx>span{
 #guide .gstb .gbr+.gbr::before{left:50px}
 @media (max-width:760px){#guide .gstb .gck{width:62px;padding-left:46px}#guide .gstb .gbr+.gbr::before{left:46px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #guide :is(.gbr+.gbr,.stl li+li)::before{background:linear-gradient(90deg,color-mix(in srgb,var(--lc) 35%,#334),transparent)}}
-#guide .sth b{font-size:16px}#guide .sth small{color:var(--muted);font-size:13.5px;white-space:nowrap}#guide .sth .stt{min-width:0;line-height:1.4;word-break:keep-all}
+#guide .sth b{font-size:16px}#guide .sth small{color:var(--muted);font-size:13.5px;white-space:nowrap}#guide .sth .stt{min-width:0;line-height:1.4;word-break:normal}
 #guide .sth em{font-style:normal;color:var(--muted);transition:transform .2s}
 #guide li.op .sth em{transform:rotate(180deg)}
 #guide .gpb{width:52px;height:6px;border-radius:9px;background:color-mix(in srgb,var(--lc) 14%,transparent);overflow:hidden}
@@ -4246,6 +4246,13 @@ html[data-theme="dark"] body #app#app#app#app#app#app#app#app#app#app :is(.entry
 @media (max-width:600px){html body #app#app#app#app#app#app#app#app#app#app .entry .line.cl.playing{box-shadow:var(--plit),-8px 0 0 var(--pl),8px 0 0 var(--pl)!important}html body #app#app#app#app#app#app#app#app#app#app .entry>.entry-head.playing{box-shadow:var(--plit),-8px 0 0 var(--pl)!important}
 html.lc:not([data-theme="light"]) body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17) #view .stg .strkseg button.on,html.lc:not([data-theme="light"]) body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17) #view .stg .strkseg button.on *,html.lc:not([data-theme="light"]) body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17) #view .stsw>.stb.on,html.lc:not([data-theme="light"]) body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17) #view .stsw>.stb.on *,html.lc:not([data-theme="light"]) body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17) .sidep .rkseg button.on,html.lc:not([data-theme="light"]) body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17) .sidep .rkseg button.on *{color:var(--J-on)!important}
 }
+/* v1.168.0 RYU 2026-12-13 "태블릿에서 묶음 설명 글자 크기 조금 줄이고, 한글은 글자 단위 줄바꿈, 영어는 필요시 - 넣어 줄바꿈" + "앱 전체에서 줄바꿈 시 이렇게": every word-break:keep-all became normal (Hangul breaks between any two syllables); target-language text gets lang=<code> (app.js end) so Latin words hyphenate where the browser has a dictionary (en, es …); Korean (lang=ko) has none, so Hangul is never hyphenated. Tablet: bundle intro + its tip boxes ×0.92 (final zoom = old own zoom × .92: upright intro .9 tips 1, sideways intro .818 tips .9). */
+html{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:6 3 2;-webkit-hyphenate-limit-before:3;-webkit-hyphenate-limit-after:2}
+input,textarea,select,code,pre,a[href^="http"]{-webkit-hyphens:manual;hyphens:manual}
+html.tab:not(.hasside) body #app#app#app#app#app#app#app#app#app#app#app#app p.bintro{zoom:.828!important}
+html.tab:not(.hasside) body #app#app#app#app#app#app#app#app#app#app#app#app #band .bandtxt p.bl{zoom:.92!important}
+html.tab.hasside body #app#app#app#app#app#app#app#app#app#app#app#app p.bintro{zoom:.753!important}
+html.tab.hasside body #app#app#app#app#app#app#app#app#app#app#app#app #band .bandtxt p.bl{zoom:.828!important}
 </style>
 </head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
