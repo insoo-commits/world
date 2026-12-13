@@ -4310,6 +4310,20 @@ html.lc body #intro#intro.m:not(.w){--deep:color-mix(in srgb,var(--lcb,var(--lc)
 html.lc body #intro#intro.m:not(.w) :is(.hero,.tband){--lc:var(--lcb,var(--lc))}
 html.lc body #intro#intro.m.dk:not(.w){--deep:color-mix(in srgb,var(--lcb,var(--lc)) 30%,#000)}
 html.lc body #intro#intro.m.dk:not(.w) .hero{--lc:color-mix(in srgb,var(--lcb,var(--lc)) 70%,#000)}
+
+/* v1.175.0 (RYU 2026-12-14 "본문은 약간 작고, 국가와 도움말은 약간 크고, 종합정리는 많이 크다 → 본문과 국가 사이"): pad, measured on a sideways iPad (Korean meaning line):
+   lesson 17 → 18.5px (= Jey/KAO/HotelEng 18.5), country/help 20.5 → 18.9, 종합정리 22 → 18.9. Upright pad: 종합정리 27 → 23 only (lesson 21 / country 22 already close) */
+html.tab.hasside body #app #view>.dlg-list{zoom:1.09}
+html.tab.hasside body #app #view>article.info{zoom:.92}
+html.tab body #app #view .rvw{zoom:1.23}
+@media (orientation:portrait){html.tab body #app #view .rvw{zoom:1.38}}
+/* phone (RYU 2026-12-14 "국가는 적당, 본문은 약간 작고 종합은 약간 크니 중간으로"): lesson ×1.05 (Korean 15.5 → 16.3, Lao 22 → 23), 종합정리 1.21 → 1.11 (meaning 18 → 16.5, word 23 → 21) */
+@media (max-width:600px){html body #app #view>.dlg-list{zoom:1.05}html body #app #view .rvw{zoom:1.11}}
+/* v1.175.0 (RYU 2026-12-14 "종합정리는 낱말 카드 제목이 아니라 그 밑 설명 줄(라오어 + 한글)에 맞춰"): table text = the word card's explanation line
+   (rendered px) — Lao related words / key sentence = its Lao, headword a step bigger, every Korean line (뜻·독음) = its Korean.
+   Pad sideways: word 24, Lao 22, Korean 18.5. Pad upright: 24 / 22 / 21 (px below = target / (zoom × iPad desktop-mode 1.2 × sideways .92)). Phone unchanged (RYU) */
+html.tab.hasside body #app #view .rvw .rr .w{font-size:17.67px}html.tab.hasside body #app #view .rvw .rr .sl{font-size:16.2px}html.tab.hasside body #app #view .rvw .ri .l{font-size:16.2px}html.tab.hasside body #app #view .rvw .rr :is(.rd,.mm,.sk,.srd){font-size:13.62px}html.tab.hasside body #app #view .rvw .ri .k{font-size:13.62px}
+@media (orientation:portrait){html.tab body #app #view .rvw .rr .w{font-size:14.49px}html.tab body #app #view .rvw .rr .sl{font-size:13.29px}html.tab body #app #view .rvw .ri .l{font-size:13.29px}html.tab body #app #view .rvw .rr :is(.rd,.mm,.sk,.srd){font-size:12.68px}html.tab body #app #view .rvw .ri .k{font-size:12.68px}}
 </style>
 <script>/* RYU 2026-12-14: iPad Safari in desktop mode (Mac UA + touch) used to boost every letter ~1.2x on its own (text autosizing). text-size-adjust:none turned that off so A-…A++ work, so here every font-size in our sheets is raised 1.2x on those iPads only — letters stay the size RYU set the design with (em/% follow their parent) */
 (function(){if(!/Macintosh/.test(navigator.userAgent)||!(navigator.maxTouchPoints>1))return;var R=document.documentElement;R.classList.add("ipd");var K=1.2,done=new WeakSet();
