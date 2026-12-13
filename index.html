@@ -4310,6 +4310,13 @@ html.lc body #intro#intro.m:not(.w){--deep:color-mix(in srgb,var(--lcb,var(--lc)
 html.lc body #intro#intro.m:not(.w) :is(.hero,.tband){--lc:var(--lcb,var(--lc))}
 html.lc body #intro#intro.m.dk:not(.w){--deep:color-mix(in srgb,var(--lcb,var(--lc)) 30%,#000)}
 html.lc body #intro#intro.m.dk:not(.w) .hero{--lc:color-mix(in srgb,var(--lcb,var(--lc)) 70%,#000)}
+
+/* v1.175.0 (RYU 2026-12-14 "본문은 약간 작고, 국가와 도움말은 약간 크고, 종합정리는 많이 크다 → 본문과 국가 사이"): pad, measured on a sideways iPad (Korean meaning line):
+   lesson 17 → 18.5px (= Jey/KAO/HotelEng 18.5), country/help 20.5 → 18.9, 종합정리 22 → 18.9. Upright pad: 종합정리 27 → 23 only (lesson 21 / country 22 already close) */
+html.tab.hasside body #app #view>.dlg-list{zoom:1.09}
+html.tab.hasside body #app #view>article.info{zoom:.92}
+html.tab body #app #view .rvw{zoom:1.23}
+@media (orientation:portrait){html.tab body #app #view .rvw{zoom:1.38}}
 </style>
 <script>/* RYU 2026-12-14: iPad Safari in desktop mode (Mac UA + touch) used to boost every letter ~1.2x on its own (text autosizing). text-size-adjust:none turned that off so A-…A++ work, so here every font-size in our sheets is raised 1.2x on those iPads only — letters stay the size RYU set the design with (em/% follow their parent) */
 (function(){if(!/Macintosh/.test(navigator.userAgent)||!(navigator.maxTouchPoints>1))return;var R=document.documentElement;R.classList.add("ipd");var K=1.2,done=new WeakSet();
