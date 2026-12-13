@@ -56,3 +56,8 @@ html body #intro#intro#intro#intro.dk .lrow.on :is(.lcc,.ldot){background:var(--
 html.lc body #intro#intro#intro#intro .hero .vbtn{--vc:var(--lcb,var(--lc,#1C3A5E))}
 html.lc body #intro#intro#intro#intro.w .hero .vbtn{--vc:#1C3A5E}
 html body #intro#intro#intro#intro.dk .lrow.on .ldot svg{color:var(--J-acc)!important}
+/* v1.173.2 RYU 2026-12-13 "인트로 밝게와 어둡게의 상단띠와 제목 배경이 반대": since v1.160.0 body --lc in dark is the light accent (J-acc), so the intro photo veil, glows and the top band (--deep = lc 45% + black) turned light on the dark screen and darker on the light one. The hero and top band keep the language base colour (--lcb), as on the light screen; dark one step deeper (light screen = brighter band, dark = darker, as the title band rule). */
+html.lc body #intro#intro.m:not(.w){--deep:color-mix(in srgb,var(--lcb,var(--lc)) 45%,#000)}
+html.lc body #intro#intro.m:not(.w) :is(.hero,.tband){--lc:var(--lcb,var(--lc))}
+html.lc body #intro#intro.m.dk:not(.w){--deep:color-mix(in srgb,var(--lcb,var(--lc)) 30%,#000)}
+html.lc body #intro#intro.m.dk:not(.w) .hero{--lc:color-mix(in srgb,var(--lcb,var(--lc)) 70%,#000)}
