@@ -785,7 +785,8 @@ body{background:var(--bg)}
 /* prefs */
 #view,#band{zoom:var(--fz,1)}
 /* v1.174.1 (RYU 2026-12-14 "패드 사파리에서 A-~A++ 글씨 크기는 그대로, 빈칸만 증감 / 크롬은 됨"): iPad Safari's automatic text-size adjust kept font sizes from following the zoom above (only spacing changed); fixed at 100% so text follows A-…A++ like in Chrome */
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* v1.174.7 RYU 2026-12-14: iPad Safari desktop mode kept lesson letters at one size (A-…A++) with 100%; none fixes it */
+html,html *{-webkit-text-size-adjust:none;text-size-adjust:none}
 .prefs{display:flex;flex-wrap:nowrap;justify-content:center;gap:8px;margin:14px 4px 6px;font-size:12px;color:var(--muted)}
 .pseg{display:flex;align-items:center;gap:8px;flex:0 1 auto;min-width:0}
 .pbtns{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--sheet)}
