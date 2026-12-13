@@ -3344,3 +3344,21 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  const all=()=>{q=0;S.forEach(s=>f(document.querySelector(s)))};const later=()=>{if(!q)q=requestAnimationFrame(all)};
  document.addEventListener("scroll",e=>{const t=e.target;if(t&&t.id&&S.indexOf("#"+t.id)>=0)f(t);else if(t===document)later()},{capture:true,passive:true});
  addEventListener("resize",later);new MutationObserver(later).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","class","aria-pressed"]});all()})();
+
+/* v1.174.3 (RYU 2026-12-14, iPad Safari text size): diagnostic panel, only with ?zt in the address (speakworld.pages.dev/?zt). Shows what the text-size zoom really is on that device */
+(function(){try{if(!/[?&]zt\b/.test(location.search)&&!sessionStorage.getItem("sw-zt"))return;sessionStorage.setItem("sw-zt","1")}catch(e){return}
+ const R=document.documentElement,box=document.createElement("div");
+ box.style.cssText="position:fixed;left:8px;top:8px;z-index:99999;background:#fff;color:#000;border:2px solid #c00;padding:8px 10px;font:13px/1.35 monospace;max-width:92vw;white-space:pre-wrap;zoom:1";
+ const pr=e=>{if(!e)return "-";const p=document.createElement("span");p.style.cssText="display:inline-block;width:1em;height:0;padding:0;margin:0;border:0";e.appendChild(p);const w=p.getBoundingClientRect().width;p.remove();return w.toFixed(1)};
+ const ch=e=>{const a=[];for(let x=e;x&&x.nodeType===1;x=x.parentElement){const z=getComputedStyle(x).zoom;if(z&&z!=="1"&&z!=="normal")a.push((x.id||x.className.toString().split(" ")[0]||x.tagName).slice(0,10)+":"+z)}return a.join(" ")};
+ const draw=()=>{const v=document.getElementById("view"),b=document.getElementById("band"),t=document.querySelector("#view .line .t1, #view .rvw .rr:not(.rh) .w, #view .entry-head>.w");
+  box.textContent="ZT "+(document.querySelector(".ver")||{}).textContent+"\nUA "+navigator.userAgent.slice(0,90)+"\nw "+innerWidth+" dpr "+devicePixelRatio+" vv "+(window.visualViewport?visualViewport.scale:"-")+" hover "+matchMedia("(hover:hover)").matches+" fine "+matchMedia("(pointer:fine)").matches+" standalone "+(navigator.standalone||matchMedia("(display-mode: standalone)").matches)
+  +"\nhtml "+R.className+"\n--fz '"+R.style.getPropertyValue("--fz")+"' data-fz "+R.dataset.fz+" pref "+JSON.stringify(typeof PREF!=="undefined"?PREF:null)
+  +"\n#view inline '"+(v&&v.style.zoom)+"' comp "+(v&&getComputedStyle(v).zoom)+" | #band inline '"+(b&&b.style.zoom)+"' comp "+(b&&getComputedStyle(b).zoom)
+  +"\ntext "+(t?t.className:"none")+" 1em="+pr(t)+"px chain "+(t?ch(t):"")+"\nview 1em="+pr(v)+" band 1em="+pr(b)+" sheets "+document.styleSheets.length+" tsa "+getComputedStyle(R).webkitTextSizeAdjust};
+ const row=document.createElement("div");row.style.cssText="margin-top:6px;display:flex;gap:6px";
+ [["A-",0.9],["A",1],["A+",1.15],["A++",1.3]].forEach(([n,f])=>{const k=document.createElement("button");k.textContent=n;k.style.cssText="font:14px monospace;padding:4px 10px";k.onclick=e=>{e.stopPropagation();try{PREF.fz=f;store.set(LK+"pref",PREF);applyPrefs()}catch(err){box.dataset.err=err.message}setTimeout(draw,300)};row.appendChild(k)});
+ const x=document.createElement("button");x.textContent="닫기";x.style.cssText="font:14px monospace;padding:4px 10px";x.onclick=e=>{e.stopPropagation();box.remove();try{sessionStorage.removeItem("sw-zt")}catch(_){}};row.appendChild(x);
+ const wrap=document.createElement("div");wrap.appendChild(box);document.body.appendChild(box);
+ const holder=document.createElement("div");box.after(holder);
+ setInterval(()=>{const r=row.parentNode;draw();box.appendChild(row)},1500);draw();box.appendChild(row)})();
