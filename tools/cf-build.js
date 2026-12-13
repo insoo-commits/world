@@ -86,7 +86,8 @@ for (const code of fs.readdirSync(path.join(root, "lang")).sort()){
    is the release; the build writes it into cf/index.html (footer .ver, app.js VQ, langs.js / intro.css ?v=) so they never drift. */
 { const SV = (/speakworld-shell-v([\d.]+)/.exec(fs.readFileSync(path.join(out, "sw.js"), "utf8")) || [])[1];
   if (SV) { const ip = path.join(out, "index.html"); let h = fs.readFileSync(ip, "utf8");
-    h = h.replace(/(<div class="ver">[^<]*?)v[\d.]+( ·)/, "$1v" + SV + "$2").replace(/var VQ="\?v=[\d.]+"/, 'var VQ="?v=' + SV + '"')
+    h = h.replace(/(<div class="ver">)\d{4}-\d{2}-\d{2}( v)/, "$1" + new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10) + "$2") /* RYU 2026-12-14: footer date = build day (KST), was stuck at 12-08 */
+         .replace(/(<div class="ver">[^<]*?)v[\d.]+( ·)/, "$1v" + SV + "$2").replace(/var VQ="\?v=[\d.]+"/, 'var VQ="?v=' + SV + '"')
          .replace(/(langs\.js|intro\.css)\?v=[\d.]+/g, "$1?v=" + SV);
     fs.writeFileSync(ip, h); console.log("version labels = v" + SV); } }
 fs.writeFileSync(path.join(out, "_headers"), "/lang/*/audio/p/*\n  Cache-Control: public, max-age=31536000, immutable\n/sw.js\n  Cache-Control: no-cache\n"); n++;
