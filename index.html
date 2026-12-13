@@ -4317,6 +4317,8 @@ html.tab.hasside body #app #view>.dlg-list{zoom:1.09}
 html.tab.hasside body #app #view>article.info{zoom:.92}
 html.tab body #app #view .rvw{zoom:1.23}
 @media (orientation:portrait){html.tab body #app #view .rvw{zoom:1.38}}
+/* phone (RYU 2026-12-14 "국가는 적당, 본문은 약간 작고 종합은 약간 크니 중간으로"): lesson ×1.05 (Korean 15.5 → 16.3, Lao 22 → 23), 종합정리 1.21 → 1.11 (meaning 18 → 16.5, word 23 → 21) */
+@media (max-width:600px){html body #app #view>.dlg-list{zoom:1.05}html body #app #view .rvw{zoom:1.11}}
 </style>
 <script>/* RYU 2026-12-14: iPad Safari in desktop mode (Mac UA + touch) used to boost every letter ~1.2x on its own (text autosizing). text-size-adjust:none turned that off so A-…A++ work, so here every font-size in our sheets is raised 1.2x on those iPads only — letters stay the size RYU set the design with (em/% follow their parent) */
 (function(){if(!/Macintosh/.test(navigator.userAgent)||!(navigator.maxTouchPoints>1))return;var R=document.documentElement;R.classList.add("ipd");var K=1.2,done=new WeakSet();
