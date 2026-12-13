@@ -21,7 +21,7 @@ function when(t){ if (!t) return ""; const d = new Date(t), now = new Date(), s 
 
 const CSS = `html.swbon #intro{pointer-events:none}#swboard{position:fixed;inset:0;z-index:1200;background:rgba(5,15,28,.55);display:flex;align-items:center;justify-content:center;
  --bg:#F5F7FA;--card:#fff;--ln:#E1E6EC;--tx:#1B2430;--mm:#6B7684;--ac:#1F5F8F;--acs:#E3EEF7;--ans:#F6EEDC;--ansb:#966511;--in:#fff;--inl:#CDD5DE;
- font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--tx);-webkit-text-size-adjust:100%}
+ font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--tx);-webkit-text-size-adjust:100%}
 #swboard.dk{--bg:#111A24;--card:#18232F;--ln:#2A3746;--tx:#E6EBF1;--mm:#9AA7B5;--ac:#78B4E6;--acs:#1C2E3E;--ans:#352A15;--ansb:#E2B25A;--in:#0E161F;--inl:#34445A}
 #swboard *{box-sizing:border-box}
 #swboard .xbp{position:relative;width:min(640px,100%);height:min(780px,82vh);height:min(780px,82dvh);background:var(--bg);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.35)}

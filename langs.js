@@ -23,23 +23,23 @@ var LANGS = [
   {code:"vi", store:"vi-", ko:"베트남어", native:"Tiếng Việt", tile:"Việt", greet:"Xin chào", b:"116", w:"713", mb:"28", c:"#912B01", s:"#FBEAE5", f:"var(--display,'Space Grotesk')", ready:1,
     title:"Tiếng Việt", ph:"베트남어, 독음, 뜻으로 검색 (예: nước, 느억, 물)", hd:"lang/vi/", fl:'"Viet Local","Be Vietnam Pro","Segoe UI","Helvetica Neue",system-ui,sans-serif'},
   {code:"id", store:"id-", ko:"인도네시아어", native:"Bahasa Indonesia", tile:"Indo", greet:"Halo", b:"113", w:"683", mb:"31", c:"#B71B14", s:"#FFEBE8", f:"var(--display,'Space Grotesk')", ready:1,
-    title:"Bahasa Indonesia", ph:"인도네시아어, 독음, 뜻으로 검색 (예: air, 아이르, 물)", hd:"lang/id/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'},
+    title:"Bahasa Indonesia", ph:"인도네시아어, 독음, 뜻으로 검색 (예: air, 아이르, 물)", hd:"lang/id/", fl:'"Pretendard",system-ui,sans-serif'},
   {code:"ne", store:"ne-", ko:"네팔어", native:"नेपाली", tile:"नेपाली", greet:"नमस्ते", b:"113", w:"729", mb:"29", c:"#8F283B", s:"#FBEAEB", f:"'Devanagari Local','Noto Sans Devanagari'", ready:1,
     title:"नेपाली सिकौँ", ph:"네팔어, 독음, 뜻으로 검색 (예: पानी, 빠니, 물)", hd:"lang/ne/", fl:'"Devanagari Local","Noto Sans Devanagari","Kohinoor Devanagari","Devanagari Sangam MN","Nirmala UI",sans-serif'},
   {code:"bn", store:"bn-", ko:"벵골어", native:"বাংলা", tile:"বাংলা", greet:"আসসালামু আলাইকুম", b:"113", w:"709", mb:"28", c:"#0E6343", s:"#E5F2EB", f:"'Bengali Local','Noto Sans Bengali'", ready:1,
     title:"বাংলা শিখি", ph:"벵골어, 독음, 뜻으로 검색 (예: পানি, 빠니, 물)", hd:"lang/bn/", fl:'"Bengali Local","Noto Sans Bengali","Bangla Sangam MN","Kohinoor Bangla","Vrinda","Nirmala UI",sans-serif'},
   {code:"mn", store:"mn-", ko:"몽골어", native:"Монгол хэл", tile:"Монгол", greet:"Сайн байна уу", b:"112", w:"630", mb:"24", c:"#045A80", s:"#E3F1FA", f:"'Cyrillic Local','IBM Plex Sans',var(--display,'Space Grotesk')", ready:1,
-    title:"Монгол хэл", ph:"몽골어, 독음, 뜻으로 검색 (예: ус, 오스, 물)", hd:"lang/mn/", fl:'"Cyrillic Local","IBM Plex Sans KR","Segoe UI",Roboto,system-ui,sans-serif'},
+    title:"Монгол хэл", ph:"몽골어, 독음, 뜻으로 검색 (예: ус, 오스, 물)", hd:"lang/mn/", fl:'"Cyrillic Local","Pretendard","Segoe UI",Roboto,system-ui,sans-serif'},
   {code:"sw", store:"sw-", ko:"스와힐리어", native:"Kiswahili", tile:"Sw", greet:"Habari", b:"278", w:"1,737", mb:"84", c:"#0E651D", s:"#E8F2E7", f:"var(--display,'Space Grotesk')", ready:1,
-    title:"Kiswahili", ph:"스와힐리어, 독음, 뜻으로 검색 (예: maji, 마지, 물)", hd:"lang/sw/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'},
+    title:"Kiswahili", ph:"스와힐리어, 독음, 뜻으로 검색 (예: maji, 마지, 물)", hd:"lang/sw/", fl:'"Pretendard",system-ui,sans-serif'},
   {code:"rw", store:"rw-", ko:"르완다어", native:"Ikinyarwanda", tile:"Rw", greet:"Muraho", b:"322", w:"1,630", mb:"64", c:"#077092", s:"#DEF4FF", f:"var(--display,'Space Grotesk')", ready:1,
-    title:"Kinyarwanda", ph:"르완다어, 독음, 뜻으로 검색 (예: amazi, 아마지, 물)", hd:"lang/rw/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'},
+    title:"Kinyarwanda", ph:"르완다어, 독음, 뜻으로 검색 (예: amazi, 아마지, 물)", hd:"lang/rw/", fl:'"Pretendard",system-ui,sans-serif'},
   {code:"en", store:"en-", ko:"영어", native:"English", tile:"En", greet:"Hello", b:"121", w:"668", mb:"28", c:"#005595", s:"#E6F0FA", f:"var(--display,'Space Grotesk')", ready:1,
-    title:"English", ph:"영어, 독음, 뜻으로 검색 (예: water, 워터, 물)", hd:"lang/en/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'},
+    title:"English", ph:"영어, 독음, 뜻으로 검색 (예: water, 워터, 물)", hd:"lang/en/", fl:'"Pretendard",system-ui,sans-serif'},
   {code:"es", store:"es-", ko:"스페인어", native:"Español", tile:"Es", greet:"Hola", b:"113", w:"642", mb:"27", c:"#665009", s:"#F3EEE2", f:"var(--display,'Space Grotesk')", ready:1,
-    title:"Español", ph:"스페인어, 독음, 뜻으로 검색 (예: agua, 아구아, 물)", hd:"lang/es/", fl:'"IBM Plex Sans KR",system-ui,sans-serif'},
+    title:"Español", ph:"스페인어, 독음, 뜻으로 검색 (예: agua, 아구아, 물)", hd:"lang/es/", fl:'"Pretendard",system-ui,sans-serif'},
   {code:"el", store:"el-", ko:"그리스어", native:"Ελληνικά", tile:"Ελ", greet:"Γεια σας", b:"122", w:"686", mb:"31", c:"#0961BB", s:"#E7F1FF", f:"'Greek Local','IBM Plex Sans',var(--display,'Space Grotesk')", ready:1,
-    title:"Ελληνικά", ph:"그리스어, 독음, 뜻으로 검색 (예: νερό, 네로, 물)", hd:"lang/el/", fl:'"Greek Local","IBM Plex Sans KR",system-ui,sans-serif'}
+    title:"Ελληνικά", ph:"그리스어, 독음, 뜻으로 검색 (예: νερό, 네로, 물)", hd:"lang/el/", fl:'"Greek Local","Pretendard",system-ui,sans-serif'}
 ];
 var KEY = "speakworld-lang";
 var by = {}; LANGS.forEach(function(l){ by[l.code] = l; });
