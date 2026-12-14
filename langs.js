@@ -14,11 +14,11 @@ var LANGS = [
      Spanish (2026-11-30, RYU let Claude choose): last, after the African languages, as the first language of the Americas (Central America).
      English (2026-12-01, RYU let Claude choose): just before Spanish, after the African languages: the shared language of the Philippines, East Africa and South Asia.
      Greek (2026-12-03, RYU asked for it, Claude chose the place): last, after Spanish, as the first language of Europe. */
-  {code:"lo", store:"lao-", ko:"라오스어", native:"ພາສາລາວ", tile:"ລາວ", greet:"ສະບາຍດີ", b:"735", w:"4,506", mb:"209", c:"#374A9E", s:"#E9EEFC", f:"'Lao Local','Noto Sans Lao Looped','Noto Sans Lao'", ready:1,
+  {code:"lo", store:"lao-", ko:"라오스어", native:"ພາສາລາວ", tile:"ລາວ", greet:"ສະບາຍດີ", b:"749", w:"4,631", mb:"209", c:"#374A9E", s:"#E9EEFC", f:"'Lao Local','Noto Sans Lao Looped','Noto Sans Lao'", ready:1,
     title:"ຮຽນ ພາສາລາວ", ph:"라오스어, 독음, 뜻으로 검색 (예: ໝາກ, 막, 과일)", hd:"", fl:'"Lao Local","Noto Sans Lao Looped","Phetsarath OT","Saysettha OT","Lao UI",sans-serif'},
   {code:"th", store:"tha-", ko:"태국어", native:"ภาษาไทย", tile:"ไทย", greet:"สวัสดี", b:"434", w:"2,302", mb:"225", c:"#534590", s:"#EEEDF9", f:"'Thai Local','Noto Sans Thai'", ready:1,
     title:"เรียนภาษาไทย", ph:"태국어, 독음, 뜻으로 검색 (예: น้ำ, 남, 물)", hd:"lang/th/", fl:'"Thai Local","Noto Sans Thai Looped","Thonburi","Leelawadee UI","Tahoma",sans-serif'},
-  {code:"km", store:"khm-", ko:"크메르어", native:"ភាសាខ្មែរ", tile:"ខ្មែរ", greet:"សួស្តី", b:"90", w:"618", mb:"42", c:"#8B2F32", s:"#FAEAE9", f:"'Khmer Local','Noto Sans Khmer'", ready:1,
+  {code:"km", store:"khm-", ko:"크메르어", native:"ភាសាខ្មែរ", tile:"ខ្មែរ", greet:"សួស្តី", b:"111", w:"691", mb:"42", c:"#8B2F32", s:"#FAEAE9", f:"'Khmer Local','Noto Sans Khmer'", ready:1,
     title:"រៀនភាសាខ្មែរ", ph:"크메르어, 독음, 뜻으로 검색 (예: ទឹក, 뜩, 물)", hd:"lang/km/", fl:'"Khmer Local","Noto Sans Khmer","Khmer Sangam MN","Khmer OS","Leelawadee UI",sans-serif'},
   {code:"vi", store:"vi-", ko:"베트남어", native:"Tiếng Việt", tile:"Việt", greet:"Xin chào", b:"116", w:"713", mb:"28", c:"#912B01", s:"#FBEAE5", f:"var(--display,'Space Grotesk')", ready:1,
     title:"Tiếng Việt", ph:"베트남어, 독음, 뜻으로 검색 (예: nước, 느억, 물)", hd:"lang/vi/", fl:'"Viet Local","Be Vietnam Pro","Segoe UI","Helvetica Neue",system-ui,sans-serif'},

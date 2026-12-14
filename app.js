@@ -662,6 +662,8 @@ const sayItem=el=>{const b=el.querySelector("[data-say]");return b?{text:b.datas
 
 function save(){S.lastSub[S.part]=S.sub;store.set(LK+"sel",{part:S.part,sub:S.sub,mode:S.mode,bun:S.bun,lastSub:S.lastSub})}
 
+/* v1.177.0 (RYU 2026-12-15, 개선 제안 2): country pages with emergency numbers, visas or health advice get one line saying when it was checked and where to check again before leaving (rules change). */
+const INFO_CHECKED="2026년 12월";const infoChk=(id,h)=>{const s=Object.values(SUBS).find(x=>x.b.includes(id));return s&&s.part==="P8"&&/긴급\s*(전화|번호)|응급\s*(전화|번호)|급할 때 번호|구급차?\s*\d|경찰\s*\d|비자\s*없이|비자.{0,6}면제|비자가\s*필요|전자\s*비자|도착\s*비자|관광\s*비자|예방접종/.test((h||"").replace(/<[^>]+>/g," "))?`<p class="chk">긴급 전화·비자·건강 정보는 ${INFO_CHECKED}에 확인했어요. 비자와 입국 규정은 자주 바뀌니 떠나기 전에 외교부 <a href="https://www.0404.go.kr" target="_blank" rel="noopener">해외안전여행</a>에서 다시 확인하세요. 현지에서 한국어 도움: 영사콜센터 +82-2-3210-0404 (24시간)</p>`:""};
 /* ---------- render ---------- */
 function renderTop(){
   const all=Object.values(B).filter(b=>!b.info),nw=all.reduce((n,b)=>n+b.w.length,0),kn=Object.keys(known).length;
@@ -936,7 +938,7 @@ function renderReview(ib){const sid=ib.rv,rows=rvRows(sid),c=$("#controls"),lv=(
 function render(){
   document.documentElement.classList.remove("sron");renderTop();if(APK)try{APK.warm(curBun())}catch(e){}showSel($("#groups"),'[aria-pressed="true"]');showSel($("#subs"),'[aria-selected="true"]');
   if(S.q.trim()){rvOff();renderSearch();return}/* v1.154.3 RYU: 종합정리 하·중·상·전체 cards (#rvsum, outside #view) stayed above search results */
-  /* v2.63 라오스 탭: info page, no controls */if(typeof LAOINFO!=="undefined"&&!BLAB["9-01-01"])Object.assign(BLAB,LAOINFO.blab);if(typeof HELPINFO!=="undefined"&&!BLAB["10-01-01"])Object.assign(BLAB,HELPINFO.blab);rvOff();{const ib=B[curBun()];if(ib&&ib.rv){renderReview(ib);snapLater();return}if(ib&&ib.info){$("#controls").hidden=true;renderBand();$("#view").innerHTML=`<article class="info">${ib.info}</article>`+nextRow(curBun());snapLater();return}}
+  /* v2.63 라오스 탭: info page, no controls */if(typeof LAOINFO!=="undefined"&&!BLAB["9-01-01"])Object.assign(BLAB,LAOINFO.blab);if(typeof HELPINFO!=="undefined"&&!BLAB["10-01-01"])Object.assign(BLAB,HELPINFO.blab);rvOff();{const ib=B[curBun()];if(ib&&ib.rv){renderReview(ib);snapLater();return}if(ib&&ib.info){$("#controls").hidden=true;renderBand();{const ck=infoChk(curBun(),ib.info);/* the page's own "(2026년 11월 기준)" line gives way to the checked line */$("#view").innerHTML=`<article class="info">${ck?ib.info.replace(/<p class="asof">[\s\S]*?<\/p>/g,""):ib.info}${ck}</article>`+nextRow(curBun())}snapLater();return}}
   $("#controls").hidden=false;renderBand();
   /* RYU 2026-11-29: no key line on the quiz tab (its keys are for playback), like JeyCampus */{const kb=document.getElementById("kbinfo");if(kb)kb.style.display=S.mode==="quiz"?"none":""}
   NXSEEN=new Set();$("#view").innerHTML=(S.mode==="cards"?renderCards():S.mode==="dlg"?renderDlg():renderQuiz())+(S.mode!=="dlg"?nextRow(S.bun[S.sub]||(SUBS[S.sub]||{b:[]}).b[0]):"");if(S.mode==="cards")fitBig();else if(S.mode==="dlg"){fitNotes();placeTones()}
@@ -3314,7 +3316,7 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  window.GDSIDE={on:()=>isNew(),k:()=>(isNew()?"n":"o")+(GD?GD.at:0)+":"+Object.keys(GCK).length,
   left:d=>{const t=d&&d.totals||{},top=(d&&d.top||[]).map(r=>[String(r[0]).replace(/^[a-z]+:/,""),r[1]]).filter(r=>B[r[0]]&&!B[r[0]].info).slice(0,5);
    const td=d&&d.daily&&d.daily.length?d.daily[d.daily.length-1]:null;const f=n=>Number(n||0).toLocaleString();
-   return `<div class="sc gsd"><div class="hd">함께 배우는 사람들</div>${d?`<div class="n">${f(t.devices)}<em>명</em></div><div class="s">${esc(LN)}를 배운 사람${td?` · 최근 하루 ${f(td[1])}명`:""}</div><div class="s">묶음 ${f(t.lessons)}번 공부 · 음성 ${f(t.plays)}번 재생</div>`:`<div class="s">${navigator.onLine?"통계를 불러오는 중이에요.":"인터넷에 연결되면 보여요."}</div>`}</div>`+
+   return `<div class="sc gsd"><div class="hd">함께 배우는 사람들</div>${d?`<div class="n">${f(t.devices)}<em>명</em></div><div class="s">${esc(LN)}를 배운 사람${td?` · 최근 하루 ${f(td[1])}명`:""}</div><div class="s">묶음 ${f(t.lessons)}번 공부 · 음성 ${f(t.plays)}번 재생</div>`:`<div class="s">${navigator.onLine&&window.__ssWait?"통계를 불러오는 중이에요.":"지금은 통계를 볼 수 없어요. 인터넷에 연결되면 다시 보여요."}</div>`}</div>`+
     (top.length?`<div class="sc gsd"><div class="hd">많이 본 묶음</div><ol class="gtop">${top.map((r,i)=>`<li data-sgo="${esc(r[0])}"><span class="no">${i+1}</span><span class="nm">${esc(bname(r[0]))}</span></li>`).join("")}</ol></div>`:"")},
   right:()=>{const o=O(),R=GE.plan(o),q=seqOf(R),nx=q.filter(b=>!pSeen(b)).slice(0,o.daily/10);
    return `<div class="sc gsd"><div class="hd">내가 고른 길</div><ul class="gmy"><li><em>목적</em>${esc(lab(WHO,o.who))}</li><li><em>지금</em>${esc(lab(LVL,o.lv))}</li><li><em>출발</em>${esc(TIMES[o.time])} · 하루 ${o.daily}분</li><li><em>방법</em>${esc(lab(HOWS,o.how))}</li></ul><div class="s">${R.S.length}단계 ${q.length}묶음${GD&&GD.cust?"":" · 기본 길"}</div><button type="button" class="glink" data-gd="1">✎ 바꾸기</button></div>`+
@@ -3324,7 +3326,7 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  if(/\/guide$/.test(location.hash)||(isNew()&&!fromLink))open(false,0);
  /* the stats for the side panels of a new learner: fetched once, same copy as 사용 통계 */
  if(isNew()&&STATS_URL&&navigator.onLine&&!/^(localhost|127\.)/.test(location.hostname)){let c=null;try{c=JSON.parse(localStorage.getItem(LK+"statspage")||"null")}catch(e){}
-  if(!c||c.tl!==LANG.code)setTimeout(()=>fetch(STATS_URL+"?stats=1&tl="+LANG.code,{cache:"no-store"}).then(r=>r.json()).then(d=>{if(d&&d.totals&&d.tl===LANG.code){try{localStorage.setItem(LK+"statspage",JSON.stringify(d))}catch(e){}try{SIDEP.redraw()}catch(e){}}}).catch(()=>{}),3000)}
+  if(!c||c.tl!==LANG.code){/* v1.177.0 (RYU 2026-12-15, 개선 제안 11): "불러오는 중" only while the fetch is really running; failed, no answer in 12 s or not tried = "볼 수 없어요" */window.__ssWait=1;const stop=()=>{if(!window.__ssWait)return;window.__ssWait=0;try{SIDEP.redraw()}catch(e){}};setTimeout(stop,15000);setTimeout(()=>fetch(STATS_URL+"?stats=1&tl="+LANG.code,{cache:"no-store"}).then(r=>r.json()).then(d=>{if(d&&d.totals&&d.tl===LANG.code){try{localStorage.setItem(LK+"statspage",JSON.stringify(d))}catch(e){}}stop()}).catch(stop),3000)}}
  window.GDSYNC=()=>{GCK=store.get(LK+"guideck",{});GD=store.get(GK,null);if(GO)view();try{drawMine()}catch(e){}try{SIDEP.redraw()}catch(e){}};/* v1.157.13: another linked device changed the choices or ticks */
  window.SW_GUIDE={open:()=>open(true,0),plan:o=>GE.plan(Object.assign({},DEF,o))};
  addTab();try{drawMine()}catch(e){}try{SIDEP.redraw()}catch(e){}
