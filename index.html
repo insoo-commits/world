@@ -4355,6 +4355,8 @@ html.tab:not(.hasside) body #app#app#app#app#app#app#app#app#app#app #view .qzb 
 /* v1.176.6 RYU 2026-12-14: iPad intro description line too big after the ×1.2 iPad boost — back to its old size (portrait = PC size) */
 html.ipd #intro .hero .lead{zoom:.834}
 @media (orientation:landscape){html.ipd #intro .hero .lead{zoom:.75}}
+/* v1.176.8 RYU 2026-12-14: Lao f mark in word readings (app.js fmk) */
+sup.fm{font-size:.62em;vertical-align:.55em;line-height:0;margin:0 1px 0 .5px;font-weight:700;font-style:italic;opacity:.8;letter-spacing:0}
 </style>
 <script>/* RYU 2026-12-14: iPad Safari in desktop mode (Mac UA + touch) used to boost every letter ~1.2x on its own (text autosizing). text-size-adjust:none turned that off so A-…A++ work, so here every font-size in our sheets is raised 1.2x on those iPads only — letters stay the size RYU set the design with (em/% follow their parent) */
 (function(){if(!/Macintosh/.test(navigator.userAgent)||!(navigator.maxTouchPoints>1))return;var R=document.documentElement;R.classList.add("ipd");var K=1.2,done=new WeakSet();
