@@ -387,6 +387,12 @@ const SUBS={};PARTS.forEach(p=>p.subs.forEach((s,i)=>{s.part=p.id;s.code=(p.id==
 /* v1.98.0 RYU 2026-12-06: 묶음 번호 표시 = 소분류 안의 자리 (기초회화 재배치 뒤에도 01, 02…; 큰 화면은 소분류 번호-자리). 묶음 id는 그대로라 기록·링크·통계 유지 */
 /* v1.152.0 (RYU 2026-12-11): 종합정리 = a review bundle at the end of a 소분류 (lang.js RVW). It is an "info" bundle for the rest of the app (no words, no audio, skipped by lists that skip info pages); render() draws it with renderReview(). */
 if(typeof RVW!=="undefined")for(const sid of (RVW["*"]?Object.keys(SUBS):Object.keys(RVW))){const s=SUBS[sid];if(!s||!s.b.length||!s.b.some(x=>B[x]&&!B[x].info&&B[x].w.length>=1))continue;const id=s.code+"-R";if(B[id])continue;B[id]={t:s.name+" 종합정리",h:RVW[sid]||RVW["*"],i:"",w:[],tp:[],pr:[],dl:[],qz:[],info:" ",rv:sid};s.b.push(id);if(typeof BLAB!=="undefined")BLAB[id]=[B[id].t,B[id].h]}
+/* v1.178.0 (RYU 2026-12-15, 개선 제안 6): packs where 짝말비교·비슷한말·단어가족 are thin (≤36 bundles together: vi id ne bn mn es el en km) show them as ONE tab "단어 넓히기" (id P4).
+   Bundle ids, progress and links stay; each sub keeps its first tab in s.op (notes ↔/≈ rules). Sub/lesson display codes follow the new tab order. Made after 종합정리 ids (s.code+"-R") so those keep their ids. */
+{const W=["P4","P3","P2"].map(id=>PARTS.find(p=>p.id===id)).filter(Boolean),n=W.reduce((a,p)=>a+p.subs.reduce((m,x)=>m+x.b.filter(id=>B[id]&&!B[id].rv).length,0),0);
+ if(W.length===3&&n<=36){const m=W[0];m.ko="단어 넓히기";m.desc="짝말·비슷한말·단어가족: 반대말과 짝, 헷갈리는 말, 같은 뿌리로 넓혀 가기";
+  m.subs=W.flatMap(p=>p.subs.map(x=>{x.op=x.op||x.part;x.part=m.id;return x}));W.slice(1).forEach(p=>PARTS.splice(PARTS.indexOf(p),1));
+  PARTS.forEach((p,k)=>{if(p.id!=="PH")p.subs.forEach((x,i)=>{x.code=(k+1)+"-"+String(i+1).padStart(2,"0")})});window.SW_WMERGE=1}}
 function bNo(id,big){if(B[id]&&B[id].rv){const r=SUBS[B[id].rv];return big?r.code+"-99":"99"}/* RYU 2026-12-11: 종합정리 = last bundle, number 99 in every group */const s=Object.values(SUBS).find(x=>x.b.includes(id));if(!s)return big?String(id):String(id).split("-").pop();const n=String(s.b.indexOf(id)+1).padStart(2,"0");return big?s.code+"-"+n:n}
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const MIG=typeof LMIGRATE==="function"?LMIGRATE(store):null;/* language pack: old renumbering moves (lang/lo/lang.js) */let known=MIG?MIG.known:store.get(LK+"known",{});const saved=MIG?MIG.saved:store.get(LK+"sel",{});
@@ -669,7 +675,7 @@ function renderTop(){
   const all=Object.values(B).filter(b=>!b.info),nw=all.reduce((n,b)=>n+b.w.length,0),kn=Object.keys(known).length;
   const bs=b=>b.w.reduce((m,w)=>m+w[4].length,0)+b.pr.length*2+b.dl.length+(b.sm&&b.sm[0]?1:0);const ns=all.reduce((n,b)=>n+bs(b),0);
   $("#stats").innerHTML=`<span><b>${all.length}</b>묶음</span><span><b>${nw.toLocaleString()}</b>단어</span><span><b>${ns.toLocaleString()}</b>문장</span>`;
-  $("#groups").innerHTML=PARTS.map(p=>`<button class="group" data-g="${p.id}" data-part="${p.id}" aria-pressed="${p.id===S.part}"><i></i>${esc(p.ko)} <small>${p.subs.reduce((n,s)=>n+s.b.length,0)}</small></button>`).join("");
+  $("#groups").innerHTML=PARTS.map(p=>p.id==="PH"/* v1.178.0 (RYU 2026-12-15, 개선 제안 6): 도움말 = a small "?" tab at the end, so every study tab fits on a PC row */?`<button class="group gh" data-g="PH" data-part="PH" aria-pressed="${S.part==="PH"}" aria-label="${esc(p.ko)}" title="${esc(p.ko)}"><i></i><span class="ghq" aria-hidden="true">?</span></button>`:`<button class="group" data-g="${p.id}" data-part="${p.id}" aria-pressed="${p.id===S.part}"><i></i>${esc(p.ko)} <small>${p.subs.reduce((n,s)=>n+s.b.length,0)}</small></button>`).join("");
   const p=PARTS.find(p=>p.id===S.part);
   $("#subs").innerHTML=p.subs.map(s=>`<button class="sub" role="tab" data-sub="${s.id}" aria-selected="${s.id===S.sub}"><span class="code">${esc(s.code.split("-")[1])}</span><span class="name">${esc(s.name)}</span></button>`).join("");
   {const cs=SUBS[S.sub]||p.subs[0],nsb=cs.b.reduce((m,id)=>m+bs(B[id]),0);const nwd=cs.b.reduce((m,id)=>m+B[id].w.length,0);/* v1.8.0 RYU: title + count chips */$("#sinfo").innerHTML=`<span class="si-t">${esc(cs.name)}</span><span class="si-c"><b>${cs.b.length}</b>묶음</span>`+(B[cs.b[0]].info?"":`<span class="si-c"><b>${nwd.toLocaleString()}</b>단어</span><span class="si-c"><b>${nsb.toLocaleString()}</b>문장</span>`)}
@@ -896,7 +902,7 @@ let RVV=null;const rvK=x=>String(x||"").split(/[;,]/)[0].trim(),rvSy=x=>String(x
 function rvAuto(lo,w,s){if(!RVV){RVV=new Map();for(const id in B){const bb=B[id];if(bb.info||bb.rv)continue;for(const x of bb.w)if(x[0]&&!RVV.has(x[0]))RVV.set(x[0],[x[2]||"",rvK(x[3]),String(x[3]||"")])}}
   const o=[],add=(k,l,m)=>{if(o.length<3&&l&&l!==lo&&!o.some(e=>e[1]===l))o.push([k,l,m])};
   const tabs=[typeof HREF!=="undefined"?HREF:null,typeof NREF!=="undefined"?NREF:null];for(const T of tabs){if(!T)continue;const r=T[lo+"|"+w[3]]||T[lo];if(r&&(!r[3]||r[3].test(w[3])))add(r[0],r[1],r[2])}
-  const pt=s.part,sym=pt==="P1"?"≠":/반대말/.test(s.name)?"↔":(pt==="P3"||pt==="P4")?"≈":null;
+  const pt=s.op||s.part,sym=pt==="P1"?"≠":/반대말/.test(s.name)?"↔":(pt==="P3"||pt==="P4")?"≈":null;
   if(sym){const bl=s.b.filter(x=>!B[x].info&&!B[x].rv);for(const id of bl)for(const pr of B[id].pr||[]){const i=pr.findIndex(e=>e&&e[0]===lo);if(i>=0)pr.forEach((e,j)=>{if(j!==i&&e)add(sym,e[0],rvK(e[2]))})}
     if(pt==="P1"||pt==="P3")for(const id of bl)if(B[id].w.some(x=>x[0]===lo))B[id].w.forEach(x=>{if(x[0]&&!x[0].includes(lo)&&!lo.includes(x[0]))add(sym,x[0],rvK(x[3]))})}
   /* compound = this word at the start or end, and the rest is one or two pack words (stops ຕາ→ຕາຍ, ຂາ→ຂາຍ) */

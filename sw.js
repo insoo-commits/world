@@ -1,5 +1,5 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.177.0";
+const SHELL="speakworld-shell-v1.178.0";
 /* v1.141.1 (RYU 2026-12-10): 암기 trial (v1.141.0) taken back */
 /* v1.141.0 (RYU 2026-12-10): 암기 line on word entries (lo 1-01-01 first) */
 /* v1.140.7 (RYU 2026-12-10): dialogue playing bar kept, last row shade gap */
@@ -59,7 +59,7 @@ const SHELL="speakworld-shell-v1.177.0";
 const LANGS=["lo","th","rw","sw","km","bn","vi","ne","id","mn","en","es","el"];/* language codes; saved clips of each language: IndexedDB "audio-<code>" */
 const JS="speakworld-js",STC="speakworld-static";/* STC: pictures, fonts, CSS, kept across versions (refreshed in the background) *//* versioned scripts (app.js?v=…, lang/<code>/data.js?v=…) live here, kept across versions, only the newest of each file kept */
 /* RYU 2026-11-29: a language's audio/index.js is kept when that language is first used, not all of them at install (1 MB at the first start) */
-const FILES=(["./","index.html","manifest.webmanifest","icon-180.png","icon-192.png","icon-32.png","icon-512.png","header.svg","header-day.svg","img/ele/main.webp","img/ele/happy.webp","img/ele/think.webp","img/ele/try.webp","img/ele/main-b.webp","img/ele/think-b.webp","intro.js","intro.css","img/qr.svg","langs.js","img/world/wide.jpg","img/world/phone.jpg"]);
+const FILES=(["./","index.html","manifest.webmanifest","icon-180.png","icon-192.png","icon-32.png","icon-512.png","header.svg","header-day.svg","img/ele/main.webp","img/ele/happy.webp","img/ele/think.webp","img/ele/try.webp","img/ele/main-b.webp","img/ele/think-b.webp","intro.js","intro.css","app.css","img/qr.svg","langs.js","img/world/wide.jpg","img/world/phone.jpg"]);
 /* Audio clips live in IndexedDB ("audio-<code>" per language, store "c", key = clip name, value = ArrayBuffer).
    They used to live in CacheStorage, but with 16k entries iPhone needs 10-15 s just to open CacheStorage,
    which blocked offline launches. CacheStorage now only holds the ~10 app files. */
