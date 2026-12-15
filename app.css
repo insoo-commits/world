@@ -3929,3 +3929,9 @@ html body #app#app#app#app#app#app#app#app#app#app#app .line.cl .nt.chips.chips>
 html body #app#app#app#app#app#app#app#app#app#app#app .line.cl .nt.chips.chips>.ni::before{translate:0 .3em}
 @media (min-width:900px){html body #app#app#app#app#app#app#app#app#app#app#app :is(.entry,.dlg) .line.cl>.nt.chips.chips{align-self:center!important;margin-top:0!important;margin-bottom:0!important}}
 .aians p.aiwhy{margin:8px 0 0;font-size:12px;line-height:1.4;color:var(--muted);opacity:.8;word-break:break-all}
+/* v1.181.8 RYU 2026-12-15 ("위에 있는 2개와 아래에 있는 2개의 버튼들을 동일한 모양, 알약이면서 벽에 붙어 있는 모양, 그 모양의 같은 크기로"): phone right-wall buttons = one pill shape (round left, open to the wall); the size is set by app.js wall1() (56×32 on screen) */
+@media (max-width:600px){
+ html body #app#app#app .entry>.entry-head .speak.all,html body #app#app#app .entry>.entry-head .aiask.below{border-radius:999px 0 0 999px!important;padding:0 0 0 2px!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+ html body #app#app#app .entry>.entry-head .speak.all svg{width:18px!important;height:18px!important}
+ html body #app#app#app .entry>.entry-head .aiask.below svg{width:15px;height:15px}
+ html body #app#app#app .lh #band .brow.bh .bh-pick,html body #app#app#app .lh #band .bintro>.tiptog.tipfl>i{box-sizing:border-box!important}}
