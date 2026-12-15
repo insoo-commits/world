@@ -4,7 +4,10 @@
    POST {q, lang, name, ctx:{w, rd, m}} -> {a, via}; 429 {err:"full"} when today's free amount is used up; 503 {err:"nokey"} without the binding. */
 /* v1.181.1: models tried in order (RYU 2026-12-15: v1.181.0 answered "답을 받지 못했어요" on the live site); the first is the best Korean.
    Gemma has no system role: the rules go at the top of the user message. GET /api/ask?ping=1 shows what the server can use. */
-const MODELS = ["@cf/google/gemma-3-12b-it", "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct-fp8"];
+/* v1.181.5 (RYU's ping 2026-12-15): this account may not use Gemma 3 (5018), Llama 3.1 8B fp8 is retired (5028); Llama 3.3 70B works but costs
+   about 120 neurons a question (~80 a day free). Cheaper candidates are tried in ?ping=1 so the best one can go first later. */
+const MODELS = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-4-scout-17b-16e-instruct", "@cf/mistralai/mistral-small-3.1-24b-instruct"];
+const TRY = ["@cf/meta/llama-4-scout-17b-16e-instruct", "@cf/mistralai/mistral-small-3.1-24b-instruct", "@cf/qwen/qwen3-30b-a3b-fp8", "@cf/openai/gpt-oss-20b", "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/google/gemma-3-12b-it"];
 const text = r => { if (!r) return ""; if (typeof r === "string") return r; const x = r.response != null ? r.response : r.result && r.result.response != null ? r.result.response : r.choices && r.choices[0] ? (r.choices[0].message || {}).content || r.choices[0].text : "";
   return typeof x === "string" ? x : x ? JSON.stringify(x) : ""; };
 const FULL = /4006|daily free|neurons|allocation|quota|exceeded|429/i;
@@ -30,7 +33,10 @@ function prompt(name, ctx){
 export async function onRequestGet({request, env}){
   if (!new URL(request.url).searchParams.get("ping")) return out(request, {err: "bad"}, 400);
   const res = {ai: !!env.AI, models: {}};
-  if (env.AI) for (const m of MODELS){ try{ const r = await env.AI.run(m, {messages: [{role: "user", content: "안녕이라고만 답해."}], max_tokens: 10}); res.models[m.split("/").pop()] = text(r).slice(0, 30) || "empty " + JSON.stringify(r).slice(0, 60); }catch(e){ res.models[m.split("/").pop()] = "error: " + String(e && e.message || e).slice(0, 160); } }
+  const Q = "라오스어로 '고맙습니다'는 어떻게 말해요? 한국어로 한 문장으로 답해.";
+  if (env.AI) await Promise.all(TRY.map(async m => { const t0 = Date.now(), k = m.split("/").pop();
+    try{ const r = await env.AI.run(m, {messages: [{role: "user", content: Q}], max_tokens: 120}); res.models[k] = (Date.now() - t0) + "ms " + (text(r).replace(/\s+/g, " ").slice(0, 90) || "empty " + JSON.stringify(r).slice(0, 60)); }
+    catch(e){ res.models[k] = "error: " + String(e && e.message || e).slice(0, 110); } }));
   return out(request, res);
 }
 export async function onRequestOptions({request}){ return new Response(null, {status: 204, headers: cors(request)}); }
