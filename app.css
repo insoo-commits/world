@@ -3905,8 +3905,8 @@ html body #app#app#app#app#app#app#app#app#app#app#app#app .menubox .group[aria-
 #app .entry>.entry-head .aiask .s{display:none}
 #app .entry>.entry-head .aiask.below{height:34px;border-radius:999px 0 0 999px;border-right:0}
 /* v1.181.6 (RYU 2026-12-15 "폰에서 재생과 AI 버튼의 높이를 줄이고 같은 크기로"): phone 단어 반복 tab 54→40px high, AI tab the same size under it */
-@media (max-width:600px){html body #app#app#app .entry>.entry-head .speak.all{padding-top:7px!important;padding-bottom:7px!important}
- #app .entry>.entry-head .aiask.below{height:40px;flex-direction:row;gap:3px;padding:0 0 0 2px;border-radius:14px 0 0 14px;font-size:13px;justify-content:center;box-sizing:border-box}
+@media (max-width:600px){html body #app#app#app .entry>.entry-head .speak.all{padding-top:5px!important;padding-bottom:5px!important}
+ #app .entry>.entry-head .aiask.below{height:32px;flex-direction:row;gap:3px;padding:0 0 0 2px;border-radius:14px 0 0 14px;font-size:13px;justify-content:center;box-sizing:border-box}
  #app .entry>.entry-head .aiask.below svg{width:16px;height:16px}
  #app .entry>.entry-head .aiask .l{display:none}#app .entry>.entry-head .aiask .s{display:block;line-height:1.1}}
 html.xlon #app .entry-head .aiask{display:none}

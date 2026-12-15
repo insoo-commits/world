@@ -3470,11 +3470,14 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  /* PC/pad: beside 단어 반복 on its row, unless that covers the word; else (and on phones) under 단어 반복, the head growing if there is no room */
  const ov=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
  const tr=e=>{try{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect()}catch(x){return e.getBoundingClientRect()}};
- function place(h){const a=h.querySelector(".aiask"),sp=h.querySelector(".speak.all");if(!a||!sp||!h.isConnected)return;h.style.removeProperty("padding-bottom");a.classList.remove("below");a.style.cssText="";
+ function place(h){const a=h.querySelector(".aiask"),sp=h.querySelector(".speak.all");if(!a||!sp||!h.isConnected)return;h.style.removeProperty("padding-bottom");sp.style.removeProperty("align-self");sp.style.removeProperty("margin-top");a.classList.remove("below");a.style.cssText="";
   const hr=h.getBoundingClientRect(),s=sp.getBoundingClientRect();if(!hr.width||!s.width)return;const z=hr.height/(h.offsetHeight||hr.height)||1;/* #view may be zoomed (text size): screen px → css px */
   if(innerWidth>600){const ic=sp.querySelector("svg"),c=ic?ic.getBoundingClientRect():s,cy=(c.top+c.bottom)/2,ah=s.height/z;a.style.top=((cy-hr.top)/z-ah/2)+"px";a.style.height=ah+"px";a.style.right=((hr.right-s.left)/z+8)+"px";try{const l=sp.querySelector("span");if(l)a.style.fontSize=getComputedStyle(l).fontSize}catch(e){}const r=a.getBoundingClientRect();
    if(![...h.querySelectorAll(".w,.ehs>*")].some(e=>ov(r,tr(e))))return;a.style.cssText=""}
-  a.classList.add("below");a.style.top=((s.bottom-hr.top)/z+6)+"px";if(innerWidth<=600){a.style.width=(s.width/z)+"px";a.style.height=(s.height/z)+"px"}const r=a.getBoundingClientRect(),need=(r.bottom-hr.bottom)/z+6;if(need>0){const pb=parseFloat(getComputedStyle(h).paddingBottom)||0;h.style.setProperty("padding-bottom",(pb+need)+"px","important")}}
+  a.classList.add("below");a.style.top=((s.bottom-hr.top)/z+6)+"px";if(innerWidth<=600){/* v1.181.7 (RYU "두 버튼 세로 가운데 정렬"): 단어 반복 + AI as one pair centred in the head */
+    const bh=s.height/z,H=hr.height/z,g=6,top=Math.max(8,(H-(2*bh+g))/2);a.style.width=(s.width/z)+"px";a.style.height=bh+"px";
+    sp.style.setProperty("align-self","start","important");sp.style.setProperty("margin-top",(top-(sp.offsetTop-(parseFloat(getComputedStyle(sp).marginTop)||0)))+"px","important");
+    const s2=sp.getBoundingClientRect();a.style.top=((s2.bottom-hr.top)/z+g)+"px"}const r=a.getBoundingClientRect(),need=(r.bottom-hr.bottom)/z+6;if(need>0){const pb=parseFloat(getComputedStyle(h).paddingBottom)||0;h.style.setProperty("padding-bottom",(pb+need)+"px","important")}}
  const RO=window.ResizeObserver?new ResizeObserver(es=>es.forEach(e=>{const h=e.target;clearTimeout(h.__aiT);h.__aiT=setTimeout(()=>place(h),60)})):{observe(){}};
  try{new MutationObserver(()=>{if(!R.classList.contains("xlon"))addC()}).observe(document.getElementById("view"),{childList:true,subtree:true})}catch(e){}addC();
  let SH=null;function closeSheet(){if(!SH)return;SH.remove();SH=null;R.classList.remove("aishon")}
