@@ -29,6 +29,7 @@ lang/vi/                  베트남어 (옛 앱 없이 SpeakWorld에서 새로 �
                           font/ 글꼴(Be Vietnam Pro, Viet Local: IBM Plex Sans KR에 베트남 글자가 없음). 그림은 img/vn/(그린 그림), 도움말 캡처는 img/help/vi/
 tools/cf-build.js         Cloudflare 빌드: 언어마다 묶음별 음성 꾸러미 cf/lang/<code>/audio/p/<묶음>.bin
 tools/compare-phasalao.js PhasaLAO와 모든 묶음 화면 비교 (Playwright)
+tools/check/               화면 비교 검사: 정리 전후로 계산된 스타일·위치·사진이 한 점도 안 바뀌었는지 (snap.js → diff.js, tools/check/README.md)
 tools/th/split.js         태국어 꾸러미 만들기: node tools/th/split.js ../thai-app (도움말은 라오스어판 사용법 쪽을 태국어로 바꿔 씀)
 tools/rw/split.js         르완다어 꾸러미 만들기: node tools/rw/split.js ../rwanda-app (라틴 글자라 ※ 낱말 찾기 LWORDS·강조 LHL를 lang.js에 둠)
 tools/sw/split.js         스와힐리어 꾸러미 만들기: node tools/sw/split.js ../swahili-app (르완다어와 같은 방식, LHL은 ku- 동사의 활용형도 찾음)
