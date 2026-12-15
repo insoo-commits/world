@@ -455,7 +455,7 @@ let SEG=null;try{SEG=new Intl.Segmenter(LANG.seg,{granularity:"word"})}catch(e){
 function utterOf(it){const u=new SpeechSynthesisUtterance();
   if(it.ko){u.text=koSay(it.text);u.lang="ko-KR";if(VKO)u.voice=VKO;u.rate=RATE}
   else if(VLO||!it.rd){u.text=rep(it.text);u.lang=LANG.tts;if(VLO)u.voice=VLO;u.rate=RATE}
-  else{u.text=String(it.rd).replace(/ʸ/g,"이");u.lang="ko-KR";if(VKO)u.voice=VKO;u.rate=RATE}return u}
+  else{u.text=String(it.rd).replace(/ʸ/g,"이").replace(/ᵑ/g,"응");u.lang="ko-KR";if(VKO)u.voice=VKO;u.rate=RATE}return u}
 function mark(id){document.querySelectorAll(".playing").forEach(e=>e.classList.remove("playing"));document.querySelectorAll(".kara").forEach(e=>{const h=id&&document.getElementById(id);if(!h||!h.contains(e))karaOff(e)});if(id){const el=document.getElementById(id);if(el){{const rr=el.closest(".rvw .rr.shut");if(rr){rr.classList.remove("shut");rr.classList.add("open");if(RVF.all)RVOPEN.delete(rr.dataset.rvw);else RVOPEN.add(rr.dataset.rvw)}}/* v1.176.1: a folded 종합정리 row opens when its sentence plays, so the page can follow it */el.classList.add("playing");const cz=P.ctr;P.ctr=0;/* v1.44.0 RYU 2026-12-03: a playing sentence goes to about 1/3 from the top of the visible area (placeEl) */if((cz&&el.classList.contains("line"))||P.follow)placeEl(el)}}}
 /* v1.3.6 RYU: in 문장연습 a tapped sentence, or one reached with ← →, is placed by placeEl (v1.44.0: about 1/3 from the top) */
 /* the player bar may appear a moment after the tap, so check once more */function ctrSoon(el){requestAnimationFrame(()=>centerEl(el));setTimeout(()=>centerEl(el),400)}
