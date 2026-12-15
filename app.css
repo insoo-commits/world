@@ -3921,3 +3921,7 @@ html.aishon,html.aishon body{overflow:hidden}
 @media (max-width:600px){.aisheet{top:auto;bottom:0;transform:translateX(-50%);width:100vw;border-radius:20px 20px 0 0;max-height:86vh;max-height:86dvh;padding:14px 16px calc(20px + env(safe-area-inset-bottom))}
  .aiin{font-size:16px}.aians p{font-size:15.5px}.aitx .t1{font-size:19px}.aimore a{padding:7px 10px;font-size:13px}.aibtn.mic span{display:none}.aibtn.mic{padding:0 11px}.aibtn{height:38px;padding:0 14px}
  .aic .sxh .aib{font-size:12px;padding:5px 9px}.aisht{font-size:17px}}
+/* v1.181.1 RYU 2026-12-15 ("성조기호가 약간 잘리는 것 같다 … 줄높이 약간만 늘리고, 단어설명을 블록 가운데 정렬"): word-note lines 1.32 → 1.42, and the 2-line clamp box (overflow:hidden) gets .3em of room above the first line (padding + same negative margin, so nothing moves) so a tone mark stacked on an upper vowel (ຊິ້ນ, ເຈົ້າ) is not cut; PC/iPad-landscape notes box sits in the middle of the sentence block (was top) */
+html body #app#app#app#app#app#app#app#app#app#app#app .line.cl .nt.chips.chips>.ni{line-height:1.42!important;padding-top:.3em!important;margin-top:-.3em!important}
+html body #app#app#app#app#app#app#app#app#app#app#app .line.cl .nt.chips.chips>.ni::before{translate:0 .3em}
+@media (min-width:900px){html body #app#app#app#app#app#app#app#app#app#app#app :is(.entry,.dlg) .line.cl>.nt.chips.chips{align-self:center!important}}
