@@ -3846,7 +3846,82 @@ html body #stick#stick#stick#stick#stick#stick.stick::after{background:var(--tab
 html body #app#app#app#app#app#app#app#app#app#app#app#app .menubox .group[aria-pressed="true"],html body #stick#stick#stick#stick#stick#stick .group[aria-pressed="true"],html body #app#app#app#app#app#app#app#app#app#app#app#app .menubox .group[aria-pressed="true"]::before,html body #app#app#app#app#app#app#app#app#app#app#app#app .menubox .group[aria-pressed="true"]::after,html body #stick#stick#stick#stick#stick#stick .group[aria-pressed="true"]::before,html body #stick#stick#stick#stick#stick#stick .group[aria-pressed="true"]::after{box-shadow:0 2px 0 var(--tabft)!important}
 }
 
-/* v1.180.1 RYU 2026-12-15 ("성조기호가 약간 잘리는 것 같다 … 줄높이 약간만 늘리고, 단어설명을 블록 가운데 정렬"): word-note lines 1.32 → 1.42, and the 2-line clamp box (overflow:hidden) gets .3em of room above the first line (padding + same negative margin, so nothing moves) so a tone mark stacked on an upper vowel (ຊິ້ນ, ເຈົ້າ) is not cut; PC/iPad-landscape notes box sits in the middle of the sentence block (was top) */
+/* v1.181.0 AI에게 묻기 (RYU 2026-12-15, A + C): card on 찾기 · 번역 page + word-card button + sheet */
+#view .xl>.aic{margin-top:20px}
+.aic .sxh .aib{margin-left:auto;font-size:13px;font-weight:600;line-height:1;color:var(--lc);border:1.5px solid color-mix(in srgb,var(--lc) 45%,transparent);border-radius:999px;padding:6px 11px;background:var(--sheet)}
+.aic [lang]:not([lang=ko]){font-family:var(--flang),sans-serif}
+.aiq{border:1.5px solid color-mix(in srgb,var(--lc) 50%,transparent);border-radius:16px;background:var(--sheet);padding:12px 14px 10px}
+.aiq:focus-within{border-color:var(--lc)}
+.aiq.dis{opacity:.55;border-style:dashed}
+.aiin{display:block;width:100%;box-sizing:border-box;border:0;outline:0;resize:none;background:transparent;font:inherit;font-size:18px;line-height:1.5;color:var(--ink);min-height:54px;padding:0}
+.aiin::placeholder{color:var(--muted);opacity:.8}
+.aiqf{display:flex;align-items:center;gap:8px;margin-top:4px}
+.aicnt{font-size:13px;color:var(--muted);margin-right:auto;white-space:nowrap}
+.aibtn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--lc) 55%,transparent);background:var(--sheet);color:var(--lc);font:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}
+.aibtn svg{width:18px;height:18px;flex:none}
+.aibtn.mic{color:var(--ink);border-color:var(--line)}
+.aibtn.mic.on{color:#fff;background:var(--lc);border-color:var(--lc)}
+.aibtn:disabled,.aichip:disabled{opacity:.5;cursor:default}
+.aichips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.aichips small{font-size:13px;color:var(--muted);margin-right:2px}
+.aichip{font:inherit;font-size:14px;line-height:1;padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);cursor:pointer}
+@media (hover:hover){.aibtn:not(:disabled):hover,.aichip:not(:disabled):hover,.aimore a:hover,.aiapp:hover,.aispk:hover,.aiask:hover,.aisheet .aix:hover{background:color-mix(in srgb,var(--lc) 14%,var(--sheet));border-color:color-mix(in srgb,var(--lc) 70%,transparent);color:var(--lc)}}
+.aians{margin-top:14px;border-radius:16px;background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 6%,var(--sheet)),var(--sheet));border:1px solid color-mix(in srgb,var(--lc) 20%,var(--line));padding:14px 16px}
+.aiwho{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--lc);margin-bottom:8px}
+.aiwho img{width:36px;height:36px;border-radius:50%;background:var(--sheet);border:1px solid var(--line);object-fit:contain;flex:none}
+.aiwho{white-space:nowrap}.aiwho small{font-weight:500;color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.aians p{margin:0 0 10px;font-size:17px;line-height:1.65;color:var(--ink)}
+.aians b.ail{color:var(--lc);font-weight:600}
+.aians p.ainote{margin:10px 0 0;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.aisay{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px dashed var(--line)}
+.aisay>.speak,.aispk{flex:0 0 40px;width:40px;height:40px;margin:0!important;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--lc) 50%,transparent);display:flex;align-items:center;justify-content:center;color:var(--lc);background:var(--sheet);cursor:pointer;padding:0}
+.aispk svg,.aisay>.speak svg{width:19px;height:19px}
+.aispk.on{background:var(--lc);color:#fff}
+.aitx{min-width:0}
+.aitx .t1{display:block;font-size:22px;line-height:1.4;color:var(--ink)}
+.aitx .t2{display:block;font-size:15px;color:var(--lc)}
+.aitx .ko{display:block;font-size:15px;color:var(--muted)}
+.aiapp{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:6px 12px 6px 6px;border-radius:999px;border:1px solid var(--line);background:var(--sheet);font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer}
+.aiapp .pill{font-size:12.5px;font-weight:700;color:var(--lc);border:1.5px solid color-mix(in srgb,var(--lc) 50%,transparent);border-radius:999px;padding:4px 8px}
+.aimore{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.aimore small{font-size:14px;color:var(--muted);margin-right:4px}
+.aimore a{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;line-height:1;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:var(--sheet)}
+.aimore a i{font-style:normal;font-weight:800}
+.aimore .gg{color:#4285F4}.aimore .cg{color:#10A37F}.aimore .cp{color:#7B61FF}
+.aioff{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px;padding:14px 16px;border-radius:16px;border:1.5px dashed rgba(224,138,0,.6);background:color-mix(in srgb,#F2B200 10%,var(--sheet))}
+.aioff .ic{flex:0 0 42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--sheet);border:1px solid var(--line);color:#C77700}
+.aioff .ic svg{width:23px;height:23px}
+.aioff b{display:block;font-size:17px;line-height:1.4;color:var(--ink);margin-bottom:3px}
+.aioff span span{font-size:15px;line-height:1.55;color:var(--muted)}
+.aidots{display:flex;gap:6px;padding:4px 0 6px 46px}
+.aidots i{width:8px;height:8px;border-radius:50%;background:var(--lc);opacity:.3;animation:aidot 1s infinite}
+.aidots i:nth-child(2){animation-delay:.15s}.aidots i:nth-child(3){animation-delay:.3s}
+@keyframes aidot{40%{opacity:.9;transform:translateY(-3px)}}
+.aierr p{margin:0;font-size:16px}
+/* C: word card button: beside 단어 반복 (PC/pad) or under it (phone, or when the word is long); placed by app.js place() */
+#app .entry>.entry-head{position:relative}
+#app .entry>.entry-head .aiask{position:absolute;right:0;top:0;z-index:2;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px 0 11px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--lc) 45%,transparent);background:var(--sheet);color:var(--lc);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;box-sizing:border-box}
+#app .entry>.entry-head .aiask svg{width:16px;height:16px;flex:none}
+#app .entry>.entry-head .aiask .s{display:none}
+#app .entry>.entry-head .aiask.below{height:34px;border-radius:999px 0 0 999px;border-right:0}
+@media (max-width:600px){#app .entry>.entry-head .aiask.below{width:54px;height:auto;flex-direction:column;gap:1px;padding:6px 0 5px 2px;border-radius:12px 0 0 12px;font-size:12px;justify-content:center}
+ #app .entry>.entry-head .aiask .l{display:none}#app .entry>.entry-head .aiask .s{display:block;line-height:1.1}}
+html.xlon #app .entry-head .aiask{display:none}
+/* the sheet: centred on PC/pad, bottom sheet on phone */
+.aish{position:fixed;inset:0;z-index:9500}
+.aishade{position:absolute;inset:0;background:rgba(10,15,40,.42)}
+html[data-theme="dark"] .aishade{background:rgba(0,0,0,.6)}
+.aisheet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,calc(100vw - 24px));max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow:auto;box-sizing:border-box;background:var(--sheet);border-radius:20px;border-top:3px solid var(--lc);box-shadow:0 20px 60px rgba(0,0,0,.3);padding:16px 20px 20px;overscroll-behavior:contain}
+.aisht{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;color:var(--ink)}
+.aisht>svg{width:22px;height:22px;color:var(--lc);flex:none}
+.aisheet .aix{margin-left:auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--sheet);color:var(--ink);font-size:17px;cursor:pointer;flex:none}
+.aictx{margin:12px 0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--lc) 7%,var(--sheet));font-size:15px;color:var(--muted)}
+.aictx b{font-size:22px;color:var(--ink);font-weight:600;margin-right:8px}
+html.aishon,html.aishon body{overflow:hidden}
+@media (max-width:600px){.aisheet{top:auto;bottom:0;transform:translateX(-50%);width:100vw;border-radius:20px 20px 0 0;max-height:86vh;max-height:86dvh;padding:14px 16px calc(20px + env(safe-area-inset-bottom))}
+ .aiin{font-size:16px}.aians p{font-size:15.5px}.aitx .t1{font-size:19px}.aimore a{padding:7px 10px;font-size:13px}.aibtn.mic span{display:none}.aibtn.mic{padding:0 11px}.aibtn{height:38px;padding:0 14px}
+ .aic .sxh .aib{font-size:12px;padding:5px 9px}.aisht{font-size:17px}}
+/* v1.181.1 RYU 2026-12-15 ("성조기호가 약간 잘리는 것 같다 … 줄높이 약간만 늘리고, 단어설명을 블록 가운데 정렬"): word-note lines 1.32 → 1.42, and the 2-line clamp box (overflow:hidden) gets .3em of room above the first line (padding + same negative margin, so nothing moves) so a tone mark stacked on an upper vowel (ຊິ້ນ, ເຈົ້າ) is not cut; PC/iPad-landscape notes box sits in the middle of the sentence block (was top) */
 html body #app#app#app#app#app#app#app#app#app#app#app .line.cl .nt.chips.chips>.ni{line-height:1.42!important;padding-top:.3em!important;margin-top:-.3em!important}
 html body #app#app#app#app#app#app#app#app#app#app#app .line.cl .nt.chips.chips>.ni::before{translate:0 .3em}
 @media (min-width:900px){html body #app#app#app#app#app#app#app#app#app#app#app :is(.entry,.dlg) .line.cl>.nt.chips.chips{align-self:center!important}}

@@ -2348,6 +2348,8 @@ var THRD = (function(){
   document.addEventListener("input",e=>{if(XO&&e.target&&e.target.id==="q")close()},true);
   document.addEventListener("keydown",e=>{const t=e.target,tn=t&&t.tagName;if(!XO||tn==="INPUT"||tn==="TEXTAREA")return;if(e.key===","||e.key==="."||e.key==="<"||e.key===">")close();if(e.key==="Escape"){const b=document.querySelector(".xl-big");if(b)b.remove()}},true);
   addEventListener("hashchange",()=>{const tr=/\/tr$/.test(location.hash);if(tr&&!XO)open(false);else if(!tr&&XO){XO=false;R.classList.remove("xlon");render()}});
+  /* v1.181.0: the AI에게 묻기 block (end of this file) reads, plays and finds app sentences the same way as 번역 */
+  window.SW_AIX={read:readOf,say:sayX,find,spk:spkBtn,open:()=>open(true)};
   XLATE.button(document.querySelector("#app header .search"));
   /* v1.91.0 (RYU 2026-12-06): 🔍 next to ⌂ in the bottom dock opens this 번역 page from anywhere on the page (the top search box is out of sight once scrolled; the sticky band is full). The dock now also stays on the 번역 page; its play buttons first close the page and draw the lesson again. */
   (function dkSearch(n){const h=document.querySelector("#dock .dkhome");if(!h){if(n<40)setTimeout(()=>dkSearch(n+1),250);return}if(h.parentNode.querySelector(".dksrch"))return;
@@ -3388,3 +3390,100 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  const wrap=document.createElement("div");wrap.appendChild(box);document.body.appendChild(box);
  const holder=document.createElement("div");box.after(holder);
  setInterval(()=>{const r=row.parentNode;draw();box.appendChild(row)},1500);draw();box.appendChild(row)})();
+
+/* v1.181.0 RYU 2026-12-15 ("구글, 코파일럿 등 무료 AI에 질문해서 답을 얻도록", chose A + C): AI에게 묻기.
+   A = third card on the 찾기 · 번역 page (after 번역). C = "AI에게 묻기" on every word card head → a sheet with that word as context.
+   Answer from /api/ask (Cloudflare Workers AI, free about 200 questions a day for everyone, so 20 a day per device here).
+   Lines "» <sentence> | <뜻>" in the answer become sentence rows with 한글 독음 + 🔊 (app clips first) and a link to the app bundle that has it.
+   "다른 AI로 더 묻기" opens Google AI 모드 / ChatGPT / Copilot in a new tab with the question. No internet = "인터넷 연결이 필요해요", box off. */
+(function(){const X=window.SW_AIX;if(!X)return;const R=document.documentElement,API=location.protocol==="https:"||window.XL_API?"/api/ask":"";
+ const CAP=20,CK=LK+"aiq",code=LANG.code;let nm=LANG.short||LANG.name||"현지어";try{const g=window.SWL&&SWL.get(code);if(g&&g.ko)nm=g.ko}catch(e){}
+ const HT={lo:"ຖາມ AI",th:"ถาม AI",km:"សួរ AI",en:"Ask AI",es:"Pregunta a la IA",sw:"Uliza AI",rw:"Baza AI",id:"Tanya AI",vi:"Hỏi AI",bn:"AI-কে জিজ্ঞাসা",ne:"AI लाई सोध्नुहोस्",mn:"AI-аас асуух",el:"Ρώτα την ΤΝ"};
+ const I={spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+  mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+  go:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  ai:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
+  off:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/><path d="M3 3l18 18"/></svg>'};
+ const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+ const used=()=>{try{const o=JSON.parse(localStorage.getItem(CK)||"null");return o&&o.d===today()?o.n:0}catch(e){return 0}};
+ const use=()=>{try{localStorage.setItem(CK,JSON.stringify({d:today(),n:used()+1}))}catch(e){}};
+ const left=()=>Math.max(0,CAP-used());
+ const online=()=>navigator.onLine!==false;
+ /* one state per box: page box (A) and sheet box (C, per word) */
+ const ST={page:{q:"",a:null,err:"",busy:false}};
+ const chipsA=[["식당에서 직원 부르기",`${nm}로 식당에서 직원을 부를 때 뭐라고 해요?`],["더 공손하게",`${nm}로 처음 만난 어른께 공손하게 인사하려면 어떻게 말해요?`],["현지 예절",`${nm}를 쓰는 나라에서 여행자가 조심해야 할 예절은 뭐예요?`],["발음 요령",`한국 사람이 ${nm} 발음에서 자주 틀리는 점은 뭐예요?`]];
+ const chipsC=w=>[["언제 써요?",`${w}는 언제 써요? 예문도 알려 주세요.`],["더 공손하게",`${w}를 더 공손하게 말하려면 어떻게 해요?`],["비슷한 말",`${w}와 비슷한 말, 반대말을 알려 주세요.`],["몸짓·예절",`${w}를 말할 때 함께 하는 몸짓이나 예절이 있어요?`]];
+ const fold=s=>String(s||"").toLowerCase().replace(/[\s.,!?¿¡;:…"“”'’()\[\]—–-]/g,"");
+ const dice=(a,b)=>{a=fold(a);b=fold(b);if(!a||!b)return 0;if(a===b)return 1;const g=s=>{const m=new Map();for(let i=0;i<s.length-1;i++){const k=s.slice(i,i+2);m.set(k,(m.get(k)||0)+1)}return m};const A=g(a),B=g(b);let n=0;A.forEach((v,k)=>{n+=Math.min(v,B.get(k)||0)});return 2*n/Math.max(1,a.length+b.length-2)};
+ const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,(m,x)=>`<b class="ail" lang="${code}">${x}</b>`).replace(/\*/g,"");
+ function rows(a){const out=[];let par=[];const flush=()=>{if(par.length){out.push(`<p>${par.map(inl).join(" ")}</p>`);par=[]}};
+  String(a).replace(/\r/g,"").split("\n").forEach(l=>{const t=l.trim();if(!t){flush();return}
+   const m=t.match(/^(?:»|>>|›)\s*(.+?)\s*(?:\||｜)\s*(.+)$/);if(!m){par.push(t.replace(/^[-*•]\s+/,"").replace(/^#+\s*/,""));return}
+   flush();const s=m[1].replace(/\*\*/g,"").trim(),ko=m[2].replace(/\*\*/g,"").trim();let app=null;try{const f=X.find(s,code)[0];if(f&&dice(f.t,s)>=.72)app=f}catch(e){}
+   const rd=app?app.rd:(()=>{try{return X.read(s,code)}catch(e){return ""}})();
+   const spk=app?X.spk(app.t,app.rd,"문장 듣기"):`<button type="button" class="aispk" data-t="${esc(s)}" aria-label="문장 듣기">${I.spk}</button>`;
+   out.push(`<div class="aisay">${spk}<span class="aitx"><span class="t1" lang="${code}">${esc(app?app.t:s)}</span>${rd?`<span class="t2">${esc(rd)}</span>`:""}<span class="ko">${esc(app?app.ko:ko)}</span>${app?`<button type="button" class="aiapp" data-goto="${esc(app.id)}"><span class="pill">${esc(app.id)}</span>앱에 있는 문장 · 이 묶음으로 ›</button>`:""}</span></div>`)});
+  flush();return out.join("")}
+ const ext=q=>{const t=q.includes(nm)?q:`(${nm}) ${q}`,e=encodeURIComponent(t);return `<div class="aimore"><small>다른 AI로 더 묻기 ↗</small><a href="https://www.google.com/search?udm=50&q=${e}" target="_blank" rel="noopener"><i class="gg">G</i>구글 AI 모드</a><a href="https://chatgpt.com/?q=${e}" target="_blank" rel="noopener"><i class="cg">◎</i>ChatGPT</a><a href="https://copilot.microsoft.com/?q=${e}" target="_blank" rel="noopener" data-cp="${esc(t)}"><i class="cp">✦</i>Copilot</a></div>`};
+ function body(s,ctx){const off=!online(),n=left();const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  let h="";if(off)h+=`<div class="aioff" role="status"><span class="ic">${I.off}</span><span><b>인터넷 연결이 필요해요</b><span>AI 질문은 인터넷이 연결되어야 쓸 수 있어요. 와이파이나 데이터를 켜면 바로 물어볼 수 있어요.${ctx?"":" 그동안 위의 찾기로 배운 단어와 문장을 찾아보세요."}</span></span></div>`;
+  else if(!API)h+=`<div class="aioff" role="status"><span class="ic">${I.off}</span><span><b>이 주소에서는 AI 질문을 쓸 수 없어요</b><span>앱 주소(speakworld.pages.dev)로 열면 쓸 수 있어요.</span></span></div>`;
+  h+=`<div class="aiq${off||!API?" dis":""}"><textarea class="aiin" rows="2" maxlength="300" ${off||!API?"disabled":""} placeholder="${off?"인터넷이 연결되면 물어볼 수 있어요":"한국어로 물어보세요"}" aria-label="AI에게 물을 말">${esc(s.q)}</textarea>
+   <div class="aiqf"><span class="aicnt">${off||!API?"":n?`오늘 ${n}번 더 물을 수 있어요`:"오늘 질문을 다 썼어요"}</span>${SR&&!ctx?`<button type="button" class="aibtn mic" aria-label="말하기" ${off||!API?"disabled":""}>${I.mic}<span>말하기</span></button>`:""}<button type="button" class="aibtn aigo" ${off||!API||!n||s.busy?"disabled":""}>${I.go}<span>${s.busy?"묻는 중…":"묻기"}</span></button></div></div>
+   <div class="aichips"><small>${ctx?"빠른 질문":"이렇게 물어보세요"}</small>${(ctx?chipsC(ctx.w):chipsA).map(c=>`<button type="button" class="aichip" data-q="${esc(c[1])}" ${off||!API?"disabled":""}>${esc(c[0])}</button>`).join("")}</div>`;
+  if(s.busy)h+=`<div class="aians aiwait"><div class="aiwho"><img src="img/ele/think.webp" alt="">말랑이 AI <small>· 생각하는 중…</small></div><div class="aidots"><i></i><i></i><i></i></div></div>`;
+  else if(s.err)h+=`<div class="aians aierr"><p>${s.err==="full"?"오늘은 모두가 쓸 수 있는 무료 AI 질문이 다 찼어요. 오전 9시가 지나면 다시 물어볼 수 있어요. 아래 다른 AI로 물어보세요.":s.err==="cap"?"이 기기에서 오늘 물을 수 있는 20번을 다 썼어요. 내일 다시 물어 주세요. 아래 다른 AI로 물어볼 수도 있어요.":s.err==="off"?"인터넷 연결이 끊겨서 답을 받지 못했어요. 연결되면 다시 눌러 주세요.":"답을 받지 못했어요. 잠시 뒤 다시 물어 주세요."}</p></div>${s.lq?ext(s.lq):""}`;
+  else if(s.a)h+=`<div class="aians"><div class="aiwho"><img src="img/ele/think.webp" alt="">말랑이 AI <small>· ${esc(s.lq)}</small></div>${rows(s.a)}<p class="ainote">AI 답은 틀릴 수 있어요. 병원·안전처럼 중요한 일은 앱 문장을 쓰거나 현지 분께 한 번 더 확인하세요.</p></div>${ext(s.lq)}`;
+  return h}
+ function draw(el){const s=el.__ai,b=el.querySelector(".aibody");if(!b||!s)return;const f=document.activeElement,keep=f&&f.classList&&f.classList.contains("aiin")&&el.contains(f),pos=keep?f.selectionStart:0;
+  b.innerHTML=body(s,el.__ctx);if(keep){const t=b.querySelector(".aiin");if(t){t.focus({preventScroll:true});try{t.setSelectionRange(pos,pos)}catch(e){}}}}
+ function ask(el){const s=el.__ai,q=(s.q||"").trim();if(!q||s.busy)return;if(!online()){draw(el);return}if(!left()){s.err="cap";s.lq=q;draw(el);return}
+  s.busy=true;s.err="";s.a=null;s.lq=q;draw(el);const ctx=el.__ctx;
+  fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q,lang:code,name:nm,ctx:ctx?{w:ctx.w,rd:ctx.rd,m:ctx.m}:undefined})})
+   .then(r=>r.json().then(j=>({r,j})).catch(()=>({r,j:{}}))).then(({r,j})=>{s.busy=false;if(j.a){s.a=j.a;if(j.via!=="cache")use()}else s.err=r.status===429||j.err==="full"?"full":"fail";draw(el);
+    try{ST.log("ai",code,q.length,j.via||j.err||"")}catch(e){}})
+   .catch(()=>{s.busy=false;s.err=online()?"fail":"off";draw(el)})}
+ function say(t){try{if(X.say(t,code))return}catch(e){}
+  const dev=()=>{try{const S=window.speechSynthesis;S.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=LANG.tts||code;S.speak(u)}catch(e){}};
+  if(location.protocol!=="https:"&&!window.XL_API){dev();return}try{const a=new Audio("/api/tts?l="+encodeURIComponent(code)+"&t="+encodeURIComponent(t));a.setAttribute("playsinline","");let done=0;const fb=()=>{if(!done){done=1;dev()}};a.onerror=fb;const p=a.play();if(p&&p.catch)p.catch(fb)}catch(e){dev()}}
+ let REC=null;function mic(el,btn){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;if(REC){try{REC.stop()}catch(e){}return}
+  const r=new SR();REC=r;r.lang="ko-KR";r.interimResults=true;r.maxAlternatives=1;btn.classList.add("on");const t=el.querySelector(".aiin"),base=t.value?t.value.trim()+" ":"";
+  r.onresult=e=>{let x="";for(const k of e.results)x+=k[0].transcript;t.value=base+x;el.__ai.q=t.value};const end=()=>{REC=null;btn.classList.remove("on")};r.onend=end;r.onerror=end;const w=setTimeout(()=>{try{r.stop()}catch(e){}},12000);r.addEventListener("end",()=>clearTimeout(w));try{r.start()}catch(e){end()}}
+ function wire(el){el.addEventListener("input",e=>{if(e.target.classList.contains("aiin"))el.__ai.q=e.target.value});
+  el.addEventListener("keydown",e=>{if(e.target.classList.contains("aiin")&&e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(el)}e.stopPropagation()});
+  el.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t||!el.contains(t))return;
+   if(t.classList.contains("aigo")){ask(el);return}
+   if(t.classList.contains("aichip")){el.__ai.q=t.dataset.q;const i=el.querySelector(".aiin");if(i)i.value=t.dataset.q;ask(el);return}
+   if(t.classList.contains("mic")){mic(el,t);return}
+   if(t.classList.contains("aispk")){t.classList.add("on");setTimeout(()=>t.classList.remove("on"),900);say(t.dataset.t);return}
+   if(t.dataset.cp){try{navigator.clipboard.writeText(t.dataset.cp)}catch(x){}}
+   if(t.classList.contains("aiapp")&&el.closest(".aish"))closeSheet()})}
+ const head=()=>{const lt=HT[code]||"";return `<div class="sxh">${lt?`<span class="mgl" lang="${code}">${lt}</span>`:""}<span class="mgk">AI에게 묻기</span>${lt?`<span class="mgw" aria-hidden="true">${lt}</span>`:""}<span class="aib">무료</span></div>`};
+ /* A: the card on the 찾기 · 번역 page */
+ function wrapA(){const x=document.querySelector("#view .xl");if(!x||x.querySelector(".aic"))return;const c=document.createElement("div");c.className="sxc aic";c.__ai=ST.page;
+  c.innerHTML=head()+`<div class="sxb"><p class="sxp">앱에 없는 궁금한 점은 한국어로 AI에게 물어보세요. 표현, 문법, 현지 문화 무엇이든 돼요.</p><div class="aibody"></div></div>`;x.appendChild(c);wire(c);draw(c)}
+ try{new MutationObserver(wrapA).observe(document.getElementById("view"),{childList:true,subtree:true})}catch(e){}wrapA();
+ /* C: "AI에게 묻기" on each word card head → sheet */
+ function addC(){document.querySelectorAll("#view article.entry>.entry-head").forEach(h=>{if(h.querySelector(".aiask"))return;const sp=h.querySelector(".speak.all");if(!sp)return;
+  const b=document.createElement("button");b.type="button";b.className="aiask";b.setAttribute("aria-label","이 단어 AI에게 묻기");b.innerHTML=I.ai+'<span class="l">AI에게 묻기</span><span class="s">AI</span>';h.appendChild(b);place(h);[400,1200].forEach(t=>setTimeout(()=>place(h),t));
+  try{RO.observe(h)}catch(e){}})}
+ /* PC/pad: beside 단어 반복 on its row, unless that covers the word; else (and on phones) under 단어 반복, the head growing if there is no room */
+ const ov=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
+ const tr=e=>{try{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect()}catch(x){return e.getBoundingClientRect()}};
+ function place(h){const a=h.querySelector(".aiask"),sp=h.querySelector(".speak.all");if(!a||!sp||!h.isConnected)return;h.style.removeProperty("padding-bottom");a.classList.remove("below");a.style.cssText="";
+  const hr=h.getBoundingClientRect(),s=sp.getBoundingClientRect();if(!hr.width||!s.width)return;const z=hr.height/(h.offsetHeight||hr.height)||1;/* #view may be zoomed (text size): screen px → css px */
+  if(innerWidth>600){const ic=sp.querySelector("svg"),c=ic?ic.getBoundingClientRect():s,cy=(c.top+c.bottom)/2,ah=s.height/z;a.style.top=((cy-hr.top)/z-ah/2)+"px";a.style.height=ah+"px";a.style.right=((hr.right-s.left)/z+8)+"px";try{const l=sp.querySelector("span");if(l)a.style.fontSize=getComputedStyle(l).fontSize}catch(e){}const r=a.getBoundingClientRect();
+   if(![...h.querySelectorAll(".w,.ehs>*")].some(e=>ov(r,tr(e))))return;a.style.cssText=""}
+  a.classList.add("below");a.style.top=((s.bottom-hr.top)/z+6)+"px";const r=a.getBoundingClientRect(),need=(r.bottom-hr.bottom)/z+6;if(need>0){const pb=parseFloat(getComputedStyle(h).paddingBottom)||0;h.style.setProperty("padding-bottom",(pb+need)+"px","important")}}
+ const RO=window.ResizeObserver?new ResizeObserver(es=>es.forEach(e=>{const h=e.target;clearTimeout(h.__aiT);h.__aiT=setTimeout(()=>place(h),60)})):{observe(){}};
+ try{new MutationObserver(()=>{if(!R.classList.contains("xlon"))addC()}).observe(document.getElementById("view"),{childList:true,subtree:true})}catch(e){}addC();
+ let SH=null;function closeSheet(){if(!SH)return;SH.remove();SH=null;R.classList.remove("aishon")}
+ function openSheet(h){closeSheet();const w=h.dataset.w||((h.querySelector(".w")||{}).textContent||"").trim(),rd=((h.querySelector(".ehs .r")||{}).textContent||"").trim(),m=((h.querySelector(".ehs .m")||{}).textContent||"").trim();
+  const k="w:"+w;if(!ST[k])ST[k]={q:"",a:null,err:"",busy:false};
+  const d=document.createElement("div");d.className="aish";d.innerHTML=`<div class="aishade"></div><div class="aisheet aic" role="dialog" aria-label="이 단어 AI에게 묻기"><div class="aisht">${I.ai}<span>이 단어 AI에게 묻기</span><button type="button" class="aix" aria-label="닫기">✕</button></div><div class="aictx"><b lang="${code}">${esc(w)}</b>${esc([rd,m].filter(Boolean).join(" · "))}</div><div class="aibody"></div></div>`;
+  document.body.appendChild(d);SH=d;R.classList.add("aishon");const c=d.querySelector(".aisheet");c.__ai=ST[k];c.__ctx={w,rd,m};wire(c);draw(c);
+  d.querySelector(".aishade").onclick=closeSheet;d.querySelector(".aix").onclick=closeSheet;if(matchMedia("(hover:hover) and (pointer:fine)").matches)setTimeout(()=>{const t=c.querySelector(".aiin");if(t)t.focus({preventScroll:true})},60)}
+ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".aiask");if(!b)return;e.preventDefault();e.stopImmediatePropagation();openSheet(b.closest(".entry-head"))},true);
+ document.addEventListener("keydown",e=>{if(SH&&e.key==="Escape"){e.stopImmediatePropagation();closeSheet()}},true);
+ /* the 🔊 inside the sheet / card uses the app's own play handler (.speak) — keep the lesson from scrolling to it */
+ const redraw=()=>{document.querySelectorAll(".aic").forEach(c=>{if(c.__ai)draw(c)})};addEventListener("online",redraw);addEventListener("offline",redraw)})();
