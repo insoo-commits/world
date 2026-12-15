@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.184.1";
+const SHELL="speakworld-shell-v1.184.2";
+/* v1.184.2 (RYU 2026-12-16, 코드 정리 1단계 시범): 안 쓰는 파일·CSS 지움, 화면 변화 없음 (tools/check로 확인) */
 /* v1.184.1 (RYU 2026-12-15): Lao word-note parts for ມິດຕະພາບ / ສຸຂະພາບ / ຮູບພາບ */
 /* v1.141.1 (RYU 2026-12-10): 암기 trial (v1.141.0) taken back */
 /* v1.141.0 (RYU 2026-12-10): 암기 line on word entries (lo 1-01-01 first) */

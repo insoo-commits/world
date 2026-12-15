@@ -37,8 +37,8 @@ html.introon,html.introon body{overflow:hidden}
 #intro .hero .badge{display:inline-flex;align-self:flex-start;justify-self:start;align-items:center;gap:8px;background:#fff;color:#8A4A16;border-radius:99px;padding:3px 12px 3px 4px;font-family:var(--display);font-weight:700;font-size:.82em;letter-spacing:.01em}
 #intro .hero .badge img{width:22px;height:22px;border-radius:50%}
 #intro .hero h1{font-family:var(--lao);font-weight:700;letter-spacing:0;line-height:1.15;margin:0}
-#intro .hero .losub{font-weight:600;line-height:1.45;margin:0;opacity:.96}
-#intro .hero .lead{opacity:.9;margin:0}
+#intro .hero .losub{line-height:1.45;margin:0;opacity:.96}
+#intro .hero .lead{margin:0}
 #intro .stats{display:flex;gap:0;font-variant-numeric:tabular-nums}
 #intro .stats div{flex:1;padding:0 12px;border-left:1px solid rgba(255,255,255,.25)}
 #intro .stats div:first-child{border-left:0;padding-left:0}
@@ -50,7 +50,7 @@ html.introon,html.introon body{overflow:hidden}
 #intro .passhead .ph{width:50px;height:56px;border-radius:12px;display:grid;place-items:end center;overflow:hidden;flex:none}
 #intro .passhead .ph img{width:48px;height:auto;display:block;margin-bottom:-4px}
 #intro .passhead .pt{font-family:var(--display);font-weight:700;letter-spacing:.12em}
-#intro .passhead .pn{font-weight:600;line-height:1.35}
+#intro .passhead .pn{font-weight:600;}
 #intro .passhead .pn small{display:block;font-family:var(--ko);font-weight:500;opacity:.8}
 #intro .passhead .pid{margin-left:auto;letter-spacing:.08em;text-align:right;line-height:1.4;position:relative;z-index:1}
 #intro .passbody{padding:6px 18px 16px;display:grid;gap:2px}
@@ -113,8 +113,8 @@ html.introon,html.introon body{overflow:hidden}
 #intro .otabs{display:flex;gap:6px;flex-wrap:wrap}
 #intro .otabs button{border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:5px 12px;font-weight:600}
 #intro .steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
-#intro .steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
-#intro .steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);display:grid;place-items:center;font-family:var(--display);font-weight:700}
+#intro .steps li{counter-increment:s;display:grid;gap:10px;align-items:start}
+#intro .steps li::before{content:counter(s);border-radius:50%;border:1.5px solid rgba(255,255,255,.55);display:grid;place-items:center;font-family:var(--display);font-weight:700}
 #intro .kbd{display:inline-grid;place-items:center;vertical-align:-.3em;width:1.6em;height:1.6em;border-radius:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);margin:0 2px}
 #intro .kbd svg{width:.95em;height:.95em}
 #intro .dls{display:grid;gap:10px}
@@ -423,7 +423,7 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro.D.w .inst{grid-template-columns:1.2fr 1fr}
 #intro.D.w .inst>div:nth-child(3){display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:22px;row-gap:12px;align-items:start;justify-items:stretch}
 #intro.D.w .inst>div:nth-child(3)>h3:first-child{grid-column:1/-1}
-#intro.D.w .inst>div:nth-child(3)>.qrbox{grid-row:2/5;justify-self:start}
+#intro.D.w .inst>div:nth-child(3)>.qrbox{grid-row:2/5;}
 #intro.D.w .inst>div:nth-child(3)>*:not(h3):not(.qrbox){grid-column:2}
 #intro.D.w .inst>div:nth-child(3)>h3+h3,#intro.D.w .inst>div:nth-child(3)>h3:not(:first-child){grid-column:2;margin:4px 0 0}
 /* #12 PC: the mascot sits above the settings card instead of over the language card's corner */
@@ -454,9 +454,9 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro.D:not(.w) .copy .langs .llist{flex:1 1 auto;max-height:330px;align-content:start}
 #intro.D:not(.w) .copy .langs .llist.dense{gap:5px;max-height:250px}
 #intro.D:not(.w) .copy .langs .llist.dense .lrow{min-height:36px;padding-block:2px}
-#intro.D:not(.w) .hgrid>.passwrap>.pass{grid-column:2;grid-row:3/8;display:flex;flex-direction:column;align-self:stretch}
+#intro.D:not(.w) .hgrid>.passwrap>.pass{grid-column:2;display:flex;flex-direction:column;align-self:stretch}
 #intro.D:not(.w) .pass>.passbody{flex:1 1 auto;align-content:space-evenly}
-#intro.D:not(.w) .hgrid>.passwrap>.elep{position:relative;grid-column:2;grid-row:1/3;justify-self:end;align-self:end;left:auto;right:26px;top:auto;bottom:-20px;width:104px;margin-bottom:0;z-index:2}
+#intro.D:not(.w) .hgrid>.passwrap>.elep{position:relative;grid-column:2;grid-row:1/3;justify-self:end;align-self:end;left:auto;right:26px;top:auto;bottom:-20px;margin-bottom:0;z-index:2}
 #intro.D:not(.w) .hgrid>.passwrap>.pass{z-index:1}
 #intro.D:not(.w) .hgrid>.copy>.lead{max-width:560px}
 #intro.D:not(.w) .hgrid>.copy>.stats{justify-self:stretch;max-width:520px}
@@ -514,8 +514,7 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro .ytv.on{cursor:default;background:#000}
 #intro .ytv.on iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 /* iPad and PC: title centred over the video, as in JeyCampus; PC as wide as the 공부 방법 + 이 앱에는 columns but at most 960px */
-#intro .tsec,#intro .bsec{display:grid;gap:12px;justify-items:center;text-align:center}
-#intro .tsec .sh,#intro .bsec .sh{justify-content:center}
+#intro .tsec,#intro .bsec{display:grid;gap:12px;}
 #intro .tsec h2,#intro .bsec h2{display:inline-flex;align-items:center;gap:10px;margin:0}
 #intro .tsec h2::before,#intro .bsec h2::before{content:"";width:4px;height:1em;border-radius:2px;background:var(--blue);flex:none}
 #intro .tsec .ytv{max-width:none}
@@ -566,9 +565,7 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro .tband{margin-bottom:16px}
 #intro.T .tband{margin-bottom:14px}
 #intro.P .tband{margin-bottom:10px;padding:calc(6px + env(safe-area-inset-top,0px)) 18px 6px;margin-left:-18px;margin-right:-18px}
-#intro.P .tband .brand{gap:8px}
-#intro.P .tband .lpill{padding:0 11px;gap:5px;font-size:12.5px}
-#intro.P .tband .lpill .gl{width:14px;height:14px}
+#intro.P .tband .lpill{gap:5px;}
 
 #intro.P .hero .tband+.copy{margin-top:4px}
 /* RYU 2026-12-03 ("폰에서 띠 윗쪽과 아랫쪽에 같은 선 … 위의 시간과 헷갈려"): phones also get the same 1px line on the band's top edge,
@@ -576,11 +573,8 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro.P .tband::before{content:"";position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);height:1px;background:var(--tbc,#1F3B63);pointer-events:none}
 /* RYU 2026-12-03 ("speak.. 와 바로쓰는... 줄간격 줄이고 글자크기 줄여서 로고 및 우측 버튼 높이에 맞게 … 띠 높이가 커 보임"):
    phone name block = logo height (28px): two tight lines, band 5px top/bottom. */
-#intro.P .tband{padding-top:calc(5px + env(safe-area-inset-top,0px));padding-bottom:5px}
-#intro.P .tband .brand b{font-size:14.5px;line-height:15px;display:block}
-#intro.P .tband .brand span{font-size:9px;line-height:11px;margin-top:1px}
-#intro.P .tband .brand img{width:28px;height:28px}
-#intro.P .tband .lpill{height:28px}
+#intro.P .tband{padding-top:calc(5px + env(safe-area-inset-top,0px));}
+#intro.P .tband .brand b{display:block}
 /* RYU 2026-12-03 ("pc 에서도 같은 수준으로"): PC and iPad band as compact as the phone — logo, two tight name lines, menus, language pill
    and start button all one height (30px), band 6px top/bottom. */
 #intro.D .tband,#intro.T .tband{padding-top:6px;padding-bottom:6px}
@@ -745,7 +739,6 @@ html.lc #intro.m.dk:not(.w){--ml:color-mix(in srgb,var(--lc) 10%,#2E2F32);--tint
 #intro .inst p{font-size:var(--f-ui)!important}
 #intro .inst .qrbox+p{font-size:var(--f-sm)!important}
 #intro .steps li,#intro .dl .tx b,#intro .addr,#intro .addr .au{font-size:var(--f-ui)}
-#intro .steps li::before{font-size:var(--f-cap)}
 #intro .dl .go,#intro .addr button{font-size:var(--f-ui)}
 #intro .dl .tx small{line-height:1.45}
 #intro .mt .t small,#intro .dl .tx small,#intro .steps li>span{word-break:normal;overflow-wrap:anywhere}
@@ -873,9 +866,7 @@ html body #intro.P#intro.P .inst p,html body #intro.P#intro.P .inst li span{font
 #intro .hero .copy{grid-template-columns:minmax(0,1fr)}
 #intro .hero .copy>*{min-width:0}
 #intro.P .hero .stats{width:100%!important}
-#intro.P .hero .stats>div{flex:1 1 auto;padding:0 10px!important}
-#intro.P .hero .stats>div:first-child{padding-left:0!important}
-#intro.P .hero .stats>div:last-child,#intro.P .hero .stats>div:has(+[hidden]){padding-right:0!important}
+#intro.P .hero .stats>div{flex:1 1 auto;}
 #intro.P .hero .stats{padding:12px 14px!important}
 #intro.P .hero .stats>div{padding:0 7px!important}
 #intro.P .hero .stats>div:first-child{padding-left:0!important}
@@ -957,7 +948,7 @@ html body #intro#intro .lrow .lnm small .lcnt{font-size:1em!important}
 #intro.D .sec.ihd{margin-inline:max(64px,calc((100% - 1320px) / 2))}
 #intro .vrow{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:10px;width:100%;align-items:stretch}
 #intro .vrow>.ytv{max-width:none!important;width:100%;justify-self:stretch}
-#intro .vrow>.vgal{display:grid;grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px;margin:0;min-height:0}
+#intro .vrow>.vgal{display:grid;grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px;margin:0;}
 #intro.D .vrow>.vgal img,#intro .vrow>.vgal img{width:100%;height:100%;min-height:0;object-fit:cover;display:block;border-radius:var(--r-c)}
 #intro .vrow>.vgal{height:0;min-height:100%}
 /* v1.87.0 RYU 2026-12-05 "설치 방법 글씨들이 산만하게 흩어진 느낌, 그룹핑": the install area = cards like the language/settings cards
@@ -965,7 +956,7 @@ html body #intro#intro .lrow .lnm small .lcnt{font-size:1em!important}
 #intro .inst.igrid{background:none!important;padding:0!important;border-radius:0;overflow:visible;gap:14px;align-items:stretch;isolation:auto}
 #intro.P .inst.igrid{margin:10px 10px 0;grid-template-columns:minmax(0,1fr)}
 #intro.T .inst.igrid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-#intro.D .inst.igrid{grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1.1fr);gap:18px}
+#intro.D .inst.igrid{gap:18px}
 #intro .ig{background:var(--ms);border:1px solid var(--ml);border-radius:16px;overflow:hidden;color:var(--mi);min-width:0;display:flex;flex-direction:column}
 #intro .igh{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--tint);box-shadow:inset 0 -1px 0 var(--ml)}
 #intro .igi{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none;background:var(--ms);border:1px solid var(--ml);color:var(--blue)}
@@ -1059,10 +1050,8 @@ html body #intro.P#intro.P .menus .mt{padding:9px 12px}
 #intro.P .hero .hidt .losub{margin:0}
 #intro.P .hero .htag{margin:0;font-size:13px;line-height:1.4;color:rgba(255,255,255,.8);text-shadow:0 1px 6px rgba(0,0,0,.5)}
 #intro.T .hero{--hico:110px}
-#intro.T .hero .hid{gap:20px}
 #intro.T .hero .hidt{gap:10px}
 #intro.D .hero{--hico:128px}
-#intro.D .hero .hid{gap:28px}
 #intro.D .hero .hidt{gap:12px}
 #intro.T .hero .hidt :is(h1,.losub),#intro.D .hero .hidt :is(h1,.losub){margin:0}
 /* phone top band a little taller, logo/name/language pill larger (RYU 2026-12-07 "띠 높이 조금 높여도 됨, 로고도 같이 키워도 됨") */
@@ -1081,7 +1070,7 @@ html body #intro.P#intro.P .menus .mt{padding:9px 12px}
 #intro.T .hero .hid{gap:26px}#intro.D .hero .hid{gap:32px}
 
 /* v1.114.0 RYU 2026-12-08: the mascot shows on the pad too (standing on the right card's top edge, feet visible) and is raised on PC so the dock / settings card no longer hides its feet */
-#intro.T .duo>.elep,#intro.T .wduo>.elep{position:absolute;right:26px;bottom:calc(100% - 6px);width:104px;z-index:3;filter:drop-shadow(0 8px 14px rgba(0,0,0,.28))}
+#intro.T .duo>.elep,#intro.T .wduo>.elep{position:absolute;right:26px;bottom:calc(100% - 6px);z-index:3;filter:drop-shadow(0 8px 14px rgba(0,0,0,.28))}
 /* v1.115.0 RYU 2026-12-08: mascot a little smaller than the country icon (pad icon 110 → mascot 116 wide, visible figure ~108 tall; PC icon 128–141 → 136);
    on the pad it can be dragged along its card (app.js), so no page scroll sideways and no picture drag/callout */
 #intro.T .duo>.elep,#intro.T .wduo>.elep{width:116px;touch-action:pan-y;-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
