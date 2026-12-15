@@ -31,6 +31,21 @@ function prompt(name, ctx){
     "- 언어 공부, 현지 생활, 문화, 여행과 상관없는 부탁은 정중히 거절해."
   ].join("\n") + (ctx && ctx.w ? "\n지금 학습자가 보고 있는 단어: " + ctx.w + (ctx.rd ? " (" + ctx.rd + ")" : "") + (ctx.m ? " = " + ctx.m : "") : "");
 }
+/* v1.182.0 (RYU 2026-12-15 "이기능을 그대로 Jey에 이식"): JeyCampus asks here too (app:"jey"): learners of KOREAN, answer in their own language
+   (ui = en, zh, vi, my, uz, bn, ne, mn, hi, lo; uiname = that language's English name), Korean lines "» 한국어 | romanization | meaning". */
+function promptJey(L, ctx){
+  return [
+    "You are 'Jey', the helper in the JeyCampus app. International students at Jeonju University in Korea use it to learn Korean for classes, part-time jobs and daily life in Korea.",
+    "Rules:",
+    "- Answer in " + L + " (the learner's language), kindly and briefly: at most 2 short paragraphs, 5 sentences in all.",
+    "- When you teach Korean expressions, put each on its own line starting with '» ', in this shape: » Korean sentence | romanization as it really sounds | meaning in " + L,
+    "- At most 3 such lines. In the text itself, write Korean in Hangul only.",
+    "- In the text, write Korean words in bold, like **감사합니다**.",
+    "- No headings, tables or list marks (-, *, 1.).",
+    "- If you are not sure, say so. For hospital, visa, law or safety, tell them to check with the university's international office or a Korean they trust.",
+    "- Politely decline requests that have nothing to do with learning Korean or studying and living in Korea."
+  ].join("\n") + (ctx && ctx.w ? "\nThe Korean word the learner is looking at now: " + ctx.w + (ctx.rd ? " (" + ctx.rd + ")" : "") + (ctx.m ? " = " + ctx.m : "") : "");
+}
 /* GET /api/ask?ping=1 → {ai, models: {name: "ok" | error}} — a quick check RYU can open in a browser */
 export async function onRequestGet({request, env}){
   if (!new URL(request.url).searchParams.get("ping")) return out(request, {err: "bad"}, 400);
@@ -50,12 +65,14 @@ export async function onRequestPost({request, env, waitUntil}){
   const q = clean(b.q, MAX), lang = String(b.lang || ""), name = clean(b.name, 20) || lang;
   const c = b.ctx || {}, ctx = {w: clean(c.w, 60), rd: clean(c.rd, 60), m: clean(c.m, 80)};
   if (!q || !/^[a-z]{2,3}$/.test(lang)) return out(request, {err: "bad"}, 400);
-  const cache = caches.default, key = new Request("https://ask.cache/v2/" + lang + "/" + encodeURIComponent(ctx.w + "|" + q));
+  const jey = b.app === "jey", ui = /^[a-z]{2,3}$/.test(String(b.ui || "")) ? String(b.ui) : "en", L = clean(b.uiname, 30) || "English";
+  const P = jey ? promptJey(L, ctx) + "\n\nQuestion: " + q : prompt(name, ctx) + "\n\n질문: " + q;
+  const cache = caches.default, key = new Request("https://ask.cache/v2/" + (jey ? "jey-" + ui : lang) + "/" + encodeURIComponent(ctx.w + "|" + q));
   const hit = await cache.match(key); if (hit){ const j = await hit.json(); return out(request, {a: j.a, via: "cache"}); }
   const why = [];
   for (const m of MODELS){
     try{
-      const r = await env.AI.run(m, {messages: [{role: "user", content: prompt(name, ctx) + "\n\n질문: " + q}], max_tokens: 520, temperature: 0.4});
+      const r = await env.AI.run(m, {messages: [{role: "user", content: P}], max_tokens: 520, temperature: 0.4});
       const a = text(r).trim();
       if (!a){ why.push(m.split("/").pop() + ": empty " + JSON.stringify(r).slice(0, 80)); continue; }
       waitUntil(cache.put(key, new Response(JSON.stringify({a}), {headers: {"Content-Type": "application/json", "Cache-Control": "public, max-age=604800"}})));
