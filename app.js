@@ -3432,15 +3432,15 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
    <div class="aiqf"><span class="aicnt">${off||!API?"":n?`오늘 ${n}번 더 물을 수 있어요`:"오늘 질문을 다 썼어요"}</span>${SR&&!ctx?`<button type="button" class="aibtn mic" aria-label="말하기" ${off||!API?"disabled":""}>${I.mic}<span>말하기</span></button>`:""}<button type="button" class="aibtn aigo" ${off||!API||!n||s.busy?"disabled":""}>${I.go}<span>${s.busy?"묻는 중…":"묻기"}</span></button></div></div>
    <div class="aichips"><small>${ctx?"빠른 질문":"이렇게 물어보세요"}</small>${(ctx?chipsC(ctx.w):chipsA).map(c=>`<button type="button" class="aichip" data-q="${esc(c[1])}" ${off||!API?"disabled":""}>${esc(c[0])}</button>`).join("")}</div>`;
   if(s.busy)h+=`<div class="aians aiwait"><div class="aiwho"><img src="img/ele/think.webp" alt="">말랑이 AI <small>· 생각하는 중…</small></div><div class="aidots"><i></i><i></i><i></i></div></div>`;
-  else if(s.err)h+=`<div class="aians aierr"><p>${s.err==="full"?"오늘은 모두가 쓸 수 있는 무료 AI 질문이 다 찼어요. 오전 9시가 지나면 다시 물어볼 수 있어요. 아래 다른 AI로 물어보세요.":s.err==="cap"?"이 기기에서 오늘 물을 수 있는 20번을 다 썼어요. 내일 다시 물어 주세요. 아래 다른 AI로 물어볼 수도 있어요.":s.err==="off"?"인터넷 연결이 끊겨서 답을 받지 못했어요. 연결되면 다시 눌러 주세요.":"답을 받지 못했어요. 잠시 뒤 다시 물어 주세요."}</p></div>${s.lq?ext(s.lq):""}`;
+  else if(s.err)h+=`<div class="aians aierr"><p>${s.err==="full"?"오늘은 모두가 쓸 수 있는 무료 AI 질문이 다 찼어요. 오전 9시가 지나면 다시 물어볼 수 있어요. 아래 다른 AI로 물어보세요.":s.err==="cap"?"이 기기에서 오늘 물을 수 있는 20번을 다 썼어요. 내일 다시 물어 주세요. 아래 다른 AI로 물어볼 수도 있어요.":s.err==="off"?"인터넷 연결이 끊겨서 답을 받지 못했어요. 연결되면 다시 눌러 주세요.":s.err==="nokey"?"AI 서버가 아직 연결되지 않았어요. 아래 다른 AI로 물어봐 주세요.":"답을 받지 못했어요. 잠시 뒤 다시 물어 주세요."}</p>${s.why&&s.err!=="cap"&&s.err!=="off"?`<p class="aiwhy">${esc(s.why)}</p>`:""}</div>${s.lq?ext(s.lq):""}`;
   else if(s.a)h+=`<div class="aians"><div class="aiwho"><img src="img/ele/think.webp" alt="">말랑이 AI <small>· ${esc(s.lq)}</small></div>${rows(s.a)}<p class="ainote">AI 답은 틀릴 수 있어요. 병원·안전처럼 중요한 일은 앱 문장을 쓰거나 현지 분께 한 번 더 확인하세요.</p></div>${ext(s.lq)}`;
   return h}
  function draw(el){const s=el.__ai,b=el.querySelector(".aibody");if(!b||!s)return;const f=document.activeElement,keep=f&&f.classList&&f.classList.contains("aiin")&&el.contains(f),pos=keep?f.selectionStart:0;
   b.innerHTML=body(s,el.__ctx);if(keep){const t=b.querySelector(".aiin");if(t){t.focus({preventScroll:true});try{t.setSelectionRange(pos,pos)}catch(e){}}}}
  function ask(el){const s=el.__ai,q=(s.q||"").trim();if(!q||s.busy)return;if(!online()){draw(el);return}if(!left()){s.err="cap";s.lq=q;draw(el);return}
-  s.busy=true;s.err="";s.a=null;s.lq=q;draw(el);const ctx=el.__ctx;
+  s.busy=true;s.err="";s.why="";s.a=null;s.lq=q;draw(el);const ctx=el.__ctx;
   fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q,lang:code,name:nm,ctx:ctx?{w:ctx.w,rd:ctx.rd,m:ctx.m}:undefined})})
-   .then(r=>r.json().then(j=>({r,j})).catch(()=>({r,j:{}}))).then(({r,j})=>{s.busy=false;if(j.a){s.a=j.a;if(j.via!=="cache")use()}else s.err=r.status===429||j.err==="full"?"full":"fail";draw(el);
+   .then(r=>r.json().then(j=>({r,j})).catch(()=>({r,j:{}}))).then(({r,j})=>{s.busy=false;if(j.a){s.a=j.a;if(j.via!=="cache")use()}else{s.err=r.status===429||j.err==="full"?"full":j.err==="nokey"?"nokey":"fail";s.why=(j.why||j.err||("HTTP "+r.status)).toString().slice(0,200)}draw(el);
     try{ST.log("ai",code,q.length,j.via||j.err||"")}catch(e){}})
    .catch(()=>{s.busy=false;s.err=online()?"fail":"off";draw(el)})}
  function say(t){try{if(X.say(t,code))return}catch(e){}
