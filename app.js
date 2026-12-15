@@ -2835,7 +2835,12 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  /* RYU 2026-12-09: on the page top the panels start under the wide title band, then move up with the page and stay at the sticky-bar place */
  let pq=0;const pos=()=>{pq=0;if(!L||L.hidden)return;const h=document.querySelector("#app>header"),hb=h&&h.offsetParent?h.getBoundingClientRect().bottom:0,t=Math.round(Math.max(PZ<1?84:92,hb+16)/PZ)+"px";if(L.style.top!==t){L.style.top=R.style.top=t}};
  addEventListener("scroll",()=>{if(!pq){pq=1;requestAnimationFrame(pos)}},{passive:true});
- place();pos();addEventListener("resize",()=>{place();key="";draw();pos()});mq.addEventListener&&mq.addEventListener("change",place);mqT.addEventListener&&mqT.addEventListener("change",()=>{place();key="";draw();pos()});new MutationObserver(place).observe(H,{attributes:true,attributeFilter:["class"]});
+ /* v1.183.2 (RYU 2026-12-15 "패드 가로→세로→가로로 오면 화면이 흐트러짐"): right after the iPad turns back to landscape, Safari still reports the
+    upright width (1024) for a moment, so the panels and the middle column were laid out for 1024 and never redone. Every turn/resize now lays out
+    again once the width has settled (and once more later), and only when the width really differs from the last layout. */
+ let pw=-1,rT=[];const re=()=>{place();key="";draw();pos();pw=(window.visualViewport&&visualViewport.width)||innerWidth},
+  later=()=>{re();rT.forEach(clearTimeout);rT=[120,400,900].map(t=>setTimeout(()=>{const w=(window.visualViewport&&visualViewport.width)||innerWidth;if(w!==pw)re()},t))};
+ place();pos();addEventListener("resize",later);addEventListener("orientationchange",later);if(window.visualViewport)visualViewport.addEventListener("resize",later);mq.addEventListener&&mq.addEventListener("change",place);mqT.addEventListener&&mqT.addEventListener("change",later);new MutationObserver(place).observe(H,{attributes:true,attributeFilter:["class"]});
  setInterval(()=>{tick();if(s5++%5===0)draw()},1000);let s5=0;draw();
  window.SIDEP={time:()=>T,visits:()=>VS,redraw:()=>{key="";draw()},others:o=>{O=o||{t:0,n:0,d:{}};key="";draw()},rec:()=>({t:T.t,d:T.d,n:VS.n,r:T.r||[]}),/* v1.156.0: 사용 통계 page asks for the ranking itself (phones have no side panel) */rank:()=>{if(Date.now()-rkAt>60e3)rank(1)},my:()=>({t:mySec().a,n:VS.n}),day};
 })();
