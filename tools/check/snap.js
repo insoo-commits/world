@@ -22,6 +22,9 @@ const ONLY = arg("only", null) ? String(arg("only")).split(",") : null;
 const SHOTS = !arg("noshots", false);
 const JOBS = +arg("jobs", 3); /* 동시에 여는 화면 수 (CPU 4개 기준 3) */
 const URL0 = "http://sw.check/";
+/* 매번 저절로 달라지는 장식: 기록에서 빼고 사진에서는 안 보이게 함.
+   말랑이 눈 깜빡임 그림(img.eleb, 그림 풀기가 실제 시간이라 시점이 흔들림), 오늘 공부 고리·초(재생 중에 실제 시간으로 셈). */
+const VOLATILE = "img.eleb, img:has(+ img.eleb), #mine .mn-nx img, [data-sring], [data-stmr]";
 const START_MS = 9000; /* 앱을 연 뒤 기록 전까지 앱 시계가 가는 시간 */
 /* localStorage 앞자리 (lang/<code>/config.js storage), tools/help_shots.js와 같음 */
 const PRE = {lo: "lao-", th: "tha-", rw: "rw-", sw: "sw-", km: "khm-", bn: "bn-", vi: "vi-", ne: "ne-", id: "id-", mn: "mn-", en: "en-", es: "es-", el: "el-"};
@@ -79,10 +82,11 @@ const INIT = s => {
   } catch (e) {}
 };
 /* 모든 요소의 계산된 스타일 + 위치. 같은 스타일은 한 번만 저장(표), 요소는 그 번호를 가리킴. */
-const CAPTURE = () => {
+const CAPTURE = (VOL) => {
+  const vol = e => e.closest(VOL);
   for (const a of document.getAnimations()) { try { const t = a.effect && a.effect.getComputedTiming(); if (t && isFinite(t.endTime)) a.finish(); else { a.pause(); a.currentTime = 0; } } catch (e) {} }
   const table = [], tix = new Map(), out = [], skip = /^(transition|animation)/;
-  const keyOf = e => { const parts = []; for (let n = e; n && n.nodeType === 1; n = n.parentElement){ let k = n.tagName.toLowerCase(); if (n === document.documentElement){ parts.unshift(k); continue; } if (n.id) { k += "#" + n.id; parts.unshift(k); if (n.id !== "app" && document.querySelectorAll("#" + CSS.escape(n.id)).length === 1) break; continue; } const cl = [...n.classList].sort().join("."); if (cl) k += "." + cl; const sib = n.parentElement ? [...n.parentElement.children].filter(c => c.tagName === n.tagName) : []; if (sib.length > 1) k += ":" + sib.indexOf(n); parts.unshift(k); } return parts.join(">"); };
+  const keyOf = e => { const parts = []; for (let n = e; n && n.nodeType === 1; n = n.parentElement){ let k = n.tagName.toLowerCase(); if (n === document.documentElement){ parts.unshift(k); continue; } if (n.id) { k += "#" + n.id; parts.unshift(k); if (n.id !== "app" && document.querySelectorAll("#" + CSS.escape(n.id)).length === 1) break; continue; } const cl = [...n.classList].sort().join("."); if (cl) k += "." + cl; const sib = n.parentElement ? [...n.parentElement.children].filter(c => c.tagName === n.tagName && !c.matches(VOL)) : []; if (sib.length > 1) k += ":" + sib.indexOf(n); parts.unshift(k); } return parts.join(">"); };
   const props = [...getComputedStyle(document.documentElement)].filter(p => !skip.test(p)).sort(), vals = [], vix = new Map();
   const vi = v => { let i = vix.get(v); if (i == null){ i = vals.length; vals.push(v); vix.set(v, i); } return i; };
   /* margin·top/left/right/bottom: getComputedStyle의 "auto" 풀이 값은 그릴 때마다 흔들려서(같은 화면인데 0px / 171px), 계산 단계 값(auto 그대로)을 씀. 실제 위치는 위치·크기로 따로 비교함 */
@@ -92,6 +96,7 @@ const CAPTURE = () => {
   const r1 = v => Math.round(v * 2) / 2, seen = new Map();
   for (const e of document.querySelectorAll("*")){
     if (e.closest("head") && e.tagName !== "HEAD") continue;
+    if (vol(e)) continue;
     let k = keyOf(e); const n = (seen.get(k) || 0) + 1; seen.set(k, n); if (n > 1) k += "~" + n;
     const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
     const row = [k, idx(ser(cs, e)), [r1(r.left + scrollX), r1(r.top + scrollY), r1(r.width), r1(r.height)]];
@@ -156,10 +161,12 @@ async function openApp(c, seed){
     const c = await newCtx(b, dev, theme); const [p, errs] = await openApp(c, seedFor(lc, theme, name === "intro"));
     try { await act(p); } catch (e) { errs.push("step: " + e.message); }
     await tick(p, 500);
-    const snap = await p.evaluate(CAPTURE);
+    const snap = await p.evaluate(CAPTURE, VOLATILE);
     snap.errors = errs;
     fs.writeFileSync(path.join(OUT, id + ".json.gz"), zlib.gzipSync(JSON.stringify(snap)));
-    if (SHOTS) await p.screenshot({path: path.join(OUT, id + ".png"), animations: "disabled", caret: "hide"});
+    if (SHOTS){ /* 기록이 끝난 뒤에만: 흔들리는 장식을 안 보이게(자리는 그대로) 하고 찍음. 사진 찍기가 애니메이션을 멈추면 앱이 깜빡임 그림을 새로 만들기도 해서, 요소 표시 대신 규칙으로 가림 */
+      await p.addStyleTag({content: VOLATILE.split(",").map(x => x.trim() + "," + x.trim() + " *").join(",") + "{visibility:hidden!important}"});
+      await p.screenshot({path: path.join(OUT, id + ".png"), animations: "disabled", caret: "hide"}); }
     meta.states.push(id); console.log(`[${meta.states.length}/${jobs.length}]`, id, snap.els.length + " 요소", (Date.now() - t0) + "ms", errs.length ? "오류: " + errs.join(" | ").slice(0, 200) : "");
     await c.close();
   }
