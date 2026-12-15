@@ -3943,3 +3943,5 @@ html body #app#app#app#app#app#app#app#app#app#app#app .line.cl .nt.chips.chips>
 html body #app .entry>.entry-head .aiask{font-weight:600}
 /* v1.182.2 RYU 2026-12-15: AI button at rest = 단어 반복's background and edge (copied by app.js paint()); hovering AI no longer lights 단어 반복 (head hover rule skips :has(.aiask:hover)) */
 html body #app .entry>.entry-head .aiask{background-color:var(--aibg,var(--sheet));background-image:var(--aibi,none);border-color:var(--aibd,color-mix(in srgb,var(--lc) 45%,transparent))}
+/* v1.183.3 RYU 2026-12-15 ("AI에게 묻기에 마우스 가면 전체 테두리 생김"): hovering the AI button skipped the newer head-hover rules (:not(:has(.aiask:hover))), so the old v1.6x rule (outline 2px + tint) came back on the whole word block. While the AI button is hovered the head keeps its rest look; only the AI button reacts. */
+@media (hover:hover){html body #app#app#app#app#app#app#app#app#app#app#app#app .entry-head:has(.aiask:hover){outline:0!important}}
