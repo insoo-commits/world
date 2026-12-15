@@ -2,7 +2,12 @@
    Uses the Workers AI binding "AI" that the 번역 page already has (free 10,000 neurons a day for the whole account, about 200 questions;
    resets 09:00 KST). Google Gemma 3 12B: best Korean of the cheap models. Same question + language + word = answer from Cloudflare's cache (7 days).
    POST {q, lang, name, ctx:{w, rd, m}} -> {a, via}; 429 {err:"full"} when today's free amount is used up; 503 {err:"nokey"} without the binding. */
-const MODEL = "@cf/google/gemma-3-12b-it";   /* Gemma has no system role: the rules go at the top of the user message */
+/* v1.181.1: models tried in order (RYU 2026-12-15: v1.181.0 answered "답을 받지 못했어요" on the live site); the first is the best Korean.
+   Gemma has no system role: the rules go at the top of the user message. GET /api/ask?ping=1 shows what the server can use. */
+const MODELS = ["@cf/google/gemma-3-12b-it", "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct-fp8"];
+const text = r => { if (!r) return ""; if (typeof r === "string") return r; const x = r.response != null ? r.response : r.result && r.result.response != null ? r.result.response : r.choices && r.choices[0] ? (r.choices[0].message || {}).content || r.choices[0].text : "";
+  return typeof x === "string" ? x : x ? JSON.stringify(x) : ""; };
+const FULL = /4006|daily free|neurons|allocation|quota|exceeded|429/i;
 const MAX = 300;
 const OK = /^https:\/\/([a-z0-9-]+\.)*(speakworld|kor-app|kor-app-en|phasakao|jeycampus)[a-z0-9-]*\.pages\.dev$|^https:\/\/insoo-commits\.github\.io$|^http:\/\/localhost(:\d+)?$/;
 function cors(req){ const o = req.headers.get("Origin") || ""; return OK.test(o) ? {"Access-Control-Allow-Origin": o, "Vary": "Origin", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type"} : {}; }
@@ -21,6 +26,13 @@ function prompt(name, ctx){
     "- 언어 공부, 현지 생활, 문화, 여행과 상관없는 부탁은 정중히 거절해."
   ].join("\n") + (ctx && ctx.w ? "\n지금 학습자가 보고 있는 단어: " + ctx.w + (ctx.rd ? " (" + ctx.rd + ")" : "") + (ctx.m ? " = " + ctx.m : "") : "");
 }
+/* GET /api/ask?ping=1 → {ai, models: {name: "ok" | error}} — a quick check RYU can open in a browser */
+export async function onRequestGet({request, env}){
+  if (!new URL(request.url).searchParams.get("ping")) return out(request, {err: "bad"}, 400);
+  const res = {ai: !!env.AI, models: {}};
+  if (env.AI) for (const m of MODELS){ try{ const r = await env.AI.run(m, {messages: [{role: "user", content: "안녕이라고만 답해."}], max_tokens: 10}); res.models[m.split("/").pop()] = text(r).slice(0, 30) || "empty " + JSON.stringify(r).slice(0, 60); }catch(e){ res.models[m.split("/").pop()] = "error: " + String(e && e.message || e).slice(0, 160); } }
+  return out(request, res);
+}
 export async function onRequestOptions({request}){ return new Response(null, {status: 204, headers: cors(request)}); }
 export async function onRequestPost({request, env, waitUntil}){
   const o = request.headers.get("Origin");
@@ -32,15 +44,19 @@ export async function onRequestPost({request, env, waitUntil}){
   if (!q || !/^[a-z]{2,3}$/.test(lang)) return out(request, {err: "bad"}, 400);
   const cache = caches.default, key = new Request("https://ask.cache/" + lang + "/" + encodeURIComponent(ctx.w + "|" + q));
   const hit = await cache.match(key); if (hit){ const j = await hit.json(); return out(request, {a: j.a, via: "cache"}); }
-  try{
-    const r = await env.AI.run(MODEL, {messages: [{role: "user", content: prompt(name, ctx) + "\n\n질문: " + q}], max_tokens: 520, temperature: 0.4});
-    const a = String((r && (r.response || r.result && r.result.response)) || "").trim();
-    if (!a) return out(request, {err: "fail"}, 502);
-    waitUntil(cache.put(key, new Response(JSON.stringify({a}), {headers: {"Content-Type": "application/json", "Cache-Control": "public, max-age=604800"}})));
-    return out(request, {a, via: "ai"});
-  }catch(e){
-    const m = String(e && e.message || e);
-    if (/4006|daily free|neurons|allocation|quota|429/i.test(m)) return out(request, {err: "full"}, 429);
-    return out(request, {err: "fail"}, 502);
+  const why = [];
+  for (const m of MODELS){
+    try{
+      const r = await env.AI.run(m, {messages: [{role: "user", content: prompt(name, ctx) + "\n\n질문: " + q}], max_tokens: 520, temperature: 0.4});
+      const a = text(r).trim();
+      if (!a){ why.push(m.split("/").pop() + ": empty " + JSON.stringify(r).slice(0, 80)); continue; }
+      waitUntil(cache.put(key, new Response(JSON.stringify({a}), {headers: {"Content-Type": "application/json", "Cache-Control": "public, max-age=604800"}})));
+      return out(request, {a, via: m.split("/").pop()});
+    }catch(e){
+      const msg = String(e && e.message || e);
+      if (FULL.test(msg)) return out(request, {err: "full", why: msg.slice(0, 160)}, 429);
+      why.push(m.split("/").pop() + ": " + msg.slice(0, 120));
+    }
   }
+  return out(request, {err: "fail", why: why.join(" / ")}, 502);
 }
