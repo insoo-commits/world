@@ -6,8 +6,10 @@
    Gemma has no system role: the rules go at the top of the user message. GET /api/ask?ping=1 shows what the server can use. */
 /* v1.181.5 (RYU's ping 2026-12-15): this account may not use Gemma 3 (5018), Llama 3.1 8B fp8 is retired (5028); Llama 3.3 70B works but costs
    about 120 neurons a question (~80 a day free). Cheaper candidates are tried in ?ping=1 so the best one can go first later. */
-const MODELS = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-4-scout-17b-16e-instruct", "@cf/mistralai/mistral-small-3.1-24b-instruct"];
-const TRY = ["@cf/meta/llama-4-scout-17b-16e-instruct", "@cf/mistralai/mistral-small-3.1-24b-instruct", "@cf/qwen/qwen3-30b-a3b-fp8", "@cf/openai/gpt-oss-20b", "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/google/gemma-3-12b-it"];
+/* v1.181.6 (RYU's ping 2026-12-15 10:55 KST, "라오스어 고맙습니다"): only Mistral Small 3.1 wrote Lao script right (ຂອບໃຈ); Llama 4 Scout and
+   Llama 3.3 70B mixed in Russian/Japanese letters. Mistral ≈ 45 neurons a question → about 200 a day free. The Llamas stay only as fallbacks. */
+const MODELS = ["@cf/mistralai/mistral-small-3.1-24b-instruct", "@cf/meta/llama-4-scout-17b-16e-instruct", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"];
+const TRY = MODELS;
 const text = r => { if (!r) return ""; if (typeof r === "string") return r; const x = r.response != null ? r.response : r.result && r.result.response != null ? r.result.response : r.choices && r.choices[0] ? (r.choices[0].message || {}).content || r.choices[0].text : "";
   return typeof x === "string" ? x : x ? JSON.stringify(x) : ""; };
 const FULL = /4006|daily free|neurons|allocation|quota|exceeded|429/i;
@@ -48,7 +50,7 @@ export async function onRequestPost({request, env, waitUntil}){
   const q = clean(b.q, MAX), lang = String(b.lang || ""), name = clean(b.name, 20) || lang;
   const c = b.ctx || {}, ctx = {w: clean(c.w, 60), rd: clean(c.rd, 60), m: clean(c.m, 80)};
   if (!q || !/^[a-z]{2,3}$/.test(lang)) return out(request, {err: "bad"}, 400);
-  const cache = caches.default, key = new Request("https://ask.cache/" + lang + "/" + encodeURIComponent(ctx.w + "|" + q));
+  const cache = caches.default, key = new Request("https://ask.cache/v2/" + lang + "/" + encodeURIComponent(ctx.w + "|" + q));
   const hit = await cache.match(key); if (hit){ const j = await hit.json(); return out(request, {a: j.a, via: "cache"}); }
   const why = [];
   for (const m of MODELS){
