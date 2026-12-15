@@ -492,7 +492,7 @@ function play(items,follow,each,chain){if(!hasTTS||!items.length)return;let busy
   const groups=items.map(it=>{/* v2.56 RYU: 짝 문장 비교 = Lao only, left right left right … REP times per pair */if(it&&it.pair)return it.pair.map(x=>({...x}));const ko=it&&!it.ko&&koOf(it.id);if(!ko)return [{...it}];/* v1.51.0 RYU: always Lao, Korean, Lao; the last Lao (tail) is skipped while the count is 1, so a mid-play count change works */return [{...it},{text:ko,ko:1,id:it.id},{...it,tail:1}]});
   const q=[];groups.forEach((g,gi)=>{const gs=q.length,kg=g.length>1&&g[1].ko;g.forEach(x=>{x.rs=kg&&g.length===3?gs+2:gs;x.kg=kg;x.gi=gi;x.gs=gs;x.ge=gs+g.length-1;q.push(x)})});
   /* v2.78 RYU: the Lao-only review pass after 단어카드 묶음 재생 (v2.1) is removed; K turns Korean off instead */
-  stopPlay();unlockAud();P.each=each||1;P.single=single;P.eff=eff;P.ng=groups.length;P.k=0;P.follow=!!follow;P.chain=!!chain&&!single;P.queue=q;P.i=0;P.rk=0;P.round=1;P.active=true;const tok=P.token;
+  stopPlay();unlockAud();P.each=each||1;P.single=single;/* v1.180.0: one tapped line (Lao-Ko-Lao pair items are not "single" but still one line) */P.one=items.length===1;P.eff=eff;P.ng=groups.length;P.k=0;P.follow=!!follow;P.chain=!!chain&&!single;P.queue=q;P.i=0;P.rk=0;P.round=1;P.active=true;const tok=P.token;
   if(busy){showPlayer();setTimeout(()=>nextPlay(tok),300)}else nextPlay(tok)}
 /* background playback: keep one audio element busy (silent gap clips instead of timers) + lock-screen controls */
 function setPaused(v){if(!P.active)return;P.paused=!!v;
@@ -969,12 +969,17 @@ function snapLater(){clearTimeout(snapT);snapT=setTimeout(function(){try{
 let showSelN=0;const selX=(c,e,pad)=>{const q=c.getBoundingClientRect(),a=e.getBoundingClientRect();if(!q.width||!a.width)return null;const z=q.width/(c.offsetWidth||q.width)||1,l=(a.left-q.left)/z+c.scrollLeft,r=(a.right-q.left)/z+c.scrollLeft,m=c.scrollWidth-c.clientWidth;
  if(e===c.firstElementChild||l-pad<=0)return c.scrollLeft>0?0:null;if(l-pad<c.scrollLeft)return Math.max(0,l-pad);if(r+pad>c.scrollLeft+c.clientWidth)return Math.min(m,r+pad-c.clientWidth);return null};
 function showSel(c,sel){const e=c&&c.querySelector(sel);if(!e)return;const x=selX(c,e,48);if(x===null)return;if(showSelN++<2||!c.scrollTo)c.scrollLeft=x;else c.scrollTo({left:x,behavior:"smooth"})}
+/* v1.180.0 RYU 2026-12-15 ("재생중에 이전/다음 묶음을 선택하면 같은 재생 조건으로 이전/다음 묶음의 첫 단어/문장이 재생되도록"): ← 이전 / 다음 → 묶음
+   buttons, < > keys and the phone swipe keep the way of listening, like the voice commands 건너/돌아: one-line repeat → the new bundle's first
+   line alone (반복 count); 묶음 → 묶음 from its first line; 연속 → 연속 from there. Only while sound is actually playing (not paused). */
+function playMd(){return P.active&&!P.paused?(P.single||P.one?"one":P.chain?"chain":"bundle"):null}
+function keepPlay(md){if(md)setTimeout(()=>{if(!P.active&&window.SW_VC&&SW_VC.first)SW_VC.first(md)},300)}
 function goto(id){const s=Object.values(SUBS).find(s=>s.b.includes(id));S.part=s.part;S.sub=s.id;S.bun[s.id]=id;S.mode="dlg";S.q="";$("#q").value="";S.quiz=null;save();render();window.scrollTo({top:0})}
 
 /* v2.71 RYU: keyboard during playback: Space = pause/resume, ←/→ = previous/next item, Esc = stop */
 document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target,tn=t&&t.tagName;if(tn==="INPUT"||tn==="TEXTAREA"||tn==="SELECT"||(t&&t.isContentEditable))return;
   /* v2.72 RYU: , = 이전 묶음, . = 다음 묶음 (keeps the mode, works in every tab) */
-  if((e.key===","||e.key==="."||e.key==="<"||e.key===">")&&!S.q.trim()){const L=PARTS.flatMap(p=>p.subs.flatMap(x=>x.b)),k=L.indexOf(curBun());if(k>=0){e.preventDefault();if(P.active)stopPlay();const md=S.mode;goto(L[(k+(e.key==="."||e.key===">"?1:-1)+L.length)%L.length]);if(md!=="dlg"&&!B[curBun()].info){S.mode=md;save();render()}}return}
+  if((e.key===","||e.key==="."||e.key==="<"||e.key===">")&&!S.q.trim()){const L=PARTS.flatMap(p=>p.subs.flatMap(x=>x.b)),k=L.indexOf(curBun());if(k>=0){e.preventDefault();const pm=playMd();if(P.active)stopPlay();const md=S.mode;goto(L[(k+(e.key==="."||e.key===">"?1:-1)+L.length)%L.length]);if(md!=="dlg"&&!B[curBun()].info){S.mode=md;save();render()}keepPlay(pm)}return}
   /* v2.76 RYU: K (ㅏ) = Korean voice on/off, checkbox #koChk shows it */
   if(e.key==="k"||e.key==="K"||e.key==="ㅏ"){e.preventDefault();setSayKo(!SAYKO);return}
   /* v1.95.4 RYU: B (ㅠ) = 단어 띄우기 on/off (Lao/Thai/Khmer), like K */
@@ -1017,7 +1022,7 @@ document.addEventListener("click",e=>{
   if(t.id==="ppause"){if(P.hold!=null)releaseHold();else setPaused(!P.paused);return}
   if(t.dataset.part){const p=PARTS.find(p=>p.id===t.dataset.part);S.part=p.id;{const ls=S.lastSub[p.id];S.sub=(ls&&p.subs.some(x=>x.id===ls))?ls:p.subs[0].id};S.q="";$("#q").value="";S.quiz=null;S.flipped={};save();render();return}
   if(t.dataset.sub){S.sub=t.dataset.sub;S.quiz=null;S.flipped={};save();render();return}
-  if(t.dataset.next){if(P.active)stopPlay();{/* v2.55 RYU: keep 단어카드/퀴즈 mode */const md=S.mode;goto(t.dataset.next);if(md!=="dlg"){S.mode=md;save();render()}}try{const sh=document.getElementById("sheet");if(sh)sh.scrollIntoView({block:"start"})}catch(_){}return}
+  if(t.dataset.next){const pm=playMd();if(P.active)stopPlay();{/* v2.55 RYU: keep 단어카드/퀴즈 mode */const md=S.mode;goto(t.dataset.next);if(md!=="dlg"){S.mode=md;save();render()}}keepPlay(pm);try{const sh=document.getElementById("sheet");if(sh)sh.scrollIntoView({block:"start"})}catch(_){}return}
   if(t.dataset.goto){goto(t.dataset.goto);return}
   if(t.dataset.mode){S.mode=t.dataset.mode;S.quiz=null;save();render();return}
   if(t.dataset.qkind){S.qkind=t.dataset.qkind;if(P.active)stopPlay();render();return}
@@ -2488,7 +2493,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  document.head.appendChild(st);
  /* v1.117.2 RYU (phone, intro → lesson: the pill sat on the dock, --dkh was measured while the dock was hidden): the pill, list and 말랑이 stand on the dock's real top edge */
  setInterval(()=>{if(!H.classList.contains("vcon"))return;const d=document.querySelector("#dock .dkbar");if(!d||!d.offsetParent)return;const k=parseFloat(getComputedStyle(H).zoom)||1,v=Math.max(0,Math.round(innerHeight-d.getBoundingClientRect().top/k))+"px";if(H.style.getPropertyValue("--vcb")!==v)H.style.setProperty("--vcb",v)},300);
- /* the last way of listening (one line / 묶음 / 연속), for 시작 */let lastMd="one";setInterval(()=>{if(P.active)lastMd=P.single?"one":P.chain?"chain":"bundle"},400);
+ /* the last way of listening (one line / 묶음 / 연속), for 시작 */let lastMd="one";setInterval(()=>{if(P.active)lastMd=(P.single||P.one)?"one":P.chain?"chain":"bundle"},400);
  let noPhr=false,recT=0,resT=0,on=false,rec=null,live=false,ends=[],waitT=0,wasPlay=false,mas=null,okT=0,done=new Set(),sess=0;
  /* the pill */
  const dim=document.createElement("div");dim.id="vcdim";document.body.appendChild(dim);const pill=document.createElement("div");pill.id="vcpill";pill.setAttribute("role","status");document.body.appendChild(pill);
@@ -2533,7 +2538,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  const find=(s,loose)=>{const n=norm(s);for(const [k,re] of CMD){if(re.test(n))return k}if(loose){for(const [k,re] of CMD){const w=re.source.slice(2,-2).split("|");if(w.some(x=>x.length>1&&n.includes(x)))return k}}return null};
  const key=k=>document.dispatchEvent(new KeyboardEvent("keydown",{key:k,bubbles:true,cancelable:true}));
  const pbtn=()=>document.querySelector('#bact [data-playbundle]:not([data-chain])');
- let fMd=null;function run(k){const R=document.documentElement;
+ let fMd=null,qf=0;function run(k){const R=document.documentElement;
   /* v1.127.0 RYU 2026-12-10: 문장 · 단어 · 퀴즈 · 홈 · 설정 · 찾기 · 중지. Screen commands first leave whatever covers the page (settings sheet, intro, 찾기·번역) */
   if(k==="sets"){if(R.classList.contains("swsetson")){window.SW_SETS&&SW_SETS.close()}else{if(P.active&&!P.paused)setPaused(true);window.SW_SETS&&SW_SETS.open()}flash(LAB[k]);return}
   if(k==="halt"||k==="home"||k==="srch"||/^m_/.test(k)){if(R.classList.contains("swsetson")&&window.SW_SETS)SW_SETS.close();try{if(P.active)stopPlay()}catch(e){}
@@ -2563,15 +2568,15 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   /* v1.117.2 RYU: "시작" = play the bundle from the word / sentence now at the top of the screen (not from its first line) */
   /* v1.117.3 RYU: 시작 keeps the way the user was listening: after a one-line repeat (or before anything played) = like tapping the line now on top
      of the screen (반복 setting, ∞ = endless); after 묶음 재생 = 묶음 from there; after 연속 재생 = 연속 from there */
-  else if(k==="start"||k==="first"){/* v1.117.9 RYU: 처음 keeps 묶음/연속 only while one is playing; otherwise the first line alone, the 반복 count */const md=fMd||(P.active?(P.single?"one":P.chain?"chain":"bundle"):k==="first"?"one":lastMd);fMd=null;if(P.active)stopPlay();let its=[];try{its=bundleItems(curBun())}catch(e){}
+  else if(k==="start"||k==="first"){/* v1.117.9 RYU: 처음 keeps 묶음/연속 only while one is playing; otherwise the first line alone, the 반복 count */const md=fMd||(P.active?((P.single||P.one)?"one":P.chain?"chain":"bundle"):k==="first"?"one":lastMd);fMd=null;if(P.active)stopPlay();let its=[];try{its=bundleItems(curBun())}catch(e){}
    if(!its.length){const b=pbtn();if(b)b.click()}else{const st=document.getElementById("stick"),T=st&&!st.hidden?Math.max(0,st.getBoundingClientRect().bottom):0;
     const R=it=>{const el=it.id&&document.getElementById(it.id);return el&&el.offsetParent?el.getBoundingClientRect():null};/* the first one that starts on screen; else one cut at the top */let j=its.findIndex(it=>{const r=R(it);return r&&r.top>=T-8&&r.top<innerHeight*.75});if(j<0)j=its.findIndex(it=>{const r=R(it);return r&&r.bottom>T+24&&r.top<innerHeight*.75});if(k==="first")j=0;
     if(md==="one"){const it=its[Math.max(0,j)],el=it&&it.id&&document.getElementById(it.id);if(el&&el.classList.contains("entry-head")){const ab=el.querySelector("[data-sayall]");if(ab){tapHead(el,ab)}else play([it],true)}else{const sb=el&&el.querySelector("[data-say]");if(sb)sb.click();else if(it)play([it],true)}}
     else play(its.slice(Math.max(0,j)),true,2,md==="chain")}}
   else if(k==="nb"||k==="pb"){/* v1.118.1 RYU 2026-12-09 ("개별문장으로 진행되다가 건너를 하면 다음묶음 연속재생이 됨"): 건너/돌아 keep the way of listening:
     one line → the first line of the next/previous 묶음 alone (반복 count); 묶음/연속 → that from its first line */
-   const was=P.active,md=was?(P.single?"one":P.chain?"chain":"bundle"):null;key(k==="nb"?".":",");if(was)setTimeout(()=>{if(P.active)return;fMd=md;run("first")},700)}
-  flash(LAB[k])}
+   const was=P.active,md=was?((P.single||P.one)?"one":P.chain?"chain":"bundle"):null;key(k==="nb"?".":",");if(was)setTimeout(()=>{if(P.active)return;fMd=md;run("first")},700)}
+  if(!qf)flash(LAB[k])}
  /* 말랑아 */
  /* v1.117.4 RYU 2026-12-09 "말랑이와 제이는 좀 귀여운 목소리로": the answers are short recordings in a cute child's voice (img/ele/ans/*.mp3 = JeyCampus'
     own Korean clips (Edge TTS SunHi), silence cut, pitched up ×1.26 with ffmpeg, like the intro greeting); the device voice only if one fails */
@@ -2656,7 +2661,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  const ROW=()=>'<div class="row vc vcrow"><div class="lab">음성 명령<span class="vctag">시험판</span>'+(SR?'<small>“말!랑!아!” 부르고 다음 · 이전 · 다시 · 멈춰</small>':'<small class="vcno">이 브라우저에서는 쓸 수 없어요 (크롬·엣지·삼성 인터넷)</small>')+'</div><button type="button" class="sw'+(on?" on":"")+'" data-vc role="switch" aria-checked="'+on+'" aria-label="음성 명령"'+(SR?"":" disabled")+'></button></div>';
  /* RYU 2026-12-09: on the intro's 나의 학습 설정 card too */new MutationObserver(()=>{document.querySelectorAll("#swsets .passbody,#intro .pass .passbody").forEach(b=>{if(b.querySelector(".vcrow"))return;const vc=[...b.querySelectorAll(":scope>.row.vc")].pop();if(vc)vc.insertAdjacentHTML("afterend",ROW());else{const sm=b.querySelector(":scope>.sample");if(sm)sm.insertAdjacentHTML("beforebegin",ROW());else b.insertAdjacentHTML("beforeend",ROW())}})}).observe(document.body,{childList:true,subtree:true});
  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#swsets [data-vc],#intro [data-vc]");if(!b)return;e.preventDefault();e.stopPropagation();if(!SR)return;if(on)setOn(false);else if(get(OK))setOn(true);else ask()},true);
- window.SW_VC={on:()=>on,set:setOn,heard};
+ window.SW_VC={on:()=>on,set:setOn,heard,first:md=>{fMd=md;qf=1;try{run("first")}finally{qf=0}}};
  if(sget(KEY)&&get(OK)&&SR){on=true;asess();H.classList.add("vcon");idle();/* the browser may want a tap first: start at once, and again on the first tap */start();document.addEventListener("pointerdown",()=>{if(on&&!rec)start()},{once:true})}else idle()})();
 
 /* ---------- v1.120.0 (RYU 2026-12-09, 시안 A + 본문 폭 줄임 + 아래 막대와 같은 색): wide mouse PC — left = this language's numbers and mine, right = clock + today's study.
