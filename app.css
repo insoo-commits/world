@@ -3924,4 +3924,4 @@ html.aishon,html.aishon body{overflow:hidden}
 /* v1.181.1 RYU 2026-12-15 ("성조기호가 약간 잘리는 것 같다 … 줄높이 약간만 늘리고, 단어설명을 블록 가운데 정렬"): word-note lines 1.32 → 1.42, and the 2-line clamp box (overflow:hidden) gets .3em of room above the first line (padding + same negative margin, so nothing moves) so a tone mark stacked on an upper vowel (ຊິ້ນ, ເຈົ້າ) is not cut; PC/iPad-landscape notes box sits in the middle of the sentence block (was top) */
 html body #app#app#app#app#app#app#app#app#app#app#app .line.cl .nt.chips.chips>.ni{line-height:1.42!important;padding-top:.3em!important;margin-top:-.3em!important}
 html body #app#app#app#app#app#app#app#app#app#app#app .line.cl .nt.chips.chips>.ni::before{translate:0 .3em}
-@media (min-width:900px){html body #app#app#app#app#app#app#app#app#app#app#app :is(.entry,.dlg) .line.cl>.nt.chips.chips{align-self:center!important}}
+@media (min-width:900px){html body #app#app#app#app#app#app#app#app#app#app#app :is(.entry,.dlg) .line.cl>.nt.chips.chips{align-self:center!important;margin-top:0!important;margin-bottom:0!important}}
