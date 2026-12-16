@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.193.1";
+const SHELL="speakworld-shell-v1.193.2";
+/* v1.193.2 (RYU 2026-12-16 "차트가 이상하다", "200시간 목표이면 50%가 넘어야"): 나의 공부 시간 ring + % = total / next goal with dots at reached goals; goal chips no longer squeezed by the v1.192.0 equal-width rule */
 /* v1.193.1 (RYU 2026-12-16 "원어나 독음은 그대로 두고 발음을 바꾸는 것"): Lao sentences with Latin letters (QR, USB, Shift, Alt, Enter; 6 sentences, 7 clips) re-voiced the English way via SAY in tools/lo/add/build.js; clip versions bumped in lang/lo/audio/index.js. */
 /* v1.193.0 (RYU 2026-12-16 "100시간 단위로"): 나의 공부 시간 goals 10→50→100→200…1천→+500, ring = previous→next goal, "100시간 ✓ 200시간" chips */
 /* v1.192.0 (RYU 2026-12-16 "엉뚱한 독음 전체적으로 리뷰"): Lao readings audited against tools/lo/lord.js (22,064 lines); ~130 wrong readings fixed in lang/lo/data.js DATA + NRD (data.js, lang.js): 썭남→싿남, 퍁→팯, 떼→뗀 (ເຕັນ), 벌리삳→벌리싿, -າວ 아우→아오 leftovers, missing 유/티/콘/니, etc. */
