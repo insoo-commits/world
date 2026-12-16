@@ -58,7 +58,7 @@ SpeakWorld(speakworld.pages.dev, 저장소 `insoo-commits/world`)는 한국 사�
 | 경로 | 하는 일 |
 | --- | --- |
 | `index.html` | 공용 core CSS·첫 화면·시작 그림 규칙 + 언어 정하기 + 꾸러미 불러오기. 앱 CSS(약 520KB)는 v1.178.0부터 `app.css`로 따로 (순서 그대로 옮김). `<html>`에 `L-<code>` 클래스, 기기 클래스(`tab`, PC는 zoom) |
-| `app.js` | 학습 화면 전체: 메뉴, 레슨, 단어카드, 퀴즈, 재생, 통계, 설문 (약 280KB) |
+| `app.js` | 학습 화면 전체: 메뉴, 레슨, 단어카드, 퀴즈, 재생, 통계, 설문 (약 520KB) |
 | `intro.js` / `intro.css` | 인트로(첫 화면): 언어 카드, 학습 설정, 공부 방법, 메뉴, 소개 영상, 설치 방법 |
 | `langs.js` | 언어 목록 `LANGS`와 언어 바꾸기(`window.SWL`) |
 | `sw.js` | 서비스 워커: 오프라인, 캐시, 음성 IndexedDB |
@@ -86,6 +86,32 @@ SpeakWorld(speakworld.pages.dev, 저장소 `insoo-commits/world`)는 한국 사�
 1. `index.html`이 첫 화면을 먼저 그리고(아이폰에서 2MB 데이터를 기다리지 않게), `langs.js`가 언어를 정함(주소 `#es/1-01-01` > 마지막 언어 > 첫 방문은 고르기 화면).
 2. `config.js → audio/index.js → data.js → lang.js → app.js → intro.js` 순서로 일반 스크립트를 불러요. 꾸러미 주소에는 내용 해시 `?v=<hash>`(빌드가 `window.SWH`로 넣음)가 붙어요.
 3. 언어 바꾸기 = 페이지 새로 열기(꾸러미가 전역 상수라서). `SWL.switchTo`가 sw.js에 새 꾸러미를 미리 받으라고 알리고, 언어 색으로 페이드 인(.45초).
+
+### 코드 규칙 (코드 정리 0~5단계, RYU 2026-12-16)
+
+고쳐 쓴 코드가 쌓여 지저분해진 것을 "동작은 그대로" 정리하면서 정한 규칙이에요. 새 코드도 이대로 써요.
+
+| 대상 | 규칙 |
+| --- | --- |
+| 어두운 화면 CSS | `[data-theme="dark"]` 로만 써요. `data-theme`은 늘 `light`/`dark` 둘 중 하나(자동이면 index.html 첫 그림 스크립트와 app.js가 기기 설정을 보고 정하고, 기기 설정이 바뀌면 따라감). `@media (prefers-color-scheme)`, `.dk`, 실행 중 CSS 복사(옛 v40dark)는 쓰지 않아요 (v1.186.0) |
+| `!important` | 이길 규칙을 정확히 겨냥하는 선택자로 이겨요. `!important` 는 인라인 style 이나 다른 `!important` 를 정말 눌러야 할 때만. `#app#app…`, `:not(#z0)…` 처럼 우선순위만 올리는 덧붙이기는 새로 만들지 않아요 (v1.191.0: 3,029 → 814개) |
+| 새 CSS 위치 | `app.css` 끝(인트로는 `intro.css`)에 `/* v1.xx.x 무엇 (RYU 날짜 "말") */` 를 붙여서. 이미 있는 규칙을 고치는 게 맞으면 그 규칙을 고치고, 같은 선택자를 뒤에 또 쓰지 않아요 |
+| render 뒤에 할 일 | `afterRender(function(){…})`, `afterBand(…)`, `afterTop(…)` 로 더해요(덧붙인 순서대로 실행). `const _x=render;render=function(){_x();…}` 감싸기는 새로 쓰지 않아요. render를 통째로 바꾸는 곳은 번역(XO)·학습안내(GO) 둘뿐이고, 최종 순서는 app.js `function render` 바로 아래 주석에 있어요 (v1.194.0) |
+| 실행 중 데이터 | `data.js`/`lang.js`가 실행 중에 DATA를 바꿔요(P8·PH 탭, 안내·도움말 묶음, 제목). 도구로 데이터를 고칠 때는 `const DATA/BLAB/SUBPIC` 줄만 읽고 고쳐 쓰며, 실행한 결과를 파일에 다시 쓰지 않아요 (v1.191.2: 라오어 메뉴 탭이 두 번 나온 원인) |
+| 안 쓰는 것 | 지우기 전에 문자열로 만드는 이름(클래스 `g2`·`g3`·`k-listen`, 함수 이름)이 아닌지 찾아봐요. 지운 뒤 `tools/check` 로 화면 차이 0 확인 |
+
+**화면 변화 0 확인 (`tools/check`)**: 동작은 그대로여야 하는 정리·리팩터링은 배포 전에 꼭 이렇게 비교해요.
+
+```
+node tools/check/snap.js --ref main --jobs 4 --noshots --out /tmp/before   # main 쪽 (약 75분, 1,004 화면)
+node tools/check/snap.js --jobs 4 --noshots --out /tmp/after               # 지금 코드
+node tools/check/diff.js /tmp/before /tmp/after                            # exit 0 = 차이 0
+```
+
+- 화면 = 언어 lo·th·km·en × 기기 5개 × 밝게·어둡게 × 상태(레슨, 카드 뒤집기, 퀴즈 답, 찾기, 독 접기, 학습안내 …). 빨리 볼 때는 `--quick`(112 화면, 약 7분), 고를 때는 `--langs --devices --themes --only`.
+- 같은 코드를 두 번 찍어도 가끔 다른 것(무시해도 됨, 그 화면만 다시 찍어 확인): 오른쪽 패널 `.sk-r3 small`, 학습안내 말풍선 마스코트 그림, 언어 목록 인트로 그림 2px, 바쁠 때 카드 뒤집기 스크롤 위치.
+- CSS 규칙이 실제로 이기는지 볼 때는 `--probe tools/check/probes/cascade.js --nocapture` (자세한 것은 `tools/check/README.md`).
+- 비교 중에 main이 바뀌면 합친 뒤 `--quick` 으로 한 번 더.
 
 ### data.js 소스 DSL (`tools/<code>/src/*.txt`)
 
@@ -178,6 +204,7 @@ Cloudflare Pages가 main에 merge될 때마다 실행해요(Build command `node 
 | `tools/core/getpic.py`, `p8pics.js` | 위키미디어 사진 받기 (`pics.txt`: 묶음 \| 그림 \| 설명 \| 출처). 위키미디어는 429가 잦아 한 번에 하나씩, retry-after 지키기 |
 | `tools/help_shots.js <code>` | 도움말 화면 캡처 (밝게·어둡게), Playwright |
 | `tools/splash.js` | 아이폰·아이패드 홈 화면 시작 그림 |
+| `tools/check/` | 화면 변화 0 확인: `snap.js`(찍기) + `diff.js`(비교), 3장 코드 규칙 참고 |
 | `tools/world/totals.js` | 언어 목록의 묶음·단어 수를 데이터에서 다시 셈 (내용을 바꾼 뒤 실행, `--check`는 확인만) |
 | `tools/world/names_font.py` | 언어 이름만 담은 작은 글꼴(`img/names/*.woff2`), 언어 이름을 바꾸면 다시 실행 |
 | `tools/world/poster/` | 공유 포스터 (`img/poster.webp`, 바꾸면 모든 config의 `?v=` 올림) |
@@ -212,7 +239,7 @@ Cloudflare Pages가 main에 merge될 때마다 실행해요(Build command `node 
 ### 릴리스 순서
 
 1. 최신 main을 받고, 다른 스레드가 배포 중이 아닌지 확인(순차 작업 규칙).
-2. 작업 → 버전 올리기 → Playwright로 폰 390 / iPad 820 / PC 1440, 밝게·어둡게 화면 확인.
+2. 작업 → 버전 올리기 → Playwright로 폰 390 / iPad 820 / PC 1440, 밝게·어둡게 화면 확인. 화면이 바뀌면 안 되는 정리라면 `tools/check` 로 main과 차이 0 확인(3장).
 3. PR 열기(본문 맨 위에 요청자 표시) → Cloudflare 미리보기 `https://claude-project-thread-<id>.speakworld.pages.dev`.
 4. 확인이 끝나면 묻지 않고 merge(큰 화면 변경은 RYU 선택 후).
 5. 배포 확인: main merge 커밋의 "Cloudflare Pages" check run(`gh api …/commits/<sha>/check-runs`). 클라우드 환경에서는 `*.speakworld.pages.dev`가 막혀 있어 사이트를 직접 열 수 없음.
@@ -304,7 +331,7 @@ merge했는데 새 배포가 없으면, GitHub의 Cloudflare Workers and Pages �
 
 ### 구현 메모
 
-- 새 CSS는 `<style>/* v1.xx.x 무엇 (RYU 날짜) */` 블록을 덧붙이는 방식으로 쌓여 왔어요(v1.178.0부터 대부분 `app.css`, 새 규칙도 `app.css` 끝에). 그 결과 `!important`가 많아(2,068 → 1,501로 정리) 새 앱은 처음부터 토큰으로 짜는 것이 좋아요.
+- 새 CSS는 `<style>/* v1.xx.x 무엇 (RYU 날짜) */` 블록을 덧붙이는 방식으로 쌓여 왔어요(v1.178.0부터 대부분 `app.css`, 새 규칙도 `app.css` 끝에). 그 결과 `!important`가 3,096개까지 늘었다가 코드 정리로 816개가 되었어요(v1.191.0). 새 규칙은 3장 "코드 규칙"을 따르고, 새 앱은 처음부터 토큰으로 짜는 것이 좋아요.
 - `index.html`의 전역 규칙(`.seg button[aria-pressed=true]`, `.dls`, `.nw`)이 `#intro`에 새어 들어가므로 인트로 규칙은 따로 덮어야 해요.
 - 형제 앱과 같이 쓰는 디자인은 kor-app `src/core/design.css`에 §번호로 모아요(예: §54 전문가 디자인, §73 글자 표준).
 
