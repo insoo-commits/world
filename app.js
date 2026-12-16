@@ -918,7 +918,13 @@ function rvRows(sid){if(RVC[sid])return RVC[sid];const s=SUBS[sid],seen=new Set(
     const ex=(w[4]||[]).filter(e=>e[0].includes(lo)),k=(ex.length?ex:(w[4]||[])).slice().sort((a,c)=>a[0].length-c[0].length)[0]||["","",""];
     rows.push({lo,bid,bids:[bid],rd:w[2]||"",ko:String(w[3]||"").replace(/;\s*/g,", "),f,syl:(w[2]||"").replace(/[^가-힣]/g,"").length,pos:bi,s:k[0],srd:k[1],sk:k[2],rl:(typeof RVREL!=="undefined"&&RVREL[lo])||rvAuto(lo,w,s)})}));
   const pr=(k,inv)=>{const v=rows.map(r=>r[k]).sort((a,c)=>a-c);rows.forEach(r=>{const i=v.indexOf(r[k]),j=v.lastIndexOf(r[k]),p=v.length>1?((i+j)/2)/(v.length-1):0;r[k+"P"]=inv?1-p:p})};
-  pr("f",1);pr("syl");pr("pos");rows.forEach(r=>r.sc=.5*r.fP+.3*r.sylP+.2*r.posP);rows.sort((a,c)=>a.sc-c.sc);const N=rows.length;rows.forEach((r,i)=>r.lv=i<N/3?"하":i<2*N/3?"중":"상");return RVC[sid]=rows}
+  pr("f",1);pr("syl");pr("pos");rows.forEach(r=>r.sc=.5*r.fP+.3*r.sylP+.2*r.posP);rows.sort((a,c)=>a.sc-c.sc);const N=rows.length;rows.forEach((r,i)=>r.lv=i<N/3?"하":i<2*N/3?"중":"상");
+  /* v1.198.0 (RYU 2026-12-17 "단어 순서를 유사하게 비교하고 외우기 쉬운 순서로"): inside each level, words that belong together sit side by side —
+     a word is followed by the words linked to it (관련 낱말 ↔ ≈ + ≠ either way, one built from the other, same Korean meaning), then the next easiest word starts the next cluster */
+  const at=new Map(rows.map(r=>[r.lo,r])),ln=new Map(rows.map(r=>[r,new Set()])),lk=(x,y)=>{if(x&&y&&x!==y&&x.lv===y.lv){ln.get(x).add(y);ln.get(y).add(x)}};
+  rows.forEach(r=>{for(const e of r.rl||[])lk(r,at.get(e[1]));const m=rvK(r.ko);for(const o of rows){if(o===r)continue;if((r.lo.length>1&&o.lo.length>r.lo.length&&o.lo.includes(r.lo))||(m&&rvK(o.ko)===m))lk(r,o)}});
+  const out=[],done=new Set(),put=r=>{if(done.has(r))return;done.add(r);out.push(r);[...ln.get(r)].filter(o=>!done.has(o)).sort((x,y)=>x.sc-y.sc).forEach(put)};
+  rows.forEach(put);out.forEach(r=>r.grp=ln.get(r).size>0);return RVC[sid]=out}
 function rvOff(){{const o=document.getElementById("rvsum");if(o)o.remove()}const c=document.getElementById("controls");if(!c)return;c.classList.remove("rvon");c.querySelectorAll(".rvseg,.rvctl").forEach(x=>x.remove())}
 function renderReview(ib){const sid=ib.rv,rows=rvRows(sid),c=$("#controls"),lv=(RVST.lv in RVLV||RVST.lv==="전체")?RVST.lv:"하",nb=SUBS[sid].b.filter(x=>!B[x].info).length;
   ib.i=`이 분류 ${nb}묶음에서 배운 낱말 ${rows.length}개를 난이도별로 다시 봐요. 공부하다 알게 된 낱말에 ★ 하면 숨기고, 아직 모르는 낱말만 볼 수 있어요.`;const st=r=>r.bids.some(b=>STAR[kk(b,r.lo)]);
