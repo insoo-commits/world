@@ -27,8 +27,10 @@ var LORD = (function(){
     var b = onset(init)[0], l = b[1], g = b[2], v0 = pieces[0];
     if (l == null) return "";
     var v = g==null ? v0 : ((g==="y" ? YG : WG)[v0] || [v0])[0];
+    /* RYU 2026-12-16: C+ວ+າ = 꾸와/쿠와 (ກວາດ 꾸왇, ຂວາ 쿠와, ຄວາມ 쿠왐), not ㅘ in one syllable and not 꾸아 (that is ◌ວ◌ ua, ກວດ 꾸앋) */
+    var pre = ""; if (g==="w" && l!==11 && v0===A){ pre = H(l,U); l = 11; }
     var seq = [[l,v]].concat(pieces.slice(1).map(function(p){ return [11,p]; }), (off||[]).map(function(p){ return [11,p]; }));
-    var s = b[0];
+    var s = b[0] + pre;
     seq.forEach(function(x,k){ s += H(x[0], x[1], k===seq.length-1 ? fin : 0); });
     return s;
   }
@@ -44,7 +46,7 @@ var LORD = (function(){
     }
     R("ເ"+I_+"[ິີ]"+T+"(?<f>"+Fc+")", function(m){ return build(m.groups.i,[EU],fin(m)); });
     R("ເ"+I_+"[ິີ]"+T+"ຍ", function(m){ return build(m.groups.i,[EU],0,[I]); });
-    R("ເ"+I_+"[ິີ]"+T, function(m){ return build(m.groups.i,[EO],0); });
+    R("ເ"+I_+"[ິີ]"+T, function(m){ return build(m.groups.i,[EO],0)+"ᵚ"; }); /* RYU 2026-12-16: open ເ◌ີ = 어 with small ᵚ (between 어 and 으) */
     V3("ເ","[ຶື]"+T+"ອ",[EU,A]);
     R("ເ"+I_+T+"ົ"+T+"າ", function(m){ return build(m.groups.i,[A,O],0); });
     R("ເ"+I_+T+"າະ", function(m){ return build(m.groups.i,[EO],0); });
