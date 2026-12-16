@@ -2757,7 +2757,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  const active=()=>{if(document.hidden||H.classList.contains("introon"))return false;const n=Date.now();return n-lastIn<IDLE||(P.active&&!P.paused&&n-lastIn<PLAYMAX)};
  const p2=n=>String(n).padStart(2,"0"),hm=s=>{const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return h?`${h}<em>시간</em> ${m}<em>분</em>`:`${m}<em>분</em>`};
  /* v1.193.0 (RYU 2026-12-16 "100시간 단위로"): total-time goals 10 → 50 → 100 → 200 → … → 1천, then +500 (1,500 → 2천 …) */
- const hGoal=h=>h<10?10:h<50?50:h<1000?(Math.floor(h/100)+1)*100:(Math.floor(h/500)+1)*500,hPrev=h=>{const n=hGoal(h);return n<=10?0:n===50?10:n===100?50:n<=1000?n-100:n-500},hName=g=>g%1000?g.toLocaleString():(g/1000)+"천";
+ const hGoal=h=>h<10?10:h<50?50:h<1000?(Math.floor(h/100)+1)*100:(Math.floor(h/500)+1)*500,hPrev=h=>{const n=hGoal(h);return n<=10?0:n===50?10:n===100?50:n<=1000?n-100:n-500},hDone=h=>{const o=[];for(let g=10;g<=h;g=hGoal(g))o.push(g);return o},hName=g=>g%1000?g.toLocaleString():(g/1000)+"천";
  const hChips=h=>{const pv=hPrev(h);return (pv?`<i>${hName(pv)}시간 ✓</i>`:"")+`<i class="nx">${hName(hGoal(h))}시간</i>`};
  const DN="일월화수목금토";
  const mq=matchMedia("(hover:hover) and (pointer:fine) and (min-width:900px)");
@@ -2773,14 +2773,14 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
    `<div class="sk-tl sk-ul"><div>${ski("book")}<span>묶음</span><b>${Object.keys(t.s).length}</b></div><div>${ski("quiz")}<span>퀴즈</span><b>${t.q||0}</b></div><div>${ski("clock")}<span>목표까지</span><b data-sleft></b></div><div class="sk-gd" data-sgd>${gChips(ts0)}</div></div></div><div data-snxt>${rkNext()}</div></div>`}
  function left(){if(window.GDSIDE&&GDSIDE.on())return GDSIDE.left(stats());/* v1.157.0: a learner new to this language sees everyone's numbers */const d=stats(),Lo=LORDER(),pr=MINE.prog(Lo,isSeen),TT=T.t+O.t,hrs=TT/3600;
   const td=d&&d.daily&&d.daily.length?d.daily[d.daily.length-1]:null,tdn=td&&String(td[0]).slice(-5)===day().slice(-5)?td[1]:null;
-  const nx=hGoal(hrs),pv=hPrev(hrs),gp=(hrs-pv)/(nx-pv),rs=Math.max(60,Math.ceil((nx*3600-TT)/60)*60);
+  const nx=hGoal(hrs),pv=hPrev(hrs),gp=hrs/nx,gd=hDone(hrs).slice(-4),rs=Math.max(60,Math.ceil((nx*3600-TT)/60)*60);
   const DD=Object.assign({},T.d);for(const k in O.d)DD[k]=(DD[k]||0)+O.d[k];const ds=Object.keys(DD).sort().slice(-14),avg=ds.length?ds.reduce((a,k)=>a+DD[k],0)/ds.length:0,eta=avg>60?Math.ceil((nx-hrs)*3600/avg):0;
   const tile=(k,v,u,x)=>`<div${x?` class="${x}"`:""}><div class="k">${k}</div><div class="n sm">${v}<em>${u}</em></div></div>`;
   /* v1.166.0 (시안 A): study time on a log ring (ticks 1·10·100·1천), then three small rings: days since the record began, the last 7 days (7 parts), bundles */
   const d0=[T.s,DAYS[0]].filter(Boolean).sort()[0]||day(),span=Math.max(1,Math.round((Date.parse(day())-Date.parse(d0))/864e5)+1),nd=Math.min(DAYS.length,span);
   const w7=[6,5,4,3,2,1,0].map(i=>{const x=new Date();x.setDate(x.getDate()-i);return DAYS.includes(MINE.day(x))}),w7n=w7.filter(Boolean).length,st=streak();
-  return todayCard()+`<div class="sc"><div class="hd">나의 공부 시간<small>다음 목표 ${hName(nx)}시간</small></div><div class="sk-tw">${ring(gp,116,11,`<b>${Math.floor(hrs).toLocaleString()}</b><span>시간 ${Math.floor(TT/60)%60}분</span>`,{id:"h",ticks:pv?[{a:0,ok:1}]:[]})}`+
-   `<div class="sk-tl"><div class="sk-gd sk-hc">${hChips(hrs)}</div><div class="n sm">${Math.floor(gp*100)}<em>%</em></div><div class="s"><b>${rs>=36000?Math.ceil(rs/3600).toLocaleString()+"시간":hm(rs).replace(/<\/?em>/g,"")}</b> 남았어요</div>${eta?`<div class="s">약 ${eta.toLocaleString()}일</div>`:""}</div></div></div>`+
+  return todayCard()+`<div class="sc"><div class="hd">나의 공부 시간<small>다음 목표 ${hName(nx)}시간</small></div><div class="sk-tw">${ring(gp,116,11,`<b>${Math.floor(hrs).toLocaleString()}</b><span>시간 ${Math.floor(TT/60)%60}분</span>`,{id:"h",ticks:gd.map(g=>({a:g/nx,ok:1}))})}`+
+   `<div class="sk-tl"><div class="sk-gd sk-hc">${hChips(hrs)}</div><div class="s sk-hl"><b>${rs>=36000?Math.ceil(rs/3600).toLocaleString()+"시간":hm(rs).replace(/<\/?em>/g,"")}</b> 남았어요</div><div class="s">${Math.floor(gp*100)}%${eta?` · 약 ${eta.toLocaleString()}일`:""}</div></div></div></div>`+
    `<div class="sc"><div class="sk-r3"><div>${ring(nd/span,64,6,`<b>${DAYS.length}</b>`,{id:"d"})}<div class="k">공부한 날</div><small>${span.toLocaleString()}일 중</small></div>`+
    `<div>${ring(1,64,6,`${ski("flame","fl")}<b>${st}</b>`,{id:"s",segs:7,on:w7})}<div class="k">연속</div><small>최근 7일 ${w7n}/7</small></div>`+
    `<div>${ring(pr.all?pr.n/pr.all:0,64,6,`<b>${pr.n.toLocaleString()}</b>`,{id:"b"})}<div class="k">공부한 묶음</div><small>/ ${pr.all.toLocaleString()}</small></div></div>`+
