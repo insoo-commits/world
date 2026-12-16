@@ -522,7 +522,7 @@ function setsCss(){ if (scss) return; scss = true;
 function setsDraw(){ if (!sbox) return; const p = sbox.querySelector(".swsp"), y = p.scrollTop;
   sbox.className = "m P" + (isDark() ? " dk" : ""); sbox.style.setProperty("--fz", fz());
   { let c = ""; try { c = window.SWL && SWL.get(SWL.cur) && SWL.get(SWL.cur).c || ""; } catch (e) {} if (c) sbox.style.setProperty("--tbc", c); }
-  p.innerHTML = pass(false) + '<div class="swsfoot"><button type="button" class="swsok" data-sets-close>닫기</button></div>'; p.scrollTop = y; }
+  p.innerHTML = instRow() + pass(false) + '<div class="swsfoot"><button type="button" class="swsok" data-sets-close>닫기</button></div>'; p.scrollTop = y; }
 function setsOpen(){ setsCss(); if (!sbox){ sbox = document.createElement("div"); sbox.id = "swsets";
     sbox.innerHTML = '<div class="swsbg" data-sets-close></div><div class="swsp" role="dialog" aria-modal="true" aria-label="' + esc(x.pass) + '"></div>'; document.body.appendChild(sbox); }
   setsDraw(); document.documentElement.classList.add("swsetson"); }
@@ -534,6 +534,33 @@ document.addEventListener("keydown", ev => { if (!sbox) return;
   if (ev.key === "Tab" || ((ev.key === "Enter" || ev.key === " ") && ev.target.closest && ev.target.closest("#swsets"))) return;
   ev.stopImmediatePropagation(); }, true);
 window.SW_SETS = {open: setsOpen, close: setsClose};
+/* v1.189.0 RYU 2026-12-16 ("본문에 들어간 후 설치 방법을 못 찾는 사람"; 시안 1 + 2 둘 다): an install door inside the app, only when it is NOT
+   already running as an installed app (standalone): ① the bottom dock gets a "설치" button after ⚙, ② the ⚙ 학습 설정 sheet starts with an
+   "앱으로 설치하기" row. Both do the same: Chrome/Edge/Android with the browser's install prompt → that prompt; otherwise (iPhone/iPad Safari,
+   Mac Safari, no prompt yet) a small sheet with this device's steps (the intro's own step texts). CSS app.css "v1.189.0". */
+const DLI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+function instRow(){ if (standalone) return "";
+  return `<div class="swinrow"><img src="icon-192.png" alt=""><span class="t"><b>앱으로 설치하기</b><small>홈 화면에서 바로 열리고, 화면이 넓어져요.</small></span><button type="button" class="swinb" data-swinst>${DLI}${esc(x.inst)}</button></div>`; }
+let ibox = null;
+function instClose(){ if (ibox){ ibox.remove(); ibox = null; } document.documentElement.classList.remove("swinston"); }
+function instHow(){ instClose(); const d = RDEV, k0 = os[d] === "atab" ? "android" : os[d];
+  const st = (k0 === "android" ? x.steps.android.slice(1) : x.steps[k0]).map(t => `<li><span>${kb(t)}</span></li>`).join("");
+  ibox = document.createElement("div"); ibox.id = "swinst"; ibox.lang = "ko"; ibox.className = isDark() ? "dk" : "";
+  { let c = ""; try { c = window.SWL && SWL.get(SWL.cur) && SWL.get(SWL.cur).c || ""; } catch (e) {} if (c) ibox.style.setProperty("--tbc", c); }
+  ibox.innerHTML = `<div class="swibg" data-swinst-close></div><div class="swip" role="dialog" aria-modal="true" aria-label="${esc(x.it2)}">
+    <div class="swihd"><img src="icon-192.png" alt=""><div><h3>${esc(x.it2)}</h3><p>${esc(x.its)}</p></div></div>
+    ${detectChip(d)}<ol class="swist">${st}</ol>${k0 === "ipad" || isIPad ? IPTIP : ""}
+    <div class="swift"><small>설치한 앱에서는 이 단추가 보이지 않아요.</small><button type="button" class="swiok" data-swinst-close>닫기</button></div></div>`;
+  document.body.appendChild(ibox); document.documentElement.classList.add("swinston"); }
+function instGo(){ if (bip){ const e = bip; e.prompt(); e.userChoice.then(r => { bip = null; if (r && r.outcome === "accepted") instHide(); }, () => {}); } else instHow(); }
+function instHide(){ document.querySelectorAll("#dock .dkinst, #swsets .swinrow").forEach(e => e.remove()); }
+window.addEventListener("appinstalled", instHide);
+document.addEventListener("click", ev => { const t = ev.target.closest && ev.target.closest("[data-swinst],[data-swinst-close]"); if (!t) return;
+  ev.preventDefault(); if (t.hasAttribute("data-swinst-close")) instClose(); else { setsClose(); instGo(); } });
+document.addEventListener("keydown", ev => { if (ibox && ev.key === "Escape"){ ev.preventDefault(); ev.stopImmediatePropagation(); instClose(); } }, true);
+if (!standalone) (function dkInst(n){ const s = document.querySelector("#dock .dkset"); if (!s){ if (n < 40) setTimeout(() => dkInst(n + 1), 250); return; } if (s.parentNode.querySelector(".dkinst")) return;
+  const b = document.createElement("button"); b.type = "button"; b.className = "dkinst"; b.setAttribute("aria-label", "앱 설치"); b.title = "앱 설치"; b.setAttribute("data-swinst", "");
+  b.innerHTML = `<span class="ico">${DLI}</span><span class="lb2">${esc(x.inst)}</span>`; s.after(b); })(0);
 window.PL_INTRO = open;
 /* v1.128.0 RYU 2026-12-10: voice 크게 / 작게 = one text-size step (A− A A+ A++) */
 window.SW_FZ = d => { const L = [0.9, 1, 1.15, 1.3]; let i = L.indexOf(fz()); if (i < 0) i = 1; const j = Math.max(0, Math.min(L.length - 1, i + d)); if (j !== i){ setPref("fz", L[j]); if (sbox) setsDraw(); if (box) render(); } return ["A−", "A", "A+", "A++"][j]; };
