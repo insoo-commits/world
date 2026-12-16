@@ -3940,3 +3940,10 @@ html.dark .swinb{color:#17110B}
 @media (hover:hover){.swinb:hover{filter:brightness(1.08)}#swinst .swiok:hover{background:color-mix(in srgb,var(--accent) 14%,var(--sheet,#fff))}}
 /* v1.193.4 (RYU 2026-12-16 "패드에서 설정창이 너무 좁게 나타나니까 넓히고 글자 크기는 조금 줄여도"): ⚙ 학습 설정 sheet on the pad = wider (about 600px on screen instead of 370) and drawn at 88% so the letters are a little smaller; phone/PC unchanged */
 html.tab #swsets .swsp{zoom:.88;max-width:720px}
+/* v1.196.0 (RYU 2026-12-17 "앞에 있는 단어장들처럼 … 종이 테이프 같은 형식으로", PC·태블릿도): 종합정리 관련 낱말 (↔ ≈ + ≠) = the torn paper-tape note box of the word lessons (.hcs / .nt.chips: --tape left edge, torn --tapeR right edge, left→right language-colour wash) */
+html body #app .rvw .rr>.rl:not(:empty){align-self:start;padding:7px 26px 7px 18px;-webkit-mask:var(--tape) 0 0/9px 26px repeat-y,var(--tapeR) 100% 0/18px 26px repeat-y,linear-gradient(#000 0 0) 8.5px 0/calc(100% - 26px) 100% no-repeat;mask:var(--tape) 0 0/9px 26px repeat-y,var(--tapeR) 100% 0/18px 26px repeat-y,linear-gradient(#000 0 0) 8.5px 0/calc(100% - 26px) 100% no-repeat;background:linear-gradient(90deg,color-mix(in srgb,var(--lc) 10%,var(--sheet)),color-mix(in srgb,var(--lc) 3%,var(--sheet)) 70%,var(--sheet))}
+html[data-theme="dark"] body #app .rvw .rr>.rl:not(:empty){background:linear-gradient(90deg,color-mix(in srgb,var(--lc) 16%,var(--sheet)),color-mix(in srgb,var(--lc) 5%,var(--sheet)) 70%,var(--sheet))}
+@media (max-width:600px){html body #app .rvw .rr.open>.rl:not(:empty){margin-top:4px;padding:6px 24px 6px 16px}}
+/* v1.196.0: PC/sideways pad column is narrow → the tape reaches into the column gaps, so the words keep their room (no extra "…") */
+@media (min-width:601px){html body #app .rvw .rr>.rl:not(:empty){margin:-6px -14px 0 -16px;padding:6px 14px 6px 16px}}
+@media (orientation:portrait){html.tab body #app .rvw .rr>.rl:not(:empty){margin:2px 0 0;padding:7px 26px 7px 18px}}
