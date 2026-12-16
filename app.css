@@ -3947,3 +3947,11 @@ html[data-theme="dark"] body #app .rvw .rr>.rl:not(:empty){background:linear-gra
 /* v1.196.0: PC/sideways pad column is narrow → the tape reaches into the column gaps, so the words keep their room (no extra "…") */
 @media (min-width:601px){html body #app .rvw .rr>.rl:not(:empty){margin:-6px -14px 0 -16px;padding:6px 14px 6px 16px}}
 @media (orientation:portrait){html.tab body #app .rvw .rr>.rl:not(:empty){margin:2px 0 0;padding:7px 26px 7px 18px}}
+/* v1.197.0 (RYU 2026-12-17 "PC도 패드처럼 설명 문장을 맨 밑으로 빼서 전체 줄을 차지하게"): PC 종합정리 = word | key sentence side by side, related words (tape box) on a full row under them, like the upright pad */
+@media (min-width:601px){
+ html:not(.tab) body #app .rvw .rr{grid-template-columns:40px minmax(0,1.1fr) minmax(0,2.3fr) 52px;row-gap:6px}
+ html:not(.tab) body #app .rvw .rr>.no{grid-column:1;grid-row:1}html:not(.tab) body #app .rvw .rr>.wd{grid-column:2;grid-row:1}
+ html:not(.tab) body #app .rvw .rr>.s{grid-column:3;grid-row:1}html:not(.tab) body #app .rvw .rr>.sr{grid-column:4;grid-row:1}
+ html:not(.tab) body #app .rvw .rr>.rl{grid-column:2/4;grid-row:2;flex-direction:row;flex-wrap:wrap;gap:0 18px}
+ html:not(.tab) body #app .rvw .rr>.rl:not(:empty){margin:2px 0 0;padding:6px 26px 6px 18px}
+ html:not(.tab) body #app .rvw .rr.rh>span:nth-child(4){display:none}}
