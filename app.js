@@ -1052,7 +1052,7 @@ document.addEventListener("change",e=>{
   const c=e.target;
   if(c.id==="bsel"){if(P.active)stopPlay();S.bun[S.sub]=c.value;S.quiz=null;S.flipped={};save();render();return}
 });
-$("#q").addEventListener("input",e=>{if(P.active)stopPlay();S.q=e.target.value;render()});
+$("#q").addEventListener("input",e=>{/* v1.193.5 RYU 2026-12-16: a Korean IME commits the last syllable when the mouse goes down elsewhere — same text, so no new drawing under the pointer */if(e.target.value===S.q&&document.documentElement.classList.contains("sron"))return;if(P.active)stopPlay();S.q=e.target.value;render()});
 document.documentElement.classList.remove("pre");/* v14.13: shell stays hidden until this first render */
 render();
 (function(){var b=document.getElementById("boot");if(!b)return;/* RYU 2026-12-01: the language-change wait screen stays until the intro is up (intro.js fades it out) */if(b.classList.contains("sww")){setTimeout(function(){b.remove()},4000);return}b.remove()})();
@@ -3130,6 +3130,10 @@ try{new MutationObserver(go).observe(document.body,{childList:true,subtree:true}
    묶음 open before the search): a tap in the search results never also counts as a 찾기 cancel. The "N개 더 보기" tap is handled first of all
    (window, capture) and no other click code sees it; for a short while after any tap in the results, the 찾기 cancel (SW_LEAVE) is ignored, and a
    result that opens a 묶음 leaves the 찾기 box (no focus, no 찾기 highlight on the dock). */
+/* v1.193.5 RYU 2026-12-16 ("더 보기를 누르면 펼쳐질 때도 있고 번역이 취소되거나 알 수 없는 묶음으로 이동"): pressing a button in the search results took the focus
+   from 찾기 → the Korean IME committed the last syllable and the page jumped back to the box between mouse down and up, so the click landed on another row
+   (or nowhere). Buttons in the results now never take the focus: 찾기 keeps it, nothing moves, the click goes where it was pressed. */
+addEventListener("mousedown",e=>{if(e.button===0&&e.target.closest&&e.target.closest("#view .srw0 button"))e.preventDefault()},true);
 addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".srall");if(!b)return;window.SR_TAP=Date.now();e.preventDefault();e.stopImmediatePropagation();const x=b.previousElementSibling;if(x)x.hidden=false;b.remove()},true);
 ["pointerdown","touchstart","click"].forEach(n=>addEventListener(n,e=>{if(e.target.closest&&e.target.closest("#view .srw0"))window.SR_TAP=Date.now()},{capture:true,passive:true}));
 document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#view .srw0 [data-goto]")))return;setTimeout(()=>{const q=document.getElementById("q");if(q&&document.activeElement===q&&!q.value)try{q.blur()}catch(_){}document.documentElement.classList.remove("sqon")},0)});
@@ -3314,7 +3318,7 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  function start(id){const o=O();if(!GD)saveGD(o,false);close();goto(id);const m=MODE[o.how];if(m&&m!=="dlg"&&!(B[id]&&(B[id].rv||B[id].info))){S.mode=m;S.quiz=null;save();render()}}
  function setTo(o,cust){saveGD(o,cust);OPEN=new Set(innerWidth>760?[0]:[]);render()}
  document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-gd],[data-gsub],[data-gst],[data-gstg],[data-gbl],[data-gpick],[data-gw],[data-gwn],[data-gwz],[data-gset],[data-gcourse],[data-sgo],[data-gck],[data-gsets]");
-  if(!t){if(GO){const c=e.target.closest&&e.target.closest("[data-part],[data-sub],[data-goto],[data-mode],[data-mine],.dkhome,#dock .dkgo,#dock .dkgo1,#dock .dkch,#dock .dkmp");if(c){close();if(c.closest("#dock"))render()}else if(POP&&!e.target.closest(".gpop")){POP="";view()}}return}
+  if(!t){if(GO){const c=e.target.closest&&e.target.closest("[data-part],[data-sub],[data-goto],[data-mode],[data-mine],.dkhome,#dock .dkgo,#dock .dkgo1,#dock .dkch,#dock .dkmp,#dock .dksrch");/* v1.193.5: dock 🔍 on 학습안내 opened 찾기·번역 under the guide (nothing changed) */if(c){close();if(c.closest("#dock"))render()}else if(POP&&!e.target.closest(".gpop")){POP="";view()}}return}
   e.preventDefault();e.stopPropagation();const d=t.dataset;
   if(d.gd){if(GO&&GSUB===0&&!WZ)return;WZ=0;open(!GO,0);try{drawMine()}catch(e){}return}
   if(d.gsub!=null){GSUB=+d.gsub;WZ=0;POP="";render();return}
