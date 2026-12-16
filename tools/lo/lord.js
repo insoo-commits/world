@@ -46,7 +46,7 @@ var LORD = (function(){
     }
     R("ເ"+I_+"[ິີ]"+T+"(?<f>"+Fc+")", function(m){ return build(m.groups.i,[EU],fin(m)); });
     R("ເ"+I_+"[ິີ]"+T+"ຍ", function(m){ return build(m.groups.i,[EU],0,[I]); });
-    R("ເ"+I_+"[ິີ]"+T, function(m){ return build(m.groups.i,[EO],0); });
+    R("ເ"+I_+"[ິີ]"+T, function(m){ return build(m.groups.i,[EO],0)+"ᵚ"; }); /* RYU 2026-12-16: open ເ◌ີ = 어 with small ᵚ (between 어 and 으) */
     V3("ເ","[ຶື]"+T+"ອ",[EU,A]);
     R("ເ"+I_+T+"ົ"+T+"າ", function(m){ return build(m.groups.i,[A,O],0); });
     R("ເ"+I_+T+"າະ", function(m){ return build(m.groups.i,[EO],0); });

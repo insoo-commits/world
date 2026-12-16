@@ -456,7 +456,7 @@ let SEG=null;try{SEG=new Intl.Segmenter(LANG.seg,{granularity:"word"})}catch(e){
 function utterOf(it){const u=new SpeechSynthesisUtterance();
   if(it.ko){u.text=koSay(it.text);u.lang="ko-KR";if(VKO)u.voice=VKO;u.rate=RATE}
   else if(VLO||!it.rd){u.text=rep(it.text);u.lang=LANG.tts;if(VLO)u.voice=VLO;u.rate=RATE}
-  else{u.text=String(it.rd).replace(/ʸ/g,"이").replace(/ᵑ/g,"응");u.lang="ko-KR";if(VKO)u.voice=VKO;u.rate=RATE}return u}
+  else{u.text=String(it.rd).replace(/ʸ/g,"이").replace(/ᵑ/g,"응").replace(/ᵚ/g,"");u.lang="ko-KR";if(VKO)u.voice=VKO;u.rate=RATE}return u}
 function mark(id){document.querySelectorAll(".playing").forEach(e=>e.classList.remove("playing"));document.querySelectorAll(".kara").forEach(e=>{const h=id&&document.getElementById(id);if(!h||!h.contains(e))karaOff(e)});if(id){const el=document.getElementById(id);if(el){{const rr=el.closest(".rvw .rr.shut");if(rr){rr.classList.remove("shut");rr.classList.add("open");if(RVF.all)RVOPEN.delete(rr.dataset.rvw);else RVOPEN.add(rr.dataset.rvw)}}/* v1.176.1: a folded 종합정리 row opens when its sentence plays, so the page can follow it */el.classList.add("playing");const cz=P.ctr;P.ctr=0;/* v1.44.0 RYU 2026-12-03: a playing sentence goes to about 1/3 from the top of the visible area (placeEl) */if((cz&&el.classList.contains("line"))||P.follow)placeEl(el)}}}
 /* v1.3.6 RYU: in 문장연습 a tapped sentence, or one reached with ← →, is placed by placeEl (v1.44.0: about 1/3 from the top) */
 /* the player bar may appear a moment after the tap, so check once more */function ctrSoon(el){requestAnimationFrame(()=>centerEl(el));setTimeout(()=>centerEl(el),400)}
@@ -747,8 +747,8 @@ function cardHint(h){const ps=String(h||"").split(" · ").filter(Boolean);if(!ps
   ps.forEach(p=>{if(/ \+ /.test(p))p.split(" + ").forEach(t=>{const x=/^(.+?)\(([^()]*)\)$/.exec(t.trim());ch.push(x?`<span class="hc"><span class="lo">${esc(x[1])}</span><span>${esc(x[2])}</span></span>`:`<span class="hc"><span class="lo">${esc(t.trim())}</span></span>`)});else nt.push(p)});
   return `<span class="hint hm">${hintHtml(m)}</span>${nt.length?`<span class="hn2">${hintHtml(nt.join(" · "))}</span>`:""}${ch.length?`<span class="hcs">${ch.join("")}</span>`:""}`}
 /* v1.176.8 RYU 2026-12-14: Lao f (ຟ ຝ) readings get a small superscript f in word readings (headword, card, 종합정리, word notes) — ພ ຜ (p) stay plain. Lao syllable-initial ພຜຟຝ are matched in order with Hangul syllables starting with ㅍ; when the counts differ nothing is marked. Sentences are left plain. */
-/* ᵑ ʸ (라오 ງ ຍ 표시) 는 글꼴에서 너무 작게 나와 span.gm 으로 조금 키움 */
-const gmk=h=>String(h).replace(/[ᵑʸ]/g,"<span class=\"gm\">$&</span>");
+/* ᵑ ʸ ᵚ (라오 ງ ຍ ເ◌ີ 표시) 는 글꼴에서 너무 작게 나와 span.gm 으로 조금 키움 */
+const gmk=h=>String(h).replace(/[ᵑʸ]/g,"<span class=\"gm\">$&</span>").replace(/ᵚ/g,"<span class=\"gm gw\">ᵚ</span>");
 const fmk=(lo,rd)=>gmk(fmk0(lo,rd));
 const fmk0=(lo,rd)=>{const e=esc(rd);if(LANG.code!=="lo"||!lo||!rd||!/[ຟຝ]/.test(lo))return e;const isP=c=>{const k=c.charCodeAt(0)-0xAC00;return k>=0&&k<11172&&Math.floor(k/588)===17};const H=[...String(rd)].filter(isP).length;const lp=String(lo).match(/[ພຜຟຝ]/g)||[];if(/^[ຟຝ]$/.test(String(lo).trim())){return [...String(rd)].map(c=>(isP(c)?'<sup class="fm" title="f 소리: 윗니를 아랫입술에 대고 내는 소리">f</sup>':"")+esc(c)).join("")}if(lp.length!==H)return e;let i=0;return [...String(rd)].map(c=>{if(!isP(c))return esc(c);const m=/[ຟຝ]/.test(lp[i++]);return (m?'<sup class="fm" title="f 소리: 윗니를 아랫입술에 대고 내는 소리">f</sup>':"")+esc(c)}).join("")};
 function renderCards(){
@@ -2122,7 +2122,7 @@ var LORD = (function(){
     }
     R("ເ"+I_+"[ິີ]"+T+"(?<f>"+Fc+")", function(m){ return build(m.groups.i,[EU],fin(m)); });
     R("ເ"+I_+"[ິີ]"+T+"ຍ", function(m){ return build(m.groups.i,[EU],0,[I]); });
-    R("ເ"+I_+"[ິີ]"+T, function(m){ return build(m.groups.i,[EO],0); });
+    R("ເ"+I_+"[ິີ]"+T, function(m){ return build(m.groups.i,[EO],0)+"ᵚ"; }); /* RYU 2026-12-16: open ເ◌ີ = 어 with small ᵚ (between 어 and 으) */
     V3("ເ","[ຶື]"+T+"ອ",[EU,A]);
     R("ເ"+I_+T+"ົ"+T+"າ", function(m){ return build(m.groups.i,[A,O],0); });
     R("ເ"+I_+T+"າະ", function(m){ return build(m.groups.i,[EO],0); });
