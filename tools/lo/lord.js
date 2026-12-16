@@ -60,7 +60,7 @@ var LORD = (function(){
     V3("ໂ",T,[O]);
     R("[ໄໃ]"+I_+T, function(m){ return build(m.groups.i,[A,I],0); });
     R(I_+"ັ"+T+"ອ(?<f>"+Fc+")", function(m){ return build(m.groups.i,[EO],fin(m)); });
-    R(I_+"ັ"+T+"ຽ(?<f>"+Fc+")", function(m){ return build(m.groups.i,[I,A],fin(m)); });
+    R(I_+"ັ"+T+"ຽ(?<f>"+Fc+")", function(m){ return build(m.groups.i,[I,YA],fin(m)); });
     R(I_+"ັ"+T+"ວ(?<f>"+Fc+")", function(m){ return build(m.groups.i,[U,A],fin(m)); });
     R(I_+"ັ"+T+"(?<f>"+Fc+")", function(m){ return build(m.groups.i,[A],fin(m)); });
     R(I_+"ັ"+T+"(?<o>[ຍວ])", function(m){ return build(m.groups.i,[A],0,offg(m,[A])); });
@@ -76,14 +76,17 @@ var LORD = (function(){
     V3("","[ຸູ]"+T,[U]);
     R(I_+T+"ອ(?<f>"+Fc+")", function(m){ return build(m.groups.i,[EO],fin(m)); });
     R(I_+T+"ອ(?<o>ຍ)", function(m){ return build(m.groups.i,[EO],0,[I]); });
-    R(I_+T+"ຽ(?<f>"+Fc+")", function(m){ return build(m.groups.i,[I,A],fin(m)); });
-    R(I_+T+"ຽວ", function(m){ return build(m.groups.i,[I,A],0,[U]); });
+    R(I_+T+"ຽ(?<f>"+Fc+")", function(m){ return build(m.groups.i,[I,YA],fin(m)); });
+    R(I_+T+"ຽວ", function(m){ return build(m.groups.i,[I,YA],0,[U]); });
     R(I_+T+"ວ(?<f>"+Fc+")", function(m){ return build(m.groups.i,[U,A],fin(m)); });
     R(I_+T+"ວຍ", function(m){ return build(m.groups.i,[U,A],0,[I]); });
   }
   make("(?<i>(?:ຫ[ງຍນມລວ]|ຫຼ|["+C0+"])ຼ?)");
   make("(?<i>["+C0+"][ວຣ])");
   var LAO = /[຀-໿]/;
+  /* RYU 2026-12-16: ລ between vowels = ㄹㄹ (ເວລາ 웰라, ຫຼາຍໆ 라일라이): inside one word an open syllable before ㄹ gets ㄹ 받침 */
+  function ll(s){ var a = s.split(""); for (var i = 1; i < a.length; i++){ var x = a[i-1].charCodeAt(0)-0xAC00, y = a[i].charCodeAt(0)-0xAC00;
+    if (x>=0 && x<11172 && y>=0 && y<11172 && Math.floor(y/588)===5 && x%28===0) a[i-1] = String.fromCharCode(0xAC00 + x + 8); } return a.join(""); }
   function cands(s,p){ var out = [];
     RULES.forEach(function(r){ r[0].lastIndex = p; var m = r[0].exec(s); if (m){ var k = r[1](m); if (k) out.push([p + m[0].length, k]); } });
     return out; }
@@ -115,7 +118,7 @@ var LORD = (function(){
         else { var s1 = it.s;
           buf += (prev==="r" || !buf || /\s$/.test(buf) ? "" : " ") + s1; prev = "r"; lastS = s1; lastW = it.src || null; segs.push(it.src || null); rds.push(s1); }
       });
-      out.push(buf);
+      out.push(ll(buf));
     });
     return {rd: out.join("").replace(/\s+([?.!,])/g,"$1").trim(), known: tot ? ok/tot : 0, segs: segs, rds: rds};
   }
