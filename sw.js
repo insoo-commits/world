@@ -1,6 +1,12 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.193.0";
-/* v1.193.0 (RYU 2026-12-16 "4번 진행하자. 조심해서 확실하게"): code cleanup step 4, no change on screen. app.js: 8 unused functions/consts removed (noteMark, renderBookQuiz, CK, mon, hm, tile, cur, hw); the 10 "const _x=render;render=function(){_x();…}" add-ons now use afterRender/afterBand/afterTop (same order, same bodies); render order written once above them. */
+const SHELL="speakworld-shell-v1.194.0";
+/* v1.194.0 (RYU 2026-12-16 "4번 진행하자. 조심해서 확실하게"): code cleanup step 4, no change on screen. app.js: 8 unused functions/consts removed (noteMark, renderBookQuiz, CK, mon, hm, tile, cur, hw); the 10 "const _x=render;render=function(){_x();…}" add-ons now use afterRender/afterBand/afterTop (same order, same bodies); render order written once above them. */
+/* v1.193.5 (RYU 2026-12-16): search-result buttons keep the focus in 찾기 (Korean IME commit moved the page under the click); dock 🔍 on 학습안내 opens 찾기·번역 */
+/* v1.193.4 (RYU 2026-12-16 "패드에서 설정창이 너무 좁게"): pad ⚙ 학습 설정 sheet wider (~580–630px on screen) and drawn at 88% (app.css end) */
+/* v1.193.3 (RYU 2026-12-16 "쁟 이 이상하게 녹음"): Lao ເປີດ ແປດໂມງ ຫາ ສີ່ໂມງແລງ (k5be0w + m_) re-voiced read straight through (RYU chose B): the comma-pause version had clipped ເປີດ to 0.2 s. */
+/* v1.193.2 (RYU 2026-12-16 "차트가 이상하다", "200시간 목표이면 50%가 넘어야"): 나의 공부 시간 ring + % = total / next goal with dots at reached goals; goal chips no longer squeezed by the v1.192.0 equal-width rule */
+/* v1.193.1 (RYU 2026-12-16 "원어나 독음은 그대로 두고 발음을 바꾸는 것"): Lao sentences with Latin letters (QR, USB, Shift, Alt, Enter; 6 sentences, 7 clips) re-voiced the English way via SAY in tools/lo/add/build.js; clip versions bumped in lang/lo/audio/index.js. */
+/* v1.193.0 (RYU 2026-12-16 "100시간 단위로"): 나의 공부 시간 goals 10→50→100→200…1천→+500, ring = previous→next goal, "100시간 ✓ 200시간" chips */
 /* v1.192.0 (RYU 2026-12-16 "엉뚱한 독음 전체적으로 리뷰"): Lao readings audited against tools/lo/lord.js (22,064 lines); ~130 wrong readings fixed in lang/lo/data.js DATA + NRD (data.js, lang.js): 썭남→싿남, 퍁→팯, 떼→뗀 (ເຕັນ), 벌리삳→벌리싿, -າວ 아우→아오 leftovers, missing 유/티/콘/니, etc. */
 /* v1.191.2 (RYU 2026-12-16 "메뉴 부분 확인"): lang/lo/data.js DATA had been saved after the app had already added its 라오스·도움말 tabs and renamed titles (v1.190.0–.3), so they were added again → tabs doubled. DATA restored to the stored form (tabs/titles as before v1.190.0), all v1.190.x reading changes kept */
 /* v1.191.1 (RYU 2026-12-16): search results + 관련 묶음 show the bundle number it has now (bNo), not the old id (날씨 1-09-01 showed 1-11-01) */

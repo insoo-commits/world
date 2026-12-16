@@ -3937,3 +3937,5 @@ html.dark .swinb{color:#17110B}
 #swinst .swift{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}#swinst .swift small{color:var(--muted);font-size:12.5px}
 #swinst .swiok{flex:none;height:42px;padding:0 22px;border-radius:999px;border:1.5px solid var(--accent);background:var(--sheet,#fff);color:var(--accent);font:inherit;font-weight:700;cursor:pointer}
 @media (hover:hover){.swinb:hover{filter:brightness(1.08)}#swinst .swiok:hover{background:color-mix(in srgb,var(--accent) 14%,var(--sheet,#fff))}}
+/* v1.193.4 (RYU 2026-12-16 "패드에서 설정창이 너무 좁게 나타나니까 넓히고 글자 크기는 조금 줄여도"): ⚙ 학습 설정 sheet on the pad = wider (about 600px on screen instead of 370) and drawn at 88% so the letters are a little smaller; phone/PC unchanged */
+html.tab #swsets .swsp{zoom:.88;max-width:720px}
