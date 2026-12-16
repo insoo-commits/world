@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.194.0";
+const SHELL="speakworld-shell-v1.195.0";
+/* v1.195.0 (RYU 2026-12-17): 종합정리 on phone — an opened word row shows the key sentence (문장 · 독음 · 해석) first and the related words (↔ ≈ + ≠) at the bottom (app.css). Upright pad already had them last; PC/sideways pad table columns unchanged. */
 /* v1.194.0 (RYU 2026-12-16 "4번 진행하자. 조심해서 확실하게"): code cleanup step 4, no change on screen. app.js: 8 unused functions/consts removed (noteMark, renderBookQuiz, CK, mon, hm, tile, cur, hw); the 10 "const _x=render;render=function(){_x();…}" add-ons now use afterRender/afterBand/afterTop (same order, same bodies); render order written once above them. */
 /* v1.193.5 (RYU 2026-12-16): search-result buttons keep the focus in 찾기 (Korean IME commit moved the page under the click); dock 🔍 on 학습안내 opens 찾기·번역 */
 /* v1.193.4 (RYU 2026-12-16 "패드에서 설정창이 너무 좁게"): pad ⚙ 학습 설정 sheet wider (~580–630px on screen) and drawn at 88% (app.css end) */
