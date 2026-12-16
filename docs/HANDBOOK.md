@@ -280,7 +280,7 @@ merge했는데 새 배포가 없으면, GitHub의 Cloudflare Workers and Pages �
 | 재생 중 | `--play` #b07d12, `--play-soft` | 지금 읽는 문장 색 (글자 색만, 원문만) |
 | 시작 단추 | #F2B200 (글자 #1A1400) | 모든 앱·모든 언어 같은 노랑 |
 | 앱 설치 단추 | 언어 색 | 선택된 탭처럼. 설치되면 ✓ 설치됨 |
-| 어두운 화면 | 배경에 lc 2/3/6%만 | `prefers-color-scheme` + `data-theme`(밝기 선택) |
+| 어두운 화면 | 배경에 lc 2/3/6%만 | `[data-theme="dark"]` 한 가지로만 씀 (v1.186.0: 자동이면 index.html·app.js가 기기 설정을 보고 `data-theme`를 light/dark로 정함. `@media (prefers-color-scheme)` 규칙을 새로 쓰지 말 것) |
 
 ### 모서리·그림자
 

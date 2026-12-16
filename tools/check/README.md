@@ -33,7 +33,7 @@ Playwright가 필요해요 (`require("playwright")`).
 | `--quick` | 빠른 검사: 라오스어, PC 1440 + 폰, 밝게·어둡게 (약 80화면, 7분쯤) | |
 | `--langs lo,th` | 언어 | `lo,th,km,en` |
 | `--devices pc1440,phone` | 기기: `pc1440` `pc1100` `padL`(iPad 가로) `padP`(iPad 세로) `phone`(iPhone) | 다섯 가지 모두 |
-| `--themes light,dark` | 밝게·어둡게 | 둘 다 |
+| `--themes light,dark` | 밝게·어둡게. 기기 설정과 앱 설정을 따로 보려면 `darkapp`(앱만 어둡게) `darkos`(앱 자동, 기기 어둡게) `lightos`(앱 밝게, 기기 어둡게) `lightauto`(앱 자동, 기기 밝게)도 됨 | light,dark |
 | `--only lesson,cards` | 화면 이름 (아래 표). `tab-P8`처럼 탭 하나도 됨 | 모두 |
 | `--jobs 3` | 동시에 여는 화면 수 (CPU 4개 기준 3) | 3 |
 | `--noshots` | 사진은 찍지 않고 스타일만 | |
