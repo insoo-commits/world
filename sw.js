@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.191.0";
+const SHELL="speakworld-shell-v1.191.1";
+/* v1.191.1 (RYU 2026-12-16): search results + 관련 묶음 show the bundle number it has now (bNo), not the old id (날씨 1-09-01 showed 1-11-01) */
 /* v1.191.0 (RYU 2026-12-16 정리 3단계): CSS only — 223 always-losing declarations removed, !important 3,029 → 814 where the winner never depends on it (tools/check probe over 1,024 screens), 0 visible change */
 /* v1.186.0 (RYU 2026-12-16 정리 2단계 "앱 설정 어둡게 쪽으로 맞추기"): one dark path — data-theme always light/dark (자동 = device), OS-only @media dark rules turned into [data-theme="dark"] rules, runtime #v40dark copy removed */
 /* v1.185.0 (RYU 2026-12-16, "글자가 조금 더 컸으면"): sentence reading line (.t2) ×1.12 on every device, ᵑ ʸ marks bigger (span.gm) */
