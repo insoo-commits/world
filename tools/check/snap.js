@@ -22,6 +22,9 @@ const THEMES = String(arg("themes", "light,dark")).split(",");
 const OS = {light: "light", dark: "dark", darkapp: "light", darkos: "dark", lightos: "dark", lightauto: "light"}, APP = {light: "light", dark: "dark", darkapp: "dark", darkos: "auto", lightos: "light", lightauto: "auto"};
 const ONLY = arg("only", null) ? String(arg("only")).split(",") : null;
 const SHOTS = !arg("noshots", false);
+/* --probe 파일.js: 화면마다 이 함수(module.exports = function(){…}, 페이지 안에서 실행)를 돌려 결과를 <id>.probe.json.gz 로 저장 (예: probes/cascade.js). --nocapture: 화면 기록은 안 함 */
+const PROBE = arg("probe", null) ? require(path.resolve(String(arg("probe")))) : null;
+const CAPT = !arg("nocapture", false);
 const JOBS = +arg("jobs", 3); /* 동시에 여는 화면 수 (CPU 4개 기준 3) */
 const URL0 = "http://sw.check/";
 /* 매번 저절로 달라지는 장식: 기록에서 빼고 사진에서는 안 보이게 함.
@@ -56,6 +59,15 @@ const STATES = [
   ["playing", null, async p => { /* 예문 한 줄 재생 중 (소리는 꺼진 브라우저, 재생 표시만 봄) */ const e = await p.$("#view .ex .speak, #view .speak:not(.all)"); if (e){ await e.scrollIntoViewIfNeeded().catch(() => {}); await e.click({timeout: 3000}).catch(() => {}); } await tick(p, 600); }],
   ["settings", null, async p => { await p.keyboard.press("o"); await tick(p, 800); if (!(await p.$("#swsets"))) await clickSel(p, "#dock .dkset"); }],
   ["search", null, async p => { await clickSel(p, "#dock .dksrch"); }],
+  /* 3단계(2026-12-16)에 더함: 열리는 창·눌린 상태도 한 번씩 */
+  ["cardflip", null, async p => { await clickSel(p, "#m-cards"); await clickSel(p, "#view .face"); }],
+  ["quiz-ans", null, async p => { await clickSel(p, "#m-quiz"); await clickSel(p, "#view [data-opt]"); }],
+  ["aisheet", null, async p => { await clickSel(p, "#m-cards"); await clickSel(p, "#view .aiask"); }],
+  ["search-q", null, async p => { await clickSel(p, "#dock .dksrch"); const i = await p.$("#view input[type=search], #view input[type=text], #view input:not([type])"); if (i){ await i.fill("물").catch(() => {}); await p.keyboard.press("Enter"); await tick(p, 1000); } }],
+  ["dockmin", null, async p => { await clickSel(p, "#dock .dkmin"); }],
+  ["guide-pop", null, async p => { await clickSel(p, "#groups .gdtab"); await clickSel(p, "#view .gbl"); }],
+  ["guide-step", null, async p => { await clickSel(p, "#groups .gdtab"); const e = await p.$$("#view .sth"); if (e[1]){ await e[1].click({timeout: 3000}).catch(() => {}); await tick(p, 800); } }],
+  ["langlist", null, async p => { await clickSel(p, "#langbtn"); }],
   ["hover-head", "hover", async p => { await hoverSel(p, "#view .entry-head"); }],
   ["hover-tab", "hover", async p => { await hoverSel(p, "#groups .group:not([aria-pressed=true])"); }],
   ["hover-btn", "hover", async p => { await hoverSel(p, "#controls button, #band button"); }],
@@ -64,6 +76,7 @@ const STATES = [
 /* 앱의 시계(타이머·Date)는 가짜 시계: 실제로 기다린 만큼 가짜 시계도 같은 걸음으로 감 → 타이머 숫자도 매번 같음 */
 async function tick(p, ms){ for (let t = 0; t < ms; t += 200){ const d = Math.min(200, ms - t); await p.waitForTimeout(d); await p.clock.runFor(d); } }
 async function clickSel(p, sel){ const e = await p.$(sel); if (!e) return false; await e.click({timeout: 3000}).catch(() => e.evaluate(x => x.click())); await tick(p, 1000); return true; }
+async function clickText(p, re){ const e = p.locator("button, a, summary").filter({hasText: re}).first(); if (!(await e.count())) return false; await e.click({timeout: 3000}).catch(() => {}); await tick(p, 1000); return true; }
 async function hoverSel(p, sel){ const e = await p.$(sel); if (!e) return false; await e.scrollIntoViewIfNeeded().catch(() => {}); await tick(p, 300); await e.hover({timeout: 3000}).catch(() => {}); await tick(p, 600); return true; }
 
 function seedFor(lc, theme, intro){
@@ -124,6 +137,7 @@ async function openApp(c, seed){
   /* install만 하면 앱 시계가 실제 시간처럼 흘러감 → 바로 멈추고(pauseAt), 그 뒤로는 tick()만큼만 감 */
   await p.clock.install({time: new Date("2026-12-01T09:59:59+09:00")}); await p.clock.pauseAt(new Date("2026-12-01T10:00:00+09:00"));
   await p.addInitScript(INIT, seed);
+  if (PROBE && PROBE.init) await p.addInitScript(PROBE.init);
   await p.goto(URL0, {waitUntil: "load"});
   /* 앱이 다 뜰 때까지(실제 시간은 매번 다름) 기다리되, 앱의 시계는 언제나 정확히 START_MS 만큼만 가게 함 → 오늘 공부 타이머 등이 매번 같음 */
   let used = 0;
@@ -163,9 +177,10 @@ async function openApp(c, seed){
     const c = await newCtx(b, dev, theme); const [p, errs] = await openApp(c, seedFor(lc, theme, name === "intro"));
     try { await act(p); } catch (e) { errs.push("step: " + e.message); }
     await tick(p, 500);
-    const snap = await p.evaluate(CAPTURE, VOLATILE);
+    if (PROBE) fs.writeFileSync(path.join(OUT, id + ".probe.json.gz"), zlib.gzipSync(JSON.stringify(await p.evaluate(PROBE))));
+    const snap = CAPT ? await p.evaluate(CAPTURE, VOLATILE) : {els: []};
     snap.errors = errs;
-    fs.writeFileSync(path.join(OUT, id + ".json.gz"), zlib.gzipSync(JSON.stringify(snap)));
+    if (CAPT) fs.writeFileSync(path.join(OUT, id + ".json.gz"), zlib.gzipSync(JSON.stringify(snap)));
     if (SHOTS){ /* 기록이 끝난 뒤에만: 흔들리는 장식을 안 보이게(자리는 그대로) 하고 찍음. 사진 찍기가 애니메이션을 멈추면 앱이 깜빡임 그림을 새로 만들기도 해서, 요소 표시 대신 규칙으로 가림 */
       await p.addStyleTag({content: VOLATILE.split(",").map(x => x.trim() + "," + x.trim() + " *").join(",") + "{visibility:hidden!important}"});
       await p.screenshot({path: path.join(OUT, id + ".png"), animations: "disabled", caret: "hide"}); }
