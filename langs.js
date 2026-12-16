@@ -15,7 +15,7 @@ var LANGS = [
      English (2026-12-01, RYU let Claude choose): just before Spanish, after the African languages: the shared language of the Philippines, East Africa and South Asia.
      Greek (2026-12-03, RYU asked for it, Claude chose the place): last, after Spanish, as the first language of Europe.
      Chinese (2026-12-16, RYU asked for it, Claude chose the place): last, after Greek. */
-  {code:"lo", store:"lao-", ko:"라오스어", native:"ພາສາລາວ", tile:"ລາວ", greet:"ສະບາຍດີ", b:"749", w:"4,631", mb:"209", c:"#374A9E", s:"#E9EEFC", f:"'Lao Local','Noto Sans Lao Looped','Noto Sans Lao'", ready:1,
+  {code:"lo", store:"lao-", ko:"라오스어", native:"ພາສາລາວ", tile:"ລາວ", greet:"ສະບາຍດີ", b:"749", w:"4,631", mb:"209", c:"#8C5A10", s:"#F6EDE3", f:"'Lao Local','Noto Sans Lao Looped','Noto Sans Lao'", ready:1,
     title:"ຮຽນ ພາສາລາວ", ph:"라오스어, 독음, 뜻으로 검색 (예: ໝາກ, 막, 과일)", hd:"", fl:'"Lao Local","Noto Sans Lao Looped","Phetsarath OT","Saysettha OT","Lao UI",sans-serif'},
   {code:"th", store:"tha-", ko:"태국어", native:"ภาษาไทย", tile:"ไทย", greet:"สวัสดี", b:"434", w:"2,302", mb:"225", c:"#534590", s:"#EEEDF9", f:"'Thai Local','Noto Sans Thai'", ready:1,
     title:"เรียนภาษาไทย", ph:"태국어, 독음, 뜻으로 검색 (예: น้ำ, 남, 물)", hd:"lang/th/", fl:'"Thai Local","Noto Sans Thai Looped","Thonburi","Leelawadee UI","Tahoma",sans-serif'},
