@@ -378,9 +378,6 @@ function notesOf0(lo,w){const hw=(w||"").replace(/…/g,"").trim();const seen=ne
   const wd=t=>t.length*0.62+[...((NRD[t]?" "+NRD[t]:"")+"("+NDICT[t]+")")].reduce((a,c)=>a+(/[\uAC00-\uD7A3]/.test(c)?1:0.55),0)+1.6;
   const cap=(typeof isBig==="function"&&isBig())?140:60;let tot=out.reduce((a,t)=>a+wd(t),0);
   if(tot>cap){const drop=out.filter(t=>t!==LANG.noteAlways).sort((a,b)=>{const f=t=>NSTOP.has(t)?999:(NFREQ[t]||0);return f(b)-f(a)||a.length-b.length});const gone=new Set();for(const t of drop){if(tot<=cap||out.length-gone.size<=3)break;gone.add(t);tot-=wd(t)}return out.filter(t=>!gone.has(t))}return out}
-function noteMark(html,ws){if(!ws.length)return html;const parts=html.split(/(<mark>[\s\S]*?<\/mark>|<[^>]+>)/);const left=new Set(ws);
-  return parts.map(p=>{if(p.startsWith("<"))return p;for(const t of [...left].sort((a,b)=>b.length-a.length)){const e=esc(t);const k=p.indexOf(e);if(k>=0){p=p.slice(0,k)+'<span class="nw">'+e+'<sup>※</sup></span>'+p.slice(k+e.length);left.delete(t);
-    p=p.replace(/(<span class="nw">[\s\S]*?<\/span>)/g,m=>m)}}return p}).join("")}
 
 ;
 const B=DATA.B, PARTS=DATA.P;
@@ -843,9 +840,6 @@ function renderAutoQuiz(){
 /* v1.2.5: one 확인 문제 row; quoted words (‘ ’ " " or ' ') show bold in the app colour with ‘ ’ marks; the stored text is not changed */
 function qfmt(t){let o="",i=0;String(t).replace(/(^|[\s(])(?:‘([^’]+)’|“([^”]+)”|"([^"]+)"|'([^']+)')(?=[가-힣\s?.,)]|$)/g,(m,p,a,b,c,d,off)=>{o+=laoWrap(t.slice(i,off)+p)+"‘<b class=\"qk\">"+laoWrap(a||b||c||d)+"</b>’";i=off+m.length;return m});return o+laoWrap(t.slice(i))}
 function qaRow(k,q,qi){const r=S.reveal[k];return `<div class="qa"><div class="qq"><span class="qn">${qi+1}</span><span class="qt">${qfmt(q[0])}</span></div><div class="qr">${r?`<span class="ans">${laoWrap(q[1])}</span>`:""}<button class="ghost" data-reveal="${k}" aria-expanded="${!!r}">${r?"정답 가리기":"정답 보기"}</button></div></div>`}
-function renderBookQuiz(){
-  return scopeB().map(id=>`<div class="bq qzb">${bhead(id,false)}${B[id].qz.map((q,qi)=>qaRow(id+"-"+qi,q,qi)).join("")}</div>`).join("");
-}
 /* v3.01 RYU: 듣기연습 받아쓰기 = listen to a sentence, then tap its words in order */
 const isLis=()=>scopeB().every(id=>B[id]&&B[id].lis);
 function dictWords(lo){const t=lo.replace(/["“”]/g,"");let ws=[];if(SEG)for(const g of SEG.segment(t)){if(g.isWordLike)ws.push(g.segment);else if(/[.,?!]/.test(g.segment)&&ws.length)ws[ws.length-1]+=g.segment.trim()}else ws=t.split(/\s+/);ws=ws.filter(Boolean);
@@ -936,7 +930,6 @@ function renderReview(ib){const sid=ib.rv,rows=rvRows(sid),c=$("#controls"),lv=(
   c.insertAdjacentHTML("beforeend",`<button type="button" class="rvctl rvfold" data-rvall="1">${RVF.all?"모두 접기 ▴":"모두 펴기 ▾"}</button>`);c.insertAdjacentHTML("beforeend",`<button type="button" class="rvctl" data-rvhide="1" aria-pressed="${!!RVST.hide}"><span class="sw" aria-hidden="true"></span>아는 낱말 숨기기</button>`);
   let list=lv==="전체"?rows:rows.filter(r=>r.lv===lv);if(RVST.hide)list=list.filter(r=>!st(r));
   const SP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path></svg>';
-  const CK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const hl=(t,w)=>esc(t).split(esc(w)).join("<mark>"+esc(w)+"</mark>"),ll=`lang="${LANG.code}"`;
   const row=(r,i)=>`<div class="rr${st(r)?" known":""}${(!!RVF.all!==RVOPEN.has(r.lo))?" open":" shut"}" data-rvw="${esc(r.lo)}"><span class="no">${i+1}</span>
 <span class="wd"><button type="button" class="w" ${ll} data-say="${esc(r.lo)}" data-rd="${esc(r.rd)}" aria-label="${esc(r.lo)} 듣기">${esc(r.lo)}</button><span class="rd">${fmk(r.lo,r.rd)}</span><span class="mm">${esc(r.ko)}</span></span>
@@ -957,6 +950,13 @@ function render(){
   if(P.active&&P.queue[P.i])mark(P.queue[P.i].id);
   snapLater();
 }
+/* v1.192.0 (code cleanup step 4): blocks further down add work after render(), renderBand() and renderTop() with these. Each call wraps
+   the function as it is at that moment, so the added work runs in the order the blocks appear (an earlier render() call runs only what was
+   added before it). Two blocks replace render() on purpose instead: 번역 (XO) and 학습안내 (GO) draw their own page; see those blocks.
+   render() as it ends up: 학습안내 (GO) → [번역 (XO) or base + 기록/내 학습 + 도움말 꾸미기 + 주소(#id) + 독 이전 버튼] → 찾기 칸 맞춤 → 탭 + 내 학습 */
+function afterRender(f){const p=render;render=function(){p();f()}}
+function afterBand(f){const p=renderBand;renderBand=function(){p();f()}}
+function afterTop(f){const p=renderTop;renderTop=function(){p();f()}}
 /* RYU 2026-11-30 (language change was slow): at the start the page under the intro is laid out only after the intro shows (index.html mainwait);
    what measures the page (menu row scroll, notes, tone marks, card words, arrows, sticky bar) then runs again (intro.js mainShow) */
 window.PL_RELAYOUT=function(){try{showSelN=0;showSel($("#groups"),'[aria-pressed="true"]');showSel($("#subs"),'[aria-selected="true"]');if(S.mode==="cards")fitBig();else if(S.mode==="dlg"){fitNotes();placeTones()}}catch(e){}try{dispatchEvent(new Event("resize"))}catch(e){}};
@@ -1485,18 +1485,18 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-mine]");if
   else{S.mode="quiz";S.qkind="rev";S.quiz=null;S.q="";$("#q").value="";save();render();const s=document.getElementById("sheet");if(s)s.scrollIntoView({block:"start"})}},true);
 
 /* ---------- 소분류 진도 막대 ---------- */
-const _renderTop=renderTop;renderTop=function(){_renderTop();
+afterTop(function(){
   document.querySelectorAll("#subs .sub").forEach(b=>{const s=SUBS[b.dataset.sub];if(!s)return;const L=s.b.filter(id=>B[id]&&!B[id].info);if(!L.length)return;const n=L.filter(isSeen).length;if(!n)return;
-    b.insertAdjacentHTML("beforeend",`<i class="sprog${n===L.length?" full":""}" style="--p:${(100*n/L.length).toFixed(0)}%" title="${n} / ${L.length}"></i>`)})};
+    b.insertAdjacentHTML("beforeend",`<i class="sprog${n===L.length?" full":""}" style="--p:${(100*n/L.length).toFixed(0)}%" title="${n} / ${L.length}"></i>`)})});
 
 /* ---------- 폰: 팁을 그림 아래 버튼 안에 접기 ---------- */
 let TIPOPEN=false;
-const _renderBand=renderBand;renderBand=function(){_renderBand();const band=$("#band"),bx=band.querySelector(".box");band.classList.toggle("tipopen",TIPOPEN);
-  if(bx&&!band.querySelector(".tiptog")){const n=bx.children.length;bx.insertAdjacentHTML("beforebegin",`<button class="tiptog" type="button" aria-expanded="${TIPOPEN}">팁 ${n}<i aria-hidden="true">▾</i></button>`)}};
+afterBand(function(){const band=$("#band"),bx=band.querySelector(".box");band.classList.toggle("tipopen",TIPOPEN);
+  if(bx&&!band.querySelector(".tiptog")){const n=bx.children.length;bx.insertAdjacentHTML("beforebegin",`<button class="tiptog" type="button" aria-expanded="${TIPOPEN}">팁 ${n}<i aria-hidden="true">▾</i></button>`)}});
 document.addEventListener("click",e=>{const t=e.target.closest(".tiptog");if(!t)return;e.stopPropagation();TIPOPEN=!TIPOPEN;$("#band").classList.toggle("tipopen",TIPOPEN);t.setAttribute("aria-expanded",String(TIPOPEN))},true);
 
 /* ---------- v1.7.0 RYU 2026-11-30: 묶음 머리 = 단어카드 모양 (제목 띠, 다른 묶음 단추, 주어+동사+목적어 칩, 예시 칩, 그림 높이) ---------- */
-{const _rb=renderBand;renderBand=function(){_rb();const bd=$("#band"),bw=bd.querySelector(".brow"),o=bd.querySelector("#bsel option:checked");
+{afterBand(function(){const bd=$("#band"),bw=bd.querySelector(".brow"),o=bd.querySelector("#bsel option:checked");
   if(bw&&o){const id=o.value;bw.classList.add("bh");bw.insertAdjacentHTML("afterbegin",`<span class="bh-no" aria-hidden="true">${esc(bNo(id,isBig()))}</span><span class="bh-tt" aria-hidden="true"><b>${esc(o.dataset.ko)}</b>${o.dataset.lo?`<span class="lo">${esc(o.dataset.lo)}</span>`:""}</span><span class="bh-pick" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>${innerWidth>600?"다른 묶음":"묶음"}</span><i>▾</i></span>`)}
   /* 'A + B + C' (short Korean parts only) → coloured chips */
   const it=bd.querySelector(".bintro");if(it)it.innerHTML=it.innerHTML.replace(/[‘']([^’'<]{3,40})[’']/,(m,s)=>{const p=s.split(/\s*\+\s*/);if(p.length<2||p.length>4||p.some(x=>!x||x.length>8))return m;return `<span class="sx">${p.map((x,i)=>`<span style="--c:var(--sx${i+1})">${x}</span>`).join("<em>+</em>")}</span>`});
@@ -1509,7 +1509,7 @@ document.addEventListener("click",e=>{const t=e.target.closest(".tiptog");if(!t)
   {const bx=bd.querySelector(".bandtxt .box");if(bx){const L=[...bx.children].map((el,i)=>({el,i,n:el.textContent.replace(/\s+/g," ").trim().length+6*el.querySelectorAll(".ni").length}));const rows=[];
    while(L.length>1){let a=0,b=1,d=1e9;for(let x=0;x<L.length;x++)for(let y=x+1;y<L.length;y++){const k=Math.abs(L[x].n-L[y].n);if(k<d){d=k;a=x;b=y}}rows.push([L[a],L[b]]);L.splice(b,1);L.splice(a,1)}
    rows.forEach(r=>r.forEach(o=>bx.appendChild(o.el)));if(L.length){L[0].el.classList.add("sp2");bx.appendChild(L[0].el)}bx.classList.add("bal")}}
-  const sv=bd.querySelector(".bandpic svg");if(sv)sv.setAttribute("preserveAspectRatio","xMidYMid slice")/* only stretched on PC (CSS ≥900px); elsewhere the picture keeps its own shape */};}
+  const sv=bd.querySelector(".bandpic svg");if(sv)sv.setAttribute("preserveAspectRatio","xMidYMid slice")/* only stretched on PC (CSS ≥900px); elsewhere the picture keeps its own shape */});}
 
 /* ---------- v1.35.0 RYU 2026-12-03 (B안): lesson head + settings = one compact card. Picture shrinks to a thumbnail in the title row
    with the bundle intro under the title; tips in one strip, each cell as wide as its text; settings bar = card footer, key hints off.
@@ -1517,7 +1517,7 @@ document.addEventListener("click",e=>{const t=e.target.closest(".tiptog");if(!t)
 {const LH=document.getElementById("lhead"),CT=document.getElementById("controls");
  const on=()=>{if(LH)LH.classList.toggle("lh",!!CT&&!CT.hidden&&!!document.querySelector("#band .brow.bh"))};
  if(CT)new MutationObserver(on).observe(CT,{attributes:true,attributeFilter:["hidden"]});
- const _rb=renderBand;renderBand=function(){_rb();on();if(!CT||CT.hidden)return;const bd=$("#band"),bh=bd.querySelector(".brow.bh");if(!bh)return;const ph=innerWidth<=600;
+ afterBand(function(){on();if(!CT||CT.hidden)return;const bd=$("#band"),bh=bd.querySelector(".brow.bh");if(!bh)return;const ph=innerWidth<=600;
   const pk=bh.querySelector(".bh-pick");if(pk)pk.innerHTML=`<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>${ph?"묶음":"다른 묶음"}</span><i>▾</i>`;
   const tt=bh.querySelector(".bh-tt"),no=bh.querySelector(".bh-no"),pic=bd.querySelector(".bandpic"),it=bd.querySelector(".bintro"),bx=bd.querySelector(".bandtxt .box"),row=bd.querySelector(".bandrow");
   if(tt){const col=document.createElement("div");col.className="bhcol";tt.before(col);const top=document.createElement("div");top.className="bhtop";col.append(top);if(no)top.append(no);top.append(tt);if(it)(ph?bh:col).append(it)}
@@ -1528,7 +1528,7 @@ document.addEventListener("click",e=>{const t=e.target.closest(".tiptog");if(!t)
   if(ph&&it&&!it.hidden){const t=bd.querySelector(".tiptog");if(t){t.classList.add("tipfl");t.setAttribute("aria-label","알아두면 좋은 점 "+(bx?bx.children.length:""));it.prepend(t)}}
   /* v1.107.5 RYU: phone = Korean title and its local name on one line when both fit (else two lines as before) */
   if(ph&&tt){tt.classList.add("one");const b=tt.querySelector("b"),l=tt.querySelector(".lo");if(!b||!l||l.getBoundingClientRect().top>=b.getBoundingClientRect().bottom-2||tt.scrollWidth>tt.clientWidth+1||l.scrollWidth>l.clientWidth+1||l.getBoundingClientRect().right>tt.getBoundingClientRect().right+1)tt.classList.remove("one")}
-  on()}
+  on()})
  /* v1.54.1 RYU 2026-12-04 ("폰 가로에서 묶음 목록이 엉뚱한 위치"): the head is built for phone (≤600px) or wider screens; turning the phone
     crosses that line, so rebuild the head when it does (it kept the portrait layout and the 묶음 button sat on the title) */
  {let ph0=innerWidth<=600,T0=0;addEventListener("resize",()=>{clearTimeout(T0);T0=setTimeout(()=>{const ph=innerWidth<=600;if(ph===ph0)return;ph0=ph;if(document.querySelector("#band .brow.bh")){document.querySelectorAll(".ddbg,.ddl,.ddtab").forEach(e=>e.remove());renderBand()}},150)})}}
@@ -1621,10 +1621,10 @@ for(const el of [document.querySelector("#app header .brand"),document.querySele
 document.addEventListener("click",e=>{const t=e.target.closest("[data-playbundle]");if(t&&!P.active)ST.log("play",t.dataset.playbundle,t.dataset.chain?"chain":"bundle")},true);
 
 /* ---------- render: 기록, 내 학습, 도움말 쪽 ---------- */
-const _render40=render;render=function(){_render40();if(!S.q.trim()){const b=curBun();track(b);
+afterRender(function(){if(!S.q.trim()){const b=curBun();track(b);
   if(b===HP+"-03-01"){const x=document.getElementById("stbox");if(x)STP.page(x)}
   if(b===HP+"-03-02"){const x=document.getElementById("svpage");if(x)SV.form(x)}}
-  drawMine()};
+  drawMine()});
 /* render(); RYU 2026-11-29 (faster start): the render() after the help-page wrapper below draws this too, so the main page is drawn twice at start, not three times */
 
 /* ===== v1.109.0 RYU 2026-12-08: 도움말 = 지금 화면 (아래 단추 줄 ⌂ 🔍 ⚙ ▶ 묶음 ▶▶ 연속 ⌄, ⚙ 나의 학습 설정, 🔍 찾기 · 번역, 위 검색 칸·맨 아래 화면 설정 없음, H 키 목록).
@@ -1692,10 +1692,10 @@ function helpDeco(art,bid){if(!art||art.dataset.deco)return;art.dataset.deco="1"
     let n=box.nextSibling;while(n&&!(n.nodeType===1&&(/^H[23]$/.test(n.tagName)||n.classList.contains("hbox")))){const x=n.nextSibling;bb.append(n);n=x}});
   const lead=[...art.children].find(e=>e.tagName==="P");if(lead&&!lead.closest(".hbox"))lead.classList.add("hlead");
   art.querySelectorAll(":scope>.hbox").forEach((bx,i)=>{bx.dataset.c=String(i%4);bx.querySelector("h3").insertAdjacentHTML("afterbegin",`<i class="hnum">${i+1}</i>`)})}
-{const _r46=render;render=function(){_r46();const b=curBun();if(!S.q.trim()&&new RegExp("^"+HP+"-0[12]-").test(b))helpDeco(document.querySelector("#view article.info"),b)}}
+{afterRender(function(){const b=curBun();if(!S.q.trim()&&new RegExp("^"+HP+"-0[12]-").test(b))helpDeco(document.querySelector("#view article.info"),b)})}
 render();
 /* v4.48 bundle address: a new bundle on screen adds "#id" to the address (a history step, so ← back returns to the bundle before); the first visit without an address keeps it clean. ← back to that first step reopens the bundle it showed */
-{let HB=curBun();const HB0=HB;const _r48=render;render=function(){_r48();if(S.q.trim())return;const b=curBun();if(b===HB)return;HB=b;try{history.pushState(null,"","#"+LANG.code+"/"+b)}catch(e){location.hash=LANG.code+"/"+b}};
+{let HB=curBun();const HB0=HB;afterRender(function(){if(S.q.trim())return;const b=curBun();if(b===HB)return;HB=b;try{history.pushState(null,"","#"+LANG.code+"/"+b)}catch(e){location.hash=LANG.code+"/"+b}});
 addEventListener("hashchange",()=>{if(S.q.trim()&&Date.now()-(window.SR_TAP||0)<900)return;/* v1.155.2: not right after a tap in the search results */const r=hashBun(),id=r?r[0]:location.hash.length<2?HB0:null;if(!id||(id===curBun()&&!S.q.trim()))return;if(P.active)stopPlay();const s=Object.values(SUBS).find(x=>x.b.includes(id));S.part=s.part;S.sub=s.id;S.bun[s.id]=id;S.q="";$("#q").value="";S.quiz=null;HB=id;save();render();window.scrollTo({top:0})})}
 
 // 당겨서 새로고침 (RYU 2026-11-27): the shared part core/ptr.js
@@ -1776,7 +1776,7 @@ addEventListener("hashchange",()=>{if(S.q.trim()&&Date.now()-(window.SR_TAP||0)<
     q(".dkt").textContent=play?ptx:"";q(".dkmt").textContent=play?ptx:lbl("repSel")+" · "+lbl("rateSel");
     requestAnimationFrame(()=>{const bh=isMin?0:dock.firstChild.getBoundingClientRect().height;H.style.setProperty("--dkh",(isMin?70:bh+8)+"px");H.style.setProperty("--dkp",(isMin?70:bh)+"px")})}
   const seen=()=>{const b=curBun();if(!b||stack[stack.length-1]===b)return;if(stack[stack.length-2]===b)stack.pop();else stack.push(b)};
-  {const _rd=render;render=function(){_rd();try{seen();upd()}catch(e){}}}
+  {afterRender(function(){try{seen();upd()}catch(e){}})}
   const mo=new MutationObserver(()=>upd());const pl=document.getElementById("player");
   if(pl){mo.observe(pl,{attributes:true,attributeFilter:["hidden"],childList:true,subtree:true,characterData:true})}
   mo.observe(document.getElementById("bact"),{childList:true});
@@ -2441,7 +2441,7 @@ var THRD = (function(){
   const place=()=>{if(PH.matches){if(lab.parentNode!==box)box.appendChild(lab)}else if(lab.parentNode!==hd)hd.insertBefore(lab,nx&&nx.parentNode===hd?nx:null)};
   let comp=false,ct=0;const q0=document.getElementById("q");
   const sync=()=>{place();R.classList.toggle("sqon",PH.matches&&(R.classList.contains("xlon")||!!(S.q&&S.q.trim())||comp||document.activeElement===document.getElementById("q")))};
-  {const _r=render;render=function(){_r();try{sync()}catch(e){}}}
+  {afterRender(function(){try{sync()}catch(e){}})}
   try{PH.addEventListener("change",sync)}catch(e){}
   /* v1.107.8 (RYU: Korean typing kicked out of the box): while a Hangul syllable is being composed the phone keyboard can send an input with an
      empty box for a moment (ㄱ → 가 replaces the letter), and going back to 찾기 · 번역 then wiped what was typed. Only go back when the box is
@@ -2697,7 +2697,6 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
     Sends this learner's seconds (linked devices = one learner by the record code, the same merged numbers as the panels) and gets back
     the two neighbours: rank 1 → 1·2·3, last → the two above. Others are animal nicknames; no code or id comes back. Every 5 min while the panels show. */
  const RKK=LK+"rank",RMK=LK+"rkm",RKMS={d:"오늘",w:"최근 7일",a:"전체"};let RK=store.get(RKK,null),RM=store.get(RMK,"w"),rkAt=0,rkBusy=0;const rk0=Date.now();if(!RKMS[RM])RM="w";
- const mon=()=>{const x=new Date();x.setDate(x.getDate()-(x.getDay()+6)%7);return MINE.day(x)};
  /* v1.126.0 (RYU 2026-12-10, 둘 다 최근 7일): the week = the last 7 days up to today, the same days as the right panel bars */
  const last7=()=>{const o=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);o.push(MINE.day(x))}return o};
  const mySec=()=>{const td=day(),DD=Object.assign({},T.d);for(const k in O.d)DD[k]=(DD[k]||0)+O.d[k];const dd={};let w=0;last7().forEach(k=>{if(DD[k]){dd[k]=Math.round(DD[k]);w+=DD[k]}});return {d:DD[td]||0,w,a:T.t+O.t,dd}};
@@ -2775,7 +2774,6 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   const td=d&&d.daily&&d.daily.length?d.daily[d.daily.length-1]:null,tdn=td&&String(td[0]).slice(-5)===day().slice(-5)?td[1]:null;
   const nx=hGoal(hrs),pv=hPrev(hrs),gp=hrs/nx,gd=hDone(hrs).slice(-4),rs=Math.max(60,Math.ceil((nx*3600-TT)/60)*60);
   const DD=Object.assign({},T.d);for(const k in O.d)DD[k]=(DD[k]||0)+O.d[k];const ds=Object.keys(DD).sort().slice(-14),avg=ds.length?ds.reduce((a,k)=>a+DD[k],0)/ds.length:0,eta=avg>60?Math.ceil((nx-hrs)*3600/avg):0;
-  const tile=(k,v,u,x)=>`<div${x?` class="${x}"`:""}><div class="k">${k}</div><div class="n sm">${v}<em>${u}</em></div></div>`;
   /* v1.166.0 (시안 A): study time on a log ring (ticks 1·10·100·1천), then three small rings: days since the record began, the last 7 days (7 parts), bundles */
   const d0=[T.s,DAYS[0]].filter(Boolean).sort()[0]||day(),span=Math.max(1,Math.round((Date.parse(day())-Date.parse(d0))/864e5)+1),nd=Math.min(DAYS.length,span);
   const w7=[6,5,4,3,2,1,0].map(i=>{const x=new Date();x.setDate(x.getDate()-i);return DAYS.includes(MINE.day(x))}),w7n=w7.filter(Boolean).length,st=streak();
@@ -3230,7 +3228,6 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  let GCK=store.get(LK+"guideck",{});const pSeen=b=>!!GCK[b];
  const MODE={listen:"dlg",words:"cards",quiz:"quiz",read:"dlg",story:"dlg",auto:"dlg"};
  function seqOf(R){const q=[];R.S.forEach(s=>{s.b.forEach(b=>q.push(b));if(s.rv)q.push(s.rv)});return q}
- const cur=()=>{const R=GE.plan(O()),q=seqOf(R);return {R,q,nx:q.find(b=>!pSeen(b))||null}};
  function wordsOf(o,R){const inn=R.S.filter(s=>s.in).reduce((a,s)=>a+s.b.length+(s.rv?1:0),0);
   const d={w1:"출발까지 1주",m1:"출발까지 한 달",m3:"출발까지 석 달",here:"현지에서 한 달 동안"}[o.time];
   const lv=["처음이니 글자는 미루고 소리부터 익혀요","아는 말은 빨리 넘기고 모르는 말에 시간을 써요","글자를 읽으니 독음을 끄고 글자로 보는 연습을 섞어요","인사·숫자는 확인만 하고, 생활 장면과 문장 넓히기에 시간을 써요","생활 장면은 확인만 하고 듣기로 귀를 넓혀요"][o.lv];
@@ -3242,7 +3239,6 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  const SETS={listen:[3,0.8],words:[2,1],quiz:[2,1],read:[1,1],story:[1,1],auto:[3,0.9]};
  /* ---- drawing ---- */
  const no=b=>{try{return bNo(b,matchMedia("(min-width:761px)").matches)}catch(e){return b}};
- const hw=b=>{const h=(B[b]&&B[b].h)||"";return esc(h.split(" · ").slice(0,3).join(" · "))};
  const hd=(lo,ko,side)=>`<div class="ghd"><div class="tt row"><span class="mgl" lang="${LANG.code}">${esc(lo)}</span><span class="mgk">${ko}</span></div><span class="mgw" lang="${LANG.code}" aria-hidden="true">${esc(lo)}</span>${side?`<span class="side">${side}</span>`:""}</div>`;
  const GDT={lo:["ເສັ້ນທາງຮຽນ","ມື້ນີ້","ຈຸດສຳຄັນ","ການຕັ້ງຄ່າ"],th:["เส้นทางการเรียน","วันนี้","จุดสำคัญ","การตั้งค่า"],km:["ផ្លូវសិក្សា","ថ្ងៃនេះ","ចំណុចសំខាន់","ការកំណត់"],en:["Study path","Today","Key points","Settings"],es:["Ruta de estudio","Hoy","Puntos clave","Ajustes"],sw:["Njia ya kujifunza","Leo","Mambo muhimu","Mipangilio"],rw:["Inzira yo kwiga","Uyu munsi","Ibyingenzi","Igenamiterere"],id:["Jalur belajar","Hari ini","Poin penting","Pengaturan"],vi:["Lộ trình học","Hôm nay","Điểm chính","Cài đặt"],bn:["শেখার পথ","আজ","মূল কথা","সেটিংস"],ne:["सिकाइको बाटो","आज","मुख्य कुरा","सेटिङ"],mn:["Сурах зам","Өнөөдөр","Гол санаа","Тохиргоо"],el:["Πορεία μελέτης","Σήμερα","Βασικά σημεία","Ρυθμίσεις"],zh:["学习路线","今天","重点","设置"]};
  const lt=k=>(GDT[LANG.code]||GDT.en)[{path:0,today:1,tips:2,set:3}[k]];
@@ -3304,10 +3300,10 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  /* ---- menu tab + sub tabs ---- */
  /* v1.157.3 (RYU "두번째 들어가면 메뉴가 안나오네"): the first screen is drawn before this block runs, so the tab is also put in here at the end and after every render */
  const addTab=()=>{const g=$("#groups");if(g&&!g.querySelector(".gdtab"))g.insertAdjacentHTML("afterbegin",`<button class="group gdtab" type="button" data-gd="1" aria-pressed="${GO}"><i></i>학습안내</button>`)};
- const _rt=renderTop;renderTop=function(){_rt();const g=$("#groups");if(!g)return;addTab();
+ afterTop(function(){const g=$("#groups");if(!g)return;addTab();
   if(GO){g.querySelectorAll(".group").forEach(b=>b.setAttribute("aria-pressed",b.classList.contains("gdtab")?"true":"false"));
    $("#subs").innerHTML=[["01","내 공부 길"],["02","추천 코스"],["03","공부 요령"]].map((x,i)=>`<button class="sub" role="tab" type="button" data-gsub="${i}" aria-selected="${i===GSUB}"><span class="code">${x[0]}</span><span class="name">${x[1]}</span></button>`).join("");
-   const si=$("#sinfo");if(si)si.innerHTML="";$("#app").dataset.g=S.part}};
+   const si=$("#sinfo");if(si)si.innerHTML="";$("#app").dataset.g=S.part}});
  const _sl=snapLater;snapLater=function(){if(!GO)_sl()};
  const _r=render;render=function(){if(!GO){_r();addTab();try{drawMine()}catch(e){}return}try{rvOff()}catch(e){}H.classList.remove("sron");renderTop();showSel($("#groups"),'[aria-pressed="true"]');showSel($("#subs"),'[aria-selected="true"]');$("#controls").hidden=true;view()};
  function open(push,sub){if(P.active)stopPlay();if(H.classList.contains("xlon")&&window.SW_LEAVE)window.SW_LEAVE();S.q="";const q=$("#q");if(q)q.value="";
