@@ -73,7 +73,7 @@ lang/el/                  그리스어 (그리스·키프로스 여행·봉사, 
                           사진은 img/el/(위키미디어 공용, tools/el/src/pics.txt), 도움말 캡처는 img/help/el/. 언어 목록 맨 끝(유럽 첫 언어).
 tools/el/                 그리스어 꾸러미: src/(p5a~g 기초회화 … p1 발음구별, p8.html 그리스, pics.txt, titles-*.txt 제목, comp-*.txt 낱말 나누기, irr-*.json 불규칙 꼴)
                           → node tools/el/build.js → lang/el/data.js. 파일 하나 점검: node tools/el/lint.js tools/el/src/p5a.txt (예문 3개, 소개 2줄 길이, 팁 3개 이하).
-tools/lo/                 라오스어 작업 자료(tools/lo/source), 떼어내기 스크립트(split_v452.py, engine_v452.py)
+tools/lo/                 라오스어 작업 자료(tools/lo/source: 독음 규칙 원본 등), lord.js(라오 글 → 한글 독음), add/(필수 표현 묶음), amgi/ (PhasaLAO는 2026-12-16 이후 SpeakWorld로 넘기는 주소만 남음)
 tools/core/               공용 부품 사본 (kor-app src/core에서 가져옴, 이 앱에서는 따로 고침)
 ```
 
