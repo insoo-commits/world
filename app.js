@@ -798,7 +798,7 @@ function renderBundle(id){
   /* v1.2.0 RYU: 확인 문제 (book questions) at the bottom of 문장연습, answers hidden until tapped */
   /* v1.2.5 RYU 2026-11-30 (확인 문제 통일, same as JeyCampus·PhasaKAO): one card row per question, number dot, 정답 보기 always at the right end, answer in green beside it */
   if((b.qz||[]).length)h+=`<div class="qzb"><div class="qhd">${secT(b.lis?"내용 확인 문제":"확인 문제")}</div>${b.qz.map((q,qi)=>qaRow(id+"-"+qi,q,qi)).join("")}</div>`;
-  {const rl=relOf(id);if(rl.length){const big=isBig();h+=`<div class="box rel"><h4>${secT("관련 묶음")}</h4><ul>${rl.map(x=>{const L=BLAB[x]||[B[x].t,""];return `<li><button class="rjump" data-goto="${x}"><span class="rn">${x}</span> ${esc(L[0])}${L[1]?` <span class="lo rlo">(${esc(L[1])})</span>`:""}</button></li>`}).join("")}</ul></div>`}}
+  {const rl=relOf(id);if(rl.length){const big=isBig();h+=`<div class="box rel"><h4>${secT("관련 묶음")}</h4><ul>${rl.map(x=>{const L=BLAB[x]||[B[x].t,""];return `<li><button class="rjump" data-goto="${x}"><span class="rn">${esc(bNo(x,true))}</span> ${esc(L[0])}${L[1]?` <span class="lo rlo">(${esc(L[1])})</span>`:""}</button></li>`}).join("")}</ul></div>`}}
   /* v2.38 RYU: next-bundle button at the bottom (like the Korean app) */
   h+=nextRow(id);
   return h+`</section>`;
@@ -883,14 +883,14 @@ function renderSearch(){
   hits.slice(0,100).forEach(([id,w])=>put(id,"w",{t:w[0],rd:w[2],ko:w[3]}));sh.forEach(([id,lo,rd,ko])=>{if(subOf(id))put(id,"s",{t:lo,rd:rd||"",ko:ko||""})});
   const gs=[...by.values()],big=gs.filter(g=>g.w.length+g.s.length>2).sort((x,y)=>(y.w.length+y.s.length)-(x.w.length+x.s.length)),etc=gs.filter(g=>g.w.length+g.s.length<=2);
   const ttl=id=>(BLAB[id]||[])[0]||(B[id]&&B[id].t)||"",ll=`lang="${LANG.code}"`;
-  const pill=id=>`<span class="srp"><span class="srn">${id}</span><span class="srt">${esc(ttl(id))}</span></span>`;
+  /* v1.191.1 RYU 2026-12-16: show the number the bundle has now (bNo, after the v1.98.0 regroup), not its fixed id — 날씨 is 1-09-01, not 1-11-01 */const pill=id=>`<span class="srp"><span class="srn">${esc(bNo(id,true))}</span><span class="srt">${esc(ttl(id))}</span></span>`;
   const row=(id,x,sent,p)=>`<button type="button" class="srr${sent?" sent":""}" data-g="${subOf(id).part}" data-goto="${id}"><span class="srw"><span class="l" ${ll}>${esc(x.t)}</span><span class="sm"><span class="rd">${esc(x.rd)}</span>${x.ko?` · <span class="ko">${esc(x.ko)}</span>`:""}</span></span>${p?pill(id):""}</button>`;
   const SM=5;
   let h=`<p class="srsum"><b>“${esc(S.q.trim())}”</b> 찾은 결과 · 단어 ${hits.length}개 · 문장 ${sh.length>=100?"100개 이상":sh.length+"개"}<span> · 누르면 그 묶음으로 가요</span></p>`;
   for(const g of big){const sb=subOf(g.id),t=ttl(g.id);
     h+=`<div class="sxc srcard srg"><button type="button" class="sxh srgh" data-g="${sb.part}" data-goto="${g.id}">${pill(g.id)}${t&&t!==sb.name?`<span class="srsub">${esc(sb.name)}</span>`:""}<span class="srcnt">단어 ${g.w.length} · 문장 ${g.s.length}</span><span class="srgo">이 묶음으로 ›</span></button><div class="srl">${g.w.map(x=>row(g.id,x)).join("")}${g.s.slice(0,SM).map(x=>row(g.id,x,1)).join("")}${g.s.length>SM?`<button type="button" class="srmore" data-g="${sb.part}" data-goto="${g.id}">문장 ${g.s.length-SM}개 더 · 이 묶음에서 보기 ›</button>`:""}</div></div>`}
   if(etc.length){const ET={lo:"ອື່ນໆ",th:"อื่นๆ",km:"ផ្សេងៗ",en:"Others",es:"Otros",sw:"Mengineyo",rw:"Ibindi",id:"Lainnya",vi:"Khác",bn:"অন্যান্য",ne:"अन्य",mn:"Бусад",el:"Άλλα",zh:"其他"}[LANG.code]||"";
-    const rs=etc.sort((x,y)=>x.id.localeCompare(y.id,undefined,{numeric:true})).flatMap(g=>[...g.w.map(x=>row(g.id,x,0,1)),...g.s.map(x=>row(g.id,x,1,1))]);
+    const rs=etc.sort((x,y)=>bNo(x.id,true).localeCompare(bNo(y.id,true),undefined,{numeric:true})).flatMap(g=>[...g.w.map(x=>row(g.id,x,0,1)),...g.s.map(x=>row(g.id,x,1,1))]);
     h+=`<div class="sxc srcard sretc"><div class="sxh">${ET?`<span class="mgl" ${ll}>${ET}</span>`:""}<span class="mgk">기타</span><span class="srcnt">${etc.length}묶음 · ${rs.length}개</span>${ET?`<span class="mgw" aria-hidden="true">${ET}</span>`:""}</div><div class="srl">${rs.slice(0,10).join("")}${rs.length>10?`<div class="srx" hidden>${rs.slice(10).join("")}</div><button type="button" class="srmore srall">${rs.length-10}개 더 보기 ▾</button>`:""}</div></div>`}
   $("#view").innerHTML=`<section class="srw0">${h}</section>`;
 }
