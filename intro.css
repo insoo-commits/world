@@ -129,7 +129,7 @@ html.introon,html.introon body{overflow:hidden}
 #intro .dl .go{border:0;white-space:nowrap}
 #intro .dl .go.y{background:#F2B200;color:#1A1400}
 #intro .qrbox{background:#fff;border-radius:16px;padding:12px;display:inline-grid;place-items:center}
-#intro .qrbox canvas,#intro .qrbox img{display:block;width:132px!important;height:132px!important}
+#intro .qrbox canvas,#intro .qrbox img{display:block;width:132px;height:132px}
 #intro .addr{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:6px 6px 6px 12px;font-family:var(--display)}
 #intro .addr button{margin-left:auto}
 #intro .foot{color:var(--mm);line-height:1.6}
@@ -389,7 +389,7 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro .addr button{white-space:nowrap}
 /* #5 chosen = the language colour with white text, as on the main page */
 #intro .seg button.on,#intro .seg button[aria-pressed="true"]{background:var(--blue)!important;color:#fff!important;border:0!important;box-shadow:none}
-#intro.m.dk .seg button.on,#intro.m.dk .seg button[aria-pressed="true"]{background:var(--blue2)!important;color:#17110B!important}   /* the app's own .seg [aria-pressed] rule (!important) leaked in */
+#intro.m.dk .seg button.on,#intro.m.dk .seg button[aria-pressed="true"]{background:var(--blue2)!important;color:#17110B}   /* the app's own .seg [aria-pressed] rule (!important) leaked in */
 #intro .lrow.on,#intro.m.dk .lrow.on{background:var(--c);border-color:var(--c);color:#fff}
 #intro .lrow.on .lnat{color:#fff}#intro .lrow.on small{color:rgba(255,255,255,.86)}
 #intro .lrow.on .lcc{background:#fff;color:var(--c)}
@@ -442,7 +442,7 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro.T .hblk .hstep img,#intro.D:not(.w) .hblk .hstep img{grid-row:span 2;width:52px}
 #intro.T .hblk .hstep .k,#intro.D:not(.w) .hblk .hstep .k{left:auto;right:8px;top:8px}
 #intro.T .hblk .hstep+.hstep::before,#intro.D:not(.w) .hblk .hstep+.hstep::before{left:-7px;top:50%;transform:translateY(-50%) rotate(45deg)}
-#intro.D:not(.w) .band{grid-template-columns:minmax(0,1fr)!important}
+#intro.D:not(.w) .band{grid-template-columns:minmax(0,1fr)}
 /* v1.13.1 RYU 2026-11-30: PC hero lines up. Left: badge, title, then subtitle…buttons, language card, start buttons.
    Right: the pass card runs from the subtitle line to the bottom of the start buttons, so both columns share a top and a bottom edge.
    The language card takes any spare height (row 1fr); its list gets tighter rows from 15 languages and scrolls past its cap. */
@@ -552,7 +552,7 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro.T .tband{margin:0 -36px 22px;padding:12px 36px}
 #intro.P .tband{margin:0 -18px 16px}
 #intro .tband .brand,#intro .tband .brand *{text-shadow:none!important}
-#intro .tband .lpill{background:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+#intro .tband .lpill{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 #intro.P .hero .tband .top,#intro.T .hero .tband .top{margin-bottom:0}
 #intro.D .tband .nav{display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:center}
 #intro.D .tband .nav .nm{display:flex;align-items:center}
@@ -588,10 +588,10 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro.D .tband .nav .btn svg{width:15px;height:15px}
 /* RYU 2026-12-03 ("PC버전의 공부 시작하기 버튼을 폰의 알약 형태로"): PC/iPad start buttons = the phone's pill: round ends, dark play dot
    on the left, yellow kept. Band one 30px high (dot 22px), the one under the language card 48px (dot 34px). */
-#intro:not(.P) .btn.pill{border-radius:999px!important;display:inline-flex;align-items:center;gap:10px;white-space:nowrap;padding:0 22px 0 6px;min-height:48px}
+#intro:not(.P) .btn.pill{border-radius:999px;display:inline-flex;align-items:center;gap:10px;white-space:nowrap;padding:0 22px 0 6px;min-height:48px}
 #intro:not(.P) .btn.pill .bp{width:34px;height:34px;border-radius:50%;background:#1A1400;color:#F2B200;display:grid;place-items:center;padding-left:2px;box-sizing:border-box;flex:none}
 #intro:not(.P) .btn.pill .bp svg{width:13px;height:13px}
-#intro.D .tband .nav .btn.pill{min-height:0;border-radius:999px!important}
+#intro.D .tband .nav .btn.pill{min-height:0;border-radius:999px}
 #intro .hero .cta .btn,#intro .ctarow .btn{border-radius:999px!important}
 /* RYU 2026-12-03 ("pc 세로화면에서 상단에 내용이 너무 없으니까 시작하기 버튼이라도"): iPad / portrait PC band = logo | language + start pill (30px). */
 #intro.T .tband .top .nr{display:flex;align-items:center;gap:10px}
@@ -606,18 +606,18 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 /* v1.50.0 band A (RYU 2026-12-03): band joins the photo — frosted glass in the language's deep colour, white text, no lines */
 #intro .tband{box-shadow:none!important}
 #intro .tband::before{display:none}
-#intro .tband .brand,#intro .tband .brand *{color:#fff!important}
+#intro .tband .brand,#intro .tband .brand *{color:#fff}
 #intro .tband .brand span{opacity:.78}
 #intro .tband .lpill{color:#fff;border-color:rgba(255,255,255,.45)}
-#intro.D .tband .nav .nm a{color:#fff!important;border-left-color:rgba(255,255,255,.22)!important}
+#intro.D .tband .nav .nm a{color:#fff;border-left-color:rgba(255,255,255,.22)!important}
 /* A: frosted glass in the language's deep colour; the photo runs on behind it */
-#intro .tband{background:color-mix(in srgb,var(--deep) 55%,transparent)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid rgba(255,255,255,.14)}
+#intro .tband{background:color-mix(in srgb,var(--deep) 55%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid rgba(255,255,255,.14)}
 /* v1.50.0 G2 (RYU 2026-12-03): greeting pill removed; the title starts the hero copy */
 #intro .hero .copy>h1:first-child{margin-top:0}
 
 /* v1.50.1 O (RYU 2026-12-03): on phones the first card rises onto the photo's bottom, like PC / portrait */
-#intro.P .hero{padding-bottom:52px!important}
-#intro.P .hero+.sec{margin-top:-40px!important;position:relative;z-index:2}
+#intro.P .hero{padding-bottom:52px}
+#intro.P .hero+.sec{margin-top:-40px;position:relative;z-index:2}
 /* v1.50.2 (RYU 2026-12-03): 설치 방법 (secondary) button shows its edge on the pale page */
 #intro .btn.sec{border:1.5px solid color-mix(in srgb,var(--blue) 42%,transparent)!important}
 /* v1.50.2 RYU 2026-12-03 ("pc 화면은 크니까, 로고와 폰트를 20%만 키우자"): PC band 20% larger — logo 36px, name 19px, menus, language and start 36px */
@@ -642,13 +642,13 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 /* v1.61.0 RYU 2026-12-04 ("인트로 화면도 마찬가지"): mouse-over feedback on every clickable item, mouse only.
    Light tint + coloured edge for light buttons and rows, a soft ring for the filled ones; chosen items unchanged. */
 @media (hover:hover) and (pointer:fine){
-#intro :is(.lrow,.mt,.seg button,.opts button,.fz button,.rate button,.cnt button):not(.on):not([aria-checked="true"]):not([aria-pressed="true"]):not(:disabled):hover{background-color:color-mix(in srgb,var(--blue) 10%,var(--ms,#fff))!important;border-color:color-mix(in srgb,var(--blue) 50%,transparent)!important;transition:background-color .12s,border-color .12s}
+#intro :is(.lrow,.mt,.seg button,.opts button,.fz button,.rate button,.cnt button):not(.on):not([aria-checked="true"]):not([aria-pressed="true"]):not(:disabled):hover{background-color:color-mix(in srgb,var(--blue) 10%,var(--ms,#fff));border-color:color-mix(in srgb,var(--blue) 50%,transparent);transition:background-color .12s,border-color .12s}
 #intro .mt:not(.on):hover{box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 40%,transparent)!important}
 #intro :is(.lpill,.langpill,.vbtn):hover{background-color:rgba(255,255,255,.3)!important;border-color:#fff!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 40%,rgba(255,255,255,.7))!important}
 /* RYU 2026-12-04 ("설치 방법 마우스 올림 안 됨"): the how-to button sits on a light box in some apps and on a dark photo in others, so its hover follows its own text colour */
 #intro .btn.ghost:hover{background-color:color-mix(in srgb,currentColor 18%,transparent)!important;border-color:currentColor!important;box-shadow:0 0 0 2px color-mix(in srgb,currentColor 30%,transparent)!important}
 /* v1.63.1 RYU 2026-12-04: the device tabs (Chrome · Edge / Mac Safari, iPad / Android) and 복사 too; tabs sit on a light or a dark box, so the ring follows the text colour */
-#intro .otabs button:not(.on):hover{background-color:color-mix(in srgb,currentColor 14%,transparent)!important;border-color:currentColor!important}
+#intro .otabs button:not(.on):hover{background-color:color-mix(in srgb,currentColor 14%,transparent);border-color:currentColor}
 #intro :is(.seg,.opts,.fz,.rate,.cnt,.sw) button.on:hover,#intro .lrow.on:hover,#intro button.sw.on:hover{outline:2px solid color-mix(in srgb,var(--blue) 45%,transparent);outline-offset:2px}
 #intro .otabs button.on:hover{box-shadow:0 0 0 2px color-mix(in srgb,currentColor 35%,transparent)}
 #intro .addr button:hover{outline:3px solid color-mix(in srgb,var(--blue) 35%,rgba(255,255,255,.5));outline-offset:1px}
@@ -670,7 +670,7 @@ html #intro.m.D:not(.w) .hero.cut{background:var(--mb)}
 #intro.D:not(.w) .hgrid>.copy>.cta>.btn:not(.ghost){flex:999 1 auto}
 
 /* v1.67.0 RYU 2026-12-04 (5): numbers and small labels in Plex with tabular figures; Space Grotesk only for the brand and big titles */
-#intro .stats b,#intro .lcc,#intro .pid,#intro .seg button,#intro .ticks span,#intro .rate output,#intro .hstep .k,#intro .otabs button,#intro .addr .au{font-family:var(--ko)!important;font-variant-numeric:tabular-nums}
+#intro .stats b,#intro .lcc,#intro .pid,#intro .seg button,#intro .ticks span,#intro .rate output,#intro .hstep .k,#intro .otabs button,#intro .addr .au{font-family:var(--ko);font-variant-numeric:tabular-nums}
 /* v1.67.0 RYU 2026-12-04 (4): dark intro on a neutral black too (was brown); the language colour stays in the photo, buttons and accents */
 #intro.m.dk:not(.w){--mb:#131314;--ms:#1B1C1E;--ml:#2E2F32;--tint:#222326;--on:#131314}
 html.lc #intro.m.dk:not(.w){--ml:color-mix(in srgb,var(--lc) 10%,#2E2F32);--tint:color-mix(in srgb,var(--lc) 8%,#1E1F21)}
@@ -709,12 +709,12 @@ html.lc #intro.m.dk:not(.w){--ml:color-mix(in srgb,var(--lc) 10%,#2E2F32);--tint
 #intro .sh h2 .kosub,#intro.T .kosub,#intro.D .kosub,#intro .kosub{font-size:var(--f-ui)}
 #intro .sh p,#intro .langs .sh p{font-size:var(--f-sm)}
 #intro .sh .n{font-size:var(--f-cap)}
-#intro .inst h3{font-size:var(--f-body)!important}   /* !important: intro.js writes em sizes inline on these few */
+#intro .inst h3{font-size:var(--f-body)}   /* !important: intro.js writes em sizes inline on these few */
 #intro .inst h2,#intro .wrap>div>h2,#intro.D .band>div>h2{font-size:var(--f-ttl)!important}
 #intro.D.w .band>div>p{font-size:var(--f-sm)!important}
 /* language list */
 #intro .lnat,#intro.m.P .lnat{font-size:var(--f-ui)}   /* .m.P: index.html has its own #intro.P .lnat after this file */
-#intro .lrow small,#intro.P .lrow small{font-size:var(--f-sm)}
+
 #intro.m.P .lrow[data-lang="id"] .lnat{font-size:var(--f-sm)}
 #intro .lrow .lcc,#intro .lcc{font-size:var(--f-cap)}
 #intro .lcnt,#intro.D .lcnt,#intro.T .lcnt,#intro .lsoon,#intro.P .lsoon{font-size:var(--f-cap)}
@@ -736,7 +736,7 @@ html.lc #intro.m.dk:not(.w){--ml:color-mix(in srgb,var(--lc) 10%,#2E2F32);--tint
 #intro .hstep .k,#intro .mt .g,#intro .mgl,#intro .ytv .ytlen{font-size:var(--f-cap)}
 /* install box */
 #intro .detect,#intro .otabs button,#intro .dl .tx small,#intro .dlmsg,#intro .inst .qrbox+p{font-size:var(--f-sm)}
-#intro .inst p{font-size:var(--f-ui)!important}
+#intro .inst p{font-size:var(--f-ui)}
 #intro .inst .qrbox+p{font-size:var(--f-sm)!important}
 #intro .steps li,#intro .dl .tx b,#intro .addr,#intro .addr .au{font-size:var(--f-ui)}
 #intro .dl .go,#intro .addr button{font-size:var(--f-ui)}
@@ -815,16 +815,16 @@ html.tab #intro .pass{--f-cap:calc(15px * var(--fz,1));--f-sm:calc(17px * var(--
 html body #intro.P#intro.P .hero h1{font-size:31px!important}
 /* v1.97.0 (RYU 2026-12-07): every language's title = "<learn> <language>" (like ຮຽນ ພາສາລາວ / KAO 한국어 배우기), phone title = KAO size 35px on ONE line; titleFit() in intro.js shrinks only a title that would not fit (e.g. Belajar Bahasa Indonesia) */
 html body #intro.P#intro.P .hero h1:not(.wt){font-size:35px!important;white-space:nowrap}
-html body #intro.P#intro.P .hero .losub{font-size:17.5px!important}
-html body #intro.P#intro.P .hero .lead{font-size:15.5px!important;line-height:1.6!important}
-html body #intro.P#intro.P h2+p,html body #intro.P#intro.P .passfoot{font-size:15px!important;font-weight:500!important}
-html body #intro.P#intro.P .lnm small,html body #intro.P#intro.P .hstep small,html body #intro.P#intro.P .menus small{font-size:15px!important;font-weight:500!important}
-html body #intro.P#intro.P .inst p,html body #intro.P#intro.P .inst li span{font-size:15.5px!important}
+html body #intro.P#intro.P .hero .losub{font-size:17.5px}
+html body #intro.P#intro.P .hero .lead{font-size:15.5px!important;line-height:1.6}
+html body #intro.P#intro.P h2+p,html body #intro.P#intro.P .passfoot{font-size:15px;font-weight:500}
+html body #intro.P#intro.P .lnm small,html body #intro.P#intro.P .hstep small,html body #intro.P#intro.P .menus small{font-size:15px;font-weight:500}
+html body #intro.P#intro.P .inst p,html body #intro.P#intro.P .inst li span{font-size:15.5px}
 
 /* v1.74.0 (RYU 2026-12-04): intro top band fixed at the top while the intro scrolls (JS in intro.js: .pin, moved into an empty div.hero.tbhost before the hero, spacer .tbsp in its place) */
-#intro .hero.tbhost{display:block!important;position:static!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:visible!important;isolation:auto!important;background:none!important;box-shadow:none!important;filter:none!important}
-#intro .hero.tbhost::before,#intro .hero.tbhost::after{display:none!important}
-#intro .hero.tbhost>.tband.pin{position:fixed!important;top:0!important;left:0!important;right:var(--isb,0px)!important;width:auto!important;margin:0!important;z-index:60!important}
+#intro .hero.tbhost{display:block;position:static;height:0;min-height:0;margin:0;padding:0!important;border:0;overflow:visible;isolation:auto;background:none!important;box-shadow:none!important;filter:none!important}
+#intro .hero.tbhost::before,#intro .hero.tbhost::after{display:none}
+#intro .hero.tbhost>.tband.pin{position:fixed;top:0;left:0;right:var(--isb,0px);width:auto;margin:0;z-index:60}
 #intro .hero.tbhost>.tband.pin.sc{background:color-mix(in srgb,var(--deep) 90%,transparent)!important;box-shadow:0 2px 12px rgba(0,0,0,.18)}   /* over the page below the photo: nearly solid, so the text under it does not show through */
 #intro .hero .tbsp{flex:none}
 #intro.P .hero .tbsp+.copy{margin-top:4px}
@@ -835,11 +835,11 @@ html body #intro.P#intro.P .inst p,html body #intro.P#intro.P .inst li span{font
 #intro .dock{position:fixed;left:0;right:var(--isb,0px);bottom:0;z-index:70;pointer-events:none;display:flex;justify-content:center;padding:0 12px calc(14px + env(safe-area-inset-bottom,0px))}
 #intro .dock .dk-in{pointer-events:auto;display:flex;align-items:center;gap:6px;max-width:100%;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--sheet,#fff) 88%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 10px 30px rgba(0,0,0,.18),0 0 0 1px color-mix(in srgb,currentColor 10%,transparent)}
 #intro.dk .dock .dk-in{background:rgba(24,28,26,.86);box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.12)}
-#intro .dock .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;height:44px;min-height:0;width:auto;margin:0;border-radius:999px!important;font-weight:700;font-size:15px;line-height:1;box-shadow:none!important;text-shadow:none}
-#intro .dock .dhow{background:transparent!important;color:var(--blue);border:0!important;padding:0 14px}
+#intro .dock .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;height:44px;min-height:0;width:auto;margin:0;border-radius:999px;font-weight:700;font-size:15px;line-height:1;box-shadow:none!important;text-shadow:none}
+#intro .dock .dhow{background:transparent;color:var(--blue);border:0;padding:0 14px}
 #intro.dk .dock .dhow{color:#fff}
 #intro .dock .dhow svg{width:17px;height:17px;flex:none}
-#intro .dock .dgo{background:#F2B200!important;color:#1A1400!important;border:0!important;padding:0 20px 0 6px}
+#intro .dock .dgo{background:#F2B200;color:#1A1400;border:0;padding:0 20px 0 6px}
 #intro .dock .dgo .bp{width:32px;height:32px;border-radius:50%;background:#1A1400;color:#F2B200;display:grid;place-items:center;padding-left:2px;box-sizing:border-box;flex:none}
 #intro .dock .dgo .bp svg{width:12px;height:12px}
 #intro.P .dock .btn{font-size:14.5px}
@@ -850,29 +850,29 @@ html body #intro.P#intro.P .inst p,html body #intro.P#intro.P .inst li span{font
 
 /* v1.83.0 (RYU 2026-12-05): hero text not all one white — title white, the one-line sub warm yellow, the lead soft white,
    the numbers grouped in one glass box (two groups only: words, numbers) */
-#intro .hero .losub{color:#FFD45C!important;font-weight:700}
+#intro .hero .losub{color:#FFD45C;font-weight:700}
 #intro .hero .lead{opacity:1;color:rgba(255,255,255,.86)}
-#intro .hero .stats{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);border-radius:14px;padding:12px 16px!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-sizing:border-box;width:max-content!important;max-width:100%!important;gap:0}
-#intro .hero .stats>div{padding:0 18px!important}
-#intro .hero .stats>div:first-child{padding-left:0!important}
-#intro .hero .stats>div:last-child,#intro .hero .stats>div:has(+[hidden]){padding-right:0!important}
+#intro .hero .stats{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);border-radius:14px;padding:12px 16px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-sizing:border-box;width:max-content;max-width:100%!important;gap:0}
+#intro .hero .stats>div{padding:0 18px}
+#intro .hero .stats>div:first-child{padding-left:0}
+#intro .hero .stats>div:last-child,#intro .hero .stats>div:has(+[hidden]){padding-right:0}
 #intro .hero .stats span{color:rgba(255,255,255,.68)}
 #intro .hero .stats b{color:#fff}
-#intro .wrapin>.frow:has(~.dock){padding-bottom:0!important}   /* v1.83.1 RYU 2026-12-05: the page ends just under the footer, clear of the capsule (no extra empty room) */
+#intro .wrapin>.frow:has(~.dock){padding-bottom:0}   /* v1.83.1 RYU 2026-12-05: the page ends just under the footer, clear of the capsule (no extra empty room) */
 
 /* v1.84.7 (RYU 2026-12-05): on iPhone the 4-number glass box (with 학습자) was wider than the phone, and because the hero copy is a grid
    its one column grew with it — title, lead and box ran past the right edge. The column now stays inside the hero padding (same side room as
    the language card below), and on phones the box fills that width with the numbers sharing it instead of growing past it */
 #intro .hero .copy{grid-template-columns:minmax(0,1fr)}
 #intro .hero .copy>*{min-width:0}
-#intro.P .hero .stats{width:100%!important}
+#intro.P .hero .stats{width:100%}
 #intro.P .hero .stats>div{flex:1 1 auto;}
-#intro.P .hero .stats{padding:12px 14px!important}
-#intro.P .hero .stats>div{padding:0 7px!important}
-#intro.P .hero .stats>div:first-child{padding-left:0!important}
-#intro.P .hero .stats>div:last-child,#intro.P .hero .stats>div:has(+[hidden]){padding-right:0!important}
-#intro.P .hero .stats b{white-space:nowrap;font-size:min(23.5px,5.9vw)!important}
-#intro.P .hero .stats span{display:block;line-height:1.25;margin-top:3px;font-size:min(14.5px,3.45vw)!important}   /* narrow phones (320–360px): numbers and labels step down with the screen so four still fit */
+#intro.P .hero .stats{padding:12px 14px}
+#intro.P .hero .stats>div{padding:0 7px}
+#intro.P .hero .stats>div:first-child{padding-left:0}
+#intro.P .hero .stats>div:last-child,#intro.P .hero .stats>div:has(+[hidden]){padding-right:0}
+#intro.P .hero .stats b{white-space:nowrap;font-size:min(23.5px,5.9vw)}
+#intro.P .hero .stats span{display:block;line-height:1.25;margin-top:3px;font-size:min(14.5px,3.45vw)}   /* narrow phones (320–360px): numbers and labels step down with the screen so four still fit */
 @media (max-width:340px){#intro.P .hero .stats{padding:12px 10px!important}#intro.P .hero .stats>div{padding:0 5px!important}#intro.P .hero .stats>div:first-child{padding-left:0!important}#intro.P .hero .stats>div:last-child,#intro.P .hero .stats>div:has(+[hidden]){padding-right:0!important}}
 /* v1.85.0 RYU 2026-12-05: 학습 설정 — the options on the right (1회…∞, 자동/밝게/어둡게, A−…A++, scale numbers, ×1.0 / 65%) read bigger than
    the labels on the left (반복, 배속…). Options go one step down the type scale and lose the bold, so the labels read as the heading;
@@ -895,8 +895,8 @@ html body #intro.P#intro.P .inst p,html body #intro.P#intro.P .inst li span{font
 #intro:not(.w) .langs>.sh{display:flex;align-items:center;gap:12px;margin:-18px -18px 6px;padding:14px 18px;background:var(--tint);color:var(--mi);border-radius:14px 14px 0 0;box-shadow:inset 0 -1px 0 var(--ml)}
 #intro.D:not(.w) .langs>.sh{margin:-14px -16px 2px;padding:14px 16px}
 #intro.P:not(.w) .langs>.sh{padding-top:10px;padding-bottom:10px}
-#intro:not(.w) .langs>.sh h2::before{display:none!important}
-#intro:not(.w) .langs>.sh h2{margin:0;font-size:var(--f-body);font-weight:600;line-height:1.35}
+#intro:not(.w) .langs>.sh h2::before{display:none}
+#intro:not(.w) .langs>.sh h2{margin:0;font-weight:600;line-height:1.35}
 #intro:not(.w) .langs>.sh p{margin:0;line-height:1.35;color:var(--mm)}
 #intro:not(.w) .langs>.sh .lph{width:50px;height:56px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--ms);border:1px solid var(--ml);color:var(--blue)}
 #intro:not(.w) .langs>.sh .lph svg{width:28px;height:28px}
@@ -928,32 +928,32 @@ html body #intro.P#intro.P .inst p,html body #intro.P#intro.P .inst li span{font
 /* iPad: the language card uses the same unscaled steps as the settings card beside it (so both titles and rows match) */
 html.tab #intro .langs{--f-cap:calc(15px * var(--fz,1));--f-sm:calc(17px * var(--fz,1));--f-ui:calc(18px * var(--fz,1));--f-body:calc(20.5px * var(--fz,1))}
 /* phone (RYU "내용부분도 살짝 줄이는 것이 폰에서 자연스러운 크기"): native name 16, Korean name + learners 14, both card small lines 15 */
-html body #intro.P#intro.P .lrow .lnat{font-size:calc(16px * var(--fz,1))!important}
-html body #intro.P#intro.P .lrow .lnm small{font-size:calc(14px * var(--fz,1))!important;font-weight:500!important}
-html body #intro.P#intro.P .passhead .pn small,html body #intro.P#intro.P .langs>.sh p{font-size:calc(15px * var(--fz,1))!important}
+html body #intro.P#intro.P .lrow .lnat{font-size:calc(16px * var(--fz,1))}
+html body #intro.P#intro.P .lrow .lnm small{font-size:calc(14px * var(--fz,1));font-weight:500}
+html body #intro.P#intro.P .passhead .pn small,html body #intro.P#intro.P .langs>.sh p{font-size:calc(15px * var(--fz,1))}
 /* v1.85.1 RYU 2026-12-05 "제목·내용·세부 설명 글자표 체계": one size table for both intro cards (language + settings), all apps:
      card title | item (native name, 반복/배속…, value) | card small line + options (one step below the item) | detail (Korean name·learners, 몇 번 들을지…, scale numbers)
    phone 19.5 | 16 | 15 | 14     iPad 20.5 | 17 | 16 | 15     PC 20.5 | 18.5 | 17 | 15   (× the learner's text size) */
 #intro{--c-t:calc(19.5px * var(--fz,1));--c-i:calc(16px * var(--fz,1));--c-s:calc(15px * var(--fz,1));--c-d:calc(14px * var(--fz,1))}
 html.tab #intro{--c-t:calc(20.5px * var(--fz,1));--c-i:calc(17px * var(--fz,1));--c-s:calc(16px * var(--fz,1));--c-d:calc(15px * var(--fz,1))}
 @media (hover:hover) and (pointer:fine) and (min-width:900px){#intro{--c-t:calc(20.5px * var(--fz,1) / var(--izn));--c-i:calc(18.5px * var(--fz,1) / var(--izn));--c-s:calc(17px * var(--fz,1) / var(--izn));--c-d:calc(15px * var(--fz,1) / var(--izn))}}
-html body #intro#intro:not(.w) :is(.passhead .pn,.langs>.sh h2){font-size:var(--c-t)!important}
-html body #intro#intro:not(.w) :is(.passhead .pn small,.langs>.sh p){font-size:var(--c-s)!important}
-html body #intro#intro :is(.pass .row .lab,.pass .rate output,.lrow .lnat){font-size:var(--c-i)!important}
-html body #intro#intro :is(.pass .seg button){font-size:var(--c-s)!important}
-html body #intro#intro :is(.pass .row .lab small,.pass .ticks span,.lrow .lnm small,.lrow .lcnt){font-size:var(--c-d)!important}
+html body #intro#intro:not(.w) :is(.passhead .pn,.langs>.sh h2){font-size:var(--c-t)}
+html body #intro#intro:not(.w) :is(.passhead .pn small,.langs>.sh p){font-size:var(--c-s)}
+html body #intro#intro :is(.pass .row .lab,.pass .rate output,.lrow .lnat){font-size:var(--c-i)}
+html body #intro#intro :is(.pass .seg button){font-size:var(--c-s)}
+html body #intro#intro :is(.pass .row .lab small,.pass .ticks span,.lrow .lnm small,.lrow .lcnt){font-size:var(--c-d)}
 html body #intro#intro .lrow .lnm small .lcnt{font-size:1em!important}
 /* v1.86.0 RYU 2026-12-05 (landscape): 설치 방법 title starts where the install box starts on wide screens;
    소개 영상 = video on the left, the three photos stacked in a column on its right (same height as the video) */
 #intro.D .sec.ihd{margin-inline:max(64px,calc((100% - 1320px) / 2))}
 #intro .vrow{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:10px;width:100%;align-items:stretch}
-#intro .vrow>.ytv{max-width:none!important;width:100%;justify-self:stretch}
+#intro .vrow>.ytv{max-width:none;width:100%;justify-self:stretch}
 #intro .vrow>.vgal{display:grid;grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px;margin:0;}
 #intro.D .vrow>.vgal img,#intro .vrow>.vgal img{width:100%;height:100%;min-height:0;object-fit:cover;display:block;border-radius:var(--r-c)}
 #intro .vrow>.vgal{height:0;min-height:100%}
 /* v1.87.0 RYU 2026-12-05 "설치 방법 글씨들이 산만하게 흩어진 느낌, 그룹핑": the install area = cards like the language/settings cards
    (pale top band + icon box + title + one small line), on the page background; inside, the same size table (--c-*) as the cards */
-#intro .inst.igrid{background:none!important;padding:0!important;border-radius:0;overflow:visible;gap:14px;align-items:stretch;isolation:auto}
+#intro .inst.igrid{background:none;padding:0;border-radius:0;overflow:visible;gap:14px;align-items:stretch;isolation:auto}
 #intro.P .inst.igrid{margin:10px 10px 0;grid-template-columns:minmax(0,1fr)}
 #intro.T .inst.igrid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 #intro.D .inst.igrid{gap:18px}
@@ -961,62 +961,62 @@ html body #intro#intro .lrow .lnm small .lcnt{font-size:1em!important}
 #intro .igh{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--tint);box-shadow:inset 0 -1px 0 var(--ml)}
 #intro .igi{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none;background:var(--ms);border:1px solid var(--ml);color:var(--blue)}
 #intro .igi svg{width:22px;height:22px}
-html body #intro#intro .igh h3{margin:0;font-size:var(--c-t)!important;font-weight:600;line-height:1.3;color:var(--mi)!important;opacity:1!important}
-html body #intro#intro .igh p{margin:2px 0 0;font-size:var(--c-d)!important;line-height:1.4;color:var(--mm)!important;opacity:1!important}
+html body #intro#intro .igh h3{margin:0;font-size:var(--c-t);font-weight:600;line-height:1.3;color:var(--mi);opacity:1!important}
+html body #intro#intro .igh p{margin:2px 0 0;line-height:1.4;color:var(--mm);opacity:1!important}
 #intro .igb{padding:14px 16px 16px;display:grid;gap:12px;align-content:start;justify-items:stretch}
 #intro .igb>.detect{justify-self:start}
-html body #intro#intro .igb .detect{font-size:var(--c-d)!important}
-html body #intro#intro .igb .steps{font-size:var(--c-s)!important}
-html body #intro#intro .igb .otabs button{font-size:var(--c-s)!important}
-html body #intro#intro .igb .iptip{font-size:var(--c-d)!important}
+html body #intro#intro .igb .detect{font-size:var(--c-d)}
+html body #intro#intro .igb .steps{font-size:var(--c-s)}
+html body #intro#intro .igb .otabs button{font-size:var(--c-s)}
+html body #intro#intro .igb .iptip{font-size:var(--c-d)}
 #intro .igq .igb{justify-items:start}
 #intro .igq .addr{width:100%}
 /* 내려받기: the rows sit inside the one card, split by hairlines (no card per row) */
 #intro .igd .igb{padding:2px 16px 6px;gap:0}
-#intro .igd .dls{display:grid;gap:0!important;grid-template-columns:minmax(0,1fr)!important}
-#intro .igd .dl,#intro .igd .addr{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0;padding:12px 0!important;margin:0!important}
-#intro .igd .dl+.dl,#intro .igd .dls+.addr{border-top:1px solid var(--ml)!important}
-#intro .igd .addr{padding-right:0!important}
-html body #intro#intro .igd .dl .tx b,html body #intro#intro .igd .addr .au{font-size:var(--c-i)!important}
-html body #intro#intro .igd .dl .tx small{font-size:var(--c-d)!important}
+#intro .igd .dls{display:grid;gap:0;grid-template-columns:minmax(0,1fr)}
+#intro .igd .dl,#intro .igd .addr{background:none;border:0;border-radius:0;box-shadow:none!important;outline:0;padding:12px 0;margin:0}
+#intro .igd .dl+.dl,#intro .igd .dls+.addr{border-top:1px solid var(--ml)}
+#intro .igd .addr{padding-right:0}
+html body #intro#intro .igd .dl .tx b,html body #intro#intro .igd .addr .au{font-size:var(--c-i)}
+html body #intro#intro .igd .dl .tx small{font-size:var(--c-d)}
 /* same pair everywhere (RYU "국가이름 큰글씨/작은글씨가 공부방법·메뉴와 일관성"): item title = --c-i, its small line = --c-d */
-html body #intro#intro :is(.hstep b,.mt .t b){font-size:var(--c-i)!important}
-html body #intro#intro :is(.hstep small,.mt .t small){font-size:var(--c-d)!important}
-#intro .inst.igrid,#intro.w .inst.igrid{border:0!important;box-shadow:none!important}
+html body #intro#intro :is(.hstep b,.mt .t b){font-size:var(--c-i)}
+html body #intro#intro :is(.hstep small,.mt .t small){font-size:var(--c-d)}
+#intro .inst.igrid,#intro.w .inst.igrid{border:0;box-shadow:none!important}
 #intro.D .inst.igrid{grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr) minmax(0,1.1fr)}
-html body #intro#intro .igq .addr .au{font-size:var(--c-s)!important}
+html body #intro#intro .igq .addr .au{font-size:var(--c-s)}
 /* RYU 2026-12-05 "노란색이 너무 튀니까 … 나라색으로": the 앱 설치 row button = the language colour (the start button stays yellow); installed = ✓ 설치됨 */
-html body #intro#intro .dl .go.y{background:var(--blue)!important;color:#fff!important;border:0!important}
-html body #intro#intro.m.dk .dl .go.y{background:var(--blue2)!important;color:#17110B!important}
+html body #intro#intro .dl .go.y{background:var(--blue);color:#fff;border:0}
+html body #intro#intro.m.dk .dl .go.y{background:var(--blue2);color:#17110B}
 #intro.D.w .inst.igrid>section{display:flex!important}
 html body #intro#intro .dl .go.ok{background:none!important;color:var(--blue)!important;border:0!important;width:auto!important;padding-inline:4px!important}
-html body #intro#intro .igb .steps :is(li,li>span){font-size:var(--c-s)!important}
-html body #intro.P#intro.P :is(.hstep small,.menus .mt .t small){font-size:var(--c-d)!important}
-html body #intro.P#intro.P .igb .steps :is(li,li>span){font-size:var(--c-s)!important}
+html body #intro#intro .igb .steps :is(li,li>span){font-size:var(--c-s)}
+html body #intro.P#intro.P :is(.hstep small,.menus .mt .t small){font-size:var(--c-d)}
+html body #intro.P#intro.P .igb .steps :is(li,li>span){font-size:var(--c-s)}
 /* RYU 2026-12-05 "학습설정의 작은 글자들도 진하지 않게 일반 처리": every small line in the cards and tiles = regular weight; card top small line grey like the language card */
-html body #intro#intro#intro :is(.pass .row .lab small,.pass .ticks span,.passhead .pn small,.langs>.sh p,.lrow .lnm small,.mt .t small,.hstep small,.igh p,.dl .tx small){font-weight:400!important}
-html body #intro#intro:not(.w) .passhead .pn small{color:var(--mm)!important}
+html body #intro#intro#intro :is(.pass .row .lab small,.pass .ticks span,.passhead .pn small,.langs>.sh p,.lrow .lnm small,.mt .t small,.hstep small,.igh p,.dl .tx small){font-weight:400}
+html body #intro#intro:not(.w) .passhead .pn small{color:var(--mm)}
 /* RYU 2026-12-05 "선택항목을 둥근네모에서 알약으로": settings choices (반복, 화면, 글자 크기) = pills, track and chosen one */
-html body #intro#intro#intro .pass .seg,html body #intro#intro#intro .pass .seg button{border-radius:999px!important}
-html body #intro#intro .igb .detect i{color:var(--blue)!important;background:var(--tint)}
-html body #intro#intro .igb :is(.dl .go,.addr button){font-size:var(--c-s)!important;line-height:1.2}
+html body #intro#intro#intro .pass .seg,html body #intro#intro#intro .pass .seg button{border-radius:999px}
+html body #intro#intro .igb .detect i{color:var(--blue);background:var(--tint)}
+html body #intro#intro .igb :is(.dl .go,.addr button){font-size:var(--c-s);line-height:1.2}
 html body #intro#intro .igb .dl .go.ok{font-size:calc(var(--c-s) * 1.2)!important}
 /* RYU 2026-12-05 consistency: every "| section title" (공부 방법, 메뉴, 소개 영상, 설치 방법) the same size in all four apps — phone 23 / kosub 17, iPad and PC 25 / 18.5 (× text size) */
 #intro{--s-h:calc(23px * var(--fz,1));--s-k:calc(17px * var(--fz,1))}
 html.tab #intro{--s-h:calc(25px * var(--fz,1));--s-k:calc(18.5px * var(--fz,1))}
 @media (hover:hover) and (pointer:fine) and (min-width:900px){#intro{--s-h:calc(25px * var(--fz,1) / var(--izn));--s-k:calc(18.5px * var(--fz,1) / var(--izn))}}
 html body #intro#intro#intro h2:not(:is(.lhd,.lcl,.langs>.sh,.passhead,.pass,.hero,.how,.board) *){font-size:var(--s-h)!important}
-html body #intro#intro#intro h2:not(:is(.lhd,.lcl,.langs>.sh,.passhead,.pass,.hero,.how,.board) *) .kosub{font-size:var(--s-k)!important}
+html body #intro#intro#intro h2:not(:is(.lhd,.lcl,.langs>.sh,.passhead,.pass,.hero,.how,.board) *) .kosub{font-size:var(--s-k)}
 /* RYU 2026-12-05 "언어선택, 학습 메뉴 등 제목부분 글자색을 모두 해당 국가 색으로" (독음·부제는 그대로): card titles and "| section titles" in the language/app colour */
-html body #intro#intro#intro:not(.w) :is(h2:not(:is(.hero,.how,.board) *),.passhead .pn,.igh h3){color:var(--ttc,var(--blue))!important}
-html body #intro#intro#intro:not(.w) :is(h2:not(:is(.hero,.how,.board) *),.passhead .pn,.igh h3) :is(.kosub,small,p){color:var(--mm)!important}
+html body #intro#intro#intro:not(.w) :is(h2:not(:is(.hero,.how,.board) *),.passhead .pn,.igh h3){color:var(--ttc,var(--blue))}
+html body #intro#intro#intro:not(.w) :is(h2:not(:is(.hero,.how,.board) *),.passhead .pn,.igh h3) :is(.kosub,small,p){color:var(--mm)}
 html body #intro#intro.m.dk{--ttc:var(--blue2)}
-html body #intro#intro#intro:not(.w) :is(.langs>.sh h2,.lcl>.lhd h2){color:var(--ttc,var(--blue))!important}
+html body #intro#intro#intro:not(.w) :is(.langs>.sh h2,.lcl>.lhd h2){color:var(--ttc,var(--blue))}
 /* RYU 2026-12-05 ""설치됨" 폰트 확인, 하단 글씨 크기 조금 작게": ✓ 설치됨 in the body font at the small-line size; footer = card detail size, app name = item size */
 html body #intro#intro#intro .dl .go.ok{font-family:var(--ko,inherit)!important;font-size:var(--c-s)!important;font-weight:600!important;letter-spacing:0}
-html body #intro#intro#intro .foot>div,html body #intro#intro#intro .foot div div{font-size:var(--c-d)!important;line-height:1.55}
-html body #intro#intro#intro .foot b{font-size:var(--c-i)!important}
-html body #intro#intro#intro .igh p{font-size:var(--c-s)!important}   /* card small line = --c-s, like the language/settings cards */
+html body #intro#intro#intro .foot>div,html body #intro#intro#intro .foot div div{font-size:var(--c-d);line-height:1.55}
+html body #intro#intro#intro .foot b{font-size:var(--c-i)}
+html body #intro#intro#intro .igh p{font-size:var(--c-s)}   /* card small line = --c-s, like the language/settings cards */
 /* RYU 2026-12-05 "아이콘 크기 차이가 큼": every card icon box the same size as the settings gear box (50×56, icon 26) */
 html body #intro#intro .igi{width:50px;height:56px;border-radius:12px}
 html body #intro#intro .igi svg{width:26px;height:26px}
@@ -1080,16 +1080,16 @@ html body #intro.P#intro.P .menus .mt{padding:9px 12px}
 
 /* v1.151.5 RYU chose 이대로 적용 (mockup speakworld/intro-light-mockup/): intro gets the body light — cards lit from above (--lit), card heads like the word-card head, selected items (language, seg, tab, switch) --litf, start capsule --litd, yellow start buttons --litf, hero glass stats; small buttons flat */
 html body #intro#intro#intro#intro :is(.lcard.langs,.pass,.ig,.hstep,.mt){box-shadow:var(--lit),0 1px 2px rgba(16,24,40,.06),0 10px 22px -12px color-mix(in srgb,var(--lc) 40%,transparent)!important}
-html body #intro#intro#intro#intro :is(.lcard>.sh,.passhead,.igh){background-image:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.15) 40%,rgba(255,255,255,0) 70%),linear-gradient(180deg,transparent 35%,color-mix(in srgb,var(--lc) 9%,transparent))!important;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 color-mix(in srgb,var(--lc) 16%,transparent)!important}
+html body #intro#intro#intro#intro :is(.lcard>.sh,.passhead,.igh){background-image:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.15) 40%,rgba(255,255,255,0) 70%),linear-gradient(180deg,transparent 35%,color-mix(in srgb,var(--lc) 9%,transparent));box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 color-mix(in srgb,var(--lc) 16%,transparent)!important}
 
-html[data-theme="dark"] body #intro#intro#intro#intro :is(.lcard>.sh,.passhead,.igh){background-image:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.03) 40%,rgba(255,255,255,0) 70%),linear-gradient(180deg,transparent 35%,rgba(0,0,0,.18))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.35)!important}
+html[data-theme="dark"] body #intro#intro#intro#intro :is(.lcard>.sh,.passhead,.igh){background-image:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.03) 40%,rgba(255,255,255,0) 70%),linear-gradient(180deg,transparent 35%,rgba(0,0,0,.18));box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.35)!important}
 html body #intro#intro#intro#intro :is(.lrow.on,.seg button.on,.otabs button.on,.sw.on){box-shadow:var(--litf)!important}
 html body #intro#intro#intro#intro .dock .dk-in{box-shadow:var(--litd),0 10px 30px rgba(0,0,0,.18)!important}
 html body #intro#intro#intro#intro .btn.pri,html body #intro#intro#intro#intro .dgo{box-shadow:var(--litf)!important}
 html body #intro#intro#intro#intro .stats{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 26px 26px -22px rgba(255,255,255,.14),inset 0 -18px 20px -18px rgba(0,0,0,.25)!important}
 /* v1.151.5: dark chosen install tab (Chrome·Edge) had off-white text on a pale chip (v1.149.0 .on text rule) — chosen colour like every chosen item */
 
-html[data-theme="dark"] body #intro#intro#intro#intro .otabs button.on{background:var(--selg,var(--blue))!important;border-color:transparent!important;color:#fff!important}
+html[data-theme="dark"] body #intro#intro#intro#intro .otabs button.on{background:var(--selg,var(--blue));border-color:transparent;color:#fff}
 /* v1.153.3 RYU 2026-12-11 ("인트로 영상과 사진에도 그림자"): the intro video and photos sit on the page like the lit cards —
    soft shade under them (language-tinted, deeper in dark mode) + a thin light edge along the top of the video (light from above) */
 html body #intro#intro#intro#intro :is(.ytv,.gal img,.strip img){box-shadow:0 1px 2px rgba(16,24,40,.08),0 4px 10px -4px rgba(16,24,40,.14),0 18px 34px -14px color-mix(in srgb,var(--lc,#1C3A5E) 58%,transparent)!important}

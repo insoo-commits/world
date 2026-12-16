@@ -281,6 +281,7 @@ merge했는데 새 배포가 없으면, GitHub의 Cloudflare Workers and Pages �
 | 시작 단추 | #F2B200 (글자 #1A1400) | 모든 앱·모든 언어 같은 노랑 |
 | 앱 설치 단추 | 언어 색 | 선택된 탭처럼. 설치되면 ✓ 설치됨 |
 | 어두운 화면 | 배경에 lc 2/3/6%만 | `[data-theme="dark"]` 한 가지로만 씀 (v1.186.0: 자동이면 index.html·app.js가 기기 설정을 보고 `data-theme`를 light/dark로 정함. `@media (prefers-color-scheme)` 규칙을 새로 쓰지 말 것) |
+| !important | 꼭 필요할 때만 (v1.191.0) | 이길 규칙을 정확히 겨냥하는 선택자로 이기게 쓰고, `#app#app…`·`:not(#z0)…` 덧붙이기와 `!important` 는 다른 규칙·인라인 style 을 정말 눌러야 할 때만 |
 
 ### 모서리·그림자
 
