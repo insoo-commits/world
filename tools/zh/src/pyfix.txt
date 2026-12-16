@@ -1,0 +1,176 @@
+# pinyin corrections for tools/zh/py.js: 汉字 | pin1 yin1 (0 = light tone 경성). Lines starting with - split a jieba word.
+# light-tone words pinyin-pro reads with a full tone
+谢谢 | xie4 xie0
+客气 | ke4 qi0
+东西 | dong1 xi0
+时候 | shi2 hou0
+名字 | ming2 zi0
+意思 | yi4 si0
+舒服 | shu1 fu0
+告诉 | gao4 su0
+明白 | ming2 bai0
+知道 | zhi1 dao0
+先生 | xian1 sheng0
+学生 | xue2 sheng0
+朋友 | peng2 you0
+衣服 | yi1 fu0
+认识 | ren4 shi0
+喜欢 | xi3 huan0
+便宜 | pian2 yi0
+漂亮 | piao4 liang0
+休息 | xiu1 xi0
+豆腐 | dou4 fu0
+孩子 | hai2 zi0
+桌子 | zhuo1 zi0
+地方 | di4 fang0
+麻烦 | ma2 fan0
+事情 | shi4 qing0
+窗户 | chuang1 hu0
+耳朵 | er3 duo0
+眼睛 | yan3 jing0
+头发 | tou2 fa0
+脑袋 | nao3 dai0
+舌头 | she2 tou0
+石头 | shi2 tou0
+馒头 | man2 tou0
+里头 | li3 tou0
+外头 | wai4 tou0
+钥匙 | yao4 shi0
+暖和 | nuan3 huo0
+凉快 | liang2 kuai0
+热闹 | re4 nao0
+清楚 | qing1 chu0
+干净 | gan1 jing0
+商量 | shang1 liang0
+打扮 | da3 ban0
+收拾 | shou1 shi0
+关系 | guan1 xi0
+大夫 | dai4 fu0
+师傅 | shi1 fu0
+爷爷 | ye2 ye0
+奶奶 | nai3 nai0
+妈妈 | ma1 ma0
+爸爸 | ba4 ba0
+哥哥 | ge1 ge0
+姐姐 | jie3 jie0
+弟弟 | di4 di0
+妹妹 | mei4 mei0
+叔叔 | shu1 shu0
+阿姨 | a1 yi2
+宝宝 | bao3 bao0
+太阳 | tai4 yang0
+月亮 | yue4 liang0
+晚上 | wan3 shang0
+早上 | zao3 shang0
+上午 | shang4 wu3
+下午 | xia4 wu3
+中午 | zhong1 wu3
+工夫 | gong1 fu0
+功夫 | gong1 fu0
+丈夫 | zhang4 fu0
+媳妇 | xi2 fu0
+头疼 | tou2 teng2
+多少 | duo1 shao0
+怎么 | zen3 me0
+什么 | shen2 me0
+这么 | zhe4 me0
+那么 | na4 me0
+我们 | wo3 men0
+你们 | ni3 men0
+他们 | ta1 men0
+她们 | ta1 men0
+咱们 | zan2 men0
+敏智 | Min3 zhi4
+仁洙 | Ren2 zhu1
+李明 | Li3 Ming2
+王丽 | Wang2 Li4
+小雨 | Xiao3 yu3
+中国 | Zhong1 guo2
+韩国 | Han2 guo2
+韩国人 | Han2 guo2 ren2
+中国人 | Zhong1 guo2 ren2
+首尔 | Shou3 er3
+北京 | Bei3 jing1
+上海 | Shang4 hai3
+上海话 | Shang4 hai3 hua4
+中文 | Zhong1 wen2
+汉语 | Han4 yu3
+韩语 | Han2 yu3
+英语 | Ying1 yu3
+老王 | Lao3 Wang2
+王老师 | Wang2 _lao3 shi1
+李医生 | Li3 _yi1 sheng1
+张阿姨 | Zhang1 _a1 yi2
+一点儿 | yi4 dian3 r0
+有点儿 | you3 dian3 r0
+哪儿 | na3 r0
+这儿 | zhe4 r0
+那儿 | na4 r0
+玩儿 | wan2 r0
+一会儿 | yi2 hui4 r0
+姓张 | xing4 Zhang1
+姓金 | xing4 Jin1
+叫金敏智 | jiao4 Jin1 Min3 zhi4
+姓王 | xing4 Wang2
+位子 | wei4 zi0
+这里 | zhe4 li0
+那里 | na4 li0
+哪里 | na3 li0
+觉得 | jue2 de0
+记得 | ji4 de0
+值得 | zhi2 de0
+谁 | shei2
+护士 | hu4 shi0
+小伙子 | xiao3 huo3 zi0
+-是从
+-什么时候
+-早上好
+-晚上好
+对不起 | dui4 bu0 qi3
+-真对不起
+-T恤
+# polyphones in context (review 2026-12-16)
+~还是 | hai2 shi4
+~还有 | hai2 you3
+~还给 | huan2 gei3
+~要还 | yao4 huan2
+~我还你 | wo3 huan2 ni3
+~时候还 | shi2 hou0 huan2
+~只收 | zhi3 shou1
+~种了 | zhong4 le0
+~睡好觉 | shui4 hao3 jiao4
+~教英语 | jiao1 ying1 yu3
+~教韩语 | jiao1 han2 yu3
+~我教 | wo3 jiao1
+~你得 | ni3 dei3
+~我们得 | wo3 men0 dei3
+~我得 | wo3 dei3
+睡不着 | shui4 bu0 zhao2
+舍不得 | she3 bu0 de0
+~有空 | you3 kong4
+~还有空 | hai2 you3 kong4
+点儿 | dian3 r0
+块儿 | kuai4 r0
+# place names (capital, one word)
+长城 | Chang2 cheng2
+长江 | Chang2 jiang1
+黄河 | Huang2 he2
+西安 | Xi1 an1
+广州 | Guang3 zhou1
+深圳 | Shen1 zhen4
+青岛 | Qing1 dao3
+烟台 | Yan1 tai2
+成都 | Cheng2 du1
+重庆 | Chong2 qing4
+桂林 | Gui4 lin2
+张家界 | Zhang1 jia1 jie4
+故宫 | Gu4 gong1
+外滩 | Wai4 tan1
+天津 | Tian1 jin1
+-您慢
+~了 | le0
+了解 | liao3 jie3
+不了 | bu4 liao3
+受不了 | shou4 bu0 liao3
+好玩儿 | hao3 wan2 r0
+找不到 | zhao3 bu0 dao4
