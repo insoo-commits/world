@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.197.0";
+const SHELL="speakworld-shell-v1.198.0";
+/* v1.198.0 (RYU 2026-12-17 "종합정리 단어 순서를 유사하게 비교하고 외우기 쉬운 순서로"): inside each level, related words sit together (관련 낱말 ↔ ≈ + ≠, compounds, same meaning) — app.js rvRows; side-by-side related pairs 157 → 948 over 82 groups */
 /* v1.197.0 (RYU 2026-12-17): PC 종합정리 like the upright pad — word | key sentence, related words (tape box) on a full row underneath (end of app.css) */
 /* v1.196.0 (RYU 2026-12-17): 종합정리 related words (↔ ≈ + ≠) sit in the same torn paper-tape note box as the word lessons, on phone, pad and PC (end of app.css) */
 /* v1.195.0 (RYU 2026-12-17): 종합정리 on phone — an opened word row shows the key sentence (문장 · 독음 · 해석) first and the related words (↔ ≈ + ≠) at the bottom (app.css). Upright pad already had them last; PC/sideways pad table columns unchanged. */
