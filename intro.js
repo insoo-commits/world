@@ -539,7 +539,13 @@ window.SW_SETS = {open: setsOpen, close: setsClose};
    "앱으로 설치하기" row. Both do the same: Chrome/Edge/Android with the browser's install prompt → that prompt; otherwise (iPhone/iPad Safari,
    Mac Safari, no prompt yet) a small sheet with this device's steps (the intro's own step texts). CSS app.css "v1.189.0". */
 const DLI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
-function instRow(){ if (standalone) return "";
+/* v1.189.1 (RYU 2026-12-16 "PC에서 설치했는데 설치 버튼이 다시 나옴"): installed on PC Chrome but opened in a browser tab → still a browser, not standalone.
+   Chrome/Edge/Android only send beforeinstallprompt while the app is NOT installed, so there the door waits for that event; Safari (no such event)
+   shows it as before. An install done here is also remembered (sw-inst-done). */
+const BIPOK = "onbeforeinstallprompt" in window;
+function instNeed(){ let done = false; try { done = localStorage.getItem("sw-inst-done") === "1"; } catch (e) {} return !standalone && !done && (!BIPOK || !!bip); }
+window.addEventListener("beforeinstallprompt", () => { try { localStorage.removeItem("sw-inst-done"); } catch (e) {} setTimeout(() => dkInst(0), 0); });   /* the prompt means: not installed (again) */
+function instRow(){ if (!instNeed()) return "";
   return `<div class="swinrow"><img src="icon-192.png" alt=""><span class="t"><b>앱으로 설치하기</b><small>홈 화면에서 바로 열리고, 화면이 넓어져요.</small></span><button type="button" class="swinb" data-swinst>${DLI}${esc(x.inst)}</button></div>`; }
 let ibox = null;
 function instClose(){ if (ibox){ ibox.remove(); ibox = null; } document.documentElement.classList.remove("swinston"); }
@@ -553,14 +559,15 @@ function instHow(){ instClose(); const d = RDEV, k0 = os[d] === "atab" ? "androi
     <div class="swift"><small>설치한 앱에서는 이 단추가 보이지 않아요.</small><button type="button" class="swiok" data-swinst-close>닫기</button></div></div>`;
   document.body.appendChild(ibox); document.documentElement.classList.add("swinston"); }
 function instGo(){ if (bip){ const e = bip; e.prompt(); e.userChoice.then(r => { bip = null; if (r && r.outcome === "accepted") instHide(); }, () => {}); } else instHow(); }
-function instHide(){ document.querySelectorAll("#dock .dkinst, #swsets .swinrow").forEach(e => e.remove()); }
+function instHide(){ try { localStorage.setItem("sw-inst-done", "1"); } catch (e) {} document.querySelectorAll("#dock .dkinst, #swsets .swinrow").forEach(e => e.remove()); }
 window.addEventListener("appinstalled", instHide);
 document.addEventListener("click", ev => { const t = ev.target.closest && ev.target.closest("[data-swinst],[data-swinst-close]"); if (!t) return;
   ev.preventDefault(); if (t.hasAttribute("data-swinst-close")) instClose(); else { setsClose(); instGo(); } });
 document.addEventListener("keydown", ev => { if (ibox && ev.key === "Escape"){ ev.preventDefault(); ev.stopImmediatePropagation(); instClose(); } }, true);
-if (!standalone) (function dkInst(n){ const s = document.querySelector("#dock .dkset"); if (!s){ if (n < 40) setTimeout(() => dkInst(n + 1), 250); return; } if (s.parentNode.querySelector(".dkinst")) return;
+function dkInst(n){ if (!instNeed()) return; const s = document.querySelector("#dock .dkset"); if (!s){ if (n < 40) setTimeout(() => dkInst(n + 1), 250); return; } if (s.parentNode.querySelector(".dkinst")) return;
   const b = document.createElement("button"); b.type = "button"; b.className = "dkinst"; b.setAttribute("aria-label", "앱 설치"); b.title = "앱 설치"; b.setAttribute("data-swinst", "");
-  b.innerHTML = `<span class="ico">${DLI}</span><span class="lb2">${esc(x.inst)}</span>`; s.after(b); })(0);
+  b.innerHTML = `<span class="ico">${DLI}</span><span class="lb2">${esc(x.inst)}</span>`; s.after(b); }
+dkInst(0);
 window.PL_INTRO = open;
 /* v1.128.0 RYU 2026-12-10: voice 크게 / 작게 = one text-size step (A− A A+ A++) */
 window.SW_FZ = d => { const L = [0.9, 1, 1.15, 1.3]; let i = L.indexOf(fz()); if (i < 0) i = 1; const j = Math.max(0, Math.min(L.length - 1, i + d)); if (j !== i){ setPref("fz", L[j]); if (sbox) setsDraw(); if (box) render(); } return ["A−", "A", "A+", "A++"][j]; };
