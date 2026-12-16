@@ -86,3 +86,13 @@ Playwright가 필요해요 (`require("playwright")`).
 - 맨 위: 가장 많이 달라진 속성
 
 요소 이름은 `div#ln-1-01-01-0-0>div.lm>span.lo.t1:1`처럼 id가 있으면 거기서부터, 없으면 html에서부터 태그·클래스·순서로 적어요.
+
+## 규칙 승패 재기 (3단계, 2026-12-16)
+
+`node tools/check/snap.js --nocapture --noshots --probe tools/check/probes/cascade.js --out /tmp/pr`
+
+화면마다 CSS 규칙이 어느 요소에 맞고, 속성마다 누가 이기는지(`!important`, 명시도, 순서)를 `<id>.probe.json.gz` 로 남겨요.
+:hover·:focus 상태가 되면 맞을 규칙도 표시하고, 앱이 뜬 뒤 한 번이라도 인라인 style 이 붙은 요소·속성도 모아요.
+`!important` 를 뺄지 정할 때 씀: 모든 화면에서 빼도 이기는 규칙이 그대로면 빼도 됨 (애니메이션이 바꾸는 속성은 빼지 않음).
+화면 상태에 cardflip, quiz-ans, aisheet, search-q, dockmin, guide-pop, guide-step, langlist 를 더했어요
+(guide-pop 의 말랑이 그림, 옆 통계판 작은 글씨 `.sk-r3 small`, langlist 첫 그림 높이 2px 는 같은 코드로 찍어도 가끔 달라요).
