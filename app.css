@@ -3366,8 +3366,9 @@ html body:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7
  .rvw .rr:not(.rh){cursor:pointer}
  .rvw .rr.open{background:color-mix(in srgb,var(--lc) 4%,transparent)}
  .rvw .rr.open .cv{transform:rotate(180deg);color:var(--lc)}
- .rvw .rr.open .rl{display:flex;grid-row:2;padding:0}
- .rvw .rr.open .s{display:flex;grid-row:3;padding-bottom:2px;justify-content:space-between}
+ /* v1.195.0 (RYU 2026-12-17 "단어 나오고 문장, 독음, 해석, 그리고 이 설명"): open row = word → key sentence → related words (↔ ≈ + ≠) last */
+ .rvw .rr.open .rl{display:flex;grid-row:3;padding:0 0 2px}
+ .rvw .rr.open .s{display:flex;grid-row:2;justify-content:space-between}
  .rvw .rr.open .s .rvsp{order:2;width:24px!important;height:24px!important;box-shadow:none!important;border:1px solid color-mix(in srgb,var(--lc) 25%,var(--line))!important;margin-top:2px!important}
  .rvw .rr.open .s .rvsp svg{width:12px;height:12px}
 }
