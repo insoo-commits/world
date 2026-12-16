@@ -18,6 +18,8 @@ const REF = arg("ref", null);
 const LANGS = String(arg("langs", QUICK ? "lo" : "lo,th,km,en")).split(",");
 const DEVS = String(arg("devices", QUICK ? "pc1440,phone" : "pc1440,pc1100,padL,padP,phone")).split(",");
 const THEMES = String(arg("themes", "light,dark")).split(",");
+// 화면 종류: light / dark (앱 설정+기기 모두) / darkapp (앱에서만 어둡게, 기기는 밝게) / darkos (앱은 자동, 기기가 어둡게) / lightos (앱에서 밝게, 기기는 어둡게) / lightauto (앱은 자동, 기기가 밝게)
+const OS = {light: "light", dark: "dark", darkapp: "light", darkos: "dark", lightos: "dark", lightauto: "light"}, APP = {light: "light", dark: "dark", darkapp: "dark", darkos: "auto", lightos: "light", lightauto: "auto"};
 const ONLY = arg("only", null) ? String(arg("only")).split(",") : null;
 const SHOTS = !arg("noshots", false);
 const JOBS = +arg("jobs", 3); /* 동시에 여는 화면 수 (CPU 4개 기준 3) */
@@ -65,7 +67,7 @@ async function clickSel(p, sel){ const e = await p.$(sel); if (!e) return false;
 async function hoverSel(p, sel){ const e = await p.$(sel); if (!e) return false; await e.scrollIntoViewIfNeeded().catch(() => {}); await tick(p, 300); await e.hover({timeout: 3000}).catch(() => {}); await tick(p, 600); return true; }
 
 function seedFor(lc, theme, intro){
-  return {pre: PRE[lc], lc, theme, intro,
+  return {pre: PRE[lc], lc, theme, app: APP[theme] || theme, intro,
     sel: {part: "P5", sub: "P5-K", mode: "dlg", bun: {"P5-K": "1-01-01"}, lastSub: {}},
     seen: {"1-01-01": "2026-11-29", "1-01-02": "2026-11-30", "1-01-03": "2026-12-01"}, days: ["2026-11-29", "2026-11-30", "2026-12-01"],
     td: {d: "2026-12-01", s: {"1-01-03": 1}, q: 1}};
@@ -78,7 +80,7 @@ const INIT = s => {
   try { if (sessionStorage.getItem("swck")) return; sessionStorage.setItem("swck", "1"); const L = localStorage, X = s.pre;
     L.setItem("speakworld-lang", s.lc); if (!s.intro) sessionStorage.setItem("pl-intro", "closed");
     L.setItem(X + "sel", JSON.stringify(s.sel)); L.setItem(X + "seen", JSON.stringify(s.seen)); L.setItem(X + "days", JSON.stringify(s.days)); L.setItem(X + "td", JSON.stringify(s.td));
-    L.setItem(X + "pref", JSON.stringify({theme: s.theme, fz: 1})); L.setItem(X + "survey", JSON.stringify({later: "2999-01-01"})); L.setItem(X + "survey2", JSON.stringify({later: "2999-01-01"})); L.setItem(X + "snap", "null");
+    L.setItem(X + "pref", JSON.stringify({theme: s.app, fz: 1})); L.setItem(X + "survey", JSON.stringify({later: "2999-01-01"})); L.setItem(X + "survey2", JSON.stringify({later: "2999-01-01"})); L.setItem(X + "snap", "null");
   } catch (e) {}
 };
 /* 모든 요소의 계산된 스타일 + 위치. 같은 스타일은 한 번만 저장(표), 요소는 그 번호를 가리킴. */
@@ -107,7 +109,7 @@ const CAPTURE = (VOL) => {
 };
 
 async function newCtx(b, dev, theme){
-  const opt = {...DEVICES[dev], serviceWorkers: "block", colorScheme: theme, timezoneId: "Asia/Seoul", locale: "ko-KR", reducedMotion: "no-preference"};
+  const opt = {...DEVICES[dev], serviceWorkers: "block", colorScheme: OS[theme] || theme, timezoneId: "Asia/Seoul", locale: "ko-KR", reducedMotion: "no-preference"};
   delete opt.defaultBrowserType;
   const c = await b.newContext(opt);
   await c.route("**/*", r => { const u = new URL(r.request().url()); if (u.host !== "sw.check") return r.abort();

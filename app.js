@@ -1598,10 +1598,12 @@ document.addEventListener("keydown",e=>{if(S.mode!=="quiz"||e.ctrlKey||e.metaKey
 })();
 
 /* ---------- 화면(자동/밝게/어둡게)과 글자 크기 ---------- */
-{/* 어두운 화면 규칙은 대부분 OS 설정(@media)에만 있어서, 같은 규칙을 [data-theme="dark"]용으로 한 번 복사 */
- const out=[];for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}
-  for(const r of rs)if(r.media&&/prefers-color-scheme:\s*dark/.test(r.media.mediaText))for(const x of r.cssRules){if(!x.selectorText)continue;const sel=x.selectorText.split(",").map(s=>s.trim()).filter(s=>s.includes(':root:not([data-theme="light"])')).map(s=>s.replace(/:root:not\(\[data-theme="light"\]\)/g,':root[data-theme="dark"]'));if(sel.length)out.push(sel.join(",")+"{"+x.style.cssText+"}")}}
- {const o=document.getElementById("v40dark");if(o)o.remove()}/* v1.162.0: index.html may have made it early; made again here with every style sheet */const st=document.createElement("style");st.id="v40dark";st.textContent=out.join("\n");document.head.appendChild(st)}
+/* v1.186.0 (RYU 2026-12-16 정리 2단계, "앱 설정 어둡게 쪽으로 맞추기"): one dark path. <html data-theme> always says light or dark,
+   also for 자동 (= the device's choice), so every dark rule is written once as [data-theme="dark"] (no OS-only @media copies, no runtime copy) */
+{const R=document.documentElement,mq=matchMedia("(prefers-color-scheme: dark)"),dev=()=>mq.matches?"dark":"light";
+ const fix=()=>{if(!R.hasAttribute("data-theme"))R.setAttribute("data-theme",dev())};
+ new MutationObserver(fix).observe(R,{attributes:true,attributeFilter:["data-theme"]});fix();
+ mq.addEventListener("change",()=>{let t="auto";try{t=PREF.theme||"auto"}catch(e){}if(t!=="light"&&t!=="dark")R.setAttribute("data-theme",dev())})}
 /* 화면·글자 크기 단추: 공용 부품 core prefs (tools/core/prefs.js, 위 core 블록, 2026-11-28). 값은 lao-pref에 그대로 저장 */
 /* v1.162.0 (RYU 2026-12-12 "새로고침하면 밝은 화면·다른 크기가 떴다가 바뀜"): a copy of this language's theme + text size under sw-pref-now, so index.html sets them before the first paint */
 function prefNow(){try{localStorage.setItem("sw-pref-now",JSON.stringify({theme:PREF.theme||"auto",fz:PREF.fz||1}))}catch(e){}}
@@ -2478,7 +2480,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   '@media (min-width:700px){#vchelp{width:min(640px,calc(100vw - 32px))}#vchelp .cols{display:grid;grid-template-columns:1.15fr 1fr;gap:0 22px}}'+
   '#vchelp .r{display:flex;gap:10px;padding:6px 0;border-top:1px dashed var(--line);color:var(--muted)}#vchelp .r b{min-width:84px;color:var(--accent)}#vchelp p{margin:7px 0 0;font-size:12.5px;color:var(--muted)}'+
   /* v1.117.2 RYU: while 말랑이 waits for a command, the page behind dims a little (dock, pill and 말랑이 stay bright) = "말랑이가 듣고 있어요" */
-  '#vcdim{position:fixed;inset:0;z-index:29;background:rgba(10,20,40,.32);opacity:0;pointer-events:none;transition:opacity .25s}html.vcwait #vcdim{opacity:1}:root[data-theme=dark] #vcdim{background:rgba(0,0,0,.5)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #vcdim{background:rgba(0,0,0,.5)}}'+
+  '#vcdim{position:fixed;inset:0;z-index:29;background:rgba(10,20,40,.32);opacity:0;pointer-events:none;transition:opacity .25s}html.vcwait #vcdim{opacity:1}:root[data-theme=dark] #vcdim{background:rgba(0,0,0,.5)}'+
   '#vcmas img{transition:filter .2s}html.vcwait #vcmas img{animation:vcglow 1.6s ease-in-out infinite}@keyframes vcglow{50%{filter:drop-shadow(0 0 14px rgba(255,214,90,.9)) drop-shadow(0 6px 10px rgba(10,30,60,.25))}}'+
   '#vcmas{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(var(--vcb,70px) + 52px);z-index:33;width:92px;pointer-events:none;animation:vcin .25s ease-out both}@keyframes vcin{from{opacity:0;translate:0 24px}}'+
   '#vcmas.out{animation:vcout .3s ease-in both}@keyframes vcout{to{opacity:0;translate:0 24px}}'+

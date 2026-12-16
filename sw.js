@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.185.0";
+const SHELL="speakworld-shell-v1.186.0";
+/* v1.186.0 (RYU 2026-12-16 정리 2단계 "앱 설정 어둡게 쪽으로 맞추기"): one dark path — data-theme always light/dark (자동 = device), OS-only @media dark rules turned into [data-theme="dark"] rules, runtime #v40dark copy removed */
 /* v1.185.0 (RYU 2026-12-16, "글자가 조금 더 컸으면"): sentence reading line (.t2) ×1.12 on every device, ᵑ ʸ marks bigger (span.gm) */
 /* v1.184.3 (RYU 2026-12-16): Lao 9-06 sentence Korean typo 뜱카오 → 띱카오 (+ new Korean clip) */
 /* v1.184.2 (RYU 2026-12-16, 코드 정리 1단계 시범): 안 쓰는 파일·CSS 지움, 화면 변화 없음 (tools/check로 확인) */
