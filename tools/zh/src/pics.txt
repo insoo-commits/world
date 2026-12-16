@@ -1,0 +1,12 @@
+# 중국 page photos: code | file | 캡션 | 사진 credit (tools/core/p8pics.js; photos via tools/core/getpic.py, Wikimedia Commons)
+8-02-01 | img/zh/bund.jpg | 황푸강 건너편에서 본 상하이 와이탄의 옛 건물들 [[外滩]] | 사진: David Zhang · CC BY-SA 2.0
+8-02-02 | img/zh/guilin.jpg | 구이린 양숴의 리장과 석회암 봉우리 [[漓江]] | 사진: chensiyuan · CC BY-SA 4.0
+8-03-01 | img/zh/terracotta.jpg | 시안 진시황릉의 병마용 1호 갱 [[兵马俑]] | 사진: Arian Zwegers · CC BY 2.0
+8-05-01 | img/zh/dumplings.jpg | 북쪽 지방의 물만두 교자 [[饺子]] | 사진: David Pursehouse · CC BY 2.0
+8-07-01 | img/zh/panda.jpg | 청두 판다 기지의 자이언트 판다 [[大熊猫]] | 사진: Colegota · CC BY-SA 2.5 es
+8-08-01 | img/zh/greatwall.jpg | 베이징 북쪽 무톈위 구간의 만리장성 [[长城]] | 사진: Lloyd Tudor · CC BY-SA 4.0
+# intro photos (lang/zh/config.js intro.pics, not on pages):
+#   img/zh/bg-pc.jpg 베이징 고궁의 거북 모양 청동상과 전각 · 사진: CEphoto, Uwe Aranas · CC BY-SA 3.0
+#   img/zh/bg-pad.jpg 장자제의 사암 봉우리 숲 · 사진: Lianguanlun · CC BY 4.0
+#   phone: img/zh/greatwall.jpg (page 8-08-01), install: img/zh/panda.jpg (page 8-07-01)
+#   gallery: guilin.jpg, dumplings.jpg, bund.jpg (pages)

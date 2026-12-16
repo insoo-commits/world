@@ -64,6 +64,12 @@ F["es"] = '<rect width="150" height="100" fill="#0067C6"/><rect y="33" width="15
 WAVE = "M0 0 Q37.5 -9 75 0 T150 0 V100 Q112.5 109 75 100 T0 100Z"
 # el (v1.43.0): Greece, nine blue and white stripes with a white cross in the blue canton
 F["el"] = '<rect width="150" height="100" fill="#0D5EAF"/><rect y="11.11" width="150" height="11.11" fill="#fff"/><rect y="33.33" width="150" height="11.11" fill="#fff"/><rect y="55.56" width="150" height="11.11" fill="#fff"/><rect y="77.78" width="150" height="11.11" fill="#fff"/><rect width="55.56" height="55.56" fill="#0D5EAF"/><rect y="22.22" width="55.56" height="11.11" fill="#fff"/><rect x="22.22" width="11.11" height="55.56" fill="#fff"/>'
+def _cn():
+    g = f'<polygon points="{star(25, 25, 15)}"/>'
+    for x, y in [(50, 10), (60, 20), (60, 35), (50, 45)]:
+        g += f'<polygon points="{star(x, y, 5, rot=math.degrees(math.atan2(25 - y, 25 - x)))}"/>'
+    return '<rect width="150" height="100" fill="#EE1C25"/><g fill="#FFFF00">' + g + '</g>'
+F["zh"] = _cn()
 def flag(code, x, y, ang, w, mirror, cid):
     s = w/150
     body = F[code]
@@ -83,7 +89,7 @@ def cross(code):
              '<circle cx="47" cy="18" r="3" fill="#E3B341"/><circle cx="53" cy="18" r="3" fill="#E3B341"/>')
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs>' + cl1 + cl2 + '</defs>'
             + poles + k + o + '</svg>')
-for c in ["lo", "th", "km", "vi", "id", "ne", "bn", "mn", "sw", "rw", "en", "es", "el"]:
+for c in ["lo", "th", "km", "vi", "id", "ne", "bn", "mn", "sw", "rw", "en", "es", "el", "zh"]:
     open(os.path.join(OUT, f"x-{c}.svg"), "w").write(cross(c))
 for c, v in F.items():
     open(os.path.join("/tmp/claude-0/s", f"r-{c}.svg"), "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -10 160 120">{v}</svg>')

@@ -73,6 +73,13 @@ lang/el/                  그리스어 (그리스·키프로스 여행·봉사, 
                           사진은 img/el/(위키미디어 공용, tools/el/src/pics.txt), 도움말 캡처는 img/help/el/. 언어 목록 맨 끝(유럽 첫 언어).
 tools/el/                 그리스어 꾸러미: src/(p5a~g 기초회화 … p1 발음구별, p8.html 그리스, pics.txt, titles-*.txt 제목, comp-*.txt 낱말 나누기, irr-*.json 불규칙 꼴)
                           → node tools/el/build.js → lang/el/data.js. 파일 하나 점검: node tools/el/lint.js tools/el/src/p5a.txt (예문 3개, 소개 2줄 길이, 팁 3개 이하).
+lang/zh/                  중국어 (중국 본토 표준 중국어·간체자, 여행·봉사, 2026-12-16, 14번째 언어): data.js는 tools/zh/build.js가 tools/zh/src/에서 만듦(손으로 고치지 않기),
+                          읽기 줄 = 병음(성조 표시) · 한글 독음 (RYU 선택). 음성 Edge TTS zh-CN Xiaoxiao(여)·Yunxi(남) + 한국어 SunHi(tools/zh/voice.js plan → tools/vi/tts.py → voice.js index),
+                          글꼴 lang/zh/font/sc.woff2("SC Local", Noto Sans SC를 이 꾸러미 글자만 남김: python3 tools/zh/font.py <NotoSansSC-VF.otf>, 새 글자 쓰면 다시),
+                          header*.svg 배너(tools/zh/header.js: 만리장성·정자·구이린), 사진 img/zh/(tools/zh/src/pics.txt), 도움말 캡처 img/help/zh/. 언어 목록 맨 끝.
+tools/zh/                 중국어 꾸러미: src/(p5a~g 기초회화, p6 병음·성조·한자, p7 … p1, p8.html 중국, titles.txt 중국어 제목, pics.txt, pyfix.txt 병음 고침, py.json 병음 캐시)
+                          → node tools/zh/build.js → lang/zh/data.js. 새 문장의 병음: build가 /tmp/zh-need.json을 쓰면 node tools/zh/py.js(npm pinyin-pro + jieba 필요, 파일 머리말) 후 다시 build.
+                          병음 고침: src/pyfix.txt (낱말 | pin1 yin0, ~문맥 | 성조만, -낱말 = 끊기). 파일 점검: node tools/zh/lint.js tools/zh/src/p5a.txt.
 tools/lo/                 라오스어 작업 자료(tools/lo/source: 독음 규칙 원본 등), lord.js(라오 글 → 한글 독음), add/(필수 표현 묶음), amgi/ (PhasaLAO는 2026-12-16 이후 SpeakWorld로 넘기는 주소만 남음)
 tools/core/               공용 부품 사본 (kor-app src/core에서 가져옴, 이 앱에서는 따로 고침)
 ```

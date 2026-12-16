@@ -13,7 +13,8 @@ var LANGS = [
   /* order (RYU 2026-11-28): grouped by kinship, no headings: Lao, Thai, Khmer, Vietnamese, Indonesian, Nepali, Bengali, Mongolian, Swahili, Kinyarwanda. Ready or not, each keeps its place.
      Spanish (2026-11-30, RYU let Claude choose): last, after the African languages, as the first language of the Americas (Central America).
      English (2026-12-01, RYU let Claude choose): just before Spanish, after the African languages: the shared language of the Philippines, East Africa and South Asia.
-     Greek (2026-12-03, RYU asked for it, Claude chose the place): last, after Spanish, as the first language of Europe. */
+     Greek (2026-12-03, RYU asked for it, Claude chose the place): last, after Spanish, as the first language of Europe.
+     Chinese (2026-12-16, RYU asked for it, Claude chose the place): last, after Greek. */
   {code:"lo", store:"lao-", ko:"라오스어", native:"ພາສາລາວ", tile:"ລາວ", greet:"ສະບາຍດີ", b:"749", w:"4,631", mb:"209", c:"#374A9E", s:"#E9EEFC", f:"'Lao Local','Noto Sans Lao Looped','Noto Sans Lao'", ready:1,
     title:"ຮຽນ ພາສາລາວ", ph:"라오스어, 독음, 뜻으로 검색 (예: ໝາກ, 막, 과일)", hd:"", fl:'"Lao Local","Noto Sans Lao Looped","Phetsarath OT","Saysettha OT","Lao UI",sans-serif'},
   {code:"th", store:"tha-", ko:"태국어", native:"ภาษาไทย", tile:"ไทย", greet:"สวัสดี", b:"434", w:"2,302", mb:"225", c:"#534590", s:"#EEEDF9", f:"'Thai Local','Noto Sans Thai'", ready:1,
@@ -39,7 +40,9 @@ var LANGS = [
   {code:"es", store:"es-", ko:"스페인어", native:"Español", tile:"Es", greet:"Hola", b:"113", w:"642", mb:"27", c:"#665009", s:"#F3EEE2", f:"var(--display,'Space Grotesk')", ready:1,
     title:"Español", ph:"스페인어, 독음, 뜻으로 검색 (예: agua, 아구아, 물)", hd:"lang/es/", fl:'"Pretendard",system-ui,sans-serif'},
   {code:"el", store:"el-", ko:"그리스어", native:"Ελληνικά", tile:"Ελ", greet:"Γεια σας", b:"122", w:"686", mb:"31", c:"#0961BB", s:"#E7F1FF", f:"'Greek Local','IBM Plex Sans',var(--display,'Space Grotesk')", ready:1,
-    title:"Ελληνικά", ph:"그리스어, 독음, 뜻으로 검색 (예: νερό, 네로, 물)", hd:"lang/el/", fl:'"Greek Local","Pretendard",system-ui,sans-serif'}
+    title:"Ελληνικά", ph:"그리스어, 독음, 뜻으로 검색 (예: νερό, 네로, 물)", hd:"lang/el/", fl:'"Greek Local","Pretendard",system-ui,sans-serif'},
+  {code:"zh", store:"zh-", ko:"중국어", native:"中文", tile:"中文", greet:"你好", b:"127", w:"688", mb:"29", c:"#D0201A", s:"#FFECEA", f:"'SC Local','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif", ready:1,
+    title:"中文", ph:"중국어, 병음, 독음, 뜻으로 검색 (예: 水, shuǐ, 수이, 물)", hd:"lang/zh/", fl:'"SC Local","PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC",sans-serif'}
 ];
 var KEY = "speakworld-lang";
 var by = {}; LANGS.forEach(function(l){ by[l.code] = l; });

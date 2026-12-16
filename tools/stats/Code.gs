@@ -42,7 +42,7 @@ var SV2 = {
 };
 var SV2_ORDER = {g: ['m', 'f', 'x'], a: ['10', '20', '30', '40', '50', '60'], p: ['vol', 'trip', 'work', 'live', 'int', 'ot']};
 var SV2_COL = {g: '성별', a: '연령대', p: '목적'}, SV2_MIN = 5;   // a question or a group with fewer answers than SV2_MIN is not shown in the app
-var LKO = {lo: '라오스어', th: '태국어', km: '크메르어', vi: '베트남어', id: '인도네시아어', ne: '네팔어', bn: '벵골어', mn: '몽골어', sw: '스와힐리어', rw: '르완다어', en: '영어', es: '스페인어', el: '그리스어'};
+var LKO = {lo: '라오스어', th: '태국어', km: '크메르어', vi: '베트남어', id: '인도네시아어', ne: '네팔어', bn: '벵골어', mn: '몽골어', sw: '스와힐리어', rw: '르완다어', en: '영어', es: '스페인어', el: '그리스어', zh: '중국어'};
 
 function doPost(e) {
   var bd0 = null, sy0 = null; try { var p0 = JSON.parse(e.postData.contents); bd0 = p0.board; sy0 = p0.sync; } catch (err) {}

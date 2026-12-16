@@ -1,5 +1,5 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.186.0";
+const SHELL="speakworld-shell-v1.187.0";
 /* v1.186.0 (RYU 2026-12-16 정리 2단계 "앱 설정 어둡게 쪽으로 맞추기"): one dark path — data-theme always light/dark (자동 = device), OS-only @media dark rules turned into [data-theme="dark"] rules, runtime #v40dark copy removed */
 /* v1.185.0 (RYU 2026-12-16, "글자가 조금 더 컸으면"): sentence reading line (.t2) ×1.12 on every device, ᵑ ʸ marks bigger (span.gm) */
 /* v1.184.3 (RYU 2026-12-16): Lao 9-06 sentence Korean typo 뜱카오 → 띱카오 (+ new Korean clip) */
@@ -61,7 +61,7 @@ const SHELL="speakworld-shell-v1.186.0";
 /* v1.126.0 (RYU 2026-12-10 둘 다 최근 7일): 나의 순위 오늘 · 최근 7일 · 전체 — the week ranking = the same last 7 days as the right panel bars; Code.gs keeps a day map per learner */
 /* v1.127.0 (RYU 2026-12-10): voice commands 중지 (full stop) + screens 문장 · 단어 · 퀴즈 · 홈 · 설정 · 찾기; command list in two groups 재생 · 화면 */
 /* v1.128.0 (RYU 2026-12-10 "모두 넣어줘"): voice 빠르게/느리게 (배속), 한 번…다섯 번/무한 (반복), 뜻 (Korean meaning once), 크게/작게 (text size); list group 설정 */
-const LANGS=["lo","th","rw","sw","km","bn","vi","ne","id","mn","en","es","el"];/* language codes; saved clips of each language: IndexedDB "audio-<code>" */
+const LANGS=["lo","th","rw","sw","km","bn","vi","ne","id","mn","en","es","el","zh"];/* language codes; saved clips of each language: IndexedDB "audio-<code>" */
 const JS="speakworld-js",STC="speakworld-static";/* STC: pictures, fonts, CSS, kept across versions (refreshed in the background) *//* versioned scripts (app.js?v=…, lang/<code>/data.js?v=…) live here, kept across versions, only the newest of each file kept */
 /* RYU 2026-11-29: a language's audio/index.js is kept when that language is first used, not all of them at install (1 MB at the first start) */
 const FILES=(["./","index.html","manifest.webmanifest","icon-180.png","icon-192.png","icon-32.png","icon-512.png","header.svg","header-day.svg","img/ele/main.webp","img/ele/happy.webp","img/ele/think.webp","img/ele/try.webp","img/ele/main-b.webp","img/ele/think-b.webp","intro.js","intro.css","app.css","img/qr.svg","langs.js","img/world/wide.jpg","img/world/phone.jpg"]);

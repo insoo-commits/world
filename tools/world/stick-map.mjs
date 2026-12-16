@@ -5,8 +5,8 @@
 // New language: add it to P and NM, rerun.
 import fs from "fs"; import {feature} from "topojson-client"; import {geoContains} from "d3-geo";
 const T=JSON.parse(fs.readFileSync("node_modules/world-atlas/land-110m.json"));const land=feature(T,T.objects.land);
-const P={kr:[126.98,37.57],lo:[102.6,17.97],th:[100.5,13.75],km:[104.92,11.55],vi:[105.85,21.03],id:[106.85,-6.21],ne:[85.32,27.72],bn:[90.41,23.81],mn:[106.92,47.92],sw:[39.28,-6.8],rw:[30.06,-1.95],en:[120.98,14.6],es:[270.8,13.69],el:[23.73,37.98]};
-const NM={lo:"라오스",th:"태국",km:"캄보디아",vi:"베트남",id:"인도네시아",ne:"네팔",bn:"방글라데시",mn:"몽골",sw:"탄자니아",rw:"르완다",en:"필리핀",es:"중미",el:"그리스"};
+const P={kr:[126.98,37.57],lo:[102.6,17.97],th:[100.5,13.75],km:[104.92,11.55],vi:[105.85,21.03],id:[106.85,-6.21],ne:[85.32,27.72],bn:[90.41,23.81],mn:[106.92,47.92],sw:[39.28,-6.8],rw:[30.06,-1.95],en:[120.98,14.6],es:[270.8,13.69],el:[23.73,37.98],zh:[116.40,39.90]};
+const NM={lo:"라오스",th:"태국",km:"캄보디아",vi:"베트남",id:"인도네시아",ne:"네팔",bn:"방글라데시",mn:"몽골",sw:"탄자니아",rw:"르완다",en:"필리핀",es:"중미",el:"그리스",zh:"중국"};
 const OUT=process.argv[2]||".";
 const has=(lon,lat)=>{const l=lon>180?lon-360:lon<-180?lon+360:lon;return lat>-57&&lat<80&&geoContains(land,[l,lat])};
 const dots=(rows,W,f)=>{let d="";for(let r=0;r<rows;r++)for(let q=0;q<W;q++){const [lon,lat]=f(q+.5,r+.5);if(has(lon,lat))d+=`<circle cx="${q+.5}" cy="${r+.5}" r=".36"/>`}return d};
