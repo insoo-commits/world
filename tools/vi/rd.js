@@ -23,11 +23,11 @@ const NU = {a:["ㅏ"],"ă":["ㅏ"],"â":["ㅓ"],e:["ㅐ"],"ê":["ㅔ"],i:["ㅣ"]
 const WJ = {"ㅏ":"ㅘ","ㅐ":"ㅙ","ㅓ":"ㅝ","ㅔ":"ㅞ","ㅣ":"ㅟ"};
 const YJ = {"ㅏ":"ㅑ","ㅐ":"ㅒ","ㅓ":"ㅕ","ㅔ":"ㅖ","ㅗ":"ㅛ","ㅜ":"ㅠ","ㅣ":"ㅣ"};
 const CJ = {c:"ㄱ",ch:"ㄱ",m:"ㅁ",n:"ㄴ",ng:"ㅇ",nh:"ㅇ",p:"ㅂ",t:"ㅌ","":""};
-const {tcoda} = require("../core/rdfix.js");   /* final t = ㅌ (RYU 2026-12-05) */
+const {tcoda} = require("../core/rdfix.js");   /* final t = ㅅ (textbook readings, RYU 2026-12-17) */
 const L = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ", M = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ", T = " ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ";
 const blk = (l, m, t) => String.fromCharCode(0xAC00 + (L.indexOf(l) * 21 + M.indexOf(m)) * 28 + (t ? T.indexOf(t) : 0));
 /* words the rules miss: Hangul as said */
-const EXC = {insu:"인수",seoul:"서울",jeonju:"전주",grab:"그랩",taxi:"딱씨",ok:"오께",wifi:"와이파이","wi-fi":"와이파이",atm:"아떼엠",
+const EXC = {insu:"인수","huế":"후에","quê":"꾸에",quen:"꾸엔","nhé":"녜",seoul:"서울",jeonju:"전주",grab:"그랩",taxi:"딱씨",ok:"오께",wifi:"와이파이","wi-fi":"와이파이",atm:"아떼엠",
   visa:"비자",email:"이메일",internet:"인떠넷",facebook:"페이스북",zalo:"잘로",sim:"씸",pin:"삔",video:"비데오",radio:"자디오",tivi:"띠비",
   karaoke:"까자오께",pizza:"삐자",coca:"꼬까",cola:"꼴라",bus:"부잇",kpop:"께이빱","k-pop":"께이빱",covid:"꼬빗",vitamin:"비따민",
   "sô-cô-la":"소꼴라",socola:"소꼬라",alo:"알로","alô":"알로",qr:"큐알",k:"까",mét:"멧",km:"끼로멧",kg:"끼로감",cm:"쎈띠멧",mm:"밀리멧",

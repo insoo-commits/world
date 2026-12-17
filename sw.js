@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.208.0";
+const SHELL="speakworld-shell-v1.209.0";
+/* v1.209.0 (RYU 2026-12-17 "라오스어 외에 다른 언어에서 교재나 인터넷 자료의 한국어 독음과 다른 것 모두 수정"): 13 packs besides lo/en: final t back to ㅅ (싸왓디, 슬라맛, 못, 앗살라무); s = ㅅ not ㅆ in es id mn ne el sw rw (그라시아스, 사야, 샌 배노, 야 사스); sw/rw k t p s back to ㅋ ㅌ ㅍ ㅅ of the old apps (아산테, 카리부, 무라코제); km/th/sw/rw Korean meanings hurt by the 12-05 rdpost (잘뫁) fixed; id Jl./yg·dgn·tdk/WC, el Σάββατο 사바또 · συγγνώμη 시그노미, es Av., vi Huế 후에 · quê 꾸에 · quen 꾸엔 · nhé 녜; sound-rule tips/help tables say ㅅ. tools/core/rdfix.js tcoda now ㅌ→ㅅ. */
 /* v1.208.0 (RYU 2026-12-17 "마지막 단어나 문장에서 우측 화살표 버튼을 누르면 처음으로"): → on the last word / sentence (one-line repeat, or a line held during 묶음/연속) goes back to the first; 묶음 재생 already wrapped */
 /* v1.207.3 (RYU 2026-12-17 "6-13-99 에서 빠이 발음이 전혀 들리지 않음"): Lao ໄປງານແຕ່ງງານ (1mf068t, female only) re-voiced as "ໄປ, ງານແຕ່ງງານ": read straight, Keomany swallowed ໄປ into ງານ; clip version 2 */
 /* v1.207.2 (RYU 2026-12-17 "종합정리 우측 독음에서는 ㄹ 이 앞으로 당겨져 오지 않은 것 같으니"): sentence 독음 now follow the word readings with ㄹㄹ (ຢ່າລືມ 야 름 → 얄름, ດີຫຼາຍ 디 라이 → 딜라이, ຄ່າລົດ 카 롣 → 칼롣, ພາສາລາວ 파싸 라오 → 파쌀라오 …): 341 distinct sentences (409 places) in lang/lo/data.js, made from the 100 word readings that carry ㄹㄹ */
