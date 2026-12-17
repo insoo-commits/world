@@ -1475,7 +1475,7 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
  /* v1.115.0 RYU 2026-12-08: a click (or a finger tap) makes the mascot say hello in the language, in a cute child's voice
     (img/ele/hi/<code>.mp3: Edge TTS female voice pitched up ×1.26 with ffmpeg; el = male voice ×1.6, rw = Swahili voice), with a speech bubble.
     The world screen (no language yet) says it in a different language each time */
- const HI={lo:["ສະບາຍດີ!","싸바이디!"],th:["สวัสดีค่ะ!","싸왓디 카!"],km:["សួស្តី!","쑤어쓰다이!"],vi:["Xin chào!","씬 짜오!"],id:["Halo!","할로!"],ne:["नमस्ते!","너머스떼!"],bn:["আসসালামু আলাইকুম!","앗살라무 알라이꿈!"],mn:["Сайн уу!","샌 오!"],sw:["Jambo!","잠보!"],rw:["Muraho!","무라호!"],en:["Hello!","헬로!"],es:["¡Hola!","올라!"],el:["Γεια σου!","야 수!"],zh:["你好！","니하오!"]};
+ const HI={lo:["ສະບາຍດີ!","싸바이디!"],th:["สวัสดีค่ะ!","싸왓디 카!"],km:["សួស្តី!","쑤어쓰다이!"],vi:["Xin chào!","씬 짜오!"],id:["Halo!","할로!"],ne:["नमस्ते!","나마스떼!"],bn:["আসসালামু আলাইকুম!","앗살라무 알라이꿈!"],mn:["Сайн уу!","샌 오!"],sw:["Jambo!","잠보!"],rw:["Muraho!","무라호!"],en:["Hello!","헬로!"],es:["¡Hola!","올라!"],el:["Γεια σου!","야 수!"],zh:["你好！","니하오!"]};
  let hiA=null,hiLast="";
  /* v1.159.0 RYU 2026-12-12 "학습안내의 말랑이도 … 터치하면 깡총": a tap or click on the 학습안내 말랑이 = hop + the same hello voice (its own speech bubble is already beside it, so no extra bubble) */
  document.addEventListener("click",ev=>{const e=ev.target;if(!(e instanceof HTMLImageElement)||e.classList.contains("eleb")||!e.closest("#guide .wzh")||!IQ.test(e.getAttribute("src")||""))return;

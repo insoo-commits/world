@@ -1,7 +1,7 @@
 /* Nepali (Devanagari) → Hangul reading (독음) for the SpeakWorld ne pack.
    Rules (one rule for every word; EXC only for words whose sound the rules miss):
    unaspirated क च ट त प → ㄲ ㅉ ㄸ ㄸ ㅃ, aspirated ख छ ठ थ फ → ㅋ ㅊ ㅌ ㅌ ㅍ, voiced and breathy ग घ ज झ ड ढ द ध ब भ → ㄱ ㄱ ㅈ ㅈ ㄷ ㄷ ㄷ ㄷ ㅂ ㅂ;
-   श ष स = s; व = b, w only after another consonant (स्वागत 스와갓); inherent vowel अ = 어 (Nepali [ʌ]), आ = 아;
+   श ष स = s; व = b, w only after another consonant (स्वागत 스와갓); inherent vowel अ = 아 like आ (Nepali [ʌ], but Korean books and sites write 나마스떼, RYU 2026-12-18), आ = 아;
    word-final inherent vowel dropped, kept in one-letter words (म 머, छ 처, र 러) and after a cluster (गर्छ 거르처, हुन्छ 훈처);
    C+य = y-vowel (धन्यवाद 던녀바드); ं = ㅁ before p b m, ㅇ before k g, ㄴ before other stops and न, else (word end, before य र ल व स ह) only a nasal vowel, not written; ँ (nasal vowel) not written;
    codas: k→ㄱ, t ṭ→ㅅ, p→ㅂ, n→ㄴ, m→ㅁ, ng→ㅇ, l→ㄹ (ल between vowels = ㄹㄹ: मलाई 멀라이), r → 르; other final consonants get ㅡ, or 이 after च छ ज झ. */
@@ -12,7 +12,7 @@ const NUK = w => w.normalize("NFC").replace(/ड़|ड़/g, "").replace(/�
 const V = {"अ":"A","आ":"a","इ":"i","ई":"i","उ":"u","ऊ":"u","ऋ":"ri","ए":"e","ऐ":"ai","ओ":"o","औ":"au","ऍ":"e","ऑ":"o"};
 const S = {"ा":"a","ि":"i","ी":"i","ु":"u","ू":"u","ृ":"ri","े":"e","ै":"ai","ो":"o","ौ":"au","ॅ":"e","ॉ":"o"};
 const HAL = "्";
-/* words the rules miss: written as phones (A = 어, a = 아; "." between syllables is not needed) */
+/* words the rules miss: written as phones (A = inherent vowel, now also 아; a = 아; "." between syllables is not needed) */
 const EXC = {"काठमाडौं":"kaThmaDau","काठमाडौँ":"kaThmaDau","इन्सु":"insu","सिउल":"siul","जन्जु":"janju","कोरिया":"koriya","कोरियाली":"koriyali",
   "पोखरा":"pokhara","भक्तपुर":"bhaktApur","ललितपुर":"lAlitpur","बस":"bAs","बसपार्क":"bAspark","चिया":"ciya","ठिक":"Thik","ठीक":"Thik","एक":"ek","अनि":"Ani","संग":"sAnggA","सँग":"sAnggA","सङ्ग":"sAnggA","आज":"ajA","सेवा":"sewa","सेवाको":"sewako","तपाईं":"tApai","तपाईँ":"tApai"};
 function aksharas(w){
@@ -53,9 +53,9 @@ function phones(w){
 const ON = {k:"ㄲ",kh:"ㅋ",g:"ㄱ",gh:"ㄱ",c:"ㅉ",ch:"ㅊ",j:"ㅈ",jh:"ㅈ",T:"ㄸ",Th:"ㅌ",D:"ㄷ",Dh:"ㄷ",t:"ㄸ",th:"ㅌ",d:"ㄷ",dh:"ㄷ",n:"ㄴ",
   p:"ㅃ",ph:"ㅍ",b:"ㅂ",bh:"ㅂ",m:"ㅁ",r:"ㄹ",l:"ㄹ",s:"ㅅ",h:"ㅎ",ng:"ㅇ",y:"ㅇ",w:"ㅇ","":"ㅇ"};
 const CODA = {k:"ㄱ",T:"ㅌ",t:"ㅌ",p:"ㅂ",n:"ㄴ",m:"ㅁ",ng:"ㅇ",l:"ㄹ"};
-const VJ = {a:"ㅏ",A:"ㅓ",i:"ㅣ",u:"ㅜ",e:"ㅔ",o:"ㅗ",E:"ㅐ"};
-const VY = {a:"ㅑ",A:"ㅕ",i:"ㅣ",u:"ㅠ",e:"ㅖ",o:"ㅛ",E:"ㅒ"};
-const VW = {a:"ㅘ",A:"ㅝ",i:"ㅟ",u:"ㅜ",e:"ㅞ",o:"ㅝ",E:"ㅙ"};
+const VJ = {a:"ㅏ",A:"ㅏ",i:"ㅣ",u:"ㅜ",e:"ㅔ",o:"ㅗ",E:"ㅐ"};
+const VY = {a:"ㅑ",A:"ㅑ",i:"ㅣ",u:"ㅠ",e:"ㅖ",o:"ㅛ",E:"ㅒ"};
+const VW = {a:"ㅘ",A:"ㅘ",i:"ㅟ",u:"ㅜ",e:"ㅞ",o:"ㅝ",E:"ㅙ"};
 const {tcoda} = require("../core/rdfix.js");   /* final t = ㅅ (textbook readings, RYU 2026-12-17) */
 const L = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ", MV = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ", T = " ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ";
 const syl = (o, v, t) => String.fromCharCode(0xAC00 + (L.indexOf(o) * 21 + MV.indexOf(v)) * 28 + (t ? T.indexOf(t) : 0));
