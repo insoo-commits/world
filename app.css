@@ -3967,3 +3967,10 @@ html body #app .rvw .rr>.rl .ri>s{position:absolute;left:0;margin:0}
 #app .star.vpop{animation:vpop .5s ease-out}
 /* v1.205.0 (RYU 2026-12-17 "종합정리에서도 단어장과 같이 하단에 음영"): key word in the 종합정리 sentence = same highlighter shade under the lower part as the 단어카드 example word */
 html body #app .rvw .rr .sl mark{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--lc) 18%,transparent) 62%);text-decoration:none;border-radius:2px}
+/* v1.205.1 (RYU 2026-12-17 "이게 아직 맞지 않아"): 종합정리 key sentence follows the 단어카드 example exactly — word colour lc 55% + ink; while playing the sentence turns --play blue and the key word drops the shade and turns ink (no muddy box on the blue row) */
+html body #app#app#app#app#app#app#app#app#app#app#app .rvw .rr .sl mark{color:color-mix(in srgb,var(--lc) 55%,var(--ink))}
+html body #app#app#app#app#app#app#app#app#app#app#app .rvw .rvs.playing .sl{color:var(--play)}
+html body #app#app#app#app#app#app#app#app#app#app#app .rvw .rvs.playing .sl mark{background:none;color:var(--ink);-webkit-text-fill-color:currentColor}
+/* dark: same as the dark 단어카드 example — key word J-acc 44% + white (playing too), sentence text = card sentence colour, also while playing */
+html.lc[data-theme="dark"] body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16) .rvw .rr .sl mark{color:color-mix(in srgb,var(--J-acc) 44%,#fff)}
+html.lc[data-theme="dark"] body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16) .rvw .rr .sl{color:color-mix(in srgb,var(--lc) 5%,#E6E9F0)}
