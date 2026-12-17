@@ -91,7 +91,7 @@ const CODA = {k:"ㄱ",T:"ㅌ",t:"ㅌ",p:"ㅂ",n:"ㄴ",m:"ㅁ",ng:"ㅇ",NG:"ㅇ",
 const GEM = {k:"ㄱ",kh:"ㄱ",g:"ㄱ",gh:"ㄱ",T:"ㅅ",Th:"ㅅ",D:"ㅅ",Dh:"ㅅ",t:"ㅅ",th:"ㅅ",d:"ㅅ",dh:"ㅅ",c:"ㅅ",ch:"ㅅ",j:"ㅅ",jh:"ㅅ",p:"ㅂ",ph:"ㅂ",b:"ㅂ",bh:"ㅂ",sh:"ㅅ",s:"ㅅ"};
 const VJ = {a:"ㅏ",i:"ㅣ",u:"ㅜ",e:"ㅔ",o:"ㅗ",E:"ㅐ"};
 const VY = {a:"ㅑ",i:"ㅣ",u:"ㅠ",e:"ㅖ",o:"ㅛ",E:"ㅒ"};
-const {tcoda} = require("../core/rdfix.js");   /* final t = ㅌ (RYU 2026-12-05) */
+const {tcoda} = require("../core/rdfix.js");   /* final t = ㅅ (textbook readings, RYU 2026-12-17) */
 const L = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ", MV = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ", T = " ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ";
 const syl = (o, v, t) => String.fromCharCode(0xAC00 + (L.indexOf(o) * 21 + MV.indexOf(v)) * 28 + (t ? T.indexOf(t) : 0));
 function fixNg(q){ const o = []; q.forEach((t, k) => { o.push(t); if (t.c === "ng" && q[k+1] && (q[k+1].c === "l" || q[k+1].c === "r")) o.push({c:"g"}); }); return o; }

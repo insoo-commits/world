@@ -7,15 +7,15 @@
      an unstressed ι/η/ει/οι between a consonant and a vowel is a y-glide only after γ, χ and λ/ν/κ at a word's end syllable is kept full (μια 미아).
    π τ κ are not breathy in Greek, so ㅃ ㄸ ㄲ like the app's other packs. Stress marks are dropped (the voice shows them).
    EXC: names and words said differently from the rules. */
-const {tcoda} = require("../core/rdfix.js");   /* final t = ㅌ (RYU 2026-12-05) */
+const {tcoda} = require("../core/rdfix.js");   /* final t = ㅅ (textbook readings, RYU 2026-12-17) */
 const L = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ", M = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ", T = " ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ";
 const blk = (l, m, t) => String.fromCharCode(0xAC00 + (L.indexOf(l) * 21 + M.indexOf(m)) * 28 + (t ? T.indexOf(t) : 0));
 const VW = {a: "ㅏ", e: "ㅔ", i: "ㅣ", o: "ㅗ", u: "ㅜ"}, YV = {a: "ㅑ", e: "ㅖ", i: "ㅣ", o: "ㅛ", u: "ㅠ"};
 /* sound tokens: vowels a e i o u; consonants: p t k b d g (μπ ντ γκ), v f T (θ) D (δ) G (γ) h (χ) s z C (τσ) J (τζ) m n l r N (ŋ) Y (glide) */
-const ON = {p: "ㅃ", t: "ㄸ", k: "ㄲ", b: "ㅂ", d: "ㄷ", g: "ㄱ", v: "ㅂ", f: "ㅍ", T: "ㅆ", D: "ㄷ", G: "ㄱ", h: "ㅎ", s: "ㅆ", z: "ㅈ", C: "ㅊ", J: "ㅈ", m: "ㅁ", n: "ㄴ", l: "ㄹ", r: "ㄹ", N: "ㅇ", Y: "ㅇ"};
+const ON = {p: "ㅃ", t: "ㄸ", k: "ㄲ", b: "ㅂ", d: "ㄷ", g: "ㄱ", v: "ㅂ", f: "ㅍ", T: "ㅆ", D: "ㄷ", G: "ㄱ", h: "ㅎ", s: "ㅅ", z: "ㅈ", C: "ㅊ", J: "ㅈ", m: "ㅁ", n: "ㄴ", l: "ㄹ", r: "ㄹ", N: "ㅇ", Y: "ㅇ"};
 const CODA = {n: "ㄴ", m: "ㅁ", l: "ㄹ", N: "ㅇ", k: "ㄱ", p: "ㅂ"};
 const SYL = {p: "쁘", t: "뜨", k: "끄", b: "브", d: "드", g: "그", v: "브", f: "프", T: "쓰", D: "드", G: "그", h: "흐", s: "스", z: "즈", C: "츠", J: "즈", m: "므", n: "느", l: "르", r: "르", N: "응", Y: "이"};
-const EXC = {"ίνσου": "인수", "μίντζι": "민지", "κορέα": "꼬레아", "σεούλ": "서울", "ok": "오케이", "wifi": "와이파이", "sms": "에스엠에스", "atm": "에이티엠", "email": "이메일", "app": "앱",
+const EXC = {"ίνσου": "인수", "συγγνώμη": "시그노미", "μίντζι": "민지", "κορέα": "꼬레아", "σεούλ": "서울", "ok": "오케이", "wifi": "와이파이", "sms": "에스엠에스", "atm": "에이티엠", "email": "이메일", "app": "앱",
   "km": "킬로메뜨라", "kg": "킬로", "€": "에브로", "κτελ": "끄뗄"};
 for (const k of Object.keys(EXC)){ const v = EXC[k]; delete EXC[k]; EXC[k.toLowerCase().normalize("NFD").replace(/[\u0301]/g, "").normalize("NFC").replace(/ς/g, "σ")] = v; }
 const bad = new Set();
@@ -40,7 +40,7 @@ function toks(w){
     if (two === "γχ" || two === "γξ"){ o.push("N"); i++; continue; }
     if (two === "τσ"){ o.push("C"); i += 2; continue; }
     if (two === "τζ"){ o.push("J"); i += 2; continue; }
-    if (c === n && "λμνπτκσρ".includes(c)){ i++; continue; }          /* double letters sound once (άλλο: λ is put on the block before anyway) */
+    if (c === n && "βλμνπτκσρ".includes(c)){ i++; continue; }          /* double letters sound once (άλλο: λ is put on the block before anyway) */
     const S = {"α": "a", "ε": "e", "η": "i", "ι": "i", "ϊ": "i", "υ": "i", "ϋ": "i", "ο": "o", "ω": "o",
       "β": "v", "γ": "G", "δ": "D", "ζ": "z", "θ": "T", "κ": "k", "λ": "l", "μ": "m", "ν": "n", "π": "p", "ρ": "r", "σ": "s", "τ": "t", "φ": "f", "χ": "h"}[c];
     if (S){ o.push(S); i++; continue; }
