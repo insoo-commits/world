@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.207.3";
+const SHELL="speakworld-shell-v1.208.0";
+/* v1.208.0 (RYU 2026-12-17 "마지막 단어나 문장에서 우측 화살표 버튼을 누르면 처음으로"): → on the last word / sentence (one-line repeat, or a line held during 묶음/연속) goes back to the first; 묶음 재생 already wrapped */
 /* v1.207.3 (RYU 2026-12-17 "6-13-99 에서 빠이 발음이 전혀 들리지 않음"): Lao ໄປງານແຕ່ງງານ (1mf068t, female only) re-voiced as "ໄປ, ງານແຕ່ງງານ": read straight, Keomany swallowed ໄປ into ງານ; clip version 2 */
 /* v1.207.2 (RYU 2026-12-17 "종합정리 우측 독음에서는 ㄹ 이 앞으로 당겨져 오지 않은 것 같으니"): sentence 독음 now follow the word readings with ㄹㄹ (ຢ່າລືມ 야 름 → 얄름, ດີຫຼາຍ 디 라이 → 딜라이, ຄ່າລົດ 카 롣 → 칼롣, ພາສາລາວ 파싸 라오 → 파쌀라오 …): 341 distinct sentences (409 places) in lang/lo/data.js, made from the 100 word readings that carry ㄹㄹ */
 /* v1.207.1 (RYU 2026-12-17 "종합정리묶음에서 문장 독음에는 f 와 같은 발음기호가 빠졌으니 추가해줘"): 종합정리 key-sentence 독음 uses fmk (f mark + ʸ ᵑ), f .82em there; 237 of 238 f sentences marked (1995 read 판… breaks the ㅍ count, left plain) */
