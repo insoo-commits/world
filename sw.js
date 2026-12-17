@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.204.2";
+const SHELL="speakworld-shell-v1.205.0";
+/* v1.205.0 (RYU 2026-12-17): 종합정리 key word gets the 단어카드 highlighter shade (app.css) */
 /* v1.204.2 (RYU 2026-12-17 "손대지 않으면 10분만 인정하자"): study time while sound plays untouched counts up to 10 min (was 30); help text says so */
 /* v1.204.1 (RYU 2026-12-17 "y 표시와 응 성조기호가 너무 작은데"): ᵑ ʸ marks 1.4 → 1.6em, and 종합정리 key-sentence 독음, 찾기 results, 퀴즈 answers/wrong-word lists now wrap them in span.gm too (they were plain, so tiny) */
 /* v1.204.0 (RYU 2026-12-17 "종합정리 묶음을 공부하면 공부한 묶음에 안들어가니?"): 종합정리 (-R/99) bundles now count like other bundles: 공부한 묶음 (studied + total), 오늘 연 묶음, sub progress bar, 다음 새 묶음 */
