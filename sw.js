@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.203.0";
+const SHELL="speakworld-shell-v1.204.0";
+/* v1.204.0 (RYU 2026-12-17 "종합정리 묶음을 공부하면 공부한 묶음에 안들어가니?"): 종합정리 (-R/99) bundles now count like other bundles: 공부한 묶음 (studied + total), 오늘 연 묶음, sub progress bar, 다음 새 묶음 */
 /* v1.203.0 (RYU 2026-12-17): a bundle counts as studied (stats "lesson", 진도·연속·오늘) after 1 minute on screen, not 10 s; help/stats text says 1분; Code.gs learners = devices with at least one bundle (tools/stats, Apps Script redeploy) */
 /* v1.202.1 (RYU 2026-12-17): 종합정리 ★ (click or V) during 묶음/연속 no longer redraws the table: playing shade stays, a ★ row stays until the next redraw (숨기기 too), row ids = whole-list place */
 /* v1.202.0 (RYU 2026-12-17): V key = ★ on/off for the playing (or last tapped) word card / 종합정리 row, in the H list + help; 종합정리 words with no 관련 낱말 (607, Lao) get at least one ↔ ≈ + ≠ item */

@@ -1235,7 +1235,8 @@ const STATS_URL=LANG.stats||"";/* RYU 2026-11-26: 라오어 앱 전용 시트 (t
 const APPVER=((document.querySelector(".ver")||{}).textContent||"").split("·")[0].trim();
 const dayStr=MINE.day;/* 내 학습 카드 계산은 공용 부품 core mine (2026-11-28) */
 let SEEN=store.get(LK+"seen",{}),DAYS=store.get(LK+"days",[]),TD=store.get(LK+"td",null),PREF=store.get(LK+"pref",{});
-const LORDER=()=>PARTS.flatMap(p=>p.subs.flatMap(s=>s.b)).filter(id=>B[id]&&!B[id].info);
+/* v1.204.0 (RYU 2026-12-17 "종합정리 묶음을 공부하면 공부한 묶음에 안들어가니?"): 종합정리 counts as a bundle (studied + total), other reading pages still do not */const BCOUNT=id=>!!(B[id]&&(!B[id].info||B[id].rv));
+const LORDER=()=>PARTS.flatMap(p=>p.subs.flatMap(s=>s.b)).filter(BCOUNT);
 const isSeen=id=>!!(SEEN[id]||DONE[id]);
 const today=()=>TD=MINE.fresh(TD,t=>({d:t,s:{},q:0}));
 const bname=id=>(BLAB[id]||[B[id]?B[id].t:id])[0];
@@ -1486,7 +1487,7 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
   const b=document.createElement("div");b.className="elehi";b.setAttribute("aria-hidden","true");b.innerHTML=`<b lang="${c}">${HI[c][0]}</b><small>${HI[c][1]}</small>`;par.appendChild(b);
   const a=e.getBoundingClientRect(),q=par.getBoundingClientRect();const z=q.width/par.offsetWidth||1;/* PC pages use CSS zoom: rects are zoomed, left/top are not */b.style.left=((a.left-q.left+a.width/2)/z-par.clientLeft+par.scrollLeft)+"px";b.style.top=((a.top-q.top)/z-par.clientTop+par.scrollTop)+"px";
   setTimeout(()=>{b.classList.add("out");setTimeout(()=>b.remove(),300)},1900)})})();
-function track(id){if(!id||!B[id])return;/* v4.13: 도움말·라오스 같은 읽을거리도 통계에는 보냄 (phasaKAO처럼), 내 진도에는 넣지 않음 */if(B[id].info){ST.lesson(id);return}ST.lesson(id,rec)}
+function track(id){if(!id||!B[id])return;/* v4.13: 도움말·라오스 같은 읽을거리도 통계에는 보냄 (phasaKAO처럼), 내 진도에는 넣지 않음 */if(B[id].info&&!B[id].rv){ST.lesson(id);return}ST.lesson(id,rec)}
 /* v4.51 (v1.203.0부터 1분): 1분 넘게 본 묶음만 내 학습 기록에 (ST.lesson이 부름) */
 function rec(id){const t=today();if(!SEEN[id]){SEEN[id]=t.d;store.set(LK+"seen",SEEN)}
   {const nd=MINE.addDay(DAYS,t.d);if(nd!==DAYS){DAYS=nd;store.set(LK+"days",DAYS)}}
@@ -1507,7 +1508,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-mine]");if
 
 /* ---------- 소분류 진도 막대 ---------- */
 afterTop(function(){
-  document.querySelectorAll("#subs .sub").forEach(b=>{const s=SUBS[b.dataset.sub];if(!s)return;const L=s.b.filter(id=>B[id]&&!B[id].info);if(!L.length)return;const n=L.filter(isSeen).length;if(!n)return;
+  document.querySelectorAll("#subs .sub").forEach(b=>{const s=SUBS[b.dataset.sub];if(!s)return;const L=s.b.filter(BCOUNT);if(!L.length)return;const n=L.filter(isSeen).length;if(!n)return;
     b.insertAdjacentHTML("beforeend",`<i class="sprog${n===L.length?" full":""}" style="--p:${(100*n/L.length).toFixed(0)}%" title="${n} / ${L.length}"></i>`)})});
 
 /* ---------- 폰: 팁을 그림 아래 버튼 안에 접기 ---------- */
