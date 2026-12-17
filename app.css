@@ -3974,3 +3974,6 @@ html body #app#app#app#app#app#app#app#app#app#app#app .rvw .rvs.playing .sl mar
 /* dark: same as the dark 단어카드 example — key word J-acc 44% + white (playing too), sentence text = card sentence colour, also while playing */
 html.lc[data-theme="dark"] body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16) .rvw .rr .sl mark{color:color-mix(in srgb,var(--J-acc) 44%,#fff)}
 html.lc[data-theme="dark"] body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16) .rvw .rr .sl{color:color-mix(in srgb,var(--lc) 5%,#E6E9F0)}
+/* v1.205.2 (RYU 2026-12-17 "단어장과 마찬가지로 채워진 네모, 최하단에서만 하단에 둥근모서리"): 종합정리 playing row = square filled block like the 단어카드 playing line; only a row at the very bottom of the table card rounds its bottom corners (card radius 16 minus border) */
+html body #app#app#app#app#app#app#app#app#app#app#app .rvw .rr:not(.rh):has(.rvs.playing){border-radius:0}
+html body #app#app#app#app#app#app#app#app#app#app#app .rvw .rvbody>.rr:not(.rh):last-child:has(.rvs.playing){border-radius:0 0 15px 15px}
