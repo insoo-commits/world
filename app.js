@@ -1365,7 +1365,7 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
       (t.translations?grp("tr","번역","찾기·번역에서 번역한 문장",tiles([tile(fmt(t.translations),"번역","문장 수")])+(d.daily&&d.daily.some(r=>r[3])?sub("날마다 번역한 문장 (최근 14일)",vbars(d.daily.slice(-14).map(r=>[r[0].slice(5),r[3]||0]),"#2E6BC4"),1):"")):"")+
       grp("dev","기기","어떤 기기로 공부하나",(d.devices&&d.devices.length?sub("기기 종류",donut(d.devices.map(r=>[{phone:"휴대폰",tablet:"태블릿",computer:"컴퓨터"}[r[0]]||r[0],r[1]]))):"")+(d.os&&d.os.length?sub("운영체제",hbars(d.os)):""))+
       (sv?grp("sv","만족도 설문","학습자가 남긴 평가",sv.replace(/<section class="stcard( wide)?"><h3>([^<]*)(?:<small[^>]*>[^<]*<\/small>)?<\/h3>/g,(m,w,h)=>`<div class="stsub${w?" wide":""}"><h4>${h}</h4>`).replace(/<\/section>/g,"</div>")):"")+
-      `<p class="stnote">${d.updated?"업데이트 "+esc(d.updated):""}${d.first?" · "+esc(d.first)+"부터":""}. ${d.tl===LANG.code?esc(LANG.name)+"를 공부한 기기만 센 합계예요":"모든 언어를 합친 합계예요"}. 이름 없이 모아요. 순위는 동물 별명으로만 보여 줘요. 묶음 열람은 1분 넘게 본 묶음만 셉니다(2026-11-28부터 10초, 2026-12-17부터 1분).</p></div>`}
+      `<p class="stnote">${d.updated?"업데이트 "+esc(d.updated):""}${d.first?" · "+esc(d.first)+"부터":""}. ${d.tl===LANG.code?esc(LANG.name)+" 합계예요":"모든 언어를 합친 합계예요"}. 학습자는 묶음을 1분 넘게 공부한 기기만 세요. 이름 없이 모아요. 순위는 동물 별명으로만 보여 줘요. 묶음 열람은 1분 넘게 본 묶음만 셉니다(2026-11-28부터 10초, 2026-12-17부터 1분).</p></div>`}
   /* v1.156.2 RYU 2026-12-11 ("인원수가 첫화면과 다른데 같은 기준으로"): 전체 = 학습자 수 (첫 화면·학습자 칸과 같은 totals.devices), 오늘·최근 7일 = 그 기간에 공부한 사람 수라고 밝혀 씀.
   /* v1.156.0: 학습 시간 순위 카드. 1·2·3위 + 내 등수(앞뒤 한 명). 오늘·최근 7일·전체는 옆 패널과 같은 선택(LK+"rkm")을 씀 */
   const RKN={d:"오늘",w:"최근 7일",a:"전체"};let RKM="w";try{RKM=JSON.parse(localStorage.getItem(LK+"rkm")||'"w"')}catch(e){}if(!RKN[RKM])RKM="w";
