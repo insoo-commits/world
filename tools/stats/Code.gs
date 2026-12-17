@@ -19,6 +19,7 @@
  *   번호 | 올린 때 | 종류 | 제목 | 내용 | 별명 | 운영자 답변 | 숨김 | 고친 때 | 공부 언어 | 앱 버전 | 기기 id | 비밀번호(암호)
  *   RYU: write an answer in "운영자 답변" and it shows under the post; tick "숨김" and the post disappears from the app.
  *   The password is never stored: only a salted SHA-256 hash ("비밀번호(암호)"), so nobody can read it back.
+ * v1.203.1 (RYU 2026-12-17): older "lesson" rows (10 s apps) re-counted as 1 minute from the device clock (lessonOk_).
  * v1.203.0 (RYU 2026-12-17): learners = devices that opened at least one bundle (1 minute) in the language; totals.visitors = every device.
  * v1.121.0 (RYU 2026-12-09): GET ?mytime=1 = one device's own past study time for the PC side panel (see myTime_).
  * v1.122.0 (RYU 2026-12-09): 기기 연결 — sheet "sync" (made by itself), GET ?sync=1 / POST {sync} (see syncGet_ / syncPut_).
@@ -293,6 +294,39 @@ function trCount_() {
   return {total: t, month: m, mon: mon};
 }
 
+/* v1.203.1 (RYU 2026-12-17 "그전의 것도 1분 이상으로 다시 카운트할 수는 없니?"): which "lesson" rows count as a bundle studied for 1 minute.
+   App v1.203.0+ (rows with a study language) only send "lesson" after 1 minute: always kept. Older apps sent it after 10 s, so the time on the
+   bundle is estimated from the device's own clock (device time; the received time is per batch): a lesson is written at the 10 s mark, so the
+   gap to the same device's next "lesson" (same language) = the time spent on that bundle. Kept when that gap is 60 s or more. When no next
+   lesson comes within 30 minutes, it is kept only if another event of that bundle sitting (quiz, play, speak …, not open / tr) came 50 s or
+   more after it (10 s + 50 s = 1 minute); a lone short look before closing the app is left out. Rows whose device time cannot be read are kept. */
+function lessonOk_(rows, tlOf, ver) {
+  var ok = {}, by = {}, NEW = 1203000, GAP = 30 * 60000;
+  var tms = function (s) { var m = /^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d):(\d\d)([+-])(\d\d):(\d\d)$/.exec(String(s || '')); if (!m) return NaN;
+    return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]) - (m[7] === '-' ? -1 : 1) * (+m[8] * 60 + +m[9]) * 60000; };
+  rows.forEach(function (r, i) {
+    var ev = r[3]; if (ev === 'open' || ev === 'tr') return;
+    if (ev === 'lesson' && r[12] && ver(r[9]) >= NEW) { ok[i] = 1; return; }
+    var t = tms(r[1]); if (isNaN(t)) { if (ev === 'lesson') ok[i] = 1; return; }
+    var k = String(r[2]) + '|' + tlOf(r); (by[k] || (by[k] = [])).push([t, i, ev === 'lesson' && !(r[12] && ver(r[9]) >= NEW)]);
+  });
+  Object.keys(by).forEach(function (k) {
+    var a = by[k].sort(function (x, y) { return x[0] - y[0] || x[1] - y[1]; });
+    for (var j = 0; j < a.length; j++) {
+      if (!a[j][2]) continue;
+      var t0 = a[j][0], keep = false, far = 0;
+      for (var n = j + 1; n < a.length && a[n][0] - t0 <= GAP; n++) {
+        var isL = rows[a[n][1]][3] === 'lesson';
+        if (isL) { keep = a[n][0] - t0 >= 60000; far = -1; break; }
+        far = Math.max(far, a[n][0] - t0);
+      }
+      if (far >= 0 && !keep) keep = far >= 50000;
+      if (keep) ok[a[j][1]] = 1;
+    }
+  });
+  return ok;
+}
+
 function stats_(only) {
   var TZ = 'Asia/Seoul', sh = sheet_(EVENTS), n = sh.getLastRow() - 1;
   var rows = n > 0 ? sh.getRange(2, 1, n, HEAD.length).getValues() : [];
@@ -315,10 +349,12 @@ function stats_(only) {
      opened the app / the language (Lao is first in the list, PhasaLAO forwards) still count in opens, quizzes etc., but not as learners;
      totals.visitors keeps the old count (every device that opened it). */
   var tlOf_ = function (r) { var c = r[4] instanceof Date ? '' : String(r[4] || ''); return String(r[12] || (/^([a-z]{2,3}):/.exec(c) || [])[1] || 'lo'); };
-  var studied = {}, seen = {}; rows.forEach(function (r) { if (r[3] === 'lesson') studied[tlOf_(r) + '|' + r[2]] = 1; });
+  var okL = lessonOk_(rows, tlOf_, ver_);
+  var studied = {}, seen = {}; rows.forEach(function (r, i) { if (r[3] === 'lesson' && okL[i]) studied[tlOf_(r) + '|' + r[2]] = 1; });
   t.visitors = 0;
-  rows.forEach(function (r) {
+  rows.forEach(function (r, i) {
     var g0 = ghost[String(r[12] || '') + '|' + r[2]]; if (g0 && g0.only) return;
+    if (r[3] === 'lesson' && !okL[i]) return;   // a bundle seen for less than 1 minute (see lessonOk_)
     var when = r[0] instanceof Date ? r[0] : new Date(r[0]); if (isNaN(when)) return;
     var id = String(r[2]), ev = r[3], code = r[4] instanceof Date ? Utilities.formatDate(r[4], TZ, 'yy-MM-dd').replace(/^0/, '') : String(r[4] || ''), day = Utilities.formatDate(when, TZ, 'yyyy-MM-dd'), mon = day.slice(0, 7);
     var tl = String(r[12] || (/^([a-z]{2,3}):/.exec(code) || [])[1] || 'lo');  // rows from before SpeakWorld are PhasaLAO (lo)
