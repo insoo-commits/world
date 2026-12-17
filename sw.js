@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.209.1";
+const SHELL="speakworld-shell-v1.209.2";
+/* v1.209.2 (RYU 2026-12-18 "네팔과 베트남어는 너의 생각에 맡김"): ne inherent vowel अ read 아 like Korean books/sites (너머스떼 → 나마스떼, 단냐바드, letter names 까 카 가 …); vi o-glides oa/oe = 오아/오애 (hoa 호아, điện thoại 디엔 토아이, khỏe 코애, Thanh Hóa 타잉 호아), qu- stays 꽈. */
 /* v1.209.1 (RYU 2026-12-18 "첫글자 쓰를 많은 경우 씨 라고 발음 … 음성을 수정"): Lao ຊື້ (buy) + next syllable was voiced like ຊີ້ (씨) by Edge TTS; 262 clips (215 female + 47 male) re-voiced with a zero-width space between ື and ້ (RYU chose A by ear), written-space 0.35 s pauses kept; rule added to say() in tools/lo/add/build.js; clip versions +1. */
 /* v1.209.0 (RYU 2026-12-17 "라오스어 외에 다른 언어에서 교재나 인터넷 자료의 한국어 독음과 다른 것 모두 수정"): 13 packs besides lo/en: final t back to ㅅ (싸왓디, 슬라맛, 못, 앗살라무); s = ㅅ not ㅆ in es id mn ne el sw rw (그라시아스, 사야, 샌 배노, 야 사스); sw/rw k t p s back to ㅋ ㅌ ㅍ ㅅ of the old apps (아산테, 카리부, 무라코제); km/th/sw/rw Korean meanings hurt by the 12-05 rdpost (잘뫁) fixed; id Jl./yg·dgn·tdk/WC, el Σάββατο 사바또 · συγγνώμη 시그노미, es Av., vi Huế 후에 · quê 꾸에 · quen 꾸엔 · nhé 녜; sound-rule tips/help tables say ㅅ. tools/core/rdfix.js tcoda now ㅌ→ㅅ. */
 /* v1.208.0 (RYU 2026-12-17 "마지막 단어나 문장에서 우측 화살표 버튼을 누르면 처음으로"): → on the last word / sentence (one-line repeat, or a line held during 묶음/연속) goes back to the first; 묶음 재생 already wrapped */
