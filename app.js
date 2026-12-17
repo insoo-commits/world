@@ -674,7 +674,7 @@ const INFO_CHECKED="2026년 12월";const infoChk=(id,h)=>{const s=Object.values(
 function renderTop(){
   const all=Object.values(B).filter(b=>!b.info),nw=all.reduce((n,b)=>n+b.w.length,0),kn=Object.keys(known).length;
   const bs=b=>b.w.reduce((m,w)=>m+w[4].length,0)+b.pr.length*2+b.dl.length+(b.sm&&b.sm[0]?1:0);const ns=all.reduce((n,b)=>n+bs(b),0);
-  $("#stats").innerHTML=`<span><b>${all.length}</b>묶음</span><span><b>${nw.toLocaleString()}</b>단어</span><span><b>${ns.toLocaleString()}</b>문장</span>`;
+  $("#stats").innerHTML=`<span><b>${Object.values(B).filter(b=>!b.info||b.rv).length/* v1.205.2 (RYU 2026-12-17 "전체 묶음수 … 모두 넣어줘"): 종합정리 counted, same total as stats and language list */}</b>묶음</span><span><b>${nw.toLocaleString()}</b>단어</span><span><b>${ns.toLocaleString()}</b>문장</span>`;
   $("#groups").innerHTML=PARTS.map(p=>p.id==="PH"/* v1.178.0 (RYU 2026-12-15, 개선 제안 6): 도움말 = a small "?" tab at the end, so every study tab fits on a PC row */?`<button class="group gh" data-g="PH" data-part="PH" aria-pressed="${S.part==="PH"}" aria-label="${esc(p.ko)}" title="${esc(p.ko)}"><i></i><span class="ghq" aria-hidden="true">?</span></button>`:`<button class="group" data-g="${p.id}" data-part="${p.id}" aria-pressed="${p.id===S.part}"><i></i>${esc(p.ko)} <small>${p.subs.reduce((n,s)=>n+s.b.length,0)}</small></button>`).join("");
   const p=PARTS.find(p=>p.id===S.part);
   $("#subs").innerHTML=p.subs.map(s=>`<button class="sub" role="tab" data-sub="${s.id}" aria-selected="${s.id===S.sub}"><span class="code">${esc(s.code.split("-")[1])}</span><span class="name">${esc(s.name)}</span></button>`).join("");
