@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.207.1";
+const SHELL="speakworld-shell-v1.207.2";
+/* v1.207.2 (RYU 2026-12-17 "종합정리 우측 독음에서는 ㄹ 이 앞으로 당겨져 오지 않은 것 같으니"): sentence 독음 now follow the word readings with ㄹㄹ (ຢ່າລືມ 야 름 → 얄름, ດີຫຼາຍ 디 라이 → 딜라이, ຄ່າລົດ 카 롣 → 칼롣, ພາສາລາວ 파싸 라오 → 파쌀라오 …): 341 distinct sentences (409 places) in lang/lo/data.js, made from the 100 word readings that carry ㄹㄹ */
 /* v1.207.1 (RYU 2026-12-17 "종합정리묶음에서 문장 독음에는 f 와 같은 발음기호가 빠졌으니 추가해줘"): 종합정리 key-sentence 독음 uses fmk (f mark + ʸ ᵑ), f .82em there; 237 of 238 f sentences marked (1995 read 판… breaks the ㅍ count, left plain) */
 /* v1.206.0 (RYU 2026-12-17): 학습안내 tab moved between 듣기연습 and the country tab and no longer opens by itself for a new learner; ? tab named 도움말 again; side panels always show my own record (0 too); studied bundles get a pale auto ✓ on the path */
 /* v1.205.2 (RYU 2026-12-17): 종합정리 playing row = square block like 단어카드 (bottom corners round only at the very bottom); 전체 묶음 수에 종합정리 포함 (main header, language list/intro via tools/world/totals.js) */
