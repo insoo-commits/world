@@ -1259,7 +1259,7 @@ const ST=(()=>{const QK=LK+"stats",IK=LK+"sid",MAX=400;const get=k=>{try{return 
   const op=()=>log("open","",dev,pwa?"installed":"browser");
   if(STATS_URL&&!/^(localhost|127\.)/.test(location.hostname)){if(window.SWL&&window.SWL.picked===false)addEventListener("swl-picked",()=>{op();setTimeout(send,1500)},{once:true});else op();setTimeout(send,4000);setInterval(send,60000);addEventListener("online",()=>send());document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")send(true)})}
   /* v4.51 (RYU 2026-11-28): 묶음은 화면에 10초 넘게 있어야 "lesson"으로 보내고, 그때 done()으로 내 학습 기록(진도·연속·오늘)도 남김. 앱을 켤 때 저절로 보이는 묶음, 지나가기만 한 묶음은 안 셈. 화면이 보이고 인트로(html.introon)가 덮지 않을 때만 초를 셈 (PhasaKAO·JeyCampus core stats v1.1과 같은 규칙) */
-  const DWELL=10,root=document.documentElement;let last="",pend="",fn=null,sec=0,tick=0;const shown=()=>document.visibilityState==="visible"&&!root.classList.contains("introon");
+  /* v1.203.0 (RYU 2026-12-17 "최소 1분 이상 걸리니까"): 10초 → 1분 */const DWELL=60,root=document.documentElement;let last="",pend="",fn=null,sec=0,tick=0;const shown=()=>document.visibilityState==="visible"&&!root.classList.contains("introon");
   function lesson(c,done){if(!c)return;if(c===pend){if(done)fn=done;return}if(c===last){pend="";fn=null;return}pend=c;fn=done||null;sec=0;
     if(!tick)tick=setInterval(()=>{if(!pend){clearInterval(tick);tick=0;return}if(shown()&&++sec>=DWELL){const f=fn;last=pend;pend="";fn=null;log("lesson",last);if(f)try{f(last)}catch(e){}}},1000)}
   return {log,send,lesson,meta:()=>({id,v:APPVER,dev,os,pwa,lang:navigator.language||"",tl:LANG.code})};
@@ -1365,7 +1365,7 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
       (t.translations?grp("tr","번역","찾기·번역에서 번역한 문장",tiles([tile(fmt(t.translations),"번역","문장 수")])+(d.daily&&d.daily.some(r=>r[3])?sub("날마다 번역한 문장 (최근 14일)",vbars(d.daily.slice(-14).map(r=>[r[0].slice(5),r[3]||0]),"#2E6BC4"),1):"")):"")+
       grp("dev","기기","어떤 기기로 공부하나",(d.devices&&d.devices.length?sub("기기 종류",donut(d.devices.map(r=>[{phone:"휴대폰",tablet:"태블릿",computer:"컴퓨터"}[r[0]]||r[0],r[1]]))):"")+(d.os&&d.os.length?sub("운영체제",hbars(d.os)):""))+
       (sv?grp("sv","만족도 설문","학습자가 남긴 평가",sv.replace(/<section class="stcard( wide)?"><h3>([^<]*)(?:<small[^>]*>[^<]*<\/small>)?<\/h3>/g,(m,w,h)=>`<div class="stsub${w?" wide":""}"><h4>${h}</h4>`).replace(/<\/section>/g,"</div>")):"")+
-      `<p class="stnote">${d.updated?"업데이트 "+esc(d.updated):""}${d.first?" · "+esc(d.first)+"부터":""}. ${d.tl===LANG.code?esc(LANG.name)+"를 공부한 기기만 센 합계예요":"모든 언어를 합친 합계예요"}. 이름 없이 모아요. 순위는 동물 별명으로만 보여 줘요. 2026-11-28부터 묶음 열람은 10초 넘게 본 묶음만 셉니다(그 전보다 적게 나와요).</p></div>`}
+      `<p class="stnote">${d.updated?"업데이트 "+esc(d.updated):""}${d.first?" · "+esc(d.first)+"부터":""}. ${d.tl===LANG.code?esc(LANG.name)+" 합계예요":"모든 언어를 합친 합계예요"}. 학습자는 묶음을 1분 넘게 공부한 기기만 세요. 이름 없이 모아요. 순위는 동물 별명으로만 보여 줘요. 묶음 열람은 1분 넘게 본 묶음만 셉니다(2026-11-28부터 10초, 2026-12-17부터 1분).</p></div>`}
   /* v1.156.2 RYU 2026-12-11 ("인원수가 첫화면과 다른데 같은 기준으로"): 전체 = 학습자 수 (첫 화면·학습자 칸과 같은 totals.devices), 오늘·최근 7일 = 그 기간에 공부한 사람 수라고 밝혀 씀.
   /* v1.156.0: 학습 시간 순위 카드. 1·2·3위 + 내 등수(앞뒤 한 명). 오늘·최근 7일·전체는 옆 패널과 같은 선택(LK+"rkm")을 씀 */
   const RKN={d:"오늘",w:"최근 7일",a:"전체"};let RKM="w";try{RKM=JSON.parse(localStorage.getItem(LK+"rkm")||'"w"')}catch(e){}if(!RKN[RKM])RKM="w";
@@ -1487,7 +1487,7 @@ const STP=(()=>{const CK=LK+"statspage",NS="http://www.w3.org/2000/svg",PAL=["#8
   const a=e.getBoundingClientRect(),q=par.getBoundingClientRect();const z=q.width/par.offsetWidth||1;/* PC pages use CSS zoom: rects are zoomed, left/top are not */b.style.left=((a.left-q.left+a.width/2)/z-par.clientLeft+par.scrollLeft)+"px";b.style.top=((a.top-q.top)/z-par.clientTop+par.scrollTop)+"px";
   setTimeout(()=>{b.classList.add("out");setTimeout(()=>b.remove(),300)},1900)})})();
 function track(id){if(!id||!B[id])return;/* v4.13: 도움말·라오스 같은 읽을거리도 통계에는 보냄 (phasaKAO처럼), 내 진도에는 넣지 않음 */if(B[id].info){ST.lesson(id);return}ST.lesson(id,rec)}
-/* v4.51: 10초 넘게 본 묶음만 내 학습 기록에 (ST.lesson이 부름) */
+/* v4.51 (v1.203.0부터 1분): 1분 넘게 본 묶음만 내 학습 기록에 (ST.lesson이 부름) */
 function rec(id){const t=today();if(!SEEN[id]){SEEN[id]=t.d;store.set(LK+"seen",SEEN)}
   {const nd=MINE.addDay(DAYS,t.d);if(nd!==DAYS){DAYS=nd;store.set(LK+"days",DAYS)}}
   if(!t.s[id]){t.s[id]=1;store.set(LK+"td",t)}drawMine()}
@@ -1687,7 +1687,7 @@ afterRender(function(){if(!S.q.trim()){const b=curBun();track(b);
   /* v1.113.0 RYU 2026-12-08: O = 나의 학습 설정 */.replace(/(<tr><th>(?:<kbd class="kc">\/<\/kbd> <kbd class="kc">\?<\/kbd>|[^<]*<kbd class="kc">\/<\/kbd>[^<]*<kbd class="kc">\?<\/kbd>[^<]*)<\/th>)/,`<tr><th>${k("O")}</th><td>나의 학습 설정 열기 · 닫기 (아래 ⚙ 단추와 같아요)</td></tr>$1`)
   /* v1.202.0 RYU 2026-12-17: V = ★ 별표 */.replace(/(<tr><th><kbd class="kc">O<\/kbd><\/th>)/,`<tr><th>${k("V")}</th><td>★ 별표 켜기 · 끄기 — 단어카드·종합정리에서 재생 중이거나 마지막으로 누른 낱말·문장</td></tr>$1`)}
  const p7=pg("내 학습과 화면 설정");if(p7&&!p7._hf){p7._hf=1;p7.info=`<h2>내 학습과 화면 설정</h2><div class="sub2">진도 보기, 글자 크기, 어두운 화면</div><table class="facts">`+
-  `<tr><th>내 학습</th><td>맨 위 제목 띠의 카드예요. <b>🔥 연속 학습</b>(며칠째 이어서 공부했는지), <b>내 진도</b>(열어 본 묶음 수), <b>오늘 공부</b>(오늘 연 묶음·푼 퀴즈)를 보여 줘요. 묶음은 10초 넘게 보면 연 것으로 쳐요.</td></tr>`+
+  `<tr><th>내 학습</th><td>맨 위 제목 띠의 카드예요. <b>🔥 연속 학습</b>(며칠째 이어서 공부했는지), <b>내 진도</b>(열어 본 묶음 수), <b>오늘 공부</b>(오늘 연 묶음·푼 퀴즈)를 보여 줘요. 묶음은 1분 넘게 보면 연 것으로 쳐요.</td></tr>`+
   `<tr><th>NEXT</th><td>아직 안 연 묶음 중 지금 묶음 다음 것을 알려 줘요(PC·패드). 누르면 바로 그 묶음으로 가요.</td></tr>`+
   `<tr><th>진도 막대</th><td>소분류 버튼 아래 가는 막대가 그 소분류에서 연 묶음의 비율이에요. 다 열면 초록색이 돼요.</td></tr>`+
   `<tr><th>화면</th><td>아래 단추 줄 <b>⚙</b> → <b>자동 · 밝게 · 어둡게</b>. 자동은 휴대폰·PC 설정을 따라요.</td></tr>`+

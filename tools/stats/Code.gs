@@ -19,6 +19,7 @@
  *   번호 | 올린 때 | 종류 | 제목 | 내용 | 별명 | 운영자 답변 | 숨김 | 고친 때 | 공부 언어 | 앱 버전 | 기기 id | 비밀번호(암호)
  *   RYU: write an answer in "운영자 답변" and it shows under the post; tick "숨김" and the post disappears from the app.
  *   The password is never stored: only a salted SHA-256 hash ("비밀번호(암호)"), so nobody can read it back.
+ * v1.203.0 (RYU 2026-12-17): learners = devices that opened at least one bundle (1 minute) in the language; totals.visitors = every device.
  * v1.121.0 (RYU 2026-12-09): GET ?mytime=1 = one device's own past study time for the PC side panel (see myTime_).
  * v1.122.0 (RYU 2026-12-09): 기기 연결 — sheet "sync" (made by itself), GET ?sync=1 / POST {sync} (see syncGet_ / syncPut_).
  * v1.126.0 (RYU 2026-12-10): 나의 순위 week = the last 7 days (day map per learner, seed again with rankSeed=3).
@@ -309,6 +310,13 @@ function stats_(only) {
   var ghost = {}, ver_ = function (v) { var m = /v(\d+)\.(\d+)(?:\.(\d+))?/.exec(String(v || '')); return m ? (+m[1]) * 1e6 + (+m[2]) * 1e3 + (+(m[3] || 0)) : 0; };
   rows.forEach(function (r) { var gl = String(r[12] || ''); if (!GHOST[gl]) return; var k = gl + '|' + r[2], g = ghost[k] || (ghost[k] = {only: true});
     if (r[3] !== 'open' || ver_(r[9]) >= GHOST[gl]) g.only = false; });
+  /* v1.203.0 (RYU 2026-12-17 "라오스어가 108명 맞니, 너무 많은 것 같다", chose "묶음 1분 이상 본 기기만"): a learner = a device that
+     opened at least one bundle in that study language ("lesson" = 1 minute on screen since app v1.203.0, 10 s before). Devices that only
+     opened the app / the language (Lao is first in the list, PhasaLAO forwards) still count in opens, quizzes etc., but not as learners;
+     totals.visitors keeps the old count (every device that opened it). */
+  var tlOf_ = function (r) { var c = r[4] instanceof Date ? '' : String(r[4] || ''); return String(r[12] || (/^([a-z]{2,3}):/.exec(c) || [])[1] || 'lo'); };
+  var studied = {}, seen = {}; rows.forEach(function (r) { if (r[3] === 'lesson') studied[tlOf_(r) + '|' + r[2]] = 1; });
+  t.visitors = 0;
   rows.forEach(function (r) {
     var g0 = ghost[String(r[12] || '') + '|' + r[2]]; if (g0 && g0.only) return;
     var when = r[0] instanceof Date ? r[0] : new Date(r[0]); if (isNaN(when)) return;
@@ -316,11 +324,14 @@ function stats_(only) {
     var tl = String(r[12] || (/^([a-z]{2,3}):/.exec(code) || [])[1] || 'lo');  // rows from before SpeakWorld are PhasaLAO (lo)
     if (only && tl !== only) return;
     if (!first || when < first) first = when;
-    var d = dev[id] || (dev[id] = {days: {}, dev: '', os: '', pwa: false});
-    d.days[day] = 1; if (r[7]) d.dev = r[7]; if (r[8]) d.os = r[8]; if (r[11] === 'yes') d.pwa = true;
-    var L = langs[tl] || (langs[tl] = {ids: {}, lessons: 0}); L.ids[id] = 1;
-    var D = days[day] || (days[day] = {ids: {}, lessons: 0}); D.ids[id] = 1;
-    var M = months[mon] || (months[mon] = {ids: {}, lessons: 0}); M.ids[id] = 1;
+    if (!seen[id]) { seen[id] = 1; t.visitors++; }
+    var lrn = studied[tl + '|' + id];
+    var L = langs[tl] || (langs[tl] = {ids: {}, lessons: 0});
+    var D = days[day] || (days[day] = {ids: {}, lessons: 0});
+    var M = months[mon] || (months[mon] = {ids: {}, lessons: 0});
+    if (lrn) { var d = dev[id] || (dev[id] = {days: {}, dev: '', os: '', pwa: false});
+      d.days[day] = 1; if (r[7]) d.dev = r[7]; if (r[8]) d.os = r[8]; if (r[11] === 'yes') d.pwa = true;
+      L.ids[id] = 1; D.ids[id] = 1; M.ids[id] = 1; }
     hours[+Utilities.formatDate(when, TZ, 'H')]++;
     if (ev === 'open') t.opens++;
     else if (ev === 'lesson') { t.lessons++; L.lessons++; D.lessons++; M.lessons++; lessons[code] = (lessons[code] || 0) + 1; var a = code.split('-')[0]; areas[a] = (areas[a] || 0) + 1; }
