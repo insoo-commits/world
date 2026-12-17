@@ -1,5 +1,5 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.206.0";
+const SHELL="speakworld-shell-v1.207.0";
 /* v1.206.0 (RYU 2026-12-17): 학습안내 tab moved between 듣기연습 and the country tab and no longer opens by itself for a new learner; ? tab named 도움말 again; side panels always show my own record (0 too); studied bundles get a pale auto ✓ on the path */
 /* v1.205.2 (RYU 2026-12-17): 종합정리 playing row = square block like 단어카드 (bottom corners round only at the very bottom); 전체 묶음 수에 종합정리 포함 (main header, language list/intro via tools/world/totals.js) */
 /* v1.205.1 (RYU 2026-12-17): 종합정리 key word colour + playing look = 단어카드 (sentence blue, key word ink, no shade) */
