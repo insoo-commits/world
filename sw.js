@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.202.0";
+const SHELL="speakworld-shell-v1.202.1";
+/* v1.202.1 (RYU 2026-12-17): 종합정리 ★ (click or V) during 묶음/연속 no longer redraws the table: playing shade stays, a ★ row stays until the next redraw (숨기기 too), row ids = whole-list place */
 /* v1.202.0 (RYU 2026-12-17): V key = ★ on/off for the playing (or last tapped) word card / 종합정리 row, in the H list + help; 종합정리 words with no 관련 낱말 (607, Lao) get at least one ↔ ≈ + ≠ item */
 /* v1.201.0 (RYU 2026-12-17): 종합정리 묶음·연속 재생 = like other bundles: Lao, then the Korean meaning (only when 한국어 is on), then Lao for the remaining repeats (koOf() reads the key sentence .sk); a tapped key sentence keeps its id, so ← → and Space work like lesson lines (hold during 묶음/연속, step in one-line repeat) */
 /* v1.200.0 (RYU 2026-12-17 chose B): paper-tape note boxes start at one rule everywhere — note words line up with the text above, bullet/↔≈+≠ hang in front, tape 16px before (phone/pad word lessons, 종합정리 on phone/pad/PC; end of app.css) */
