@@ -3277,10 +3277,13 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
    return `<li class="${op?"op":""}${d===all.length?" fin":""}"><button type="button" class="sth" data-gstg="${i}" aria-expanded="${op}"><i>${d===all.length?"✓":i+1}</i><span class="stt"><b>${esc(s.t)}</b><small> · ${all.length}묶음${s.in||s.t==="추가 학습"?"":" · 추가"}</small></span><span class="gpb"><i style="width:${Math.round(d/all.length*100)}%"></i></span><em aria-hidden="true">▾</em></button>${op?`<div class="gstb">${all.map(brow).join("")}${s.note?`<p class="snote"><span class="se" aria-hidden="true">💡</span><span>${esc(s.note)}</span></p>`:""}</div>`:""}</li>`}).join("")}</ol>
    ${R.prep.length?`<p class="snote prep"><span class="se" aria-hidden="true">🧳</span><span>떠나기 전에 <b>${esc(CTRY)}</b> 메뉴의 ${R.prep.slice(0,3).map(b=>`<button type="button" class="glink" data-gst="${esc(b)}">${esc(bname(b))}</button>`).join(" · ")}도 읽어 두세요.</span></p>`:""}</div>`}
  /* v1.157.7 (RYU "오늘 할일은 체크하자마자 사라지는데 무엇을 체크했는지는 오늘 동안은 남아 있어야"): bundles ticked today stay on the list (ticked) for the rest of the day */
- function todayCard(o,q){const per=o.daily/10,td=MINE.day(new Date()),done=q.filter(b=>tday(b)===td),todo=q.filter(b=>!pSeen(b)).slice(0,Math.max(0,per-done.length)||(done.length?1:per)),nx=done.concat(todo),started=q.some(pSeen);
-  if(!nx.length)return `<div class="gcard gtoday">${hd(lt("today"),"다 했어요!")}<p class="gdone">🎉 이 길의 묶음을 모두 체크했어요. 다른 목적이나 수준으로 새 길을 만들어 보세요.</p></div>`;
+ /* v1.211.0 (RYU 2026-12-18 "체크했는데 자동으로 앞으로 이동하지 않음"): the list always shows the next <per> unticked bundles, so each tick brings the next one up;
+    today's ticks fold into one "오늘 한 것 n ▾" line under the list (still kept for the day, tap opens them) */
+ let TDO=false;
+ function todayCard(o,q){const per=o.daily/10,td=MINE.day(new Date()),done=q.filter(b=>tday(b)===td),todo=q.filter(b=>!pSeen(b)).slice(0,per),nx=todo,started=q.some(pSeen);
+  if(!nx.length&&!done.length)return `<div class="gcard gtoday">${hd(lt("today"),"다 했어요!")}<p class="gdone">🎉 이 길의 묶음을 모두 체크했어요. 다른 목적이나 수준으로 새 길을 만들어 보세요.</p></div>`;
   const how={listen:"한 문장을 3번씩 듣고 따라 말해요",words:"단어카드로 보고 아는 낱말은 ★",quiz:"확인퀴즈 먼저, 틀린 문장만 다시",read:"짝 문장과 대화를 소리 내어 읽어요",story:"대화를 끝까지 듣고 막힌 문장만 다시",auto:"한 문장을 3번씩 듣고 따라 말해요"}[o.how];
-  return `<div class="gcard gtoday">${hd(lt("today"),done.length>=per?"오늘 할 일 끝! 🎉":started?"오늘 할 일":"오늘은 이것부터",`${done.length?`${Math.min(done.length,per)}/${per} · `:""}약 ${o.daily}분`)}<div class="tlist">${nx.map(brow).join("")}</div><p class="gckh">☑ 1분 넘게 공부한 묶음은 옅은 ✓가 저절로 붙어요. 다 했으면 왼쪽 칸을 눌러 진하게 체크하세요. 체크한 만큼 길이 앞으로 가요.</p>
+  return `<div class="gcard gtoday">${hd(lt("today"),done.length>=per?"오늘 할 일 끝! 🎉":started?"오늘 할 일":"오늘은 이것부터",`${done.length?`${Math.min(done.length,per)}/${per} · `:""}약 ${o.daily}분`)}<div class="tlist">${nx.map(brow).join("")}${nx.length?"":`<p class="gdone">🎉 이 길의 묶음을 모두 체크했어요.</p>`}</div>${done.length?`<button type="button" class="gdol" data-gdol="1" aria-expanded="${TDO}"><span>✓ 오늘 한 것 <b>${done.length}</b></span><em aria-hidden="true">▾</em></button>${TDO?`<div class="tlist tdone">${done.map(brow).join("")}</div>`:""}`:""}<p class="gckh">☑ 1분 넘게 공부한 묶음은 옅은 ✓가 저절로 붙어요. 다 했으면 왼쪽 칸을 눌러 진하게 체크하세요. 체크하면 '오늘 한 것'으로 내려가고 다음 묶음이 올라와요.</p>
    <div class="startbar"><span>💡 ${how}</span>${todo.length?`<button type="button" class="gstart" data-gst="${esc(todo[0])}" data-gfirst="1">▶ ${started?(done.length>=per?"한 묶음 더 하기":"이어서 공부하기"):"첫 묶음 시작하기"}</button>`:""}</div></div>`}
  /* v1.157.5 (RYU "추천설정도 우측 하단에 … 직접 설정하기 … 거기서 바뀌면 화면에도 바뀌도록"): the card shows the learner's own repeat/speed now,
     the recommended value beside it when different, and "직접 설정하기" opens ⚙ 학습 설정; a change there redraws this card */
@@ -3343,12 +3346,13 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  function close(){if(!GO)return;GO=false;WZ=0;POP="";H.classList.remove("gdon");try{history.replaceState(null,"","#"+LANG.code+"/"+curBun())}catch(e){}}
  function start(id){const o=O();if(!GD)saveGD(o,false);close();goto(id);const m=MODE[o.how];if(m&&m!=="dlg"&&!(B[id]&&(B[id].rv||B[id].info))){S.mode=m;S.quiz=null;save();render()}}
  function setTo(o,cust){saveGD(o,cust);OPEN=new Set(innerWidth>760?[0]:[]);render()}
- document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-gd],[data-gsub],[data-gst],[data-gstg],[data-gbl],[data-gpick],[data-gw],[data-gwn],[data-gwz],[data-gset],[data-gcourse],[data-sgo],[data-gck],[data-gsets]");
+ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-gd],[data-gsub],[data-gst],[data-gstg],[data-gbl],[data-gpick],[data-gw],[data-gwn],[data-gwz],[data-gset],[data-gcourse],[data-sgo],[data-gck],[data-gsets],[data-gdol]");
   if(!t){if(GO){const c=e.target.closest&&e.target.closest("[data-part],[data-sub],[data-goto],[data-mode],[data-mine],.dkhome,#dock .dkgo,#dock .dkgo1,#dock .dkch,#dock .dkmp,#dock .dksrch");/* v1.193.5: dock 🔍 on 학습안내 opened 찾기·번역 under the guide (nothing changed) */if(c){close();if(c.closest("#dock"))render()}else if(POP&&!e.target.closest(".gpop")){POP="";view()}}return}
   e.preventDefault();e.stopPropagation();const d=t.dataset;
   if(d.gd){if(GO&&GSUB===0&&!WZ)return;WZ=0;open(!GO,0);try{drawMine()}catch(e){}return}
   if(d.gsub!=null){GSUB=+d.gsub;WZ=0;POP="";render();return}
   if(d.gck){const b=d.gck;if(ck(b)===2){if(isSeen(b))GCK[b]="x";else delete GCK[b]}else GCK[b]=MINE.day(new Date());store.set(LK+"guideck",GCK);{const t=store.get(LK+"guidet",{});t[b]=Date.now();store.set(LK+"guidet",t)}if(!GD)saveGD(O(),false);view();try{drawMine()}catch(e){}try{SIDEP.redraw()}catch(e){}return}
+  if(d.gdol){TDO=!TDO;view();return}
   if(d.gst){start(d.gst);return}
   if(d.sgo){if(GO)close();goto(d.sgo);scrollTo({top:0});return}
   if(d.gstg!=null){const i=+d.gstg,y0=t.getBoundingClientRect().top;OPEN=new Set(OPEN.has(i)?[]:[i]);view();const h=document.querySelector(`#guide [data-gstg="${i}"]`);if(h){const dy=h.getBoundingClientRect().top-y0;if(Math.abs(dy)>1)scrollBy(0,dy)}return}/* v1.157.9 (RYU "한개 열리면 다른 것은 닫히도록"): one stage open at a time, the tapped header stays where it was */
