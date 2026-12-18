@@ -2738,12 +2738,16 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  const RKK=LK+"rank",RMK=LK+"rkm",RKMS={d:"오늘",w:"최근 7일",a:"전체"};let RK=store.get(RKK,null),RM=store.get(RMK,"w"),rkAt=0,rkBusy=0;const rk0=Date.now();if(!RKMS[RM])RM="w";
  /* v1.126.0 (RYU 2026-12-10, 둘 다 최근 7일): the week = the last 7 days up to today, the same days as the right panel bars */
  const last7=()=>{const o=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);o.push(MINE.day(x))}return o};
- const mySec=()=>{const td=day(),DD=Object.assign({},T.d);for(const k in O.d)DD[k]=(DD[k]||0)+O.d[k];const dd={};let w=0;last7().forEach(k=>{if(DD[k]){dd[k]=Math.round(DD[k]);w+=DD[k]}});return {d:DD[td]||0,w,a:T.t+O.t,dd}};
+ /* v1.216.0 (RYU 2026-12-18 "일주일 통계가 위쪽과 아래쪽이 다르거든 … 금요일은 공부 안 한 거로"): a day's seconds = this device + linked devices,
+    and never less than the ranking sheet's copy of that day (RK.my, Code.gs keeps the bigger number per day from every linked device).
+    So when another device's sync row is late, the 최근 7일 bars, today ring and the ranking still show the same time. */
+ const sv=k=>{const m=RK&&RK.my;return m&&+m[k]>0?+m[k]:0},daySec=k=>Math.max((T.d[k]||0)+(O.d[k]||0),sv(k)),dayMap=()=>{const DD=Object.assign({},T.d);for(const k in O.d)DD[k]=(DD[k]||0)+O.d[k];if(RK&&RK.my)for(const k in RK.my)if(/^\d{4}-\d\d-\d\d$/.test(k))DD[k]=Math.max(DD[k]||0,+RK.my[k]||0);return DD};
+ const mySec=()=>{const td=day(),DD=dayMap();const dd={};let w=0;last7().forEach(k=>{if(DD[k]){dd[k]=Math.round(DD[k]);w+=DD[k]}});return {d:DD[td]||0,w,a:T.t+O.t,dd}};
  function rank(f){if(rkBusy||!STATS_URL||!navigator.onLine||/^(localhost|127\.)/.test(location.hostname)||(!f&&(!L||L.hidden)))return;
   const id=ST.meta().id;let g={};try{g=JSON.parse(localStorage.getItem("speakworld-sync")||"null")||{}}catch(e){}
   const k=/^[가-힣]{1,4}-[가-힣]{1,4}-\d{3}$/.test(g.code||"")?g.code:id;if(!k)return;const m=mySec();rkBusy=1;rkAt=Date.now();
   fetch(STATS_URL+"?rank=1&tl="+LANG.code+"&k="+encodeURIComponent(k)+"&id="+encodeURIComponent(id||"")+"&dk="+day()+"&ds="+Math.round(m.d)+"&dd="+encodeURIComponent(JSON.stringify(m.dd))+"&t="+Math.round(m.a),{cache:"no-store"})
-   .then(r=>r.json()).then(o=>{rkBusy=0;if(!o||!o.ok)return;RK={at:Date.now(),dk:day(),v:2,d:o.d,w:o.w,a:o.a};store.set(RKK,RK);key="";draw();document.dispatchEvent(new Event("swrank"))}).catch(()=>{rkBusy=0})}
+   .then(r=>r.json()).then(o=>{rkBusy=0;if(!o||!o.ok)return;RK={at:Date.now(),dk:day(),v:2,d:o.d,w:o.w,a:o.a,my:o.my&&typeof o.my==="object"?o.my:null};store.set(RKK,RK);key="";draw();document.dispatchEvent(new Event("swrank"))}).catch(()=>{rkBusy=0})}
  const fmt=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return h?(m?`${h}시간 ${m}분`:`${h}시간`):`${Math.max(m,s>0?1:0)}분`};
  /* the list for a mode, with my own number taken live from this device (the sheet's copy is up to 5 min old) */
  function rkList(md){if(!RK||!RK[md])return null;if(md==="d"&&RK.dk!==day())return null;if(md==="w"&&(RK.dk!==day()||RK.v!==2))return null;
@@ -2807,12 +2811,12 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  function stats(){let d=null;try{d=JSON.parse(localStorage.getItem(LK+"statspage")||"null")}catch(e){}return d&&d.tl===LANG.code&&d.totals?d:null}
  /* v1.166.2 (RYU 2026-12-12 배치 B): 오늘 공부 card leads the LEFT panel (my record: today → study time → small rings); right = clock → ranking → 최근 7일.
     Reached-goal chips show only the last two so the card keeps its height. */
- function todayCard(){const ts0=(T.d[day()]||0)+(O.d[day()]||0),t=today();return `<div class="sc sk-today"><div class="hd">오늘 공부<span class="live" data-slive></span></div><div class="sk-tw">${ring(ts0/goalOf(ts0),120,12,`<b class="tmr" data-stmr></b><span data-sgoal>목표 ${gName(goalOf(ts0))}</span>`,{id:"t",live:"data-sring",ticks:goalsDone(ts0).filter(x=>x<goalOf(ts0)).map(x=>({a:x/goalOf(ts0),ok:1}))})}`+
+ function todayCard(){const ts0=daySec(day()),t=today();return `<div class="sc sk-today"><div class="hd">오늘 공부<span class="live" data-slive></span></div><div class="sk-tw">${ring(ts0/goalOf(ts0),120,12,`<b class="tmr" data-stmr></b><span data-sgoal>목표 ${gName(goalOf(ts0))}</span>`,{id:"t",live:"data-sring",ticks:goalsDone(ts0).filter(x=>x<goalOf(ts0)).map(x=>({a:x/goalOf(ts0),ok:1}))})}`+
    `<div class="sk-tl sk-ul"><div>${ski("book")}<span>묶음</span><b>${Object.keys(t.s).length}</b></div><div>${ski("quiz")}<span>퀴즈</span><b>${t.q||0}</b></div><div>${ski("clock")}<span>목표까지</span><b data-sleft></b></div><div class="sk-gd" data-sgd>${gChips(ts0)}</div></div></div><div data-snxt>${rkNext()}</div></div>`}
  function left(){const d=stats(),Lo=LORDER(),pr=MINE.prog(Lo,isSeen),TT=T.t+O.t,hrs=TT/3600;
   const td=d&&d.daily&&d.daily.length?d.daily[d.daily.length-1]:null,tdn=td&&String(td[0]).slice(-5)===day().slice(-5)?td[1]:null;
   const nx=hGoal(hrs),pv=hPrev(hrs),gp=hrs/nx,gd=hDone(hrs).slice(-4),rs=Math.max(60,Math.ceil((nx*3600-TT)/60)*60);
-  const DD=Object.assign({},T.d);for(const k in O.d)DD[k]=(DD[k]||0)+O.d[k];const ds=Object.keys(DD).sort().slice(-14),avg=ds.length?ds.reduce((a,k)=>a+DD[k],0)/ds.length:0,eta=avg>60?Math.ceil((nx-hrs)*3600/avg):0;
+  const DD=dayMap();const ds=Object.keys(DD).sort().slice(-14),avg=ds.length?ds.reduce((a,k)=>a+DD[k],0)/ds.length:0,eta=avg>60?Math.ceil((nx-hrs)*3600/avg):0;
   /* v1.166.0 (시안 A): study time on a log ring (ticks 1·10·100·1천), then three small rings: days since the record began, the last 7 days (7 parts), bundles */
   const d0=[T.s,DAYS[0]].filter(Boolean).sort()[0]||day(),span=Math.max(1,Math.round((Date.parse(day())-Date.parse(d0))/864e5)+1),nd=Math.min(DAYS.length,span);
   const w7=[6,5,4,3,2,1,0].map(i=>{const x=new Date();x.setDate(x.getDate()-i);return DAYS.includes(MINE.day(x))}),w7n=w7.filter(Boolean).length,st=streak();
@@ -2823,7 +2827,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
    `<div>${ring(pr.all?pr.n/pr.all:0,64,6,`<b>${pr.n.toLocaleString()}</b>`,{id:"b"})}<div class="k">공부한 묶음</div><small>/ ${pr.all.toLocaleString()}</small></div></div>`+
    `<div class="s w">${tdn?`오늘 ${Number(tdn).toLocaleString()}명이 함께 공부했어요 · `:""}${+T.s.slice(5,7)}월 ${+T.s.slice(8,10)}일부터 센 기록${T.past>=60?` (예전 ${Math.round(T.past/60).toLocaleString()}분은 사용 기록으로 계산)`:""}</div></div>`}
  /* v1.125.4 (RYU 2026-12-10): the last 7 days up to today (a Monday would show nothing for Mon–Sun), minutes written over each bar, total in the title */
- function right(){const ts0=(T.d[day()]||0)+(O.d[day()]||0);const t=today(),td=day(),wk=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const k=MINE.day(x);wk.push([DN[x.getDay()],((T.d[k]||0)+(O.d[k]||0))/60,k===td,false])}const mx=Math.max(10,...wk.map(w=>w[1])),wsum=wk.reduce((a,w)=>a+w[1],0)*60;
+ function right(){const ts0=daySec(day());const t=today(),td=day(),wk=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const k=MINE.day(x);wk.push([DN[x.getDay()],daySec(k)/60,k===td,false])}const mx=Math.max(10,...wk.map(w=>w[1])),wsum=wk.reduce((a,w)=>a+w[1],0)*60;
   return `<div class="sc"><div class="hd">지금 시각<span class="sdt" data-sdate></span></div>${CK2.html()}</div>`+
    rkCard()+   `<div class="sc"><div class="hd">최근 7일<small>${wsum>=60?"합계 "+fmt(wsum):"분"}</small></div><div class="wk">${wk.map(w=>`<span class="${w[2]?"td":""}${w[3]?" fu":""}" title="${Math.round(w[1])}분"><b>${w[3]||w[1]<1?"":Math.round(w[1])}</b><i style="height:${w[3]?0:Math.max(3,w[1]/mx*30).toFixed(1)}px"></i>${w[0]}</span>`).join("")}</div></div>`}
  const cls=v=>{if(H.classList.contains("hasside")!==v)H.classList.toggle("hasside",v)};
@@ -2835,7 +2839,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   if(appW<(tab?640:700)*z){off();return}
   build();H.style.setProperty("--sidepw",(appW/z)+"px");cls(true);
   PZ=tab?.9:1;const pz=PZ,sd=(vw-appW)/2,w=Math.min(290,sd-(tab?22:36));[L,R].forEach(e=>{const was=e.hidden;e.hidden=false;if(was)key="";e.style.zoom=pz/z;e.style.width=(w/pz)+"px";e.classList.toggle("nar",w/pz<240);e.classList.toggle("tb",tab)});L.style.left=Math.max(8,sd-w-(tab?11:18))/pz+"px";R.style.left=(vw-sd+(tab?11:18))/pz+"px";pos()}
- function draw(){if(!L||L.hidden)return;const k=["",T.t>>6,O.t,VS.n,DAYS.length,Object.keys(today().s).length,today().q,LANG.code,(localStorage.getItem(LK+"statspage")||"").length,RK&&RK.at,RM,day(),goalOf((T.d[day()]||0)+(O.d[day()]||0))].join();if(k===key)return;key=k;L.innerHTML=left();R.innerHTML=right();tick(1);fit();setTimeout(fit,400)}
+ function draw(){if(!L||L.hidden)return;const k=["",T.t>>6,O.t,VS.n,DAYS.length,Object.keys(today().s).length,today().q,LANG.code,(localStorage.getItem(LK+"statspage")||"").length,RK&&RK.at,RM,day(),goalOf(daySec(day()))].join();if(k===key)return;key=k;L.innerHTML=left();R.innerHTML=right();tick(1);fit();setTimeout(fit,400)}
  /* RYU 2026-12-09: from the top down to half, at most 2/3 of the screen height — the popular list gives way first */
  function fit(){const lim=innerHeight*2/3-92,over=()=>L.getBoundingClientRect().height>lim;[".sc>.s.w",".sk-mil",".sk-r3 small"].forEach(q=>{const e=L.querySelector(q);if(e&&over())e.remove()});const e=R.querySelector(".rkc .note");if(e&&R.getBoundingClientRect().height>lim)e.remove();
   /* v1.166.2 (RYU "좌우 높이를 같게"): the taller panel drops its small notes first, then the shorter panel's last card grows to the same bottom */
@@ -2876,7 +2880,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   if(!R||R.hidden)return;const q=x=>R.querySelector(x)||L.querySelector(x);
   const c=q("[data-sclk]");if(c)CK2.draw(c,d);
   const dt=q("[data-sdate]");if(dt)dt.textContent=`${d.getMonth()+1}월 ${d.getDate()}일`;
-  const tm=q("[data-stmr]"),ts=(T.d[day()]||0)+(O.d[day()]||0);/* v1.174.0 (RYU 2026-12-13 "1시간 넘으면 글자가 넘쳐"): hours:minutes big, seconds small so it still ticks; 2-digit hours one step smaller */if(tm){const hh=Math.floor(ts/3600),v=`${hh}:${p2(Math.floor(ts/60)%60)}<small>:${p2(ts%60)}</small>`;if(tm.innerHTML!==v){tm.innerHTML=v;tm.classList.toggle("h2",hh>=10)}}
+  const tm=q("[data-stmr]"),ts=Math.round(daySec(day()));/* v1.174.0 (RYU 2026-12-13 "1시간 넘으면 글자가 넘쳐"): hours:minutes big, seconds small so it still ticks; 2-digit hours one step smaller */if(tm){const hh=Math.floor(ts/3600),v=`${hh}:${p2(Math.floor(ts/60)%60)}<small>:${p2(ts%60)}</small>`;if(tm.innerHTML!==v){tm.innerHTML=v;tm.classList.toggle("h2",hh>=10)}}
   {const rg=q("[data-sring]");if(rg){const c=+rg.dataset.c,p=Math.min(1,ts/goalOf(ts));rg.setAttribute("stroke-dasharray",`${(c*p).toFixed(2)} ${c}`);rg.setAttribute("opacity",p>0?"1":"0")}
    const lf=q("[data-sleft]");if(lf){const m=Math.ceil((goalOf(ts)-ts)/60);lf.textContent=m+"분"}const gl=q("[data-sgoal]");if(gl)gl.textContent="목표 "+gName(goalOf(ts));const gd=q("[data-sgd]");if(gd){const h=gChips(ts);if(gd.innerHTML!==h)gd.innerHTML=h}}
   const lv=q("[data-slive]");if(lv)lv.innerHTML=on?"<i></i>공부 중":"쉬는 중";
@@ -2935,7 +2939,15 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   PS={b:best.p.b,at:+best.p.at};lastB=best.p.b;store.set(LK+"sypos",PS);if(P.active)stopPlay();goto(best.p.b);
   const d=(devs||[]).find(v=>v.id===best.id);tip((d?dname(d.dev,d.os):"다른 기기")+"에서 보던 묶음으로 왔어요")}
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)fresh=1});
- function mine(){stamp();const r=window.SIDEP?SIDEP.rec():{t:0,d:{},n:0};return {v:1,seen:SEEN,days:DAYS,done:DONE,star:SS,t:Math.round(r.t||0),td:r.d||{},n:r.n||0,r:(r.r||[]).slice(-1200),pos:PS,set:SET,gd:store.get(LK+"guide",null),gk:store.get(LK+"guideck",{}),gt:store.get(LK+"guidet",{})}}/* v1.157.13 (RYU "여기 설정과 수강 정보도 연결기기간 연동"): 학습안내 choices + path ticks travel too */
+ function mine(){stamp();const r=window.SIDEP?SIDEP.rec():{t:0,d:{},n:0};
+  /* v1.216.0 (RYU 2026-12-18 "금요일 공부한 게 아래쪽 최근 7일에 없어"): Code.gs refuses a row over 45,000 characters, and the post is no-cors,
+     so a heavy record (all 749 Lao bundles seen + 1,200 minute ranges ≈ 46 KB) silently stopped reaching the other devices.
+     Now: minute ranges only for the last 8 days (older overlap is kept in LK+"syov"), removed ★ only for 60 days, and if still too big,
+     fewer ranges, then no removed ★ — study time (t, td) always goes. */
+  const lo=Math.floor(Date.now()/60e3)-8*1440,rs=(r.r||[]).filter(x=>x[1]>=lo),old=Date.now()-60*864e5,st={};for(const k in SS)if(SS[k]>0||-SS[k]>old)st[k]=SS[k];
+  const o={v:1,seen:SEEN,days:DAYS,done:DONE,star:st,t:Math.round(r.t||0),td:r.d||{},n:r.n||0,r:rs.slice(-1200),pos:PS,set:SET,gd:store.get(LK+"guide",null),gk:store.get(LK+"guideck",{}),gt:store.get(LK+"guidet",{})};
+  const big=()=>JSON.stringify(o).length>42000;
+  if(big())o.r=rs.slice(-400);if(big())o.r=rs.slice(-100);if(big()){o.star={};for(const k in st)if(st[k]>0)o.star[k]=st[k]}if(big())o.gt={};if(big())o.r=[];return o}/* v1.157.13 (RYU "여기 설정과 수강 정보도 연결기기간 연동"): 학습안내 choices + path ticks travel too */
  /* join other devices' rows (same language) into this one; O = their own time / days / visits */
  function join(recs){let ch=0,sc=0;const O={t:0,n:0,d:{}},dd=new Set(DAYS);
   (recs||[]).forEach(x=>{if(!x||x.id===G.id||!x.d)return;const d=x.d;
