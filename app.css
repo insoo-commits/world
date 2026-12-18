@@ -3985,3 +3985,9 @@ html body #app#app#app#app#app#app#app#app#app#app#app .rvw .rvbody>.rr:not(.rh)
 /* v1.206.0 (RYU 2026-12-17): 학습안내 auto tick = pale ✓ (studied over 1 minute), the learner's own tick keeps the dark filled ✓ */
 #guide .gck.auto[aria-pressed="true"] i{background:color-mix(in srgb,var(--lc) 14%,transparent);border-color:color-mix(in srgb,var(--lc) 38%,transparent);color:color-mix(in srgb,var(--lc) 75%,transparent);box-shadow:none}
 #guide .gck.auto:hover i{border-color:var(--gac)}
+
+/* v1.212.0 (RYU 2026-12-18, = Jey v1.183.3): main menu tab number, tiny at the top left; not in the sticky bar */
+html body #app #groups .group{position:relative}
+html body #app #groups .group .gno{position:absolute;left:6px;top:3px;font-size:10px;font-weight:700;line-height:1;opacity:.5;font-variant-numeric:tabular-nums;letter-spacing:0;pointer-events:none}
+html body #app #groups .group[aria-pressed="true"] .gno{opacity:.75}
+#stickG .gno{display:none}
