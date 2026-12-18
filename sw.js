@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.210.0";
+const SHELL="speakworld-shell-v1.210.1";
+/* v1.210.1 (RYU 2026-12-18 "쓰가 쓰아로 발음 되네"): the v1.209.1 zero-width-space fix for Lao ຊື້ made Edge TTS add an 아 tail (쓰아 씸); the same 262 clips (215 female + 47 male) re-voiced with a plain space after ຊື້ before the next syllable (RYU chose 띄어쓰기 by ear); say() in tools/lo/add/build.js updated; clip versions +1. */
 /* v1.210.0 (RYU 2026-12-18 "인트로에서는 라오스어 30명이라 했는데 순위는 78명"): 나의 순위 ranks only learners (>= 1 bundle studied 1 minute, Code.gs learnerIds_), the same rule as the intro / 통계 learner count, so "N명 중" matches everywhere; not-ranked notes say so. */
 /* v1.209.3 (RYU 2026-12-18): Lao voice fixes, readings unchanged except ເຟສບຸກ — ໄວໄຟ said 와이훼이 and ໃສ said 쎄이 (short ai → 에이): TTS text ວາຍຟາຍ / ສາຍ (RYU chose A); open ◌ື (ມື ມື້ ຄື ຖື ຫຼື ຊື່ …) said 므이: TTS text short ◌ຶ (RYU chose B), ຊື້ keeps its ZWSP fix; ເຟສບຸກ reading 펟북 → 페쓰북 and voice ເຟສະບຸກ (RYU). 1,902 clips re-voiced (0.35 s space pauses kept), clip versions +1; rules in say() in tools/lo/add/build.js. */
 /* v1.209.2 (RYU 2026-12-18 "네팔과 베트남어는 너의 생각에 맡김"): ne inherent vowel अ read 아 like Korean books/sites (너머스떼 → 나마스떼, 단냐바드, letter names 까 카 가 …); vi o-glides oa/oe = 오아/오애 (hoa 호아, điện thoại 디엔 토아이, khỏe 코애, Thanh Hóa 타잉 호아), qu- stays 꽈. */
