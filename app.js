@@ -939,6 +939,9 @@ function rvRows(sid){if(RVC[sid])return RVC[sid];const s=SUBS[sid],seen=new Set(
   rows.forEach(r=>{for(const e of r.rl||[])lk(r,at.get(e[1]));const m=rvK(r.ko);for(const o of rows){if(o===r)continue;if((r.lo.length>1&&o.lo.length>r.lo.length&&o.lo.includes(r.lo))||(m&&rvK(o.ko)===m))lk(r,o)}});
   const out=[],done=new Set(),put=(r,d)=>{if(done.has(r))return;done.add(r);out.push(r);if(d<2)[...ln.get(r)].filter(o=>!done.has(o)).sort((x,y)=>x.ord-y.ord).forEach(o=>put(o,d+1))};
   rows.slice().sort((x,y)=>x.ord-y.ord).forEach(r=>put(r,0));out.forEach(r=>r.grp=ln.get(r).size>0);return RVC[sid]=out}
+/* v1.215.0 (RYU 2026-12-18 "핵심 문장에 대한 설명들을 종이 테이프 하나 더"): the key sentence's word notes — exactly the ※ notes the same sentence shows in its lesson
+   (notesOf + nmeanS with the sentence's Korean) — in a second paper-tape box under 관련 낱말. Cached on the row. */
+function rvNotes(r){if(r.ns)return r.ns;return r.ns=r.s?notesOf(r.s,r.lo).map(t=>[t,nrd(t),nmeanS(t,r.s,r.sk)]):[]}
 function rvOff(){{const o=document.getElementById("rvsum");if(o)o.remove()}const c=document.getElementById("controls");if(!c)return;c.classList.remove("rvon");c.querySelectorAll(".rvseg,.rvctl").forEach(x=>x.remove())}
 function renderReview(ib){const sid=ib.rv,rows=rvRows(sid),c=$("#controls"),lv=(RVST.lv in RVLV||RVST.lv==="전체")?RVST.lv:"하",nb=SUBS[sid].b.filter(x=>!B[x].info).length;
   ib.i=`이 분류 ${nb}묶음에서 배운 낱말 ${rows.length}개를 난이도별로 다시 봐요. 공부하다 알게 된 낱말에 ★ 하면 숨기고, 아직 모르는 낱말만 볼 수 있어요.`;const st=r=>r.bids.some(b=>STAR[kk(b,r.lo)]);
@@ -955,11 +958,12 @@ function renderReview(ib){const sid=ib.rv,rows=rvRows(sid),c=$("#controls"),lv=(
   const row=(r,i)=>`<div class="rr${st(r)?" known":""}${(!!RVF.all!==RVOPEN.has(r.lo))?" open":" shut"}" data-rvw="${esc(r.lo)}"><span class="no">${i+1}</span>
 <span class="wd"><button type="button" class="w" ${ll} data-say="${esc(r.lo)}" data-rd="${esc(r.rd)}" aria-label="${esc(r.lo)} 듣기">${esc(r.lo)}</button><span class="rd">${fmk(r.lo,r.rd)}</span><span class="mm">${esc(r.ko)}</span></span>
 <span class="m">${esc(r.ko)}</span><span class="rl">${r.rl.map(x=>`<span class="ri"><s>${esc(x[0])}</s><span class="l" ${ll}>${esc(x[1])}</span><span class="k">${esc(x[2])}</span></span>`).join("")}</span>
+${(ns=>ns.length?`<span class="rl rn" aria-label="문장 속 낱말">${ns.map(x=>`<span class="ri"><s class="nb"></s><span class="l" ${ll}>${esc(x[0])}</span>${x[1]?`<span class="k nr">${fmk(x[0],x[1])}</span>`:""}<span class="k">${esc(x[2])}</span></span>`).join("")}</span>`:"")(rvNotes(r))}
 <span class="s rvs" id="rvs-${rows.indexOf(r)}"><button type="button" class="speak rvsp" data-say="${esc(r.s)}" data-rd="${esc(r.srd||"")}" aria-label="문장 듣기">${SP}</button><span class="sx"><span class="sl" ${ll}>${hl(r.s,r.lo)}</span>${r.srd?`<span class="srd">${fmk(r.s,r.srd)/* v1.207.1 RYU 2026-12-17: 종합정리 key-sentence 독음 gets the f mark too */}</span>`:""}<span class="sk">${esc(r.sk)}</span></span></span>
 <span class="cv" aria-hidden="true">▾</span><span class="sr">${(on=>`<button type="button" class="star rvstar${on?" on":""}" data-star="${esc(r.bids.map(b=>kk(b,r.lo)).join("\n"))}" aria-pressed="${on}" aria-label="별표">${on?"★":"☆"}</button>`)(st(r))}</span></div>`;
   $("#view").innerHTML=`<section class="rvw${RVF.all?" rvall":""}"><div class="rvhead"><div class="rr rh"><span class="no">번호</span><span>낱말</span><span class="hm">뜻</span><span>관련 낱말</span><span>핵심 문장</span><span class="sr">아는 낱말</span><span class="phh">낱말 · 뜻</span></div></div>
 <div class="rvbody">${list.map(row).join("")||`<p class="rvnone">${RVST.hide?"이 난이도의 낱말은 모두 ★ 아는 낱말이에요.":"낱말이 없어요."}</p>`}
-<div class="rvleg"><span><s>↔</s>반대말</span><span><s>≈</s>비슷한 말</span><span><s>+</s>짝말·함께 쓰는 말</span><span><s>≠</s>헷갈리는 말</span><span>관련 낱말은 중요한 것부터</span><span>★ = 알게 된 낱말 (단어카드 별표와 같아요)</span></div></div></section>`+nextRow(curBun());
+<div class="rvleg"><span><s>↔</s>반대말</span><span><s>≈</s>비슷한 말</span><span><s>+</s>짝말·함께 쓰는 말</span><span><s>≠</s>헷갈리는 말</span><span><s class="nb"></s>핵심 문장 속 낱말 (본 묶음 설명과 같아요)</span><span>관련 낱말은 중요한 것부터</span><span>★ = 알게 된 낱말 (단어카드 별표와 같아요)</span></div></div></section>`+nextRow(curBun());
 }
 function render(){
   document.documentElement.classList.remove("sron");renderTop();if(APK)try{APK.warm(curBun())}catch(e){}showSel($("#groups"),'[aria-pressed="true"]');showSel($("#subs"),'[aria-selected="true"]');

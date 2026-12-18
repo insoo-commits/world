@@ -3991,3 +3991,26 @@ html body #app #groups .group{position:relative}
 html body #app #groups .group .gno{position:absolute;left:6px;top:3px;font-size:10px;font-weight:700;line-height:1;opacity:.5;font-variant-numeric:tabular-nums;letter-spacing:0;pointer-events:none}
 html body #app #groups .group[aria-pressed="true"] .gno{opacity:.75}
 #stickG .gno{display:none}
+/* v1.215.0 (RYU 2026-12-18): 종합정리 second paper tape = the key sentence's word notes (.rl.rn), right under the 관련 낱말 tape; same tape look,
+   a small square bullet (like the lesson notes) in the symbol slot, reading in the language colour */
+html body #app .rvw .rr>.rn{grid-row:3}
+html body #app .rvw .rr>.rl+.rn:not(:empty){margin-top:2px}
+@media (min-width:601px){html body #app .rvw .rr>.rn:not(:empty){flex-direction:row;flex-wrap:wrap;gap:0 18px}}
+@media (max-width:600px){html body #app .rvw .rr.open>.rn{grid-row:4}}
+html body #app .rvw .rr .rn .ri>.nr{font-weight:600;color:color-mix(in srgb,var(--lc) 70%,var(--muted))}
+.rvw s.nb{display:inline-block;width:5px;height:5px;border-radius:1px;background:color-mix(in srgb,var(--lc) 40%,var(--line2));vertical-align:.2em}
+html body #app .rvw .rr>.rn .ri>s.nb{top:.62em;left:.3em}
+/* v1.215.0 (RYU 2026-12-18 "PC와 태블릿은 공간이 많으면 왼쪽·오른쪽으로"): PC and pad (both ways) put the two tapes side by side on row 2 —
+   left = 관련 낱말 under the word, right = sentence notes under the key sentence; their words line up with the sentence text
+   (speaker 34px + gap 10px = 44px in, symbol slot 1.15em and the tape's 16px in front). Items wrap instead of "…". Phone keeps them stacked. */
+@media (min-width:601px){
+ html body #app#app #view .rvw .rr>.rl{grid-column:2;grid-row:2;flex-direction:row;flex-wrap:wrap;gap:0 16px}
+ html body #app#app #view .rvw .rr>.rn{grid-column:3;grid-row:2}
+ html body #app#app #view .rvw .rr>.rl:not(:empty){margin:2px 0 0 calc(-16px - 1.15em);padding:6px 22px 6px 16px}
+ html body #app#app #view .rvw .rr>.rn:not(:empty){margin:2px 0 0 calc(44px - 16px - 1.15em)}
+ html body #app#app #view .rvw .rr>.rl .ri{white-space:normal;overflow:visible}
+ html body #app#app #view .rvw .rr>.rl:empty+.rn{grid-column:2/4}}
+/* v1.215.0: ↔ is wider than the 1.15em slot (it touched the word) → 관련 낱말 symbol slot 1.4em, tape moved left by the same amount so the words stay lined up */
+html body #app#app #view .rvw .rr>.rl:not(.rn) .ri{padding-left:1.4em}
+@media (max-width:600px){html body #app#app #view .rvw .rr.open>.rl:not(.rn):not(:empty){margin-left:calc(-16px - 1.4em)}}
+@media (min-width:601px){html body #app#app #view .rvw .rr>.rl:not(.rn):not(:empty){margin-left:calc(-16px - 1.4em)}}
