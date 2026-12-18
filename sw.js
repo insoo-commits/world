@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.210.3";
+const SHELL="speakworld-shell-v1.211.0";
+/* v1.211.0 (RYU 2026-12-18 "체크했는데 자동으로 앞으로 이동하지 않음"): 학습안내 오늘 할 일 always lists the next <daily/10> unticked path bundles, so each tick brings the next bundle up; bundles done today fold into one "✓ 오늘 한 것 n ▾" line under the list (tap opens them, still kept for the day as v1.157.7 asked). */
 /* v1.210.3 (RYU 2026-12-18 "뻬 버 로 들리는데" ໄປບໍ?): Edge TTS often voiced ໄປ as a short closed 뻬; TTS text now says ປາຍ (same tone, long a, RYU chose by ear). Of the 1,467 clips with ໄປ, the 851 where the new take has clearly more open a (formant check: frames with F1>720 Hz, +3 or more per ໄປ) replace the old ones; the rest already sounded open and stay. say() in tools/lo/add/build.js; clip versions +1. */
 /* v1.210.2 (RYU 2026-12-18 "빠이가 팽안으로 들림"): Lao ໄປງານ was voiced with ໄປ run into ງານ (팽안); 36 clips with ໄປງານ re-voiced with a space between (ໄປ ງານ, RYU chose 띄어쓰기 by ear); rule added to say() in tools/lo/add/build.js; clip versions +1. ໄປງານແຕ່ງງານ (1mf068t, v1.207.3) left as it is. */
 /* v1.210.1 (RYU 2026-12-18 "쓰가 쓰아로 발음 되네"): the v1.209.1 zero-width-space fix for Lao ຊື້ made Edge TTS add an 아 tail (쓰아 씸); the same 262 clips (215 female + 47 male) re-voiced with a plain space after ຊື້ before the next syllable (RYU chose 띄어쓰기 by ear); say() in tools/lo/add/build.js updated; clip versions +1. */
