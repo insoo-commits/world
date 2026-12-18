@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.210.2";
+const SHELL="speakworld-shell-v1.210.3";
+/* v1.210.3 (RYU 2026-12-18 "뻬 버 로 들리는데" ໄປບໍ?): Edge TTS often voiced ໄປ as a short closed 뻬; TTS text now says ປາຍ (same tone, long a, RYU chose by ear). Of the 1,467 clips with ໄປ, the 851 where the new take has clearly more open a (formant check: frames with F1>720 Hz, +3 or more per ໄປ) replace the old ones; the rest already sounded open and stay. say() in tools/lo/add/build.js; clip versions +1. */
 /* v1.210.2 (RYU 2026-12-18 "빠이가 팽안으로 들림"): Lao ໄປງານ was voiced with ໄປ run into ງານ (팽안); 36 clips with ໄປງານ re-voiced with a space between (ໄປ ງານ, RYU chose 띄어쓰기 by ear); rule added to say() in tools/lo/add/build.js; clip versions +1. ໄປງານແຕ່ງງານ (1mf068t, v1.207.3) left as it is. */
 /* v1.210.1 (RYU 2026-12-18 "쓰가 쓰아로 발음 되네"): the v1.209.1 zero-width-space fix for Lao ຊື້ made Edge TTS add an 아 tail (쓰아 씸); the same 262 clips (215 female + 47 male) re-voiced with a plain space after ຊື້ before the next syllable (RYU chose 띄어쓰기 by ear); say() in tools/lo/add/build.js updated; clip versions +1. */
 /* v1.210.0 (RYU 2026-12-18 "인트로에서는 라오스어 30명이라 했는데 순위는 78명"): 나의 순위 ranks only learners (>= 1 bundle studied 1 minute, Code.gs learnerIds_), the same rule as the intro / 통계 learner count, so "N명 중" matches everywhere; not-ranked notes say so. */
