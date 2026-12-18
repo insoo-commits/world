@@ -3180,7 +3180,6 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
    const want=wre?all.filter(b=>wre.test(BB[b].t)):[];
    const out=strict&&wre?want:want.concat(all.filter(b=>!want.includes(b)));
    return out.slice(0,n)}
-  const rvOf=b=>{const g=P.find(p=>p.subs.some(s=>s.b.includes(b)));const s=g&&g.subs.find(s=>s.b.includes(b));return s?s.b.find(x=>BB[x]&&BB[x].rv):null};
   /* v1.211.1 (RYU 2026-12-18 "네가 생각하는 대로"): basics = 3 + 부탁·양해 1, sick = 여행 중 아플 때·응급 first, tripx 공항 also inside 교통 (Lao), gram2 = 때·말끝·확장 (not 기본), sign stage no longer empty (strict with no word rule = the whole sub) */
   const K={
    basics:[[/인사/,/첫인사|대답|네·아니요|모를 때|되묻|다시 말/,3],[/인사/,/부탁|양해|감사/,1,1],[/숫자/,/숫자 ?[01]|1[–~-]10|11|큰 수|큰 숫자/,2]],
@@ -3223,19 +3222,19 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
      (K[k]||[]).forEach(sc=>scene(sc,used).forEach(x=>{used.add(x);b.push(x)}))});
     if(!b.length&&s.keys[0][0]==="@")K.basics.forEach(sc=>scene([sc[0],sc[1],2,sc[3]],used).forEach(x=>{used.add(x);b.push(x)}));
     if(!b.length)return;
-    const cnt={};b.forEach(x=>{if(!BB[x].rv){const r=rvOf(x);if(r)cnt[r]=(cnt[r]||0)+1}});
-    let rv=s.keys[0][0]==="@"?null:Object.keys(cnt).sort((a,c)=>cnt[c]-cnt[a])[0]||null;
-    /* v1.211.1 (RYU 2026-12-18 학습 일정 점검): a stage ends with a 종합정리 only when it covers at least half of that sub (else the review was full of words not learned yet); the review then comes with its sub later */
-    if(rv){const sb=P.flatMap(p=>p.subs).find(x=>x.b.includes(rv)),tot=sb?sb.b.filter(x=>ok(x)).length:0;if(tot&&cnt[rv]*2<tot)rv=null}
-    if(rv)used.add(rv);
-    S.push({t:s.t,note:s.note||"",b,rv:rv&&!b.includes(rv)?rv:null})});
+    S.push({t:s.t,note:s.note||"",b,rv:null})});
    const budget=Math.round(DAYS[o.time]*o.daily/10);
    /* v1.157.13 (RYU "하루 20분과 40분이 38묶음으로 동일하게 나오는데 묶음수 잘 계산해줘"): when the time (days × minutes a day ÷ 10 min a bundle) holds more than the purpose's stages,
       the path goes on, one stage per sub-group not used yet (기초회화 first, then 듣기·문장규칙·짝말·비슷한말·단어가족·글자·발음), until it fills the time */
    {let n=S.reduce((a,s)=>a+s.b.length+(s.rv?1:0),0);
     for(const gid of ["P5","P9","P7","P4","P3","P2","P6","P1"]){const g=G(gid);if(!g||n>=budget)continue;
      for(const sb of g.subs){if(n>=budget)break;const b=sb.b.filter(x=>ok(x)&&!used.has(x));if(!b.length)continue;b.forEach(x=>used.add(x));
-      const r=sb.b.find(x=>BB[x]&&BB[x].rv&&!used.has(x));if(r)used.add(r);S.push({t:sb.name.replace(/\s*[ㄱ-ㅎㅏ-ㅣ][ㄱ-ㅎㅏ-ㅣ·\s]*$/,"")||sb.name,note:"",b,rv:r||null,more:1});n+=b.length+(r?1:0)}}}
+      const r=sb.b.find(x=>BB[x]&&BB[x].rv&&!used.has(x));S.push({t:sb.name.replace(/\s*[ㄱ-ㅎㅏ-ㅣ][ㄱ-ㅎㅏ-ㅣ·\s]*$/,"")||sb.name,note:"",b,rv:null,more:1});n+=b.length+(r?1:0)}}}
+   /* v1.211.2 (RYU 2026-12-18 "소분류의 모든 항목과 종합정리를 끝내야 해당 소분류가 끝나는 것"): a sub's 종합정리 comes only once every bundle of that sub is in the path,
+      at the end of the stage that holds its last bundle (a stage can end with more than one); a sub the path covers only in part gets no 종합정리 (replaces v1.211.1 "half") */
+   {const inP=new Map();S.forEach((s,i)=>s.b.forEach(x=>inP.set(x,i)));
+    P.forEach(g=>g.subs.forEach(sb=>{const r=sb.b.find(x=>BB[x]&&BB[x].rv);if(!r||inP.has(r))return;const all=sb.b.filter(x=>ok(x));
+     if(!all.length||!all.every(x=>inP.has(x)))return;const at=Math.max(...all.map(x=>inP.get(x)));S[at].b.push(r);inP.set(r,at)}))}
    let c=0;S.forEach(s=>{s.in=c<budget;c+=s.b.length+(s.rv?1:0)});
    let prep=scene(K.prep[0],new Set());
    /* v1.211.1: 봉사·가르치기 → the 학교·마을 page first in 떠나기 전에 (only the first 3 are shown) */
