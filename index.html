@@ -550,7 +550,72 @@ function fix(list){for(var i=0;i<list.length;i++){var r=list[i];if(done.has(r))c
 function all(){for(var i=0;i<document.styleSheets.length;i++){try{fix(document.styleSheets[i].cssRules)}catch(e){}}}
 all();document.addEventListener("DOMContentLoaded",all);addEventListener("load",all);
 var q=0;try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++)for(var j=0;j<ms[i].addedNodes.length;j++){var n=ms[i].addedNodes[j].nodeName;if(n==="STYLE"||n==="LINK"){if(!q)q=setTimeout(function(){q=0;all()},0);return}}}).observe(R,{childList:true,subtree:true})}catch(e){}
-document.addEventListener("load",function(e){if(e.target&&e.target.tagName==="LINK")all()},true)})();</script></head><body>
+document.addEventListener("load",function(e){if(e.target&&e.target.tagName==="LINK")all()},true)})();</script><style>/* v1.213.0 녹음하고 비교하기 (= JeyCampus v1.184.x today.css; app.js SW_REC block) */
+/* v1.184.0 녹음하고 비교하기 (src/rec.js): 🎙 = the 🔊's own size, right under it; the box sits under the sentence */
+html body #view#view#view#view .line.cl.hasrmic{position:relative!important}
+html body #view#view#view#view .line.cl>.rmic{position:absolute!important;margin:0!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center!important;cursor:pointer;z-index:1;
+  background:var(--sheet)!important;border:1.5px solid color-mix(in srgb,#D9363E 45%,var(--line))!important;color:#D9363E!important;box-shadow:none!important}
+html body #view#view#view#view .line.cl>.rmic svg{width:52%;height:52%}
+html body #view#view#view#view .line.cl>.rmic:hover{background:color-mix(in srgb,#D9363E 10%,var(--sheet))!important;border-color:#D9363E!important}
+html body #view#view#view#view .line.cl>.rmic.on{background:#D9363E!important;border-color:#D9363E!important;color:#fff!important;box-shadow:0 0 0 5px color-mix(in srgb,#D9363E 22%,transparent)!important;animation:rmicp 1.2s ease-in-out infinite}
+@keyframes rmicp{50%{box-shadow:0 0 0 9px color-mix(in srgb,#D9363E 10%,transparent)}}
+html body #view#view#view#view .rbox{position:relative;margin:10px 0 4px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:color-mix(in srgb,var(--lc) 3%,var(--sheet));display:grid;gap:8px;max-width:720px;font-size:15px;line-height:1.35;color:var(--ink)}
+html body #view#view#view#view .rbox.ron,html body #view#view#view#view .rbox.rwait{grid-template-columns:auto 1fr;align-items:center;gap:4px 10px;background:color-mix(in srgb,#D9363E 7%,var(--sheet));border-color:color-mix(in srgb,#D9363E 35%,var(--line));color:#B0262D}
+html body #view#view#view#view .rbox .rdot{width:11px;height:11px;border-radius:50%;background:#D9363E;box-shadow:0 0 0 4px color-mix(in srgb,#D9363E 25%,transparent)}
+html body #view#view#view#view .rbox.ron small{grid-column:2;color:var(--muted);font-size:13px}
+html body #view#view#view#view .rbox .rwv{display:flex;align-items:center;gap:1.5px;overflow:hidden;height:32px;min-width:0}
+html body #view#view#view#view .rbox .rwv i{flex:1;min-width:0;border-radius:2px;background:currentColor;opacity:.75}
+html body #view#view#view#view .rbox .rwv.live{grid-column:1/-1;height:28px;color:#D9363E}
+html body #view#view#view#view .rbox.rerr{grid-template-columns:1fr;padding-right:46px;background:color-mix(in srgb,#D9363E 6%,var(--sheet))}
+html body #view#view#view#view .rbox.rcmp{padding-right:46px}
+html body #view#view#view#view .rbox .rx{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--sheet);color:var(--muted);display:grid;place-items:center;font-size:14px;cursor:pointer;padding:0}
+html body #view#view#view#view .rbox .rx:hover,html body #view#view#view#view .rbox .rbt button:hover,html body #view#view#view#view .rbox .rpb:hover{background:var(--hvb);box-shadow:inset 0 0 0 1px var(--hve);color:var(--hvt)}
+html body #view#view#view#view .rbox .rr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+html body #view#view#view#view .rbox .ro{color:var(--lc)} html body #view#view#view#view .rbox .rme{color:#D9363E}
+html body #view#view#view#view .rbox .rpb{width:34px;height:34px;border-radius:50%;border:1.5px solid currentColor;background:var(--sheet);color:inherit;display:grid;place-items:center;cursor:pointer;padding:0}
+html body #view#view#view#view .rbox .rpb svg{width:14px;height:14px}
+html body #view#view#view#view .rbox .rpb.now{background:currentColor}html body #view#view#view#view .rbox .rpb.now svg{color:#fff}
+html body #view#view#view#view .rbox .rtm{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}html body #view#view#view#view .rbox .rtm b{color:var(--ink);font-weight:700}
+html body #view#view#view#view .rbox .rbt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+html body #view#view#view#view .rbox .rbt button{border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--ink);font-weight:600;font-size:14px;padding:6px 14px;cursor:pointer}
+html body #view#view#view#view .rbox .rbt button.ra{border-color:color-mix(in srgb,var(--lc) 55%,var(--line));color:var(--lc)}html body #view#view#view#view .rbox .rbt button.now{background:var(--selg,var(--lc));color:#fff}
+html body #view#view#view#view .rbox .rbt>small{color:var(--muted);font-size:12px;margin-left:auto}
+@media (max-width:600px){html body #view#view#view#view .rbox .rbt>small{display:none}}
+
+html body #view#view#view#view .line.cl>.rbox{grid-column:2/-1!important;grid-row:auto!important;margin-top:12px}
+html body #view#view#view#view .rbox .rl{display:grid;gap:8px;min-width:0}
+html body #view#view#view#view .rbox .rs{display:grid;gap:8px;align-content:center;min-width:0}
+html body #view#view#view#view .rbox .rsc{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+html body #view#view#view#view .rbox .rsc .st{color:#F2B200;font-size:18px;letter-spacing:1px}html body #view#view#view#view .rbox .rsc .st i{font-style:normal;color:color-mix(in srgb,var(--ink) 15%,transparent)}
+html body #view#view#view#view .rbox .rsc b{font-size:15.5px}html body #view#view#view#view .rbox .rsc small{color:var(--muted);font-size:12.5px}html body #view#view#view#view .rbox .rsc .rtip{flex-basis:100%;font-size:14px;margin-top:2px}
+@media (min-width:601px){html body #view#view#view#view .line.cl>.rbox.rcmp{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px 22px;max-width:none;align-items:center}
+ html body #view#view#view#view .rbox.rcmp .rs{border-left:1px dashed var(--line);padding-left:20px}}
+@media (max-width:600px){html body #view#view#view#view .rbox .rs{border-top:1px dashed var(--line);padding-top:8px}}
+html body #view#view#view#view .rbox .rbt{flex-wrap:nowrap}html body #view#view#view#view .rbox .rbt button{font-size:13.5px;padding:6px 12px;white-space:nowrap}
+@media (max-width:600px){html body #view#view#view#view .rbox .rsc small{display:none}html body #view#view#view#view .rbox .rbt button{font-size:13px;padding:6px 10px}}
+/* RYU 2026-12-18 chose C 녹음기: grey recorder body, pale-green LCD strips (like the side clock), dark mechanical buttons */
+html body #view#view#view#view .rbox.rcmp,html body #view#view#view#view .rbox.ron,html body #view#view#view#view .rbox.rwait{border-radius:16px;border:3px solid #48525E;background:linear-gradient(180deg,#5A6573,#3E4752);padding:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 14px -8px rgba(0,0,0,.5);color:#E9EEF3}
+html body #view#view#view#view .rbox.rcmp .rr,html body #view#view#view#view .rbox.ron .rwv.live{background:linear-gradient(180deg,#C9D9B4,#B4C79C);border-radius:6px;padding:6px 8px;box-shadow:inset 0 2px 4px rgba(0,0,0,.25);color:#2B3A22}
+html body #view#view#view#view .rbox.ron .rwv.live{height:34px;color:#8A2A20}
+html body #view#view#view#view .rbox.rcmp .rr.rme{color:#6A2B22}
+html body #view#view#view#view .rbox.rcmp .rpb{background:transparent;border-color:currentColor;width:30px;height:30px}
+html body #view#view#view#view .rbox.rcmp .rpb.now{background:currentColor}
+html body #view#view#view#view .rbox.rcmp .rtm,html body #view#view#view#view .rbox.rcmp .rtm b{font-family:ui-monospace,Menlo,Consolas,monospace;color:#2B3A22}
+html body #view#view#view#view .rbox.rcmp .rbt button{background:#2E353E;border-color:#1E242A;color:#fff;box-shadow:0 2px 0 #1E242A}
+html body #view#view#view#view .rbox.rcmp .rbt button:active{transform:translateY(2px);box-shadow:none}
+html body #view#view#view#view .rbox.rcmp .rbt button.ra{color:#FFD45A}
+html body #view#view#view#view .rbox.rcmp .rbt button:hover{background:#38414B;color:#fff;box-shadow:0 2px 0 #1E242A}html body #view#view#view#view .rbox.rcmp .rbt button.ra:hover{color:#FFE08A}
+html body #view#view#view#view .rbox.rcmp .rsc small,html body #view#view#view#view .rbox.rcmp .rsc .rtip,html body #view#view#view#view .rbox.rcmp .rsc b{color:#E9EEF3}
+html body #view#view#view#view .rbox.rcmp .rsc .st i{color:rgba(255,255,255,.22)}
+html body #view#view#view#view .rbox.rcmp .rs{border-color:rgba(255,255,255,.28)!important}
+html body #view#view#view#view .rbox.ron b,html body #view#view#view#view .rbox.rwait b{color:#FFB3AC}html body #view#view#view#view .rbox.ron small{color:#D6DCE4}
+html body #view#view#view#view .rbox.rcmp .rx{top:-12px;right:-12px;background:#2E353E;border-color:#1E242A;color:#fff;z-index:2}
+html body #view#view#view#view .rbox.rcmp .rx:hover{background:#38414B;color:#fff}
+html body #view#view#view#view .rbox.rcmp{padding-right:12px}
+@media (max-width:600px){html body #view#view#view#view .rbox.rcmp .rbt{flex-wrap:wrap}html body #view#view#view#view .rbox.rcmp .rbt button{flex:1 1 auto}}
+html body #view#view#view#view .rbox .rbt{flex-wrap:wrap}
+@media (min-width:601px){html body #view#view#view#view .line.cl>.rbox.rcmp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style></head><body>
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#8a5a12;color:#fff;font:600 14px "Lao Local",-apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap"><div style="width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span>단어 불러오는 중… 잠시만 기다려 주세요 <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><script>(function(){var t=Date.now();var iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b||!document.getElementById("boot")){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+"초)"},500)})()</script></div><!--swlaunch--><script>/* v1.27.1 (RYU 2026-12-02, same as JeyCampus v1.60.0): opening the home-screen app on iPhone / iPad shows a picture of
    this screen (img/splash, tools/splash.js, light or dark by the device). The page takes it over with the same screen and keeps it
    1.2 s more, then it fades, so a fast start is not a blink. Only the first page of a home-screen start (not a reload, not a browser tab,

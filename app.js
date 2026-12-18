@@ -3257,7 +3257,18 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  const lab=(A,k)=>{const r=A.find(x=>x[0]===k);return r?r[2]||r[1]:""};
  const WHOS={trip:"여행",vol:"단기 봉사",long:"장기 파견·체류",teach:"수업·가르치기",free:"재미"};
  const TIMES={w1:"1주 안",m1:"한 달 뒤",m3:"석 달 뒤",here:"이미 현지"};
- let GD=store.get(GK,null);if(GD&&GD.o&&GD.o.daily===40)GD.o.daily=60;/* v1.157.10: old 40분 이상 → 60분 */const O=()=>Object.assign({},DEF,GD&&GD.o||{});
+ let GD=store.get(GK,null);if(GD&&GD.o&&GD.o.daily===40)GD.o.daily=60;/* v1.157.10: old 40분 이상 → 60분 *//* v1.213.0 (RYU 2026-12-18, = JeyCampus v1.184.0 "학습안내를 고르지 않았으면 공부한 묶음을 보고 내 길을 자동으로, 본인이 고르면 그것이 우선"):
+   until the learner picks anything (GD.cust): purpose = the purpose whose own stages (built by GE.plan, basics left out) hold most of the studied bundles
+   (at least 2 and 20%, else the default 여행), level from how many bundles were studied, minutes a day from the last 7 days' study time (LK+"time"). */
+ function auto(){const seen=Object.keys(SEEN||{}).filter(c=>DATA.B[c]&&!DATA.B[c].info),n=seen.length;if(!n)return null;const sn=new Set(seen);let who=DEF.who,best=0;
+  try{["trip","vol","long","teach"].forEach(w=>{const R=GE.plan(Object.assign({},DEF,{who:w,lv:3,daily:10,time:"w1"}));const own=new Set();R.S.forEach(st=>{if(!st.more)st.b.forEach(b=>own.add(b))});let k=0;own.forEach(b=>{if(sn.has(b))k++});if(k>best){best=k;who=w}});
+   if(best<2||best<n*.2)who=DEF.who}catch(e){}
+  const lv=n<=5?0:n<20?1:n<50?2:n<120?3:4;
+  let daily=DEF.daily;try{const T=(store.get(LK+"time",{})||{}).d||{},ds=Object.keys(T).sort().slice(-7).map(k=>T[k]/60).filter(m=>m>=1);if(ds.length){const m=ds.reduce((a,b)=>a+b,0)/ds.length;daily=m<=15?10:m<=25?20:m<=45?30:m<=75?60:90}}catch(e){}
+  return {who,lv,daily}}
+ let AUTO=null,AUTOK="";const autoC=()=>{const k=Object.keys(SEEN||{}).length+"|"+(GD&&GD.cust?1:0);if(k!==AUTOK){AUTOK=k;AUTO=GD&&GD.cust?null:auto()}return AUTO};
+ const isAuto=()=>!(GD&&GD.cust)&&!!autoC();
+ const O=()=>Object.assign({},DEF,GD&&GD.cust?GD.o:(autoC()||GD&&GD.o||{}));
  const saveGD=(o,cust)=>{GD={o:Object.assign({},DEF,o),cust:cust!=null?cust:!!(GD&&GD.cust),at:Date.now()};store.set(GK,GD);try{drawMine()}catch(e){}try{window.SIDEP&&SIDEP.redraw()}catch(e){}};
  let GO=false,GSUB=0,WZ=0,WA={},POP="",OPEN=new Set(innerWidth>760?[0]:[]);
  /* v1.157.1 (RYU: "들어갔다가만 나와도 봤어요가 뜨는데, 본인이 체크 박스로 체크하는 방식이 더 좋을 듯"): a path bundle is done only when the learner ticks it
@@ -3310,7 +3321,7 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  function popHTML(o){const ch=(A,k,v)=>`<div class="gchs">${A.map(r=>`<button type="button" class="gch${r[0]===v?" on":""}" data-gpick="${k}:${r[0]}" aria-pressed="${r[0]===v}">${r.length>3?r[1]+" "+r[2]:r[1]}</button>`).join("")}</div>`;
   return {who:ch(WHO,"who",o.who),time:ch(TIME,"time",o.time),lv:ch(LVL,"lv",o.lv),d:ch(DAILY,"daily",o.daily),how:ch(HOWS.filter(h=>h[0]!=="auto"),"how",o.how)}[POP]||""}
  function welcome(o,R,q){const W=wordsOf(o,R),st=q.some(pSeen),wl=WHOS[o.who],tl=TIMES[o.time];
-  const msg=!GD||!GD.cust?(st?`<b>다시 왔네요!</b><br>${esc(W.lead)}`:`<b>처음 오셨군요, 반가워요!</b><br>가장 많이 쓰는 <b>기본 길</b>을 골라 두었어요. 그대로 시작하거나, 밑줄을 눌러 나에게 맞게 바꿔 보세요.`)
+  const msg=!GD||!GD.cust?(isAuto()?`<b>다시 왔네요!</b><br>지금까지 공부한 묶음을 보고 내 길을 골라 두었어요. 밑줄을 눌러 바꿀 수 있어요.`:st?`<b>다시 왔네요!</b><br>${esc(W.lead)}`:`<b>처음 오셨군요, 반가워요!</b><br>가장 많이 쓰는 <b>기본 길</b>을 골라 두었어요. 그대로 시작하거나, 밑줄을 눌러 나에게 맞게 바꿔 보세요.`)
    :`<b>${esc(lab(WHO,o.who))} 길이에요!</b><br>${esc(W.lead)} ${esc(W.body)}`;
   return `<div class="gcard wz welcome"><div class="wzh"><img src="img/ele/${GD&&GD.cust?"happy":"main"}.webp" alt=""><div class="bub2">${msg}</div></div>
    <div class="gsent"><div class="gqn">✎ 나에게 맞추기 <small>밑줄을 눌러 바꿔요</small></div>
@@ -3559,3 +3570,134 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  document.addEventListener("keydown",e=>{if(SH&&e.key==="Escape"){e.stopImmediatePropagation();closeSheet()}},true);
  /* the 🔊 inside the sheet / card uses the app's own play handler (.speak) — keep the lesson from scrolling to it */
  const redraw=()=>{document.querySelectorAll(".aic").forEach(c=>{if(c.__ai)draw(c)})};addEventListener("online",redraw);addEventListener("offline",redraw)})();
+/* ---------- v1.213.0 녹음하고 비교하기 (RYU 2026-12-18, = JeyCampus v1.184.0–v1.184.2; recorder texts Korean, RYU "여기도 녹음기는 한국말로 그대로").
+   Under the 🔊 of every example / dialogue sentence: 🎙 → record → model clip vs my voice (wave bars, rough score speed/rhythm/intonation, 번갈아 듣기, 다시 녹음, ✕).
+   Nothing leaves the device (MediaRecorder in memory). Model = the line's own clip (keyOf(sayItem(line)) → blobUrl). */
+(() => {
+/* RYU 2026-12-18 "한국어를 공부하는 거니까, 녹음기에 한국어만 표시": every word of the recorder is Korean, whatever the explanation language */
+const KO = {"Record my voice": "내 목소리 녹음", "Stop recording": "녹음 멈추기", "Allow the microphone…": "마이크를 허용해 주세요…", "The microphone is not allowed.": "마이크가 허용되지 않았어요.",
+  "Allow the microphone for this site, then press 🎙 again.": "이 사이트에 마이크를 허용한 뒤 🎙을 다시 눌러 주세요.", "Recording": "녹음 중", "When you finish, press 🎙 again (it stops by itself after {n} s)": "다 말하면 🎙을 다시 눌러요 ({n}초 뒤 저절로 끝나요)",
+  "Only on this device, never uploaded": "폰에만 잠깐 남고 서버로 가지 않아요", "Nothing was recorded. Try again.": "녹음된 소리가 없어요. 다시 해 보세요.", "Close": "닫기", "Play the model": "원음 듣기", "Play my voice": "내 목소리 듣기", "s": "초",
+  "Model, then me": "번갈아 듣기", "Record again": "다시 녹음", "About {n} points": "약 {n}점", "speed": "속도", "rhythm": "리듬", "intonation": "억양",
+  "Raise your voice at the end, like the model.": "원음처럼 끝을 올려 보세요.", "A little slow. Try a bit faster.": "조금 느려요. 조금 더 빠르게 말해 보세요.", "A little fast. Slow down a bit.": "조금 빨라요. 조금 천천히 말해 보세요.",
+  "Copy where the model pauses and stresses.": "원음이 쉬고 힘주는 곳을 따라 해 보세요.", "Follow the model's rise and fall.": "원음의 높낮이를 따라 해 보세요.", "Very close to the model!": "원음과 아주 비슷해요!", "Good. Listen once more and try again.": "좋아요. 한 번 더 듣고 다시 해 보세요."};
+const H = document.documentElement;
+const U = (s, o) => { let v = KO[s] || s; if (o) for (const k in o) v = v.split("{" + k + "}").join(o[k]); return v; };
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const OK = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+const MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
+const SEL = "#view :is(.entry,.dlg)>.line.cl";
+const $ = id => document.getElementById(id);
+const SP = ln => ln.querySelector(":scope>.speak[data-say]:not(.all)");
+let MA = null, TK = 0;   // MA = <audio> for the model clip, TK = play token
+let REC = null, BOX = null, ME = null;   // REC = recording now; BOX = {line, url, dur, peaks, mp}; ME = <audio> for my voice
+const bars = (pk, n) => { const out = []; for (let i = 0; i < n; i++){ const v = pk ? pk[Math.floor(i * pk.length / n)] || 0 : 0; out.push(`<i style="height:${Math.max(8, Math.round(v * 100))}%"></i>`); } return `<span class="rwv">${out.join("")}</span>`; };
+/* loudness per slice (0–1) of an audio file, for the wave bars */
+/* RYU 2026-12-18 "녹음을 1,2초 늦게 시작하면 앞쪽을 잘라 시작 포인트를 맞추기": cut = trim the silence before and after the voice
+   (10 ms frames, voice = 3 frames in a row above 10% of the loudest), keep .12 s before / .25 s after; my voice is then replayed from the trimmed copy (WAV) */
+function edges(d, sr){ const h = Math.max(1, Math.round(sr * .01)), r = []; let mx = 0;
+  for (let i = 0; i + h <= d.length; i += h){ let e = 0; for (let j = i; j < i + h; j += 2) e += d[j] * d[j]; e = Math.sqrt(e / (h / 2)); r.push(e); mx = Math.max(mx, e); }
+  if (!mx) return [0, d.length]; const th = mx * .1, run = k => r[k] > th && r[k + 1] > th && r[k + 2] > th;
+  let a = 0; while (a < r.length - 3 && !run(a)) a++; let b = r.length - 1; while (b > a && r[b] <= th) b--;
+  return [Math.max(0, (a - 12) * h), Math.min(d.length, (b + 26) * h)]; }
+function wav(d, sr){ const n = d.length, v = new DataView(new ArrayBuffer(44 + n * 2)), w = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+  w(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++){ const x = Math.max(-1, Math.min(1, d[i])); v.setInt16(44 + i * 2, x < 0 ? x * 0x8000 : x * 0x7FFF, true); } return new Blob([v], {type: "audio/wav"}); }
+async function peaksOf(buf, n, cut){ try { const C = window.AudioContext || window.webkitAudioContext, c = new C(), ab = await new Promise((res, rej) => { const p = c.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); });
+  let d = ab.getChannelData(0); const sr0 = ab.sampleRate; let wv = null;
+  if (cut){ const [a, b] = edges(d, sr0); if (b - a > sr0 * .3 && (a > 0 || b < d.length)){ d = d.slice(a, b); wv = wav(d, sr0); } }
+  const step = Math.max(1, Math.floor(d.length / n)), pk = []; let mx = 0;
+  for (let i = 0; i < n; i++){ let m = 0; for (let j = i * step, e = Math.min(d.length, j + step); j < e; j += 4) m = Math.max(m, Math.abs(d[j])); pk.push(m); mx = Math.max(mx, m); }
+  const f = Math.max(1, Math.round(sr0 / 12000)), x = new Float32Array(Math.floor(d.length / f)); for (let i = 0; i < x.length; i++) x[i] = d[i * f];
+  try { c.close(); } catch (e) {} return {pk: pk.map(v => mx ? Math.pow(v / mx, .7) : 0), dur: d.length / sr0, x, sr: sr0 / f, wv}; } catch (e) { return null; } }
+/* RYU 2026-12-18 "원음과 내 음성의 유사성을 점수로, 대략적으로": no speech recognition, so it compares the SOUND only —
+   speed (spoken length), rhythm (loud/soft flow incl. pauses) and intonation (pitch rise and fall, e.g. a question's end). Rough on purpose: stars + ~score + one tip. */
+function feat(a){ const sr = a.sr, x = a.x, hop = Math.round(sr * .02), win = hop * 2, rms = [];
+  for (let i = 0; i + win <= x.length; i += hop){ let e = 0; for (let j = i; j < i + win; j++) e += x[j] * x[j]; rms.push(Math.sqrt(e / win)); }
+  const mx = Math.max(...rms, 1e-9), on = rms.map(v => v > mx * .12); let s0 = on.indexOf(true), s1 = on.lastIndexOf(true); if (s0 < 0) return null;
+  const env = rms.slice(s0, s1 + 1).map(v => v / mx), len = (s1 - s0 + 1) * .02, f0 = [];
+  for (let k = s0; k <= s1; k++){ const i = k * hop, n = Math.round(sr * .04); if (i + n + 200 > x.length || rms[k] < mx * .25){ f0.push(null); continue; }
+    let best = 0, bl = 0; for (let l = Math.floor(sr / 400); l <= Math.ceil(sr / 75); l++){ let c = 0, e1 = 0, e2 = 0; for (let j = 0; j < n; j++){ const p = x[i + j], q = x[i + j + l]; c += p * q; e1 += p * p; e2 += q * q; } const r = c / Math.sqrt(e1 * e2 + 1e-12); if (r > best){ best = r; bl = l; } }
+    f0.push(best > .55 && bl ? 12 * Math.log2(sr / bl) : null); }
+  return {env, len, f0}; }
+const rs = (a, n) => Array.from({length: n}, (_, i) => a[Math.min(a.length - 1, Math.floor(i * a.length / n))]);
+function corr(a, b){ const n = a.length, ma = a.reduce((s, v) => s + v, 0) / n, mb = b.reduce((s, v) => s + v, 0) / n; let c = 0, va = 0, vb = 0; for (let i = 0; i < n; i++){ c += (a[i] - ma) * (b[i] - mb); va += (a[i] - ma) ** 2; vb += (b[i] - mb) ** 2; } return va && vb ? c / Math.sqrt(va * vb) : 0; }
+const fill = a => { const v = a.filter(x => x != null); if (v.length < 4) return null; const med = v.slice().sort((p, q) => p - q)[v.length >> 1]; let last = med; return a.map(x => x == null ? last : (last = x)).map(x => x - med); };
+const end = c => { const n = c.length, t = c.slice(Math.floor(n * .7)); return t[t.length - 1] - Math.min(...t); };   // rise at the end (semitones)
+function score(M, Me){ const A = feat(M), B = feat(Me); if (!A || !B) return null;
+  const ratio = B.len / A.len, sp = Math.max(0, 100 - Math.abs(Math.log2(ratio)) * 130);
+  const rh = Math.max(0, Math.min(100, (corr(rs(A.env, 60), rs(B.env, 60)) - .15) / .65 * 100));
+  const ca = fill(A.f0), cb = fill(B.f0); let it = null, tip = "";
+  if (ca && cb){ const a = rs(ca, 40), b = rs(cb, 40); it = Math.max(0, Math.min(100, (corr(a, b) - .05) / .7 * 100)); if (end(a) > 2.5 && end(b) < 1.2) tip = "Raise your voice at the end, like the model."; }
+  const tot = Math.round(it == null ? sp * .45 + rh * .55 : sp * .3 + rh * .4 + it * .3);
+  if (!tip) tip = ratio > 1.3 ? "A little slow. Try a bit faster." : ratio < .77 ? "A little fast. Slow down a bit." : rh < 55 ? "Copy where the model pauses and stresses." : it != null && it < 50 ? "Follow the model's rise and fall." : tot >= 80 ? "Very close to the model!" : "Good. Listen once more and try again.";
+  return {tot, stars: Math.max(1, Math.min(5, Math.round(tot / 20))), sp: Math.round(sp), rh: Math.round(rh), it: it == null ? null : Math.round(it), tip}; }
+const mkey = ln => { try { const it = sayItem(ln); return it ? keyOf(it) : null; } catch (e) { return null; } };
+async function model(ln){ try { const k = mkey(ln); if (!k) return null; const u = await blobUrl(k); if (!u) return null; const r = await fetch(u); return await peaksOf(await r.arrayBuffer(), 40, 1); } catch (e) { return null; } }
+/* the 🎙 buttons: same box as the line's 🔊, right under it (absolute, so the sentence layout never moves) */
+function place(){ document.querySelectorAll(SEL).forEach(ln => { const sp = SP(ln); if (!sp) return;
+    let b = ln.querySelector(":scope>.rmic"); if (!OK){ if (b) b.remove(); return; }
+    if (!b){ b = document.createElement("button"); b.type = "button"; b.className = "rmic"; b.setAttribute("aria-label", U("Record my voice")); b.title = U("Record my voice"); b.innerHTML = MIC; ln.appendChild(b); ln.classList.add("hasrmic"); }
+    const w = sp.offsetWidth, h = sp.offsetHeight; if (!w) return;
+    b.style.width = w + "px"; b.style.height = h + "px"; b.style.left = sp.offsetLeft + "px"; b.style.top = (sp.offsetTop + h + 8) + "px";
+    const need = sp.offsetTop + 2 * h + 12; if (ln.offsetHeight < need) ln.style.minHeight = need + "px"; }); }
+let pt = 0; const placeSoon = () => { clearTimeout(pt); pt = setTimeout(() => { if (BOX && !BOX.line.isConnected) drop(); place(); align(); }, 60); };
+function drop(){ stopRec(true); if (BOX){ try { URL.revokeObjectURL(BOX.url); } catch (e) {} } BOX = null; if (ME){ try { ME.pause(); } catch (e) {} } if (MA){ try { MA.pause(); } catch (e) {} } document.querySelectorAll(".rbox").forEach(x => x.remove()); document.querySelectorAll(".rmic.on").forEach(x => x.classList.remove("on")); }
+/* RYU 2026-12-18: on phones the box starts where the word-note paper tape starts (less empty room on the left) */
+function align(){ document.querySelectorAll("#view .rbox").forEach(b => { b.style.marginLeft = ""; if (innerWidth > 600) return; const ln = b.closest(".line"), g = ln && ln.querySelector(":scope>.nt.chips"); if (!g) return;
+  const dx = g.getBoundingClientRect().left - b.getBoundingClientRect().left; if (dx < 0) b.style.marginLeft = Math.round(dx) + "px"; }); }
+function boxOf(ln){ let b = ln.querySelector(".rbox"); if (!b){ document.querySelectorAll(".rbox").forEach(x => x.remove()); b = document.createElement("div"); b.className = "rbox"; (innerWidth > 600 ? ln : ln.querySelector(".lm") || ln).appendChild(b); requestAnimationFrame(align); }   /* PC/pad: under the sentence and its notes, full width */ return b; }
+/* record */
+async function startRec(ln){ drop(); stopPlay(); const mic = ln.querySelector(".rmic"), box = boxOf(ln);
+  box.className = "rbox rwait"; box.innerHTML = `<span class="rdot"></span><b>${esc(U("Allow the microphone…"))}</b>`;
+  let stream; try { try { if (navigator.audioSession) navigator.audioSession.type = "play-and-record"; } catch (e) {} stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true}}); }
+  catch (e) { box.className = "rbox rerr"; box.innerHTML = `<b>${esc(U("The microphone is not allowed."))}</b> <span>${esc(U("Allow the microphone for this site, then press 🎙 again."))}</span><button type="button" class="rx" data-rec="x" aria-label="${esc(U("Close"))}">✕</button>`; restore(); return; }
+  const sp0 = SP(ln), ko = sp0 ? sp0.dataset.say : "", mt = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm"].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || "";
+  const mr = new MediaRecorder(stream, mt ? {mimeType: mt} : undefined), parts = [], mp = model(ln);
+  const C = window.AudioContext || window.webkitAudioContext; let ac = null, an = null, raf = 0; try { ac = new C(); an = ac.createAnalyser(); an.fftSize = 512; ac.createMediaStreamSource(stream).connect(an); } catch (e) {}
+  REC = {ln, mr, stream, ac, t0: Date.now()}; mic.classList.add("on"); mic.setAttribute("aria-label", U("Stop recording"));
+  const lim = Math.min(12, Math.max(4, Math.ceil(ko.length / 4) + 3));   // about 4 syllables a second, plus room
+  box.className = "rbox ron"; box.innerHTML = `<span class="rdot"></span><b>${esc(U("Recording"))} <span class="rt">0:00</span></b><small>${esc(U("When you finish, press 🎙 again (it stops by itself after {n} s)", {n: lim}))} · ${esc(U("Only on this device, never uploaded"))}</small><span class="rwv live">${"<i></i>".repeat(40)}</span>`;
+  const lv = box.querySelector(".live"), lvl = []; const tickL = () => { if (!REC || REC.mr !== mr) return; let v = 0; if (an){ const a = new Uint8Array(an.fftSize); an.getByteTimeDomainData(a); for (const x of a) v = Math.max(v, Math.abs(x - 128) / 128); }
+      lvl.push(Math.min(1, v * 1.6)); if (lvl.length > 40) lvl.shift(); /* RYU 2026-12-18 "녹음 중에 패드 화면이 조금씩 아래로": rebuilding the bars 12×/s fired every #view observer (notes re-align etc.) → only heights and the clock's text change now, no new elements */
+      const ib = lv.children, o = 40 - lvl.length; for (let i = 0; i < 40; i++) ib[i].style.height = Math.max(8, Math.round((i < o ? 0 : lvl[i - o]) * 100)) + "%"; const s = Math.floor((Date.now() - REC.t0) / 1000), t = box.querySelector(".rt"), ts = "0:" + String(s).padStart(2, "0"); if (t && t.firstChild && t.firstChild.data !== ts) t.firstChild.data = ts;
+      if (s >= lim) return stopRec(); raf = setTimeout(tickL, 80); }; tickL();
+  mr.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
+  mr.onstop = async () => { clearTimeout(raf); if (REC && REC.cancel) return; const bl = new Blob(parts, {type: mr.mimeType || mt || "audio/webm"}); if (!bl.size) return fail(ln);
+    const me = await peaksOf(await bl.arrayBuffer(), 40, 1), url = URL.createObjectURL(me && me.wv || bl), md = await mp; REC = null;
+    let sc = null; try { if (md && me) sc = score(md, me); } catch (e) {}
+    BOX = {line: ln, url, me, md, sc}; draw(); };
+  mr.start(); }
+function restore(){ try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {} }
+function stopRec(cancel){ if (!REC) return; const r = REC; if (cancel){ r.cancel = 1; REC = null; } try { if (r.mr.state !== "inactive") r.mr.stop(); } catch (e) {} r.stream.getTracks().forEach(t => t.stop()); try { r.ac && r.ac.close(); } catch (e) {} restore();
+  const m = r.ln.querySelector(".rmic"); if (m){ m.classList.remove("on"); m.setAttribute("aria-label", U("Record my voice")); } }
+function fail(ln){ REC = null; const b = boxOf(ln); b.className = "rbox rerr"; b.innerHTML = `<b>${esc(U("Nothing was recorded. Try again."))}</b><button type="button" class="rx" data-rec="x" aria-label="${esc(U("Close"))}">✕</button>`; }
+const sec = d => d ? (Math.round(d * 10) / 10).toFixed(1) : "";
+function draw(){ if (!BOX || !BOX.line.isConnected) return; const b = boxOf(BOX.line), M = BOX.md, Me = BOX.me;
+  const scH = BOX.sc ? `<div class="rsc"><span class="st" aria-label="${BOX.sc.stars} / 5">${"★".repeat(BOX.sc.stars)}<i>${"★".repeat(5 - BOX.sc.stars)}</i></span><b>${esc(U("About {n} points", {n: BOX.sc.tot}))}</b><small>${esc(U("speed"))} ${BOX.sc.sp} · ${esc(U("rhythm"))} ${BOX.sc.rh}${BOX.sc.it != null ? ` · ${esc(U("intonation"))} ${BOX.sc.it}` : ""}</small><span class="rtip">💡 ${esc(U(BOX.sc.tip))}</span></div>` : `<div class="rsc"><small>${esc(U("Only on this device, never uploaded"))}</small></div>`;
+  /* RYU 2026-12-18: PC/pad = one full row, the two voices on the left, score + buttons on the right (phone: one column) */
+  b.className = "rbox rcmp"; b.innerHTML = `<button type="button" class="rx" data-rec="x" aria-label="${esc(U("Close"))}">✕</button>
+    <div class="rl"><div class="rr ro"><button type="button" class="rpb" data-rec="m" aria-label="${esc(U("Play the model"))}">${PLAY}</button>${bars(M && M.pk, 40)}<span class="rtm"><b class="ko">원음</b> ${sec(M && M.dur)}${M ? esc(U("s")) : ""}</span></div>
+    <div class="rr rme"><button type="button" class="rpb" data-rec="me" aria-label="${esc(U("Play my voice"))}">${PLAY}</button>${bars(Me && Me.pk, 40)}<span class="rtm"><b class="ko">나</b> ${sec(Me && Me.dur)}${Me ? esc(U("s")) : ""}</span></div></div>
+    <div class="rs">${scH}<div class="rbt"><button type="button" class="ra" data-rec="ab">${esc(U("Model, then me"))}</button><button type="button" data-rec="again">↻ ${esc(U("Record again"))}</button></div></div>`; }
+const playM = () => new Promise(async res => { if (MA) try { MA.pause(); } catch (e) {} const k = BOX && mkey(BOX.line); let u = null; try { u = k && await blobUrl(k); } catch (e) {} if (!u) return res();
+  MA = new Audio(u); MA.setAttribute("playsinline", ""); MA.onended = MA.onerror = () => res(); const p = MA.play(); if (p && p.catch) p.catch(() => res()); });
+const playMe = () => new Promise(res => { if (!BOX) return res(); if (ME) try { ME.pause(); } catch (e) {} ME = new Audio(BOX.url); ME.setAttribute("playsinline", ""); ME.onended = ME.onerror = () => res(); const p = ME.play(); if (p && p.catch) p.catch(() => res()); });
+const on = (k, v) => { const b = BOX && BOX.line.querySelector(`.rbox [data-rec="${k}"]`); if (b) b.classList.toggle("now", v); };
+async function act(k, ln){
+  if (k === "x"){ drop(); return; }
+  if (k === "again"){ startRec(BOX ? BOX.line : ln); return; }
+  if (!BOX) return; if (ME) try { ME.pause(); } catch (e) {} if (MA) try { MA.pause(); } catch (e) {} stopPlay();
+  const tok = ++TK;
+  if (k === "m"){ on("m", 1); await playM(); on("m", 0); }
+  else if (k === "me"){ on("me", 1); await playMe(); on("me", 0); }
+  else if (k === "ab"){ on("ab", 1); on("m", 1); await playM(); on("m", 0); if (tok !== TK) return on("ab", 0); await new Promise(r => setTimeout(r, 350)); on("me", 1); await playMe(); on("me", 0); on("ab", 0); }
+}
+document.addEventListener("click", e => { const t = e.target.closest && e.target.closest(".rmic,[data-rec]"); if (!t) return; e.preventDefault(); e.stopPropagation();
+  const ln = t.closest(".line"); if (t.classList.contains("rmic")){ if (REC && REC.ln === ln) stopRec(); else startRec(ln); return; } act(t.dataset.rec, ln); }, true);
+const mo = new MutationObserver(placeSoon); const v = $("view"); if (v) mo.observe(v, {childList: true, subtree: true});
+addEventListener("resize", placeSoon); document.addEventListener("visibilitychange", () => { if (document.hidden) stopRec(); });
+placeSoon();
+window.SW_REC = {place, drop, state: () => ({REC, BOX}), _t: {peaksOf, score, model, draw}};
+})();
