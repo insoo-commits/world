@@ -1014,8 +1014,8 @@ function starBtn(){let h=null;document.querySelectorAll(".playing").forEach(el=>
 function starFlash(){requestAnimationFrame(()=>{const b=starBtn();if(!b)return;b.classList.remove("vpop");void b.offsetWidth;b.classList.add("vpop");setTimeout(()=>b.classList.remove("vpop"),600)})}
 document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target,tn=t&&t.tagName;if(tn==="INPUT"||tn==="TEXTAREA"||tn==="SELECT"||(t&&t.isContentEditable))return;
   /* v2.72 RYU: , = 이전 묶음, . = 다음 묶음 (keeps the mode, works in every tab) */
-  /* v1.216.0 (RYU 2026-12-18 "[] 로 하자"): [ ] = previous / next 종합정리 (any bundle: the nearest one before / after it), wraps; e.code so it works with the Korean IME on. < > stay bundle steps. */
-  if((e.code==="BracketLeft"||e.code==="BracketRight")&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!S.q.trim()){const A=PARTS.flatMap(p=>p.subs.flatMap(x=>x.b)),R=A.filter(x=>B[x]&&B[x].rv),k=A.indexOf(curBun());if(R.length&&k>=0){e.preventDefault();const nx=e.code==="BracketRight";let t=nx?R.find(x=>A.indexOf(x)>k):[...R].reverse().find(x=>A.indexOf(x)<k);if(!t)t=nx?R[0]:R[R.length-1];if(P.active)stopPlay();goto(t)}return}
+  /* v1.216.0 (RYU 2026-12-18 "[] 로 하자"): [ ] = previous / next 종합정리, wraps; from any other bundle both go to its own group's 종합정리 first; e.code so it works with the Korean IME on. < > stay bundle steps. */
+  if((e.code==="BracketLeft"||e.code==="BracketRight")&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!S.q.trim()){const A=PARTS.flatMap(p=>p.subs.flatMap(x=>x.b)),R=A.filter(x=>B[x]&&B[x].rv),k=A.indexOf(curBun());if(R.length&&k>=0){e.preventDefault();const nx=e.code==="BracketRight";let t=null;if(!B[curBun()].rv){/* RYU 2026-12-18: outside a 종합정리, [ or ] first goes to the 종합정리 of this bundle's own group */const sb=PARTS.flatMap(p=>p.subs).find(x=>x.b.includes(curBun()));t=sb&&sb.b.find(x=>B[x]&&B[x].rv)||null}if(!t)t=nx?R.find(x=>A.indexOf(x)>k):[...R].reverse().find(x=>A.indexOf(x)<k);if(!t)t=nx?R[0]:R[R.length-1];if(P.active)stopPlay();goto(t)}return}
   if((e.key===","||e.key==="."||e.key==="<"||e.key===">")&&!S.q.trim()){const L=PARTS.flatMap(p=>p.subs.flatMap(x=>x.b)),k=L.indexOf(curBun());if(k>=0){e.preventDefault();const pm=playMd();if(P.active)stopPlay();const md=S.mode;goto(L[(k+(e.key==="."||e.key===">"?1:-1)+L.length)%L.length]);if(md!=="dlg"&&!B[curBun()].info){S.mode=md;save();render()}keepPlay(pm)}return}
   /* v2.76 RYU: K (ㅏ) = Korean voice on/off, checkbox #koChk shows it */
   if(e.key==="k"||e.key==="K"||e.key==="ㅏ"){e.preventDefault();setSayKo(!SAYKO);return}
@@ -1673,7 +1673,7 @@ afterRender(function(){if(!S.q.trim()){const b=curBun();track(b);
  const p1=pg("처음 시작하기");if(p1&&p1.info&&!p1._hf){p1._hf=1;p1.info=p1.info
   .replace(/<p>맨 위 제목을 누르면[^<]*<\/p>/,`<p>왼쪽 위 <b>SpeakWorld</b> 로고나 아래 단추 줄의 <b>⌂</b>를 누르면 처음 화면(인트로)으로 가요. 배울 언어도 거기서 바꿔요.</p>`)
   .replace(/<th>③ 묶음<\/th><td>[^<]*<\/td>/,`<th>③ 묶음</th><td>묶음 제목 오른쪽 <b>≡ 다른 묶음</b>(폰은 <b>≡ ▾</b>)을 누르면 그 소분류의 묶음 목록이 나와요. 한 번 더 누르면 닫혀요.</td>`)
-  .replace(/<th>이전·다음 묶음<\/th><td>화면 맨 아래 [^<]*/,"<th>이전·다음 묶음</th><td>묶음 맨 아래 <b>← 이전 묶음 / 다음 묶음 →</b> 칸. PC·패드는 "+k("&lt;")+" "+k("&gt;")+" 키, 이전·다음 종합정리는 "+k("[")+" "+k("]")+" 키. 폰에서는 화면을 ")
+  .replace(/<th>이전·다음 묶음<\/th><td>화면 맨 아래 [^<]*/,"<th>이전·다음 묶음</th><td>묶음 맨 아래 <b>← 이전 묶음 / 다음 묶음 →</b> 칸. PC·패드는 "+k("&lt;")+" "+k("&gt;")+" 키, 이전·다음 종합정리는 "+k("[")+" "+k("]")+" 키 (종합정리가 아닌 묶음에서는 그 분류의 종합정리로). 폰에서는 화면을 ")
   .replace("(PC에서 묶음 이름 칸의 [ ] 안 번호와 같아요)","(묶음 제목 앞 번호와 같아요)")
   .replace(/<h3>검색<\/h3><p>맨 위 검색 칸에 ([^]*?)<\/p>/,(m,r)=>`<h3>찾기 · 번역</h3><p>아래 단추 줄의 <b>🔍</b>를 누르면 <b>찾기 · 번역</b> 화면이 열려요(PC·패드는 ${k("/")} 키). 찾기 칸에 ${r}</p><p>찾기 칸이 비어 있으면 아래에 <b>번역</b>이 나와요. 앱에 없는 말을 한국어 ↔ ${N}로 번역해요(🎤 말하기도 돼요). 기계 번역이라 중요한 말은 현지 분께 한 번 더 확인하세요.</p><p><b>✕</b>나 <b>🔍</b>를 한 번 더 누르면 공부하던 곳으로 돌아가요.</p>`)}
  const p2=pg("문장연습·단어카드·확인퀴즈");if(p2&&p2.info&&!p2._hf){p2._hf=1;p2.info=p2.info
