@@ -19,6 +19,7 @@
  *   번호 | 올린 때 | 종류 | 제목 | 내용 | 별명 | 운영자 답변 | 숨김 | 고친 때 | 공부 언어 | 앱 버전 | 기기 id | 비밀번호(암호)
  *   RYU: write an answer in "운영자 답변" and it shows under the post; tick "숨김" and the post disappears from the app.
  *   The password is never stored: only a salted SHA-256 hash ("비밀번호(암호)"), so nobody can read it back.
+ * v1.210.0 (RYU 2026-12-18): 나의 순위 ranks only learners (learnerIds_), so its count matches the intro.
  * v1.203.1 (RYU 2026-12-17): older "lesson" rows (10 s apps) re-counted as 1 minute from the device clock (lessonOk_).
  * v1.203.0 (RYU 2026-12-17): learners = devices that opened at least one bundle (1 minute) in the language; totals.visitors = every device.
  * v1.121.0 (RYU 2026-12-09): GET ?mytime=1 = one device's own past study time for the PC side panel (see myTime_).
@@ -217,9 +218,21 @@ function rank_(p) {
     if (o) rows[mine] = row; else rows.push(row);
     for (var j = drop.length - 1; j >= 0; j--) { sh.deleteRow(drop[j] + 2); rows.splice(drop[j], 1); }
   } finally { lock.releaseLock(); }
+  /* v1.210.0 (RYU 2026-12-18 "인트로에서는 라오스어 30명이라 했는데 순위는 78명"): only learners are ranked — the same rule as the intro /
+     통계 count (a device that studied at least one bundle for 1 minute in this language, see learnerIds_). A record code counts when
+     any of its devices is a learner. So 순위 "N명 중" can never be more than the intro's learners. */
+  var lrn = learnerIds_(tl), cdev = null;
+  var isL = function (r) {
+    var k0 = String(r[0]); if (lrn[k0] || lrn[String(r[8] || '')]) return true;
+    if (!syCode_(k0)) return false;
+    if (!cdev) { cdev = {}; var sy = sheet_(SYNC), sn = sy.getLastRow();
+      if (sn >= 2) sy.getRange(2, 1, sn - 1, 2).getValues().forEach(function (x) { var c = syCode_(x[0]); if (c) (cdev[c] || (cdev[c] = [])).push(String(x[1])); }); }
+    return (cdev[k0] || []).some(function (d) { return lrn[d]; });
+  };
+  var okR = rows.map(function (r) { return String(r[1]) === tl && isL(r); });
   var list = function (val) {
     var L = [];
-    rows.forEach(function (r) { if (String(r[1]) !== tl) return; var v = val(r); if (v >= 60) L.push({k: String(r[0]), v: v, at: r[7] instanceof Date ? r[7].getTime() : 0}); });
+    rows.forEach(function (r, i) { if (!okR[i]) return; var v = val(r); if (v >= 60) L.push({k: String(r[0]), v: v, at: r[7] instanceof Date ? r[7].getTime() : 0}); });
     L.sort(function (a, b) { return b.v - a.v || a.at - b.at; });
     var me = -1; for (var i = 0; i < L.length; i++) if (L[i].k === k) { me = i; break; }
     var from = me < 0 ? 0 : Math.max(0, Math.min(me - 1, L.length - 3)), out = [];
@@ -280,6 +293,20 @@ function rankSeed_(sh) {
   Object.keys(L).forEach(function (k) { if (at[k] == null) { var o = L[k]; out.push(rkRow_(o.k, o.tl, rkMerge_({}, o.days, from), o.t, o.id, today)); } });
   if (out.length) sh.getRange(2, 1, out.length, RKHEAD.length).setValues(out);
   sh.getRange(1, 1, 1, RKHEAD.length).setValues([RKHEAD]);
+}
+
+/* v1.210.0: device ids that are learners of one study language (>= 1 bundle studied for 1 minute, same as stats_ totals.devices).
+   Cached 2 minutes per language (the intro's stats copy is cached 1 minute). */
+function learnerIds_(tl) {
+  var c = CacheService.getScriptCache(), key = 'lrn:' + tl, hit = c.get(key);
+  if (hit) { try { return JSON.parse(hit); } catch (e) {} }
+  var sh = sheet_(EVENTS), n = sh.getLastRow() - 1, rows = n > 0 ? sh.getRange(2, 1, n, HEAD.length).getValues() : [], o = {};
+  var tlOf = function (r) { var x = r[4] instanceof Date ? '' : String(r[4] || ''); return String(r[12] || (/^([a-z]{2,3}):/.exec(x) || [])[1] || 'lo'); };
+  var ver = function (v) { var m = /v(\d+)\.(\d+)(?:\.(\d+))?/.exec(String(v || '')); return m ? (+m[1]) * 1e6 + (+m[2]) * 1e3 + (+(m[3] || 0)) : 0; };
+  var ok = lessonOk_(rows, tlOf, ver);
+  rows.forEach(function (r, i) { if (r[3] === 'lesson' && ok[i] && tlOf(r) === tl) o[String(r[2])] = 1; });
+  var j = JSON.stringify(o); if (j.length < 90000) c.put(key, j, 120);
+  return o;
 }
 
 /** translated sentences (event tr): total and this month (Korea time), all languages */
