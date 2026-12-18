@@ -3178,17 +3178,18 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
    const subs=g.subs.filter(s=>sre.test(s.name));if(!subs.length)return[];
    const all=subs.flatMap(s=>s.b).filter(b=>ok(b,gid==="P8")&&!used.has(b));
    const want=wre?all.filter(b=>wre.test(BB[b].t)):[];
-   const out=strict?want:want.concat(all.filter(b=>!want.includes(b)));
+   const out=strict&&wre?want:want.concat(all.filter(b=>!want.includes(b)));
    return out.slice(0,n)}
   const rvOf=b=>{const g=P.find(p=>p.subs.some(s=>s.b.includes(b)));const s=g&&g.subs.find(s=>s.b.includes(b));return s?s.b.find(x=>BB[x]&&BB[x].rv):null};
+  /* v1.211.1 (RYU 2026-12-18 "네가 생각하는 대로"): basics = 3 + 부탁·양해 1, sick = 여행 중 아플 때·응급 first, tripx 공항 also inside 교통 (Lao), gram2 = 때·말끝·확장 (not 기본), sign stage no longer empty (strict with no word rule = the whole sub) */
   const K={
-   basics:[[/인사/,/첫인사|인사·|대답|네·아니요|모를 때|되묻|다시 말|부탁|감사/,4],[/숫자/,/숫자 ?[01]|1[–~-]10|11|큰 수|큰 숫자/,2]],
+   basics:[[/인사/,/첫인사|대답|네·아니요|모를 때|되묻|다시 말/,3],[/인사/,/부탁|양해|감사/,1,1],[/숫자/,/숫자 ?[01]|1[–~-]10|11|큰 수|큰 숫자/,2]],
    intro:[[/인사/,/자기소개/,1,1]],
    eat:[[/음식|식당/,/주문|맵기|알레르기|맛|계산|식사 중/,2],[/시장|쇼핑/,/흥정|가격|계산|결제/,2]],
    move:[[/교통|길/,/길 묻기|요금|택시|탈것|교통수단|그랩|빌리기|타기/,3]],
    stay:[[/숙소|숙박/,/체크인|예약|방 문제|객실|체크아웃|이용/,2]],
-   sick:[[/건강|병원|의료/,/아플|증상|약국|응급|다쳤|진료/,3],[/안전|도움/,/잃|도난|경찰|도움|위험/,2,1],[/금융|통신|관공서/,/분실|소지품/,1,1]],
-   tripx:[[/숫자/,/시간 말하기|시각/,1,1],[/금융|통신|돈/,/환전|휴대|유심|전화/,2,1],[/날씨/,/^날씨/,1,1],[/공항|여행/,/입국|공항|여행/,2,1]],
+   sick:[[/건강|병원|의료/,/여행 중|응급|다쳤/,2,1],[/건강|병원|의료/,/아플|증상|약국|진료/,2],[/안전|도움/,/잃|도난|경찰|도움|위험/,2,1],[/금융|통신|관공서/,/분실|소지품/,1,1]],
+   tripx:[[/숫자/,/시간 말하기|시각/,1,1],[/금융|통신|돈/,/환전|휴대|유심|전화/,2,1],[/날씨/,/^날씨/,1,1],[/공항|여행|교통/,/입국|출국|공항|여행/,2,1]],
    vol:[[/봉사/,null,4],[/학교/,/칭찬|격려|교실/,2,1],[/예체능|수업|여가/,/체육|놀이|운동/,1,1]],
    live:[[/음식|식당/,/주문|맵기|식사/,2],[/숙소|숙박|생활/,/홈스테이|생활|하루/,1,1],[/축제|경조사|예절|명절|약속/,/축제|바시|결혼식|축하|위로|초대|손님|식사/,2,1]],
    home:[[/숙소|숙박|집|생활/,/집 구하기|임대|청소|빨래|집안일|요리|부엌|생활|집 안/,4]],
@@ -3196,7 +3197,7 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
    work:[[/직장|직업|일터/,null,5]],
    klass:[[/학교/,/교실|칭찬|격려|관리|학용품|수업/,3],[/봉사/,/학교|아이/,2,1],[/수업/,/지시|수업 중|말하기 연습|한글/,3,1]],
    lesson:[[/문화|수업|예체능|여가/,/한국 소개|문화|체육|음악|미술|노래/,4,1],[/학교|봉사/,/수료|작별/,1,1]],
-   gram:[[/./,null,3,0,"P7"]],gram2:[[/시제|때|말끝|호칭|문장의 기본|기본/,null,3,0,"P7"]],
+   gram:[[/./,null,3,0,"P7"]],gram2:[[/시제|때|말끝|호칭|확장|넓히/,null,3,0,"P7"]],
    abc:[[/./,null,4,0,"P6"]],sign:[[/간판|표지|읽기/,null,3,1,"P6"]],polite:[[/공손|높임|예절/,null,3,0,"P4"]],
    L1:[[/일상 대화/,null,4,0,"P9"]],L2:[[/안내 방송|학교·교실 듣기/,null,3,0,"P9"]],L3:[[/라디오|뉴스/,null,4,0,"P9"]],L0:[[/동화|노래·말놀이/,null,3,0,"P9"]],
    prep:[[/준비|생활과 예절|예절|생활/,/떠나기 전|입국|비자|돈|환전|건강|안전|하면 안|금기|예의|인사|봉사|학교·마을|준비/,5,1,"P8"]]};
@@ -3208,7 +3209,7 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
     vol:()=>{if(base)S.push(ST("첫 만남·인사",["intro"].concat(base)));S.push(ST("봉사 현장에서",["vol"]));S.push(ST("함께 먹고 지내기",["live"]));S.push(ST("아플 때·안전",["sick"]));if(has9)S.push(ST("귀 열기",["L1"]))},
     long:()=>{if(base)S.push(ST("기본 인사·숫자",base.concat(["intro"])));S.push(ST("집 구하고 살기",["home","stay"]));S.push(ST("은행·통신·관공서",["bank"]));S.push(ST("일터에서",["work"]));S.push(ST("문장의 뼈대",["gram"],"낱말을 늘리기 전에 어순과 말끝을 한 번 정리해요"));if(has9)S.push(ST("귀 열기",["L1","L3"]))},
     teach:()=>{if(base)S.push(ST("첫 만남·인사",["intro"].concat(base)));S.push(ST("교실에서",["klass"]));S.push(ST("수업 꾸리기",["lesson"]));if(has9)S.push(ST("귀 열기",["L2"]))},
-    free:()=>{if(base)S.push(ST("기본 인사",base));if(!lat)S.push(ST("글자 첫걸음",["abc"]));S.push(ST("생활 장면",["eat","move","stay"]));S.push(ST("문장의 뼈대",["gram"]));if(has9)S.push(ST("이야기 듣기",["L0","L1"]))}};
+    free:()=>{if(base)S.push(ST("기본 인사",base));if(!lat&&o.lv!==2&&o.lv!==4)S.push(ST("글자 첫걸음",["abc"]));S.push(ST("생활 장면",["eat","move","stay"]));S.push(ST("문장의 뼈대",["gram"]));if(has9)S.push(ST("이야기 듣기",["L0","L1"]))}};
    (W[o.who]||W.trip)();
    if((o.lv===2||o.lv===4)&&!lat)S.splice(Math.min(2,S.length),0,ST("간판·메뉴판 읽기",["sign"],"글자를 읽으니 독음을 끄고 글자로 읽어 봐요"));
    if(o.lv>=3&&o.who!=="long")S.push(ST("문장 넓히기",["gram2","polite"]));
@@ -3223,7 +3224,9 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
     if(!b.length&&s.keys[0][0]==="@")K.basics.forEach(sc=>scene([sc[0],sc[1],2,sc[3]],used).forEach(x=>{used.add(x);b.push(x)}));
     if(!b.length)return;
     const cnt={};b.forEach(x=>{if(!BB[x].rv){const r=rvOf(x);if(r)cnt[r]=(cnt[r]||0)+1}});
-    const rv=s.keys[0][0]==="@"?null:Object.keys(cnt).sort((a,c)=>cnt[c]-cnt[a])[0]||null;
+    let rv=s.keys[0][0]==="@"?null:Object.keys(cnt).sort((a,c)=>cnt[c]-cnt[a])[0]||null;
+    /* v1.211.1 (RYU 2026-12-18 학습 일정 점검): a stage ends with a 종합정리 only when it covers at least half of that sub (else the review was full of words not learned yet); the review then comes with its sub later */
+    if(rv){const sb=P.flatMap(p=>p.subs).find(x=>x.b.includes(rv)),tot=sb?sb.b.filter(x=>ok(x)).length:0;if(tot&&cnt[rv]*2<tot)rv=null}
     if(rv)used.add(rv);
     S.push({t:s.t,note:s.note||"",b,rv:rv&&!b.includes(rv)?rv:null})});
    const budget=Math.round(DAYS[o.time]*o.daily/10);
@@ -3234,7 +3237,10 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
      for(const sb of g.subs){if(n>=budget)break;const b=sb.b.filter(x=>ok(x)&&!used.has(x));if(!b.length)continue;b.forEach(x=>used.add(x));
       const r=sb.b.find(x=>BB[x]&&BB[x].rv&&!used.has(x));if(r)used.add(r);S.push({t:sb.name.replace(/\s*[ㄱ-ㅎㅏ-ㅣ][ㄱ-ㅎㅏ-ㅣ·\s]*$/,"")||sb.name,note:"",b,rv:r||null,more:1});n+=b.length+(r?1:0)}}}
    let c=0;S.forEach(s=>{s.in=c<budget;c+=s.b.length+(s.rv?1:0)});
-   return {S,prep:scene(K.prep[0],new Set()),n:c,budget}}
+   let prep=scene(K.prep[0],new Set());
+   /* v1.211.1: 봉사·가르치기 → the 학교·마을 page first in 떠나기 전에 (only the first 3 are shown) */
+   if(o.who==="vol"||o.who==="teach"){const v=[/학교/,/봉사/,/마을/].map(w=>scene([K.prep[0][0],w,1,1,"P8"],new Set())[0]).find(Boolean);if(v)prep=[v].concat(prep.filter(x=>x!==v)).slice(0,5)}
+   return {S,prep,n:c,budget}}
   return {plan}})();
  /* ---- choices ---- */
  const CTRY=((DATA.P.find(x=>x.id==="P8")||{}).ko)||"현지",LN=LANG.name||"현지어";
@@ -3263,7 +3269,7 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
   const how={listen:"한 문장을 3번씩 듣고 따라 말해요",words:"단어카드로 먼저 보고, 아는 낱말은 ★로 지워 가요",quiz:"확인퀴즈를 먼저 풀고, 틀린 문장만 다시 봐요",read:"짝 문장과 대화를 소리 내어 읽어요",story:"대화를 끝까지 듣고, 막힌 문장만 다시 들어요",auto:"한 문장을 3번씩 듣고 따라 말해요"}[o.how];
   return {lead:`${d}, 하루 ${o.daily}분이면 약 ${Math.min(inn,R.budget)}묶음을 볼 수 있어요.`,body:`${lv}. ${how}.`}}
  const TIPS=o=>[o.lv<=1?["소리가 먼저","독음과 함께 듣고 바로 따라 말해 보세요. 발음구별 메뉴는 나중에 해도 돼요."]:["글자로 확인","독음을 가끔 끄고 글자만 보고 읽어 보세요."],
-  o.time==="w1"?["꼭 쓰는 말만","1주면 인사·숫자·주문·길 묻기면 충분해요. 나머지는 현지에서 배워요."]:["단계 끝엔 종합정리","단계마다 종합정리에서 ★ 안 된 낱말만 다시 보면 돼요."],
+  o.time==="w1"?["꼭 쓰는 말만","1주면 인사·숫자·주문·길 묻기면 충분해요. 나머지는 현지에서 배워요."]:["종합정리로 점검","종합정리가 나오면 ★ 안 된 낱말만 다시 보면 돼요."],
   ({trip:["하루 한 번은 소리 내어","식당·시장에서 쓸 문장 하나를 정해 실제로 말해 보세요."],vol:["이름 부르기부터","아이들·동료 이름과 칭찬 한마디가 가장 큰 힘이에요."],long:["생활 문제부터","집·은행·휴대폰처럼 바로 부딪히는 일부터 익혀요."],teach:["교실 말 10개","수업 지시·칭찬 표현 10개를 먼저 외워 두세요."],free:["매일 조금씩","하루 10분이라도 같은 시간에 하는 게 좋아요."]})[o.who]];
  const SETS={listen:[3,0.8],words:[2,1],quiz:[2,1],read:[1,1],story:[1,1],auto:[3,0.9]};
  /* ---- drawing ---- */
