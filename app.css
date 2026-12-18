@@ -4018,3 +4018,5 @@ html body #app#app #view .rvw .rr>.rl:not(.rn) .ri>s{position:static;display:inl
 html body #app#app #view .rvw .rr>.rl:not(.rn) .ri>s.ar{font-size:.54em;width:calc(1.05em / .54)}
 @media (max-width:600px){html body #app#app #view .rvw .rr.open>.rl:not(.rn):not(:empty){margin-left:calc(-16px - 1.05em)}}
 @media (min-width:601px){html body #app#app #view .rvw .rr>.rl:not(.rn):not(:empty){margin-left:calc(-16px - 1.05em)}}
+/* v1.215.1: 설명 숨기기 → both paper tapes hidden, rows keep word + key sentence */
+html body #app#app #view .rvw.notape .rr>.rl{display:none!important}
