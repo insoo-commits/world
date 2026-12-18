@@ -4010,7 +4010,13 @@ html body #app .rvw .rr>.rn .ri>s.nb{top:.62em;left:.3em}
  html body #app#app #view .rvw .rr>.rn:not(:empty){margin:2px 0 0 calc(44px - 16px - 1.15em)}
  html body #app#app #view .rvw .rr>.rl .ri{white-space:normal;overflow:visible}
  html body #app#app #view .rvw .rr>.rl:empty+.rn{grid-column:2/4}}
-/* v1.215.0: ↔ is wider than the 1.15em slot (it touched the word) → 관련 낱말 symbol slot 1.4em, tape moved left by the same amount so the words stay lined up */
-html body #app#app #view .rvw .rr>.rl:not(.rn) .ri{padding-left:1.4em}
-@media (max-width:600px){html body #app#app #view .rvw .rr.open>.rl:not(.rn):not(:empty){margin-left:calc(-16px - 1.4em)}}
-@media (min-width:601px){html body #app#app #view .rvw .rr>.rl:not(.rn):not(:empty){margin-left:calc(-16px - 1.4em)}}
+/* v1.215.1 (RYU 2026-12-18 "기호가 너무 크고 단어와 떨어져 있는데 조금 줄여서 단어 옆에 붙여줘, 양쪽 화살표는 많이 큼"): 관련 낱말 symbols small like the 5px square bullets of the sentence-note tape
+   (.62em, ↔ .54em, weight 600, language colour) and right next to the word: the symbol sits right-aligned in a 1.05em slot (3px before the word), inline so it keeps the word's baseline;
+   words still start on the left edge of the text above (tape moved by the same slot); wrapped lines hang under the word */
+html body #app#app #view .rvw .rr>.rl:not(.rn) .ri{padding-left:1.05em;text-indent:-1.05em}
+html body #app#app #view .rvw .rr>.rl:not(.rn) .ri>s{position:static;display:inline-block;width:calc(1.05em / .62);text-align:right;padding-right:4px;box-sizing:border-box;font-size:.62em;font-weight:600;color:color-mix(in srgb,var(--lc) 55%,var(--muted));text-indent:0;margin:0;vertical-align:.12em}
+html body #app#app #view .rvw .rr>.rl:not(.rn) .ri>s.ar{font-size:.54em;width:calc(1.05em / .54)}
+@media (max-width:600px){html body #app#app #view .rvw .rr.open>.rl:not(.rn):not(:empty){margin-left:calc(-16px - 1.05em)}}
+@media (min-width:601px){html body #app#app #view .rvw .rr>.rl:not(.rn):not(:empty){margin-left:calc(-16px - 1.05em)}}
+/* v1.215.1: 설명 숨기기 → both paper tapes hidden, rows keep word + key sentence */
+html body #app#app #view .rvw.notape .rr>.rl{display:none!important}

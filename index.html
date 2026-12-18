@@ -519,7 +519,7 @@ html.tab.hasside body #app #view .rvw .rl .ri .l{font-size:13.99px}html.tab.hass
 @media (orientation:portrait){html.tab body #app #view .rvw .rl .ri .l{font-size:11.47px}html.tab body #app #view .rvw .rl .ri .k{font-size:10.87px}}
 
 /* v1.176.0 (RYU 2026-12-14): 종합정리 모두 펴기/접기 — phone + pad only (PC table has no folding); rows start open; a folded pad row keeps number · word · meaning */
-html:not(.tab) .rvfold{display:none}@media (max-width:600px){html .rvfold{display:inline-flex}}
+/* v1.215.1: .rvfold = 설명 숨기기·보이기, on every device */
 #controls .rvfold{margin-left:auto}#controls .rvfold+.rvctl{margin-left:8px}
 @media (max-width:600px){.rvw.rvall .rr.open{background:none}#controls .rvfold{margin:8px 0 0 auto}#controls .rvfold+.rvctl{margin:8px 0 0 8px}}
 html.tab body #app #view .rvw .rr.shut>.rl,html.tab body #app #view .rvw .rr.shut>.s{display:none}
