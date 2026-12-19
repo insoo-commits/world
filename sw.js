@@ -1,5 +1,5 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.216.1";
+const SHELL="speakworld-shell-v1.217.0";
 /* v1.211.3 (RYU 2026-12-18 "쏨짜이 에서 음성이 끊어짐", "매우가 매 로 들림"): 8-07-05 ຂ່າວດີ! ຮ້ານໂທລະສັບ ສົມໃຈ ຫຼຸດລາຄາ. (8eq08): the v1.119.0 0.35 s space pause had landed inside ສົມ|ໃຈ (Edge word timing wrong there); re-voiced with the pauses at the real gaps after ສັບ and after ໃຈ. ເຮືອນຂ້ອຍລ້ຽງແມວສາມໂຕແລະໝາໂຕໜຶ່ງ (nkv9dz): female voice said ແມວ as 매; male voice (Chanthavong) chosen by RYU by ear (sample H). Clip versions +1. */
 /* v1.211.2 (RYU 2026-12-18 "소분류의 모든 항목과 종합정리를 끝내야 해당 소분류가 끝나는 것"): 학습안내 path puts a sub's 종합정리 only after every bundle of that sub is in the path, at the end of the stage holding its last bundle; subs without a 종합정리 end with their bundles (RYU: none to be made). Replaces v1.211.1 "half". */
 /* v1.211.1 (RYU 2026-12-18 "라오어 학습 일정 수정사항 확인" → "네가 생각하는 대로"): 학습안내 path fixes: 간판·메뉴판 읽기 stage was always empty (strict scene with no word rule); 공항 found inside 교통 (Lao); trip/vol 아플 때 = 응급·여행 중 아플 때 first; basics = 3 + 부탁·양해; 문장 넓히기 = 때·말끝·확장 (not 기본 문장); a stage ends with a 종합정리 only when it covers half of that sub; 그냥 배워 + 글자를 읽어요 skips 글자 첫걸음; 봉사·가르치기 see 학교·마을에 갈 때 first in 떠나기 전에. Ticks are kept (saved by bundle id). */
