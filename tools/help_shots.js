@@ -1,4 +1,4 @@
-// 도움말 화면 캡처 (v5 = SpeakWorld v1.109.0 2026-12-08: 아래 단추 줄, 재생 중, ⚙ 설정, 🔍 찾기·번역, PC 공부 상자 키; was v4.6, KoJey·한국어배우기 tools/help_shots.js 방식): img/help/<name>.jpg + <name>-d.jpg (어두운 화면).
+// 도움말 화면 캡처 (v6 = SpeakWorld v1.218.0 2026-12-19: + guide 학습안내, review 종합정리 (lo), rec 녹음 비교, ai AI에게 묻기, sync 기기 연결; use URL=https://sw.local/ ROUTE=1 so the AI box is on. v5 = SpeakWorld v1.109.0 2026-12-08: 아래 단추 줄, 재생 중, ⚙ 설정, 🔍 찾기·번역, PC 공부 상자 키; was v4.6, KoJey·한국어배우기 tools/help_shots.js 방식): img/help/<name>.jpg + <name>-d.jpg (어두운 화면).
 // 사용: 저장소 폴더에서 python3 -m http.server 8811 을 켜 두고 node tools/help_shots.js [lo|th|rw|sw|km|bn|vi|ne|id|mn|en|es|el|zh]  (ROUTE=1: no server, files served from the repo by Playwright)  (언어마다 그 언어 config.js helpimg 폴더로)
 // 앱의 HELPSHOTS(app.js v4.6 블록)가 이 그림들을 도움말 쪽에 넣음.
 const {chromium} = require("playwright"), fs = require("fs"), path = require("path");
@@ -23,6 +23,7 @@ async function ctxFor(b, theme, seed, vw, vh){
   await c.route(/script\.google/, r => r.abort());
   if (process.env.ROUTE) await c.route(URL + "**", r => { let u = new (require("url").URL)(r.request().url()).pathname; if (u === "/") u = "/index.html"; const f = path.join(__dirname, "..", decodeURIComponent(u));
     if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.fulfill({status: 404, body: ""}); r.fulfill({status: 200, contentType: {js: "text/javascript", html: "text/html", css: "text/css", svg: "image/svg+xml", jpg: "image/jpeg", webp: "image/webp", png: "image/png", woff2: "font/woff2", mp3: "audio/mpeg"}[f.split(".").pop()] || "application/octet-stream", body: fs.readFileSync(f)}); });
+  await c.route(/\/api\/ask/, r => r.fulfill({status: 200, contentType: "application/json", body: JSON.stringify({a: "만날 때와 헤어질 때 두루 쓰는 인사예요.\n» " + LS.star + " | 안녕하세요\n윗사람에게도 쓸 수 있고, 웃으며 말하면 더 좋아요."})}));   /* v6 (after ROUTE, the last route wins): a fixed AI answer for the ai shot */
   await c.addInitScript(s => { try { if (sessionStorage.getItem("hs")) return; sessionStorage.setItem("hs", "1"); const L = localStorage, X = s.pre; L.setItem("speakworld-lang", s.lc); sessionStorage.setItem("pl-intro", "closed");
     L.setItem(X + "sel", JSON.stringify(s.sel)); L.setItem(X + "seen", JSON.stringify(s.seen)); L.setItem(X + "days", JSON.stringify(s.days)); L.setItem(X + "td", JSON.stringify(s.td));
     L.setItem(X + "wrong", JSON.stringify(s.wrong)); L.setItem(X + "star", JSON.stringify(s.star)); L.setItem(X + "pref", JSON.stringify({theme: s.theme, fz: 1})); L.setItem(X + "survey", JSON.stringify({later: "2999-01-01"})); L.setItem(X + "survey2", JSON.stringify({later: "2999-01-01"})); L.setItem(X + "snap", "null"); } catch (e) {} }, seed);
@@ -31,7 +32,15 @@ async function ctxFor(b, theme, seed, vw, vh){
   await p.addStyleTag({content: "#audwait,#edge{display:none!important}"});
   return [c, p]; }
 (async () => {
-  const b = await chromium.launch();
+  /* v6: 🎙 녹음 비교 — the fake microphone "says" the first example's own clip, so the shot shows a real-looking comparison */
+  let wav = "", wsec = 2.4;
+  { const b0 = await chromium.launch(), t = new Date(); const [c0, p0] = await ctxFor(b0, "light", {sel: {part: "P5", sub: "P5-K", mode: "dlg", bun: {"P5-K": "1-01-01"}, lastSub: {}}, seen: {}, days: [], td: {d: ymd(t), s: {}, q: 0}, wrong: {}, star: {}, theme: "light", pre: LS.pre, lc: LC}, 390, 844);
+    const b64 = await p0.evaluate(async () => { const m = document.querySelector("#view .rmic"); if (!m) return ""; const k = keyOf(sayItem(m.closest(".line"))); if (!k) return ""; const u = await blobUrl(k); const a = new Uint8Array(await (await fetch(u)).arrayBuffer()); let s = ""; for (let i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); }).catch(() => "");
+    await c0.close(); await b0.close();
+    if (b64){ const mp3 = "/tmp/hs-" + LC + ".mp3"; wav = "/tmp/hs-" + LC + ".wav"; fs.writeFileSync(mp3, Buffer.from(b64, "base64"));
+      require("child_process").execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", mp3, "-af", "adelay=300,atempo=0.9,apad=pad_dur=1.5", "-ar", "48000", "-ac", "1", wav]);
+      wsec = 1.12 * parseFloat(require("child_process").execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp3]).toString()) || 2.4; } }
+  const b = await chromium.launch({args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"].concat(wav ? ["--use-file-for-fake-audio-capture=" + wav + "%noloop"] : [])});
   for (const theme of ["light", "dark"]){
     const sfx = theme === "dark" ? "-d.jpg" : ".jpg", t = new Date(), d = n => { const x = new Date(t); x.setDate(t.getDate() - n); return ymd(x); };
     const seed = {sel: {part: "P5", sub: "P5-K", mode: "dlg", bun: {"P5-K": "1-01-01"}, lastSub: {}},
@@ -58,7 +67,7 @@ async function ctxFor(b, theme, seed, vw, vh){
     /* phone, page clips */
     [c, p] = await ctxFor(b, theme, seed, 390, 844);
     await shot(p, "mine", sfx, await rect(p, "header", "#mine", 0));
-    await badge(p, [["#groups .group[aria-pressed=true]", "1", -4, -6], ["#subs .sub[aria-selected=true]", "2", -4, -6]]);
+    await badge(p, [["#groups .group[aria-pressed=true]", "1", -16, -6], ["#subs .sub[aria-selected=true]", "2", -4, -6]]);
     await shot(p, "menu", sfx, await rect(p, ".menubox"));
     await badge(p, [[".bh-pick", "3", -6, -8], [".tiptog", "4", -6, -8]]);
     await shot(p, "band", sfx, await rect(p, "#band", "#controls"));
@@ -74,6 +83,25 @@ async function ctxFor(b, theme, seed, vw, vh){
     await shot(p, "quizres", sfx, await rect(p, ".qend", ".qbtns"));
     await p.evaluate(() => { S.qkind = "rev"; S.quiz = null; S.wbOpen = true; render(); }); await p.waitForTimeout(500);
     if (await p.$(".wbook")) await shot(p, "wbook", sfx, await rect(p, ".wbook"));
+    await c.close();
+    /* v6 (v1.218.0): 학습안내, 종합정리 (packs with one), 녹음 비교, AI에게 묻기, 기기 연결 — phone */
+    [c, p] = await ctxFor(b, theme, seed, 390, 844);
+    await p.evaluate(() => { document.querySelectorAll("body *").forEach(e => { const c = getComputedStyle(e).position; if (c === "sticky") e.style.setProperty("position", "relative", "important"); }); });
+    { const bt = await p.$("#view .rmic"); if (bt){ await bt.scrollIntoViewIfNeeded(); await bt.click(); await p.waitForTimeout(Math.round(wsec * 1000) + 700); await bt.click(); await p.waitForTimeout(3500);
+      const ok = await p.$("#view .rbox.rcmp"); if (ok){ await p.evaluate(() => document.querySelectorAll("body *").forEach(e => { const c = getComputedStyle(e).position; if (c === "fixed" && (e.id === "stick" || e.classList.contains("dkbar"))) e.style.setProperty("display", "none", "important"); })); await p.waitForTimeout(500); await p.evaluate(() => { const m = document.querySelector("#view .rmic"); scrollTo(0, m.getBoundingClientRect().top + scrollY - 140); }); await p.waitForTimeout(500);
+        await shot(p, "rec", sfx, await p.evaluate(() => { const l = document.querySelector("#view .rbox.rcmp"), m = document.querySelector("#view .rmic"), top = Math.max(0, m.getBoundingClientRect().top - 70); return {x: 0, y: top, width: innerWidth, height: Math.min(innerHeight - top, l.getBoundingClientRect().bottom - top + 16)}; }), 0, 1); } else console.log("no rec box"); } else console.log("no 🎙"); }
+    { const rid = await p.evaluate(() => { const id = Object.keys(B).find(k => B[k].rv && /^1-/.test(k)); if (!id) return ""; const s = Object.values(SUBS).find(x => x.b.includes(id)); S.part = s.part; S.sub = s.id; S.bun[s.id] = id; S.mode = "dlg"; S.q = ""; save(); render(); scrollTo(0, 0); return id; });
+      if (rid){ await p.waitForTimeout(1200); if (!(await p.$(".rvw"))) console.log("no .rvw"); else await p.evaluate(() => document.querySelectorAll("body *").forEach(e => { if (getComputedStyle(e).position === "sticky") e.style.setProperty("position", "relative", "important"); })); await shot(p, "review", sfx, await rect(p, "#band", ".rvw", 8), 900); } }
+    await p.evaluate(() => { const g = document.querySelector("#groups .gdtab"); if (g) g.click(); }); await p.waitForTimeout(1200);
+    if (await p.$("#guide")) await shot(p, "guide", sfx, await rect(p, "#guide", "#guide .gcols > :first-child"), 1100);
+    await p.evaluate(() => { document.querySelectorAll("body *").forEach(e => { if (getComputedStyle(e).position === "fixed" && !e.closest("#dock")) e.style.setProperty("display", "none", "important"); }); });
+    await p.evaluate(() => document.querySelector("#dock .dksrch").click()); await p.waitForTimeout(900);
+    { const ai = await p.$(".aic"); if (ai){ await p.evaluate(() => { const i = document.querySelector(".aic .aiin"); if (i) i.value = ""; }); await p.fill(".aic .aiin", LS.star + "는 언제 써요?"); await p.click(".aic .aigo"); await p.waitForTimeout(1800);
+      await p.evaluate(() => scrollTo(0, document.querySelector(".aic").getBoundingClientRect().top + scrollY - 12)); await p.waitForTimeout(400); await shot(p, "ai", sfx, await rect(p, ".aic", null, 10), 940); } else console.log("no ai card"); }
+    await c.close();
+    [c, p] = await ctxFor(b, theme, seed, 390, 844);
+    await p.evaluate(() => { if (window.SW_SYNC) SW_SYNC.open(); }); await p.waitForTimeout(1500);
+    if (await p.$("#sysh .syp")) await shot(p, "sync", sfx, await vrect(p, "#sysh .syp", 8), 0, 1);
     await c.close();
     /* PC: lesson box with S W Q keys and ⌨ H */
     [c, p] = await ctxFor(b, theme, seed, 1100, 820);

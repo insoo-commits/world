@@ -4,7 +4,7 @@
 *{box-sizing:border-box}
 .dock{display:flex;align-items:center;gap:8px;background:#EEF1F8;border:1.5px solid #D5DBEA;border-radius:99px;padding:5px 10px;margin:0 0 2px;width:max-content}.dock i{width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid #CBD3E6;display:grid;place-items:center}.dock svg{width:22px;height:22px;fill:none;stroke:#2D4A9A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.dock b{min-width:66px;height:46px;border-radius:14px;background:#fff;border:1.5px solid #9FB0DA;color:#2D4A9A;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;line-height:1;letter-spacing:-2px}.dock b small{font-size:13px;letter-spacing:0;margin-top:4px}.dock em{font-style:normal;color:#2D4A9A;font-size:22px;padding:0 6px}
 
-body{margin:0;width:1200px;height:1697px;background:#F5F0E8;font-family:"IBM Plex Sans KR",sans-serif;color:#1F2A36;padding:34px 52px;display:flex;flex-direction:column;gap:20px}
+body{margin:0;width:1200px;height:1697px;background:#F5F0E8;font-family:"IBM Plex Sans KR",sans-serif;color:#1F2A36;padding:30px 52px;display:flex;flex-direction:column;gap:15px}
 body>*{flex-shrink:0}
 .hd{position:relative;border-radius:30px;overflow:hidden;color:#fff;padding:34px 40px;min-height:300px;background:#0A1F33}
 .hd>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%;opacity:.75}
@@ -13,24 +13,25 @@ body>*{flex-shrink:0}
 .pill{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#0F5F86;border-radius:99px;padding:5px 16px 5px 5px;font:700 21px "Space Grotesk"}.pill img{width:34px;height:34px;border-radius:9px}
 h1{font-size:64px;margin:18px 0 6px;letter-spacing:-.02em;line-height:1.05}
 .sub{font-size:24px;font-weight:600;margin:0}.sub2{font-size:18px;opacity:.85;margin:6px 0 18px}
-.chips{display:flex;gap:7px;flex-wrap:wrap;max-width:1016px}.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:5px 12px;font-size:15.5px;font-weight:600}
+.chips{display:flex;gap:7px;flex-wrap:wrap;max-width:1096px}.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:5px 12px;font-size:15.5px;font-weight:600}
 .chip span{font-family:"Noto Sans Lao","Noto Sans Thai","Noto Sans Khmer","Khmer Local","Bengali Local","Devanagari Local","Cyrillic Local","Greek Local","Space Grotesk",sans-serif;color:#F2C230;margin-left:6px}.chip.soon{opacity:.6}
 .qr{position:absolute;right:34px;top:34px;z-index:1;background:#fff;border-radius:22px;padding:14px 14px 10px;text-align:center;color:#C8341F;font-weight:700;font-size:16px}.qr img{width:166px;height:166px;display:block}
 .addr{background:#fff;border:2px solid #0F5F86;border-radius:20px;padding:14px 24px;display:flex;align-items:center;gap:18px}
 .addr b{background:#0F5F86;color:#fff;border-radius:10px;padding:4px 12px;font-size:19px}.addr .u{font:700 34px "Space Grotesk";color:#0F5F86}.addr small{margin-left:auto;text-align:right;color:#5A6B7C;font-size:15px;line-height:1.4}
-.card{background:#fff;border-radius:26px;padding:20px 24px;border-top:6px solid var(--c,#0F5F86)}
+.card{background:#fff;border-radius:26px;padding:16px 24px;border-top:6px solid var(--c,#0F5F86)}
 .h{display:flex;align-items:center;gap:12px;margin-bottom:12px}.n{width:40px;height:40px;border-radius:50%;background:var(--c,#0F5F86);color:#fff;display:flex;align-items:center;justify-content:center;font:700 21px "Space Grotesk"}
 .h h2{margin:0;font-size:27px}.h small{color:#5A6B7C;font-size:17px}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.box{background:#E3F1F8;border-radius:16px;padding:12px 14px;font-size:17px;line-height:1.55}.box b{color:#0F5F86;display:block;margin-bottom:4px;font-size:18px}
 .k{display:inline-block;border:2px solid #0F5F86;border-radius:9px;padding:0 8px;font-weight:700;color:#0F5F86;background:#fff;line-height:1.5}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-ul{margin:0;padding-left:22px;font-size:19px;line-height:1.85}li b{color:#0F5F86}
+ul{margin:0;padding-left:22px;font-size:19px;line-height:1.75}li b{color:#0F5F86}
 .note{margin-top:10px;background:#E8F6EE;border-radius:14px;padding:10px 14px;font-size:16px;color:#1A5A3A;line-height:1.5}
 table{border-collapse:separate;border-spacing:0 4px;font-size:17px;width:100%}td:first-child{width:200px}
 .btn{display:inline-block;border:2px solid #C8341F;color:#C8341F;border-radius:10px;padding:2px 10px;font-weight:700;background:#fff;white-space:nowrap}
-.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.hw{background:#F5F0E8;border-radius:18px;padding:16px 14px 18px;display:grid;grid-template-columns:140px 1fr;gap:8px;align-items:center}
-.hw img{width:140px}.hw b{font-size:21px;color:#C8341F}.hw .kk{border:1.5px solid #999;border-radius:6px;padding:0 6px;font-size:14px;color:#555;margin-left:6px}.hw p{margin:4px 0 0;font-size:16px;line-height:1.5}
-.tip{border:2px dashed #E0A04A;background:#FFF8E6;border-radius:20px;padding:14px 20px;font-size:17px;line-height:1.6;display:flex;gap:14px;align-items:center}.tip img{width:110px}.tip b{color:#C8341F}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.hw{background:#F5F0E8;border-radius:18px;padding:16px 14px 18px;display:grid;grid-template-columns:104px 1fr;gap:8px;align-items:center}
+.hw img{width:104px}.hw b{font-size:21px;color:#C8341F}.hw .kk{border:1.5px solid #999;border-radius:6px;padding:0 6px;font-size:14px;color:#555;margin-left:6px}.hw p{margin:4px 0 0;font-size:16px;line-height:1.5}
+.more{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.mo{background:#fff;border-radius:18px;padding:12px 14px 14px;border-top:5px solid #6B4FA0}.mo i{font-style:normal;font-size:24px;margin-right:6px}.mo b{font-size:19px;color:#4A3580}.mo p{margin:4px 0 0;font-size:15px;line-height:1.45;color:#333}
+.tip{border:2px dashed #E0A04A;background:#FFF8E6;border-radius:20px;padding:8px 20px;font-size:17px;line-height:1.6;display:flex;gap:14px;align-items:center}.tip img{width:72px}.tip b{color:#C8341F}
 .ft{display:flex;align-items:center;gap:10px;color:#5A6B7C;font-size:16px;margin-top:auto}.ft img{width:30px;height:30px;border-radius:8px}.ft span:last-child{margin-left:auto}
 </style>
 <div class="hd"><img class="bg" src="wide.jpg">
@@ -38,7 +39,7 @@ table{border-collapse:separate;border-spacing:0 4px;font-size:17px;width:100%}td
  <h1>바로 쓰는 현지어</h1>
  <p class="sub">여행·해외봉사 가기 전에, 현지 말 한마디</p>
  <p class="sub2">휴대폰·태블릿·PC 어디서나 · 무료 · 회원가입 없음 · 원어민 음성 + 한글 독음 + 한국어 뜻</p>
- <div class="chips"><span class="chip">라오스어<span>ສະບາຍດີ</span></span><span class="chip">태국어<span>สวัสดี</span></span><span class="chip">르완다어<span>Muraho</span></span><span class="chip">스와힐리어<span>Habari</span></span><span class="chip">크메르어<span>សួស្តី</span></span><span class="chip">벵골어<span>আসসালামু আলাইকুম</span></span><span class="chip">베트남어<span>Xin chào</span></span><span class="chip">네팔어<span>नमस्ते</span></span><span class="chip">인도네시아어<span>Halo</span></span><span class="chip">몽골어<span>Сайн байна уу</span></span><span class="chip">영어<span>Hello</span></span><span class="chip">스페인어<span>Hola</span></span><span class="chip">그리스어<span>Γεια σας</span></span></div>
+ <div class="chips"><span class="chip">라오스어<span>ສະບາຍດີ</span></span><span class="chip">태국어<span>สวัสดี</span></span><span class="chip">르완다어<span>Muraho</span></span><span class="chip">스와힐리어<span>Habari</span></span><span class="chip">크메르어<span>សួស្តី</span></span><span class="chip">벵골어<span>আসসালামু আলাইকুম</span></span><span class="chip">베트남어<span>Xin chào</span></span><span class="chip">네팔어<span>नमस्ते</span></span><span class="chip">인도네시아어<span>Halo</span></span><span class="chip">몽골어<span>Сайн байна уу</span></span><span class="chip">영어<span>Hello</span></span><span class="chip">스페인어<span>Hola</span></span><span class="chip">그리스어<span>Γεια σας</span></span><span class="chip">중국어<span>你好</span></span></div>
  <div class="qr" style="position:absolute"><img src="qr.svg">카메라로 찍어서 열기</div>
 </div>
 <div class="addr"><b>주소</b><span class="u">speakworld.pages.dev</span><small>iPhone은 Safari, 안드로이드는 Chrome으로<br>한 번 열면 다음부터는 바로 그 언어로</small></div>
@@ -56,11 +57,15 @@ table{border-collapse:separate;border-spacing:0 4px;font-size:17px;width:100%}td
   <tr><td><span class="btn">▶ 묶음 G</span></td><td>지금 묶음을 처음부터 끝까지</td></tr>
   <tr><td><span class="btn">▶▶ 연속 C</span></td><td>다음 묶음으로 쭉 이어서</td></tr>
   <tr><td><span class="btn">⚙ 설정</span></td><td>반복 1~5회·∞ · 배속 · 음량 · 한국어 음성 · 글자 크기</td></tr>
-  <tr><td><span class="btn">🔍 찾기·번역 /</span></td><td>배운 말 찾기, 없는 말은 번역</td></tr></table></div>
+  <tr><td><span class="btn">🔍 찾기·번역 /</span></td><td>배운 말 찾기, 없는 말은 번역, <b>AI에게 묻기</b></td></tr></table></div>
 </div>
 <div class="card" style="--c:#E0A04A"><div class="h"><span class="n" style="background:#E0A04A">4</span><h2>묶음마다 세 가지로 공부해요</h2><small>인사·길 묻기·식당·시장·교통까지 주제별 묶음</small></div>
  <div class="how"><div class="hw"><img src="main.svg"><div><b>문장연습<span class="kk">S</span></b><p>원어민 음성을 듣고 따라 말하기. 한글 독음과 뜻이 함께 나와요.</p></div></div>
  <div class="hw"><img src="think.svg"><div><b>단어카드<span class="kk">W</span></b><p>카드로 낱말 익히기. 누르면 뒤집혀 뜻이 나와요.</p></div></div>
  <div class="hw"><img src="happy.svg"><div><b>확인퀴즈<span class="kk">Q</span></b><p>4지선다로 뜻 고르기, 듣고 고르기, 빈칸 채우기.</p></div></div></div></div>
-<div class="tip"><img src="try.svg"><div><b>소리가 안 나요?</b> 처음엔 화면을 <b>한 번 눌러야</b> 소리가 나요. 볼륨과 블루투스 연결을 확인하세요. 새 버전은 앱을 완전히 닫았다가 다시 열면 반영돼요. 궁금한 건 메뉴 끝의 <b>도움말</b>에!</div></div>
-<div class="ft"><img src="icon.svg"><span>SpeakWorld v1.109.0 (2026-12-08) · speakworld.pages.dev</span><span>매일 한 묶음, 듣고 → 따라 말하고 → 퀴즈로 확인!</span></div>
+<div class="more"><div class="mo"><i>🧭</i><b>학습안내</b><p>목적·하루 시간을 고르면 나만의 공부 길과 오늘 할 일</p></div>
+ <div class="mo"><i>🎙</i><b>녹음 비교</b><p>문장마다 🎙 따라 말하고 원음과 견주기</p></div>
+ <div class="mo"><i>✨</i><b>AI에게 묻기</b><p>🔍에서 궁금한 말을 한국어로 물어보기</p></div>
+ <div class="mo"><i>🔗</i><b>기기 연결</b><p>⚙에서 QR 한 번, PC·패드·폰 기록을 하나로</p></div></div>
+<div class="tip"><img src="try.svg"><div><b>소리가 안 나요?</b> 처음엔 화면을 <b>한 번 눌러야</b> 소리가 나요. 볼륨과 블루투스를 확인하세요. 새 버전은 앱을 완전히 닫았다가 다시 열면 반영돼요. 궁금한 건 메뉴 끝의 <b>도움말</b>에!</div></div>
+<div class="ft"><img src="icon.svg"><span>SpeakWorld v1.218.0 (2026-12-19) · speakworld.pages.dev</span><span>매일 한 묶음, 듣고 → 따라 말하고 → 퀴즈로 확인!</span></div>
