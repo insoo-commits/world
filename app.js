@@ -385,6 +385,45 @@ const B=DATA.B, PARTS=DATA.P;
 {const ph=PARTS.find(p=>p.id==="PH"),s0=ph&&ph.subs[0],id=HP+"-01-04";if(LANG.poster&&s0&&!B[id]){
  B[id]={t:"안내 포스터",h:"",i:"",w:[],tp:[],nx:[],pr:[],dl:[],sm:null,qz:[],info:`<h2>안내 포스터</h2><div class="sub2">인쇄하거나 나눠 주는 한 장 안내</div><p>이 앱을 처음 쓰는 사람에게 보여 주거나 붙여 두는 A4 한 장이에요. 앱 주소와 QR, 설치하는 법, 공부하는 법이 한 장에 다 들어 있어요.</p><figure class="poster"><img src="${LANG.poster}" alt="사용 안내 포스터" loading="lazy" width="1200" height="1697"><figcaption>사용 안내 포스터 · 길게 누르거나 오른쪽 클릭으로 저장할 수 있어요</figcaption></figure><h3>이렇게 써요</h3><ul><li><b>내려받기</b>: <a href="${LANG.poster}" download="SpeakWorld-poster.webp">포스터 그림 내려받기</a>. 폰에서는 그림을 길게 눌러 저장해도 돼요.</li><li><b>인쇄</b>: A4 세로 한 장에 맞게 만들었어요. 교회·학교·모임 게시판에 붙여 두면 QR로 바로 열 수 있어요.</li><li><b>나눠 주기</b>: 카카오톡이나 문자로 그림을 보내거나, "도움말 04번 안내 포스터"라고 알려 주세요.</li></ul>`};
  s0.b.push(id);if(typeof BLAB!=="undefined")BLAB[id]=["안내 포스터",""]}}
+/* v1.218.0 RYU 2026-12-19 ("도움말과 포스터 수정"): 도움말 앱 사용법 끝에 새 쪽 — 학습안내와 오늘 할 일, 종합정리 (종합정리가 있는 언어만), 녹음하고 비교하기, AI에게 묻기, 기기 연결.
+   One text for all packs (LANG.name fills the language), added before SUBS like the poster page so saved/hash bundles keep working. Screens = HELPSHOTS (tools/help_shots.js v6). */
+{const ph=PARTS.find(p=>p.id==="PH"),s1=ph&&ph.subs[1],N=LANG.name,k=x=>`<kbd class="kc">${x}</kbd>`;if(s1&&!s1._v218){s1._v218=1;
+ const add=(t,info)=>{let i=s1.b.length+1,id;while(B[id=HP+"-02-"+String(i).padStart(2,"0")])i++;B[id]={t,h:"",i:"",w:[],tp:[],nx:[],pr:[],dl:[],sm:null,qz:[],info};s1.b.push(id);if(typeof BLAB!=="undefined")BLAB[id]=[t,""]};
+ add("학습안내와 오늘 할 일",`<h2>학습안내와 오늘 할 일</h2><div class="sub2">나에게 맞는 공부 길</div><p>메뉴의 <b>학습안내</b>에서 몇 가지만 고르면, 앱에 있는 묶음으로 <b>나만의 공부 길</b>을 만들어 줘요. 무엇부터 공부할지 모를 때 여기서 시작하세요.</p><table class="facts">`+
+  `<tr><th>고르기</th><td>문장 속 빈칸을 눌러 골라요: <b>어떤 일로</b>(여행 · 단기 봉사 · 장기 파견·체류 · 수업·가르치기 · 그냥 배워 볼래요), <b>지금 실력</b>, <b>출발까지</b>, <b>하루 공부 시간</b>(10분~90분 이상), <b>좋아하는 공부 방법</b>.</td></tr>`+
+  `<tr><th>공부 길</th><td>고른 대로 단계별 묶음 목록이 나와요. 단계 제목을 누르면 펼쳐지고, 한 번에 한 단계만 열려요. 소분류를 다 배운 뒤에는 그 소분류의 종합정리가 붙어요.</td></tr>`+
+  `<tr><th>오늘 할 일</th><td>하루 시간에 맞춰 다음에 할 묶음이 맨 위에 나와요. 하나를 ✓ 하면 다음 묶음이 올라오고, 오늘 한 것은 <b>✓ 오늘 한 것</b> 줄에 접혀요.</td></tr>`+
+  `<tr><th>✓ 표시</th><td>1분 넘게 공부한 묶음에는 옅은 ✓(공부함)가 저절로 붙어요. 직접 누르면 진한 ✓, 한 번 더 누르면 지워져요.</td></tr>`+
+  `<tr><th>NEXT</th><td>공부 길 안의 묶음을 보고 있으면 NEXT가 <b>내 길 n/N</b>으로 길의 다음 묶음을 알려 줘요.</td></tr>`+
+  `<tr><th>추천 설정</th><td>공부 방법에 맞는 반복·배속을 알려 줘요. <b>직접 설정하기 →</b>를 누르면 ⚙ 학습 설정이 열려요.</td></tr>`+
+  `<tr><th>고르지 않으면</th><td>아직 아무것도 고르지 않았으면 지금까지 공부한 묶음과 최근 공부 시간을 보고 알맞은 길을 골라 둬요. 직접 고르면 그것이 먼저예요.</td></tr></table>`+
+  `<p>기기 연결을 해 두면 고른 것과 ✓ 표시도 다른 기기와 같이 맞춰져요.</p>`);
+ if(typeof RVW!=="undefined")add("종합정리",`<h2>종합정리</h2><div class="sub2">소분류를 마치며 낱말 한눈에 보기</div><p>낱말이 있는 소분류마다 맨 끝에 <b>종합정리</b>(99번) 묶음이 있어요. 그 소분류의 낱말을 배운 순서대로 모으고, 관련 낱말은 바로 뒤에 놓았어요.</p><table class="facts">`+
+  `<tr><th>하 · 중 · 상 · 전체</th><td>묶음 제목 아래 단추로 쉬운 낱말·중간·어려운 낱말만 골라 볼 수 있어요.</td></tr>`+
+  `<tr><th>★</th><td>모르던 걸 <b>알게 된 낱말</b>에 표시해요(PC·패드는 ${k("V")} 키). 단어카드의 별표와 같은 표시예요. <b>아는 낱말 숨기기</b>를 켜면 ★ 낱말이 빠져요.</td></tr>`+
+  `<tr><th>관련 낱말</th><td>낱말 아래 종이띠에 반대말(↔), 비슷한 말(≈), 헷갈리는 말(≠) 같은 관련 낱말이 있어요.</td></tr>`+
+  `<tr><th>핵심 문장</th><td>낱말마다 짧은 문장 하나와 그 문장 속 낱말 풀이가 있어요. 누르면 들려줘요.</td></tr>`+
+  `<tr><th>설명 숨기기</th><td><b>설명 숨기기 / 보이기</b>로 종이띠 두 개를 한꺼번에 감추고 낱말과 문장만 볼 수 있어요.</td></tr>`+
+  `<tr><th>듣기</th><td><b>▶ 묶음</b>은 핵심 문장을 ${N} → 한국어 뜻 → ${N} 차례로, <b>▶▶ 연속</b>은 다음 종합정리로 이어서 들려줘요. PC·패드는 ${k("[")} ${k("]")} 키로 이전·다음 종합정리로 가요.</td></tr></table>`+
+  `<p>종합정리도 1분 넘게 보면 공부한 묶음으로 쳐요.</p>`);
+ add("녹음하고 비교하기",`<h2>녹음하고 비교하기</h2><div class="sub2">원음과 내 목소리 견주기</div><p>문장연습의 예문·대화 문장마다 🔊 아래에 <b>🎙</b> 단추가 있어요. 원음을 듣고 따라 말한 뒤 내 소리와 견줘 보세요.</p><table class="facts">`+
+  `<tr><th>🎙 녹음</th><td>🎙를 누르고 문장을 말한 다음, 다 말하면 🎙를 한 번 더 눌러요. 조금 지나면 저절로 끝나요. 처음 한 번은 마이크를 허용해 달라고 물어요.</td></tr>`+
+  `<tr><th>비교 상자</th><td>원음과 내 목소리의 소리 모양이 나란히 나와요. <b>원음 듣기 · 내 목소리 듣기 · 번갈아 듣기 · 다시 녹음</b>, 닫을 때는 <b>✕</b>.</td></tr>`+
+  `<tr><th>점수</th><td>속도·리듬·억양·쉼을 대략 견줘서 <b>약 n점</b>과 한마디 도움말을 보여 줘요. 같은 문장을 다시 하면 지난번 점수와 비교해 줘요. 기계가 어림한 점수라 참고만 하세요.</td></tr>`+
+  `<tr><th>내 녹음은</th><td>이 기기에만 잠깐 있고 서버로 보내지 않아요. 다른 묶음으로 가면 지워져요.</td></tr></table>`);
+ add("AI에게 묻기",`<h2>AI에게 묻기</h2><div class="sub2">궁금한 말을 AI에게 물어보기</div><p>앱에 없는 표현이나 쓰임이 궁금하면 AI에게 한국어로 물어보세요. 인터넷이 연결되어 있어야 해요.</p><table class="facts">`+
+  `<tr><th>어디서</th><td>아래 단추 줄 <b>🔍</b> → 찾기 · 번역 화면의 세 번째 카드 <b>AI에게 묻기</b>. 문장연습에서는 단어 옆 <b>AI에게 묻기</b> 단추를 누르면 그 단어를 넣은 채로 열려요.</td></tr>`+
+  `<tr><th>답</th><td>한국어로 답하고, ${N} 문장에는 한글 독음과 🔊가 붙어요. 앱에 같은 문장이 있으면 그 묶음으로 가는 길도 알려 줘요.</td></tr>`+
+  `<tr><th>하루 20번</th><td>무료로 쓰는 AI라 기기마다 하루 20번까지 물을 수 있어요.</td></tr>`+
+  `<tr><th>다른 AI로 더 묻기</th><td>Google AI 모드 · ChatGPT · Copilot을 새 창으로 열어 같은 질문을 이어서 할 수 있어요.</td></tr></table>`+
+  `<p>AI의 답은 틀릴 수 있어요. 중요한 말은 현지 분께 한 번 더 확인하세요.</p>`);
+ add("기기 연결",`<h2>기기 연결</h2><div class="sub2">PC·패드·폰 기록을 하나로</div><p>회원가입 없이 <b>기록 코드</b> 하나로 여러 기기의 공부 기록을 합쳐요. 이름이나 이메일은 쓰지 않아요.</p><table class="facts">`+
+  `<tr><th>여는 곳</th><td>아래 단추 줄 <b>⚙</b> → 학습 설정의 <b>기기 연결</b>. 이 기기의 기록 코드(예: 사과-고래-482)와 QR이 나와요.</td></tr>`+
+  `<tr><th>연결하기</th><td>다른 기기의 카메라로 QR을 찍거나, 그 기기의 기기 연결 칸에 기록 코드를 넣어요.</td></tr>`+
+  `<tr><th>함께 맞춰지는 것</th><td>공부한 묶음과 날, ★ 별표, 공부 시간(두 기기에서 같은 시간은 한 번만), 반복·배속·한국어 음성, 학습안내 선택과 ✓. 다른 기기에서 보던 묶음이 있으면 열 때 그 묶음으로 데려가요.</td></tr>`+
+  `<tr><th>기기마다 따로</th><td>화면 밝기, 글자 크기, 음량.</td></tr>`+
+  `<tr><th>iPhone · iPad</th><td>홈 화면에 설치한 앱과 Safari는 기록이 따로 있어요. 설치한 앱을 열고 기기 연결 칸에 코드를 넣어 주세요.</td></tr>`+
+  `<tr><th>빼기 · 끊기</th><td>목록에서 필요 없는 기기를 <b>빼기</b>(두 번 누름), 이 기기는 <b>이 기기 연결 끊기</b>.</td></tr></table>`)}}
 const SUBS={};PARTS.forEach(p=>p.subs.forEach((s,i)=>{s.part=p.id;s.code=(p.id==="PH"?HP:PARTS.indexOf(p)+1)/* 도움말 sub codes follow its bundle numbers (Swahili: 10- with 9 tabs) */+"-"+String(i+1).padStart(2,"0");SUBS[s.id]=s}));
 /* v1.98.0 RYU 2026-12-06: 묶음 번호 표시 = 소분류 안의 자리 (기초회화 재배치 뒤에도 01, 02…; 큰 화면은 소분류 번호-자리). 묶음 id는 그대로라 기록·링크·통계 유지 */
 /* v1.152.0 (RYU 2026-12-11): 종합정리 = a review bundle at the end of a 소분류 (lang.js RVW). It is an "info" bundle for the rest of the app (no words, no audio, skipped by lists that skip info pages); render() draws it with renderReview(). */
@@ -1715,16 +1754,31 @@ afterRender(function(){if(!S.q.trim()){const b=curBun();track(b);
   `<tr><th>처음으로</th><td>왼쪽 위 <b>SpeakWorld</b> 로고나 아래 <b>⌂</b>를 누르면 처음 화면(인트로)으로 가요.</td></tr>`+
   `<tr><th>언어 바꾸기</th><td>처음 화면의 <b>배울 언어 고르기</b>에서 골라요. 폰에서는 오른쪽 위 <b>🌐 ${N} ▾</b> 단추로도 바꿔요. 진도·설정은 언어마다 따로 저장돼요.</td></tr>`+
   `<tr><th>사용 통계·설문</th><td>몇 명이 어떤 묶음을 보는지 이름 없이 모아요. 도움말 > <b>통계·의견</b> > <b>사용 통계</b>에서 합계와 학습 시간 순위(1·2·3위, 내 등수)를 보고, PC·패드 옆 칸(오늘 공부 목표 링, 시계, 순위, 최근 7일) 설명도 거기 있어요. 설문으로 의견을 보낼 수도 있어요.</td></tr></table>`}}
+/* ===== v1.218.0 RYU 2026-12-19: 도움말을 지금 앱에 맞게 — 메뉴 구성 = 지금 메뉴 탭(번호·학습안내 포함), 이 앱은 묶음 수 = 지금 묶음 수(종합정리 포함), 처음 시작하기 대분류 줄,
+   찾기·번역에 AI에게 묻기, 키보드 [ ] B, 재생 방법에 음성 명령 시험판, 음성 저장 쪽에 설치 단추·기기 연결. */
+{const N=LANG.name,WS=["lo","th","km"].includes(LANG.code),k=x=>`<kbd class="kc">${x}</kbd>`,pg=t=>Object.keys(B).filter(x=>x.startsWith(HP+"-0")).map(x=>B[x]).find(b=>b&&b.t===t);
+ const tabs=PARTS.map(p=>({no:partNo(p),ko:p.ko||p.name||"",d:p.desc||""}));tabs.push({no:GDNO,ko:"학습안내",d:"목적·실력·하루 시간을 고르면 있는 묶음으로 나만의 공부 길과 오늘 할 일을 만들어 줘요"});tabs.sort((a,b)=>a.no-b.no);
+ const m=pg("메뉴 구성");if(m&&!m._v218){m._v218=1;m.info=`<h2>메뉴 구성</h2><div class="sub2">${tabs.length}개 대분류</div><p>메뉴 탭 왼쪽 위의 작은 숫자가 대분류 번호예요. 묶음 번호(예: 1-03-02)의 맨 앞 숫자와 같아요.</p><table class="facts">`+tabs.map(t=>`<tr><th>${t.no} ${t.ko}</th><td>${t.d}</td></tr>`).join("")+`</table>`}
+ const a=pg("이 앱은");if(a&&!a._v218){a._v218=1;const n=Object.keys(B).filter(id=>!id.startsWith(HP+"-")&&BCOUNT(id)).length;a.info=a.info.replace(/(<th>묶음<\/th><td>)[^<]*(<\/td>)/,`$1${n.toLocaleString("ko-KR")}개${typeof RVW!=="undefined"?" (소분류마다 끝의 종합정리 포함)":""}$2`)
+  .replace(/(<h3>이렇게 공부해요<\/h3><p>[^]*?<\/p>)/,`$1<p>무엇부터 할지 모르겠으면 메뉴 ${GDNO}번 <b>학습안내</b>에서 목적과 하루 시간을 고르세요. 나만의 공부 길과 오늘 할 일이 나와요.</p>`)}
+ const p1=pg("처음 시작하기");if(p1&&!p1._v218){p1._v218=1;p1.info=p1.info.replace(/(<th>① 대분류<\/th><td>)[^<]*(<\/td>)/,`$1맨 위 메뉴: ${tabs.map(t=>t.ko).join(", ")}. 탭 왼쪽 위 작은 숫자가 번호예요.$2`)
+  .replace(/(<p><b>✕<\/b>나 <b>🔍<\/b>를 한 번 더 누르면)/,`<p>세 번째 카드 <b>AI에게 묻기</b>에서는 궁금한 말을 AI에게 한국어로 물어볼 수 있어요(도움말 › 앱 사용법 › AI에게 묻기).</p>$1`)}
+ const p4=pg("키보드 단축키");if(p4&&!p4._v218){p4._v218=1;p4.info=p4.info.replace(/(<tr><th><kbd class="kc">&lt;<\/kbd>[^]*?<\/tr>)/,`$1<tr><th>${k("[")} ${k("]")}</th><td>이전 · 다음 종합정리</td></tr>`+(WS?`<tr><th>${k("B")}</th><td>단어 띄우기 켜기 · 끄기</td></tr>`:""))}
+ const p3=pg("재생 방법");if(p3&&!p3._v218){p3._v218=1;p3.info+=`<h3>음성 명령 (시험판)</h3><p>⚙ 학습 설정의 <b>음성 명령 시험판</b>을 켜면 손을 쓰지 않고 말로 움직여요. 먼저 <b>“말랑아”</b>라고 부른 뒤 <b>다음 · 이전 · 다시 · 멈춰 · 계속 · 다음 묶음 · 이전 묶음</b>이라고 말해요(“말랑아 다음”처럼 한 번에 말해도 돼요). 앱을 닫으면 다시 꺼져요. 이어폰·잠금 화면의 ⏭ ⏮ 단추는 다음 · 이전 문장이에요.</p>`}
+ const p6=pg("음성 저장과 오프라인");if(p6&&!p6._v218){p6._v218=1;p6.info=p6.info.replace(/(<th>홈 화면에 추가<\/th><td>[^<]*)/,"$1 브라우저로 열었을 때는 아래 단추 줄의 <b>설치</b> 단추를 누르면 기기에 맞는 설치 방법이 나와요.")
+  .replace(/(<th>기록<\/th><td>[^<]*)/,"$1 다른 기기와 기록을 합치려면 ⚙ 학습 설정의 <b>기기 연결</b>을 쓰세요.")}}
 /* ===== v4.6 RYU 2026-11-26: 도움말 쪽 디자인 = 영역별 카드 묶음 + 화면 캡처 (KoJey 방식, img/help, tools/help_shots.js) ===== */
 const HELPSHOTS={/* v1.109.0 (2026-12-08): shots of the current screens, tools/help_shots.js v5 */"처음 시작하기":[["menu","① 대분류 ② 소분류"],["band","③ 다른 묶음 ④ 팁 💡"],["search","🔍 찾기 · 번역"]],
  "문장연습·단어카드·확인퀴즈":[["dlg","문장연습"],["cards","단어카드"],["quizres","퀴즈 결과"]],
  "재생 방법":[["dock","아래 단추 줄 (위: 평소 · 아래: 재생 중)"]],
  "키보드 단축키":[["keys","PC·패드 공부 상자: S W Q 키, ⌨ H 단축키 목록"]],
- "내 학습과 화면 설정":[["mine","내 학습 카드 (폰)"],["sets","⚙ 화면 · 글자 크기"]]};
+ "내 학습과 화면 설정":[["mine","내 학습 카드 (폰)"],["sets","⚙ 화면 · 글자 크기"]],
+ /* v1.218.0 (2026-12-19): new pages, tools/help_shots.js v6 */"학습안내와 오늘 할 일":[["guide","학습안내: 나에게 맞추기 · 오늘 할 일"]],"종합정리":[["review","종합정리: 하 · 중 · 상, 관련 낱말 종이띠"]],
+ "녹음하고 비교하기":[["rec","🎙 녹음 뒤 원음과 비교"]],"AI에게 묻기":[["ai","🔍 찾기 · 번역의 AI에게 묻기"]],"기기 연결":[["sync","⚙ 학습 설정 › 기기 연결"]]};
 function helpDeco(art,bid){if(!art||art.dataset.deco)return;art.dataset.deco="1";art.classList.add("hdeco");
   const h2=art.querySelector(":scope>h2"),s2=h2&&h2.nextElementSibling&&h2.nextElementSibling.classList.contains("sub2")?h2.nextElementSibling:null;
   if(h2){const hd=document.createElement("div");hd.className="hhd";art.prepend(hd);hd.append(h2);if(s2)hd.append(s2);hd.insertAdjacentHTML("afterbegin",`<img class="hhele" src="img/ele/main.webp" alt="" loading="lazy">`)}
-  const sh=HELPSHOTS[(B[bid]||{}).t],HI=LANG.helpimg||"img/help/";if(sh&&h2){const f=document.createElement("div");f.className="shots";f.innerHTML=sh.map(([n,c])=>`<figure class="shot${n==="keys"?" wide":""}"><img class="hl-l" src="${HI}${n}.jpg?v=109" alt="${esc(c)}" loading="lazy"><img class="hl-d" src="${HI}${n}-d.jpg?v=109" alt="" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("");
+  const sh=HELPSHOTS[(B[bid]||{}).t],HI=LANG.helpimg||"img/help/";if(sh&&h2){const f=document.createElement("div");f.className="shots";f.innerHTML=sh.map(([n,c])=>`<figure class="shot${n==="keys"?" wide":""}"><img class="hl-l" src="${HI}${n}.jpg?v=218" alt="${esc(c)}" loading="lazy"><img class="hl-d" src="${HI}${n}-d.jpg?v=218" alt="" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("");
     const first=art.querySelector(":scope>h3");if(first)first.before(f);else art.append(f);f.insertAdjacentHTML("beforebegin","<h3>화면 보기</h3>")}
   art.querySelectorAll(":scope>table.facts").forEach(t=>{const g=document.createElement("div");g.className="hgrid";
     for(const tr of t.querySelectorAll("tr")){const th=tr.querySelector("th"),td=tr.querySelector("td");if(!th||!td)continue;const c=document.createElement("div");c.className="hc";c.innerHTML=`<b class="hct">${th.innerHTML}</b><div class="hcd">${td.innerHTML}</div>`;g.append(c)}
