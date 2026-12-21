@@ -3074,9 +3074,9 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  const ago=t=>{if(!t)return "";const s=(Date.now()-t)/1000;if(s<90)return "지금";if(s<3600)return Math.round(s/60)+"분 전";const a=new Date(t),n=new Date(),p=x=>String(x).padStart(2,"0");
   if(a.toDateString()===n.toDateString())return Math.round(s/3600)+"시간 전";const y=new Date(n);y.setDate(n.getDate()-1);if(a.toDateString()===y.toDateString())return `어제 ${p(a.getHours())}:${p(a.getMinutes())}`;return `${a.getMonth()+1}월 ${a.getDate()}일`};
  const hrs=s=>{s=Math.round(s/60);return s<60?s+"분":Math.floor(s/60)+"시간"+(s%60&&s<600?" "+s%60+"분":"")};
- function sums(extra){/* bundles, time, days after joining (extra = rows not joined yet, for the 연결할까요? preview) */
+ function sums(extra){/* v1.219.1: the packed record (sn) counts too. bundles, time, days after joining (extra = rows not joined yet, for the 연결할까요? preview) */
   const seen=new Set(Object.keys(SEEN).concat(Object.keys(DONE))),dd=new Set(DAYS);let t=(window.SIDEP?SIDEP.rec().t:0)+(extra?0:(store.get(OK,{}).t||0));
-  (extra||[]).forEach(x=>{if(!x||x.id===G.id||!x.d)return;Object.keys(x.d.seen||{}).forEach(k=>{if(B[k])seen.add(k)});(x.d.days||[]).forEach(v=>dd.add(v));t+=Math.max(0,+x.d.t||0)});if(extra){const od={};extra.forEach(x=>{if(x&&x.id!==G.id&&x.d)for(const k in x.d.td||{})od[k]=(od[k]||0)+Math.max(0,+x.d.td[k]||0)});const ov=overlap(extra,od);for(const k in ov)t-=ov[k]}
+  (extra||[]).forEach(x=>{if(!x||x.id===G.id||!x.d)return;Object.keys(unSeen(x.d)).forEach(k=>{if(B[k])seen.add(k)});(x.d.days||[]).forEach(v=>dd.add(v));t+=Math.max(0,+x.d.t||0)});if(extra){const od={};extra.forEach(x=>{if(x&&x.id!==G.id&&x.d)for(const k in x.d.td||{})od[k]=(od[k]||0)+Math.max(0,+x.d.td[k]||0)});const ov=overlap(extra,od);for(const k in ov)t-=ov[k]}
   const L=new Set(LORDER());return {b:[...seen].filter(k=>L.has(k)).length,t,d:dd.size}}
  const sumH=s=>`<div class="sy-sum"><div><b>${s.b.toLocaleString()}</b><span>공부한 묶음</span></div><div><b>${hrs(s.t)}</b><span>공부 시간</span></div><div><b>${s.d.toLocaleString()}일</b><span>공부한 날</span></div></div>`;
  /* RYU 2026-12-09 "PC에서는 폰이 나오는데, 폰에서는 연결안됨": an iPhone camera opens the QR link in Safari, and a home-screen app on iPhone/iPad keeps its own storage apart from Safari → say so there */
