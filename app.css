@@ -4080,3 +4080,6 @@ html.sqon[data-theme="dark"] body:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):n
  #guide .gps{grid-template-columns:1fr;gap:6px}
  #guide .gpqs{gap:3px}
 }
+
+/* v1.224.0 RYU 2026-12-22: phones show every word note under a sentence in full (no 2-line … cut; app.js fitNotes drops nothing there) */
+@media (max-width:600px),(max-height:500px) and (pointer:coarse){html:not(.tab) body #app#app#app#app#app#app#app#app#app#app#app :is(.entry,.dlg) .line.cl>.nt.chips .ni{display:block;-webkit-line-clamp:none;line-clamp:none;overflow:visible}}
