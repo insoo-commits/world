@@ -2995,22 +2995,35 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   PS={b:best.p.b,at:+best.p.at};lastB=best.p.b;store.set(LK+"sypos",PS);if(P.active)stopPlay();goto(best.p.b);
   const d=(devs||[]).find(v=>v.id===best.id);tip((d?dname(d.dev,d.os):"다른 기기")+"에서 보던 묶음으로 왔어요")}
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)fresh=1});
+ const packSeen=()=>{const o={};for(const k in SEEN){const v=SEEN[k];if(!B[k]||!/^\d{4}-\d\d-\d\d$/.test(v))continue;o[v]=o[v]?o[v]+" "+k:k}return o};
+ function packStar(m){const g={};for(const k in m){const v=+m[k],i=k.indexOf("::");if(!v||i<0)continue;const t=(v<0?"-":"")+Math.abs(v).toString(36),b=k.slice(0,i),w=k.slice(i+2);
+   if(/[,;]/.test(w)||w[0]==="#")continue;const x=g[t]||(g[t]={}),j=B[b]&&B[b].w?B[b].w.findIndex(e=>e[0]===w):-1;(x[b]||(x[b]=[])).push(j<0?w:"#"+j.toString(36))}
+  const o={};for(const t in g)o[t]=Object.keys(g[t]).map(b=>b+","+g[t][b].join(",")).join(";");return o}
+ function unStar(d){if(d.star)return d.star;const o={};for(const t in d.sr||{}){const v=(t[0]==="-"?-1:1)*parseInt(t.replace("-",""),36);if(!v)continue;
+   String(d.sr[t]).split(";").forEach(l=>{const a=l.split(",");for(let i=1;i<a.length;i++){let w=a[i];if(/^#[0-9a-z]+$/.test(w)){const e=B[a[0]]&&B[a[0]].w&&B[a[0]].w[parseInt(w.slice(1),36)];if(!e)continue;w=e[0]}o[a[0]+"::"+w]=v}})}return o}
+ function unSeen(d){if(d.seen)return d.seen;const o={};for(const v in d.sn||{})String(d.sn[v]).split(" ").forEach(k=>{if(k)o[k]=v});return o}
+ function unDone(d){if(d.done)return d.done;const o={};String(d.dn||"").split(" ").forEach(k=>{if(k)o[k]=1});return o}
  function mine(){stamp();const r=window.SIDEP?SIDEP.rec():{t:0,d:{},n:0};
   /* v1.216.0 (RYU 2026-12-18 "금요일 공부한 게 아래쪽 최근 7일에 없어"): Code.gs refuses a row over 45,000 characters, and the post is no-cors,
      so a heavy record (all 749 Lao bundles seen + 1,200 minute ranges ≈ 46 KB) silently stopped reaching the other devices.
      Now: minute ranges only for the last 8 days (older overlap is kept in LK+"syov"), removed ★ only for 60 days, and if still too big,
      fewer ranges, then no removed ★ — study time (t, td) always goes. */
   const lo=Math.floor(Date.now()/60e3)-8*1440,rs=(r.r||[]).filter(x=>x[1]>=lo),old=Date.now()-60*864e5,st={};for(const k in SS)if(SS[k]>0||-SS[k]>old)st[k]=SS[k];
-  const o={v:1,seen:SEEN,days:DAYS,done:DONE,star:st,t:Math.round(r.t||0),td:r.d||{},n:r.n||0,r:rs.slice(-1200),pos:PS,set:SET,gd:store.get(LK+"guide",null),gk:store.get(LK+"guideck",{}),gt:store.get(LK+"guidet",{})};
+  /* v1.219.0 (RYU 2026-12-21 "폰으로 1-07-99 종합정리에서 아는 단어 체크했는데 PC에 안 넘어와", phone shown as last used yesterday 16:31):
+     the record still went over Code.gs's 45,000 characters (seen / done / ★ were never trimmed) and the no-cors post never knew.
+     Now seen, done and ★ travel packed (v:2, sn / dn / sr): seen = {day: "id id …"}, done = "id id …", ★ = {time36: "bundle,#n,#n;bundle,word"} (#n = the word's place in the bundle, base 36; no \t \n: JSON doubles them)
+     — about a third of the size; join() reads both the old and the packed form. */
+  const o={v:2,sn:packSeen(),days:DAYS,dn:Object.keys(DONE).join(" "),sr:packStar(st),t:Math.round(r.t||0),td:r.d||{},n:r.n||0,r:rs.slice(-1200),pos:PS,set:SET,gd:store.get(LK+"guide",null),gk:store.get(LK+"guideck",{}),gt:store.get(LK+"guidet",{})};
   const big=()=>JSON.stringify(o).length>42000;
-  if(big())o.r=rs.slice(-400);if(big())o.r=rs.slice(-100);if(big()){o.star={};for(const k in st)if(st[k]>0)o.star[k]=st[k]}if(big())o.gt={};if(big())o.r=[];return o}/* v1.157.13 (RYU "여기 설정과 수강 정보도 연결기기간 연동"): 학습안내 choices + path ticks travel too */
+  if(big())o.r=rs.slice(-400);if(big())o.r=rs.slice(-100);if(big()){const p={};for(const k in st)if(st[k]>0)p[k]=st[k];o.sr=packStar(p)}if(big())o.gt={};if(big())o.r=[];return o}/* v1.157.13 (RYU "여기 설정과 수강 정보도 연결기기간 연동"): 학습안내 choices + path ticks travel too */
  /* join other devices' rows (same language) into this one; O = their own time / days / visits */
  function join(recs){let ch=0,sc=0;const O={t:0,n:0,d:{}},dd=new Set(DAYS);
   (recs||[]).forEach(x=>{if(!x||x.id===G.id||!x.d)return;const d=x.d;
-   for(const k in d.seen||{}){const v=String(d.seen[k]);if(!B[k]||!/^\d{4}-\d\d-\d\d$/.test(v))continue;if(!SEEN[k]||v<SEEN[k]){SEEN[k]=v;ch=1}}
+   const sn=unSeen(d),dn=unDone(d),sr=unStar(d);
+   for(const k in sn){const v=String(sn[k]);if(!B[k]||!/^\d{4}-\d\d-\d\d$/.test(v))continue;if(!SEEN[k]||v<SEEN[k]){SEEN[k]=v;ch=1}}
    (d.days||[]).forEach(v=>{if(/^\d{4}-\d\d-\d\d$/.test(v)&&!dd.has(v)){dd.add(v);ch=1}});
-   for(const k in d.done||{})if(!DONE[k]){DONE[k]=d.done[k];ch=1}
-   for(const k in d.star||{}){const v=+d.star[k];if(v&&Math.abs(v)>Math.abs(SS[k]||0)){SS[k]=v;sc=1;if(v>0)STAR[k]=1;else delete STAR[k]}}
+   for(const k in dn)if(!DONE[k]){DONE[k]=dn[k];ch=1}
+   for(const k in sr){const v=+sr[k];if(v&&Math.abs(v)>Math.abs(SS[k]||0)){SS[k]=v;sc=1;if(v>0)STAR[k]=1;else delete STAR[k]}}
    O.t+=Math.max(0,+d.t||0);O.n+=Math.max(0,+d.n||0);for(const k in d.td||{})if(/^\d{4}-\d\d-\d\d$/.test(k))O.d[k]=(O.d[k]||0)+Math.max(0,+d.td[k]||0)});
   /* RYU 2026-12-09 "연결된 기기가 동시에 접속되어 있으면 중복시간은 제외하니?": yes. Each device sends its active minutes (ranges, last 60 days);
      a minute that 2+ devices were studying in counts once. Overlap per day is kept in LK+"syov" (so it stays taken off after the ranges age out). */
@@ -3024,7 +3037,9 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
     const rk=d.gk||{},rt=d.gt||{};new Set(Object.keys(rk).concat(Object.keys(rt))).forEach(b=>{if(!B[b])return;const r=+rt[b]||0,l=+GT[b]||0;
      if(r>l){if(rk[b])GK[b]=rk[b];else delete GK[b];GT[b]=r;gc=1}else if(!r&&!l&&rk[b]&&!GK[b]){GK[b]=rk[b];gc=1}})});
    if(gc){store.set(LK+"guideck",GK);store.set(LK+"guidet",GT);try{window.GDSYNC&&GDSYNC()}catch(e){}}}
-  store.set(OK,O);if(window.SIDEP)SIDEP.others(O);if(ch||sc){try{drawMine()}catch(e){}}return O}
+  store.set(OK,O);if(window.SIDEP)SIDEP.others(O);if(ch||sc){try{drawMine()}catch(e){}}
+  /* v1.219.0: ★ from another device shows at once on an open 종합정리 / 단어카드 page (not while a sentence plays) */
+  if(sc&&!(P.active&&!P.paused)){try{const b=B[curBun()];if(b&&(b.rv||S.mode==="cards")){const y=scrollY;render();scrollTo(0,y)}}catch(e){}}return O}
  /* seconds per day that 2+ devices were studying in the same minute (counted once): {day: seconds}, at most the others' time that day */
  function overlap(recs,od){const per={},self=window.SIDEP?SIDEP.rec().r:[],out={},add=(rs,i)=>(Array.isArray(rs)?rs:[]).slice(-3000).forEach(x=>{const a=Math.floor(+x[0]),b=Math.min(Math.floor(+x[1]),a+1440);if(!(a>0)||!(b>=a))return;for(let m=a;m<=b;m++){const k=MINE.day(new Date(m*60e3)),o=per[k]||(per[k]=new Map());o.set(m,(o.get(m)||0)|(1<<i))}});
   add(self,0);(recs||[]).filter(x=>x&&x.id!==G.id&&x.d).slice(0,20).forEach((x,i)=>add(x.d.r,i+1));
@@ -3032,8 +3047,10 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  const body=d=>JSON.stringify({sync:d});
  function push(beacon){if(!okCode(G.code)||!navigator.onLine)return;const b=body({code:G.code,id:G.id,tl:LANG.code,dev:M.dev,os:M.os,d:mine()});
   if(beacon&&navigator.sendBeacon){navigator.sendBeacon(STATS_URL,new Blob([b],{type:"text/plain"}));return}
-  return fetch(STATS_URL,{method:"POST",mode:"no-cors",body:b,keepalive:b.length<60000}).then(()=>1,()=>0)}
- const get=c=>fetch(STATS_URL+"?sync=1&code="+encodeURIComponent(c)+"&tl="+LANG.code,{cache:"no-store"}).then(r=>r.json()).then(o=>{if(!o||!o.ok)throw 0;return o});
+  return fetch(STATS_URL,{method:"POST",mode:"no-cors",body:b,keepalive:b.length<60000,signal:tmo(30e3)}).then(()=>1,()=>0)}
+ /* v1.219.0: a request that never answers (phone asleep, network change) used to hold every later sync (they wait in line) until the app reopened */
+ const tmo=ms=>{try{return AbortSignal.timeout(ms)}catch(e){const a=new AbortController();setTimeout(()=>a.abort(),ms);return a.signal}};
+ const get=c=>fetch(STATS_URL+"?sync=1&code="+encodeURIComponent(c)+"&tl="+LANG.code,{cache:"no-store",signal:tmo(30e3)}).then(r=>r.json()).then(o=>{if(!o||!o.ok)throw 0;return o});
  /* one at a time; a call while one runs waits for it and then runs again (v1.122.2: 연결하기 during the open-time sync did nothing for 3 min) */
  let cur=null;
  function sync(){if(cur)return cur.then(()=>sync());if(!okCode(G.code)||!navigator.onLine)return Promise.resolve();
