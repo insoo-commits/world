@@ -4035,7 +4035,7 @@ html body #app .rvw .rr>.rl .ri.rcp .pl{font-style:normal;font-weight:700;color:
 html.sqon body:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15) #dock .dkbar>button.dksrch{background:var(--selg,var(--accent))!important;border-color:transparent!important;color:#fff!important;box-shadow:none}
 html.sqon body:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15) #dock .dkbar>button.dksrch .ico{background:transparent!important;border-color:transparent!important;color:inherit!important}
 html.sqon[data-theme="dark"] body:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15) #dock .dkbar>button.dksrch{color:var(--J-sheet,#1A1B1D)!important}
-/* v1.223.0 시안 (RYU 2026-12-21): 학습안내 04 수강 현황 — every study menu → sub → bundle on one page, a tap goes to the bundle. A = title chips, B = one square per bundle (?gpv=B) */
+/* v1.223.0 (RYU 2026-12-21, chose B): 학습안내 04 수강 현황 — every study menu → sub → one small square per bundle, a tap goes to the bundle */
 #guide{--ok:#1E9E57;--okb:color-mix(in srgb,#1E9E57 10%,var(--sheet))}
 :root[data-theme="dark"] #guide{--ok:#5FD08F;--okb:color-mix(in srgb,#5FD08F 14%,var(--sheet))}
 #guide .gpb{display:block;width:100%;height:6px;border-radius:6px;background:color-mix(in srgb,var(--lc) 12%,transparent);overflow:hidden;min-width:40px}
@@ -4060,38 +4060,23 @@ html.sqon[data-theme="dark"] body:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):n
 #guide .gpgo{grid-column:1/-1;justify-self:start}
 #guide .gpm .gbody{padding:6px 18px 12px}
 #guide .gpm .ghd .side{color:var(--ok);font-weight:800}
-#guide .gps{padding:10px 0 12px;position:relative}
 #guide .gps+.gps::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--lc) 16%,var(--line)),transparent)}
-#guide .gpsh{display:grid;grid-template-columns:28px max-content minmax(60px,160px) auto;justify-content:start;align-items:center;gap:12px;margin-bottom:8px}
+#guide .gpsh{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:12px}
 #guide .gpsh .code{font-size:12.5px;font-weight:700;color:var(--muted)}
-#guide .gpsh b{font-size:16px}
 #guide .gpsh small{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
 #guide .gps.fin .gpsh small{color:var(--ok)}
-/* A: chips */
-#guide .gpcs{display:flex;flex-wrap:wrap;gap:6px;padding-left:38px}
-#guide .gpc{display:inline-flex;align-items:center;gap:6px;max-width:100%;font-size:14px;line-height:1.25;padding:5px 10px 5px 7px;border-radius:9px;border:1px solid color-mix(in srgb,var(--lc) 18%,var(--line));background:var(--sheet);cursor:pointer;text-align:left}
-#guide .gpc .n{font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
-#guide .gpc .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-#guide .gpc .ok{color:var(--ok);font-weight:900;font-size:12px}
-#guide .gpc.dn{background:var(--okb);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
-#guide .gpc.rv{border-style:dashed;color:var(--muted)}
-#guide :is(.gpc,.gpq).cur{border:2px solid var(--gac);box-shadow:0 0 0 3px color-mix(in srgb,var(--lc) 18%,transparent)}
-#guide :is(.gpc,.gpq):hover{background:var(--hvb);border-color:var(--hve);color:var(--hvt)}
-/* B: squares */
-#guide .gps.b{display:grid;grid-template-columns:minmax(180px,250px) minmax(0,1fr);gap:8px 14px;align-items:center;padding:7px 0}
-#guide .gps.b .gpsh{grid-template-columns:24px minmax(0,1fr) auto;margin:0}
-#guide .gps.b .gpsh b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#guide .gps{display:grid;grid-template-columns:minmax(180px,250px) minmax(0,1fr);gap:8px 14px;align-items:center;padding:7px 0;position:relative}
+#guide .gpsh b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #guide .gpqs{display:flex;flex-wrap:wrap;gap:4px}
 #guide .gpq{width:28px;height:28px;border-radius:7px;border:1.5px solid color-mix(in srgb,var(--lc) 22%,var(--line));background:var(--sheet);display:grid;place-items:center;font-size:10.5px;font-weight:700;color:var(--muted);cursor:pointer;padding:0;font-variant-numeric:tabular-nums}
 #guide .gpq.dn{background:var(--okb);border-color:var(--ok);color:var(--ok);font-size:13px;font-weight:900}
 #guide .gpq.rv{border-style:dashed;font-size:12px}
+#guide .gpq.cur{border:2px solid var(--gac);box-shadow:0 0 0 3px color-mix(in srgb,var(--lc) 18%,transparent)}
+#guide .gpq:hover{background:var(--hvb);border-color:var(--hve);color:var(--hvt)}
 @media (max-width:760px){
  #guide .gpsum{grid-template-columns:1fr;padding:16px}
  #guide .gpmn{grid-template-columns:1fr}#guide .gpmb{padding:3px 2px}
  #guide .gpm .gbody{padding:4px 14px 10px}
- #guide .gpsh{grid-template-columns:24px minmax(0,max-content) 60px auto}
- #guide .gpcs{padding-left:0}
- #guide .gpc{font-size:13.5px}
- #guide .gps.b{grid-template-columns:1fr;gap:6px}
- #guide .gpq{width:30px;height:30px}
+ #guide .gps{grid-template-columns:1fr;gap:6px}
+ #guide .gpqs{gap:3px}
 }

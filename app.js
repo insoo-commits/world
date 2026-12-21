@@ -3446,25 +3446,21 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  const COURSE=[{who:"trip",lv:0,time:"w1",daily:20,how:"listen"},{who:"vol",lv:0,time:"m1",daily:20,how:"listen"},{who:"teach",lv:1,time:"m1",daily:20,how:"words"},{who:"long",lv:1,time:"here",daily:60,how:"listen"},{who:"trip",lv:3,time:"m3",daily:20,how:"story"},{who:"free",lv:0,time:"m3",daily:10,how:"read"}];
  function howto(){const T=[["🔁","문장연습","문장을 눌러 듣고 따라 말해요. 반복 횟수(1~5회, ∞)와 속도는 아래 막대 ⚙에서 바꿔요."],["🃏","단어카드","낱말을 넘겨 보며 외워요. 아는 낱말은 ★를 눌러 두면 종합정리와 복습에서 빠져요."],["✅","확인퀴즈","묶음을 본 뒤 풀어 봐요. 틀린 낱말은 복습 목록에 모여요."],["🧾","종합정리 99","소분류 끝 묶음이에요. 배운 낱말을 쉬움·보통·어려움으로 다시 보고, ★ 안 된 것만 골라 봐요."],["▶▶","연속 재생","묶음 하나를 다 들으면 다음 묶음으로 이어 가요. 이동할 때 귀로만 들어도 좋아요."],["🔍","찾기 · 번역","궁금한 낱말·문장을 찾고, 앱에 없는 말은 번역해서 들어 봐요."]];
   return `<div class="gcard wz"><div class="wzh"><img src="img/ele/happy.webp" alt=""><div class="bub2"><b>공부 요령</b><br>${esc(LN)}를 빨리 익히는 데 도움이 되는 앱 기능이에요.</div></div></div><div class="gcs">${T.map(t=>`<div class="gcard gtip"><span class="em" aria-hidden="true">${t[0]}</span><b>${t[1]}</b><p>${t[2]}</p></div>`).join("")}</div>`}
- /* v1.223.0 시안 (RYU 2026-12-21 "학습안내 04에 모든 학습메뉴·소분류·묶음의 수강현황을 한 페이지로, 누르면 곧바로 그 묶음으로"):
-    one page = every study menu (not 나라 정보 / 도움말) → its subs → its bundles. Studied = the path's own rule (pSeen: over 1 minute or ticked).
-    시안 A = bundle titles as chips under each sub, 시안 B = one small square per bundle in one row per sub (?gpv=B). A tap goes straight to that bundle (data-sgo). */
- function status(){const PV=(new URLSearchParams(location.search).get("gpv")||"A").toUpperCase(),cur=curBun(),pct=(a,b)=>b?Math.round(a*100/b):0;
+ /* v1.223.0 (RYU 2026-12-21 "학습안내 04에 모든 학습메뉴·소분류·묶음의 수강현황을 한 페이지로, 누르면 곧바로 그 묶음으로", chose B): 04 수강 현황 =
+    every study menu (not 나라 정보 / 도움말) → its subs → one small numbered square per bundle in one row per sub. Studied = the path's own rule (pSeen: over 1 minute or ticked) → ✓.
+    Top card: total + per-menu bars (tap = scroll to that menu's card) + 이어서 공부하기. A square tap goes straight to that bundle (data-sgo); its title shows on hover. */
+ function status(){const cur=curBun(),pct=(a,b)=>b?Math.round(a*100/b):0;
   const ps=PARTS.filter(p=>p.id!=="P8"&&p.id!=="PH"&&p.subs&&p.subs.length).map(p=>{const ss=p.subs.map(s=>{const sb=SUBS[s.id]||s,all=(sb.b||[]).filter(b=>B[b]&&(B[b].rv||!B[b].info)),bs=all.filter(b=>!B[b].rv);return {s:sb,all,n:bs.filter(pSeen).length,t:bs.length}}).filter(x=>x.all.length);
    return {p,ss,n:ss.reduce((a,x)=>a+x.n,0),t:ss.reduce((a,x)=>a+x.t,0)}}).filter(x=>x.t);
-  const N=ps.reduce((a,x)=>a+x.n,0),T=ps.reduce((a,x)=>a+x.t,0),bar=(n,t)=>`<span class="gpb" aria-hidden="true"><i style="width:${pct(n,t)}%"></i></span>`;
+  const N=ps.reduce((a,x)=>a+x.n,0),T=ps.reduce((a,x)=>a+x.t,0),bar=(n,t)=>`<span class="gpb" aria-hidden="true"><i style="width:${pct(n,t)}%"></i></span>`,no=p=>String(partNo(p)).padStart(2,"0");
   const tip=b=>`${bNo(b,true)} ${bname(b)}${B[b].rv?" · 종합정리":pSeen(b)?" · 공부함":""}${b===cur?" · 지금 보던 묶음":""}`;
-  const cls=b=>(B[b].rv?" rv":pSeen(b)?" dn":"")+(b===cur?" cur":"");
-  const chip=b=>`<button type="button" class="gpc${cls(b)}" data-sgo="${b}" title="${esc(tip(b))}"><span class="n">${B[b].rv?"99":esc(bNo(b))}</span><span class="t">${B[b].rv?"🧾 종합정리":esc(bname(b))}</span>${pSeen(b)&&!B[b].rv?`<span class="ok" aria-label="공부함">✓</span>`:""}</button>`;
-  const sq=b=>`<button type="button" class="gpq${cls(b)}" data-sgo="${b}" title="${esc(tip(b))}" aria-label="${esc(tip(b))}">${B[b].rv?"🧾":pSeen(b)?"✓":esc(bNo(b))}</button>`;
-  const subRow=x=>{const c=x.s.code?x.s.code.split("-")[1]:"",fin=x.t&&x.n===x.t;return PV==="B"
-   ?`<div class="gps b${fin?" fin":""}"><div class="gpsh"><span class="code">${esc(c)}</span><b>${esc(x.s.name)}</b><small>${x.n}/${x.t}</small></div><div class="gpqs">${x.all.map(sq).join("")}</div></div>`
-   :`<div class="gps${fin?" fin":""}"><div class="gpsh"><span class="code">${esc(c)}</span><b>${esc(x.s.name)}</b>${bar(x.n,x.t)}<small>${fin?"✓ 끝":`${x.n}/${x.t}`}</small></div><div class="gpcs">${x.all.map(chip).join("")}</div></div>`};
+  const sq=b=>`<button type="button" class="gpq${B[b].rv?" rv":pSeen(b)?" dn":""}${b===cur?" cur":""}" data-sgo="${b}" title="${esc(tip(b))}" aria-label="${esc(tip(b))}">${B[b].rv?"🧾":pSeen(b)?"✓":esc(bNo(b))}</button>`;
+  const subRow=x=>`<div class="gps${x.t&&x.n===x.t?" fin":""}"><div class="gpsh"><span class="code">${esc(x.s.code?x.s.code.split("-")[1]:"")}</span><b>${esc(x.s.name)}</b><small>${x.n}/${x.t}</small></div><div class="gpqs">${x.all.map(sq).join("")}</div></div>`;
   const head=`<div class="gcard gpsum"><div class="gpsl"><div class="gpbig"><b>${N}</b><span>/ ${T}묶음 공부함</span><em>${pct(N,T)}%</em></div>${bar(N,T)}
     <div class="gplg"><span><i class="lg dn">✓</i>공부함 (1분 넘게 봤거나 ✓한 묶음)</span><span><i class="lg cur"></i>지금 보던 묶음</span><span><i class="lg rv">🧾</i>종합정리</span></div></div>
-    <div class="gpmn">${ps.map(x=>`<button type="button" class="gpmb" data-gpjump="${x.p.id}"><span class="no">${String(partNo(x.p)).padStart(2,"0")}</span><b>${esc(x.p.ko||x.p.name)}</b>${bar(x.n,x.t)}<small>${pct(x.n,x.t)}%</small></button>`).join("")}</div>
+    <div class="gpmn">${ps.map(x=>`<button type="button" class="gpmb" data-gpjump="${x.p.id}"><span class="no">${no(x.p)}</span><b>${esc(x.p.ko||x.p.name)}</b>${bar(x.n,x.t)}<small>${pct(x.n,x.t)}%</small></button>`).join("")}</div>
     ${B[cur]?`<button type="button" class="gbtn gpgo" data-sgo="${cur}">이어서 공부하기 · ${esc(bname(cur))} →</button>`:""}</div>`;
-  return head+ps.map(x=>`<div class="gcard gpm" id="gpm-${x.p.id}"><div class="ghd"><div class="tt row"><b class="gct">${String(partNo(x.p)).padStart(2,"0")} ${esc(x.p.ko||x.p.name)}</b><span class="mgk">${x.n} / ${x.t}묶음</span></div><span class="side">${pct(x.n,x.t)}%</span></div><div class="gbody">${x.ss.map(subRow).join("")}</div></div>`).join("")}
+  return head+ps.map(x=>`<div class="gcard gpm" id="gpm-${x.p.id}"><div class="ghd"><div class="tt row"><b class="gct">${no(x.p)} ${esc(x.p.ko||x.p.name)}</b><span class="mgk">${x.n} / ${x.t}묶음</span></div><span class="side">${pct(x.n,x.t)}%</span></div><div class="gbody">${x.ss.map(subRow).join("")}</div></div>`).join("")}
  function view(){const v=$("#view");if(!v)return;const o=O();let h;
   if(GSUB===1)h=courses();else if(GSUB===2)h=howto();else if(GSUB===3)h=status();
   else if(WZ)h=wizard();
