@@ -4024,3 +4024,6 @@ html body #app#app #view .rvw.notape .rr>.rl{display:none!important}
 html body #app .rvw .rr .cv{display:none!important}
 html body #app .rvw .rr:not(.rh){cursor:default}
 html body #app .rvw .rr.open{background:none}
+/* v1.220.0 (RYU 2026-12-21 "형태소가 있는 경우 형태소를 1순위로 제시한 후에 관련어"): first line of 관련 낱말 = the word's 형태소 (COMP parts), + in the language colour */
+html body #app .rvw .rr>.rl .ri.rcp .pl{font-style:normal;font-weight:700;color:var(--lc);margin:0 5px 0 6px}
+@media (max-width:600px){html body #app .rvw .rr.open>.rl .ri.rcp{flex-basis:100%}}
