@@ -3374,7 +3374,7 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  const isAuto=()=>!(GD&&GD.cust)&&!!autoC();
  const O=()=>Object.assign({},DEF,GD&&GD.cust?GD.o:(autoC()||GD&&GD.o||{}));
  const saveGD=(o,cust)=>{GD={o:Object.assign({},DEF,o),cust:cust!=null?cust:!!(GD&&GD.cust),at:Date.now()};store.set(GK,GD);try{drawMine()}catch(e){}try{window.SIDEP&&SIDEP.redraw()}catch(e){}};
- let GO=false,GSUB=0,WZ=0,WA={},POP="",OPEN=new Set(innerWidth>760?[0]:[]);
+ let GO=false,GSUB=Math.min(3,Math.max(0,+store.get(LK+"gsub",0)||0)),WZ=0,WA={},POP="",OPEN=new Set(innerWidth>760?[0]:[]);
  /* v1.157.1 (RYU: "들어갔다가만 나와도 봤어요가 뜨는데, 본인이 체크 박스로 체크하는 방식이 더 좋을 듯"): a path bundle is done only when the learner ticks it
     (also fixes NEXT stuck on 종합정리, which 내 진도 never counts). Saved per language in LK+"guideck" {bundle: date}. */
  let GCK=store.get(LK+"guideck",{});
@@ -3481,7 +3481,7 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  const _sl=snapLater;snapLater=function(){if(!GO)_sl()};
  const _r=render;render=function(){if(!GO){_r();addTab();try{drawMine()}catch(e){}return}try{rvOff()}catch(e){}H.classList.remove("sron");renderTop();showSel($("#groups"),'[aria-pressed="true"]');showSel($("#subs"),'[aria-selected="true"]');$("#controls").hidden=true;view()};
  function open(push,sub){if(P.active)stopPlay();if(H.classList.contains("xlon")&&window.SW_LEAVE)window.SW_LEAVE();S.q="";const q=$("#q");if(q)q.value="";
-  GO=true;if(sub!=null)GSUB=sub;POP="";try{clearTimeout(snapT)}catch(e){}H.classList.add("gdon");render();
+  GO=true;if(sub!=null){GSUB=sub;store.set(LK+"gsub",GSUB)}POP="";try{clearTimeout(snapT)}catch(e){}H.classList.add("gdon");render();
   if(push)try{history.pushState(null,"","#"+LANG.code+"/guide")}catch(e){}
   const mb=$("#app .menubox");if(mb&&push){const y=mb.getBoundingClientRect().top+scrollY-8;if(scrollY>y+40)scrollTo({top:Math.max(0,y)})}}
  function close(){if(!GO)return;GO=false;WZ=0;POP="";H.classList.remove("gdon");try{history.replaceState(null,"","#"+LANG.code+"/"+curBun())}catch(e){}}
@@ -3490,8 +3490,9 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-gd],[data-gsub],[data-gst],[data-gstg],[data-gbl],[data-gpick],[data-gw],[data-gwn],[data-gwz],[data-gset],[data-gcourse],[data-sgo],[data-gck],[data-gsets],[data-gdol],[data-gpjump]");
   if(!t){if(GO){const c=e.target.closest&&e.target.closest("[data-part],[data-sub],[data-goto],[data-mode],[data-mine],.dkhome,#dock .dkgo,#dock .dkgo1,#dock .dkch,#dock .dkmp,#dock .dksrch");/* v1.193.5: dock 🔍 on 학습안내 opened 찾기·번역 under the guide (nothing changed) */if(c){close();if(c.closest("#dock"))render()}else if(POP&&!e.target.closest(".gpop")){POP="";view()}}return}
   e.preventDefault();e.stopPropagation();const d=t.dataset;
-  if(d.gd){if(GO&&GSUB===0&&!WZ)return;WZ=0;open(!GO,0);try{drawMine()}catch(e){}return}
-  if(d.gsub!=null){GSUB=+d.gsub;WZ=0;POP="";render();return}
+  /* v1.223.1 (RYU 2026-12-21 "학습안내 메뉴를 선택하면 … 기존에 선택했던 소분류로"): the tab opens the sub last chosen (kept per language, LK+"gsub"); on the page itself it does nothing */
+  if(d.gd){if(GO&&!WZ)return;WZ=0;open(!GO);try{drawMine()}catch(e){}return}
+  if(d.gsub!=null){GSUB=+d.gsub;store.set(LK+"gsub",GSUB);WZ=0;POP="";render();return}
   if(d.gck){const b=d.gck;if(ck(b)===2){if(isSeen(b))GCK[b]="x";else delete GCK[b]}else GCK[b]=MINE.day(new Date());store.set(LK+"guideck",GCK);{const t=store.get(LK+"guidet",{});t[b]=Date.now();store.set(LK+"guidet",t)}if(!GD)saveGD(O(),false);view();try{drawMine()}catch(e){}try{SIDEP.redraw()}catch(e){}return}
   if(d.gdol){TDO=!TDO;view();return}
   if(d.gpjump){const c=document.getElementById("gpm-"+d.gpjump);if(c){const st=$("#stick"),hh=st&&st.offsetHeight||0;scrollTo({top:Math.max(0,c.getBoundingClientRect().top+scrollY-hh-12),behavior:"smooth"})}return}
@@ -3508,7 +3509,7 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
   if(d.gset){const s=SETS[O().how],rs=$("#repSel"),ra=$("#rateSel");if(rs){rs.value=String(s[0]);rs.dispatchEvent(new Event("change",{bubbles:true}))}if(ra){ra.value=String(s[1]);ra.dispatchEvent(new Event("change",{bubbles:true}))}
    view();return}
   if(d.gsets){if(window.SW_SETS)SW_SETS.open();return}
-  if(d.gcourse!=null){GSUB=0;setTo(Object.assign({},COURSE[+d.gcourse]),true);scrollTo({top:Math.max(0,($("#app .menubox")||document.body).getBoundingClientRect().top+scrollY-8)});return}
+  if(d.gcourse!=null){GSUB=0;store.set(LK+"gsub",0);setTo(Object.assign({},COURSE[+d.gcourse]),true);scrollTo({top:Math.max(0,($("#app .menubox")||document.body).getBoundingClientRect().top+scrollY-8)});return}
  },true);
  function finish(){const o=Object.assign({},O(),WA);if(o.how==="auto")o.how="listen";const any=Object.keys(WA).length;WZ=0;WA={};if(any)setTo(o,true);else render()}
  document.addEventListener("keydown",e=>{if(GO&&e.key==="Escape"&&POP){POP="";view()}});
@@ -3523,7 +3524,7 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
   b.dataset.id=nx;const s=b.querySelector("span");if(s)s.textContent=bname(nx);const sm=b.querySelector("small");if(sm){sm.classList.add("gdnx");sm.innerHTML=`NEXT<span>내 길 ${q.indexOf(nx)+1}/${q.length}</span>`}};/* v1.157.14 (RYU "두줄로 내리는 것 검토"): "NEXT" on top, "내 길 3/38" small under it, so the pill keeps its size */
  /* v1.206.0 (RYU 2026-12-17 "값이 0이더라도 그대로"): the side panels always show the learner's own record, 0 too (v1.157.0 showed everyone's numbers + the chosen path until the first bundle).
     Not opened by itself for a new learner any more: a first visit lands on 기초회화, a returning one where they left off; only #xx/guide opens it */
- if(/\/guide$/.test(location.hash))open(false,0);
+ if(/\/guide$/.test(location.hash))open(false);
  window.GDSYNC=()=>{GCK=store.get(LK+"guideck",{});GD=store.get(GK,null);if(GO)view();try{drawMine()}catch(e){}try{SIDEP.redraw()}catch(e){}};/* v1.157.13: another linked device changed the choices or ticks */
  window.SW_GUIDE={open:()=>open(true,0),plan:o=>GE.plan(Object.assign({},DEF,o))};
  addTab();try{drawMine()}catch(e){}try{SIDEP.redraw()}catch(e){}
