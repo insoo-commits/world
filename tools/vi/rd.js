@@ -6,7 +6,8 @@
      ng ngh 응 (ngon 응온) · p ㅃ · ph ㅍ · s ㅅ · t ㄸ · th ㅌ · v ㅂ · x ㅆ.
    Vowels: a ă 아 · â ơ 어 · e 애 · ê 에 · i y 이 · o ô 오 · u 우 · ư 으; ia 이어 · iê 이에 · ua 우어 · uô 우오 · ưa ươ 으어;
      oa 오아 · oe 오애 (hoa 호아, điện thoại 디엔 토아이, khỏe 코애: Korean books and place names, RYU 2026-12-18) · uy 위 · uê 웨 · uâ 워 (qu: qua 꽈, quê 꿰, quý 뀌).
-   Codas: c ch ㄱ · m ㅁ · n ㄴ · ng nh ㅇ · p ㅂ · t ㅅ; anh ach = 아잉 아익 (bánh 바잉, sách 사익), ênh êch = 엥 엑, inh ich = 잉 익.
+   Codas: c ch ㄱ · m ㅁ · n ㄴ · ng ㅇ · nh ㄴ · p ㅂ · t ㅅ; anh ach = 아인 아익 (bánh 바인, sách 사익), ênh êch = 엔 엑, inh ich = 인 익 (Hồ Chí Minh 호찌민); uy uê uơ = 우이 우에 우어 (Huy 후이, Huế 후에) —
+     the 국립국어원 외래어 표기법 Vietnamese rules (2005), RYU 2026-12-22.
    EXC: words the rules miss (loanwords, names). */
 const ON = {b:"ㅂ",c:"ㄲ",k:"ㄲ",q:"ㄲ",ch:"ㅉ",tr:"ㅉ",d:"ㅈ",gi:"ㅈ",r:"ㅈ","đ":"ㄷ",g:"ㄱ",gh:"ㄱ",h:"ㅎ",kh:"ㅋ",l:"ㄹ",m:"ㅁ",n:"ㄴ",nh:"ㄴ",
   ng:"ㅇ",ngh:"ㅇ",p:"ㅃ",ph:"ㅍ",s:"ㅆ",t:"ㄸ",th:"ㅌ",v:"ㅂ",x:"ㅆ",f:"ㅍ",j:"ㅈ",w:"ㅇ",z:"ㅈ","":"ㅇ"};
@@ -18,11 +19,11 @@ const NU = {a:["ㅏ"],"ă":["ㅏ"],"â":["ㅓ"],e:["ㅐ"],"ê":["ㅔ"],i:["ㅣ"]
   ia:["ㅣ","ㅓ"],ya:["ㅣ","ㅓ"],iu:["ㅣ","ㅜ"],"iê":["ㅣ","ㅔ"],"yê":["ㅣ","ㅔ"],"iêu":["ㅣ","ㅔ","ㅜ"],"yêu":["ㅣ","ㅔ","ㅜ"],
   oi:["ㅗ","ㅣ"],"ôi":["ㅗ","ㅣ"],"ơi":["ㅓ","ㅣ"],ua:["ㅜ","ㅓ"],"uô":["ㅜ","ㅗ"],"uôi":["ㅜ","ㅗ","ㅣ"],ui:["ㅜ","ㅣ"],
   "ưa":["ㅡ","ㅓ"],"ươ":["ㅡ","ㅓ"],"ươi":["ㅡ","ㅓ","ㅣ"],"ưu":["ㅡ","ㅜ"],"ưi":["ㅡ","ㅣ"],oo:["ㅗ"],"ôô":["ㅗ"],
-  oa:["ㅗ","ㅏ"],"oă":["ㅗ","ㅏ"],oe:["ㅗ","ㅐ"],uy:["w","ㅣ"],"uê":["w","ㅔ"],"uâ":["ㅜ","ㅓ"],"uơ":["w","ㅓ"],oai:["ㅗ","ㅏ","ㅣ"],oay:["ㅗ","ㅏ","ㅣ"],
-  "uây":["w","ㅓ","ㅣ"],uya:["w","ㅣ","ㅓ"],"uyê":["ㅜ","ㅖ"],uyu:["w","ㅣ","ㅜ"],oao:["ㅗ","ㅏ","ㅗ"],oeo:["ㅗ","ㅐ","ㅗ"]};
+  oa:["ㅗ","ㅏ"],"oă":["ㅗ","ㅏ"],oe:["ㅗ","ㅐ"],uy:["ㅜ","ㅣ"],"uê":["ㅜ","ㅔ"],"uâ":["ㅜ","ㅓ"],"uơ":["ㅜ","ㅓ"],oai:["ㅗ","ㅏ","ㅣ"],oay:["ㅗ","ㅏ","ㅣ"],
+  "uây":["ㅜ","ㅓ","ㅣ"],uya:["ㅜ","ㅣ","ㅓ"],"uyê":["ㅜ","ㅖ"],uyu:["ㅜ","ㅣ","ㅜ"],oao:["ㅗ","ㅏ","ㅗ"],oeo:["ㅗ","ㅐ","ㅗ"]};
 const WJ = {"ㅏ":"ㅘ","ㅐ":"ㅙ","ㅓ":"ㅝ","ㅔ":"ㅞ","ㅣ":"ㅟ"};
 const YJ = {"ㅏ":"ㅑ","ㅐ":"ㅒ","ㅓ":"ㅕ","ㅔ":"ㅖ","ㅗ":"ㅛ","ㅜ":"ㅠ","ㅣ":"ㅣ"};
-const CJ = {c:"ㄱ",ch:"ㄱ",m:"ㅁ",n:"ㄴ",ng:"ㅇ",nh:"ㅇ",p:"ㅂ",t:"ㅌ","":""};
+const CJ = {c:"ㄱ",ch:"ㄱ",m:"ㅁ",n:"ㄴ",ng:"ㅇ",nh:"ㄴ",p:"ㅂ",t:"ㅌ","":""};
 const {tcoda} = require("../core/rdfix.js");   /* final t = ㅅ (textbook readings, RYU 2026-12-17) */
 const L = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ", M = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ", T = " ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ";
 const blk = (l, m, t) => String.fromCharCode(0xAC00 + (L.indexOf(l) * 21 + M.indexOf(m)) * 28 + (t ? T.indexOf(t) : 0));
@@ -54,9 +55,9 @@ function syl(w){
   if (!vs) return null;
   vs = vs.slice();
   if (vs[0] === "w"){ vs.shift(); glide = true; }
-  if (glide && on === "q" && (vs[0] === "ㅗ" || vs[0] === "ㅜ")){ vs.unshift("ㅜ"); glide = false; }   /* quốc 꾸옥 */
+  if (glide && on === "q" && ["ㅗ","ㅜ","ㅣ","ㅔ"].includes(vs[0])){ vs.unshift("ㅜ"); glide = false; }   /* quốc 꾸옥, quý 꾸이, quê 꾸에 */
   if (on === "q" && rest === "â"){ vs = ["ㅓ"]; glide = true; }                                   /* quân 꿘 */
-  /* ach anh → 아익 아잉 */
+  /* ach anh → 아익 아인 */
   if ((cd === "ch" || cd === "nh") && vs.length === 1 && vs[0] === "ㅏ") vs.push("ㅣ");
   const out = []; let first = ON[on];
   if (on === "ng" || on === "ngh"){ out.push("응"); first = "ㅇ"; }

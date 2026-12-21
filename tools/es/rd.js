@@ -14,7 +14,7 @@ const VW = {a: "ㅏ", e: "ㅔ", i: "ㅣ", o: "ㅗ", u: "ㅜ"};
 const YV = {a: "ㅑ", e: "ㅖ", i: "ㅣ", o: "ㅛ", u: "ㅠ"}, WV = {a: "ㅘ", e: "ㅞ", i: "ㅟ", o: "ㅝ", u: "ㅜ"};
 const ON = {b: "ㅂ", d: "ㄷ", f: "ㅍ", g: "ㄱ", h: "ㅎ", k: "ㄲ", l: "ㄹ", m: "ㅁ", n: "ㄴ", p: "ㅃ", r: "ㄹ", s: "ㅅ", t: "ㄸ", C: "ㅊ", Y: "ㅇ", N: "ㄴ", W: "ㅇ"};
 const CODA = {n: "ㄴ", l: "ㄹ", m: "ㅁ", d: "ㄷ", k: "ㄱ", g: "ㄱ", p: "ㅂ", b: "ㅂ", t: "ㅌ"};
-const EXC = {insu: "인수", av: "아베니다", ok: "오께", wifi: "와이파이", whatsapp: "왓츠앱", internet: "인떼르넷", email: "이메일", app: "앱", taxi: "딱시",
+const EXC = {insu: "인수", av: "아베니다", y: "이", ok: "오께", wifi: "와이파이", whatsapp: "왓츠앱", internet: "인떼르넷", email: "이메일", app: "앱", taxi: "딱시",
   guatemala: "과떼말라", nicaragua: "니까라과", managua: "마나과", méxico: "메히꼬", mexico: "메히꼬", mexicano: "메히까노", corea: "꼬레아", seúl: "서울", seul: "서울",
   xela: "셸라", quetzaltenango: "께살떼낭고", xocomil: "쇼꼬밀", tikal: "띠깔", atitlán: "아띠뜰란", atitlan: "아띠뜰란", chichicastenango: "치치까스떼낭고",
   "dólar": "돌라르", dólares: "돌라레스", usd: "달러", km: "낄로메뜨로", kg: "낄로", cm: "센띠메뜨로", dr: "독또르", dra: "독또라",
