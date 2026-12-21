@@ -1822,6 +1822,7 @@ addEventListener("hashchange",()=>{if(S.q.trim()&&Date.now()-(window.SR_TAP||0)<
 (function(){const PCF=matchMedia("(hover:hover) and (pointer:fine)"),H=document.documentElement,KEY="sw-dock";
   const SV={home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/>',back:'<path d="m14.5 5.5-7 6.5 7 6.5"/>',min:'<path d="m6 9.5 6 6 6-6"/>',
     rep:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+    keys:'<rect x="2.5" y="6" width="19" height="12.5" rx="2.4"/><path d="M6.2 10h.01M10.1 10h.01M13.9 10h.01M17.8 10h.01M8.4 14.6h7.2"/>',
     set:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'};
   const FI={play:'<path d="M7 4.5v15l13-7.5z"/>',pause:'<rect x="5.5" y="4.5" width="4.5" height="15" rx="1"/><rect x="14" y="4.5" width="4.5" height="15" rx="1"/>',stop:'<rect x="5.5" y="5.5" width="13" height="13" rx="1.5"/>'};
   const ic=k=>'<span class="ico" aria-hidden="true">'+(FI[k]?'<svg viewBox="0 0 24 24" fill="currentColor">'+FI[k]+'</svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+SV[k]+'</svg>')+'</span>';
@@ -1856,7 +1857,7 @@ addEventListener("hashchange",()=>{if(S.q.trim()&&Date.now()-(window.SR_TAP||0)<
   /* v1.107.0 (RYU 2026-12-08, phone 시안 A): on phones the bar is ⌂ · 🔍 · ⚙ (학습 설정 sheet) · ▶ 묶음 · ▶▶ 연속 · ⌄ — no 뒤로, no 반복·배속 chips
      (they are in the ⚙ sheet). .dkset and .dkpair show only up to 600px (index.html v1.107.0); PC and iPad keep the bar as it was. */
   const DBL='<span class="ico" aria-hidden="true"><svg viewBox="0 0 30 24"><path d="M2 4.5v15l13-7.5z" fill="currentColor" opacity=".42"/><path d="M11 4.5v15l13-7.5z" fill="currentColor" stroke="var(--dkpb,#fff)" stroke-width="1.8" stroke-linejoin="round"/></svg></span>';
-  dock.innerHTML='<div class="dkbar"><button type="button" class="dkhome" aria-label="처음 화면">'+ic("home")+'</button><button type="button" class="dkset" aria-label="학습 설정">'+ic("set")+'</button><button type="button" class="dkback" aria-label="뒤로">'+ic("back")+'</button><span class="dksep"></span>'+
+  dock.innerHTML='<div class="dkbar"><button type="button" class="dkhome" aria-label="처음 화면">'+ic("home")+'</button><button type="button" class="dkset" aria-label="학습 설정">'+ic("set")+'</button><button type="button" class="dkkey" aria-label="키보드 단축키" title="키보드 단축키 (H)">'+ic("keys")+'</button><button type="button" class="dkback" aria-label="뒤로">'+ic("back")+'</button><span class="dksep"></span>'+
     '<button type="button" class="dkrep" aria-label="반복 횟수">'+ic("rep")+'<span></span></button><button type="button" class="dkrate" aria-label="재생 속도"><span></span></button><span class="dkt"></span><span class="dksp"></span>'+
     '<span class="dkpair"><button type="button" class="dkgo1" aria-label="묶음 재생">'+ic("play")+'<span class="lb">묶음</span></button><button type="button" class="dkch" aria-label="연속 재생">'+DBL+'<span class="lb">연속</span></button></span>'+
     '<button type="button" class="dkgo" aria-label="묶음 재생">'+ic("play")+'<span class="bt">묶음 재생</span></button><button type="button" class="dkpa"></button><button type="button" class="dkst" aria-label="정지">'+ic("stop")+'</button>'+
@@ -1876,6 +1877,7 @@ addEventListener("hashchange",()=>{if(S.q.trim()&&Date.now()-(window.SR_TAP||0)<
   q(".dkgo").onclick=()=>{const b=playB();if(b)b.click()};
   q(".dkgo1").onclick=()=>{const b=playB();if(b)b.click()};q(".dkch").onclick=()=>{const b=document.querySelector('#bact [data-playbundle][data-chain]');if(b)b.click()};
   q(".dkset").onclick=()=>{window.SW_SETS&&window.SW_SETS.open()};
+  /* v1.225.0 (RYU 2026-12-22): ⌨ next to ⚙ on PC and pad = the H key's list */q(".dkkey").onclick=e=>{e.currentTarget.blur();document.dispatchEvent(new KeyboardEvent("keydown",{key:"h",bubbles:true}))};
   q(".dkpa").onclick=toggle;q(".dkst").onclick=()=>{stopPlay();upd()};q(".dkmin").onclick=()=>setMin(true);q(".dkmx").onclick=()=>setMin(false);
   q(".dkmp").onclick=()=>{if(P.active)toggle();else{const b=playB();if(b)b.click()}};
   function upd(){
@@ -3466,6 +3468,9 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
     <div class="gpmn">${ps.map(x=>`<button type="button" class="gpmb" data-gpjump="${x.p.id}"><span class="no">${no(x.p)}</span><b>${esc(x.p.ko||x.p.name)}</b>${bar(x.n,x.t)}<small>${pct(x.n,x.t)}%</small></button>`).join("")}</div>
     ${B[cur]?`<button type="button" class="gbtn gpgo" data-sgo="${cur}">이어서 공부하기 · ${esc(bname(cur))} →</button>`:""}</div>`;
   return head+ps.map(x=>`<div class="gcard gpm" id="gpm-${x.p.id}"><div class="ghd"><div class="tt row"><b class="gct">${no(x.p)} ${esc(x.p.ko||x.p.name)}</b><span class="mgk">${x.n} / ${x.t}묶음</span></div><span class="side">${pct(x.n,x.t)}%</span></div><div class="gbody">${x.ss.map(subRow).join("")}</div></div>`).join("")}
+ /* v1.225.0 (RYU 2026-12-22 "이 화면의 위치도 그쪽으로 옮겨줘"): 수강 현황 opened by a tap (the 학습안내 tab or its 04 chip) scrolls to the square of the current bundle, about 2/5 down the screen, and the square blinks twice */
+ function toCur(){if(GSUB!==3)return;requestAnimationFrame(()=>{const c=document.querySelector("#guide .gpq.cur");if(!GO||!c)return;const r=c.getBoundingClientRect(),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  scrollTo({top:Math.max(0,r.top+r.height/2+scrollY-innerHeight*.4),behavior:still?"auto":"smooth"});c.classList.add("here")})}
  function view(){const v=$("#view");if(!v)return;const o=O();let h;
   if(GSUB===1)h=courses();else if(GSUB===2)h=howto();else if(GSUB===3)h=status();
   else if(WZ)h=wizard();
@@ -3488,7 +3493,7 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  function open(push,sub){if(P.active)stopPlay();if(H.classList.contains("xlon")&&window.SW_LEAVE)window.SW_LEAVE();S.q="";const q=$("#q");if(q)q.value="";
   GO=true;if(sub!=null){GSUB=sub;store.set(LK+"gsub",GSUB)}POP="";try{clearTimeout(snapT)}catch(e){}H.classList.add("gdon");render();
   if(push)try{history.pushState(null,"","#"+LANG.code+"/guide")}catch(e){}
-  const mb=$("#app .menubox");if(mb&&push){const y=mb.getBoundingClientRect().top+scrollY-8;if(scrollY>y+40)scrollTo({top:Math.max(0,y)})}}
+  const mb=$("#app .menubox");if(mb&&push){const y=mb.getBoundingClientRect().top+scrollY-8;if(scrollY>y+40)scrollTo({top:Math.max(0,y)})}if(push)toCur()}
  function close(){if(!GO)return;GO=false;WZ=0;POP="";H.classList.remove("gdon");try{history.replaceState(null,"","#"+LANG.code+"/"+curBun())}catch(e){}}
  function start(id){const o=O();if(!GD)saveGD(o,false);close();goto(id);const m=MODE[o.how];if(m&&m!=="dlg"&&!(B[id]&&(B[id].rv||B[id].info))){S.mode=m;S.quiz=null;save();render()}}
  function setTo(o,cust){saveGD(o,cust);OPEN=new Set(innerWidth>760?[0]:[]);render()}
@@ -3497,7 +3502,7 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
   e.preventDefault();e.stopPropagation();const d=t.dataset;
   /* v1.223.1 (RYU 2026-12-21 "학습안내 메뉴를 선택하면 … 기존에 선택했던 소분류로"): the tab opens the sub last chosen (kept per language, LK+"gsub"); on the page itself it does nothing */
   if(d.gd){if(GO&&!WZ)return;WZ=0;open(!GO);try{drawMine()}catch(e){}return}
-  if(d.gsub!=null){GSUB=+d.gsub;store.set(LK+"gsub",GSUB);WZ=0;POP="";render();return}
+  if(d.gsub!=null){GSUB=+d.gsub;store.set(LK+"gsub",GSUB);WZ=0;POP="";render();toCur();return}
   if(d.gck){const b=d.gck;if(ck(b)===2){if(isSeen(b))GCK[b]="x";else delete GCK[b]}else GCK[b]=MINE.day(new Date());store.set(LK+"guideck",GCK);{const t=store.get(LK+"guidet",{});t[b]=Date.now();store.set(LK+"guidet",t)}if(!GD)saveGD(O(),false);view();try{drawMine()}catch(e){}try{SIDEP.redraw()}catch(e){}return}
   if(d.gdol){TDO=!TDO;view();return}
   if(d.gpjump){const c=document.getElementById("gpm-"+d.gpjump);if(c){const st=$("#stick"),hh=st&&st.offsetHeight||0;scrollTo({top:Math.max(0,c.getBoundingClientRect().top+scrollY-hh-12),behavior:"smooth"})}return}
