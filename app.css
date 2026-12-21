@@ -4027,3 +4027,7 @@ html body #app .rvw .rr.open{background:none}
 /* v1.220.0 (RYU 2026-12-21 "형태소가 있는 경우 형태소를 1순위로 제시한 후에 관련어"): first line of 관련 낱말 = the word's 형태소 (COMP parts), + in the language colour */
 html body #app .rvw .rr>.rl .ri.rcp .pl{font-style:normal;font-weight:700;color:var(--lc);margin:0 5px 0 6px}
 @media (max-width:600px){html body #app .rvw .rr.open>.rl .ri.rcp{flex-basis:100%}}
+/* v1.220.1 (RYU 2026-12-21 "폰에서 검색을 눌렀을 때 반전 아이콘 색상"): open 🔍 찾기·번역 = selected → whole round button in the selected-tab colour (dark too), the icon itself no own square */
+html.sqon body:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15) #dock .dkbar>button.dksrch{background:var(--selg,var(--accent))!important;border-color:transparent!important;color:#fff!important;box-shadow:none}
+html.sqon body:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15) #dock .dkbar>button.dksrch .ico{background:transparent!important;border-color:transparent!important;color:inherit!important}
+html.sqon[data-theme="dark"] body:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15) #dock .dkbar>button.dksrch{color:var(--J-sheet,#1A1B1D)!important}
