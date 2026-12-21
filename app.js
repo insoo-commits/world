@@ -976,8 +976,20 @@ function rvRows(sid){if(RVC[sid])return RVC[sid];const s=SUBS[sid],seen=new Set(
      (v1.198.0 had sorted each level by difficulty first.) */
   const at=new Map(rows.map(r=>[r.lo,r])),ln=new Map(rows.map(r=>[r,new Set()])),lk=(x,y)=>{if(x&&y&&x!==y){ln.get(x).add(y);ln.get(y).add(x)}};
   rows.forEach(r=>{for(const e of r.rl||[])lk(r,at.get(e[1]));const m=rvK(r.ko);for(const o of rows){if(o===r)continue;if((r.lo.length>1&&o.lo.length>r.lo.length&&o.lo.includes(r.lo))||(m&&rvK(o.ko)===m))lk(r,o)}});
-  const out=[],done=new Set(),put=(r,d)=>{if(done.has(r))return;done.add(r);out.push(r);if(d<2)[...ln.get(r)].filter(o=>!done.has(o)).sort((x,y)=>x.ord-y.ord).forEach(o=>put(o,d+1))};
-  rows.slice().sort((x,y)=>x.ord-y.ord).forEach(r=>put(r,0));out.forEach(r=>r.grp=ln.get(r).size>0);return RVC[sid]=out}
+  /* v1.220.0 (RYU 2026-12-21 "전체 낱말 나열 순위도 해당 낱말 그룹이나 비교되는 낱말끼리 중에서 기본이 되고 쉬운 낱말부터"): each linked cluster keeps its place
+     (where its first word comes in bundle order), but inside the cluster the easiest word comes first (lowest difficulty score sc), and a word a compound is built from
+     always comes before that compound (ນ້ຳ before ນ້ຳດື່ມ). Also: 관련 낱말 of each row = 형태소 (COMP parts) first, then related words easiest first (rvEase). */
+  const out=[],done=new Set();let cl=[];const put=(r,d)=>{if(done.has(r))return;done.add(r);cl.push(r);if(d<2)[...ln.get(r)].filter(o=>!done.has(o)).sort((x,y)=>x.ord-y.ord).forEach(o=>put(o,d+1))};
+  /* a word's parts = shorter words of the list inside it that are its 형태소 (COMP), its start, or share a Hangul letter in meaning (ສາມ in ສາມສິບ, ລະດູ in ລະດູຝົນ; not ທີ in ນາທີ) */
+  const cps=new Map(rows.map(r=>[r,new Set(rvComp(r.lo).map(x=>x[0]))])),pts=new Map(rows.map(r=>[r,[]])),cmp=new Map(rows.map(r=>[r,[]]));
+  rows.forEach(r=>rows.forEach(o=>{if(o!==r&&o.lo.length>1&&r.lo.length>o.lo.length&&r.lo.includes(o.lo)&&(cps.get(r).has(o.lo)||r.lo.startsWith(o.lo)||rvLink(r.ko,o.ko))){pts.get(r).push(o);cmp.get(o).push(r)}}));
+  const bySc=(x,y)=>x.sc-y.sc||x.ord-y.ord,em=new Set(),emit=(r,inC)=>{if(em.has(r))return;em.add(r);pts.get(r).slice().sort(bySc).forEach(o=>emit(o,inC));out.push(r);cmp.get(r).filter(o=>inC.has(o)).sort(bySc).forEach(o=>emit(o,inC))};
+  rows.slice().sort((x,y)=>x.ord-y.ord).forEach(r=>{if(done.has(r))return;cl=[];put(r,0);const inC=new Set(cl);cl.slice().sort(bySc).forEach(o=>emit(o,inC))});
+  out.forEach(r=>{r.grp=ln.get(r).size>0;r.cp=rvComp(r.lo);if(r.rl&&r.rl.length){const ps=new Set(r.cp.map(x=>x[0]));r.rl=r.rl.filter(e=>!ps.has(e[1])).map((e,i)=>[e,rvEase(e[1]),i]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).map(x=>x[0])}});return RVC[sid]=out}
+/* 형태소 parts from COMP ("A(뜻)+B(뜻)") → [[A,뜻],[B,뜻]]; [] when the word has none */
+function rvComp(lo){if(typeof COMP!=="object"||!COMP||!COMP[lo])return [];const ps=String(COMP[lo]).split("+").map(x=>x.trim().match(/^(.+?)\((.*)\)$/));return ps.some(m=>!m)?[]:ps.map(m=>[m[1],m[2]])}
+/* how basic/easy a related word is: how many example sentences of the pack hold it, short words a little ahead (higher = easier) */
+const RVFQ=new Map();function rvEase(l){if(!l)return 0;if(RVFQ.has(l))return RVFQ.get(l);let f=0;for(const t of RVS||[])if(t.includes(l))f++;const v=Math.log(1+f)-.15*l.length;RVFQ.set(l,v);return v}
 /* v1.215.0 (RYU 2026-12-18 "핵심 문장에 대한 설명들을 종이 테이프 하나 더"): the key sentence's word notes — exactly the ※ notes the same sentence shows in its lesson
    (notesOf + nmeanS with the sentence's Korean) — in a second paper-tape box under 관련 낱말. Cached on the row. */
 function rvNotes(r){if(r.ns)return r.ns;return r.ns=r.s?notesOf(r.s,r.lo).map(t=>[t,nrd(t),nmeanS(t,r.s,r.sk)]):[]}
@@ -996,13 +1008,13 @@ function renderReview(ib){const sid=ib.rv,rows=rvRows(sid),c=$("#controls"),lv=(
   const hl=(t,w)=>esc(t).split(esc(w)).join("<mark>"+esc(w)+"</mark>"),ll=`lang="${LANG.code}"`;
   const row=(r,i)=>`<div class="rr${st(r)?" known":""} open" data-rvw="${esc(r.lo)}"><span class="no">${i+1}</span>
 <span class="wd"><button type="button" class="w" ${ll} data-say="${esc(r.lo)}" data-rd="${esc(r.rd)}" aria-label="${esc(r.lo)} 듣기">${esc(r.lo)}</button><span class="rd">${fmk(r.lo,r.rd)}</span><span class="mm">${esc(r.ko)}</span></span>
-<span class="m">${esc(r.ko)}</span><span class="rl">${r.rl.map(x=>`<span class="ri"><s${x[0]==="↔"?' class="ar"':""}>${esc(x[0])}</s><span class="l" ${ll}>${esc(x[1])}</span><span class="k">${esc(x[2])}</span></span>`).join("")}</span>
+<span class="m">${esc(r.ko)}</span><span class="rl">${r.cp.length?`<span class="ri rcp"><s>=</s>${r.cp.map(x=>`<span class="l" ${ll}>${esc(x[0])}</span><span class="k">${esc(x[1])}</span>`).join('<i class="pl">+</i>')}</span>`:""}${r.rl.map(x=>`<span class="ri"><s${x[0]==="↔"?' class="ar"':""}>${esc(x[0])}</s><span class="l" ${ll}>${esc(x[1])}</span><span class="k">${esc(x[2])}</span></span>`).join("")}</span>
 ${(ns=>ns.length?`<span class="rl rn" aria-label="문장 속 낱말">${ns.map(x=>`<span class="ri"><s class="nb"></s><span class="l" ${ll}>${esc(x[0])}</span>${x[1]?`<span class="k nr">${fmk(x[0],x[1])}</span>`:""}<span class="k">${esc(x[2])}</span></span>`).join("")}</span>`:"")(rvNotes(r))}
 <span class="s rvs" id="rvs-${rows.indexOf(r)}"><button type="button" class="speak rvsp" data-say="${esc(r.s)}" data-rd="${esc(r.srd||"")}" aria-label="문장 듣기">${SP}</button><span class="sx"><span class="sl" ${ll}>${hl(r.s,r.lo)}</span>${r.srd?`<span class="srd">${fmk(r.s,r.srd)/* v1.207.1 RYU 2026-12-17: 종합정리 key-sentence 독음 gets the f mark too */}</span>`:""}<span class="sk">${esc(r.sk)}</span></span></span>
 <span class="cv" aria-hidden="true">▾</span><span class="sr">${(on=>`<button type="button" class="star rvstar${on?" on":""}" data-star="${esc(r.bids.map(b=>kk(b,r.lo)).join("\n"))}" aria-pressed="${on}" aria-label="별표">${on?"★":"☆"}</button>`)(st(r))}</span></div>`;
   $("#view").innerHTML=`<section class="rvw${RVF.all?" rvall":""}${RVF.tape?"":" notape"}"><div class="rvhead"><div class="rr rh"><span class="no">번호</span><span>낱말</span><span class="hm">뜻</span><span>관련 낱말</span><span>핵심 문장</span><span class="sr">아는 낱말</span><span class="phh">낱말 · 뜻</span></div></div>
 <div class="rvbody">${list.map(row).join("")||`<p class="rvnone">${RVST.hide?"이 난이도의 낱말은 모두 ★ 아는 낱말이에요.":"낱말이 없어요."}</p>`}
-<div class="rvleg"><span><s>↔</s>반대말</span><span><s>≈</s>비슷한 말</span><span><s>+</s>짝말·함께 쓰는 말</span><span><s>≠</s>헷갈리는 말</span><span><s class="nb"></s>핵심 문장 속 낱말 (본 묶음 설명과 같아요)</span><span>관련 낱말은 중요한 것부터</span><span>★ = 알게 된 낱말 (단어카드 별표와 같아요)</span></div></div></section>`+nextRow(curBun());
+<div class="rvleg"><span><s>=</s>형태소(낱말 짜임)</span><span><s>↔</s>반대말</span><span><s>≈</s>비슷한 말</span><span><s>+</s>짝말·함께 쓰는 말</span><span><s>≠</s>헷갈리는 말</span><span><s class="nb"></s>핵심 문장 속 낱말 (본 묶음 설명과 같아요)</span><span>형태소 먼저, 관련 낱말은 쉬운 것부터</span><span>★ = 알게 된 낱말 (단어카드 별표와 같아요)</span></div></div></section>`+nextRow(curBun());
 }
 function render(){
   document.documentElement.classList.remove("sron");renderTop();if(APK)try{APK.warm(curBun())}catch(e){}showSel($("#groups"),'[aria-pressed="true"]');showSel($("#subs"),'[aria-selected="true"]');
