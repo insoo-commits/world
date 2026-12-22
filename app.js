@@ -352,12 +352,15 @@ const NMAX=(()=>{let m=0;for(const k in NDICT)if(k.length>m)m=k.length;for(const
 function noteFill(lo,w){const hw=(w||"").replace(/[…?!.,¿¡]/g," ").replace(/\s+/g," ").trim();if(!hw)return [];const key=t=>NDICT[t]!==undefined?t:NDICT[t.toLowerCase()]!==undefined?t.toLowerCase():null;const out=[];
   if(hw.includes(" ")||!/[\u0E00-\u0EFF\u1780-\u17FF]/.test(hw)){for(const p of hw.split(" ")){const k=key(p);if(k&&k.length>=2&&!out.includes(k))out.push(k)}}
   else{const n=hw.length;for(let i=0;i<n;){let hit=null;for(let L=Math.min(n-i,NMAX||12);L>=2;L--){const t=hw.slice(i,i+L);if(t!==hw&&NDICT[t]!==undefined&&!NSTOP.has(t)){hit=t;break}}if(hit){if(!out.includes(hit))out.push(hit);i+=hit.length}else i++}}
-  if(!out.length){const k=key(hw);if(k)out.push(k)}
+  /* v1.232.0 RYU 2026-12-22: pattern lessons. When none of the headword's words is in THIS sentence (They are at school. → We are at the hotel.), explain the sentence's own words; the headword's words come back only if nothing else is found. Only for headwords of several words */
+  let hwOnly=null;if(out.length&&hw.includes(" ")){const sl=String(lo||"").toLowerCase();/* the first 3 letters are enough: words change their endings */if(!out.some(k=>sl.includes(k.toLowerCase().slice(0,3)))){hwOnly=out.slice();out.length=0}}
+  if(!out.length&&!hwOnly){const k=key(hw);if(k)out.push(k)}
   /* letter lessons (ກ → ໄກ່) and phrase headwords: the sentence itself, else its own words */
   if(!out.length){const s=String(lo||"").replace(/[…?!.,¿¡。:;"“”'‘’()|।]/g," ").replace(/\s+/g," ").trim();const k=s&&key(s);if(k)out.push(k);else for(const p of s.split(" ")){const q=key(p);if(q&&q.length>=2&&!out.includes(q))out.push(q)}}
   /* words the dictionary does not have, kept for this only (lang.js NEXTRA {word:[meaning, reading]}): pattern lessons such as আমি বাংলা শিখি। */
   if(!out.length&&typeof NEXTRA==="object"){const s=" "+String(lo||"").replace(/[…?!.,¿¡:;"“”()|।]/g," ").replace(/\s+/g," ").trim()+" ",sl=s.toLowerCase(),hits=[];for(const k in NEXTRA){const i=sl.indexOf(" "+k.toLowerCase()+" ");if(i>=0)hits.push([i,k])}
     hits.sort((x,y)=>x[0]-y[0]);for(const [i,k] of hits){if(out.length>=3)break;const t=s.slice(i+1,i+1+k.length);if(out.includes(t))continue;NSELF.set(t,[NEXTRA[k][1]||"",NEXTRA[k][0]]);out.push(t)}}
+  if(!out.length&&hwOnly)out.push(...hwOnly);
   /* last: the headword itself with its own reading and meaning (letter lessons: ກ → ໄກ່ shows ກ) */
   if(!out.length){if(!HWM){HWM=new Map();for(const id in B)for(const x of B[id].w)if(!HWM.has(x[0]))HWM.set(x[0],[x[2],x[3]])}const m=HWM.get(w)||HWM.get(hw);if(m&&m[1]){const t=(w||"").trim();NSELF.set(t,m);out.push(t)}}
   return out.slice(0,4)}
