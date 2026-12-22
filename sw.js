@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.233.2";
+const SHELL="speakworld-shell-v1.233.3";
+/* v1.233.3 (RYU 2026-12-22): the recorder cuts the click and the soft noise before the first word (what has no vowel before the first vowel). */
 /* v1.233.2 (RYU 2026-12-22 "찌야를 찌 라고 발음"): Lao ເຈ້ຍ + next syllable lost its 야 (찐니); 54 clips (48 female, 6 male; also ເຕ້ຍ, ເບ້ຍ) re-voiced from ຈ້ຽາ, same tone, pauses kept; phrase-final ones were already 찌야 and stay; say() in tools/lo/add/build.js; clip versions +1. */
 /* v1.233.1 (RYU 2026-12-22 "응아오가 아니라 행아오 로 잘 못 발음"): Lao ເຫງົາ was split ເຫ + ງົາ by Edge TTS (행아오); its 7 clips (5 female, 2 male) re-voiced from ຫງົາ (same tone), pauses kept; SAY in tools/lo/add/build.js; clip versions +1. */
 /* v1.233.0 (RYU 2026-12-22): the sentence recorder also checks the words (browser speech recognition in the language being learned; words 60 % + sound 40 %), and its box stays above the play bar. */
