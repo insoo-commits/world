@@ -12,7 +12,7 @@ import edge_tts, edge_tts.communicate as ec
 CA = "/root/.ccr/ca-bundle.crt"
 if os.path.exists(CA): ec._SSL_CTX = ssl.create_default_context(cafile=CA)
 PAUSE, SR, H, QUIET = 0.35, 24000, 240, -40  # seconds, Hz, samples per 10 ms frame, dB
-clean = lambda s: re.sub(r"[\s,.!?…:–-]", "", s)
+clean = lambda s: re.sub(r"[\s,.!?…:‘’–-]", "", s)
 
 def cuts(x, words, gap):
     """[(start, end)] frames of the silence at each ', ' of gap."""
