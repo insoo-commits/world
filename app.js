@@ -2851,6 +2851,10 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  const goalOf=ts=>ts<1800?1800:ts<3600?3600:(Math.floor(ts/3600)+1)*3600,goalsDone=ts=>{const o=[];if(ts>=1800)o.push(1800);for(let h=3600;h<=ts;h+=3600)o.push(h);return o},gName=g=>g<3600?(g/60)+"분":(g/3600)+"시간";const gChips=ts=>{const d=goalsDone(ts).slice(-1);return d.map(x=>`<i>${gName(x)} ✓</i>`).join("")+`<i class="nx">${gName(goalOf(ts))}</i>`};
  const AN={고래:"🐳",토끼:"🐰",사슴:"🦌",여우:"🦊",참새:"🐦",수달:"🦦",펭귄:"🐧",판다:"🐼",거북:"🐢",오리:"🦆",나비:"🦋",하마:"🦛",기린:"🦒",사자:"🦁",곰:"🐻",다람쥐:"🐿️",돌고래:"🐬",부엉이:"🦉",코끼리:"🐘",고양이:"🐱",강아지:"🐶",햄스터:"🐹",앵무새:"🦜",두루미:"🕊️",반딧불:"✨",개구리:"🐸",문어:"🐙",해마:"🐠",너구리:"🦝",오소리:"🦡",고슴도치:"🦔",알파카:"🦙"};
  const anm=n=>String(n||"").split(" ")[0],av=(nm,me,c)=>me?`<span class="sk-av me ${c||""}">나</span>`:`<span class="sk-av ${c||""}" title="${esc(nm)}">${AN[anm(nm)]||esc(anm(nm).slice(0,1))}</span>`;
+ /* v1.229.4 (RYU 2026-12-22 "같은 이름이 오면 A,B로 임시로"): two different learners with the same animal get A, B … on the screen only.
+    Letters come from all three lists (오늘 · 최근 7일 · 전체) in the order of the hidden number, so one learner keeps one letter on every button. */
+ function abOf(nm){const a=anm(nm),s=new Set();["d","w","a"].forEach(m=>{const o=RK&&RK[m];if(o)[...(o.top||[]),...(o.rows||[])].forEach(r=>{if(!r[3]&&anm(r[1])===a)s.add(r[1])})});
+  return s.size>1?a+" "+String.fromCharCode(65+[...s].sort().indexOf(nm)):a}
  const SKI={book:'<path d="M3 5.5h6a2.5 2.5 0 0 1 2.5 2.5v11a2 2 0 0 0-2-2H3z"/><path d="M21 5.5h-6a2.5 2.5 0 0 0-2.5 2.5v11a2 2 0 0 1 2-2H21z"/>',quiz:'<circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.7 2.7L16.2 9.5"/>',
   flame:'<path d="M12 3c.6 3.6 5.5 5.6 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.6 1.4-4 2.3-5.4.7 1.3 1.3 2.2 2.4 2.7.3-2.6.2-5.3.8-7.8z"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'};
  const ski=(k,c)=>`<svg class="sk-ic ${c||""}" viewBox="0 0 24 24" aria-hidden="true">${SKI[k]}</svg>`;
@@ -2871,7 +2875,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
    const head=x.me?`<div class="rkh"><span class="big">${x.me}<em>위</em></span><span class="of">${of}</span></div>`:`<div class="rkh"><span class="of">아직 순위에 없어요 · 묶음 하나를 1분 넘게 공부하면 들어가요</span></div>`;
    /* v1.166.0: podium 2·1·3 (Code.gs top; before its redeploy only the neighbour rows) + my place on a track between the one below and the one above */
    const tp=((RK[md]&&RK[md].top)||[]).map(r=>({no:r[0],nm:r[3]?"나":r[1],t:r[3]?Math.max(mySec()[md],r[2]):r[2],me:!!r[3]})),src=tp.length?tp:x.rows.filter(r=>r.no<=3),by=n=>src.find(r=>r.no===n);
-   const pod=src.length?`<div class="sk-pod">${[2,1,3].map(n=>{const r=by(n);return r?`<div class="pd p${n}${r.me?" me":""}">${av(r.nm,r.me,"m"+n)}<span class="pn">${r.me?"나":esc(anm(r.nm))}</span><span class="pt">${fmS(r.t)}</span><div class="pl"><b>${n}</b></div></div>`:`<div class="pd p${n} empty"><div class="pl"><b>${n}</b></div></div>`}).join("")}</div>`:"";
+   const pod=src.length?`<div class="sk-pod">${[2,1,3].map(n=>{const r=by(n);return r?`<div class="pd p${n}${r.me?" me":""}">${av(r.nm,r.me,"m"+n)}<span class="pn">${r.me?"나":esc(abOf(r.nm))}</span><span class="pt">${fmS(r.t)}</span><div class="pl"><b>${n}</b></div></div>`:`<div class="pd p${n} empty"><div class="pl"><b>${n}</b></div></div>`}).join("")}</div>`:"";
    const mi=x.rows.findIndex(r=>r.me),me=x.rows[mi],up=mi>0?x.rows[mi-1]:null,dn=me?x.rows[mi+1]:null;
    let trk="";if(me){const lo=dn?dn.t:0,hi=up?up.t:me.t,mp=hi>lo?Math.max(0,Math.min(100,(me.t-lo)/(hi-lo)*100)):100;
     trk=`<div class="sk-trk"><div class="ln"><i style="width:${mp.toFixed(1)}%"></i></div>${dn?`<span class="pt" style="left:0">${av(dn.nm,0,"s")}<small>${dn.no}위</small></span>`:""}<span class="pt me" style="left:${mp.toFixed(1)}%">${av("",1,"s")}</span>${up?`<span class="pt" style="left:100%">${av(up.nm,0,"s")}<small>${up.no}위</small></span>`:""}</div>`+
