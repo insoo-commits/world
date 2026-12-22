@@ -1,7 +1,8 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
 const SHELL="speakworld-shell-v1.229.4";
 /* v1.229.4 (RYU 2026-12-22 "낭 ... 한글자는 나잉"): the one-word clips ນັ່ງ 낭 and ດັ່ງ 당 had an i glide (나잉); now flat like in the sentences. */
-/* v1.229.3 (RYU 2026-12-22 "7-04-3 에서 모두 락으로 들림"): ເຫຼັກ 렉 was voiced as ຫຼັກ 락 in every clip, also ເຫຼັນ and ເຫຼັ້ມ: 34 Lao clips remade with the short e, same tone (tools/lo/add/lek.py). */
+/* v1.229.4 (RYU 2026-12-22 "7-04-3 에서 모두 락으로 들림"): ເຫຼັກ 렉 was voiced as ຫຼັກ 락 in every clip, also ເຫຼັນ and ເຫຼັ້ມ: 34 Lao clips remade with the short e, same tone (tools/lo/add/lek.py). */
+/* v1.229.3 (RYU 2026-12-22): 나의 순위 — two learners with the same animal name show as 돌고래 A / 돌고래 B (screen only, same letter on 오늘·최근 7일·전체). */
 /* v1.229.2 (RYU 2026-12-22): recording starts .2 s after the microphone opens and longer click / opening noise before the voice is cut, so my voice lines up with the model. */
 /* v1.229.1 (RYU 2026-12-22 "띄어쓰기가 있는 경우 살짝 쉬기로 하지 않았니?"): the 0.35 s pause at a written space is back in 420 Lao clips that lost it when ຊື້ / ໄປງານ / ໄປ were re-voiced from plain text (v1.210.1-3), and moved to the space in 122 clips where v1.209.3 had put it inside a phrase; tools/lo/add/pause.py + gap() in build.js; clip versions +1. */
 /* v1.229.0 (RYU 2026-12-22 "녹음 버튼을 누르면 원어 문장이 안 보여"): 🎙 keeps the sentence where it was (the box closed under an earlier sentence pulled the page up); scrolls only to show the box, never past the pinned menu bar. */
