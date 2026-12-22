@@ -2851,7 +2851,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
  const goalOf=ts=>ts<1800?1800:ts<3600?3600:(Math.floor(ts/3600)+1)*3600,goalsDone=ts=>{const o=[];if(ts>=1800)o.push(1800);for(let h=3600;h<=ts;h+=3600)o.push(h);return o},gName=g=>g<3600?(g/60)+"분":(g/3600)+"시간";const gChips=ts=>{const d=goalsDone(ts).slice(-1);return d.map(x=>`<i>${gName(x)} ✓</i>`).join("")+`<i class="nx">${gName(goalOf(ts))}</i>`};
  const AN={고래:"🐳",토끼:"🐰",사슴:"🦌",여우:"🦊",참새:"🐦",수달:"🦦",펭귄:"🐧",판다:"🐼",거북:"🐢",오리:"🦆",나비:"🦋",하마:"🦛",기린:"🦒",사자:"🦁",곰:"🐻",다람쥐:"🐿️",돌고래:"🐬",부엉이:"🦉",코끼리:"🐘",고양이:"🐱",강아지:"🐶",햄스터:"🐹",앵무새:"🦜",두루미:"🕊️",반딧불:"✨",개구리:"🐸",문어:"🐙",해마:"🐠",너구리:"🦝",오소리:"🦡",고슴도치:"🦔",알파카:"🦙"};
  const anm=n=>String(n||"").split(" ")[0],av=(nm,me,c)=>me?`<span class="sk-av me ${c||""}">나</span>`:`<span class="sk-av ${c||""}" title="${esc(nm)}">${AN[anm(nm)]||esc(anm(nm).slice(0,1))}</span>`;
- /* v1.229.4 (RYU 2026-12-22 "같은 이름이 오면 A,B로 임시로"): two different learners with the same animal get A, B … on the screen only.
+ /* v1.229.3 (RYU 2026-12-22 "같은 이름이 오면 A,B로 임시로"): two different learners with the same animal get A, B … on the screen only.
     Letters come from all three lists (오늘 · 최근 7일 · 전체) in the order of the hidden number, so one learner keeps one letter on every button. */
  function abOf(nm){const a=anm(nm),s=new Set();["d","w","a"].forEach(m=>{const o=RK&&RK[m];if(o)[...(o.top||[]),...(o.rows||[])].forEach(r=>{if(!r[3]&&anm(r[1])===a)s.add(r[1])})});
   return s.size>1?a+" "+String.fromCharCode(65+[...s].sort().indexOf(nm)):a}
