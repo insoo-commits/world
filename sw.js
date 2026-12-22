@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.229.4";
+const SHELL="speakworld-shell-v1.230.0";
+/* v1.230.0 (RYU 2026-12-22 "전체 문장의 뜻과 다른 단어 해설을 찾아서 수정"): Lao word notes checked again against every sentence; about 900 now give the meaning used there (7-04-04 ສາຍ 상영하다, ເລື່ອງ 편). */
 /* v1.229.4 (RYU 2026-12-22 "낭 ... 한글자는 나잉"): the one-word clips ນັ່ງ 낭 and ດັ່ງ 당 had an i glide (나잉); now flat like in the sentences. */
 /* v1.229.4 (RYU 2026-12-22 "7-04-3 에서 모두 락으로 들림"): ເຫຼັກ 렉 was voiced as ຫຼັກ 락 in every clip, also ເຫຼັນ and ເຫຼັ້ມ: 34 Lao clips remade with the short e, same tone (tools/lo/add/lek.py). */
 /* v1.229.3 (RYU 2026-12-22): 나의 순위 — two learners with the same animal name show as 돌고래 A / 돌고래 B (screen only, same letter on 오늘·최근 7일·전체). */
