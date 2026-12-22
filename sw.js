@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.229.0";
+const SHELL="speakworld-shell-v1.229.1";
+/* v1.229.1 (RYU 2026-12-22 "띄어쓰기가 있는 경우 살짝 쉬기로 하지 않았니?"): the 0.35 s pause at a written space is back in 420 Lao clips that lost it when ຊື້ / ໄປງານ / ໄປ were re-voiced from plain text (v1.210.1-3), and moved to the space in 122 clips where v1.209.3 had put it inside a phrase; tools/lo/add/pause.py + gap() in build.js; clip versions +1. */
 /* v1.229.0 (RYU 2026-12-22 "녹음 버튼을 누르면 원어 문장이 안 보여"): 🎙 keeps the sentence where it was (the box closed under an earlier sentence pulled the page up); scrolls only to show the box, never past the pinned menu bar. */
 /* v1.228.0 (RYU 2026-12-22 "언어마다 한글 표기 원칙을 참고해서 명확한 부분은 수정"): vi follows the 국립국어원 Vietnamese rules for nh/uy: anh 아인, inh 인 (Hồ Chí Minh 호찌민), ênh 엔, uy 우이 (Huy 후이, thủy 투이), quý 꾸이, quê 꾸에; es conjunction y = 이 (was 으); mn арван 아르반, сая 사야, мянга 먕가, тавь 타브; vi còn 꼰, sữa 쓰어; id -t = ㅅ, WC 웨세; zh 学校 Xuéxiào 쉬에샤오. */
 /* v1.211.3 (RYU 2026-12-18 "쏨짜이 에서 음성이 끊어짐", "매우가 매 로 들림"): 8-07-05 ຂ່າວດີ! ຮ້ານໂທລະສັບ ສົມໃຈ ຫຼຸດລາຄາ. (8eq08): the v1.119.0 0.35 s space pause had landed inside ສົມ|ໃຈ (Edge word timing wrong there); re-voiced with the pauses at the real gaps after ສັບ and after ໃຈ. ເຮືອນຂ້ອຍລ້ຽງແມວສາມໂຕແລະໝາໂຕໜຶ່ງ (nkv9dz): female voice said ແມວ as 매; male voice (Chanthavong) chosen by RYU by ear (sample H). Clip versions +1. */
