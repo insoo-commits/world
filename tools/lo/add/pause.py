@@ -67,6 +67,8 @@ async def one(j, out, sem, bad):
 async def main(plan, out):
     os.makedirs(out, exist_ok=True); sem = asyncio.Semaphore(10); bad = []
     jobs = json.load(open(plan))["tts"]
+    lek = [j["file"] for j in jobs if "ເຫຼັ" in j["text"]]  # the voice says 락 for ເຫຼັກ
+    if lek: print("SKIPPED, voice these with lek.py:", *lek); jobs = [j for j in jobs if j["file"] not in lek]
     await asyncio.gather(*(one(j, out, sem, bad) for j in jobs)); print("made", len(jobs) - len(bad), "failed", len(bad))
 
 if __name__ == "__main__": asyncio.run(main(sys.argv[1], sys.argv[2]))
