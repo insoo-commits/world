@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.232.0";
+const SHELL="speakworld-shell-v1.233.0";
+/* v1.233.0 (RYU 2026-12-22): the sentence recorder also checks the words (browser speech recognition in the language being learned; words 60 % + sound 40 %), and its box stays above the play bar. */
 /* v1.232.0 (RYU 2026-12-22, same request): English and Chinese word notes checked the same way (en about 800 notes, zh about 260); English now has NSENSE rules; pattern lessons explain the sentence's own words when the headword's words are not in it. */
 /* v1.231.0 (RYU 2026-12-22 "다른 언어도 같은 방식으로 점검해서 수정"): word notes of the other 11 packs (th km sw rw vi id mn bn ne es el) compared with every Korean line; about 10,700 notes now give the meaning used in their sentence (rule blocks at the end of each lang.js). */
 /* v1.230.0 (RYU 2026-12-22 "전체 문장의 뜻과 다른 단어 해설을 찾아서 수정"): Lao word notes checked again against every sentence; about 900 now give the meaning used there (7-04-04 ສາຍ 상영하다, ເລື່ອງ 편). */
