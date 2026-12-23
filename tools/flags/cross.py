@@ -70,6 +70,8 @@ def _cn():
         g += f'<polygon points="{star(x, y, 5, rot=math.degrees(math.atan2(25 - y, 25 - x)))}"/>'
     return '<rect width="150" height="100" fill="#EE1C25"/><g fill="#FFFF00">' + g + '</g>'
 F["zh"] = _cn()
+# ja: Japan, a crimson disc on white (disc = 3/5 of the height)
+F["ja"] = '<rect width="150" height="100" fill="#fff"/><circle cx="75" cy="50" r="30" fill="#BC002D"/>'
 def flag(code, x, y, ang, w, mirror, cid):
     s = w/150
     body = F[code]
@@ -89,7 +91,7 @@ def cross(code):
              '<circle cx="47" cy="18" r="3" fill="#E3B341"/><circle cx="53" cy="18" r="3" fill="#E3B341"/>')
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs>' + cl1 + cl2 + '</defs>'
             + poles + k + o + '</svg>')
-for c in ["lo", "th", "km", "vi", "id", "ne", "bn", "mn", "sw", "rw", "en", "es", "el", "zh"]:
+for c in ["lo", "th", "km", "vi", "id", "ne", "bn", "mn", "sw", "rw", "en", "es", "el", "zh", "ja"]:
     open(os.path.join(OUT, f"x-{c}.svg"), "w").write(cross(c))
 for c, v in F.items():
     open(os.path.join("/tmp/claude-0/s", f"r-{c}.svg"), "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -10 160 120">{v}</svg>')

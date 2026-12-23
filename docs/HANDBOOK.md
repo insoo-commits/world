@@ -4,7 +4,7 @@
 
 ## 1. 개요
 
-SpeakWorld(speakworld.pages.dev, 저장소 `insoo-commits/world`)는 한국 사람이 해외봉사·여행에서 바로 쓰는 현지어를 배우는 PWA이고, 화면 코드 하나에 언어팩 13개(lo th km vi id ne bn mn sw rw en es el)를 끼우는 구조예요. 이 문서는 v1.99.1(2026-12-07) 기준으로, 지금까지 정한 구조·디자인·학습 규칙·구글 시트 연결을 다음 앱에 그대로 옮길 수 있게 정리한 것입니다.
+SpeakWorld(speakworld.pages.dev, 저장소 `insoo-commits/world`)는 한국 사람이 해외봉사·여행에서 바로 쓰는 현지어를 배우는 PWA이고, 화면 코드 하나에 언어팩 15개(lo th km vi id ne bn mn sw rw en es el zh ja)를 끼우는 구조예요. 이 문서는 v1.99.1(2026-12-07) 기준으로, 지금까지 정한 구조·디자인·학습 규칙·구글 시트 연결을 다음 앱에 그대로 옮길 수 있게 정리한 것입니다.
 
 - **앱 이름**: SpeakWorld · 바로 쓰는 현지어 (공부용이 아니라 실전용, 선교는 강조하지 않음)
 - **출발점**: PhasaLAO v4.52를 복사해 다국어로 바꿈. 형제 앱 JeyCampus(kor-app-en), PhasaKAO(kor-app), HotelEng은 같은 디자인을 공용 부품 `core`(kor-app `src/core`)로 나눠 씀
@@ -459,7 +459,7 @@ merge했는데 새 배포가 없으면, GitHub의 Cloudflare Workers and Pages �
 
 ## 9. 구글 시트·Apps Script 연결
 
-서버 없이 구글 시트 하나와 Apps Script 웹 앱 하나로 통계·설문·게시판을 모두 처리해요. 앱마다 시트 하나(SpeakWorld는 13개 언어가 한 시트), 주소는 언어팩 `config.js`의 `stats`에 넣어요. 번역만 따로운 Apps Script를 써요.
+서버 없이 구글 시트 하나와 Apps Script 웹 앱 하나로 통계·설문·게시판을 모두 처리해요. 앱마다 시트 하나(SpeakWorld는 15개 언어가 한 시트), 주소는 언어팩 `config.js`의 `stats`에 넣어요. 번역만 따로운 Apps Script를 써요.
 
 ### 한눈에 보기
 

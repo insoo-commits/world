@@ -32,7 +32,7 @@ const URL0 = "http://sw.check/";
 const VOLATILE = "img.eleb, img:has(+ img.eleb), #mine .mn-nx img, [data-sring], [data-stmr]";
 const START_MS = 9000; /* 앱을 연 뒤 기록 전까지 앱 시계가 가는 시간 */
 /* localStorage 앞자리 (lang/<code>/config.js storage), tools/help_shots.js와 같음 */
-const PRE = {lo: "lao-", th: "tha-", rw: "rw-", sw: "sw-", km: "khm-", bn: "bn-", vi: "vi-", ne: "ne-", id: "id-", mn: "mn-", en: "en-", es: "es-", el: "el-", zh: "zh-"};
+const PRE = {lo: "lao-", th: "tha-", rw: "rw-", sw: "sw-", km: "khm-", bn: "bn-", vi: "vi-", ne: "ne-", id: "id-", mn: "mn-", en: "en-", es: "es-", el: "el-", zh: "zh-", ja: "ja-"};
 const DEVICES = {
   pc1440: {viewport: {width: 1440, height: 900}},
   pc1100: {viewport: {width: 1100, height: 820}},
