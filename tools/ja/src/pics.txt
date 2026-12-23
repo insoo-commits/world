@@ -1,0 +1,14 @@
+# 일본 page photos: code | file | 캡션 | 사진 credit (tools/core/p8pics.js; Wikimedia Commons)
+8-02-01 | img/ja/shibuya.jpg | 밤의 도쿄 시부야 교차로 [[渋谷]] | 사진: Benh LIEU SONG · CC BY-SA 2.0
+8-02-02 | img/ja/fuji.jpg | 가을의 아라쿠라야마 공원에서 본 후지산과 탑 [[富士山]] | 사진: Supanut Arunoprayote · CC BY 4.0
+8-03-01 | img/ja/himeji.jpg | '백로성'이라고도 부르는 히메지성 [[姫路城]] | 사진: Reggaeman · Public domain
+8-03-02 | img/ja/dome.jpg | 히로시마 평화기념공원의 원폭 돔 [[原爆ドーム]] | 사진: Uhooep · CC BY-SA 4.0
+8-04-02 | img/ja/nebuta.jpg | 8월 초 아오모리 네부타 축제의 등불 수레 [[ねぶた祭]] | 사진: Hiart · CC0
+8-05-01 | img/ja/sushi.jpg | 도쿄의 초밥 가게에서 나온 한 접시 [[寿司]] | 사진: Danny Choo · CC BY-SA 2.0
+8-07-01 | img/ja/shinkansen.jpg | 후지산 앞을 달리는 신칸센 [[新幹線]] | 사진: tansaisuketti · CC BY-SA 3.0
+8-08-01 | img/ja/torii.jpg | 교토 후시미이나리 신사의 붉은 도리이 길 [[伏見稲荷大社]] | 사진: Basile Morin · CC BY-SA 4.0
+# intro photos (lang/ja/config.js intro.pics, not on pages):
+#   img/ja/bg-pc.jpg 벚꽃 핀 가와구치호와 후지산 · 사진: Midori · CC BY 3.0
+#   img/ja/bg-pad.jpg 단풍 든 교토 금각사 · 사진: Martin Falbisoner · CC BY-SA 4.0
+#   phone: img/ja/fuji.jpg (page 8-02-02), install: img/ja/torii.jpg (page 8-08-01)
+#   gallery: himeji.jpg, shinkansen.jpg, sushi.jpg (pages)

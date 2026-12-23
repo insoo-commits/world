@@ -80,6 +80,16 @@ lang/zh/                  중국어 (중국 본토 표준 중국어·간체자, 
 tools/zh/                 중국어 꾸러미: src/(p5a~g 기초회화, p6 병음·성조·한자, p7 … p1, p8.html 중국, titles.txt 중국어 제목, pics.txt, pyfix.txt 병음 고침, py.json 병음 캐시)
                           → node tools/zh/build.js → lang/zh/data.js. 새 문장의 병음: build가 /tmp/zh-need.json을 쓰면 node tools/zh/py.js(npm pinyin-pro + jieba 필요, 파일 머리말) 후 다시 build.
                           병음 고침: src/pyfix.txt (낱말 | pin1 yin0, ~문맥 | 성조만, -낱말 = 끊기). 파일 점검: node tools/zh/lint.js tools/zh/src/p5a.txt.
+lang/ja/                  일본어 (です·ます 공손한 말, 여행·봉사, 2026-12-23, 15번째 언어): data.js는 tools/ja/build.js가 tools/ja/src/에서 만듦(손으로 고치지 않기),
+                          읽기 줄 = 한자가 있으면 かな(문절 띄어쓰기) · 한글 독음, 한자가 없으면 한글 독음만. 음성 Edge TTS ja-JP Nanami(여)·Keita(남) + 한국어 SunHi
+                          (tools/ja/voice.js plan → tools/vi/tts.py → voice.js index; 혼자 있으면 다르게 읽히는 한자 낱말은 voice.js KANA·LONE·WHOLE에서 かな로 읽힘),
+                          글꼴 lang/ja/font/jp.woff2("JP Local", Noto Sans JP를 이 꾸러미 글자만 남김: python3 tools/ja/font.py <NotoSansJP-VF.otf>, 새 글자 쓰면 다시),
+                          header*.svg 배너(tools/ja/header.js: 후지산·오층탑·도리이·벚꽃), 사진 img/ja/(tools/ja/src/pics.txt), 도움말 캡처 img/help/ja/. 언어 목록 맨 끝.
+                          낱말이 붙어 있고 끝이 바뀌므로(食べる → 食べました) ※ 단어 풀이 자리와 표제어 강조 자리는 빌드 때 정해 data.js의 JNOTE·JHL에 담고 lang.js가 읽음.
+tools/ja/                 일본어 꾸러미: src/(p5a~g 기초회화, p6 히라가나·가타카나·소리 규칙·한자, p7 … p1, p8.html 일본, titles.txt 일본어 제목, pics.txt, comp-1.txt 낱말 나누기,
+                          extra.txt ※ 풀이용 낱말, yomifix.txt 읽기 고침, yomi.json 읽기 캐시) → node tools/ja/build.js → lang/ja/data.js.
+                          새 문장의 읽기: build가 /tmp/ja-need.json을 쓰면 python3 tools/ja/yomi.py(pip fugashi unidic-lite 필요) 후 다시 build. rd.js = かな → 한글 독음
+                          (k t = ㅋ ㅌ, つ 츠, 긴소리 "-", っ = ㅅ, ん은 낱말 안에서만 ㅇ·ㅁ, 조사 は 와 · へ 에 · を 오), match.js = 활용한 낱말 찾기. 파일 점검: node tools/ja/lint.js tools/ja/src/p5a.txt.
 tools/lo/                 라오스어 작업 자료(tools/lo/source: 독음 규칙 원본 등), lord.js(라오 글 → 한글 독음), add/(필수 표현 묶음), amgi/ (PhasaLAO는 2026-12-16 이후 SpeakWorld로 넘기는 주소만 남음)
 tools/core/               공용 부품 사본 (kor-app src/core에서 가져옴, 이 앱에서는 따로 고침)
 ```

@@ -42,7 +42,9 @@ var LANGS = [
   {code:"el", store:"el-", ko:"그리스어", native:"Ελληνικά", tile:"Ελ", greet:"Γεια σας", b:"122", w:"686", mb:"31", c:"#0961BB", s:"#E7F1FF", f:"'Greek Local','IBM Plex Sans',var(--display,'Space Grotesk')", ready:1,
     title:"Ελληνικά", ph:"그리스어, 독음, 뜻으로 검색 (예: νερό, 네로, 물)", hd:"lang/el/", fl:'"Greek Local","Pretendard",system-ui,sans-serif'},
   {code:"zh", store:"zh-", ko:"중국어", native:"中文", tile:"中文", greet:"你好", b:"127", w:"688", mb:"29", c:"#D0201A", s:"#FFECEA", f:"'SC Local','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif", ready:1,
-    title:"中文", ph:"중국어, 병음, 독음, 뜻으로 검색 (예: 水, shuǐ, 수이, 물)", hd:"lang/zh/", fl:'"SC Local","PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC",sans-serif'}
+    title:"中文", ph:"중국어, 병음, 독음, 뜻으로 검색 (예: 水, shuǐ, 수이, 물)", hd:"lang/zh/", fl:'"SC Local","PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC",sans-serif'},
+  {code:"ja", store:"ja-", ko:"일본어", native:"日本語", tile:"日本", greet:"こんにちは", b:"133", w:"706", mb:"33", c:"#B3285F", s:"#FCEAF1", f:"'JP Local','Hiragino Sans','Yu Gothic','Noto Sans JP',sans-serif", ready:1,
+    title:"日本語", ph:"일본어, 히라가나, 독음, 뜻으로 검색 (예: 水, みず, 미즈, 물)", hd:"lang/ja/", fl:'"JP Local","Hiragino Sans","Yu Gothic","Noto Sans JP","Noto Sans CJK JP","Source Han Sans JP",sans-serif'}
 ];
 var KEY = "speakworld-lang";
 var by = {}; LANGS.forEach(function(l){ by[l.code] = l; });

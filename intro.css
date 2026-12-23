@@ -452,7 +452,7 @@ html.introfade #intro{animation:swfade .45s ease-out both}
 #intro.D:not(.w) .hgrid>.copy>.badge,#intro.D:not(.w) .hgrid>.copy>.hbtns,#intro.D:not(.w) .hgrid>.copy>.stats{justify-self:start}
 #intro.D:not(.w) .hgrid>.copy>.langs{margin:0;align-self:stretch;display:flex;flex-direction:column;gap:12px}
 #intro.D:not(.w) .copy .langs .llist{flex:1 1 auto;max-height:330px;align-content:start}
-#intro.D:not(.w) .copy .langs .llist.dense{gap:5px;max-height:250px}
+#intro.D:not(.w) .copy .langs .llist.dense{gap:5px;max-height:none;align-content:space-between}
 #intro.D:not(.w) .copy .langs .llist.dense .lrow{min-height:36px;padding-block:2px}
 #intro.D:not(.w) .hgrid>.passwrap>.pass{grid-column:2;display:flex;flex-direction:column;align-self:stretch}
 #intro.D:not(.w) .pass>.passbody{flex:1 1 auto;align-content:space-evenly}
