@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.233.4";
+const SHELL="speakworld-shell-v1.233.5";
+/* v1.233.5 (RYU 2026-12-23 "헤이 로 들리는데, 파이로 수정해줘"): Lao ໃຜ (who) had a soft start and short ai; its clips and those of ໄມ້ໄຜ່ (bamboo), 143 in all (110 female, 33 male), re-voiced from long ຜາຍ / ຜ່າຍ, pauses kept; say() in tools/lo/add/build.js; clip versions +1. */
 /* v1.233.4 (RYU 2026-12-22 "f파이가 훼이로 잘못 발음됨"): Lao ໄຟ (fire, light, train, electricity, file) said short ai like 에이; its 257 clips (208 female, 49 male) re-voiced from long ຟາຍ (same tone, as for ໄປ and ໄວໄຟ), pauses kept; say() in tools/lo/add/build.js; clip versions +1. */
 /* v1.233.3 (RYU 2026-12-22): the recorder cuts the click and the soft noise before the first word (what has no vowel before the first vowel). */
 /* v1.233.2 (RYU 2026-12-22 "찌야를 찌 라고 발음"): Lao ເຈ້ຍ + next syllable lost its 야 (찐니); 54 clips (48 female, 6 male; also ເຕ້ຍ, ເບ້ຍ) re-voiced from ຈ້ຽາ, same tone, pauses kept; phrase-final ones were already 찌야 and stay; say() in tools/lo/add/build.js; clip versions +1. */
