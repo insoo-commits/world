@@ -4,7 +4,7 @@
 name: textbook-pdf
 on:
   push:
-    branches: [main, claude/project-thread-v7g6o6]
+    branches: [main]
     paths: ["lang/*/data.js", "lang/*/config.js", "langs.js", "icon-192.png", "tools/book/**", ".github/workflows/textbook-pdf.yml"]
   workflow_dispatch:
     inputs:
