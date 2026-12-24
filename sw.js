@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.234.0";
+const SHELL="speakworld-shell-v1.235.0";
+/* v1.235.0 (RYU 2026-12-24 "묶음·소분류별 교재 PDF 내려받기, 내용이 바뀌면 자동 갱신", A+D as in JeyCampus): 교재 PDF — a PDF button in the bundle head (이 묶음 / 소분류 교재) and 학습안내 05 교재 PDF (the shelf). Books: tools/book/book.js, made by .github/workflows/textbook-pdf.yml into the branch textbooks, index book/<lang>.json, served at book/<lang>/<sub>.pdf (tools/cf-build.js). */
 /* v1.234.0 (RYU 2026-12-23 "sw 에 일본어 넣자. 예문은 3개씩"): Japanese pack (ja, 15th language, last in the list): 133 bundles, 706 words with 3 examples each, kana + Hangul readings, ja-JP Nanami / Keita voices; the PC language card now shows all 15 rows beside the settings card (the 언어 찾기 box appears from 15 languages). */
 /* v1.233.5 (RYU 2026-12-23 "헤이 로 들리는데, 파이로 수정해줘"): Lao ໃຜ (who) had a soft start and short ai; its clips and those of ໄມ້ໄຜ່ (bamboo), 143 in all (110 female, 33 male), re-voiced from long ຜາຍ / ຜ່າຍ, pauses kept; say() in tools/lo/add/build.js; clip versions +1. */
 /* v1.233.4 (RYU 2026-12-22 "f파이가 훼이로 잘못 발음됨"): Lao ໄຟ (fire, light, train, electricity, file) said short ai like 에이; its 257 clips (208 female, 49 male) re-voiced from long ຟາຍ (same tone, as for ໄປ and ໄວໄຟ), pauses kept; say() in tools/lo/add/build.js; clip versions +1. */
@@ -160,7 +161,8 @@ self.addEventListener("install",e=>{e.waitUntil(caches.open(SHELL).then(c=>Promi
 const dropEle=()=>caches.open(STC).then(c=>c.keys().then(ks=>Promise.all(ks.filter(q=>/\/img\/ele\/[^/]+\.webp$/.test(new URL(q.url).pathname)).map(q=>c.delete(q))))).catch(()=>{});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("speakworld-shell-")&&k!==SHELL).map(k=>caches.delete(k)))).then(dropEle).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET")return;
-  if(u.pathname.includes("/audio/p/"))return;/* v3.44 bundle packs (Cloudflare copy): the app keeps them in IndexedDB itself */
+  if(u.pathname.includes("/audio/p/"))return;
+  if(/\/book\/[a-z]+\/[^/]+\.pdf$/.test(u.pathname)||u.pathname.endsWith("/lib/pdf-lib.min.js"))return;/* v1.235.0 교재 PDF: big and seldom used, straight from the network (the browser's own cache keeps them) *//* v3.44 bundle packs (Cloudflare copy): the app keeps them in IndexedDB itself */
   const am=/\/lang\/([a-z]+)\/audio\/[^/]+\.mp3$/.exec(u.pathname);
   if(am){const c=am[1],v=u.searchParams.get("v"),k=u.pathname.split("/").pop().slice(0,-4)+(v?"@"+v:"");
     e.respondWith(aget(c,k).then(b=>{if(b)return mp3(b);

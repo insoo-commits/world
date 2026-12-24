@@ -90,6 +90,20 @@ for (const code of fs.readdirSync(path.join(root, "lang")).sort()){
          .replace(/(<div class="ver">[^<]*?)v[\d.]+( ·)/, "$1v" + SV + "$2").replace(/var VQ="\?v=[\d.]+"/, 'var VQ="?v=' + SV + '"')
          .replace(/(langs\.js|intro\.css|app\.css)\?v=[\d.]+/g, "$1?v=" + SV);
     fs.writeFileSync(ip, h); console.log("version labels = v" + SV); } }
-fs.writeFileSync(path.join(out, "_headers"), "/lang/*/audio/p/*\n  Cache-Control: public, max-age=31536000, immutable\n/sw.js\n  Cache-Control: no-cache\n"); n++;
+/* 교재 PDF (RYU 2026-12-24): the books live in the branch "textbooks" (made by .github/workflows/textbook-pdf.yml, see tools/book/book.js);
+   they go to cf/book/<lang>/<sub>.pdf next to the index book/<lang>.json that main carries. A book whose index line is missing is not copied.
+   If the branch cannot be fetched the build still succeeds: the app shows the PDF button only for books it can find in the index, and a missing file answers 404. */
+try {
+  const tmp = path.join(require("os").tmpdir(), "sw-textbooks"); fs.rmSync(tmp, {recursive: true, force: true}); fs.mkdirSync(tmp, {recursive: true});
+  const git = a => require("child_process").execFileSync("git", a, {cwd: tmp, stdio: ["ignore", "pipe", "pipe"]});
+  git(["init", "-q"]); git(["fetch", "-q", "--depth", "1", process.env.SW_BOOK_REPO || "https://github.com/insoo-commits/world.git", "textbooks"]); git(["checkout", "-q", "FETCH_HEAD"]);
+  let nb = 0, mb = 0;
+  for (const f of fs.existsSync(path.join(root, "book")) ? fs.readdirSync(path.join(root, "book")).filter(x => x.endsWith(".json")) : []){
+    const code = f.slice(0, -5), subs = JSON.parse(fs.readFileSync(path.join(root, "book", f), "utf8")).subs || {};
+    for (const k of Object.keys(subs)){ const src = path.join(tmp, code, k + ".pdf"); if (!fs.existsSync(src)) continue;
+      fs.mkdirSync(path.join(out, "book", code), {recursive: true}); fs.copyFileSync(src, path.join(out, "book", code, k + ".pdf")); nb++; n++; mb += fs.statSync(src).size; } }
+  console.log("book: " + nb + " PDFs, " + (mb / 1e6).toFixed(1) + " MB");
+} catch (e) { console.log("book: no PDFs (" + String(e.message || e).split("\n")[0] + ")"); }
+fs.writeFileSync(path.join(out, "_headers"), "/lang/*/audio/p/*\n  Cache-Control: public, max-age=31536000, immutable\n/sw.js\n  Cache-Control: no-cache\n/book/*.json\n  Cache-Control: no-cache\n"); n++;
 console.log("cf/: " + n + " files, packs " + (total / 1e6).toFixed(1) + " MB");
 if (n > 15000) throw new Error("over 15,000 files (RYU's limit; Cloudflare free plan allows 20,000)");

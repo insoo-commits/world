@@ -27,6 +27,8 @@ lang/vi/                  베트남어 (옛 앱 없이 SpeakWorld에서 새로 �
                           audio/는 JeyCampus 베트남어 문장 음성(여자 HoaiMy)을 이름만 바꿔 쓰고 나머지는 새로 녹음(여자 HoaiMy, 남자 NamMinh m_, 한국어 SunHi k_),
                           대화는 말하는 사람에 따라 남녀 목소리(data.js MVS/FVS), 여섯 성조 표시(lang.js TN), header*.svg 배너,
                           font/ 글꼴(Be Vietnam Pro, Viet Local: IBM Plex Sans KR에 베트남 글자가 없음). 그림은 img/vn/(그린 그림), 도움말 캡처는 img/help/vi/
+tools/book/               교재 PDF (2026-12-24): book.js가 소분류마다 책 한 권(<언어>/<소분류>.pdf)과 색인 book/<언어>.json을 만듦. .github/workflows/textbook-pdf.yml이 학습 내용이 바뀔 때
+                          바뀐 책만 다시 만들어 textbooks 브랜치에 올리고 색인을 main에 커밋, cf-build.js가 cf/book/으로 받음. 앱 쪽은 app.js SW_BOOK(PDF 단추, 학습안내 05 책장), 묶음 PDF는 lib/pdf-lib.min.js로 잘라 냄
 tools/cf-build.js         Cloudflare 빌드: 언어마다 묶음별 음성 꾸러미 cf/lang/<code>/audio/p/<묶음>.bin
 tools/check/               화면 비교 검사: 정리 전후로 계산된 스타일·위치·사진이 한 점도 안 바뀌었는지 (snap.js → diff.js, tools/check/README.md)
 tools/th/split.js         태국어 꾸러미 만들기: node tools/th/split.js ../thai-app (도움말은 라오스어판 사용법 쪽을 태국어로 바꿔 씀)
