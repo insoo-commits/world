@@ -17,7 +17,7 @@ const meta=(()=>{const s=fs.readFileSync(path.join(root,"langs.js"),"utf8"),m=s.
 const FONT={lo:"Noto Sans Lao Looped",th:"Noto Sans Thai Looped",km:"Noto Sans Khmer",ne:"Noto Sans Devanagari",bn:"Noto Sans Bengali",zh:"Noto Sans SC",ja:"Noto Sans JP"}[lang]||"Noto Sans";
 const BIG=/^(lo|th|km|ne|bn)$/.test(lang);
 const SUBS=[];for(const p of D.P){if(/^(P8|PH)$/.test(p.id))continue;for(const s of p.subs)if(s.b.some(c=>D.B[c]&&!D.B[c].info))SUBS.push({id:s.id,name:s.name,part:p,b:s.b.filter(c=>D.B[c]&&!D.B[c].info)})}
-const qr=u=>execFileSync("python3",["-I","-c","import segno,sys,io;b=io.BytesIO();segno.make(sys.argv[1],error='m').save(b,kind='svg',border=0,xmldecl=False,svgns=True,dark='#16202C');sys.stdout.buffer.write(b.getvalue())",u]).toString().replace(/width="(\d+)" height="(\d+)"/,'viewBox="0 0 $1 $2"');
+const qr=u=>execFileSync("python3",["-c","import segno,sys,io;b=io.BytesIO();segno.make(sys.argv[1],error='m').save(b,kind='svg',border=0,xmldecl=False,svgns=True,dark='#16202C');sys.stdout.buffer.write(b.getvalue())",u]).toString().replace(/width="(\d+)" height="(\d+)"/,'viewBox="0 0 $1 $2"');
 const tl=s=>`<span class="tl" lang="${lang}">${esc(s)}</span>`;
 const ex=e=>`<li><div class="k">${tl(e[0])}</div><div class="r">${esc(e[1])}</div><div class="t">${esc(e[2])}</div></li>`;
 const word=x=>{const note=String(x[1]||""),m=String(x[3]||""),extra=note.split(" · ").slice(1).join(" · ");
@@ -55,12 +55,12 @@ function html(s,date){const rows=s.b,m=meta.c,no=rows[0].split("-").slice(0,2).j
   for(const [s,h,f] of todo){const t0=Date.now();cur=html(s,today);await p.goto("http://book.local/"+s.id+".html",{waitUntil:"networkidle"});await p.evaluate(()=>document.fonts.ready);
     const pr=()=>p.pdf({path:f,preferCSSPageSize:true,printBackground:true,outline:true,tagged:true});await pr();
     // 3쪽 이상인 묶음은 글자를 조금 줄여 쪽이 줄어들 때만 줄인 채로 둡니다(펼친 두 쪽에 한 묶음이 목표)
-    const look=()=>JSON.parse(execFileSync("python3",["-I",path.join(HERE,"places.py"),f]).toString()),len=a=>s.b.map((r,i)=>(a.at["n"+(i+1)]||a.n+1)-a.at["n"+i]);
+    const look=()=>JSON.parse(execFileSync("python3",[path.join(HERE,"places.py"),f]).toString()),len=a=>s.b.map((r,i)=>(a.at["n"+(i+1)]||a.n+1)-a.at["n"+i]);
     let at=look();const l0=len(at),big=l0.map((n,i)=>n>=3?i:-1).filter(i=>i>=0);
     if(big.length){await p.evaluate(b=>b.forEach(i=>document.getElementById("n"+i).classList.add("fit")),big);await pr();const l1=len(look()),no=big.filter(i=>l1[i]>=l0[i]);
       await p.evaluate(b=>b.forEach(i=>document.getElementById("n"+i).classList.remove("fit")),no);await pr();at=look()}
     await p.evaluate(a=>document.querySelectorAll("[data-p]").forEach(e=>e.textContent=a[e.dataset.p]||""),at.at);await pr();
-    execFileSync("python3",["-I",path.join(HERE,"places.py"),f,"save"]);
+    execFileSync("python3",[path.join(HERE,"places.py"),f,"save"]);
     subs[s.id]={p:at.n,kb:Math.round(fs.statSync(f).size/1024),h,s:s.b.map((c,i)=>at.at["n"+i]),d:today};made++;console.log(lang,s.id,s.name,at.n+"쪽",subs[s.id].kb+"KB",(Date.now()-t0)+"ms")}
   await b.close()}
   const ord={};for(const s of SUBS)if(subs[s.id])ord[s.id]=subs[s.id];
