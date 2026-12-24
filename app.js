@@ -1290,7 +1290,7 @@ function open(sel){close();if(sel.classList.contains("osel")&&!PCF.matches){var 
   /* v2.43 RYU: the open list moves with its box when the page scrolls (phone) */
   var t0=parseFloat(l.style.top),y0=r0.top;l._follow=function(){if(!l.parentNode)return;var el=(sel.id&&document.getElementById(sel.id))||sel,nr=el.getBoundingClientRect();if(!nr.height||nr.bottom<0||nr.top>innerHeight){close();return}l.style.top=(t0+(nr.top-y0)/k)+"px";if(l._tab)l._tab.style.top=(l._tt+(nr.top-y0)/k)+"px"}}
 addEventListener("scroll",function(){var l=document.querySelector(".ddl");if(l&&l._follow)l._follow()},{passive:true,capture:true});
-document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".ddl,.ddbg,.ddtab,#intro,#swboard,#dock,.tiptog,#swsets,#swinst,#sysh,.vcask,#sqhost,#view .srw0,#view .xl"))return;/* v1.155.2 RYU 2026-12-11: "66개 더 보기" jumped to the current 묶음 — the click point fell inside a hidden 묶음 select, so search/번역 clicks are never select clicks */if(document.documentElement.classList.contains("sron")||document.documentElement.classList.contains("xlon"))return;/* v1.123.4 RYU 2026-12-10 ("한국어 음성 ON이 안 된다"): a tap on the ⚙ sheet over a hidden 묶음 select opened that list instead *//* v1.107.9 RYU: tapping the 묶음 button again closes the list (the button copy on top had been reopening it) *//* v1.107.5: the phone 💡 tips button sits inside the 묶음 head; v1.0.9: a click on the intro page (it covers the app) is not a click on a bundle box hidden underneath */
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".ddl,.ddbg,.ddtab,#intro,#swboard,#dock,.tiptog,.pdfb,.pdfm,#swsets,#swinst,#sysh,.vcask,#sqhost,#view .srw0,#view .xl"))return;/* v1.155.2 RYU 2026-12-11: "66개 더 보기" jumped to the current 묶음 — the click point fell inside a hidden 묶음 select, so search/번역 clicks are never select clicks */if(document.documentElement.classList.contains("sron")||document.documentElement.classList.contains("xlon"))return;/* v1.123.4 RYU 2026-12-10 ("한국어 음성 ON이 안 된다"): a tap on the ⚙ sheet over a hidden 묶음 select opened that list instead *//* v1.107.9 RYU: tapping the 묶음 button again closes the list (the button copy on top had been reopening it) *//* v1.107.5: the phone 💡 tips button sits inside the 묶음 head; v1.0.9: a click on the intro page (it covers the app) is not a click on a bundle box hidden underneath */
   var x=e.clientX,y=e.clientY,ss=document.querySelectorAll("select.bsel");
   for(var i=0;i<ss.length;i++){var r=ss[i].getBoundingClientRect();if(r.width&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom){e.preventDefault();e.stopPropagation();open(ss[i]);return}}},true);
 addEventListener("resize",close);
@@ -3304,6 +3304,60 @@ addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".srall"
 document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#view .srw0 [data-goto]")))return;setTimeout(()=>{const q=document.getElementById("q");if(q&&document.activeElement===q&&!q.value)try{q.blur()}catch(_){}document.documentElement.classList.remove("sqon")},0)});
 (function(){const L=window.SW_LEAVE;if(!L)return;window.SW_LEAVE=function(){if(Date.now()-(window.SR_TAP||0)<900)return;return L.apply(this,arguments)}})();
 
+/* ---------- v1.235.0 (RYU 2026-12-24 "묶음·소분류별 교재 PDF 내려받기, 내용이 바뀌면 자동 갱신", chose A+D as in JeyCampus): 교재 PDF.
+   One book per sub (cover, contents, every bundle with a QR back to the app), made by tools/book/book.js in GitHub Actions and served at book/<lang>/<sub>.pdf;
+   book/<lang>.json is the index {subs:{<sub>:{p pages, kb, h hash, s [first page of each bundle]}}}. A bundle's own PDF is not stored: the pages are cut
+   out of the sub's book on the device (lib/pdf-lib.min.js, loaded on the first use), so both always say the same.
+   A: a PDF button in the bundle head (PC·iPad: before the keyboard button; phone: a tab under the tips tab) opens a small menu (이 묶음 / 소분류 교재 / 교재 모두 보기).
+   D: 학습안내 05 교재 PDF = the shelf of every book of this language. Without the index (offline, books not made yet) neither the button nor the shelf tab shows. */
+window.SW_BOOK=(function(){
+ const IC='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M12 11.5v6M9.5 15l2.5 2.5 2.5-2.5"/></svg>',
+  DL='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg>';
+ let IX=null,LIB=null,MENU=null;const BUF={};
+ const subOf=id=>Object.values(SUBS).find(x=>x.b.includes(id)),study=s=>s&&!/^(P8|PH)$/.test(s.part),mb=kb=>(kb/1024<0.1?0.1:kb/1024).toFixed(1)+" MB";
+ const url=s=>"book/"+LANG.code+"/"+s.id+".pdf?v="+IX[s.id].h,fn=t=>("SpeakWorld-"+LANG.name+"-"+t).replace(/[\\/:*?"<>|]+/g," ").replace(/\s+/g," ").trim()+".pdf";
+ /* the bundles of a sub as the book has them (tools/book/book.js: no info pages), so s[i] is the first page of the i-th */
+ const inBook=s=>s.b.filter(c=>B[c]&&!B[c].info),pages=(s,id)=>{const x=IX[s.id],L=inBook(s),i=L.indexOf(id);if(!x||i<0||x.s.length!==L.length)return null;return [x.s[i],(i+1<x.s.length?x.s[i+1]:x.p+1)-1]};
+ const have=id=>{const s=subOf(id);return !!(IX&&study(s)&&IX[s.id]&&B[id]&&!B[id].info)};
+ function save(blob,name){const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.append(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},4000)}
+ const lib=()=>LIB||(LIB=new Promise((ok,no)=>{const e=document.createElement("script");e.src="lib/pdf-lib.min.js?v=1.17.1";e.onload=()=>ok(window.PDFLib);e.onerror=()=>{LIB=null;no(new Error("lib"))};document.head.append(e)}));
+ const book=s=>BUF[s.id]||(BUF[s.id]=fetch(url(s)).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).catch(e=>{delete BUF[s.id];throw e}));
+ async function one(id){const s=subOf(id),pg=pages(s,id);if(!pg)throw new Error("pages");const [L,buf]=await Promise.all([lib(),book(s)]);
+  const src=await L.PDFDocument.load(buf),out=await L.PDFDocument.create(),n=src.getPageCount(),idx=[];for(let i=pg[0];i<=Math.min(pg[1],n);i++)idx.push(i-1);
+  (await out.copyPages(src,idx)).forEach(p=>out.addPage(p));out.setTitle("SpeakWorld "+LANG.name+" "+bNo(id,true)+" "+B[id].t);
+  save(new Blob([await out.save()],{type:"application/pdf"}),fn(bNo(id,true)+" "+B[id].t))}
+ function close(){if(MENU){MENU.remove();MENU=null;document.querySelectorAll(".pdfb[aria-expanded]").forEach(b=>b.setAttribute("aria-expanded","false"))}}
+ function menu(btn){if(MENU){close();return}const id=curBun(),s=subOf(id);if(!have(id))return;const x=IX[s.id],pg=pages(s,id),n=inBook(s).length;
+  const m=MENU=document.createElement("div");m.className="pdfm";m.setAttribute("role","menu");
+  m.innerHTML=(pg?`<button type="button" class="r" data-pdf1="${esc(id)}" role="menuitem"><span><b>${esc(B[id].t)}</b><small>이 묶음 · ${pg[1]-pg[0]+1}쪽</small></span><i>${DL}</i></button>`:"")+
+   `<a class="r" href="${url(s)}" download="${esc(fn(s.code+" "+s.name))}" role="menuitem"><span><b>${esc(s.name)} 교재</b><small>소분류 전체 · 묶음 ${n}개 · ${x.p}쪽 · ${mb(x.kb)}</small></span><i>${DL}</i></a>`+
+   `<button type="button" class="all" data-pdfall="1" role="menuitem">교재 모두 보기 ›</button>`;
+  document.body.append(m);btn.setAttribute("aria-expanded","true");
+  const z=+getComputedStyle(document.documentElement).zoom||1,r=btn.getBoundingClientRect(),w=m.offsetWidth,vw=document.documentElement.clientWidth/z;
+  m.style.left=Math.round(Math.max(8,Math.min(r.right/z,vw-8)-w))+"px";m.style.top=Math.round((r.bottom+scrollY)/z+8)+"px"}
+ /* the button: one in #kbinfo (PC·iPad), one floating tab in the intro text (phone); CSS shows the one that fits */
+ function place(){const ok=have(curBun())&&!document.documentElement.classList.contains("gdon");
+  const kb=document.getElementById("kbinfo");if(kb){let b=kb.querySelector(".pdfb");if(!b){b=document.createElement("button");b.type="button";b.className="kbbtn pdfb";b.setAttribute("aria-haspopup","menu");b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","교재 PDF 내려받기");b.innerHTML=IC+"<span>PDF</span>";kb.insertBefore(b,kb.querySelector(".kbbtn"))}b.hidden=!ok}
+  const it=document.querySelector("#band .bintro");if(it&&!it.querySelector(".pdff")&&ok){const b=document.createElement("button");b.type="button";b.className="pdfb pdff";b.setAttribute("aria-haspopup","menu");b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","교재 PDF 내려받기");b.innerHTML="<i>"+IC+"</i>";const t=it.querySelector(".tiptog");if(t)t.after(b);else it.prepend(b)}
+  if(!ok)document.querySelectorAll("#band .pdff").forEach(b=>b.remove())}
+ /* D: the shelf (학습안내 05) */
+ function shelf(){if(!IX)return `<div class="gcard bkc"><p class="bkp">교재를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.</p></div>`;
+  let nb=0,np=0;const cards=PARTS.filter(p=>!/^(P8|PH)$/.test(p.id)).map(p=>{const L=p.subs.filter(s=>IX[s.id]);if(!L.length)return "";nb+=L.length;
+   return `<div class="gcard bkc"><div class="ghd"><span class="tt row"><span class="mgl gct">${esc(p.ko)}</span><span class="mgk">${L.length}권</span></span></div><div class="bkg">${L.map(s=>{const x=IX[s.id];np+=x.p;
+    return `<a class="bk" href="${url(s)}" download="${esc(fn(s.code+" "+s.name))}"><i>${esc(s.code)}</i><span><b>${esc(s.name)}</b><small>묶음 ${inBook(s).length}개 · ${x.p}쪽 · ${mb(x.kb)}</small></span>${DL}</a>`}).join("")}</div></div>`}).join("");
+  return `<div class="gcard bkc bkt"><p class="bkp"><b>${esc(LANG.name)} 교재 ${nb}권 · ${np.toLocaleString()}쪽</b><br>소분류마다 인쇄해서 볼 수 있는 교재가 한 권씩 있어요. 묶음마다 QR이 있어서 찍으면 앱의 그 묶음이 열려요. 앱의 내용이 바뀌면 교재도 새로 만들어져요.</p></div>${cards}`}
+ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest(".pdfb,[data-pdf1],[data-pdfall],.pdfm a");
+  if(!t){if(MENU&&!(e.target.closest&&e.target.closest(".pdfm")))close();return}
+  if(t.classList.contains("pdfb")){e.preventDefault();e.stopPropagation();menu(t);return}
+  if(t.dataset.pdfall){e.preventDefault();e.stopPropagation();close();if(window.SW_GUIDE_OPEN)window.SW_GUIDE_OPEN(4);return}
+  if(t.dataset.pdf1){e.preventDefault();e.stopPropagation();if(t.disabled)return;t.disabled=true;const sm=t.querySelector("small"),old=sm.textContent;sm.textContent="만드는 중…";
+   one(t.dataset.pdf1).then(close).catch(()=>{t.disabled=false;sm.textContent="내려받지 못했어요. 다시 눌러 주세요.";setTimeout(()=>{if(sm.isConnected)sm.textContent=old},3500)});return}
+  setTimeout(close,300)},true);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&MENU)close()});addEventListener("resize",close);addEventListener("hashchange",close);
+ afterRender(()=>{close();place()});
+ const ready=fetch("book/"+LANG.code+".json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.subs&&Object.keys(j.subs).length){IX=j.subs;place();document.documentElement.classList.add("bkon");if(window.SW_BOOK_READY)window.SW_BOOK_READY()}}).catch(()=>{});
+ return {shelf,ready,has:()=>!!IX,_t:{pages,one,inBook}}})();
+
 /* ---------- v1.157.0 (RYU 2026-12-11, 시안 D + C): 학습안내 — the first main tab. A new learner of this language lands here after the intro.
    D: a ready 기본 길 (default path) is shown at once with a big start button; one sentence "저는 [여행]으로 [한 달 뒤]에 가요 …" has tappable blanks
    that open small choice pills. C: "말랑이와 하나씩 맞추기" asks the same 4 questions one per screen (big tiles, skip any time).
@@ -3495,7 +3549,8 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  function toCur(){if(GSUB!==3)return;requestAnimationFrame(()=>{const c=document.querySelector("#guide .gpq.cur");if(!GO||!c)return;const r=c.getBoundingClientRect(),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
   scrollTo({top:Math.max(0,r.top+r.height/2+scrollY-innerHeight*.4),behavior:still?"auto":"smooth"});c.classList.add("here")})}
  function view(){const v=$("#view");if(!v)return;const o=O();let h;
-  if(GSUB===1)h=courses();else if(GSUB===2)h=howto();else if(GSUB===3)h=status();
+  if(GSUB===4&&!(window.SW_BOOK&&SW_BOOK.has()))GSUB=0;/* v1.235.0: 05 교재 PDF without the index = 01 */
+  if(GSUB===1)h=courses();else if(GSUB===2)h=howto();else if(GSUB===3)h=status();else if(GSUB===4)h=SW_BOOK.shelf();
   else if(WZ)h=wizard();
   else{const R=GE.plan(o),q=seqOf(R);h=welcome(o,R,q)+`<div class="gcols">${todayCard(o,q)}${pathCard(o,R,q)}</div>`+tipsCard(o)}
   v.innerHTML=`<div id="guide" class="g2v">${h}</div>`;if(POP)placePop()}
@@ -3509,7 +3564,7 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
  const addTab=()=>{const g=$("#groups");if(!g||g.querySelector(".gdtab"))return;const h=`<button class="group gdtab" type="button" data-gd="1" aria-pressed="${GO}"><i></i><span class="gno" aria-hidden="true">${GDNO}</span>학습안내</button>`,at=g.querySelector('[data-part="P8"]')||g.querySelector('[data-part="PH"]');if(at)at.insertAdjacentHTML("beforebegin",h);else g.insertAdjacentHTML("beforeend",h)};
  afterTop(function(){const g=$("#groups");if(!g)return;addTab();
   if(GO){g.querySelectorAll(".group").forEach(b=>b.setAttribute("aria-pressed",b.classList.contains("gdtab")?"true":"false"));
-   $("#subs").innerHTML=[["01","내 공부 길"],["02","추천 코스"],["03","공부 요령"],["04","수강 현황"]].map((x,i)=>`<button class="sub" role="tab" type="button" data-gsub="${i}" aria-selected="${i===GSUB}"><span class="code">${x[0]}</span><span class="name">${x[1]}</span></button>`).join("");
+   $("#subs").innerHTML=[["01","내 공부 길"],["02","추천 코스"],["03","공부 요령"],["04","수강 현황"]].concat(window.SW_BOOK&&SW_BOOK.has()?[["05","교재 PDF"]]:[]/* v1.235.0 교재 PDF: only with the index */).map((x,i)=>`<button class="sub" role="tab" type="button" data-gsub="${i}" aria-selected="${i===GSUB}"><span class="code">${x[0]}</span><span class="name">${x[1]}</span></button>`).join("");
    const si=$("#sinfo");if(si)si.innerHTML="";$("#app").dataset.g=S.part}});
  const _sl=snapLater;snapLater=function(){if(!GO)_sl()};
  const _r=render;render=function(){if(!GO){_r();addTab();try{drawMine()}catch(e){}return}try{rvOff()}catch(e){}H.classList.remove("sron");renderTop();showSel($("#groups"),'[aria-pressed="true"]');showSel($("#subs"),'[aria-selected="true"]');$("#controls").hidden=true;view()};
@@ -3517,6 +3572,7 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#
   GO=true;if(sub!=null){GSUB=sub;store.set(LK+"gsub",GSUB)}POP="";try{clearTimeout(snapT)}catch(e){}H.classList.add("gdon");render();
   if(push)try{history.pushState(null,"","#"+LANG.code+"/guide")}catch(e){}
   const mb=$("#app .menubox");if(mb&&push){const y=mb.getBoundingClientRect().top+scrollY-8;if(scrollY>y+40)scrollTo({top:Math.max(0,y)})}if(push)toCur()}
+ window.SW_GUIDE_OPEN=function(sub){WZ=0;open(!GO,sub);if(GO)toCur()};window.SW_BOOK_READY=function(){if(GO)render()};/* v1.235.0 교재 PDF: "교재 모두 보기", and the 05 tab once the index is in */
  function close(){if(!GO)return;GO=false;WZ=0;POP="";H.classList.remove("gdon");try{history.replaceState(null,"","#"+LANG.code+"/"+curBun())}catch(e){}}
  function start(id){const o=O();if(!GD)saveGD(o,false);close();goto(id);const m=MODE[o.how];if(m&&m!=="dlg"&&!(B[id]&&(B[id].rv||B[id].info))){S.mode=m;S.quiz=null;save();render()}}
  function setTo(o,cust){saveGD(o,cust);OPEN=new Set(innerWidth>760?[0]:[]);render()}
