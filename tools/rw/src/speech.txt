@@ -188,3 +188,4 @@ N umwaka utaha | 내년
 N umutima | 마음
 N ibikoresho | 용품, 도구
 N imiti | 약
+N kwezi kumwe | 한 달
