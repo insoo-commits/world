@@ -1,0 +1,198 @@
+# 01 | Perkenalan di Sekolah | Sambutan / Halo · Terima kasih
+L Halo, semuanya.
+L Nama saya {Minji}, saya dari Korea.
+L Saya mahasiswa dan belajar {ilmu komputer}.
+L Saya menjadi sukarelawan di sini selama {dua minggu}.
+L Saya akan {mengajar bahasa Korea} dan berolahraga bersama kalian.
+L Saya baru mulai belajar bahasa Indonesia. Mohon maaf kalau ada salah kata.
+L Senang bertemu dengan kalian semua. Terima kasih.
+V Saya mahasiswa dan belajar {bahasa Inggris}.
+V Saya {siswa SMA}.
+V Saya menjadi sukarelawan di sini selama {satu bulan}.
+V Saya akan {mengajar musik} dan menggambar bersama kalian.
+W semuanya | Selamat datang, semuanya. | Semuanya sudah siap?
+W mahasiswa | Saya mahasiswa. | Ada banyak mahasiswa.
+W mengajar | Saya mengajar bahasa Inggris. | Siapa yang mengajar bahasa Korea?
+W mohon maaf | Mohon maaf, saya terlambat. | Mohon maaf, tolong ulangi sekali lagi.
+# 02 | Salam saat Tiba di Desa
+L Selamat pagi, Pak Kepala Desa dan warga desa semuanya.
+L Kami sukarelawan dari Korea.
+L Nama saya {Minji}, saya mahasiswa.
+L Kami akan tinggal di desa ini selama {sepuluh hari}.
+L Kami datang untuk membantu {memperbaiki sekolah} dan bermain dengan anak-anak.
+L Kalau ada yang bisa kami bantu, silakan beri tahu kapan saja.
+L Terima kasih banyak sudah menyambut kami.
+V Kami akan tinggal di desa ini selama {satu minggu}.
+V Kami datang untuk {mengecat sekolah} dan menanam pohon.
+V Nama saya Minji, saya {perawat}.
+W sukarelawan | Saya sukarelawan. | Ada berapa sukarelawan?
+W desa | Desanya indah. | Apa nama desa ini?
+W memperbaiki | Kami memperbaiki atap. | Bisa memperbaiki kursi ini?
+W menyambut | Kami menyambut Anda dengan senang hati! | Terima kasih sudah menyambut kami dengan hangat.
+# 03 | Perkenalan dengan Teman Baru
+L Halo, teman-teman.
+L Nama saya {Minjun}, umur saya dua puluh dua tahun.
+L Saya dari {Jeonju}, Korea.
+L Saya suka {memotret} dan mendengarkan lagu Indonesia.
+L Saya ingin punya banyak teman Indonesia.
+L Hari ini ayo kita banyak mengobrol.
+L Senang berkenalan dengan kalian.
+V Nama saya Minjun, umur saya {sembilan belas tahun}.
+V Saya dari {Seoul}, Korea.
+V Saya suka {sepak bola} dan makanan Indonesia.
+W teman | Ini teman saya. | Ayo kita berteman, jadi teman baik.
+W suka | Saya suka kopi. | Kamu suka apa?
+W memotret | Boleh memotret? | Ayo memotret bersama.
+W mengobrol | Bisa mengobrol sebentar? | Besok kita mengobrol lagi.
+# 04 | Salam di Kelas Pertama
+L Selamat pagi, anak-anak.
+L Saya guru kalian, {Minji}, dari Korea.
+L Saya akan mengajar {bahasa Korea} dua kali seminggu.
+L Hari ini kita belajar {salam} dulu.
+L Jangan takut salah. Silakan bicara dengan suara keras.
+L Kalau tidak mengerti, angkat tangan dan bertanya.
+L Ayo kita belajar bersama dengan seru.
+V Saya akan mengajar {komputer} tiga kali seminggu.
+V Hari ini kita belajar {angka} dulu.
+W seminggu | Kita bertemu sekali seminggu. | Berapa kali seminggu Anda datang?
+W takut | Jangan takut. | Anak itu takut anjing.
+W angkat tangan | Tolong angkat tangan. | Yang tahu, silakan angkat tangan.
+W seru | Seru sekali. | Apakah pelajarannya seru?
+# 05 | Sambutan di Acara Penyambutan
+L Selamat pagi, Bapak Kepala Sekolah, Bapak dan Ibu Guru, serta para siswa.
+L Nama saya {Kim Youngsu}, ketua tim sukarelawan dari Korea.
+L Pertama-tama, terima kasih atas sambutan yang hangat.
+L Tim kami berjumlah {dua puluh orang} dan akan tinggal di sini selama dua minggu.
+L Kami akan {mengajar bahasa Korea dan komputer} serta mengecat sekolah.
+L Kami juga ingin belajar budaya Indonesia dari Bapak dan Ibu semua.
+L Semoga kita dapat bekerja sama dengan baik.
+L Semoga Bapak dan Ibu semua selalu diberi kesehatan. Terima kasih.
+V Nama saya Kim Youngsu, saya {dosen universitas}.
+V Tim kami berjumlah {lima belas orang} dan akan tinggal di sini selama satu bulan.
+V Kami akan {mengajar musik}, berolahraga, dan menanam pohon.
+W kepala sekolah | Di mana kepala sekolah? | Beliau kepala sekolah kami.
+W ketua | Siapa ketuanya? | Saya ketua tim ini.
+W budaya | Saya akan memperkenalkan budaya Korea. | Saya tertarik pada budaya negara ini.
+W kesehatan | Kesehatan paling penting. | Ini baik untuk kesehatan.
+T 인도네시아의 격식 있는 자리에서는 남자 어른을 [[Bapak]], 여자 어른을 [[Ibu]]라고 불러요.
+# 06 | Sambutan saat Mengunjungi Lembaga
+L Selamat pagi, Bapak Direktur.
+L Nama saya {Kim Youngsu}, ketua tim sukarelawan dari Korea.
+L Terima kasih sudah meluangkan waktu untuk kami.
+L Hari ini kami datang untuk membicarakan {program sukarelawan}.
+L Kami ingin bekerja sama dalam waktu yang lama.
+L Kalau ada saran, silakan sampaikan kepada kami.
+L Ini hadiah kecil dari kami.
+L Terima kasih banyak.
+V Selamat pagi, {Bapak Rektor}.
+V Hari ini kami datang untuk membicarakan {pertukaran mahasiswa}.
+W waktu | Apakah Anda punya waktu? | Saya tidak punya waktu.
+W membicarakan | Ayo kita membicarakan ini bersama. | Saya ingin membicarakan ini dengan tim.
+W bekerja sama | Ayo kita bekerja sama. | Kami bekerja sama dengan sekolah ini.
+W hadiah | Terima kasih atas hadiahnya. | Ini hadiah siapa?
+# 07 | Memperkenalkan Anggota Tim
+L Saya akan memperkenalkan anggota tim kami.
+L Ini {Minji}, guru bahasa Korea.
+L Ini Minjun, yang bertanggung jawab atas {komputer}.
+L Orang di sebelah kiri adalah {Jimin}, seorang perawat.
+L Banyak anggota kami baru pertama kali ke Indonesia.
+L Kami semua datang dengan semangat untuk bekerja bersama Anda semua.
+L Mohon bimbingannya untuk tim kami. Terima kasih.
+V Ini Minjun, yang bertanggung jawab atas {olahraga}.
+V Orang di sebelah {kanan} adalah Jimin, seorang mahasiswa.
+W memperkenalkan | Saya mau memperkenalkan keluarga saya. | Tolong bantu memperkenalkan teman Anda.
+W bertanggung jawab | Saya bertanggung jawab atas pekerjaan ini. | Siapa yang bertanggung jawab?
+W sebelah kiri | Silakan ke sebelah kiri. | Kamar kecil ada di sebelah kiri.
+W pertama kali | Ini pertama kali bagi saya. | Apakah Anda baru pertama kali ke sini?
+# 08 | Sambutan di Acara Makan Malam
+L Selamat malam, semuanya.
+L Terima kasih sudah menyiapkan makanan yang enak untuk kami.
+L Hari ini semua sudah bekerja keras.
+L Semoga persahabatan kita berlangsung selamanya.
+L Silakan angkat gelas masing-masing.
+L Untuk {kesehatan} kita semua, bersulang!
+V Untuk {persahabatan} Indonesia dan Korea, bersulang!
+V Saya tidak minum alkohol, jadi saya minum {air putih} saja.
+W enak | Enak sekali. | Makanan ini enak dan tidak pedas.
+W menyiapkan | Saya akan menyiapkan makan malam. | Saya sudah menyiapkan semuanya.
+W persahabatan | Persahabatan itu berharga. | Hadiah ini tanda persahabatan kita.
+W gelas | Minta segelas air, satu gelas saja. | Gelas saya kosong.
+T 인도네시아에는 술을 마시지 않는 무슬림이 많아요. 차나 주스로 잔을 들고 [[Untuk kesehatan kita semua]]라고만 해도 좋아요.
+# 09 | Salam Perpisahan
+L Halo, semuanya. Hari ini hari terakhir kami.
+L Terima kasih kepada semua yang sudah menjaga kami dengan baik selama {dua minggu}.
+L Semua siswa belajar dengan rajin, jadi saya senang sekali.
+L Saya punya banyak kenangan indah di Indonesia.
+L Setelah kembali ke Korea, saya pasti merindukan kalian semua.
+L Semoga kita bertemu lagi. Terima kasih banyak.
+V Terima kasih kepada semua yang sudah menjaga kami dengan baik selama {satu bulan}.
+V Semua warga desa {baik hati}, jadi saya senang sekali.
+W hari terakhir | Kapan hari terakhirnya? | Besok hari terakhir pelajaran.
+W menjaga | Tolong bantu menjaga anak-anak. | Saya menjaga nenek saya.
+W kenangan | Ini kenangan yang indah sekali. | Ayo kita buat banyak kenangan.
+W merindukan | Aku akan merindukan kamu. | Saya merindukan keluarga saya.
+# 10 | Ucapan Terima Kasih di Acara Penutupan
+L Selamat pagi, Bapak Kepala Sekolah, Bapak dan Ibu Guru, serta para siswa.
+L Hari ini {program kami} selesai dengan baik.
+L Mewakili tim, saya berterima kasih kepada semua yang sudah membantu kami.
+L Selamat kepada semua siswa yang menerima sertifikat.
+L Semoga para siswa terus belajar dengan rajin.
+L Kami tidak akan melupakan persahabatan yang kami terima di sini.
+L Semoga semuanya selalu sehat dan beruntung. Terima kasih.
+V Hari ini {kelas bahasa Korea kami} selesai dengan baik.
+V Semoga {tahun depan} kita bertemu lagi.
+W mewakili | Terima kasih, saya mewakili kelas kami. | Saya akan berbicara mewakili semuanya.
+W sertifikat | Saya menerima sertifikat. | Tolong tulis nama Anda di sertifikat.
+W selamat | Selamat! | Selamat ulang tahun. | 축하합니다 · 인사말 앞에서는 ‘평안한’이라는 뜻
+W melupakan | Jangan melupakan ini. | Maaf, saya melupakan namanya.
+# 11 | Terima Kasih kepada Keluarga Homestay
+L Bapak, Ibu, dan seluruh keluarga.
+L {Hari ini} saya pulang ke Korea.
+L Terima kasih banyak sudah merawat saya seperti anak sendiri.
+L Masakan Ibu enak sekali. Saya tidak akan lupa.
+L Di sini saya merasa seperti di rumah sendiri.
+L Ini hadiah kecil dari hati saya.
+L Jaga kesehatan, ya. Nanti saya akan menghubungi lagi.
+V {Besok} saya pulang ke Korea.
+V {Nasi goreng} Ibu enak sekali. Saya tidak akan lupa.
+V {Tahun depan} saya akan berkunjung lagi.
+W keluarga | Keluarga saya ada empat orang. | Keluarga Anda tinggal di mana?
+W pulang | Kapan pulang? | Saya mau pulang ke rumah.
+W merasa | Saya merasa bahagia. | Saya merasa kurang sehat.
+W menghubungi | Nanti saya menghubungi Anda. | Silakan menghubungi nomor ini.
+# 12 | Sambutan Penyerahan Bantuan
+L Selamat pagi, Bapak Kepala Sekolah serta Bapak dan Ibu Guru.
+L Hari ini kami ingin menyumbangkan {buku} dan komputer untuk sekolah.
+L Barang-barang ini berisi ketulusan hati banyak orang Korea.
+L Semoga ini bermanfaat bagi {para siswa}.
+L Semoga semua siswa belajar dengan gembira.
+L Terima kasih sudah memberi kami kesempatan.
+V Hari ini kami ingin menyumbangkan {alat olahraga} untuk sekolah.
+V Hari ini kami ingin menyumbangkan obat untuk {rumah sakit}.
+V Semoga ini bermanfaat bagi {warga desa}.
+W menyumbangkan | Saya ingin menyumbangkan buku. | Kami sudah menyumbangkan baju.
+W bermanfaat | Ini sangat bermanfaat. | Apakah aplikasi ini bermanfaat?
+W dengan gembira | Mereka bermain dengan gembira. | Anak-anak bernyanyi dengan gembira.
+W kesempatan | Ini kesempatan yang bagus. | Kalau ada kesempatan, saya ingin datang lagi.
+N ilmu komputer | 컴퓨터 공학
+N berolahraga | 운동하다
+N baru mulai | 막 시작하다
+N warga | 주민
+N kapan saja | 언제든지
+N mengecat | 페인트칠하다
+N menanam pohon | 나무를 심다
+N suara keras | 큰 소리
+N pertama-tama | 먼저, 우선
+N sambutan | 환영, 인사말
+N berjumlah | 수가 ~이다
+N dosen | 대학 교수
+N meluangkan | (시간을) 내다
+N saran | 조언
+N pertukaran | 교류
+N anggota | 단원, 구성원
+N semangat | 열정
+N selamanya | 영원히
+N bersulang | 건배
+N beruntung | 운이 좋다
+N merawat | 돌보다
+N ketulusan hati | 진심

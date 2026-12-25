@@ -1,0 +1,195 @@
+# 01 | Introducing Myself at School | Speech / Hello · Thank you
+L Hello, everyone.
+L My name is {Minji}, and I'm from Korea.
+L I'm a college student, and I study {computer science}.
+L I'm volunteering here for {two weeks}.
+L I'll {teach Korean} and play sports with you.
+L My English is not perfect, so I'm sorry if I make mistakes.
+L I'm so happy to meet you all. Thank you.
+V I'm a college student, and I study {English}.
+V I'm {a high school student}.
+V I'm volunteering here for {one month}.
+V I'll {teach music} and draw pictures with you.
+W everyone | Welcome, everyone. | Is everyone ready?
+W college student | I'm a college student. | There are many college students.
+W teach | I teach English. | Who teaches Korean?
+W I'm sorry | I'm sorry I'm late. | I'm sorry, please say it again. | 미안합니다, 죄송합니다
+# 02 | Arriving in the Village
+L Hello, village leaders and neighbors.
+L We are volunteers from Korea.
+L My name is {Minji}, and I'm a college student.
+L We will stay in this village for {ten days}.
+L We came to help {repair the school} and play with the children.
+L If you need any help, please tell us anytime.
+L Thank you so much for welcoming us.
+V We will stay in this village for {one week}.
+V We came to {paint the school} and plant trees.
+V My name is Minji, and I'm {a nurse}.
+W volunteer | I'm a volunteer. | How many volunteers are there?
+W village | The village is beautiful. | What is the name of this village?
+W repair | We repair the roof. | Can you repair this chair?
+W welcome | You are welcome here! | Thank you for the warm welcome.
+# 03 | Meeting New Friends
+L Hi, friends.
+L I'm {Minjun}, and I'm twenty-two years old.
+L I'm from {Jeonju}, Korea.
+L I like {taking photos} and listening to Filipino songs.
+L I want to make many Filipino friends.
+L Let's talk a lot today.
+L Nice to meet you.
+V I'm Minjun, and I'm {nineteen} years old.
+V I'm from {Seoul}, Korea.
+V I like {soccer} and Filipino food.
+W friend | This is my friend. | Let's be friends.
+W like | I like coffee. | What do you like?
+W take a photo | Can I take a photo? | Let's take a photo together.
+W talk | Can we talk for a minute? | Let's talk tomorrow.
+# 04 | Starting the First Class
+L Hello, students.
+L I'm your teacher, {Minji}, and I'm from Korea.
+L I'll teach {Korean} twice a week.
+L Today, we will learn {greetings} first.
+L Don't be afraid of mistakes. Please speak loudly.
+L If you don't understand, raise your hand and ask.
+L Let's have fun learning together.
+V I'll teach {computer skills} three times a week.
+V Today, we will learn {numbers} first.
+W a week | We meet once a week. | How many times a week do you come?
+W be afraid | Don't be afraid. | The child is afraid of dogs.
+W raise your hand | Please raise your hand. | Raise your hand if you know.
+W have fun | It was fun. We had fun. | Did you have fun in class? | 즐겁게 하다, 재미있게 놀다
+# 05 | Speech at a Welcome Ceremony
+L Good morning, Principal, teachers, and students.
+L My name is {Kim Youngsu}, the leader of the volunteer team from Korea.
+L First, thank you for your warm welcome.
+L Our team has {twenty members}, and we will stay here for two weeks.
+L We will {teach Korean and computer skills} and paint the school.
+L We also want to learn about Filipino culture from you.
+L I hope we will work well together.
+L I wish you all good health. Thank you.
+V My name is Kim Youngsu, and I'm {a university professor}.
+V Our team has {fifteen members}, and we will stay here for one month.
+V We will {teach music}, play sports, and plant trees.
+W principal | Where is the principal? | This is our principal.
+W leader | Who is the leader? | I'm the leader of this team.
+W culture | Let me introduce Korean culture. | I'm interested in the culture of this country.
+W health | Health is the most important thing. | It's good for your health.
+# 06 | Visiting an Organization
+L Good morning, Director.
+L My name is {Kim Youngsu}, the leader of the volunteer team from Korea.
+L Thank you for giving us your time.
+L We are here today to discuss {a volunteer project}.
+L We hope to cooperate with you for a long time.
+L If you have any advice, please let us know.
+L This is a small gift from us.
+L Thank you very much.
+V Good morning, {President}.
+V We are here today to discuss {a student exchange}.
+W time | Do you have time? | I don't have time.
+W discuss | Let's discuss it together. | I want to discuss it with my team.
+W cooperate | Let's cooperate. | We cooperate with this school.
+W gift | Thank you for the gift. | Whose gift is this?
+# 07 | Introducing Team Members
+L Let me introduce our team members.
+L This is {Minji}, our Korean teacher.
+L This is Minjun. He is in charge of {computers}.
+L The person on the left is {Jimin}, a nurse.
+L Many of us are here for the first time.
+L We all came with a strong wish to work with you.
+L Please take good care of our team. Thank you.
+V This is Minjun. He is in charge of {sports}.
+V The person on the {right} is Jimin, a college student.
+W introduce | Let me introduce my family. | Please introduce your friend.
+W in charge of | I'm in charge of this work. | Who is in charge of this?
+W left | Go to the left. | The restroom is on the left.
+W first time | This is my first time. | Is this your first time here?
+T 영어로 다른 사람을 소개할 때는 He is…보다 [[This is]] + 이름으로 시작해요.
+# 08 | Speech at a Dinner
+L Good evening, everyone.
+L Thank you for preparing this delicious food for us.
+L You all worked very hard today.
+L I hope our friendship will last forever.
+L Please raise your glasses.
+L To {your health}, cheers!
+V To {the friendship} between the Philippines and Korea, cheers!
+V I don't drink alcohol, so I'll have {water} instead.
+W delicious | It's really delicious. | This food is delicious and not spicy.
+W prepare | I'll prepare dinner. | I prepared everything.
+W friendship | Friendship is precious. | This gift is a sign of our friendship.
+W glass | A glass of water, please. | My glass is empty.
+# 09 | Saying Goodbye and Thank You
+L Hello, everyone. Today is our last day.
+L Thank you all for taking good care of us for {two weeks}.
+L I was so happy because all the students studied hard.
+L I made many good memories in the Philippines.
+L When I go back to Korea, I will miss you all.
+L I hope to see you again. Thank you so much.
+V Thank you all for taking good care of us for {one month}.
+V I was so happy because {everyone in the village was kind}.
+W last day | When is the last day? | Tomorrow is the last day of class.
+W take care of | Please take good care of the children. | I take care of my grandmother.
+W memory | It's a really good memory. | Let's make many memories.
+W miss | I will miss you. | I miss my family.
+# 10 | Thank-You Speech at a Closing Ceremony
+L Good morning, Principal, teachers, and students.
+L Today, our {program} has come to a successful end.
+L On behalf of our team, I thank everyone who helped us.
+L Congratulations to all the students who received a certificate.
+L Students, I hope you will keep studying hard.
+L We will never forget the friendship we received here.
+L I wish you all good health and good luck. Thank you.
+V Today, our {Korean class} has come to a successful end.
+V I hope we will meet again {next year}.
+W on behalf of | Thank you on behalf of our class. | I will speak on behalf of everyone.
+W certificate | I received a certificate. | Please write your name on the certificate.
+W congratulations | Congratulations! | Congratulations on your birthday.
+W forget | Don't forget. | I forgot the name.
+# 11 | Thanking My Homestay Family
+L Dear Father, Mother, and family.
+L I'm going back to Korea {today}.
+L Thank you so much for taking care of me like your own child.
+L Mother, your food was so delicious. I will never forget it.
+L I felt at home here.
+L This is a small gift from my heart.
+L Please stay healthy. I will contact you again.
+V I'm going back to Korea {tomorrow}.
+V Mother, your {bread} was so delicious. I will never forget it.
+V I will visit you again {next year}.
+W family | There are four people in my family. | Where does your family live?
+W go back | When do you go back? | I want to go back home.
+W feel | I feel happy. | I don't feel well.
+W contact | I will contact you later. | Please contact me at this number.
+# 12 | Presenting Donations
+L Good morning, Principal and teachers.
+L Today, we would like to donate {books} and computers to your school.
+L These gifts come from the hearts of many Korean people.
+L I hope they will be helpful for {the students}.
+L I hope all the students will study with joy.
+L Thank you for giving us this opportunity.
+V Today, we would like to donate {sports equipment} to your school.
+V Today, we would like to donate medicine to {the hospital}.
+V I hope they will be helpful for {the people in the village}.
+W donate | I want to donate books. | We donated clothes.
+W helpful | It's very helpful. | Is this app helpful?
+W joy | Let's play with joy. | The children sing with joy.
+W opportunity | It's a good opportunity. | If I have an opportunity, I want to come again.
+N computer science | 컴퓨터 공학
+N play sports | 운동하다
+N make mistakes | 실수하다
+N neighbor | 이웃
+N anytime | 언제든지
+N plant trees | 나무를 심다
+N twice | 두 번
+N loudly | 크게
+N member | 구성원, 단원
+N warm welcome | 따뜻한 환영
+N professor | 교수
+N director | 원장, 국장
+N for a long time | 오랫동안
+N advice | 조언
+N exchange | 교류
+N forever | 영원히
+N cheers | 건배
+N instead | 대신
+N successful | 성공적인
+N equipment | 용품, 장비

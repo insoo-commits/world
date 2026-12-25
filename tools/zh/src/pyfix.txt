@@ -174,3 +174,46 @@
 受不了 | shou4 bu0 liao3
 好玩儿 | hao3 wan2 r0
 找不到 | zhao3 bu0 dao4
+# 인사말 원고 (tools/zh/src/speech.txt)
+敏智 | Min3 zhi4
+智敏 | Zhi4 min3
+敏俊 | Min3 jun4
+金英洙 | Jin1 Ying1 zhu1
+全州 | Quan2 zhou1
+~教韩语 | jiao1 Han2 yu3
+~教英语 | jiao1 Ying1 yu3
+~教音乐 | jiao1 yin1 yue4
+~教两次 | jiao1 liang3 ci4
+~教三次 | jiao1 san1 ci4
+长期 | chang2 qi1
+大学生 | da4 xue2 sheng0
+还要 | hai2 yao4
+帮助过 | bang1 zhu4 guo0
+开心地 | kai1 xin1 de0
+快乐地 | kuai4 le4 de0
+-在这里
+韩语 | Han2 yu3
+-我会
+-会教
+-多大
+-很美
+-很感兴趣
+-请原谅
+-再说
+-别怕
+-别忘记
+-大学教授
+-踢足球
+-往左边
+-合作愉快
+-身体健康
+-多多关照
+-结业证书
+-体育用品
+-再来
+-玩吧
+-感谢您
+-好了吗
+-上课开心
+-二十二岁
+-聊聊吧

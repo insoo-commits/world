@@ -258,3 +258,5 @@ if (ti > 0){
 for (const w of warn) console.log("warn:", w);
 console.log("lang/bn/data.js", fs.statSync(path.join(root, "lang/bn/data.js")).size, "· study bundles", nb.length, "· words", nw, "· sentences", ns, "· pages", Object.keys(P8).length, "+ help", Object.keys(H).length);
 module.exports = {counts: {bundles: nb.length, words: nw, sentences: ns}};
+/* 인사말 원고 (tools/bn/src/speech.txt) go in last */
+require("../core/speech/build.js").run("bn");

@@ -273,3 +273,5 @@ if (bad.size) console.log("warn: unread syllables:", [...bad].join(" "));
 console.log("lang/zh/data.js", fs.statSync(path.join(root, "lang/zh/data.js")).size, "· study bundles", nb.length, "· words", nw, "· sentences", ns, "· pages", Object.keys(P8).length, "+ help", Object.keys(H).length);
 module.exports = {counts: {bundles: nb.length, words: nw, sentences: ns}};
 if (need.size){ fs.writeFileSync("/tmp/zh-need.json", JSON.stringify([...need])); console.log("warn:", need.size, "texts have no pinyin yet -> /tmp/zh-need.json; run node tools/zh/py.js, then build again"); }
+/* 인사말 원고 (tools/zh/src/speech.txt) go in last */
+require("../core/speech/build.js").run("zh");

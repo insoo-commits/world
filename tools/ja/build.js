@@ -305,3 +305,5 @@ if (bad.size) console.log("warn: unread syllables:", [...bad].join(" "));
 console.log("lang/ja/data.js", fs.statSync(path.join(root, "lang/ja/data.js")).size, "· study bundles", nb.length, "· words", nw, "· sentences", ns, "· pages", Object.keys(P8).length, "+ help", Object.keys(H).length);
 module.exports = {counts: {bundles: nb.length, words: nw, sentences: ns}};
 if (need.size){ fs.writeFileSync("/tmp/ja-need.json", JSON.stringify([...need])); console.log("warn:", need.size, "texts have no reading yet -> /tmp/ja-need.json; run python3 tools/ja/yomi.py, then build again"); }
+/* 인사말 원고 (tools/ja/src/speech.txt) go in last */
+require("../core/speech/build.js").run("ja");

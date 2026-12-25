@@ -1,0 +1,13 @@
+minji = 민지
+Minji = 민지
+Minjun = 민준
+minjun = 민준
+jeonju = 전주
+Jeonju = 전주
+kim youngsu = 김영수
+Kim Youngsu = 김영수
+낌 Youngsu = 김영수
+낌 youngsu = 김영수
+jimin = 지민
+Jimin = 지민
+rượu = 르어우
