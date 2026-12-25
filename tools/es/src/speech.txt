@@ -1,0 +1,197 @@
+# 01 | Mi presentación en la escuela | Discurso / Hola · Gracias
+L Hola a todos.
+L Me llamo {Minji} y soy de Corea.
+L Soy estudiante universitaria y estudio {informática}.
+L Estoy aquí como voluntaria por {dos semanas}.
+L Voy a {enseñar coreano} y a hacer deporte con ustedes.
+L Apenas empecé a aprender español. Perdón si me equivoco.
+L Mucho gusto en conocerlos a todos. Gracias.
+V Soy estudiante universitaria y estudio {inglés}.
+V Soy {estudiante de secundaria}.
+V Estoy aquí como voluntaria por {un mes}.
+V Voy a {enseñar música} y a dibujar con ustedes.
+W todos | Bienvenidos todos. | ¿Todos están listos?
+W estudiante universitaria | Soy estudiante universitaria. | Hay muchas estudiantes universitarias. | 여자 대학생 · 남자는 estudiante universitario
+W enseñar | Me gusta enseñar inglés. | ¿Quién va a enseñar coreano?
+W perdón | Perdón por llegar tarde. | Perdón, ¿puede repetir, por favor?
+# 02 | Al llegar a la aldea
+L Buenos días, líder de la aldea y vecinos todos.
+L Somos voluntarios de Corea.
+L Me llamo {Minji} y soy estudiante universitaria.
+L Vamos a estar en esta aldea {diez días}.
+L Venimos a ayudar a {reparar la escuela} y a jugar con los niños.
+L Si necesitan ayuda, díganos en cualquier momento.
+L Muchas gracias por recibirnos.
+V Vamos a estar en esta aldea {una semana}.
+V Venimos a {pintar la escuela} y a sembrar árboles.
+V Me llamo Minji y soy {enfermera}.
+W voluntarios | Somos voluntarios. | ¿Cuántos voluntarios hay? | 자원봉사자들
+W aldea | La aldea es bonita. | ¿Cómo se llama esta aldea?
+W reparar | Vamos a reparar el techo. | ¿Puede reparar esta silla?
+W recibir | ¡Queremos recibirlos con alegría! | Gracias por recibirnos con cariño. | 맞이하다, 환영하다
+# 03 | Mi presentación con nuevos amigos
+L Hola, amigos.
+L Me llamo {Minjun} y tengo veintidós años.
+L Soy de {Jeonju}, Corea.
+L Me gusta {tomar fotos} y escuchar música de Guatemala.
+L Quiero tener muchos amigos guatemaltecos.
+L Hoy vamos a platicar mucho.
+L Mucho gusto.
+V Me llamo Minjun y tengo {diecinueve años}.
+V Soy de {Seúl}, Corea.
+V Me gusta {el fútbol} y también la comida de Guatemala.
+W amigos | Ellos son mis amigos. | Seamos amigos. | 친구들 · 한 사람은 amigo(남), amiga(여)
+W me gusta | Me gusta el café. | ¿Qué le gusta? A mí me gusta leer. | 저는 ~을 좋아해요
+W tomar fotos | ¿Puedo tomar fotos? | Vamos a tomar fotos juntos.
+W platicar | ¿Podemos platicar un momento? | Mañana vamos a platicar.
+T platicar는 과테말라·엘살바도르·멕시코에서 ‘이야기하다’로 자주 쓰는 말이에요. 다른 나라에서는 hablar도 많이 써요.
+# 04 | Saludo de la primera clase
+L Buenos días, alumnos.
+L Soy su maestra, me llamo {Minji} y soy de Corea.
+L Voy a enseñar {coreano} dos veces por semana.
+L Hoy vamos a aprender primero {los saludos}.
+L No tengan miedo de equivocarse. Hablen en voz alta.
+L Si no entienden, levanten la mano y pregunten.
+L Vamos a aprender juntos de forma divertida.
+V Voy a enseñar {computación} tres veces por semana.
+V Hoy vamos a aprender primero {los números}.
+W por semana | Nos vemos una vez por semana. | ¿Cuántas veces por semana viene?
+W tener miedo | No hay que tener miedo. | El niño tiene miedo de los perros.
+W levantar la mano | Hay que levantar la mano. | Levanten la mano los que saben.
+W divertida | Es muy divertida. | ¿La clase estuvo divertida? | 재미있는
+# 05 | Discurso de bienvenida
+L Buenos días, señor director, maestros y alumnos.
+L Me llamo {Kim Youngsu} y soy el líder del equipo de voluntarios de Corea.
+L Primero, gracias por su cálida bienvenida.
+L Nuestro equipo tiene {veinte personas} y vamos a estar aquí dos semanas.
+L Vamos a {enseñar coreano y computación} y a pintar la escuela.
+L También queremos aprender de ustedes la cultura de Guatemala.
+L Espero que trabajemos muy bien juntos.
+L Les deseo buena salud a todos. Muchas gracias.
+V Me llamo Kim Youngsu y soy {profesor de universidad}.
+V Nuestro equipo tiene {quince personas} y vamos a estar aquí un mes.
+V Vamos a {enseñar música}, hacer deporte y sembrar árboles.
+W director | ¿Dónde está el director? | Él es nuestro director.
+W líder | ¿Quién es el líder? | Yo soy el líder de este equipo.
+W cultura | Les voy a presentar la cultura de Corea. | Me interesa la cultura de este país.
+W salud | La salud es lo más importante. | Es bueno para la salud.
+# 06 | Visita a una institución
+L Buenos días, señor director.
+L Me llamo {Kim Youngsu} y soy el líder del equipo de voluntarios de Corea.
+L Gracias por darnos su tiempo.
+L Hoy venimos a conversar sobre {un proyecto de voluntariado}.
+L Queremos cooperar con ustedes por mucho tiempo.
+L Si tiene algún consejo, díganos, por favor.
+L Este es un pequeño regalo de nuestra parte.
+L Muchísimas gracias.
+V Buenos días, {señor rector}.
+V Hoy venimos a conversar sobre {un intercambio de estudiantes}.
+W tiempo | ¿Tiene tiempo? | No tengo tiempo.
+W conversar | Vamos a conversar juntos. | Quiero conversar con mi equipo. | 이야기를 나누다, 의논하다
+W cooperar | Vamos a cooperar juntos. | Nos gusta cooperar con esta escuela.
+W regalo | Gracias por el regalo. | ¿De quién es este regalo?
+# 07 | Presentación del equipo
+L Les voy a presentar a nuestro equipo.
+L Ella es {Minji}, maestra de coreano.
+L Él es Minjun, el encargado de {computación}.
+L La persona de la izquierda es {Jimin} y trabaja como enfermera.
+L Muchos vienen a Guatemala por primera vez.
+L Todos venimos con muchas ganas de trabajar con ustedes.
+L Les encargo mucho a mi equipo. Muchas gracias.
+V Él es Minjun, el encargado de {deportes}.
+V La persona de la {derecha} es Jimin y estudia en la universidad.
+W presentar | Les voy a presentar a mi familia. | ¿Me puede presentar a su amigo?
+W encargado | Yo soy el encargado de este trabajo. | ¿Quién es el encargado? | 담당자, 책임자
+W izquierda | Vaya a la izquierda. | El baño está a la izquierda.
+W primera vez | Es mi primera vez. | ¿Es su primera vez aquí?
+# 08 | Palabras en una cena
+L Buenas noches a todos.
+L Gracias por prepararnos esta comida tan rica.
+L Hoy todos trabajaron mucho.
+L Espero que nuestra amistad dure para siempre.
+L Por favor, levanten su vaso.
+L ¡Por {la salud} de todos, salud!
+V ¡Por {la amistad} entre Guatemala y Corea, salud!
+V Yo no tomo alcohol, así que voy a brindar con {agua}.
+W rica | La comida está muy rica. | Esta sopa es rica y no pica. | 맛있는
+W preparar | Yo voy a preparar la cena. | Ya terminé de preparar todo.
+W amistad | La amistad es valiosa. | Este regalo es una muestra de nuestra amistad.
+W vaso | Un vaso de agua, por favor. | El vaso está vacío.
+T salud는 ‘건강’이면서 ‘건배!’라는 뜻도 있어요. 잔을 들며 [[¡Salud!]]라고 하면 돼요.
+# 09 | Despedida y agradecimiento
+L Hola a todos. Hoy es nuestro último día.
+L Gracias a todos por cuidarnos tan bien durante {dos semanas}.
+L Todos los alumnos estudiaron mucho y me puse muy contenta.
+L Tengo muchos recuerdos bonitos de Guatemala.
+L Cuando regrese a Corea, los voy a extrañar.
+L Espero verlos otra vez. Muchísimas gracias.
+V Gracias a todos por cuidarnos tan bien durante {un mes}.
+V Toda la gente de la aldea {fue muy amable} y me puse muy contenta.
+W último día | ¿Cuándo es el último día? | Mañana es el último día de clases.
+W cuidar | Hay que cuidar bien a los niños. | Me toca cuidar a mi abuela.
+W recuerdos | Son recuerdos muy bonitos. | Vamos a hacer muchos recuerdos juntos.
+W extrañar | Te voy a extrañar. | Es normal extrañar a la familia.
+# 10 | Agradecimiento en la clausura
+L Buenos días, señor director, maestros y alumnos.
+L Hoy terminamos con éxito {nuestro programa}.
+L En nombre del equipo, agradezco a todos los que nos ayudaron.
+L Felicidades a todos los alumnos que recibieron su diploma.
+L Alumnos, espero que sigan estudiando con entusiasmo.
+L Nunca vamos a olvidar la amistad que recibimos aquí.
+L Les deseo a todos mucha salud y buena suerte. Muchas gracias.
+V Hoy terminamos con éxito {nuestra clase de coreano}.
+V Espero que nos veamos otra vez {el próximo año}.
+W en nombre de | Gracias en nombre de nuestra clase. | Voy a hablar en nombre de todos.
+W diploma | Recibí un diploma. | Escriba su nombre en el diploma.
+W felicidades | ¡Felicidades! | Felicidades por su cumpleaños.
+W olvidar | No lo voy a olvidar. | Perdón, acabo de olvidar el nombre.
+# 11 | Gracias a mi familia anfitriona
+L Papá, mamá y toda la familia.
+L {Hoy} regreso a Corea.
+L Muchas gracias por cuidarme como a una hija.
+L Mamá, su comida estuvo muy rica. Nunca la voy a olvidar.
+L Aquí me sentí como en mi propia casa.
+L Este es un pequeño regalo de todo corazón.
+L Cuídense mucho. Nos mantendremos en contacto.
+V {Mañana} regreso a Corea.
+V Mamá, su {pan} estuvo muy rico. Nunca lo voy a olvidar.
+V {El próximo año} voy a visitarlos otra vez.
+W familia | En mi familia somos cuatro. | ¿Dónde vive su familia?
+W regresar | ¿Cuándo va a regresar? | Quiero regresar a casa.
+W sentirse | Es bonito sentirse feliz. | Hoy me siento un poco mal.
+W contacto | Después me pongo en contacto. | Póngase en contacto con este número, por favor. | 연락
+# 12 | Entrega de donaciones
+L Buenos días, señor director y maestros.
+L Hoy queremos donar {libros} y computadoras a la escuela.
+L Estas cosas llevan el cariño de muchos coreanos.
+L Esperamos que sean útiles para {los alumnos}.
+L Espero que todos los alumnos estudien con alegría.
+L Gracias por darnos esta oportunidad.
+V Hoy queremos donar {artículos deportivos} a la escuela.
+V Hoy queremos donar medicinas {al hospital}.
+V Esperamos que sean útiles para {la gente de la aldea}.
+W donar | Quiero donar libros. | Vamos a donar ropa.
+W útiles | Son muy útiles. | ¿Estas aplicaciones son útiles? | 유용한, 도움이 되는
+W alegría | Jugamos con alegría. | Los niños cantan con alegría.
+W oportunidad | Es una buena oportunidad. | Si tengo la oportunidad, quiero venir otra vez.
+N informática | 컴퓨터 공학
+N hacer deporte | 운동하다
+N apenas | 막, 이제 겨우
+N vecinos | 이웃들
+N en cualquier momento | 언제든지
+N sembrar árboles | 나무를 심다
+N en voz alta | 큰 소리로
+N bienvenida | 환영
+N equipo | 팀, 봉사단
+N consejo | 조언
+N rector | 총장
+N intercambio | 교류
+N para siempre | 영원히
+N computación | 컴퓨터
+N con éxito | 성공적으로
+N entusiasmo | 열의
+N próximo año | 내년
+N de todo corazón | 진심으로
+N cariño | 정, 애정
+N artículos deportivos | 운동 용품
+N medicinas | 약

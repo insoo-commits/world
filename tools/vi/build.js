@@ -267,3 +267,5 @@ for (const w of warn) console.log("warn:", w);
 if (bad.size) console.log("warn: unread syllables:", [...bad].join(" "));
 console.log("lang/vi/data.js", fs.statSync(path.join(root, "lang/vi/data.js")).size, "· study bundles", nb.length, "· words", nw, "· sentences", ns, "· pages", Object.keys(P8).length, "+ help", Object.keys(H).length);
 module.exports = {counts: {bundles: nb.length, words: nw, sentences: ns}};
+/* 인사말 원고 (tools/vi/src/speech.txt) go in last */
+require("../core/speech/build.js").run("vi");

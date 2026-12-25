@@ -1,0 +1,6 @@
+Minjun = 민준
+Jeonju = 전주
+Youngsu = 영수
+Jimin = 지민
+Kim 영수 = 김영수
+킴 영수 = 김영수

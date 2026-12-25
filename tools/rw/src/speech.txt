@@ -1,0 +1,190 @@
+# 01 | Kwivuga ku ishuri | Ijambo / Muraho · Murakoze
+L Muraho mwese.
+L Nitwa {Minji}, nkomoka muri Koreya.
+L Ndi umunyeshuri wa kaminuza, niga {mudasobwa}.
+L Ndi hano nk'umukorerabushake mu {byumweru bibiri}.
+L {Nzigisha ikinyakoreya} kandi tuzakina siporo hamwe.
+L Natangiye kwiga ikinyarwanda vuba. Mumbabarire nimvuga nabi.
+L Nishimiye kubamenya mwese. Murakoze.
+V Ndi umunyeshuri wa kaminuza, niga {icyongereza}.
+V Ndi {umunyeshuri wo mu mashuri yisumbuye}.
+V Ndi hano nk'umukorerabushake mu {kwezi kumwe}.
+V {Nzigisha umuziki} kandi tuzashushanya hamwe.
+W mwese | Murakaza neza mwese. | Mwese muriteguye?
+W umunyeshuri wa kaminuza | Ndi umunyeshuri wa kaminuza. | Na we ni umunyeshuri wa kaminuza.
+W kwigisha | Nigisha icyongereza. | Ni nde wigisha ikinyakoreya?
+W mumbabarire | Mumbabarire natinze. | Mumbabarire, mwongere mubivuge.
+# 02 | Indamukanyo yo kugera mu mudugudu
+L Muraho, muyobozi w'umudugudu n'abaturage mwese.
+L Turi abakorerabushake bavuye muri Koreya.
+L Nitwa {Minji}, ndi umunyeshuri wa kaminuza.
+L Tuzamara {iminsi icumi} muri uyu mudugudu.
+L Twaje gufasha {gusana ishuri} no gukina n'abana.
+L Niba mukeneye ubufasha, mutubwire igihe cyose.
+L Murakoze cyane kutwakira.
+V Tuzamara {icyumweru kimwe} muri uyu mudugudu.
+V Twaje {gusiga irangi ishuri} no gutera ibiti.
+V Nitwa Minji, ndi {umuforomo}.
+W abakorerabushake | Turi abakorerabushake. | Abakorerabushake ni bangahe? | 자원봉사자들 · 한 사람은 umukorerabushake
+W umudugudu | Umudugudu ni mwiza. | Uyu mudugudu witwa ute?
+W gusana | Turashaka gusana igisenge. | Ushobora gusana iyi ntebe?
+W kwakira | Twishimiye kwakira abashyitsi! | Murakoze kutwakira neza.
+# 03 | Kwivuga mu nshuti nshya
+L Muraho nshuti.
+L Nitwa {Minjun}, mfite imyaka makumyabiri n'ibiri.
+L Nkomoka mu mujyi wa {Jeonju} muri Koreya.
+L Nkunda {gufotora} no kumva indirimbo zo mu Rwanda.
+L Ndashaka kugira inshuti nyinshi z'Abanyarwanda.
+L Uyu munsi tuganire cyane.
+L Nishimiye kubamenya.
+V Nitwa Minjun, mfite imyaka {cumi n'icyenda}.
+V Nkomoka mu mujyi wa {Seoul} muri Koreya.
+V Nkunda {umupira w'amaguru} n'ibiryo byo mu Rwanda.
+W inshuti | Uyu ni inshuti yanjye. | Tube inshuti.
+W gukunda | Nkunda ikawa. | Ukunda iki?
+W gufotora | Nshobora gufotora? | Tujye gufotora hamwe.
+W kuganira | Dushobora kuganira gato? | Ejo tuzaganira.
+# 04 | Indamukanyo y'isomo rya mbere
+L Muraho banyeshuri.
+L Ndi umwarimu wanyu, nitwa {Minji}, nkomoka muri Koreya.
+L Nzigisha {ikinyakoreya} kabiri mu cyumweru.
+L Uyu munsi turabanza kwiga {indamukanyo}.
+L Ntimutinye kwibeshya. Muvuge cyane.
+L Nimutumva, muzamure ukuboko mubaze.
+L Twigire hamwe twishimye.
+V Nzigisha {mudasobwa} gatatu mu cyumweru.
+V Uyu munsi turabanza kwiga {imibare}.
+W mu cyumweru | Duhura rimwe mu cyumweru. | Uza kangahe mu cyumweru?
+W gutinya | Ntutinye. | Umwana atinya imbwa.
+W kuzamura ukuboko | Zamura ukuboko. | Ubizi azamure ukuboko.
+W kwishima | Turishimye cyane. | Mwishimiye isomo?
+# 05 | Ijambo ryo mu birori byo kwakira
+L Mwaramutse, muyobozi w'ishuri, barimu namwe banyeshuri.
+L Nitwa {Kim Youngsu}, umuyobozi w'itsinda ry'abakorerabushake bo muri Koreya.
+L Mbere na mbere, murakoze kutwakira neza.
+L Itsinda ryacu rigizwe n'{abantu makumyabiri}, tuzamara hano ibyumweru bibiri.
+L {Tuzigisha ikinyakoreya na mudasobwa} kandi tuzasiga irangi ishuri.
+L Natwe turashaka kubigiraho umuco w'u Rwanda.
+L Nizeye ko tuzakorana neza.
+L Mbifurije mwese ubuzima bwiza. Murakoze.
+V Nitwa Kim Youngsu, {umwarimu wa kaminuza}.
+V Itsinda ryacu rigizwe n'{abantu cumi na batanu}, tuzamara hano ukwezi kumwe.
+V {Tuzigisha umuziki}, tuzakina siporo kandi tuzatera ibiti.
+W umuyobozi w'ishuri | Umuyobozi w'ishuri ari he? | Uyu ni umuyobozi w'ishuri ryacu.
+W umuyobozi | Umuyobozi ni nde? | Ndi umuyobozi w'iri tsinda.
+W umuco | Nzababwira umuco wa Koreya. | Nkunda umuco w'iki gihugu.
+W ubuzima | Ubuzima ni ingenzi cyane. | Ni byiza ku buzima.
+# 06 | Ijambo ryo gusura ikigo
+L Mwaramutse, nyakubahwa muyobozi.
+L Nitwa {Kim Youngsu}, umuyobozi w'itsinda ry'abakorerabushake bo muri Koreya.
+L Murakoze kuduha umwanya wanyu.
+L Uyu munsi twaje kuganira ku {mushinga w'ubukorerabushake}.
+L Turashaka gukorana namwe igihe kirekire.
+L Niba mufite inama, mutubwire.
+L Iyi ni impano nto tubahaye.
+L Murakoze cyane.
+V Mwaramutse, {nyakubahwa muyobozi wa kaminuza}.
+V Uyu munsi twaje kuganira ku {guhana abanyeshuri}.
+W umwanya | Ufite umwanya? | Nta mwanya mfite. | 시간, 짬
+W kuganira ku | Reka tuganire kuri ibi hamwe. | Ndashaka kuganira ku mushinga n'itsinda. | ~에 대해 의논하다
+W gukorana | Reka dukorane. | Dushaka gukorana n'iri shuri.
+W impano | Murakoze ku mpano. | Iyi mpano ni iya nde?
+# 07 | Kwerekana abagize itsinda
+L Reka mbereke abagize itsinda ryacu.
+L Uyu ni {Minji}, umwarimu w'ikinyakoreya.
+L Uyu ni Minjun, ushinzwe {mudasobwa}.
+L Uri ibumoso ni {Jimin}, umuforomo.
+L Benshi muri twe ni ubwa mbere baje mu Rwanda.
+L Twese twazanywe no gukorana namwe.
+L Turabasaba kudufasha. Murakoze.
+V Uyu ni Minjun, ushinzwe {siporo}.
+V Uri {iburyo} ni Jimin, umunyeshuri wa kaminuza.
+W kwereka | Reka nkwereke umuryango wanjye. | Nyereka inshuti yawe. | 보여 주다, 소개하다
+W ushinzwe | Ni njye ushinzwe aka kazi. | Ni nde ushinzwe hano? | ~을 맡은 사람, 담당자
+W ibumoso | Genda ibumoso. | Umusarani uri ibumoso.
+W ubwa mbere | Ni ubwa mbere. | Ni ubwa mbere uje hano?
+# 08 | Ijambo ryo ku meza
+L Mwiriwe mwese.
+L Murakoze kudutegurira ibiryo biryoshye.
+L Uyu munsi mwese mwakoze cyane.
+L Nizeye ko ubucuti bwacu buzahoraho.
+L Muzamure ibirahuri byanyu.
+L Ku {buzima} bwanyu, tunywe!
+V Ku {bucuti} bw'u Rwanda na Koreya, tunywe!
+V Sinywa inzoga, ndanywa {amazi}.
+W biryoshye | Biraryoshye cyane. | Ibi biryo biraryoshye kandi ntibirimo urusenda. | 맛있는
+W gutegura | Ndashaka gutegura ibiryo bya nimugoroba. | Narangije gutegura byose.
+W ubucuti | Ubucuti ni ingenzi. | Iyi mpano ni ikimenyetso cy'ubucuti bwacu.
+W ibirahuri | Mumpe ibirahuri bibiri by'amazi. | Ibirahuri birimo ubusa. | 잔들 · 하나는 ikirahuri
+# 09 | Ijambo ryo gusezera no gushimira
+L Muraho mwese. Uyu munsi ni umunsi wacu wa nyuma.
+L Murakoze mwese kutwitaho neza mu {byumweru bibiri}.
+L Abanyeshuri bose bize cyane, byaranshimishije.
+L Mfite urwibutso rwinshi rwiza rwo mu Rwanda.
+L Ninsubira muri Koreya, nzabakumbura mwese.
+L Nizeye ko tuzongera guhura. Murakoze cyane.
+V Murakoze mwese kutwitaho neza mu {kwezi kumwe}.
+V Abaturage bose {bagira umutima mwiza}, byaranshimishije.
+W umunsi wa nyuma | Umunsi wa nyuma ni ryari? | Ejo ni umunsi wa nyuma w'amasomo.
+W kwita ku | Mwite ku bana neza. | Nita kuri nyogokuru. | ~을 돌보다
+W urwibutso | Ni urwibutso rwiza cyane. | Reka tugire urwibutso rwinshi.
+W gukumbura | Nzagukumbura. | Nkumbuye umuryango wanjye.
+# 10 | Ijambo ryo gushimira mu gusoza
+L Mwaramutse, muyobozi w'ishuri, barimu namwe banyeshuri.
+L Uyu munsi {porogaramu yacu} irangiye neza.
+L Mu izina ry'itsinda, ndashimira abadufashije bose.
+L Ndashimira abanyeshuri bose babonye impamyabumenyi.
+L Banyeshuri, mukomeze kwiga cyane.
+L Ntituzibagirwa ubucuti twaboneye hano.
+L Mbifurije mwese ubuzima bwiza n'amahirwe masa. Murakoze.
+V Uyu munsi {isomo ryacu ry'ikinyakoreya} rirangiye neza.
+V Nizeye ko tuzongera guhura {umwaka utaha}.
+W mu izina rya | Murakoze mu izina ry'ishuri ryacu. | Ndavuga mu izina rya bose.
+W impamyabumenyi | Nabonye impamyabumenyi. | Andika izina ryawe ku mpamyabumenyi.
+W gushimira | Ndabashimiye! | Turagushimira ku isabukuru yawe. | 축하하다, 감사하다
+W kwibagirwa | Ntiwibagirwe. | Nibagiwe izina.
+# 11 | Gushimira umuryango wanyakiriye
+L Papa, mama n'umuryango wose.
+L {Uyu munsi} nsubiye muri Koreya.
+L Murakoze cyane kunyitaho nk'umwana wanyu.
+L Mama, ibiryo byawe byari biryoshye cyane. Sinzabyibagirwa.
+L Hano numvaga ndi mu rugo.
+L Iyi ni impano nto ivuye ku mutima.
+L Mugire ubuzima bwiza. Nzongera mbandikire.
+V {Ejo} nzasubira muri Koreya.
+V Mama, {ibirayi} byawe byari biryoshye cyane. Sinzabyibagirwa.
+V {Umwaka utaha} nzongera kubasura.
+W umuryango | Umuryango wanjye ugizwe n'abantu bane. | Umuryango wawe uba he?
+W gusubira | Uzasubira iwanyu ryari? | Ndashaka gusubira mu rugo.
+W kumva | Ndumva nishimye. | Ndumva ntameze neza. | 느끼다, 듣다
+W kwandikira | Nzakwandikira nyuma. | Nyandikira kuri iyi nimero. | ~에게 글을 써서 연락하다
+# 12 | Ijambo ryo gutanga impano
+L Mwaramutse, muyobozi w'ishuri namwe barimu.
+L Uyu munsi turatanga {ibitabo} na mudasobwa ku ishuri.
+L Ibi bintu bivuye ku mutima w'Abanyakoreya benshi.
+L Turizera ko bizagirira akamaro {abanyeshuri}.
+L Turifuza ko abanyeshuri bose biga bishimye.
+L Murakoze kuduha aya mahirwe.
+V Uyu munsi turatanga {ibikoresho bya siporo} ku ishuri.
+V Uyu munsi turatanga imiti {ku bitaro}.
+V Turizera ko bizagirira akamaro {abaturage}.
+W gutanga | Ndashaka gutanga ibitabo. | Twatanze imyenda.
+W akamaro | Bifite akamaro cyane. | Iyi porogaramu ifite akamaro? | 도움, 쓸모
+W bishimye | Abana barakina bishimye. | Abana bararirimba bishimye. | 즐겁게, 기쁘게(여러 사람이)
+W amahirwe | Ni amahirwe meza. | Nimbona amahirwe, ndashaka kongera kuza.
+N umukorerabushake | 자원봉사자
+N abaturage | 주민들
+N igihe cyose | 언제든지
+N gutera ibiti | 나무를 심다
+N gusiga irangi | 페인트칠하다
+N indamukanyo | 인사말
+N itsinda | 팀, 봉사단
+N mbere na mbere | 무엇보다 먼저
+N nyakubahwa | ~님(높임)
+N umushinga | 프로젝트
+N inama | 조언
+N amahirwe masa | 행운을 빌어요
+N umwaka utaha | 내년
+N umutima | 마음
+N ibikoresho | 용품, 도구
+N imiti | 약

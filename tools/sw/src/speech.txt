@@ -1,0 +1,197 @@
+# 01 | Kujitambulisha shuleni | Hotuba / Habari · Asante
+L Habari zenu, nyote.
+L Jina langu ni {Minji}, ninatoka Korea.
+L Mimi ni mwanafunzi wa chuo kikuu, ninasoma {kompyuta}.
+L Ninajitolea hapa kwa {wiki mbili}.
+L {Nitafundisha Kikorea} na tutacheza michezo pamoja.
+L Nimeanza kujifunza Kiswahili hivi karibuni. Samahani nikikosea.
+L Nimefurahi kuwafahamu nyote. Asanteni.
+V Mimi ni mwanafunzi wa chuo kikuu, ninasoma {Kiingereza}.
+V Mimi ni {mwanafunzi wa sekondari}.
+V Ninajitolea hapa kwa {mwezi mmoja}.
+V {Nitafundisha muziki} na tutachora picha pamoja.
+W nyote | Karibuni nyote. | Je, nyote mko tayari?
+W mwanafunzi wa chuo kikuu | Mimi ni mwanafunzi wa chuo kikuu. | Yeye pia ni mwanafunzi wa chuo kikuu.
+W kufundisha | Ninafundisha Kiingereza. | Nani anafundisha Kikorea?
+W samahani | Samahani, nimechelewa. | Samahani, sema tena tafadhali.
+# 02 | Salamu za kufika kijijini
+L Hamjambo, mwenyekiti wa kijiji na wanakijiji wote.
+L Sisi ni wafanyakazi wa kujitolea kutoka Korea.
+L Jina langu ni {Minji}, mimi ni mwanafunzi wa chuo kikuu.
+L Tutakaa katika kijiji hiki kwa {siku kumi}.
+L Tumekuja kusaidia {kukarabati shule} na kucheza na watoto.
+L Mkihitaji msaada, tuambieni wakati wowote.
+L Asanteni sana kwa kutukaribisha.
+V Tutakaa katika kijiji hiki kwa {wiki moja}.
+V Tumekuja {kupaka shule rangi} na kupanda miti.
+V Jina langu ni Minji, mimi ni {muuguzi}.
+W kujitolea | Ninapenda kujitolea. | Nataka kujitolea hapa. | 자원봉사하다
+W kijiji | Kijiji ni kizuri. | Kijiji hiki kinaitwaje?
+W kukarabati | Tunataka kukarabati paa. | Unaweza kukarabati kiti hiki?
+W kukaribisha | Tunafurahi kukaribisha wageni! | Asante kwa kutukaribisha vizuri.
+# 03 | Kujitambulisha kwa marafiki
+L Mambo, marafiki!
+L Jina langu ni {Minjun}, nina miaka ishirini na miwili.
+L Ninatoka mji wa {Jeonju}, Korea.
+L Ninapenda {kupiga picha} na kusikiliza nyimbo za Kitanzania.
+L Nataka kupata marafiki wengi Watanzania.
+L Leo tuzungumze sana.
+L Nimefurahi kukufahamu.
+V Jina langu ni Minjun, nina miaka {kumi na tisa}.
+V Ninatoka mji wa {Seoul}, Korea.
+V Ninapenda {mpira wa miguu} na chakula cha Kitanzania.
+W marafiki | Hawa ni marafiki zangu. | Tuwe marafiki. | 친구들 · 한 사람은 rafiki
+W kupenda | Ninapenda kahawa. | Unapenda nini?
+W kupiga picha | Naweza kupiga picha? | Twende kupiga picha pamoja.
+W kuzungumza | Tunaweza kuzungumza kidogo? | Tuzungumze kesho.
+T 또래끼리는 [[Mambo]]!(안녕!)라고 하면 [[Poa]]!(좋아!)라고 받아요. 어른께는 [[Shikamoo]]를 쓰세요.
+# 04 | Salamu za somo la kwanza
+L Hamjambo, wanafunzi.
+L Mimi ni mwalimu wenu, {Minji}, ninatoka Korea.
+L Nitafundisha {Kikorea} mara mbili kwa wiki.
+L Leo tutajifunza {salamu} kwanza.
+L Msiogope kukosea. Semeni kwa sauti kubwa.
+L Kama hamwelewi, nyoosheni mkono na muulize.
+L Tujifunze pamoja kwa furaha.
+V Nitafundisha {kompyuta} mara tatu kwa wiki.
+V Leo tutajifunza {namba} kwanza.
+W kwa wiki | Tunakutana mara moja kwa wiki. | Unakuja mara ngapi kwa wiki?
+W kuogopa | Usiogope. | Mtoto anaogopa mbwa.
+W kunyoosha mkono | Nyoosha mkono, tafadhali. | Anayejua anyooshe mkono.
+W furaha | Nina furaha sana. | Somo lilikuwa la furaha? | 즐거움, 기쁨
+# 05 | Hotuba ya sherehe ya kukaribishwa
+L Habari za asubuhi, mwalimu mkuu, walimu na wanafunzi.
+L Jina langu ni {Kim Youngsu}, kiongozi wa timu ya kujitolea kutoka Korea.
+L Kwanza, asanteni kwa kutukaribisha kwa ukarimu.
+L Timu yetu ina {watu ishirini} na tutakaa hapa kwa wiki mbili.
+L {Tutafundisha Kikorea na kompyuta} na kupaka shule rangi.
+L Sisi pia tunataka kujifunza utamaduni wa Tanzania kutoka kwenu.
+L Ninatumaini tutashirikiana vizuri.
+L Ninawatakia nyote afya njema. Asanteni.
+V Jina langu ni Kim Youngsu, {profesa wa chuo kikuu}.
+V Timu yetu ina {watu kumi na tano} na tutakaa hapa kwa mwezi mmoja.
+V {Tutafundisha muziki}, tutacheza michezo na kupanda miti.
+W mwalimu mkuu | Mwalimu mkuu yuko wapi? | Huyu ni mwalimu mkuu wetu.
+W kiongozi | Kiongozi ni nani? | Mimi ni kiongozi wa timu hii.
+W utamaduni | Nitaeleza utamaduni wa Korea. | Ninapenda utamaduni wa nchi hii.
+W afya | Afya ni muhimu zaidi. | Ni nzuri kwa afya.
+# 06 | Hotuba ya kutembelea taasisi
+L Habari za asubuhi, mheshimiwa mkurugenzi.
+L Jina langu ni {Kim Youngsu}, kiongozi wa timu ya kujitolea kutoka Korea.
+L Asante kwa kutupa muda wako.
+L Leo tumekuja kujadili {mradi wa kujitolea}.
+L Tunataka kushirikiana nanyi kwa muda mrefu.
+L Kama una ushauri, tafadhali tuambie.
+L Hii ni zawadi ndogo kutoka kwetu.
+L Asante sana.
+V Habari za asubuhi, {mheshimiwa makamu mkuu wa chuo}.
+V Leo tumekuja kujadili {kubadilishana wanafunzi}.
+W muda | Una muda? | Sina muda.
+W kujadili | Tukae kujadili pamoja. | Nataka kujadili na timu yangu.
+W kushirikiana | Tunapenda kushirikiana. | Tumeanza kushirikiana na shule hii.
+W zawadi | Asante kwa zawadi. | Zawadi hii ni ya nani?
+# 07 | Kuwatambulisha wanatimu
+L Ningependa kuwatambulisha wanatimu wetu.
+L Huyu ni {Minji}, mwalimu wa Kikorea.
+L Huyu ni Minjun, anasimamia {kompyuta}.
+L Aliye upande wa kushoto ni {Jimin}, muuguzi.
+L Wengi wetu tumekuja Tanzania kwa mara ya kwanza.
+L Sote tumekuja kwa moyo wa kufanya kazi pamoja nanyi.
+L Tunaomba mtusaidie. Asanteni.
+V Huyu ni Minjun, anasimamia {michezo}.
+V Aliye upande wa {kulia} ni Jimin, mwanafunzi wa chuo kikuu.
+W kutambulisha | Nataka kutambulisha familia yangu. | Unaweza kutambulisha rafiki yako?
+W kusimamia | Ninasimamia kazi hii. | Nani anasimamia hapa?
+W kushoto | Nenda kushoto. | Choo kiko kushoto.
+W mara ya kwanza | Hii ni mara ya kwanza. | Je, ni mara ya kwanza kuja hapa?
+# 08 | Hotuba ya chakula cha jioni
+L Habari za jioni, nyote.
+L Asanteni kwa kutuandalia chakula kitamu.
+L Leo nyote mmefanya kazi kubwa.
+L Ninatumaini urafiki wetu utadumu milele.
+L Tafadhali, inueni glasi zenu.
+L Kwa {afya} yenu, maisha marefu!
+V Kwa {urafiki} wa Tanzania na Korea, maisha marefu!
+V Mimi sinywi pombe, kwa hiyo nitakunywa {maji}.
+W kitamu | Chakula ni kitamu sana. | Chakula hiki ni kitamu na si kikali.
+W kuandaa | Nitaandaa chakula cha jioni. | Nimemaliza kuandaa kila kitu.
+W urafiki | Urafiki ni wa thamani. | Zawadi hii ni ishara ya urafiki wetu.
+W glasi | Naomba glasi ya maji. | Glasi yangu ni tupu.
+# 09 | Shukrani za kuagana
+L Habari zenu, nyote. Leo ni siku yetu ya mwisho.
+L Asanteni nyote kwa kututunza vizuri kwa {wiki mbili}.
+L Wanafunzi wote walisoma kwa bidii, kwa hiyo nilifurahi sana.
+L Nina kumbukumbu nyingi nzuri za Tanzania.
+L Nikirudi Korea, nitawakumbuka nyote.
+L Ninatumaini tutaonana tena. Asanteni sana.
+V Asanteni nyote kwa kututunza vizuri kwa {mwezi mmoja}.
+V Wanakijiji wote {ni wakarimu}, kwa hiyo nilifurahi sana.
+W siku ya mwisho | Siku ya mwisho ni lini? | Kesho ni siku ya mwisho ya masomo.
+W kutunza | Tunapaswa kutunza watoto vizuri. | Ninamtunza bibi yangu.
+W kumbukumbu | Ni kumbukumbu nzuri sana. | Tutengeneze kumbukumbu nyingi.
+W kukumbuka | Nitakukumbuka. | Ninaikumbuka familia yangu. | 그리워하다, 기억하다
+# 10 | Hotuba ya shukrani ya kufunga
+L Habari za asubuhi, mwalimu mkuu, walimu na wanafunzi.
+L Leo {programu yetu} imemalizika vizuri.
+L Kwa niaba ya timu, ninawashukuru wote waliotusaidia.
+L Hongereni wanafunzi wote mliopata cheti.
+L Wanafunzi, endeleeni kusoma kwa bidii.
+L Hatutasahau urafiki tulioupata hapa.
+L Ninawatakia nyote afya njema na bahati njema. Asanteni.
+V Leo {darasa letu la Kikorea} limemalizika vizuri.
+V Ninatumaini tutaonana tena {mwaka ujao}.
+W kwa niaba ya | Asante kwa niaba ya darasa letu. | Nitazungumza kwa niaba ya wote.
+W cheti | Nimepata cheti. | Andika jina lako kwenye cheti.
+W hongera | Hongera! | Hongera kwa siku ya kuzaliwa.
+W kusahau | Usisahau. | Nimesahau jina.
+# 11 | Shukrani kwa familia mwenyeji
+L Baba, mama na familia yote.
+L {Leo} ninarudi Korea.
+L Asanteni sana kwa kunitunza kama mtoto wenu.
+L Mama, chakula chako kilikuwa kitamu sana. Sitasahau.
+L Hapa nilijisikia kama niko nyumbani.
+L Hii ni zawadi ndogo kutoka moyoni mwangu.
+L Muwe na afya njema. Nitawasiliana nanyi tena.
+V {Kesho} ninarudi Korea.
+V Mama, {ugali wako} ulikuwa mtamu sana. Sitasahau.
+V {Mwaka ujao} nitakuja kuwatembelea tena.
+W familia | Familia yangu ina watu wanne. | Familia yako inaishi wapi?
+W kurudi | Unarudi lini? | Nataka kurudi nyumbani.
+W kujisikia | Ninajisikia furaha. | Sijisikii vizuri.
+W kuwasiliana | Tutawasiliana baadaye. | Tafadhali wasiliana na namba hii.
+# 12 | Hotuba ya kukabidhi msaada
+L Habari za asubuhi, mwalimu mkuu na walimu wote.
+L Leo tunatoa {vitabu} na kompyuta kwa shule.
+L Vitu hivi vimetoka moyoni mwa Wakorea wengi.
+L Tunatumaini vitakuwa na manufaa kwa {wanafunzi}.
+L Tunatumaini wanafunzi wote watasoma kwa furaha.
+L Asanteni kwa kutupa nafasi hii.
+V Leo tunatoa {vifaa vya michezo} kwa shule.
+V Leo tunatoa dawa kwa {hospitali}.
+V Tunatumaini vitakuwa na manufaa kwa {wanakijiji}.
+W kutoa | Nataka kutoa vitabu. | Tulitoa nguo.
+W manufaa | Ina manufaa sana. | Je, programu hii ina manufaa? | 도움, 유익함
+W kwa furaha | Tucheze kwa furaha. | Watoto wanaimba kwa furaha.
+W nafasi | Ni nafasi nzuri. | Nikipata nafasi, nataka kuja tena.
+N kucheza michezo | 운동하다
+N hivi karibuni | 최근에, 막
+N mwenyekiti | 대표, 위원장
+N wanakijiji | 마을 사람들
+N wakati wowote | 언제든지
+N kupanda miti | 나무를 심다
+N muuguzi | 간호사
+N sauti kubwa | 큰 소리
+N ukarimu | 친절, 환대
+N timu | 팀, 봉사단
+N kutumaini | 바라다
+N profesa | 교수
+N mheshimiwa | ~님(높임)
+N mkurugenzi | 원장, 국장
+N mradi | 프로젝트
+N ushauri | 조언
+N milele | 영원히
+N maisha marefu | 만수무강, 건배
+N kwa bidii | 열심히
+N mwaka ujao | 내년
+N vifaa | 용품, 도구
+N dawa | 약

@@ -1,0 +1,10 @@
+Minji = 민지
+minji = 민지
+Minjun = 민준
+minjun = 민준
+Jeonju = 전주
+jeonju = 전주
+Youngsu = 영수
+youngsu = 영수
+Jimin = 지민
+jimin = 지민

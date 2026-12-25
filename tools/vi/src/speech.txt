@@ -1,0 +1,207 @@
+# 01 | Tự giới thiệu ở trường | Phát biểu / Xin chào · Cảm ơn
+L Xin chào tất cả các bạn.
+L Tôi tên là {Minji}, tôi đến từ Hàn Quốc.
+L Tôi là sinh viên và học ngành {máy tính}.
+L Tôi làm tình nguyện ở đây {hai tuần}.
+L Tôi sẽ {dạy tiếng Hàn} và chơi thể thao cùng các bạn.
+L Tôi mới bắt đầu học tiếng Việt. Nếu nói sai, xin các bạn thông cảm.
+L Rất vui được gặp tất cả các bạn. Xin cảm ơn.
+V Tôi là sinh viên và học ngành {tiếng Anh}.
+V Tôi là {học sinh cấp ba}.
+V Tôi làm tình nguyện ở đây {một tháng}.
+V Tôi sẽ {dạy âm nhạc} và vẽ tranh cùng các bạn.
+W tất cả các bạn | Chào mừng tất cả các bạn. | Tất cả các bạn đã sẵn sàng chưa?
+W sinh viên | Tôi là sinh viên. | Có nhiều sinh viên.
+W dạy | Tôi dạy tiếng Anh. | Ai dạy tiếng Hàn?
+W thông cảm | Tôi đến muộn, xin thông cảm. | Xin thông cảm, làm ơn nói lại một lần nữa. | 양해하다, 이해해 주다
+# 02 | Chào hỏi khi đến làng
+L Xin chào bác trưởng thôn và bà con trong làng.
+L Chúng tôi là tình nguyện viên đến từ Hàn Quốc.
+L Tôi tên là {Minji}, tôi là sinh viên.
+L Chúng tôi sẽ ở làng này {mười ngày}.
+L Chúng tôi đến để giúp {sửa trường học} và chơi với các em nhỏ.
+L Nếu cần giúp gì, xin cứ nói với chúng tôi bất cứ lúc nào.
+L Cảm ơn bà con rất nhiều vì đã chào đón chúng tôi.
+V Chúng tôi sẽ ở làng này {một tuần}.
+V Chúng tôi đến để {sơn trường học} và trồng cây.
+V Tôi tên là Minji, tôi là {y tá}.
+W tình nguyện viên | Tôi là tình nguyện viên. | Có bao nhiêu tình nguyện viên?
+W làng | Làng này đẹp quá. | Làng này tên là gì?
+W sửa | Chúng tôi sửa mái nhà. | Có thể sửa cái ghế này không?
+W chào đón | Chúng tôi rất vui được chào đón các bạn! | Cảm ơn vì đã chào đón nồng nhiệt.
+T 시골 마을에서는 주민들을 [[bà con]](마을 분들)이라고 부르면 친근하게 들려요.
+# 03 | Tự giới thiệu với bạn mới
+L Chào các bạn.
+L Mình tên là {Minjun}, mình hai mươi hai tuổi.
+L Mình đến từ {Jeonju}, Hàn Quốc.
+L Mình thích {chụp ảnh} và nghe nhạc Việt Nam.
+L Mình muốn có nhiều bạn người Việt Nam.
+L Hôm nay chúng ta nói chuyện thật nhiều nhé.
+L Rất vui được làm quen.
+V Mình tên là Minjun, mình {mười chín tuổi}.
+V Mình đến từ {Seoul}, Hàn Quốc.
+V Mình thích {bóng đá} và món ăn Việt Nam.
+W bạn | Đây là bạn của tôi. | Chúng ta làm bạn nhé.
+W thích | Tôi thích cà phê. | Bạn thích gì?
+W chụp ảnh | Tôi chụp ảnh được không? | Chúng ta cùng chụp ảnh nhé.
+W nói chuyện | Chúng ta nói chuyện một chút được không? | Ngày mai nói chuyện nhé.
+T 또래끼리는 나를 [[mình]], 상대를 [[bạn]]이라고 해요. 어른 앞에서는 [[tôi]]를 써요.
+# 04 | Lời chào buổi học đầu tiên
+L Chào các em học sinh.
+L Cô tên là {Minji}, cô đến từ Hàn Quốc.
+L Cô sẽ dạy {tiếng Hàn} một tuần hai lần.
+L Hôm nay, chúng ta sẽ học {lời chào} trước.
+L Các em đừng sợ sai. Hãy nói thật to.
+L Nếu không hiểu, các em hãy giơ tay và hỏi.
+L Chúng ta cùng học thật vui nhé.
+V Cô sẽ dạy {máy tính} một tuần ba lần.
+V Hôm nay, chúng ta sẽ học {số đếm} trước.
+W một tuần | Chúng ta gặp nhau một tuần một lần. | Bạn đến một tuần mấy lần? | 일주일(에)
+W sợ | Đừng sợ. | Em bé sợ chó.
+W giơ tay | Hãy giơ tay lên. | Ai biết thì giơ tay.
+W vui | Vui quá. | Giờ học có vui không?
+T 여자 선생님은 학생 앞에서 자신을 [[cô]], 남자 선생님은 [[thầy]]라고 해요. 학생은 [[em]]이라고 불러요.
+# 05 | Phát biểu tại lễ chào mừng
+L Kính chào thầy hiệu trưởng, các thầy cô và các em học sinh.
+L Tôi là {Kim Youngsu}, trưởng đoàn tình nguyện viên Hàn Quốc.
+L Trước hết, xin cảm ơn quý vị đã chào đón chúng tôi nồng nhiệt.
+L Đoàn chúng tôi có {hai mươi người} và sẽ ở đây hai tuần.
+L Chúng tôi sẽ {dạy tiếng Hàn}, dạy máy tính và sơn trường học.
+L Chúng tôi cũng muốn học hỏi văn hóa Việt Nam từ quý vị.
+L Tôi hy vọng chúng ta sẽ hợp tác tốt đẹp.
+L Kính chúc quý vị dồi dào sức khỏe. Xin cảm ơn.
+V Tôi là Kim Youngsu, {giáo sư đại học}.
+V Đoàn chúng tôi có {mười lăm người} và sẽ ở đây một tháng.
+V Chúng tôi sẽ {dạy âm nhạc}, chơi thể thao và trồng cây.
+W hiệu trưởng | Thầy hiệu trưởng ở đâu? | Đây là hiệu trưởng của chúng tôi.
+W trưởng đoàn | Ai là trưởng đoàn? | Tôi là trưởng đoàn của đoàn này.
+W văn hóa | Tôi sẽ giới thiệu văn hóa Hàn Quốc. | Tôi quan tâm đến văn hóa của đất nước này.
+W sức khỏe | Sức khỏe là quan trọng nhất. | Cái này tốt cho sức khỏe.
+# 06 | Phát biểu khi thăm cơ quan
+L Kính chào ông giám đốc.
+L Tôi là {Kim Youngsu}, trưởng đoàn tình nguyện viên Hàn Quốc.
+L Cảm ơn ông đã dành thời gian cho chúng tôi.
+L Hôm nay chúng tôi đến để trao đổi về {dự án tình nguyện}.
+L Chúng tôi mong được hợp tác lâu dài.
+L Nếu có lời khuyên, xin ông cho chúng tôi biết.
+L Đây là món quà nhỏ của chúng tôi.
+L Xin chân thành cảm ơn.
+V Kính chào {thầy hiệu trưởng trường đại học}.
+V Hôm nay chúng tôi đến để trao đổi về {việc giao lưu sinh viên}.
+W thời gian | Bạn có thời gian không? | Tôi không có thời gian.
+W trao đổi | Chúng ta cùng trao đổi nhé. | Tôi muốn trao đổi với đoàn. | 의견을 나누다, 의논하다
+W hợp tác | Chúng ta cùng hợp tác nhé. | Chúng tôi đang hợp tác với trường này.
+W quà | Cảm ơn món quà của bạn. | Món quà này của ai?
+# 07 | Giới thiệu thành viên trong đoàn
+L Tôi xin giới thiệu các thành viên trong đoàn.
+L Đây là {Minji}, giáo viên tiếng Hàn.
+L Đây là Minjun, người phụ trách {máy tính}.
+L Người ở bên trái là {Jimin}, y tá.
+L Nhiều thành viên đến Việt Nam lần đầu tiên.
+L Tất cả đều quyết tâm đến đây để làm việc cùng quý vị.
+L Mong quý vị giúp đỡ đoàn chúng tôi. Xin cảm ơn.
+V Đây là Minjun, người phụ trách {thể thao}.
+V Người ở {bên phải} là Jimin, sinh viên.
+W giới thiệu | Tôi xin giới thiệu gia đình tôi. | Hãy giới thiệu bạn của bạn nhé.
+W phụ trách | Tôi phụ trách việc này. | Ai là người phụ trách?
+W bên trái | Hãy đi về bên trái. | Nhà vệ sinh ở bên trái.
+W lần đầu tiên | Đây là lần đầu tiên của tôi. | Bạn đến đây lần đầu tiên à?
+# 08 | Phát biểu trong bữa tiệc
+L Xin chào buổi tối quý vị.
+L Cảm ơn quý vị đã chuẩn bị món ăn rất ngon cho chúng tôi.
+L Hôm nay tất cả mọi người đã vất vả nhiều.
+L Tôi mong tình bạn của chúng ta sẽ còn mãi.
+L Xin mời quý vị nâng ly.
+L Chúc {sức khỏe} quý vị, cạn ly!
+V Vì {tình hữu nghị} Việt Nam và Hàn Quốc, cạn ly!
+V Tôi không uống được rượu, nên tôi xin uống {nước} thay.
+W ngon | Ngon lắm. | Món này ngon và không cay.
+W chuẩn bị | Tôi sẽ chuẩn bị bữa tối. | Tôi đã chuẩn bị xong rồi.
+W tình bạn | Tình bạn rất quý. | Món quà này thể hiện tình bạn của chúng ta.
+W ly | Cho tôi một ly nước. | Ly của tôi hết rồi.
+T 베트남 회식에서는 모두 함께 [[Một, hai, ba, dô!]](하나, 둘, 셋, 건배!)라고 외치기도 해요.
+# 09 | Lời cảm ơn khi chia tay
+L Xin chào tất cả mọi người. Hôm nay là ngày cuối cùng của chúng tôi.
+L Cảm ơn mọi người đã chăm sóc chúng tôi rất tốt trong {hai tuần} qua.
+L Các em học sinh đều học rất chăm chỉ nên tôi rất vui.
+L Tôi có nhiều kỷ niệm đẹp ở Việt Nam.
+L Khi về Hàn Quốc, tôi sẽ nhớ mọi người lắm.
+L Mong được gặp lại mọi người. Xin cảm ơn rất nhiều.
+V Cảm ơn mọi người đã chăm sóc chúng tôi rất tốt trong {một tháng} qua.
+V Bà con trong làng đều {rất tốt bụng} nên tôi rất vui.
+W ngày cuối cùng | Ngày cuối cùng là khi nào? | Ngày mai là ngày cuối cùng của lớp học.
+W chăm sóc | Hãy chăm sóc các em nhỏ nhé. | Tôi chăm sóc bà tôi.
+W kỷ niệm | Đây là một kỷ niệm rất đẹp. | Chúng ta hãy tạo nhiều kỷ niệm nhé.
+W nhớ | Mình sẽ nhớ bạn. | Tôi nhớ gia đình.
+# 10 | Lời cảm ơn tại lễ bế giảng
+L Kính chào thầy hiệu trưởng, các thầy cô và các em học sinh.
+L Hôm nay {chương trình} của chúng tôi đã kết thúc tốt đẹp.
+L Thay mặt đoàn, tôi xin cảm ơn tất cả những người đã giúp đỡ chúng tôi.
+L Xin chúc mừng tất cả các em đã nhận được giấy chứng nhận.
+L Mong các em tiếp tục học tập chăm chỉ.
+L Chúng tôi sẽ không quên tình bạn đã nhận được ở đây.
+L Kính chúc quý vị mạnh khỏe và may mắn. Xin cảm ơn.
+V Hôm nay {lớp học tiếng Hàn} của chúng tôi đã kết thúc tốt đẹp.
+V Mong chúng ta gặp lại nhau vào {năm sau}.
+W thay mặt | Thay mặt lớp, tôi xin cảm ơn. | Tôi xin thay mặt mọi người phát biểu.
+W giấy chứng nhận | Tôi đã nhận được giấy chứng nhận. | Hãy viết tên vào giấy chứng nhận.
+W chúc mừng | Xin chúc mừng! | Chúc mừng sinh nhật.
+W quên | Đừng quên nhé. | Tôi quên tên rồi.
+# 11 | Cảm ơn gia đình chủ nhà
+L Con chào bố, mẹ và cả gia đình.
+L {Hôm nay} con về Hàn Quốc.
+L Con cảm ơn bố mẹ rất nhiều vì đã chăm sóc con như con ruột.
+L Món ăn của mẹ ngon lắm. Con sẽ không quên.
+L Ở đây con cảm thấy như ở nhà mình.
+L Đây là món quà nhỏ từ tấm lòng của con.
+L Bố mẹ giữ gìn sức khỏe nhé. Con sẽ liên lạc lại.
+V {Ngày mai} con về Hàn Quốc.
+V {Món phở} của mẹ ngon lắm. Con sẽ không quên.
+V {Năm sau} con sẽ lại đến thăm.
+W gia đình | Gia đình tôi có bốn người. | Gia đình bạn sống ở đâu?
+W về | Khi nào bạn về? | Tôi muốn về nhà.
+W cảm thấy | Tôi cảm thấy hạnh phúc. | Tôi cảm thấy không khỏe.
+W liên lạc | Tôi sẽ liên lạc sau. | Hãy liên lạc với tôi qua số này.
+T 홈스테이 부모님 앞에서는 자신을 [[con]](자식)이라고 하면 아주 정답게 들려요.
+# 12 | Phát biểu khi trao tặng
+L Kính chào thầy hiệu trưởng và các thầy cô.
+L Hôm nay chúng tôi xin tặng {sách} và máy tính cho trường.
+L Những món quà này là tấm lòng của nhiều người Hàn Quốc.
+L Mong rằng những món quà này sẽ có ích cho {các em học sinh}.
+L Mong tất cả các em học tập vui vẻ.
+L Cảm ơn quý vị đã cho chúng tôi cơ hội này.
+V Hôm nay chúng tôi xin tặng {dụng cụ thể thao} cho trường.
+V Hôm nay chúng tôi xin tặng thuốc cho {bệnh viện}.
+V Mong rằng những món quà này sẽ có ích cho {bà con trong làng}.
+W tặng | Tôi muốn tặng sách. | Chúng tôi đã tặng quần áo.
+W có ích | Rất có ích. | Ứng dụng này có ích không?
+W vui vẻ | Chúng ta chơi vui vẻ nhé. | Các em hát rất vui vẻ.
+W cơ hội | Đây là cơ hội tốt. | Nếu có cơ hội, tôi muốn đến lại.
+N ngành | 전공, 분야
+N chơi thể thao | 운동하다
+N mới bắt đầu | 막 시작하다
+N trưởng thôn | 이장
+N bà con | 마을 분들
+N bất cứ lúc nào | 언제든지
+N trồng cây | 나무를 심다
+N hãy | ~하세요
+N kính chào | 안녕하십니까(격식)
+N quý vị | 여러분(높임)
+N nồng nhiệt | 따뜻하게, 열렬히
+N trước hết | 먼저, 우선
+N hy vọng | 바라다
+N giáo sư | 교수
+N giám đốc | 원장, 사장
+N dự án | 프로젝트
+N lời khuyên | 조언
+N giao lưu | 교류
+N thành viên | 단원, 구성원
+N quyết tâm | 마음먹다
+N giúp đỡ | 돕다
+N nâng ly | 잔을 들다
+N cạn ly | 건배
+N kết thúc | 끝나다
+N chăm chỉ | 열심히
+N may mắn | 행운
+N tấm lòng | 마음, 정성
+N dụng cụ thể thao | 운동 용품
