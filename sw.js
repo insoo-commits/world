@@ -1,5 +1,6 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.236.0";
+const SHELL="speakworld-shell-v1.237.0";
+/* v1.237.0 (RYU 2026-12-25 "자신을 소개하는 인사말 … 수료식 등에서 전하는 감사의 인사말 등 간단한 원고", "작성되는 대로 배포하고, 나머지 언어도"): 인사말 원고 — new sub after 봉사활동 in 기초회화, Lao first: 12 speeches (b.sp voice, b.dl lines with a swap slot, b.sv 바꿔 말하기) shown before the word cards with the 가리기 buttons; source tools/lo/add/speech.txt */
 /* v1.236.0 (RYU 2026-12-24 "몇 개의 단어 중에서 몇 개가 별표 처리되었는지 숫자로", "별표만 넣고 체크는 빼자"): 종합정리 shows ★ known / all words (every ★ green, some orange, none purple) instead of ✓, in 학습안내 04 수강 현황 and the 다른 묶음 list (rvCount in app.js). */
 /* v1.235.0 (RYU 2026-12-24 "묶음·소분류별 교재 PDF 내려받기, 내용이 바뀌면 자동 갱신", A+D as in JeyCampus): 교재 PDF — a PDF button in the bundle head (이 묶음 / 소분류 교재) and 학습안내 05 교재 PDF (the shelf). Books: tools/book/book.js, made by .github/workflows/textbook-pdf.yml into the branch textbooks, index book/<lang>.json, served at book/<lang>/<sub>.pdf (tools/cf-build.js). */
 /* v1.234.0 (RYU 2026-12-23 "sw 에 일본어 넣자. 예문은 3개씩"): Japanese pack (ja, 15th language, last in the list): 133 bundles, 706 words with 3 examples each, kana + Hangul readings, ja-JP Nanami / Keita voices; the PC language card now shows all 15 rows beside the settings card (the 언어 찾기 box appears from 15 languages). */

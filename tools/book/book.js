@@ -23,15 +23,16 @@ const ex=e=>`<li><div class="k">${tl(e[0])}</div><div class="r">${esc(e[1])}</di
 const word=x=>{const note=String(x[1]||""),m=String(x[3]||""),extra=note.split(" · ").slice(1).join(" · ");
   return `<article class="w"><div class="hd"><b class="tl" lang="${lang}">${esc(x[0])}</b><span class="r">${esc(x[2])}</span><span class="t">${esc(m||note)}</span>${extra?`<span class="h">${esc(extra)}</span>`:""}</div><ol>${(x[4]||[]).map(ex).join("")}</ol></article>`};
 const sec=(k,body,cls)=>body?`<section class="s${cls?" "+cls:""}"><h3>${k}</h3>${body}</section>`:"";
-function body(b){const len=a=>a&&a.length,lis=!!b.lis;
-  const dl=sec(lis?"본문":"대화",len(b.dl)?`<div class="dl${b.dl.some(d=>d[0])?"":" one"}">${b.dl.map(d=>`<div class="ln"><b class="who">${esc(d[0]||"")}</b><div><div class="k">${tl(d[1])}</div><div class="r">${esc(d[2]||"")}</div></div><div class="t">${esc(d[3])}</div></div>`).join("")}</div>`:"");
+function body(b){const len=a=>a&&a.length,sp=!!b.sp,lis=!!b.lis||sp;/* b.sp = 인사말 원고: speech first, then 바꿔 말하기 (b.sv) */
+  const dl=sec(sp?"원고":lis?"본문":"대화",len(b.dl)?`<div class="dl${b.dl.some(d=>d[0])?"":" one"}">${b.dl.map(d=>`<div class="ln"><b class="who">${esc(d[0]||"")}</b><div><div class="k">${tl(d[1])}</div><div class="r">${esc(d[2]||"")}</div></div><div class="t">${esc(d[3])}</div></div>`).join("")}</div>`:"");
   return [
     len(b.tp)?`<aside class="tips"><b>도움말</b><ol>${b.tp.map(t=>`<li>${esc(String(t).replace(/^•\s*/,""))}</li>`).join("")}</ol></aside>`:"",
     lis?dl:"",
+    sec("바꿔 말하기",sp&&len(b.sv)?`<div class="dl">${b.sv.map(d=>`<div class="ln"><b class="who">${esc(d[0])}</b><div><div class="k">${tl(d[1])}</div><div class="r">${esc(d[2]||"")}</div></div><div class="t">${esc(d[3])}</div></div>`).join("")}</div>`:""),
     sec(lis?"단어":"단어와 예문",len(b.w)?b.w.map(word).join(""):""),
     sec("짝말",len(b.pr)?`<div class="pr">${b.pr.map(p=>`<div>${p.map(z=>`<span><b class="tl" lang="${lang}">${esc(z[0])}</b><em class="r">${esc(z[1])}</em><i class="t">${esc(z[2])}</i></span>`).join('<u>↔</u>')}</div>`).join("")}</div>`:""),
     lis?"":dl,
-    sec("정리",len(b.sm)?`<div class="rule"><div class="k">${tl(b.sm[0])}</div><div class="r">${esc(b.sm[1]||"")}</div><div class="t">${esc(b.sm[2]||"")}</div></div>`:""),
+    sec("정리",len(b.sm)&&b.sm[0]?`<div class="rule"><div class="k">${tl(b.sm[0])}</div><div class="r">${esc(b.sm[1]||"")}</div><div class="t">${esc(b.sm[2]||"")}</div></div>`:""),
     sec("확인 문제",len(b.qz)?`<ol class="qz">${b.qz.map(q=>`<li><div>${esc(q[0])}</div><u></u></li>`).join("")}</ol><div class="an"><b>답</b> ${b.qz.map((q,i)=>`<span>${i+1}. ${esc(q[1])}</span>`).join(" ")}</div>`:"")].join("")}
 function html(s,date){const rows=s.b,m=meta.c,no=rows[0].split("-").slice(0,2).join("-"),js=x=>JSON.stringify(String(x));
   const BOX=`font:500 8.4pt Pretendard,"Noto Sans";color:#55657A;`,NUM=`font:700 10pt "Space Grotesk";color:${m};`,RULE=`border-bottom:.6pt solid #C3CFDB;padding-bottom:1.6mm;vertical-align:bottom;margin-bottom:5mm;`;
