@@ -2989,6 +2989,22 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   btDraw=()=>{const e=document.querySelector("#band .btm b");if(!e)return;const id=e.parentNode.dataset.b,s=((T.b||{})[id]||0)+((O.b||{})[id]||0),v=s<60?"0분":fmt(s);if(e.textContent!==v)e.textContent=v};
  const btAdd=()=>{const b=curBun();if(!B[b]||B[b].info&&!B[b].rv)return;let it=document.querySelector("#band .bintro");if(it&&!it.querySelector(".btm")){it.insertAdjacentHTML("beforeend",`&emsp;<span class="btm" data-b="${esc(b)}">${ski("clock")}총 공부 시간 <b></b></span>`);btDraw()}};
  afterBand(btAdd);btAdd();
+ /* v1.241.0 (RYU 2026-12-26 "기존에 공부한 시간을 모두 누적해줘"): the time before v1.240.0 is shared out over the bundles, once per device (T.bp).
+    Which bundle was open when = this device's "lesson" events in the stats sheet (Code.gs ?mytime=2); a bundle lasts until the next one opens.
+    How long = the active minutes kept here since v1.122 (T.r, scaled to the day's real seconds T.d); before them, sittings of events as in past().
+    T.bs = when T.b began on this device (0 = it already ran v1.240.0: the server's first event from that version). Old Code.gs gives no ev → tried again at the next open. */
+ if(T.bs==null){T.bs=Object.keys(T.b||{}).length?0:Date.now();if(T.t<60&&!(T.r||[]).length&&!DAYS.length)T.bp={at:Date.now(),sec:0};dirty++}
+ function btShare(o){const EV=o.ev.map(x=>[x[0]*1e3,x[1],x[2]*1e3]),LS=EV.filter(x=>x[1]),add={};if(!LS.length)return add;
+  const cut=T.bs||Math.max((o.b0||0)*1e3,Date.parse("2026-12-26T02:08:00Z")),rr=T.r||[],mid=Math.min(cut,rr.length?Math.max(T.since,rr[0][0]*60e3):cut);
+  const give=(a,z,f)=>{for(let i=LS.length-1;i>=0&&z>a;i--){const s=i?Math.max(a,LS[i][0]):a;if(s<z){const b=LS[i][1];if(B[b]&&BCOUNT(b))add[b]=(add[b]||0)+(z-s)/1e3*f;z=s}}};
+  {const ts=EV.map(x=>x[2]).filter(t=>t<mid).sort((a,b)=>a-b);let s0=null,p=0;const end=()=>{if(s0!==null)give(s0,Math.min(p+120e3,mid),1)};ts.forEach(t=>{if(s0===null||t-p>600e3){end();s0=t}p=t});end()}
+  {const per={};rr.forEach(([a,z])=>{for(let m=a;m<=z;m++){const k=MINE.day(new Date(m*60e3));per[k]=(per[k]||0)+60}});const pd=T.pd&&o.d||{};
+   rr.forEach(([a,z])=>{for(let m=a;m<=z;m++){const t=m*60e3;if(t<mid||t+60e3>cut)continue;const k=MINE.day(new Date(t)),sec=T.d[k]==null?per[k]:Math.max(0,T.d[k]-(pd[k]||0));give(t,t+60e3,Math.min(1,sec/per[k]))}})}
+  return add}
+ function btPast(){if(T.bp||!STATS_URL||!navigator.onLine||/^(localhost|127\.)/.test(location.hostname))return;const id=ST.meta().id;if(!id)return;
+  fetch(STATS_URL+"?mytime=2&id="+encodeURIComponent(id)+"&tl="+LANG.code+"&before="+T.since,{cache:"no-store"}).then(r=>r.json()).then(o=>{if(!o||!o.ok||!Array.isArray(o.ev)||T.bp)return;
+   const add=btShare(o),b=T.b||(T.b={});let n=0;for(const k in add){const s=Math.round(add[k]);if(s>0){b[k]=(b[k]||0)+s;n+=s}}T.bp={at:Date.now(),sec:n};dirty++;save();btDraw()}).catch(()=>{})}
+ setTimeout(btPast,15000);
  function tick(only){const d=new Date(),h=d.getHours(),m=d.getMinutes(),s=d.getSeconds();
   if(!only){const a=active();if(a){const k=day();T.d[k]=(T.d[k]||0)+1;T.t++;dirty++;{const e=btEl();if(e){const o=T.b||(T.b={}),b=e.dataset.b;o[b]=(o[b]||0)+1;btDraw()}}/* v1.122.0: active minutes as ranges T.r [[from,to]] (minute numbers), so linked devices open at the same time count once */const mi=Math.floor(Date.now()/60e3),rr=T.r||(T.r=[]),l=rr[rr.length-1];if(l&&mi-l[1]<=1&&mi>=l[0])l[1]=mi;else rr.push([mi,mi]);if(dirty>=15)save()}if(a!==on){on=a;if(R){R.classList.toggle("on",a);L.classList.toggle("on",a)}}}
   if(!R||R.hidden)return;const q=x=>R.querySelector(x)||L.querySelector(x);

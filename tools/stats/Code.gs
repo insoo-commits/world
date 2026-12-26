@@ -20,6 +20,7 @@
  *   RYU: write an answer in "운영자 답변" and it shows under the post; tick "숨김" and the post disappears from the app.
  *   The password is never stored: only a salted SHA-256 hash ("비밀번호(암호)"), so nobody can read it back.
  * v1.210.0 (RYU 2026-12-18): 나의 순위 ranks only learners (learnerIds_), so its count matches the intro.
+ * v1.241.0 (RYU 2026-12-26 "기존에 공부한 시간을 모두 누적해줘"): GET ?mytime=2 also returns this device's bundle openings (ev), so the app can share past time out per bundle.
  * v1.203.1 (RYU 2026-12-17): older "lesson" rows (10 s apps) re-counted as 1 minute from the device clock (lessonOk_).
  * v1.203.0 (RYU 2026-12-17): learners = devices that opened at least one bundle (1 minute) in the language; totals.visitors = every device.
  * v1.121.0 (RYU 2026-12-09): GET ?mytime=1 = one device's own past study time for the PC side panel (see myTime_).
@@ -115,7 +116,10 @@ function doGet(e) {
 function myTime_(p) {
   var id = clean_(p.id, 40), tl = /^[a-z]{2,3}$/.test(p.tl || '') ? p.tl : '', before = Number(p.before) || Date.now();
   if (!id || !tl) return {ok: false};
-  var cache = CacheService.getScriptCache(), key = 'mt:' + id + ':' + tl, hit = cache.get(key);
+  /* v1.241.0: mytime=2 → + ev [[start (s), bundle | '' for another event, time of the event (s)]] up to now, b0 = first event sent by app v1.240.0 or later (s).
+     A "lesson" is sent after the bundle was on screen 60 s (10 s before app v1.203.0), so start = event time minus that. */
+  var full = p.mytime === '2', ev = [], b0 = 0;
+  var cache = CacheService.getScriptCache(), key = (full ? 'mt2:' : 'mt:') + id + ':' + tl, hit = cache.get(key);
   if (hit) return JSON.parse(hit);
   var sh = sheet_(EVENTS), n = sh.getLastRow(), ts = [];
   if (n >= 2) sh.getRange(2, 1, n - 1, HEAD.length).getValues().forEach(function (r) {
@@ -123,6 +127,11 @@ function myTime_(p) {
     var m = /^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d):(\d\d)([+-])(\d\d):(\d\d)$/.exec(String(r[1])), t;
     if (m) { t = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]) - (m[7] === '-' ? -1 : 1) * (+m[8] * 60 + +m[9]) * 60000; }
     else { t = (r[0] instanceof Date ? r[0] : new Date(r[0])).getTime(); }
+    if (full && !isNaN(t)) {
+      var vm = /v(\d+)\.(\d+)/.exec(String(r[9] || '')), vn = vm ? +vm[1] * 1000 + +vm[2] : 0, s = Math.round(t / 1000), L = r[3] === 'lesson' ? String(r[4]).replace(/^'/, '').replace(/^[a-z]{2,3}:/, '') : '';
+      ev.push([L ? s - (vn >= 1203 ? 60 : 10) : s, L, s]);
+      if (vn >= 1240 && (!b0 || s < b0)) b0 = s;
+    }
     if (!isNaN(t) && t < before) ts.push([t, m ? m[1] + '-' + m[2] + '-' + m[3] : '']);
   });
   ts.sort(function (a, b) { return a[0] - b[0]; });
@@ -134,7 +143,9 @@ function myTime_(p) {
   });
   close();
   var out = {ok: true, sec: sec, d: d, n: k};
-  cache.put(key, JSON.stringify(out), 600);
+  if (full) { out.ev = ev.sort(function (a, b) { return a[0] - b[0]; }); out.b0 = b0; }
+  var js = JSON.stringify(out);
+  if (js.length < 90000) cache.put(key, js, 600);   // cache limit: 100 KB a value
   return out;
 }
 
