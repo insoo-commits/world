@@ -1,5 +1,5 @@
 /* multi-language base app (from PhasaLAO v4.52). Language packs: lang/<code>/ (config.js, data.js, lang.js, audio/) */
-const SHELL="speakworld-shell-v1.240.0";
+const SHELL="speakworld-shell-v1.241.0";
 /* v1.239.0 (RYU 2026-12-25 "작성되면 모두 배포해"): 인사말 원고 in the last three languages (th, el, rw): all 15 languages have the 12 speeches. */
 /* v1.238.0 (RYU 2026-12-25 "나머지 언어도 적당한 위치를 찾아서 넣어줘"): 인사말 원고 in 11 more languages (en es id vi bn ne mn sw km zh ja), right after 봉사활동: one Korean script (tools/core/speech/ko.txt) + tools/<code>/src/speech.txt, put into each pack by tools/core/speech/build.js; th, el, rw follow when their voices are ready. */
 /* v1.237.0 (RYU 2026-12-25 "자신을 소개하는 인사말 … 수료식 등에서 전하는 감사의 인사말 등 간단한 원고", "작성되는 대로 배포하고, 나머지 언어도"): 인사말 원고 — new sub after 봉사활동 in 기초회화, Lao first: 12 speeches (b.sp voice, b.dl lines with a swap slot, b.sv 바꿔 말하기) shown before the word cards with the 가리기 buttons; source tools/lo/add/speech.txt */
