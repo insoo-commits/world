@@ -4102,3 +4102,7 @@ html.sqon[data-theme="dark"] body:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):n
 #guide .rvk .lg{border-color:color-mix(in srgb,var(--rc) 60%,transparent);background:color-mix(in srgb,var(--rc) 13%,var(--sheet))}#guide .rvk .lg+.lg,#guide .rvk .lg:not(:first-child){margin-left:6px}
 .ddl.ddr .drn.r2{color:var(--r2)!important}.ddl.ddr .drn.r1{color:var(--r1)!important}.ddl.ddr .drn.r0{color:var(--r0)!important}
 html[data-theme] body .ddl.ddr button .drn.r2{color:var(--r2)!important}html[data-theme] body .ddl.ddr button .drn.r1{color:var(--r1)!important}html[data-theme] body .ddl.ddr button .drn.r0{color:var(--r0)!important}
+/* v1.240.0 묶음 설명 끝의 총 공부 시간 (RYU 2026-12-26) — app.js btAdd */
+#band .btm{display:inline-block;white-space:nowrap;color:var(--muted);font-size:.93em}
+#band .btm b{color:var(--accent);font-weight:700}
+#band .btm .sk-ic{width:1.05em;height:1.05em;margin-right:4px;vertical-align:-.16em;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
