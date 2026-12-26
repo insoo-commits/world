@@ -2983,8 +2983,14 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
     const dots=L.length>1?`<span class="rdots">${L.map((_,i)=>`<i class="${i===ri?"on":""}"></i>`).join("")}</span>`:"";
     const h=col(me[0],me[1],"",  "내가 있는 곳","")+(t?col(t[0],t[1],t[2],gap(t[2],d),`${t[3]} · ${t[0]}`,dots):"");
     if(c.dataset.v!==h){c.dataset.v=h;c.innerHTML=h;const o=t&&P(t[2],d);c.setAttribute("aria-label",`${me[0]} ${p2(d.getHours())}:${p2(d.getMinutes())}`+(o?`, ${t[0]} ${o.hour}:${o.minute}`:""))}}}})();
+ /* v1.240.0 (RYU 2026-12-26 "묶음 설명 부분에 그 묶음을 총 몇 분 동안 공부했는지"): T.b = {bundle: seconds}, counted by the same rule as 오늘 공부 while that
+    bundle's page is on screen (not on 찾기·번역, 학습안내, 나라, 도움말). Shown at the end of the bundle intro; O.b = linked devices' seconds. */
+ const btEl=()=>{const e=document.querySelector("#band .btm");return e&&e.getClientRects().length?e:null},
+  btDraw=()=>{const e=document.querySelector("#band .btm b");if(!e)return;const id=e.parentNode.dataset.b,s=((T.b||{})[id]||0)+((O.b||{})[id]||0),v=s<60?"0분":fmt(s);if(e.textContent!==v)e.textContent=v};
+ const btAdd=()=>{const b=curBun();if(!B[b]||B[b].info&&!B[b].rv)return;let it=document.querySelector("#band .bintro");if(it&&!it.querySelector(".btm")){it.insertAdjacentHTML("beforeend",`&emsp;<span class="btm" data-b="${esc(b)}">${ski("clock")}총 공부 시간 <b></b></span>`);btDraw()}};
+ afterBand(btAdd);btAdd();
  function tick(only){const d=new Date(),h=d.getHours(),m=d.getMinutes(),s=d.getSeconds();
-  if(!only){const a=active();if(a){const k=day();T.d[k]=(T.d[k]||0)+1;T.t++;dirty++;/* v1.122.0: active minutes as ranges T.r [[from,to]] (minute numbers), so linked devices open at the same time count once */const mi=Math.floor(Date.now()/60e3),rr=T.r||(T.r=[]),l=rr[rr.length-1];if(l&&mi-l[1]<=1&&mi>=l[0])l[1]=mi;else rr.push([mi,mi]);if(dirty>=15)save()}if(a!==on){on=a;if(R){R.classList.toggle("on",a);L.classList.toggle("on",a)}}}
+  if(!only){const a=active();if(a){const k=day();T.d[k]=(T.d[k]||0)+1;T.t++;dirty++;{const e=btEl();if(e){const o=T.b||(T.b={}),b=e.dataset.b;o[b]=(o[b]||0)+1;btDraw()}}/* v1.122.0: active minutes as ranges T.r [[from,to]] (minute numbers), so linked devices open at the same time count once */const mi=Math.floor(Date.now()/60e3),rr=T.r||(T.r=[]),l=rr[rr.length-1];if(l&&mi-l[1]<=1&&mi>=l[0])l[1]=mi;else rr.push([mi,mi]);if(dirty>=15)save()}if(a!==on){on=a;if(R){R.classList.toggle("on",a);L.classList.toggle("on",a)}}}
   if(!R||R.hidden)return;const q=x=>R.querySelector(x)||L.querySelector(x);
   const c=q("[data-sclk]");if(c)CK2.draw(c,d);
   const dt=q("[data-sdate]");if(dt)dt.textContent=`${d.getMonth()+1}월 ${d.getDate()}일`;
@@ -3004,7 +3010,7 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
   later=()=>{re();rT.forEach(clearTimeout);rT=[120,400,900].map(t=>setTimeout(()=>{const w=(window.visualViewport&&visualViewport.width)||innerWidth;if(w!==pw)re()},t))};
  place();pos();addEventListener("resize",later);addEventListener("orientationchange",later);if(window.visualViewport)visualViewport.addEventListener("resize",later);mq.addEventListener&&mq.addEventListener("change",place);mqT.addEventListener&&mqT.addEventListener("change",later);new MutationObserver(place).observe(H,{attributes:true,attributeFilter:["class"]});
  setInterval(()=>{tick();if(s5++%5===0)draw()},1000);let s5=0;draw();
- window.SIDEP={time:()=>T,visits:()=>VS,redraw:()=>{key="";draw()},others:o=>{O=o||{t:0,n:0,d:{}};key="";draw()},rec:()=>({t:T.t,d:T.d,n:VS.n,r:T.r||[]}),/* v1.156.0: 사용 통계 page asks for the ranking itself (phones have no side panel) */rank:()=>{if(Date.now()-rkAt>60e3)rank(1)},my:()=>({t:mySec().a,n:VS.n}),day};
+ window.SIDEP={time:()=>T,visits:()=>VS,redraw:()=>{key="";draw()},others:o=>{O=o||{t:0,n:0,d:{}};key="";draw();btDraw()},rec:()=>({t:T.t,d:T.d,n:VS.n,r:T.r||[],b:T.b||{}}),/* v1.156.0: 사용 통계 page asks for the ranking itself (phones have no side panel) */rank:()=>{if(Date.now()-rkAt>60e3)rank(1)},my:()=>({t:mySec().a,n:VS.n}),day};
 })();
 /* ---------- v1.122.0 (RYU 2026-12-09, 시안 B: QR + 코드): 기기 연결 — one learner's PC, pad and phone share one record.
    A device makes a record code (예: 사과-고래-482) on ⚙ 학습 설정 › 기기 연결; the other device scans its QR (the app opens with ?sync=<code>
@@ -3065,18 +3071,18 @@ document.addEventListener("keydown",e=>{if((e.key!=="/"&&e.key!=="?")||e.default
      the record still went over Code.gs's 45,000 characters (seen / done / ★ were never trimmed) and the no-cors post never knew.
      Now seen, done and ★ travel packed (v:2, sn / dn / sr): seen = {day: "id id …"}, done = "id id …", ★ = {time36: "bundle,#n,#n;bundle,word"} (#n = the word's place in the bundle, base 36; no \t \n: JSON doubles them)
      — about a third of the size; join() reads both the old and the packed form. */
-  const o={v:2,sn:packSeen(),days:DAYS,dn:Object.keys(DONE).join(" "),sr:packStar(st),t:Math.round(r.t||0),td:r.d||{},n:r.n||0,r:rs.slice(-1200),pos:PS,set:SET,gd:store.get(LK+"guide",null),gk:store.get(LK+"guideck",{}),gt:store.get(LK+"guidet",{})};
+  const o={v:2,sn:packSeen(),days:DAYS,dn:Object.keys(DONE).join(" "),sr:packStar(st),t:Math.round(r.t||0),td:r.d||{},n:r.n||0,b:r.b||{},r:rs.slice(-1200),pos:PS,set:SET,gd:store.get(LK+"guide",null),gk:store.get(LK+"guideck",{}),gt:store.get(LK+"guidet",{})};
   const big=()=>JSON.stringify(o).length>42000;
-  if(big())o.r=rs.slice(-400);if(big())o.r=rs.slice(-100);if(big()){const p={};for(const k in st)if(st[k]>0)p[k]=st[k];o.sr=packStar(p)}if(big())o.gt={};if(big())o.r=[];return o}/* v1.157.13 (RYU "여기 설정과 수강 정보도 연결기기간 연동"): 학습안내 choices + path ticks travel too */
+  if(big())o.r=rs.slice(-400);if(big())o.r=rs.slice(-100);if(big()){const p={};for(const k in st)if(st[k]>0)p[k]=st[k];o.sr=packStar(p)}if(big())o.gt={};if(big())o.r=[];if(big())o.b={};return o}/* v1.157.13 (RYU "여기 설정과 수강 정보도 연결기기간 연동"): 학습안내 choices + path ticks travel too */
  /* join other devices' rows (same language) into this one; O = their own time / days / visits */
- function join(recs){let ch=0,sc=0;const O={t:0,n:0,d:{}},dd=new Set(DAYS);
+ function join(recs){let ch=0,sc=0;const O={t:0,n:0,d:{},b:{}},dd=new Set(DAYS);
   (recs||[]).forEach(x=>{if(!x||x.id===G.id||!x.d)return;const d=x.d;
    const sn=unSeen(d),dn=unDone(d),sr=unStar(d);
    for(const k in sn){const v=String(sn[k]);if(!B[k]||!/^\d{4}-\d\d-\d\d$/.test(v))continue;if(!SEEN[k]||v<SEEN[k]){SEEN[k]=v;ch=1}}
    (d.days||[]).forEach(v=>{if(/^\d{4}-\d\d-\d\d$/.test(v)&&!dd.has(v)){dd.add(v);ch=1}});
    for(const k in dn)if(!DONE[k]){DONE[k]=dn[k];ch=1}
    for(const k in sr){const v=+sr[k];if(v&&Math.abs(v)>Math.abs(SS[k]||0)){SS[k]=v;sc=1;if(v>0)STAR[k]=1;else delete STAR[k]}}
-   O.t+=Math.max(0,+d.t||0);O.n+=Math.max(0,+d.n||0);for(const k in d.td||{})if(/^\d{4}-\d\d-\d\d$/.test(k))O.d[k]=(O.d[k]||0)+Math.max(0,+d.td[k]||0)});
+   O.t+=Math.max(0,+d.t||0);O.n+=Math.max(0,+d.n||0);for(const k in d.b||{})if(B[k])O.b[k]=(O.b[k]||0)+Math.max(0,+d.b[k]||0);for(const k in d.td||{})if(/^\d{4}-\d\d-\d\d$/.test(k))O.d[k]=(O.d[k]||0)+Math.max(0,+d.td[k]||0)});
   /* RYU 2026-12-09 "연결된 기기가 동시에 접속되어 있으면 중복시간은 제외하니?": yes. Each device sends its active minutes (ranges, last 60 days);
      a minute that 2+ devices were studying in counts once. Overlap per day is kept in LK+"syov" (so it stays taken off after the ranges age out). */
   {const OV=Object.assign(store.get(LK+"syov",{}),overlap(recs,O.d));store.set(LK+"syov",OV);let tot=0;for(const k in OV){tot+=OV[k];if(O.d[k])O.d[k]=Math.max(0,O.d[k]-OV[k])}O.t=Math.max(0,O.t-tot)}
